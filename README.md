@@ -15,18 +15,21 @@
 
 ---
 
-## 8 大量化知识域 / Knowledge Domains
+## 9 大量化知识域 / Knowledge Domains
+
+当前收录 **191 张**结构化去重原子知识卡，覆盖量化交易从数理、指标、策略到执行、风控、开源架构与历史尸检的完整链路：
 
 | 域目录 | 领域 | 覆盖内容 |
 | :--- | :--- | :--- |
-| `kb/01-foundations/` | 数理基础与术语 | 概率、统计与多重检验、时间序列、ML 防泄露、期权数学、90+ 量化术语表 |
-| `kb/02-strategies/` | 策略家族百科 | 45 个经典策略（股票 20、多资产 8、外汇 4、微结构 4、商品 3、加密 3、期权波动率 3） |
-| `kb/03-backtesting-validation/` | 回测验证与反过拟合 | 12 大回测陷阱、引擎真实度 6 大失真、6 层反过拟合审计、改前亏损病因体检 |
-| `kb/04-execution-microstructure/` | 执行微结构与链上机制 | Maker-First 与逆向选择、CEX 费率与交易对选择、DeFi/AMM 无常损失、MEV、预测市场 |
-| `kb/05-risk-portfolio/` | 风控与仓位组合 | 仓位管理、凯利与分数凯利、回撤与崩盘数学 |
-| `kb/06-research-systems/` | 量化系统与模型架构 | 研究栈 vs 执行栈、五层加密架构、10 维技术选型、Qlib/RD-Agent、加密因子层、树模型 vs Transformer、数据源清单 |
-| `kb/07-postmortems-cases/` | 外部案例与实证尸检 | Nefedov (2026) 夏普消融与容量、外汇 7 个月尸检、假设证伪日志、Polymarket 135× 测量 Bug 尸检 |
-| `kb/08-agent-workflows/` | AI 量化工作流与护栏 | 7 步研究流水线、独立挑刺审查清单、平台无关交易安全护栏、渐进式知识库范式 |
+| `kb/01-foundations/` | 数理基础与术语（18） | 概率、统计、时间序列、ML 防泄露、期权数学、90+ 术语表、随机微积分/OU 半衰期/协整/Hurst/卡尔曼/GARCH-HAR/EVT-Copula 与 AFML 核心框架 |
+| `kb/02-strategies/` | 策略家族百科（69） | 覆盖股票、多资产、商品、外汇、加密货币、期权波动率与市场微结构（含海龟、Dual Thrust、EWMAC、ORB、Connors RSI2、IBS、卡尔曼/Copula 配对、裂解/压榨价差、网格、跨所资金费、Gamma Scalping、反向期权等） |
+| `kb/03-backtesting-validation/` | 回测验证与反过拟合（14） | 12 大回测陷阱、引擎真实度 6 大失真、6 层反过拟合审计、改前亏损病因体检、WFO/CPCV、蒙特卡洛/置换检验、PIT 复权、实盘回测偏差排查、体制断点与风险调整指标 |
+| `kb/04-execution-microstructure/` | 执行微结构与链上机制（15） | Maker-First 与逆向选择、CEX 费率与选币、LOB 队列与延迟仿真、Avellaneda-Stoikov/GLFT 做市、TWAP/VWAP/Almgren-Chriss、市场冲击、VPIN、TCA、永续 ADL、Uniswap v3 LVR/JIT、PBS MEV、预测市场 |
+| `kb/05-risk-portfolio/` | 风控与仓位组合（13） | 仓位管理、凯利与分数凯利、回撤数学、HRP/NCO、MVO 收缩与 Black-Litterman、Carver 信号缩放与 FDM/IDM、调仓缓冲与限速、VaR/CVaR、危机相关性崩溃、波动率拖累、保证金仓位与止损几何 |
+| `kb/06-research-systems/` | 量化系统与模型架构（18） | 研究栈 vs 执行栈、五层加密架构、10 维选型、Qlib/RD-Agent、NautilusTrader、HftBacktest、PySystemTrade、ML4T、Hummingbot vs Freqtrade、时序存储、低延迟工程基础、另类数据与数据源清单 |
+| `kb/07-postmortems-cases/` | 外部案例与实证尸检（16） | Nefedov (2026)、外汇 7 月尸检、假设证伪日志、Polymarket 135× Bug 尸检 + 12 篇经典历史灾难与学术争论（Knight Capital、LTCM、2007 量化地震、Volmageddon XIV、2010 闪崩、Amaranth、3/12-5/19、FTX、复杂度之美、2009 动量崩盘、2024 日元套息、LUNA/UST） |
+| `kb/08-agent-workflows/` | AI 量化工作流与护栏（10） | 7 步研究流水线、独立挑刺清单、平台无关交易安全护栏、渐进式知识库范式、交易前纪律门禁、数据质量 SOP、信号复盘、实盘变更控制、RAG/LLM 边界与 MLOps 治理 |
+| `kb/09-indicators-factors/` | 技术指标与量化因子库（18） | WorldQuant 101 Alphas、Alpha158/KunQuant、Barra/Toraniko 风格因子、OHLC 波动率估计量、VWAP、CVD、Squeeze、RSI/IBS、MACD/AO、ADX/ER、自适应均线、SAR/吊灯、Heikin-Ashi/Renko、一目/唐奇安、SMC/FVG、市场广度、COT 持仓与指标计算 6 大工程坑 |
 
 ---
 
@@ -85,4 +88,4 @@ ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes
 
 - **代码（`scripts/`、`tests/`、`.github/`）**：[MIT License](LICENSE)。
 - **文档与知识卡（`kb/`、`templates/`、`sources/`、`skill/`）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-- **上游致谢**：部分基础策略、数理、回测、风控、链上与工作流卡片改编自 [@RitOnchain](https://github.com/RitOnchain) 的 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（CC BY 4.0），已彻底移除 Claude Code 专属绑定、交互提示词按钮与站外引流，并重构为统一 Frontmatter 原子知识卡；详见 [sources/README.md](sources/README.md)。
+- **上游致谢**：本库在严格遵守原始开源协议前提下，去壳改编并综合提炼自 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（CC BY 4.0）、[tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（MIT）、[stefan-jansen/machine-learning-for-trading](https://github.com/stefan-jansen/machine-learning-for-trading)（MIT）、[nkaz001/hftbacktest](https://github.com/nkaz001/hftbacktest)（MIT）、[je-suis-tm/quant-trading](https://github.com/je-suis-tm/quant-trading)（Apache-2.0）、[rolling-panda-san/notebooks](https://github.com/rolling-panda-san/notebooks)（MIT）、[pst-group/pysystemtrade](https://github.com/pst-group/pysystemtrade)（GPL-3.0）等开源社区资产；完整来源与协议清单见 [sources/README.md](sources/README.md)。
