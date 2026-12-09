@@ -1,0 +1,2645 @@
+{
+  "schema_version": 1,
+  "card_count": 83,
+  "domains": {
+    "01-foundations": {
+      "zh": "数理基础与术语",
+      "en": "Foundations & Glossary",
+      "count": 6
+    },
+    "02-strategies": {
+      "zh": "策略家族百科",
+      "en": "Strategy Library",
+      "count": 45
+    },
+    "03-backtesting-validation": {
+      "zh": "回测验证与反过拟合",
+      "en": "Backtesting & Validation",
+      "count": 6
+    },
+    "04-execution-microstructure": {
+      "zh": "执行微结构与链上机制",
+      "en": "Execution, Microstructure & On-Chain",
+      "count": 5
+    },
+    "05-risk-portfolio": {
+      "zh": "风控与仓位组合",
+      "en": "Risk & Portfolio Construction",
+      "count": 3
+    },
+    "06-research-systems": {
+      "zh": "量化系统与模型架构",
+      "en": "Research Systems, Models & Data",
+      "count": 10
+    },
+    "07-postmortems-cases": {
+      "zh": "外部案例与实证尸检",
+      "en": "Postmortems & Empirical Case Studies",
+      "count": 4
+    },
+    "08-agent-workflows": {
+      "zh": "AI 辅助量化工作流与护栏",
+      "en": "Agent Workflows & Safety Guardrails",
+      "count": 4
+    }
+  },
+  "cards": [
+    {
+      "id": "found-glossary",
+      "title": "术语表",
+      "domain": "01-foundations",
+      "subdomain": "",
+      "kind": "glossary",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "foundations",
+        "math",
+        "glossary"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。",
+      "path": "kb/01-foundations/glossary.md",
+      "lines": 131,
+      "headings": [
+        "A–C",
+        "D–G",
+        "H–L",
+        "M–O",
+        "P–R",
+        "S–T",
+        "U–Z"
+      ],
+      "body_excerpt": "# 术语表\n\n用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。\n\n**跳转：**[A–C](#ac) · [D–G](#dg) · [H–L](#hl) · [M–O](#mo) · [P–R](#pr) · [S–T](#st) · [U–Z](#uz)\n\n## A–C\n\n- **Adverse selection（逆向选择）**：与比你知道得更多的人交易；做市的主要成本。\n- **Alpha（阿尔法）**：无法用市场或已知因子暴露解释的收益，即「技能」部分。\n- **AMM（自动做市商）**：根据公式（例如 x·y = k）报价的智能合约。见 [DeFi 与 AMM](../04-execution-microstructure/defi-and-amms.md)。\n- **Annualise（年化）**：换算成年度数字：收益 × 252（天），波动率 × √252。加密用 365。\n- **Arbitrage（套利）**：（理想情况下）无风险地从价差中获利。真正的套利很少见，而且转瞬即逝。\n- **ATR（平均真实波幅）**：包含跳空的典型日波幅；用于止损和仓位计算。\n- **Backtest（回测）**：在历史数据上模拟一个策略。见回测。\n- **Backwardation（现货升水 / 逆价差）**：期货比现货便宜 / 远月合约比近月便宜。见[商品展期收益](../02-strategies/commodities/commodity-term-structure.md)。\n- **Basis（基差）**：期货/永续合约与现货之间的价差。\n- **Basis point（基点，bp）**：0.01%。10 个基点 = 0.1%。\n- **Bayes' theorem（贝叶斯定理）**：如何根据证据更新信念。\n- **Beta（贝塔）**：资产随市场变动的程度。\n- **Bid / ask（买价 / 卖价）**：买方愿付的最高价 / 卖方愿接受的最低价。\n- **Black–Scholes**：经典的期权定价模型。\n- **Calmar ratio（卡玛比率）**：年化收益 ÷ 最大回撤幅度。\n- **Carry（持有收益）**：价格不变时你能赚到的收益（利差、展期收益、资金费率）。见[外汇套息](../02-strategies/currencies/fx-carry.md)。\n- **Cointegration（协整）**：两个价格可以各自漂移，但长期绑在一起；[配对交易](../02-strategies/equities/pairs-trading.md)的基础。\n- **Contango（期货升水 / 正价差）**：期货高于现货 / 远月高于近月；对展期的多头不利。\n- **Correlation（相关性）**：−1 到 +1 的同向变动度量。\n- **Cross-sectional（横截面）**：在同一时刻比较许多资产（排序并挑选）。与时间序列相对。\n- **CTA**：商品交易顾问，通常是趋势跟踪的期货基金。\n\n## D–G\n\n- **Data snooping（数据窥探）**：在同一份数据上测试太多想法而「找到」规律。见[陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)。\n- **Delta**：标的每变动 1 美元时期权价格的变化。\n- **Diversification（分散化）**：组合不完全相关的押注以降低风险。\n- **Drawdown（回撤）**：从前一高点下跌的幅度。\n- **Edge（优势）**：扣除成本后可重复的正期望值。\n- **Expectancy（期望收益）**：每笔交易的平均盈利 = 胜率 × 平均盈利 − 败率 × 平均亏损。\n- **Expected shortfall（期望损失，CVaR）**：最差 x% 情形下的平均损失。\n- **Expected value（期望值）**：长期平均结果。\n- **EWMA（指数加权移动平均）**：近期数据权重更大。\n- **Factor（因子）**：驱动许多资产收益的共同因素（市场、价值、动量、规模……）。\n- **Fat tails（肥尾）**：极端波动比正态分布预测的更常发生。\n- **Funding rate（资金费率）**：永续合约多空之间的定期支付。见[资金费率基差](../02-strategies/crypto/funding-rate-basis.md)。\n- **Gamma**：delta 变化的速度。\n- **GARCH**：波动率取决于近期冲击和过去波动率的模型。\n- **Gross / net（毛 / 净）**：扣除成本之前 / 之后。\n\n## H–L\n\n- **Half-life（半衰期）**：均值回归的偏离收敛一半所需的时间。\n- **Hedge ratio（对冲比率）**：每单位 A 需要做空多少单位 B 才能中和风险。\n- **HFT（高频交易）**：持仓从毫秒到分钟的策略。\n- **Hit rate（胜率）**：盈利交易的占比。不看盈亏比就没有意义。\n- **Hold-out（样本外）**：留出来、不用于设计策略的数据。\n- **Impermanent loss（无常损失）**：价格变动时 AMM 流动性提供者相对于单纯持有的损失。\n- **Implementation shortfall（执行缺口）**：决策价格与实际成交价之差。\n- **Implied volatility（隐含波动率）**：使期权模型与市场价格一致的波动率。\n- **Kelly criterion（凯利公式）**：使增长最优的下注比例。见[凯利](../05-risk-portfolio/kelly-criterion.md)。\n- **Leverage（杠杆）**：敞口大于你的资本。\n- **Limit order / "
+    },
+    {
+      "id": "found-machine-learning",
+      "title": "交易者的机器学习（不自欺版）",
+      "domain": "01-foundations",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "foundations",
+        "math",
+        "machine-learning"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "机器学习在金融中既强大又危险：市场噪声大，数据有限，未来也不像过去。关键技能不是花哨的模型，而是**验证**。",
+      "path": "kb/01-foundations/machine-learning.md",
+      "lines": 66,
+      "headings": [
+        "核心问题：信噪比",
+        "偏差–方差权衡",
+        "正则化",
+        "PCA",
+        "正确的验证方式",
+        "一个靠谱的机器学习研究循环",
+        "延伸阅读"
+      ],
+      "body_excerpt": "# 交易者的机器学习（不自欺版）\n\n机器学习在金融中既强大又危险：市场噪声大，数据有限，未来也不像过去。关键技能不是花哨的模型，而是**验证**。\n\n---\n\n## 核心问题：信噪比\n\n在图像识别中信号很强。在收益预测中，可预测的部分非常小（1% 的 R² 都可能很有价值）。灵活的模型会欣然记住噪声。\n\n## 偏差–方差权衡\n\n- **高偏差：**太简单，错过真实结构（欠拟合）。\n- **高方差：**太灵活，拟合了噪声（过拟合）。\n- 金融通常更惩罚方差，所以偏好简单、带正则化的模型。\n\n## 正则化\n\nRidge（L2）把系数向零收缩；Lasso（L1）把很多系数直接设为零（特征选择）。二者都用一点偏差换来大幅降低的方差。\n\n## PCA\n\n在许多相关序列中，找出解释大部分变化的少数几个方向（例如数百只股票背后的「市场」「行业」「利率」因子）。用于[统计套利](../02-strategies/equities/pca-statistical-arbitrage.md)、收益率曲线建模和风险模型。\n\n## 正确的验证方式\n\n| ❌ 错误 | ✅ 正确 |\n|---|---|\n| 在时间序列上用随机 K 折交叉验证 | **滚动前推**或**清除 + 禁运**的交叉验证 |\n| 用未来数据计算特征（全样本 z 分数） | 只用扩展/滚动窗口 |\n| 在测试集上调参，然后报告测试集结果 | 训练 / 验证 / 从未碰过的测试集分开 |\n| 训练和测试的标签重叠 | 清除重叠样本 + 禁运 |\n| 报告准确率 | 报告**扣除成本后**的盈亏、夏普、换手率 |\n\n工具：quants.md 上的 ML4T skills 把防泄露的机器学习与验证打包成 Claude 技能；/walkforward 命令 自动执行滚动前推测试。\n\n## 一个靠谱的机器学习研究循环\n\n1. 从一个不用机器学习的**基线**开始（例如简单的动量规则）。\n2. 一次加入一类特征；每一类都必须有经济逻辑。\n3. 先用带正则化的线性模型。只有线性模型明显有效时才尝试树模型/提升方法。\n4. 滚动前推、扣除成本，与基线比较。如果机器学习在样本外跑不赢基线，就保留基线。\n\n## 延伸阅读\n\n- López de Prado，*Advances in Financial Machine Learning*（Wiley，2018）\n- Jansen，*Machine Learning for Algorithmic Trading*（Packt，第 2 版，2020）\n- 更多见书籍和 [hft.md 量化书架](https://hft.md/quant-books/)\n\n---\n\n**下一页：**[🎢 期权数学 →](options-math.md)"
+    },
+    {
+      "id": "found-options-math",
+      "title": "交易者的期权数学",
+      "domain": "01-foundations",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "foundations",
+        "math",
+        "options-math"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "期权让你交易波动率，而不只是方向。你只需要几个关键概念，不需要完整的随机微积分。",
+      "path": "kb/01-foundations/options-math.md",
+      "lines": 58,
+      "headings": [
+        "收益结构",
+        "看涨–看跌平价",
+        "一段话讲清 Black–Scholes",
+        "隐含波动率",
+        "希腊字母",
+        "期权相关的 Claude 工具"
+      ],
+      "body_excerpt": "# 交易者的期权数学\n\n期权让你交易波动率，而不只是方向。你只需要几个关键概念，不需要完整的随机微积分。\n\n---\n\n## 收益结构\n\n- **看涨期权：**以行权价 K 买入的权利 → 收益 max(S − K, 0)\n- **看跌期权：**以 K 卖出的权利 → 收益 max(K − S, 0)\n- 买方亏损有限（权利金）；卖方收益有限，潜在亏损可能很大。\n\n## 看涨–看跌平价\n\nC − P = S − K·e^(−rT)（欧式期权，无分红）。如果它被打破，就存在套利。这也意味着看涨期权等于看跌期权加股票再减去一份债券。\n\n## 一段话讲清 Black–Scholes\n\n假设股票服从波动率恒定的几何布朗运动。那么可以通过连续交易股票来完美对冲期权，所以期权价格不依赖于预期收益，只依赖于 S、K、T、r 和 σ。唯一无法直接观察的输入是 **σ**。\n\n## 隐含波动率\n\n把市场价格代入 Black–Scholes 反解出 σ：这就是隐含波动率（IV），即市场对未来波动率的预测加上风险溢价。比较 IV 与实际波动率，就是[波动率风险溢价](../02-strategies/options-volatility/volatility-risk-premium.md)的基础。\n\n## 希腊字母\n\n| 希腊字母 | 敏感于 | 交易者的含义 |\n|---|---|---|\n| [Delta](https://hft.md/formulas/options/delta/) | 标的价格 | 等效持股数；对冲比率 |\n| [Gamma](https://hft.md/formulas/options/gamma/) | Delta 的变化 | 你的对冲失效得有多快；多头 gamma 喜欢大波动 |\n| [Vega](https://hft.md/formulas/options/vega/) | 隐含波动率 | 你对波动率的押注 |\n| [Theta](https://hft.md/formulas/options/theta/) | 时间流逝 | 期权买方每天付给卖方的「租金」 |\n| [Rho](https://hft.md/formulas/options/rho/) | 利率 | 对短期期权通常影响很小 |\n\n**Gamma 与 Theta** 是核心权衡：做多期权 = 多头 gamma、支付 theta；做空期权 = 收取 theta、空头 gamma。[Gamma 剥头皮](https://hft.md/formulas/options/gamma-scalping/)展示了 delta 对冲如何把实际波动率转化为盈亏。\n\n## 期权相关的 Claude 工具\n\n- quants.md 上的 trading_skills：让 Claude 担任期权顾问（期权链、价差组合、希腊字母、风险）\n- Alpha Vantage MCP：使用免费密钥获取带希腊字母的期权数据\n\n---\n\n返回 🧮 基础知识 · 前往 📈 策略"
+    },
+    {
+      "id": "found-probability",
+      "title": "交易者的概率论",
+      "domain": "01-foundations",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "foundations",
+        "math",
+        "probability"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "交易就是在不确定中反复下注。概率就是描述它的语言。",
+      "path": "kb/01-foundations/probability.md",
+      "lines": 78,
+      "headings": [
+        "贝叶斯定理",
+        "期望值",
+        "方差与波动率",
+        "分布与厚尾",
+        "相关性",
+        "练习"
+      ],
+      "body_excerpt": "# 交易者的概率论\n\n交易就是在不确定中反复下注。概率就是描述它的语言。\n\n---\n\n## 贝叶斯定理\n\n**直觉：**当新证据出现时更新你的信念，更新幅度取决于「如果你错了，这个证据会有多令人意外」。\n\nP(A | B) = P(B | A) · P(A) / P(B)\n\n**交易者为什么关心：**一个「有效」的回测是证据，但如果你测试的想法中 95% 一文不值，那么通过检验的大多数也仍然一文不值（基准率问题）。贝叶斯也是预测市场交易和数据发布后更新预测的基础。\n\n**例子：**20 个策略想法中有 1 个真正有优势。你的检验让 80% 的真优势通过，也让 10% 的假优势通过。如果一个策略通过了，它是真的概率是 0.05·0.8 / (0.05·0.8 + 0.95·0.1) ≈ **30%**。大多数「成功」的回测仍然是假阳性。\n\n---\n\n## 期望值\n\n**直觉：**每次下注的长期平均结果。\n\nE[X] = Σ pᵢ · xᵢ\n\n**交易者为什么关心：**胜率 40% 的交易，如果盈利是亏损的 3 倍，可能非常好；胜率 90% 的交易，如果那 10% 的亏损巨大，可能非常糟。永远要计算**扣除成本后**的期望值。\n\n**例子：**40% 的概率赚 300 美元，60% 的概率亏 100 美元，每笔成本 10 美元 → EV = 0.4·300 − 0.6·100 − 10 = **+50 美元**。\n\n---\n\n## 方差与波动率\n\n**直觉：**方差衡量结果围绕平均值分散的程度；波动率（σ）是它的平方根，单位与收益相同。\n\nVar(X) = E[(X − μ)²]，σ_年化 ≈ σ_日 · √252\n\n**交易者为什么关心：**波动率是默认的风险单位。它决定仓位、夏普比率和期权价格。而且因为 σ 随 √时间 增长，短期结果主要由噪声主导。\n\n---\n\n## 分布与厚尾\n\n**直觉：**分布描述每种结果有多大可能。市场收益看起来大致呈钟形，但有**厚尾**：极端日子出现的频率远高于正态分布的预测。\n\n**交易者为什么关心：**在正态分布下，标普 500 单日 −20%（1987 年 10 月）几乎不可能发生。但它确实发生了。假设正态的风险模型会低估崩盘；请使用[预期损失](https://hft.md/formulas/risk/expected-shortfall/)、压力测试和仓位限制。\n\n---\n\n## 相关性\n\n**直觉：**两个东西是否倾向于一起变动？+1 = 同步，0 = 无关，−1 = 相反。\n\nρ = Cov(X, Y) / (σₓ · σᵧ)\n\n**交易者为什么关心：**分散化只在低相关时有效，而**崩盘时相关性会跳向 1**，恰好是你最需要分散化的时候。配对交易、风险平价和离散度交易都是相关性交易。\n\n---\n\n## 练习\n\n- 🎯 真实面试题：[hft.md 题库](https://hft.md/questions/)\n- 🧠 心算训练：[hft.md 心算公式](https://hft.md/formulas/mental-math/)\n\n**下一页：**[📊 统计 →](statistics.md)"
+    },
+    {
+      "id": "found-statistics",
+      "title": "交易者的统计学",
+      "domain": "01-foundations",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "foundations",
+        "math",
+        "statistics"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "t 统计量 ≈ 夏普比率 × √(年数)",
+      "path": "kb/01-foundations/statistics.md",
+      "lines": 74,
+      "headings": [
+        "大数定律与中心极限定理",
+        "置信区间与 t 统计量",
+        "多重检验（无声的杀手）",
+        "回归"
+      ],
+      "body_excerpt": "# 交易者的统计学\n\n统计学告诉你，你的优势是真的还是运气，以及你需要多少数据才能知道。\n\n---\n\n## 大数定律与中心极限定理\n\n**大数定律：**许多次独立下注的平均值会收敛到期望值。一个好月份几乎说明不了什么；数百笔交易才开始有说服力。\n\n**中心极限定理：**许多随机量的平均值大致服从正态分布，这让我们可以为策略的平均收益构建置信区间。\n\n---\n\n## 置信区间与 t 统计量\n\n均值的标准误随 √n 缩小：SE = σ / √n。\n\n对于以年为单位衡量的策略，有一个好用的规则：\n\n> **t 统计量 ≈ 夏普比率 × √(年数)**\n\n| 年化夏普 | t = 2 所需年数 | 含义 |\n|---|---|---|\n| 2.0 | 1 | 强优势很快就能显现 |\n| 1.0 | 4 | 好策略也需要多年证据 |\n| 0.5 | 16 | 大多数公开发表的因子在这个水平 |\n| 0.3 | 44 | 仅凭数据你可能永远无法证明 |\n\n所以「证明」一个优势所需的时间大约是 **(2 / 夏普)² 年**。t 统计量为 2 只是最低要求，而在测试了很多想法之后你需要**更高**（见下面的多重检验）。\n\n---\n\n## 多重检验（无声的杀手）\n\n测试 20 个随机策略，平均会有一个纯凭运气在 5% 水平上「显著」。测试 1,000 种参数组合，最好的那个会看起来很出色。这就是**数据窥探**，也是回测实盘失败的头号原因。\n\n防御方法：\n- 在看结果**之前**决定假设，并写下来。\n- 保留一段从未碰过的**样本外**时期；只看一次。\n- 提高门槛：许多研究者认为新因子需要 t > 3，而不是 t > 2。\n- 记录你尝试过的每一个变体并如实报告。\n\n更多：[回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)\n\n---\n\n## 回归\n\n**直觉：**找到最能用 X 解释 Y 的那条直线。在交易中用来估计贝塔、对冲比率、因子暴露和阿尔法。\n\ny = α + β·x + ε\n\n- **β（贝塔）：**敏感度。股票对市场的贝塔、配对交易中的对冲比率。\n- **α（阿尔法）：**扣除暴露后剩下的部分。真正的「优势」表现为正的 α 且 t 统计量足够高。\n- **R²：**被解释的方差比例。\n\n---\n\n**下一页：**[⏱️ 时间序列 →](time-series.md)"
+    },
+    {
+      "id": "found-time-series",
+      "title": "交易者的时间序列",
+      "domain": "01-foundations",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "foundations",
+        "math",
+        "time-series"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "价格是时间上的序列，几乎每个量化概念都在讨论今天与昨天的关系。",
+      "path": "kb/01-foundations/time-series.md",
+      "lines": 56,
+      "headings": [
+        "收益率：简单收益与对数收益",
+        "随机游走",
+        "自相关：动量与均值回归",
+        "均值回归与半衰期",
+        "波动率聚集",
+        "平稳性"
+      ],
+      "body_excerpt": "# 交易者的时间序列\n\n价格是时间上的序列，几乎每个量化概念都在讨论今天与昨天的关系。\n\n---\n\n## 收益率：简单收益与对数收益\n\n- 简单收益：rₜ = Pₜ / Pₜ₋₁ − 1（在组合中可跨**资产**相加）\n- 对数收益：ln(Pₜ / Pₜ₋₁)（可跨**时间**相加）\n\n组合计算用简单收益，复利/统计用对数收益。永远使用**复权**价格（拆股、分红）。\n\n## 随机游走\n\n如果价格是纯随机游走，过去的走势对未来毫无信息，大多数交易规则都只是噪声。每个策略都在声称价格在某个特定方面**不是**完美的随机游走。\n\n## 自相关：动量与均值回归\n\n自相关 = 一个序列与自身过去值的相关性。\n\n- 某个周期上**正**自相关 → 趋势延续 → [动量](../02-strategies/multi-asset/time-series-momentum.md)\n- **负**自相关 → 走势反转 → [反转](../02-strategies/equities/short-term-reversal.md)、[配对交易](../02-strategies/equities/pairs-trading.md)\n\n## 均值回归与半衰期\n\n对于服从 sₜ = φ·sₜ₋₁ + ε 的价差，**半衰期**（差距收敛一半所需时间）为 ln(0.5) / ln(φ)。它告诉你一笔配对交易大概要多久；如果半衰期比你能持有的时间还长，就别交易它。\n\n## 波动率聚集\n\n平静之后是平静，剧烈之后是剧烈。这就是为什么近期波动率能预测近期未来的波动率，也是[波动率目标](../02-strategies/multi-asset/volatility-targeting.md)和大多数仓位管理方法的基础。\n\n- **EWMA 波动率：**σ²ₜ = λ·σ²ₜ₋₁ + (1 − λ)·r²ₜ₋₁（RiskMetrics 使用 λ = 0.94）\n- **GARCH(1,1)：**增加了一个长期平均波动率，估计值会向它回归\n\n## 平稳性\n\n大多数统计方法假设过程不随时间变化。价格不平稳；收益大致平稳；价差可能平稳也可能不平稳。市场还会切换**体制**（低利率时代与高利率时代、十进制报价前后）。一个体制下的结果可能无法延续到另一个体制。\n\n---\n\n**下一页：**[🤖 机器学习 →](machine-learning.md)"
+    },
+    {
+      "id": "strat-commodity-momentum",
+      "title": "商品动量",
+      "domain": "02-strategies",
+      "subdomain": "commodities",
+      "kind": "strategy",
+      "markets": [
+        "commodities",
+        "futures"
+      ],
+      "tags": [
+        "commodities",
+        "commodity",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "一直在涨的商品往往还会再涨一段时间。",
+      "path": "kb/02-strategies/commodities/commodity-momentum.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 商品动量\n\n> **一直在涨的商品往往还会再涨一段时间。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 商品期货 / ETF | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n按过去 12 个月收益给商品排序。做多最强的，做空最弱的。与期限结构（套息）结合，就是经典的双信号商品组合。\n\n## 经济逻辑\n\n- 供需冲击（干旱、OPEC 决定）需要数月才能在实物市场中消化。\n\n## 精确规则\n\n1. 信号：展期调整后期货序列的 12 个月收益。\n2. 做多前三分之一，做空后三分之一，等风险权重，每月调仓。\n\n## 数据需求\n\n- 展期调整后的期货价格（或用广泛的商品 ETF 作为简化版本）\n\n## 失效方式与反面证据\n\n- 范围小（约 25 种流动性好的商品）→ 结果噪声大。\n- 商品 ETF 有隐藏的展期成本。\n\n## 原始研究与文献\n\nErb, C. B. & Harvey, C. R. (2006). *The Strategic and Tactical Value of Commodity Futures.* Financial Analysts Journal, 62(2).\n\n## 关联卡片\n\n[商品套息（期限结构）](commodity-term-structure.md) · [商品偏度](commodity-skewness.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-commodity-skewness",
+      "title": "商品偏度",
+      "domain": "02-strategies",
+      "subdomain": "commodities",
+      "kind": "strategy",
+      "markets": [
+        "commodities",
+        "futures"
+      ],
+      "tags": [
+        "commodities",
+        "commodity",
+        "skewness"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "做空像彩票一样的商品，买入负偏度的商品。",
+      "path": "kb/02-strategies/commodities/commodity-skewness.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 商品偏度\n\n> **做空像彩票一样的商品，买入负偏度的商品。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 每月 | 商品期货 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n有些商品近期出现很多向上的尖峰（正偏度）。投资者喜欢这种彩票式特征并为之多付钱。做空高偏度商品、买入低偏度商品，历史上获得了溢价。\n\n## 经济逻辑\n\n- 对正偏度的偏好（彩票需求）使这些资产变贵。\n\n## 精确规则\n\n1. 计算过去 12 个月日收益的偏度。\n2. 做多偏度最负的，做空偏度最正的，每月调仓。\n\n## 数据需求\n\n- 展期调整后的日度期货价格\n\n## 失效方式与反面证据\n\n- 偏度估计噪声非常大；一次尖峰就会改变排名。\n\n## 原始研究与文献\n\nFernandez-Perez, A., Frijns, B., Fuertes, A.-M. & Miffre, J. (2018). *The Skewness of Commodity Futures Returns.* Journal of Banking & Finance, 86.\n\n## 关联卡片\n\n[商品套息（期限结构）](commodity-term-structure.md) · [商品动量](commodity-momentum.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-commodity-term-structure",
+      "title": "商品套息（期限结构）",
+      "domain": "02-strategies",
+      "subdomain": "commodities",
+      "kind": "strategy",
+      "markets": [
+        "commodities",
+        "futures"
+      ],
+      "tags": [
+        "commodities",
+        "commodity",
+        "term",
+        "structure"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "买入现货升水（backwardation）的商品，做空期货升水（contango）的商品。",
+      "path": "kb/02-strategies/commodities/commodity-term-structure.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 商品套息（期限结构）\n\n> **买入现货升水（backwardation）的商品，做空期货升水（contango）的商品。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每月 | 商品期货 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n不同交割月份的期货价格构成一条曲线。如果远月更便宜（现货升水），多头在展期时沿曲线上移，赚取「展期收益」；如果远月更贵（期货升水），多头会亏。按曲线斜率排序：做多升水最深的，做空贴水最深的。\n\n## 经济逻辑\n\n- 现货升水意味着库存紧张；生产商愿意付溢价套保，承接另一方的投机者获得报酬。\n\n## 精确规则\n\n1. 套息 ≈（近月价格 − 次月价格）/ 次月价格，年化。\n2. 做多前三分之一，做空后三分之一，每月调仓。\n\n## 数据需求\n\n- 每种商品前两个合约的价格\n\n## 失效方式与反面证据\n\n- 季节性商品（天然气、谷物）的曲线形状可预测。要同类比较。\n- 回测中必须正确处理合约展期。\n\n## 原始研究与文献\n\nKoijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. & Vrugt, E. B. (2018). *Carry.* Journal of Financial Economics, 127(2). See also Erb & Harvey (2006), Financial Analysts Journal.\n\n## 关联卡片\n\n[商品动量](commodity-momentum.md) · [商品偏度](commodity-skewness.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-crypto-cross-sectional-factors",
+      "title": "加密因子（规模、动量）",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "crypto",
+        "cross",
+        "sectional",
+        "factors"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "在加密货币的横截面中，小币和近期赢家获得了溢价。",
+      "path": "kb/02-strategies/crypto/crypto-cross-sectional-factors.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 加密因子（规模、动量）\n\n> **在加密货币的横截面中，小币和近期赢家获得了溢价。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每周 | 前约 100 个币种 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n和股票一样，一组币种可以被分成不同组合。研究发现三个因子（市场、规模和动量）解释了币种收益差异的大部分。\n\n## 经济逻辑\n\n- 流动性和注意力效应；小币风险更高、更难套利。\n\n## 精确规则\n\n1. 每周：按市值（规模）和过去 1–4 周收益（动量）给币种排序。\n2. 做多小币/赢家，做空大币/输家（可通过永续合约做空的情况下）。\n\n## 数据需求\n\n- 日度价格和市值（CoinGecko 免费且无需密钥）\n\n## 失效方式与反面证据\n\n- 幸存者偏差极其严重：成千上万的死币从今天的列表中消失了。\n- 尾部流动性极差；小币无法以回测价格成交。\n\n## 原始研究与文献\n\nLiu, Y., Tsyvinski, A. & Wu, X. (2022). *Common Risk Factors in Cryptocurrency.* Journal of Finance, 77(2).\n\n## 关联卡片\n\n[加密货币趋势跟踪](crypto-trend-following.md) · [资金费率套息 / 期现基差](funding-rate-basis.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-crypto-trend-following",
+      "title": "加密货币趋势跟踪",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "crypto",
+        "trend",
+        "following"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "比特币和以太坊有趋势时跟上，没有时离场。",
+      "path": "kb/02-strategies/crypto/crypto-trend-following.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 加密货币趋势跟踪\n\n> **比特币和以太坊有趋势时跟上，没有时离场。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每日到每周 | BTC、ETH、主流币 |\n\n## 核心机制\n\n加密货币表现出强烈的时间序列动量：过去的收益能预测近期的收益。一个简单的均线过滤器，按波动率调整仓位，可以抓住大部分上涨，同时避开部分残酷的回撤。\n\n## 经济逻辑\n\n- 加密市场中注意力和资金流效应很强；消息在社交媒体上一波一波地传播。\n\n## 精确规则\n\n1. 只在价格高于 50 日均线时持有该资产。\n2. 每个仓位目标约 40% 年化波动（加密波动是股票的 3–4 倍）。\n3. 加密货币全年 365 天交易，年化用 365 而不是 252。\n\n## 数据需求\n\n- 加密货币日度价格（Yahoo、通过 CCXT 的交易所 API）\n\n## 失效方式与反面证据\n\n- 历史短、市场环境变化大；样本外结果差异很大。\n- 交易所风险：只在你信任的平台上持仓。\n\n## 原始研究与文献\n\nLiu, Y. & Tsyvinski, A. (2021). *Risks and Returns of Cryptocurrency.* Review of Financial Studies, 34(6).\n\n## 关联卡片\n\n[加密因子（规模、动量）](crypto-cross-sectional-factors.md) · [资金费率套息 / 期现基差](funding-rate-basis.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-funding-rate-basis",
+      "title": "资金费率套息 / 期现基差",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "crypto",
+        "funding",
+        "rate",
+        "basis"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "持有现货，做空永续合约，赚取资金费率。",
+      "path": "kb/02-strategies/crypto/funding-rate-basis.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 资金费率套息 / 期现基差\n\n> **持有现货，做空永续合约，赚取资金费率。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 几天到几个月 | BTC、ETH 永续与现货 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n永续合约每隔几小时在多空之间支付「资金费率」，让价格贴近现货。在牛市中，通常是多头付给空头。买入现货并做空等量永续，可以保持市场中性并赚取资金费率。\n\n## 经济逻辑\n\n- 投机者的杠杆多头需求超过空头供给；套利者因弥合这一缺口而获得报酬。\n\n## 精确规则\n\n1. 跟踪各交易所的年化资金费率。\n2. 资金费率明显为正时：做多现货，做空等量永续。\n3. 资金费率转负或基差收窄时退出；保留充足的保证金缓冲。\n\n## 数据需求\n\n- 资金费率历史以及现货/永续价格（交易所 API、CCXT）\n\n## 失效方式与反面证据\n\n- 交易所 / 对手方风险（2022 年 FTX）。\n- 资金费率可能迅速转负。\n- 保证金不足时，空头腿可能在逼空中被强平。\n\n## 原始研究与文献\n\nHe, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetual Futures.* Working paper (arXiv).\n\n## 关联卡片\n\n[加密货币趋势跟踪](crypto-trend-following.md) · [加密因子（规模、动量）](crypto-cross-sectional-factors.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-currency-momentum",
+      "title": "货币动量",
+      "domain": "02-strategies",
+      "subdomain": "currencies",
+      "kind": "strategy",
+      "markets": [
+        "fx"
+      ],
+      "tags": [
+        "currencies",
+        "currency",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "一直在升值的货币往往会继续升值。",
+      "path": "kb/02-strategies/currencies/currency-momentum.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 货币动量\n\n> **一直在升值的货币往往会继续升值。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 货币 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n按近期超额收益（即期变动加利息套息）给货币排序，买入最强的、卖出最弱的。可单独使用，也可与套息一起使用。\n\n## 经济逻辑\n\n- 对宏观消息反应缓慢；央行政策逐步调整。\n\n## 精确规则\n\n1. 信号：过去 1–12 个月的超额收益。\n2. 做多前三分之一，做空后三分之一，每月。\n\n## 数据需求\n\n- 即期汇率和利率\n\n## 失效方式与反面证据\n\n- 历史利润大部分来自流动性较差、成本高的新兴市场货币。\n\n## 原始研究与文献\n\nMenkhoff, L., Sarno, L., Schmeling, M. & Schrimpf, A. (2012). *Currency Momentum Strategies.* Journal of Financial Economics, 106(3).\n\n## 关联卡片\n\n[外汇套息交易](fx-carry.md) · [美元套息](dollar-carry.md) · [货币价值（PPP）](currency-value.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-currency-value",
+      "title": "货币价值（PPP）",
+      "domain": "02-strategies",
+      "subdomain": "currencies",
+      "kind": "strategy",
+      "markets": [
+        "fx"
+      ],
+      "tags": [
+        "currencies",
+        "currency",
+        "value"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "买入相对公允价值便宜的货币，卖出昂贵的货币。",
+      "path": "kb/02-strategies/currencies/currency-value.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 货币价值（PPP）\n\n> **买入相对公允价值便宜的货币，卖出昂贵的货币。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每季度 | 货币 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n购买力平价认为，同一篮子商品长期在各地价格应该相同。远低于 PPP 价值的货币往往在数年内缓慢回升。多空组合买入低估的、卖出高估的。\n\n## 经济逻辑\n\n- 贸易流动和套利会把实际汇率拉回公允价值，但速度很慢。\n\n## 精确规则\n\n1. 价值 = 实际汇率相对其长期（例如 5 年）均值或 PPP 的偏离。\n2. 做多最便宜的三分之一，做空最贵的三分之一，每季度调仓。\n\n## 数据需求\n\n- 即期汇率和通胀（CPI）序列\n\n## 失效方式与反面证据\n\n- 收敛需要数年；你可能是对的，却在很长时间里亏钱。\n\n## 原始研究与文献\n\nMenkhoff, L., Sarno, L., Schmeling, M. & Schrimpf, A. (2017). *Currency Value.* Review of Financial Studies, 30(2).\n\n## 关联卡片\n\n[外汇套息交易](fx-carry.md) · [美元套息](dollar-carry.md) · [货币动量](currency-momentum.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-dollar-carry",
+      "title": "美元套息",
+      "domain": "02-strategies",
+      "subdomain": "currencies",
+      "kind": "strategy",
+      "markets": [
+        "fx"
+      ],
+      "tags": [
+        "currencies",
+        "dollar",
+        "carry"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "根据美国利差决定做多还是做空美元。",
+      "path": "kb/02-strategies/currencies/dollar-carry.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 美元套息\n\n> **根据美国利差决定做多还是做空美元。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每月 | 美元对一篮子货币 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n不在货币之间相互排序，而是看外国平均利率与美国利率的差距。当外国利率平均更高时，做多一篮子货币、做空美元；当美国利率更高时，做多美元。\n\n## 经济逻辑\n\n- 投资者要求补偿，因为持有美元敞口在全球经济周期中有风险。\n\n## 精确规则\n\n1. 一篮子货币相对美元的平均远期贴水。\n2. 为正 → 做多一篮子 / 做空美元；为负 → 做多美元。每月。\n\n## 数据需求\n\n- 一篮子货币的远期利率或利率\n\n## 失效方式与反面证据\n\n- 几十年里独立的切换次数很少，对统计结果要谨慎。\n\n## 原始研究与文献\n\nLustig, H., Roussanov, N. & Verdelhan, A. (2014). *Countercyclical Currency Risk Premia.* Journal of Financial Economics, 111(3).\n\n## 关联卡片\n\n[外汇套息交易](fx-carry.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-fx-carry",
+      "title": "外汇套息交易",
+      "domain": "02-strategies",
+      "subdomain": "currencies",
+      "kind": "strategy",
+      "markets": [
+        "fx"
+      ],
+      "tags": [
+        "currencies",
+        "fx",
+        "carry"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "借入低利率货币，投资高利率货币。",
+      "path": "kb/02-strategies/currencies/fx-carry.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 外汇套息交易\n\n> **借入低利率货币，投资高利率货币。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 货币远期 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n理论上，高利率货币应该贬值到恰好抵消其利差。但平均来看，实际上并没有。套息交易借入日元或瑞郎，投资于高收益货币，赚取利差。\n\n## 经济逻辑\n\n- 对崩盘风险的补偿：当市场恐慌、资金涌回「避险」货币时，套息交易会一次性大亏。\n\n## 精确规则\n\n1. 按利率（或远期贴水）给货币排序。\n2. 做多前 3 名，做空后 3 名，每月调仓。\n\n## 数据需求\n\n- G10 货币的利率或远期点\n- 即期汇率\n\n## 失效方式与反面证据\n\n- 「在压路机前捡硬币」：2008 年抹掉了多年的套息收益。\n- 配合趋势或波动率过滤器来降低崩盘暴露。\n\n## 原始研究与文献\n\nLustig, H., Roussanov, N. & Verdelhan, A. (2011). *Common Risk Factors in Currency Markets.* Review of Financial Studies, 24(11).\n\n## 关联卡片\n\n[美元套息](dollar-carry.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-52-week-high",
+      "title": "52 周新高动量",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "52",
+        "week",
+        "high"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "接近 52 周高点的股票会继续向上漂移。",
+      "path": "kb/02-strategies/equities/52-week-high.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 52 周新高动量\n\n> **接近 52 周高点的股票会继续向上漂移。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n衡量每只股票离过去一年最高价有多近。接近高点的股票往往继续上涨，远低于高点的股票往往继续落后。这个动量变体解释了经典效应的很大一部分。\n\n## 经济逻辑\n\n- 锚定效应：交易者把 52 周高点当作天花板，不敢在其上方买入，所以好消息被缓慢吸收。\n\n## 精确规则\n\n1. 得分 = 今日价格 / 过去 252 天最高价。\n2. 做多前 30%，做空后 30%，每月调仓。\n\n## 数据需求\n\n- 日度价格\n\n## 失效方式与反面证据\n\n- 同样有动量崩盘风险。\n- 要用复权价格（否则拆股会让 52 周高点失去意义）。\n\n## 原始研究与文献\n\nGeorge, T. J. & Hwang, C.-Y. (2004). *The 52-Week High and Momentum Investing.* Journal of Finance, 59(5).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-accrual-anomaly",
+      "title": "应计异象",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "accrual",
+        "anomaly"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "有现金支撑的利润，胜过由会计应计构成的利润。",
+      "path": "kb/02-strategies/equities/accrual-anomaly.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 应计异象\n\n> **有现金支撑的利润，胜过由会计应计构成的利润。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每年 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n利润由现金流加应计项目（非现金的会计调整）组成。利润高度依赖应计的公司，之后利润往往回落，股价跑输；利润有现金支撑的公司表现更好。\n\n## 经济逻辑\n\n- 投资者盯着标题利润数字，没有区分其中的现金部分和应计部分。\n\n## 精确规则\n\n1. 应计 ≈（净利润 − 经营现金流）/ 平均总资产。\n2. 做多应计最低的 10–20%，做空最高的 10–20%，每年在财报发布后调仓。\n\n## 数据需求\n\n- 历史时点的利润表和现金流量表\n\n## 失效方式与反面证据\n\n- 这个效应公开之后已经减弱，且广为人知。\n- 注意行业集中（成长型公司天然应计更高）。\n\n## 原始研究与文献\n\nSloan, R. G. (1996). *Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?* The Accounting Review, 71(3).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-asset-growth",
+      "title": "资产增长效应",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "asset",
+        "growth"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "资产负债表扩张过快的公司，后来往往令人失望。",
+      "path": "kb/02-strategies/equities/asset-growth.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 资产增长效应\n\n> **资产负债表扩张过快的公司，后来往往令人失望。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每年 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n激进扩张总资产的公司（大规模并购、大量资本开支或增发新股），历史上的未来回报低于增长缓慢或收缩的公司。\n\n## 经济逻辑\n\n- 热衷建帝国的管理层过度投资；投资者过度外推过去的增长。\n- 基于投资的资产定价：公司在资本成本（即预期回报）低时投资更多。\n\n## 精确规则\n\n1. 资产增长 = 今年总资产 / 去年 − 1。\n2. 做多增长最低的十分位，做空最高的十分位，每年调仓。\n\n## 数据需求\n\n- 历史时点的年度资产负债表\n\n## 失效方式与反面证据\n\n- 与 Fama–French 五因子模型中的「投资」因子高度重叠，要确认它不只是那个因子。\n\n## 原始研究与文献\n\nCooper, M. J., Gulen, H. & Schill, M. J. (2008). *Asset Growth and the Cross-Section of Stock Returns.* Journal of Finance, 63(4).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-betting-against-beta",
+      "title": "押注低贝塔（BAB）",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "betting",
+        "against",
+        "beta"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "加杠杆做多低贝塔股票，做空高贝塔股票。",
+      "path": "kb/02-strategies/equities/betting-against-beta.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 押注低贝塔（BAB）\n\n> **加杠杆做多低贝塔股票，做空高贝塔股票。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 每月 | 股票，也适用于债券和国家 |\n\n## 核心机制\n\n和低波动类似，但用贝塔（股票随大盘波动的程度）来衡量。低贝塔股票的收益高于 CAPM 预测，高贝塔股票则低于预测。策略做多低贝塔、做空高贝塔，并调整两边规模使组合市场贝塔为零。\n\n## 经济逻辑\n\n- 受杠杆约束的投资者为高贝塔资产付出过高价格，使风险–收益线变平。\n\n## 精确规则\n\n1. 用 1 年日度数据估计每只股票的贝塔（向 1 收缩以降低噪声）。\n2. 做多贝塔最低的三分之一，做空最高的三分之一。\n3. 放大多头、缩小空头，使两边的贝塔都为 1，净贝塔为 0。\n\n## 数据需求\n\n- 股票和市场指数的日度价格\n\n## 失效方式与反面证据\n\n- 多头需要杠杆、空头需要融券，带来借贷成本和追加保证金风险。\n- 贝塔估计噪声大，结果对估计方法很敏感。\n\n## 原始研究与文献\n\nFrazzini, A. & Pedersen, L. H. (2014). *Betting Against Beta.* Journal of Financial Economics, 111(1).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-cross-sectional-momentum",
+      "title": "横截面动量",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "cross",
+        "sectional",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "买入近期赢家，卖出近期输家。",
+      "path": "kb/02-strategies/equities/cross-sectional-momentum.md",
+      "lines": 62,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 横截面动量\n\n> **买入近期赢家，卖出近期输家。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月调仓 | 股票、行业、国家 |\n\n## 核心机制\n\n把一组股票按过去一年的涨幅排序，但忽略最近一个月。持有排名靠前的一组，做空排名靠后的一组，每月重复。历史上，赢家往往会在接下来几个月继续赢。\n\n## 经济逻辑\n\n- 投资者对缓慢释放的好消息或坏消息反应不足，所以价格是慢慢漂移而不是一步到位。\n- 羊群效应和追涨会在反转之前把漂移推得更远。\n- 跳过最近一个月，是因为极短期的走势往往会反转（见短期反转）。\n\n## 精确规则\n\n1. 选股范围：流动性好的股票（或行业/国家 ETF）。\n2. 信号：从 12 个月前到 1 个月前的收益率（经典的「12-1」）。\n3. 做多前 20%，做空后 20%，等权，每月调仓。\n4. 纯多头版本：只持有前 20%。\n\n## 数据需求\n\n- 日度或月度复权价格\n- 历史时点的指数成分股名单（避免幸存者偏差）\n\n## 失效方式与反面证据\n\n- **动量崩盘**：市场剧烈反弹之后（2009 年是著名案例），被做空的超跌股可能暴涨。\n- 换手率高，交易成本会吃掉很大一部分毛收益。\n- 小盘、流动性差的股票在纸面上很好看，实际很难交易。\n\n## 原始研究与文献\n\nJegadeesh, N. & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.* Journal of Finance, 48(1).\n\n## 关联卡片\n\n[短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-earnings-announcement-premium",
+      "title": "财报公告溢价",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "earnings",
+        "announcement",
+        "premium"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "股票在公布财报的那几周里，收益异常地高。",
+      "path": "kb/02-strategies/equities/earnings-announcement-premium.md",
+      "lines": 59,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 财报公告溢价\n\n> **股票在公布财报的那几周里，收益异常地高。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 事件驱动，约 1 周 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n无论消息好坏，股票在预定财报公告前后的窗口里平均收益更高。你可以只在公告日附近持有股票来收割这一溢价。\n\n## 经济逻辑\n\n- 公告集中了无法分散的风险，投资者要求持有期间获得溢价。\n- 公告前注意力激增，吸引了买家。\n\n## 精确规则\n\n1. 使用预期公告日期日历。\n2. 在预期日期前几天买入，之后几天卖出。\n3. 把资金分配给所有正处于窗口期的股票。\n\n## 数据需求\n\n- 预期（而非实际）的财报日期\n- 日度价格\n\n## 失效方式与反面证据\n\n- 使用事先无法知道的实际公告日期，就是未来函数。\n- 每年交易很多次，成本会累积。\n\n## 原始研究与文献\n\nBarber, B. M., De George, E. T., Lehavy, R. & Trueman, B. (2013). *The Earnings Announcement Premium Around the Globe.* Journal of Financial Economics, 108(1).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-industry-momentum",
+      "title": "行业 / 板块动量",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "industry",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "轮动到正在领涨的板块。",
+      "path": "kb/02-strategies/equities/industry-momentum.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 行业 / 板块动量\n\n> **轮动到正在领涨的板块。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 行业 ETF |\n\n## 核心机制\n\n不选个股，而是按近期表现给整个行业或行业 ETF 排序，持有领先者。简单、用 ETF 运行成本低，而且解释了个股动量的很大一部分。\n\n## 经济逻辑\n\n- 行业消息通过供应链和分析师覆盖慢慢扩散。\n\n## 精确规则\n\n1. 范围：约 10–15 只行业 ETF。\n2. 按 6 或 12 个月收益排序；等权持有前 3 名，每月调仓。\n3. 可选：当连领先者的动量也为负时，转入现金/债券。\n\n## 数据需求\n\n- ETF 价格（Yahoo 免费）\n\n## 失效方式与反面证据\n\n- 资产少 → 相对指数的跟踪误差大；结果取决于具体的行业列表。\n\n## 原始研究与文献\n\nMoskowitz, T. J. & Grinblatt, M. (1999). *Do Industries Explain Momentum?* Journal of Finance, 54(4).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-low-volatility",
+      "title": "低波动异象",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "low",
+        "volatility"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "平淡安静的股票，收益和疯狂的股票差不多，风险却更低。",
+      "path": "kb/02-strategies/equities/low-volatility.md",
+      "lines": 59,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 低波动异象\n\n> **平淡安静的股票，收益和疯狂的股票差不多，风险却更低。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 股票 |\n\n## 核心机制\n\n教科书说风险越高回报越高。但实际上，最平稳的股票赚得和最波动的股票差不多甚至更多，所以单位风险的回报要高得多。\n\n## 经济逻辑\n\n- 很多投资者不能加杠杆，只好买高波动股票来追求上涨空间，把它们的价格推高。\n- 以指数为基准的基金经理偏爱刺激的股票。\n- 人们喜欢彩票式的收益。\n\n## 精确规则\n\n1. 每月计算每只股票过去一年的波动率。\n2. 持有波动最低的 30%，等权（或按波动率倒数加权）。\n3. 比较夏普比率和回撤，而不只是原始收益。\n\n## 数据需求\n\n- 大范围股票的日度价格\n\n## 失效方式与反面证据\n\n- 组合会集中到少数行业（公用事业、必需消费），变成隐藏的利率押注。\n- 在由高弹性股票领涨的急速牛市中会明显落后。\n\n## 原始研究与文献\n\nAng, A., Hodrick, R., Xing, Y. & Zhang, X. (2006). *The Cross-Section of Volatility and Expected Returns.* Journal of Finance, 61(1). See also Baker, Bradley & Wurgler (2011), Financial Analysts Journal.\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-overnight-vs-intraday",
+      "title": "隔夜收益与日内收益",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "overnight",
+        "vs",
+        "intraday"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "股票收益到底来自一天中的哪个时段？",
+      "path": "kb/02-strategies/equities/overnight-vs-intraday.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 隔夜收益与日内收益\n\n> **股票收益到底来自一天中的哪个时段？**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每日 | 指数、股票 |\n\n## 核心机制\n\n把每天的收益拆成隔夜部分（收盘 → 次日开盘）和交易时段部分（开盘 → 收盘）。在很多市场中，隔夜部分贡献了长期收益的大部分。这更像是一个研究视角，而不是现成的策略。\n\n## 经济逻辑\n\n- 不同类型的投资者主导不同时段（例如机构在收盘附近交易、散户在开盘附近），形成「拔河」。\n- 在无法交易的夜间持有风险，可能需要溢价。\n\n## 精确规则\n\n1. 计算隔夜 = 今日开盘 / 昨日收盘 − 1，日内 = 今日收盘 / 今日开盘 − 1。\n2. 比较两部分的累计收益、夏普和回撤。\n3. 如果要交易，计入每天两次价差，并用你实际会用的品种测试。\n\n## 数据需求\n\n- 日度开盘价和收盘价\n\n## 失效方式与反面证据\n\n- 成本：每天交易两次会摧毁大多数散户的实现。\n- 免费数据源的复权价格可能在分红前后扭曲开盘价。\n\n## 原始研究与文献\n\nLou, D., Polk, C. & Skouras, S. (2019). *A Tug of War: Overnight Versus Intraday Expected Returns.* Journal of Financial Economics, 134(1).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-pairs-trading",
+      "title": "配对交易",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "pairs",
+        "trading"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "两兄弟走散时，押注它们会重新走到一起。",
+      "path": "kb/02-strategies/equities/pairs-trading.md",
+      "lines": 60,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 配对交易\n\n> **两兄弟走散时，押注它们会重新走到一起。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 几天到几周 | 股票、ETF、加密货币 |\n\n## 核心机制\n\n找到两个通常同涨同跌的资产（可口可乐和百事、两家金矿公司、同一公司的两类股份）。跟踪它们之间的价差。当价差异常大时，做空贵的、买入便宜的；价差恢复正常时平仓。\n\n## 经济逻辑\n\n- 临时资金流把其中一个推离公允价值；押注收敛的套利者因提供流动性而获得回报。\n\n## 精确规则\n\n1. 先按经济逻辑选对，其次才是统计。\n2. 在滚动窗口上用 log(A) 对 log(B) 回归，估计对冲比率 β。\n3. 价差 = log(A) − β·log(B)；计算其 z 分数。\n4. |z| > 2 时入场，|z| < 0.5 时出场；如果关系破裂，加止损。\n\n## 数据需求\n\n- 两条腿的日度价格\n- 空头一方的融券可得性\n\n## 失效方式与反面证据\n\n- 配对可能永久失效（并购、商业模式改变）。一定要设止损。\n- 测试成千上万对然后只留下最好的，纯粹是数据挖掘。\n- 自 1990 年代以来，原始优势已经缩小。\n\n## 原始研究与文献\n\nGatev, E., Goetzmann, W. N. & Rouwenhorst, K. G. (2006). *Pairs Trading: Performance of a Relative-Value Arbitrage Rule.* Review of Financial Studies, 19(3).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-pca-statistical-arbitrage",
+      "title": "PCA 统计套利",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "pca",
+        "statistical",
+        "arbitrage"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "对冲掉市场的隐藏因子，交易剩下的部分。",
+      "path": "kb/02-strategies/equities/pca-statistical-arbitrage.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# PCA 统计套利\n\n> **对冲掉市场的隐藏因子，交易剩下的部分。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 几天 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n一次对数百只股票做配对交易。用主成分分析（PCA）找出驱动市场大部分波动的少数隐藏因子。每只股票的收益减去其因子暴露就是残差。把每个残差建模为均值回归，在偏离时交易。\n\n## 经济逻辑\n\n- 与配对交易同样的提供流动性逻辑，但分散在许多赌注上。\n\n## 精确规则\n\n1. 在滚动 1 年的日收益相关矩阵上做 PCA；保留约 15 个因子。\n2. 在约 60 天上把每只股票对因子回归，得到累计残差。\n3. 对残差拟合 AR(1)/Ornstein–Uhlenbeck 模型，计算 s 分数。\n4. s > 1.25 时做空残差，s < −1.25 时买入，接近 0 时平仓。\n\n## 数据需求\n\n- 几百只流动性好的股票的日收益\n\n## 失效方式与反面证据\n\n- 执行和成本决定一切；这是专业级策略。\n- 危机中因子结构会变化（2007 年「量化地震」）。\n\n## 原始研究与文献\n\nAvellaneda, M. & Lee, J.-H. (2010). *Statistical Arbitrage in the U.S. Equities Market.* Quantitative Finance, 10(7).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-piotroski-f-score",
+      "title": "Piotroski F 分数",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "piotroski",
+        "score"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "用 9 分会计检查清单，把真正的便宜股和价值陷阱分开。",
+      "path": "kb/02-strategies/equities/piotroski-f-score.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# Piotroski F 分数\n\n> **用 9 分会计检查清单，把真正的便宜股和价值陷阱分开。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每年 | 股票（价值股范围） | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n取账面市值比最便宜的股票，再用简单的是/否会计测试给每只打 0 到 9 分：是否盈利、现金流是否为正、杠杆是否下降、利润率是否改善？买入高分股，回避（或做空）低分股。\n\n## 经济逻辑\n\n- 很多便宜股便宜是有原因的；简单的财务健康检查能剔除正在走下坡路的公司。\n- 投资者很少关注小而便宜、不受欢迎的公司，信息被定价得很慢。\n\n## 精确规则\n\n1. 选股范围：账面市值比前 20%。\n2. 每项得 1 分：ROA 为正、经营现金流为正、ROA 同比上升、现金流 > 净利润、杠杆下降、流动比率上升、没有增发、毛利率上升、资产周转率上升。\n3. 做多 F 分数 8–9；做空（或回避）0–1。\n\n## 数据需求\n\n- 带申报日期的年度基本面数据\n\n## 失效方式与反面证据\n\n- 在成本最高的小盘、低流动性股票中效果最好。\n- 任一时点得 8–9 分的股票很少，组合很集中。\n\n## 原始研究与文献\n\nPiotroski, J. D. (2000). *Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers.* Journal of Accounting Research, 38.\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-post-earnings-drift",
+      "title": "财报公布后漂移（PEAD）",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "post",
+        "earnings",
+        "drift"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "财报大幅超预期之后，价格会朝同一方向持续漂移数周。",
+      "path": "kb/02-strategies/equities/post-earnings-drift.md",
+      "lines": 59,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 财报公布后漂移（PEAD）\n\n> **财报大幅超预期之后，价格会朝同一方向持续漂移数周。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 几天到约 2 个月 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n当公司业绩远超（或远低于）预期时，股价当天会跳动，但跳得不够。价格会在之后数周继续朝意外方向漂移。买入大幅正向意外，做空大幅负向意外。\n\n## 经济逻辑\n\n- 投资者对财报消息反应不足，尤其是关注度低的股票。\n- 注意力有限：财报扎堆的日子里，每条消息得到的审视更少。\n\n## 精确规则\n\n1. 意外 =（实际 EPS − 预期 EPS）/ 价格，或公告日的超额收益。\n2. 公告后一天入场；做多意外最大的十分位，做空最小的十分位。\n3. 持有约 60 个交易日。\n\n## 数据需求\n\n- 财报日期和一致预期（或公告日收益）\n- 日度价格\n\n## 失效方式与反面证据\n\n- 如今大盘股中的漂移远弱于 1980 年代的数据。\n- 要确认公告时间（盘前还是盘后）。\n\n## 原始研究与文献\n\nBernard, V. L. & Thomas, J. K. (1989). *Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?* Journal of Accounting Research, 27.\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-quality-profitability",
+      "title": "质量 / 毛利率",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "quality",
+        "profitability"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "盈利强、稳定、财务稳健的公司表现更好。",
+      "path": "kb/02-strategies/equities/quality-profitability.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 质量 / 毛利率\n\n> **盈利强、稳定、财务稳健的公司表现更好。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每季度到每年 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n能把资产转化为大量毛利的公司，即使看起来很贵，回报也更高。把质量和价值结合（便宜又优秀），是股票投资中最稳健的组合之一。\n\n## 经济逻辑\n\n- 市场低估了高盈利能力的持续性。\n- 质量具有对冲作用：崩盘时往往更抗跌（「逃向质量」）。\n\n## 精确规则\n\n1. 毛利率 =（收入 − 销售成本）/ 总资产。\n2. 每年排序，做多前 30%，做空后 30%，或把这个排名与价值排名结合。\n3. 更广义的「质量」评分还包括盈利稳定性、低杠杆和分红。\n\n## 数据需求\n\n- 历史时点的基本面数据\n\n## 失效方式与反面证据\n\n- 质量有几十种定义，小心别挑了样本内表现最好的那一个。\n- 在因子基金中已经很拥挤。\n\n## 原始研究与文献\n\nNovy-Marx, R. (2013). *The Other Side of Value: The Gross Profitability Premium.* Journal of Financial Economics, 108(1). See also Asness, Frazzini & Pedersen, *Quality Minus Junk* (Review of Accounting Studies, 2019).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-residual-momentum",
+      "title": "残差动量",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "residual",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "剔除市场和因子噪声后的动量，崩盘更少。",
+      "path": "kb/02-strategies/equities/residual-momentum.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 残差动量\n\n> **剔除市场和因子噪声后的动量，崩盘更少。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 每月 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n经典动量有一部分是在押注恰好表现好的因子。残差动量先把每只股票的收益对共同因子（市场、规模、价值）做回归，再按剩下的个股特有部分排序。它保留了漂移，去掉了大部分崩盘风险。\n\n## 经济逻辑\n\n- 投资者反应不足的是个股特有消息；因子波动在这里大多是噪声。\n\n## 精确规则\n\n1. 对每只股票，用 36 个月收益对因子收益做回归。\n2. 取最近 12 个月（跳过最近一个月）的残差，用残差之和除以其波动率。\n3. 做多前十分位，做空后十分位，每月调仓。\n\n## 数据需求\n\n- 股票月度收益\n- 因子收益（Ken French 数据库免费）\n\n## 失效方式与反面证据\n\n- 环节越多越容易过拟合；在测试前先固定参数。\n\n## 原始研究与文献\n\nBlitz, D., Huij, J. & Martens, M. (2011). *Residual Momentum.* Journal of Empirical Finance, 18(3).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-short-interest",
+      "title": "空头头寸信号",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "short",
+        "interest"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "被大量做空的股票往往跑输；很少被做空的表现不错。",
+      "path": "kb/02-strategies/equities/short-interest.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 空头头寸信号\n\n> **被大量做空的股票往往跑输；很少被做空的表现不错。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每两周到每月 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n卖空者往往是信息灵通的专业人士。空头头寸很高（相对股本或成交量）的股票历史上往往跑输，几乎没人做空的股票往往略好。\n\n## 经济逻辑\n\n- 做空成本高、风险大，人们只在有强烈信心或信息时才做空。\n\n## 精确规则\n\n1. 空头比率 = 卖空股数 / 流通股数（或回补天数）。\n2. 做多最低十分位，做空最高十分位，在新数据公布时调仓。\n\n## 数据需求\n\n- 空头头寸报告（有延迟发布：要用发布日期！）\n\n## 失效方式与反面证据\n\n- 做空被做空最多的股票会招来逼空（2021 年的迷因股）。\n- 拥挤空头的融券费用可能极高。\n\n## 原始研究与文献\n\nBoehmer, E., Huszár, Z. R. & Jordan, B. D. (2010). *The Good News in Short Interest.* Journal of Financial Economics, 96(1).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-short-term-reversal",
+      "title": "短期反转",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "short",
+        "term",
+        "reversal"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "上周的输家会反弹，上周的赢家会回吐。",
+      "path": "kb/02-strategies/equities/short-term-reversal.md",
+      "lines": 59,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 短期反转\n\n> **上周的输家会反弹，上周的赢家会回吐。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每周 | 大盘流动性好的股票 |\n\n## 核心机制\n\n在极短的周期（一周到一个月）里，效应会反过来：跌得最多的股票往往小幅回升，涨得最多的往往回落。策略买入输家、做空赢家，押注这种回弹。\n\n## 经济逻辑\n\n- 大幅波动的一部分只是大额买卖带来的临时价格压力，而不是新信息。\n- 吸收这些订单流的做市商要求提供流动性的回报，这就是那份回报。\n\n## 精确规则\n\n1. 每周按过去 5 天收益率给股票排序。\n2. 做多后 20%，做空前 20%，等权。\n3. 持有一周；如果可以，剔除有财报或重大新闻的股票（新闻驱动的走势反转更少）。\n\n## 数据需求\n\n- 日度价格\n- 最好有买卖价差数据，因为成本决定它能否赚钱\n\n## 失效方式与反面证据\n\n- 毛收益很小而换手巨大，现实成本下可能完全消失。脚本里可以对比 `--cost-bps 0` 和 `30`。\n- 在高波动的下跌中，输家会继续下跌，策略会吃亏。\n\n## 原始研究与文献\n\nJegadeesh, N. (1990). *Evidence of Predictable Behavior of Security Returns.* Journal of Finance, 45(3). Also Lehmann, B. (1990), Quarterly Journal of Economics.\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-size-small-caps",
+      "title": "规模（小盘股溢价）",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "size",
+        "small",
+        "caps"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "小公司历史上赚得更多，但有前提条件。",
+      "path": "kb/02-strategies/equities/size-small-caps.md",
+      "lines": 59,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 规模（小盘股溢价）\n\n> **小公司历史上赚得更多，但有前提条件。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每年 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n按市值给股票排序。历史上最小的公司平均回报高于最大的公司。这个溢价在早期数据中真实存在，但近几十年变弱且不稳定，是研究效应如何衰退的绝佳案例。\n\n## 经济逻辑\n\n- 小公司风险更高、流动性更差，投资者要求补偿。\n- 关注它们的分析师更少，错误定价可能持续更久。\n\n## 精确规则\n\n1. 每年按市值排序一次。\n2. 持有最小的 20–30%（排除根本无法交易的微盘股）。\n3. 结合质量筛选：「又小又差」的股票里，溢价基本不存在。\n\n## 数据需求\n\n- 历史市值\n- 流动性 / 成交量数据\n\n## 失效方式与反面证据\n\n- 历史溢价大部分集中在极小、流动性差的股票和一月份。\n- 没有质量筛选，你会买进大量不赚钱的公司。\n\n## 原始研究与文献\n\nBanz, R. W. (1981). *The Relationship Between Return and Market Value of Common Stocks.* Journal of Financial Economics, 9(1).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-turn-of-the-month",
+      "title": "月末效应",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "turn",
+        "of",
+        "the",
+        "month"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "股市的大部分收益集中在月末前后。",
+      "path": "kb/02-strategies/equities/turn-of-the-month.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 月末效应\n\n> **股市的大部分收益集中在月末前后。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月约 5 天 | 股票指数 |\n\n## 核心机制\n\n只在每月最后一个交易日到下月前几个交易日持有指数，其余时间持有现金。历史上，总收益中惊人的一部分出现在这个短窗口里。\n\n## 经济逻辑\n\n- 工资和养老金资金在月末流入，基金经理在报告前做账面美化。\n\n## 精确规则\n\n1. 在月末前两天收盘买入（以拿到最后一天的收益）。\n2. 在新月份第 3 个交易日收盘卖出。\n3. 其余时间持有现金或短期国债。\n\n## 数据需求\n\n- 日度指数价格\n\n## 失效方式与反面证据\n\n- 日历效应很容易被数据挖掘出来。先问为什么，再相信它。\n- 只有约 25% 的时间在场，即使每个持仓日收益更好，总收益仍可能落后于买入持有。\n\n## 原始研究与文献\n\nAriel, R. A. (1987). *A Monthly Effect in Stock Returns.* Journal of Financial Economics, 18(1). Also Lakonishok & Smidt (1988), Review of Financial Studies.\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-value-book-to-market",
+      "title": "价值（账面市值比）",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "value",
+        "book",
+        "to",
+        "market"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "长期来看，便宜的股票历史上跑赢昂贵的股票。",
+      "path": "kb/02-strategies/equities/value-book-to-market.md",
+      "lines": 60,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 价值（账面市值比）\n\n> **长期来看，便宜的股票历史上跑赢昂贵的股票。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月到每年 | 股票 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n比较每家公司的会计净资产（账面价值）和市场价格。相对账面价值便宜的是「价值股」，昂贵的是「成长股」。价值投资持有便宜的一端，多空版本还会做空昂贵的一端。\n\n## 经济逻辑\n\n- 风险解释：便宜的公司往往陷入困境、风险更高，投资者要求更高回报。\n- 行为解释：投资者把便宜公司的坏消息和热门公司的好消息过度外推。\n\n## 精确规则\n\n1. 计算账面市值比 = 账面权益 / 市值，只用当时可得的数据（会计数据滞后约 6 个月）。\n2. 每年（或每月）排序，做多前 30%，做空后 30%。\n3. 现代版本会组合多个比率：市盈率倒数、现金流/价格、销售额/价格。\n\n## 数据需求\n\n- 带发布日期的基本面数据（历史时点）\n- 价格和流通股数\n\n## 失效方式与反面证据\n\n- 价值可能跑输长达十年（大约 2007–2020 年就很艰难）。\n- 使用重述过的或尚未公布的会计数据会造成未来函数。\n- 账面价值忽略了软件、品牌等无形资产，因此有人认为这个信号已经变弱。\n\n## 原始研究与文献\n\nFama, E. F. & French, K. R. (1992). *The Cross-Section of Expected Stock Returns.* Journal of Finance, 47(2).\n\n## 关联卡片\n\n[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-market-making",
+      "title": "做市（Avellaneda–Stoikov）",
+      "domain": "02-strategies",
+      "subdomain": "market-microstructure",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities"
+      ],
+      "tags": [
+        "market-microstructure",
+        "market",
+        "making"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "双边报价，赚取价差，管理库存。",
+      "path": "kb/02-strategies/market-microstructure/market-making.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 做市（Avellaneda–Stoikov）\n\n> **双边报价，赚取价差，管理库存。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 几秒到几分钟 | 任何有订单簿的市场 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n做市商持续挂出买价和卖价，双边成交时赚取价差。危险在于价格变动前手里积压了大量库存。Avellaneda–Stoikov 模型会让报价远离你库存过多的一侧，并在波动上升时拉宽价差。\n\n## 经济逻辑\n\n- 做市商因向急于成交的交易者提供即时性而获得报酬。\n\n## 精确规则\n\n1. 保留价格 = 中间价 − q·γ·σ²·(T−t)，其中 q = 库存，γ = 风险厌恶。\n2. 最优总价差 = γσ²(T−t) + (2/γ)·ln(1 + γ/k)，k 描述订单到达强度。\n3. 围绕保留价格报价；限制库存；在快速行情中撤单。\n\n## 数据需求\n\n- Level-2 订单簿和成交数据\n- 实盘需要低延迟连接\n\n## 失效方式与反面证据\n\n- 逆向选择：知情交易者会吃掉你的报价。\n- 实践中延迟和手续费决定一切。\n\n## 原始研究与文献\n\nAvellaneda, M. & Stoikov, S. (2008). *High-Frequency Trading in a Limit Order Book.* Quantitative Finance, 8(3).\n\n## 关联卡片\n\n[订单流 / 订单簿失衡](order-book-imbalance.md) · [最优执行（VWAP / 执行落差）](optimal-execution.md) · [预测市场错误定价](prediction-market-mispricing.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-optimal-execution",
+      "title": "最优执行（VWAP / 执行落差）",
+      "domain": "02-strategies",
+      "subdomain": "market-microstructure",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities"
+      ],
+      "tags": [
+        "market-microstructure",
+        "optimal",
+        "execution"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "如何买入大额仓位而不把价格推向对自己不利的方向。",
+      "path": "kb/02-strategies/market-microstructure/optimal-execution.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 最优执行（VWAP / 执行落差）\n\n> **如何买入大额仓位而不把价格推向对自己不利的方向。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 几分钟到几天 | 任意 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n每个策略最终都要交易。把大单拆分到一段时间内可以降低市场冲击，但会暴露在价格漂移中。执行算法在二者之间平衡，例如按成交量节奏交易（VWAP），或最小化决策价格与成交价格之间的差距（执行落差）。\n\n## 经济逻辑\n\n- 冲击大致随交易量相对日成交量的平方根增长，所以在一定程度内耐心是有回报的。\n\n## 精确规则\n\n1. 用平方根法则估计冲击：成本 ≈ σ·√(Q/V)。\n2. VWAP：按典型日内成交量曲线的比例拆单。\n3. 用到达价格衡量每笔成交，并记录日志。\n\n## 数据需求\n\n- 日内成交量分布、你自己的成交记录\n\n## 失效方式与反面证据\n\n- 假设以收盘价、零冲击成交的大资金回测是幻想。\n\n## 原始研究与文献\n\nAlmgren, R. & Chriss, N. (2001). *Optimal Execution of Portfolio Transactions.* Journal of Risk, 3(2).\n\n## 关联卡片\n\n[做市（Avellaneda–Stoikov）](market-making.md) · [订单流 / 订单簿失衡](order-book-imbalance.md) · [预测市场错误定价](prediction-market-mispricing.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-order-book-imbalance",
+      "title": "订单流 / 订单簿失衡",
+      "domain": "02-strategies",
+      "subdomain": "market-microstructure",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities"
+      ],
+      "tags": [
+        "market-microstructure",
+        "order",
+        "book",
+        "imbalance"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "盘口买方压力更大，往往预示价格上涨。",
+      "path": "kb/02-strategies/market-microstructure/order-book-imbalance.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 订单流 / 订单簿失衡\n\n> **盘口买方压力更大，往往预示价格上涨。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 几秒 | 期货、股票、加密货币 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n比较最优买价和最优卖价上挂着多少量，以及它每时每刻的变化。短期价格变动与这种订单流失衡密切相关。它是许多高频和执行模型的核心输入。\n\n## 经济逻辑\n\n- 一侧的排队量被消耗，意味着该侧的价位即将被吃掉。\n\n## 精确规则\n\n1. 失衡 =（买量 − 卖量）/（买量 + 卖量），或由排队变化计算的订单流失衡。\n2. 用它来调整报价、择时执行，或（在极低延迟下）主动吃单。\n\n## 数据需求\n\n- 逐笔订单簿数据（加密交易所通过 websocket 免费提供）\n\n## 失效方式与反面证据\n\n- 信号在毫秒内衰减；对大多数人来说，它是执行工具，而不是独立策略。\n\n## 原始研究与文献\n\nCont, R., Kukanov, A. & Stoikov, S. (2014). *The Price Impact of Order Book Events.* Journal of Financial Econometrics, 12(1).\n\n## 关联卡片\n\n[做市（Avellaneda–Stoikov）](market-making.md) · [最优执行（VWAP / 执行落差）](optimal-execution.md) · [预测市场错误定价](prediction-market-mispricing.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-prediction-market-mispricing",
+      "title": "预测市场错误定价",
+      "domain": "02-strategies",
+      "subdomain": "market-microstructure",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities"
+      ],
+      "tags": [
+        "market-microstructure",
+        "prediction",
+        "market",
+        "mispricing"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "价格就是概率：当你的概率更准时交易。",
+      "path": "kb/02-strategies/market-microstructure/prediction-market-mispricing.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 预测市场错误定价\n\n> **价格就是概率：当你的概率更准时交易。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 事件驱动 | Polymarket、Kalshi | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n在预测市场中，一份「事件发生则支付 1 美元」的合约，价格就是群体隐含的概率。如果你经过校准的估计与之差距足以覆盖手续费和价差，就有正期望值。同一事件在不同平台的价差是另一种更纯粹的套利。\n\n## 经济逻辑\n\n- 有散户参与的市场存在偏差（热门–冷门偏差、对新数据更新缓慢）。\n\n## 精确规则\n\n1. 在看市场价格之前，先写下你的概率。\n2. 优势 = 你的 p − 市场价格；只有当优势 > 手续费 + 价差 + 安全边际时才交易。\n3. 用分数凯利确定仓位；跟踪你所有历史预测的校准度。\n\n## 数据需求\n\n- 通过官方 API 获取的市场价格\n- 用于你自己估计的基准率、民调、模型\n\n## 失效方式与反面证据\n\n- 过度自信就是陷阱；诚实地衡量你的校准度。\n- 各平台的结算和规则不同，务必阅读。\n\n## 原始研究与文献\n\nWolfers, J. & Zitzewitz, E. (2004). *Prediction Markets.* Journal of Economic Perspectives, 18(2).\n\n## 关联卡片\n\n[做市（Avellaneda–Stoikov）](market-making.md) · [订单流 / 订单簿失衡](order-book-imbalance.md) · [最优执行（VWAP / 执行落差）](optimal-execution.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-dual-momentum",
+      "title": "双动量",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "dual",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "在美股和全球股票中选更强的，而且它必须跑赢现金。",
+      "path": "kb/02-strategies/multi-asset/dual-momentum.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 双动量\n\n> **在美股和全球股票中选更强的，而且它必须跑赢现金。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | ETF |\n\n## 核心机制\n\n相对动量在两个股票市场中选更好的那个。绝对动量再问：这个赢家是否跑赢短期国债？如果没有，就持有债券。每月一个决定，三种可能的持仓。\n\n## 经济逻辑\n\n- 结合了横截面动量和时间序列动量：跟随领先者，同时避开漫长熊市。\n\n## 精确规则\n\n1. 比较美股（SPY）和海外股票（EFA）的 12 个月收益。\n2. 如果赢家的 12 个月收益 > 短期国债收益 → 持有赢家；否则持有综合债券。\n3. 每月调仓。\n\n## 数据需求\n\n- SPY、EFA、AGG、BIL 的 ETF 价格\n\n## 失效方式与反面证据\n\n- 只有三个资产，结果高度依赖少数几次切换。对任何回测都要保持谦逊。\n\n## 原始研究与文献\n\nAntonacci, G. (2014). *Dual Momentum Investing: An Innovative Strategy for Higher Returns with Lower Risk.* McGraw-Hill.\n\n## 关联卡片\n\n[时间序列动量（趋势跟踪）](time-series-momentum.md) · [趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [波动率管理组合](volatility-targeting.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-halloween-sell-in-may",
+      "title": "万圣节效应（「五月卖出」）",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "halloween",
+        "sell",
+        "in",
+        "may"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "股票的大部分收益出现在 11 月到 4 月。",
+      "path": "kb/02-strategies/multi-asset/halloween-sell-in-may.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 万圣节效应（「五月卖出」）\n\n> **股票的大部分收益出现在 11 月到 4 月。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每年两次 | 股票指数 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n11 月到 4 月持有股票，5 月到 10 月换成现金或债券。这个效应在许多国家的长期历史中出现过，是季节性异象的经典例子，也是检验你怀疑精神的好题目。\n\n## 经济逻辑\n\n- 解释有争议：夏季度假、季节性情绪，或者纯属偶然。把它当作一个假设。\n\n## 精确规则\n\n1. 11 月 1 日 → 4 月 30 日持有股票；5 月 1 日 → 10 月 31 日持有现金/债券。\n\n## 数据需求\n\n- 指数月度收益\n\n## 失效方式与反面证据\n\n- 一年只交易两次，独立数据点极少，统计置信度很弱。\n- 在最近的一些年份里表现很差。\n\n## 原始研究与文献\n\nBouman, S. & Jacobsen, B. (2002). *The Halloween Indicator, 'Sell in May and Go Away': Another Puzzle.* American Economic Review, 92(5).\n\n## 关联卡片\n\n[时间序列动量（趋势跟踪）](time-series-momentum.md) · [趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [波动率管理组合](volatility-targeting.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-r-breaker",
+      "title": "R-Breaker 日内突破与反转策略",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "futures",
+        "crypto-perp",
+        "equities"
+      ],
+      "tags": [
+        "r-breaker",
+        "intraday",
+        "breakout",
+        "reversal",
+        "pivot",
+        "multi-asset"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "基于前一周期高低收计算 6 条关键价格线，将趋势突破（空仓入场）与两步确认反转（持仓遇极端区回落）结合的经典日内策略，但高换手极度依赖低手续费执行。",
+      "path": "kb/02-strategies/multi-asset/r-breaker.md",
+      "lines": 71,
+      "headings": [
+        "1. 六条关键价格线公式",
+        "2. 精确交易规则",
+        "3. 24/7 加密市场适配",
+        "4. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# R-Breaker 日内突破与反转策略\n\n> **核心判断**：R-Breaker 是期货与加密市场最经典的混合型日内系统之一；其精髓在于“先触观察线、再穿反转线”的两步防假反转确认，但实盘生死高度取决于手续费与滑点控制。\n\n---\n\n## 1. 六条关键价格线公式\n\n基于上一周期的最高价 $H$、最低价 $L$、收盘价 $C$：\n\n```text\nPivot          = (H + L + C) / 3\n突破买入 (BBuy) = H + 2 × (Pivot - L)\n观察卖出 (SSet) = Pivot + (H - L)\n反转卖出 (SEnt) = 2 × Pivot - L\n反转买入 (BEnt) = 2 × Pivot - H\n观察买入 (BSet) = Pivot - (H - L)\n突破卖出 (BSell)= L - 2 × (H - Pivot)\n```\n\n六条线严格从高到低排列：`BBuy > SSet > SEnt > BEnt > BSet > BSell`，将日内价格划为 7 个功能区间。\n\n---\n\n## 2. 精确交易规则\n\n1. **趋势突破（空仓时）**：\n   - 价格上破 `BBuy` → 开多；\n   - 价格下破 `BSell` → 开空。\n2. **两步确认反转（持仓时）**：\n   - 持多期间，若当日最高价先触及 `SSet`（确认进入超买极端区），随后回落跌破 `SEnt` → 平多（可选反手做空）；\n   - 持空期间，若当日最低价先触及 `BSet`（确认进入超卖极端区），随后反弹突破 `BEnt` → 平空（可选反手做多）。\n\n---\n\n## 3. 24/7 加密市场适配\n\n传统期货有明确“昨日收盘”，而加密货币 24/7 连续交易，有两种常见分割口径：\n- **UTC 00:00 日线分割**：规则清晰、线位全天稳定，但分割点带有一定任意性；\n- **滚动窗口（如过去 96 根 15m K 线）**：更贴近当前波动状态，但 6 条价格线随每根 K 线动态漂移，需平衡适应性与信号抖动。\n\n---\n\n## 4. 失效方式与反面证据\n\n- **高换手摩擦吞噬**：日内频繁突破与反转在普通 Taker 费率下，手续费可吃掉超过 60%–70% 的毛利润；必须配合低费率交易对与受控限价执行，详见 [交易所费率优化与交易对选择](../../04-execution-microstructure/cex-fees-and-symbol-selection.md)。\n- **宽幅无趋势震荡市**：连续假突破打穿 `BBuy`/`BSell` 后迅速折返，造成反复止损磨损。\n\n---\n\n## 关联卡片\n\n- [交易所费率优化与交易对选择](../../04-execution-microstructure/cex-fees-and-symbol-selection.md)\n- [Maker-First 被动限价执行与逆向选择](../../04-execution-microstructure/maker-first-and-adverse-selection.md)\n- [加密货币趋势跟踪](../crypto/crypto-trend-following.md)"
+    },
+    {
+      "id": "strat-risk-parity",
+      "title": "风险平价",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "risk",
+        "parity"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "在资产类别之间平衡风险，而不是平衡金额。",
+      "path": "kb/02-strategies/multi-asset/risk-parity.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 风险平价\n\n> **在资产类别之间平衡风险，而不是平衡金额。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 股票、债券、黄金、商品 |\n\n## 核心机制\n\n60/40 组合约 90% 的风险来自股票。风险平价让每个资产贡献相同的风险：大量低波动的债券，较少的高波动股票。机构版本再把整个组合加杠杆到目标波动率。\n\n## 经济逻辑\n\n- 分散化是唯一的免费午餐；均匀分摊风险能更好地利用它。\n- 厌恶杠杆的投资者为高风险资产付出过高价格，所以较安全的资产单位风险回报更高。\n\n## 精确规则\n\n1. 简单版本：权重 ∝ 1 / 波动率（6 个月窗口），每月调仓。\n2. 完整版本：用协方差矩阵让每个资产对组合方差的贡献相等。\n3. 可选：把整个组合调整到约 10% 波动率。\n\n## 数据需求\n\n- 资产类别 ETF 的日度价格\n\n## 失效方式与反面证据\n\n- 股债同跌时（2022 年），风险平价会受损。\n- 杠杆带来融资成本和保证金风险。\n\n## 原始研究与文献\n\nAsness, C. S., Frazzini, A. & Pedersen, L. H. (2012). *Leverage Aversion and Risk Parity.* Financial Analysts Journal, 68(1).\n\n## 关联卡片\n\n[时间序列动量（趋势跟踪）](time-series-momentum.md) · [趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [波动率管理组合](volatility-targeting.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-time-series-momentum",
+      "title": "时间序列动量（趋势跟踪）",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "time",
+        "series",
+        "momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "每个市场单独看：一直在涨就做多，一直在跌就做空。",
+      "path": "kb/02-strategies/multi-asset/time-series-momentum.md",
+      "lines": 58,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 时间序列动量（趋势跟踪）\n\n> **每个市场单独看：一直在涨就做多，一直在跌就做空。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 股票、债券、外汇、商品的期货/ETF |\n\n## 核心机制\n\n单独看每个资产。如果过去一年收益为正，就做多；为负就做空。调整每个仓位，使其贡献相近的风险。这是管理期货（CTA）基金的核心做法，历史上在漫长熊市中表现良好。\n\n## 经济逻辑\n\n- 先反应不足、再反应过度，形成趋势。\n- 央行和套保者行动缓慢，留下持续的走势。\n\n## 精确规则\n\n1. 信号：12 个月收益的符号（或 1、3、12 个月的组合）。\n2. 仓位：用近期波动率（EWMA）让每个资产目标约 10% 年化波动。\n3. 在 10 个以上分散的资产上取平均，每月（或每周）调仓。\n\n## 数据需求\n\n- 期货或流动性好的 ETF 的日度价格\n\n## 失效方式与反面证据\n\n- 震荡无趋势的年份很痛苦；趋势跟踪可能连续数年跑输。\n- 期货需要正确的展期调整数据。\n\n## 原始研究与文献\n\nMoskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2).\n\n## 关联卡片\n\n[趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [波动率管理组合](volatility-targeting.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-trend-filter-asset-allocation",
+      "title": "趋势过滤资产配置（10 个月均线）",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "trend",
+        "filter",
+        "asset",
+        "allocation"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "只在资产价格高于 10 个月均线时持有它。",
+      "path": "kb/02-strategies/multi-asset/trend-filter-asset-allocation.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 趋势过滤资产配置（10 个月均线）\n\n> **只在资产价格高于 10 个月均线时持有它。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每月 | 资产类别 ETF |\n\n## 核心机制\n\n把资金平均分配到股票、海外股票、债券、房地产和商品。每月检查一次：高于 10 个月均线就持有，低于就把这一份转为现金。这是最简单的规则之一，历史上把最严重的回撤大约砍掉一半。\n\n## 经济逻辑\n\n- 与趋势跟踪相同：大熊市通常持续数月，慢速过滤器可以及时避开。\n\n## 精确规则\n\n1. 资产：例如 SPY、EFA、IEF、VNQ、DBC，各 20%。\n2. 月末：价格 > 10 个月简单均线则持有，否则持有现金。\n3. 每月只检查一次，成本和来回打脸都较少。\n\n## 数据需求\n\n- ETF 月度或日度价格\n\n## 失效方式与反面证据\n\n- 横盘市场中会来回打脸；你有时会低卖高买。\n- 它不是为了在原始收益上战胜买入持有，而是为了更平稳。\n\n## 原始研究与文献\n\nFaber, M. T. (2007). *A Quantitative Approach to Tactical Asset Allocation.* Journal of Wealth Management, 9(4).\n\n## 关联卡片\n\n[时间序列动量（趋势跟踪）](time-series-momentum.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [波动率管理组合](volatility-targeting.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-value-and-momentum-everywhere",
+      "title": "价值 + 动量无处不在",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "value",
+        "and",
+        "momentum",
+        "everywhere"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "在每个资产类别中结合便宜和趋势；二者相互对冲。",
+      "path": "kb/02-strategies/multi-asset/value-and-momentum-everywhere.md",
+      "lines": 55,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 价值 + 动量无处不在\n\n> **在每个资产类别中结合便宜和趋势；二者相互对冲。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每月 | 股票、国家、债券、外汇、商品 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n价值和动量在许多资产类别中都有溢价，而且二者负相关：一个表现差的年份，另一个往往表现好。50/50 组合比任何单一策略都平稳得多。\n\n## 经济逻辑\n\n- 价值买下跌后便宜的东西；动量买正在上涨的东西。二者天然相反，因此能分散风险。\n\n## 精确规则\n\n1. 为每个资产类别定义价值（如股票的账面/价格、商品/外汇的 5 年反转、债券的实际收益率）和动量（12-1 收益）。\n2. 分别构建多空组合，然后在资产类别内外按 50/50 组合，并调整到相等风险。\n\n## 数据需求\n\n- 每个资产类别的价格和价值指标\n\n## 失效方式与反面证据\n\n- 设计选择很多 → 隐藏的自由度很多；事先定好。\n\n## 原始研究与文献\n\nAsness, C. S., Moskowitz, T. J. & Pedersen, L. H. (2013). *Value and Momentum Everywhere.* Journal of Finance, 68(3).\n\n## 关联卡片\n\n[时间序列动量（趋势跟踪）](time-series-momentum.md) · [趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [风险平价](risk-parity.md) · [波动率管理组合](volatility-targeting.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-volatility-targeting",
+      "title": "波动率管理组合",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "multi-asset",
+        "volatility",
+        "targeting"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "市场疯狂时少冒险，平静时多冒险。",
+      "path": "kb/02-strategies/multi-asset/volatility-targeting.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 波动率管理组合\n\n> **市场疯狂时少冒险，平静时多冒险。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每日到每月 | 任意 |\n\n## 核心机制\n\n波动率会聚集：剧烈的日子后面跟着剧烈的日子。近期波动高时降低敞口、低时提高敞口，让风险大致保持恒定。历史上这提高了股票和因子组合的夏普比率。\n\n## 经济逻辑\n\n- 短期内波动率是可预测的；在紧张的市场中，预期收益的上升速度跟不上波动率。\n\n## 精确规则\n\n1. 估计近期波动率（例如 20 天 EWMA）。\n2. 敞口 = 目标波动率 / 估计波动率，设上限（例如最多 1.5 倍）。\n3. 每日或每月调仓；检查成本如何随调仓频率变化。\n\n## 数据需求\n\n- 日度价格\n\n## 失效方式与反面证据\n\n- 在平静市场（低波动、高敞口）中突然崩盘会很伤。\n- 杠杆上限和成本会削弱实际效果。\n\n## 原始研究与文献\n\nMoreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4).\n\n## 关联卡片\n\n[时间序列动量（趋势跟踪）](time-series-momentum.md) · [趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-dispersion-trading",
+      "title": "离散度交易",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "options-volatility",
+        "dispersion",
+        "trading"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "卖出指数波动率，买入个股波动率：押注相关性。",
+      "path": "kb/02-strategies/options-volatility/dispersion-trading.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 离散度交易\n\n> **卖出指数波动率，买入个股波动率：押注相关性。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 每月 | 指数期权和个股期权 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n指数波动率取决于成分股有多波动以及它们之间的相关性。指数期权通常隐含了比后来实际更高的相关性。离散度交易者卖出指数期权、买入成分股期权，赚取「相关性风险溢价」。\n\n## 经济逻辑\n\n- 投资者愿意付溢价来对冲全市场崩盘，而崩盘时相关性会飙升。\n\n## 精确规则\n\n1. 卖出指数跨式组合；按指数权重买入最大成分股的跨式组合。\n2. 每日 delta 对冲；持有到期或每月展期。\n\n## 数据需求\n\n- 指数及其成分股的隐含波动率\n\n## 失效方式与反面证据\n\n- 崩盘时相关性飙升会造成大额亏损。\n- 腿多意味着交易成本高。这是专业交易台的策略。\n\n## 原始研究与文献\n\nDriessen, J., Maenhout, P. J. & Vilkov, G. (2009). *The Price of Correlation Risk: Evidence from Equity Options.* Journal of Finance, 64(3).\n\n## 关联卡片\n\n[波动率风险溢价（卖出看跌期权）](volatility-risk-premium.md) · [VIX 期货基差](vix-futures-basis.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-vix-futures-basis",
+      "title": "VIX 期货基差",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "options-volatility",
+        "vix",
+        "futures",
+        "basis"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "交易 VIX 期货与现货 VIX 之间的差距。",
+      "path": "kb/02-strategies/options-volatility/vix-futures-basis.md",
+      "lines": 56,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# VIX 期货基差\n\n> **交易 VIX 期货与现货 VIX 之间的差距。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 几天到几周 | VIX 期货 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\nVIX 期货通常高于现货 VIX（期货升水），并在到期时向现货漂移。当溢价很大时，做空期货（对冲股市波动）历史上能赚钱；当期货低于现货（现货升水）时则相反。\n\n## 经济逻辑\n\n- 与波动率风险溢价相同的保险逻辑，只是通过期货曲线来表达。\n\n## 精确规则\n\n1. 每日展期收益 =（近月期货 − 现货 VIX）/ 距结算天数。\n2. 展期 > +0.10/天时做空，< −0.10 时做多；用指数期货对冲股票贝塔。\n\n## 数据需求\n\n- VIX 期货结算价、现货 VIX、指数期货\n\n## 失效方式与反面证据\n\n- 波动率可能一天之内翻几倍。仓位要极小，并预设止损。\n- 2018 年 2 月有几只做空波动率的产品崩溃。\n\n## 原始研究与文献\n\nSimon, D. P. & Campasano, J. (2014). *The VIX Futures Basis: Evidence and Trading Strategies.* Journal of Derivatives, 21(3).\n\n## 关联卡片\n\n[波动率风险溢价（卖出看跌期权）](volatility-risk-premium.md) · [离散度交易](dispersion-trading.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "strat-volatility-risk-premium",
+      "title": "波动率风险溢价（卖出看跌期权）",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "options-volatility",
+        "volatility",
+        "risk",
+        "premium"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "期权的定价通常预期了比实际更大的波动；卖方赚取差额。",
+      "path": "kb/02-strategies/options-volatility/volatility-risk-premium.md",
+      "lines": 57,
+      "headings": [
+        "核心机制",
+        "经济逻辑",
+        "精确规则",
+        "数据需求",
+        "失效方式与反面证据",
+        "原始研究与文献",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 波动率风险溢价（卖出看跌期权）\n\n> **期权的定价通常预期了比实际更大的波动；卖方赚取差额。**\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每月 | 指数期权 | 让 Claude 来写 ↓ |\n\n## 核心机制\n\n隐含波动率（期权价格所预测的）通常高于随后实际发生的波动率。卖出期权，例如有现金担保的指数看跌期权，可以长期赚取这一差额。就像当一家保险公司。\n\n## 经济逻辑\n\n- 投资者愿意为崩盘保护多付钱，就像保险购买者一样。\n\n## 精确规则\n\n1. 每月卖出一个月期的平值（或略虚值）指数看跌期权。\n2. 持有等于行权价的现金，使仓位完全有担保（没有隐藏杠杆）。\n3. 让它到期或在到期前展期；仓位要小。\n\n## 数据需求\n\n- 期权价格和隐含波动率（CBOE 数据、券商 API）\n\n## 失效方式与反面证据\n\n- 小而稳定的收益，罕见的巨额亏损（2018 年 2 月、2020 年 3 月）。\n- 用杠杆裸卖期权是爆仓的方式。先算破产风险。\n\n## 原始研究与文献\n\nCarr, P. & Wu, L. (2009). *Variance Risk Premiums.* Review of Financial Studies, 22(3).\n\n## 关联卡片\n\n[VIX 期货基差](vix-futures-basis.md) · [离散度交易](dispersion-trading.md)\n\n> [!CAUTION]\n> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。"
+    },
+    {
+      "id": "bt-engine-realism-pitfalls",
+      "title": "回测引擎真实度 6 大失真陷阱与修复准则",
+      "domain": "03-backtesting-validation",
+      "subdomain": "engine-realism",
+      "kind": "pitfall",
+      "markets": [
+        "crypto-perp",
+        "equities",
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "backtesting",
+        "engine",
+        "gap-through",
+        "slippage",
+        "fee-polarity",
+        "fill-realism",
+        "liquidation"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。",
+      "path": "kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md",
+      "lines": 70,
+      "headings": [
+        "1. 止损跳空穿价幻影成交（Gap-Through Phantom Fill）",
+        "2. 保护止损与限价止盈的费率极性倒置",
+        "3. 滑点与成本配置静默失效（Silent Dead Keys）",
+        "4. 限价单裸触即 100% 成交（Bare-Touch Illusion）",
+        "5. 非 24/7 市场强压连续时钟",
+        "6. 强平费归零与常数维持保证金率",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 回测引擎真实度 6 大失真陷阱与修复准则\n\n> **核心判断**：在质疑或优化任何策略参数之前，先对回测引擎本身做逐项真实度消融（Naive → Gap-Through → Fee Polarity → Slippage → Queue/Bare-Touch → Market Impact）。一条引擎级失真足以把真实亏损策略伪装成 4–5 倍收益的“圣杯”。\n\n---\n\n## 1. 止损跳空穿价幻影成交（Gap-Through Phantom Fill）\n\n- **失真机制**：当 K 线满足 `bar.low <= stop_price`（多单）或 `bar.high >= stop_price`（空单）时，引擎直接按名义 `stop_price` 记账，忽略 `bar.open` 已经隔夜或瞬间跳空越过止损线。\n- **典型重灾区**：带休市缺口的美股/杠杆 ETF、周末开盘跳空的商品期货、极端插针的加密合约。一次隔夜 -15% 跳空会被错误记为 -5% 止损，凭空制造巨额空气收益并系统性低估最大回撤。\n- **修复准则**：\n  - 多单市价止损成交价：`min(stop_price, bar.open)`；\n  - 空单市价止损成交价：`max(stop_price, bar.open)`；\n  - 限价止盈同步做对称跳空改善处理（多单 `max(tp_price, bar.open)`，空单 `min(tp_price, bar.open)`），避免单边偏差。\n\n## 2. 保护止损与限价止盈的费率极性倒置\n\n- **失真机制**：实盘中保护性止损单（`STOP_MARKET`）触发后是吃单（Taker），必须付 Taker 费率；相反，提前挂在盘口等待触发的限价止盈单是挂单（Maker）。如果回测引擎默认把保护止损按 Maker 费率记账、或把被动止盈硬编码为 Taker 费率，尤其在 0 Maker 费率交易对上，会系统性低估大额止损成本。\n- **修复准则**：\n  - 所有市价止损、保本止损、追踪止损与紧急市价平仓强制绑定 `taker_fee`；\n  - 仅在挂单不立即穿越盘口（Post-Only / GTX）的被动限价单上应用 `maker_fee`。\n\n## 3. 滑点与成本配置静默失效（Silent Dead Keys）\n\n- **失真机制**：研究配置中写了 `slippage.enabled: true`、`bps: 2`，但引擎实际读取另一套字段名或要求额外开启概率开关，导致回测在“以为开了 2 bps 滑点”的前提下全程跑了 0 滑点。高换手策略在 0 bp 与 2–5 bp 滑点之间往往是盈利与腰斩的分水岭。\n- **修复准则**：\n  - 配置解析必须 **fail-closed**：出现未消费或已废弃的成本字段直接报错拒跑，绝不静默忽略；\n  - 任何策略验收报告默认强制输出 **0 bp / 2 bp / 5 bp（或 1× / 2× 摩擦）敏感性阶梯**。\n\n## 4. 限价单裸触即 100% 成交（Bare-Touch Illusion）\n\n- **失真机制**：引擎仅判断 `bar.high >= limit_price` 就认为限价止盈 100% 成交，忽略了盘口队列位置与“擦边即撤”（Bare-Touch，价格刚好触碰但未有效穿透）。实证中擦边触碰可占触发次数的 20%–25% 以上。\n- **修复准则**：\n  - 保守基线要求**严格穿透（Strict-Through）**，即价格穿过挂单价至少 1–2 ticks 才记成交；\n  - 或在触碰档位接入队列成交概率模型，避免乐观高估被动止盈实现率。\n\n## 5. 非 24/7 市场强压连续时钟\n\n- **失真机制**：为复用 24/7 加密回测引擎，把美股等非连续交易时段 K 线直接压缩拼接进连续时间轴。这会导致真实日历丢失、隔夜/周末资金费或持仓融资成本被严重低估（可达 3× 以上），且跨资产组合无法按真实 UTC 时间戳对齐联合保证金。\n- **修复准则**：保留真实 UTC 交易日历与休市空档，跨市场组合必须按统一 UTC 时钟逐分钟（或逐笔）重建真实盯市净值（True MTM）。\n\n## 6. 强平费归零与常数维持保证金率\n\n- **失真机制**：杠杆回测把强平清算费设为 0、把维持保证金率（MMR）写死为单一常数，且未计入大资金下的平方根市场冲击（$\\iota = \\eta \\sigma \\sqrt{\\pi}$）。结果在中小资金下看似稳健的高杠杆策略，一旦放大资金体量，冲击拖拽会迅速把夏普打成负值。\n- **修复准则**：接入交易所阶梯 MMR 与清算费（如 0.5%–1.5%），并按 [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md) 显式测算不同 AUM 下的冲击后夏普。\n\n---\n\n## 关联卡片\n\n- [12 个回测陷阱](twelve-backtest-pitfalls.md)\n- [回测发车前检查清单](preflight-checklist.md)\n- [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)\n- [Maker-First 被动执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)"
+    },
+    {
+      "id": "bt-backtest-metrics",
+      "title": "真正重要的指标",
+      "domain": "03-backtesting-validation",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "backtesting",
+        "validation",
+        "backtest-metrics"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "`code/` 中的脚本会打印这样一张表（数字仅为示例）：",
+      "path": "kb/03-backtesting-validation/backtest-metrics.md",
+      "lines": 50,
+      "headings": [
+        "如何阅读结果表"
+      ],
+      "body_excerpt": "# 真正重要的指标\n\n| 指标 | 公式 / 含义 | 须知 | 学习 |\n|---|---|---|\n| **年化收益（CAGR）** | (期末 / 期初)^(1/年数) − 1 | 忽略了风险。永远不要单独使用 | [复利增长](https://hft.md/formulas/mental-math/compound-growth/) |\n| **波动率** | 日收益标准差 × √252 | 默认的风险单位 | [波动率缩放](https://hft.md/formulas/time-series/volatility-scaling/) |\n| **夏普比率** | 平均超额收益 / 波动率（年化） | 0.5 不错，1.0 很好，日频策略 > 2 值得怀疑 | [夏普](https://hft.md/formulas/risk/sharpe-ratio/) |\n| **索提诺比率** | 类似夏普，但只用下行波动率 | 对偏态策略有用 | [索提诺](https://hft.md/formulas/risk/sortino-ratio/) |\n| **t 统计量** | ≈ 夏普 × √年数 | < 2 = 很可能只是运气 | [t 统计量](https://hft.md/formulas/statistics/t-statistic/) |\n| **最大回撤** | 从峰值到谷底的最大跌幅 | 问自己：我真的能拿得住吗？ | [最大回撤](https://hft.md/formulas/risk/max-drawdown/) |\n| **水下时间** | 低于前高的最长时间 | 在情绪上往往比深度更重要 | — |\n| **卡玛比率** | 年化收益 ÷ 最大回撤幅度 | 每单位痛苦的收益 | — |\n| **换手率** | 每年权重变化绝对值之和 | 决定成本。10 倍换手 × 10 个基点 = 每年 1% | — |\n| **胜率与盈亏比** | 盈利交易占比、平均盈利 / 平均亏损 | 单独看没有意义；合起来看期望 | [盈亏平衡胜率](https://hft.md/formulas/mental-math/breakeven-win-rate/) |\n| **贝塔 / 阿尔法** | 对市场回归 | 是能力，还是只是市场暴露？ | [贝塔](https://hft.md/formulas/risk/beta/) · [CAPM](https://hft.md/formulas/risk/capm/) |\n| **VaR / 预期损失** | 95/99% 尾部的损失；超出部分的平均损失 | 对厚尾来说 ES 更好 | [VaR](https://hft.md/formulas/risk/value-at-risk/) · [ES](https://hft.md/formulas/risk/expected-shortfall/) |\n| **偏度** | 收益的不对称性 | 负偏 = 小赚多次，罕见大亏（卖波动率、套息） | — |\n\n## 如何阅读结果表\n\n`code/` 中的脚本会打印这样一张表（数字仅为示例）：\n\n```\n                                 years  CAGR %  Vol %  Sharpe  t-stat  MaxDD %  Hit rate %\nstrategy (net, full)              20.7    7.96  14.22    0.61    2.77   -37.40        51.0\nstrategy (net, last 30%)           6.2    9.48  14.23    0.71    1.76   -27.00        53.2\nstrategy (gross, full)            20.7    8.41  14.22    0.64    2.92   -36.90        51.0\nbenchmark (full)                  20.7    6.10  18.90    0.40    1.82   -55.20        52.4\n```\n\n要问的问题：\n1. **净值（net）**是否比**毛收益（gross）**差很多？→ 对成本敏感。\n2. **样本外（last 30%）**是否和全样本相似？→ 如果差很多，很可能过拟合。\n3. **t 统计量**是否高于 2（最好 3）？→ 否则可能是运气。\n4. **回撤**是你在情绪上和财务上都扛得住的吗？\n5. 它是否在夏普上（而不只是年化收益）跑赢**基准**？"
+    },
+    {
+      "id": "bt-overfitting-six-layer-audit",
+      "title": "6 层反过拟合与跨标的零重调审计框架",
+      "domain": "03-backtesting-validation",
+      "subdomain": "overfitting",
+      "kind": "checklist",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities",
+        "futures"
+      ],
+      "tags": [
+        "overfitting",
+        "dsr",
+        "psr",
+        "pbo",
+        "cscv",
+        "spa",
+        "plateau",
+        "cross-asset",
+        "validation"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。",
+      "path": "kb/03-backtesting-validation/overfitting-six-layer-audit.md",
+      "lines": 57,
+      "headings": [
+        "为什么传统“样本内 + 样本外”仍然不够",
+        "6 层防御架构（自下而上逐层过滤）",
+        "实操铁律",
+        "可执行配套工具与关联卡片"
+      ],
+      "body_excerpt": "# 6 层反过拟合与跨标的零重调审计框架\n\n> **核心判断**：策略研发中最大的隐性成本不是写代码，而是把噪声当成 Alpha 推上实盘。只有当一项改动同时过掉**统计显著性、多重检验惩罚、参数平坦高原、双倍摩擦存活、未触碰跨标的零重调泛化**，才具备上线资格。\n\n---\n\n## 为什么传统“样本内 + 样本外”仍然不够\n\n1. **复利放大幻觉**：在 5–6 年复利曲线上，后期大本金阶段偶然吃到 1–2 笔好单，就能在总收益率上制造几百个百分点的领先，但对数收益率（additive log-return）几乎没有统计学改善。\n2. **隐性多重检验**：只要你调过 30 组参数却只展示最好的那 1 组，传统 $t > 2$ 门槛几乎必然被噪声击穿。\n3. **单一市场体制偶发**：某个过滤规则在单一标的的某一年牛市恰好躲过 3 笔亏单，换到同机制的其他标的立刻失效。\n\n---\n\n## 6 层防御架构（自下而上逐层过滤）\n\n| 层级 | 核心检查 | 要抓的假象 | 典型红旗 |\n| :---: | :--- | :--- | :--- |\n| **L1 复利 vs 加性边际** | 对比复利总收益与加性对数收益 $\\Delta \\log$、非参数配对检验（Wilcoxon）与 HAC $t$ 统计量 | 后期大资金体量放大了几笔偶然盈利 | 复利暴涨但 $\\Delta \\log \\approx 0$ 或 Wilcoxon $p > 0.1$ |\n| **L2 发现/留出与子周期** | 严格区分 Discovery / Holdout 与按年/半年切分的子周期胜率 | 90% 收益来自旧年份，近期留出期停滞或转负 | Holdout 收益衰减过半或跨年份胜率 $< 60\\%$ |\n| **L3 离群与周期刀切** | 剔除贡献最大的前 $K$ 笔交易（`exTop1`/`exTop3`/`exTop5`）及逐年留一法（LOPO） | 整个优化的增量全靠 2–3 笔“彩票单” | 剔除前 3 笔差异后相对收益翻负 |\n| **L4 多重检验校正** | 对完整试验池 $N_{\\text{total}}$ 计算 **PSR / DSR**（Bailey & López de Prado）、**CSCV-PBO** 与 **Hansen SPA** | 从几十上百个变体中挑出来的噪声赢家 | `DSR < 0.75`、`PBO > 50%` 或 `SPA p > 0.10` |\n| **L5 1D/2D 参数高原** | 检查最优参数邻域的通过率（NPR）与收益保持比（PRR） | 孤立“针尖”参数，稍微偏移就断崖下跌 | 邻域出现剧烈悬崖（`cliff = True`） |\n| **L6 摩擦压测与跨标的测谎** | 施加 `1.5×/2×` 成本摩擦；把同一套规则**零重调**放到从未参与寻优的同家族标的 | 脆弱的微结构过拟合或单标的巧合 | `2×` 摩擦下优势归零，或未触碰标的迁移比 $TR \\le 0$ |\n\n---\n\n## 实操铁律\n\n1. **全试验池登记（No Silent Trials）**：凡是跑过并看过结果的变体，无论多丑都必须计入 $N_{\\text{total}}$；隐藏失败试验会让 DSR 与 SPA 彻底失效。\n2. **反作弊基准对齐**：评估动态杠杆或过滤规则时，必须与**等平均杠杆**或**等最大回撤**的静态基线对比，不能用低杠杆降回撤假装产生了 Alpha。\n3. **跨标的零重调是终极测谎仪**：若新规则有真实经济机制，迁移到未触碰标的（即使不调任何参数）通常应保持正向或至少不系统性反转；若全部未触碰窗口 100% 转负，应立即证伪封箱。\n\n---\n\n## 可执行配套工具与关联卡片\n\n- **可执行开源工具**：[overfit-guard](https://github.com/liuyejinghong/overfit-guard)（纯 Python 标准库实现上述 6 层检测与文献公式校验，支持 CLI 与 Agent Skill）。\n- 关联卡片：[12 个回测陷阱](twelve-backtest-pitfalls.md) · [回测引擎真实度 6 大失真陷阱](backtest-engine-realism-pitfalls.md) · [改策略前的交易亏损病因体检](trade-loss-forensics.md) · [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)"
+    },
+    {
+      "id": "bt-preflight-checklist",
+      "title": "回测上线前检查清单",
+      "domain": "03-backtesting-validation",
+      "subdomain": "",
+      "kind": "checklist",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "backtesting",
+        "validation",
+        "preflight-checklist"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "把它复制到你的项目里，在相信结果之前诚实地逐项打勾。",
+      "path": "kb/03-backtesting-validation/preflight-checklist.md",
+      "lines": 52,
+      "headings": [
+        "假设",
+        "数据",
+        "模拟",
+        "评估",
+        "模拟交易之前"
+      ],
+      "body_excerpt": "# 回测上线前检查清单\n\n把它复制到你的项目里，在相信结果之前诚实地逐项打勾。\n\n### 假设\n- [ ] 在运行任何测试**之前**，我就写下了想法及其经济逻辑\n- [ ] 我能说出交易对手是谁，以及他们为什么接受亏损\n- [ ] 参数是整数/默认值，或者只在训练数据上选择\n\n### 数据\n- [ ] 价格已针对拆股和分红复权\n- [ ] 选股范围是历史时点的（包含已退市/消亡的资产），或者已注明偏差\n- [ ] 基本面/事件数据从**发布**日期起使用\n- [ ] 我把原始数据画了出来，检查了错误跳价和缺口\n- [ ] 所有资产的时间戳已对齐（时区、收盘时间）\n\n### 模拟\n- [ ] 信号只使用过去的数据（滚动/扩展窗口）\n- [ ] 交易在信号之后的**下一根**K线执行\n- [ ] 每笔交易都支付佣金 + 价差 + 滑点\n- [ ] 空头支付融券费；杠杆/永续合约支付资金成本\n- [ ] 仓位规模相对日成交量是现实的\n- [ ] 只有价格穿过限价时限价单才成交\n\n### 评估\n- [ ] 我同时报告了净收益**和**毛收益\n- [ ] 我有一段从未碰过的样本外数据，并且只看了一次\n- [ ] t 统计量 ≥ 2（如果试过很多变体则 ≥ 3），并且我记录了变体数量\n- [ ] 结果在各子时段和相邻参数上都成立（平台，而不是尖峰）\n- [ ] 我检查了贝塔/因子暴露，所以「阿尔法」不只是市场暴露\n- [ ] 最大回撤和水下时间是我真的能熬过去的\n- [ ] 成本翻倍不会让优势消失\n- [ ] 策略在随机数据（`--synthetic`）上**不会**看起来很棒\n\n### 模拟交易之前\n- [ ] 写好熔断规则（最大回撤、每日最大亏损、什么能证明我错了）\n- [ ] 确定了仓位规则（[仓位指南](../05-risk-portfolio/position-sizing.md)）\n- [ ] 如果 Claude 能接触券商，已安装护栏（[安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)）"
+    },
+    {
+      "id": "bt-trade-loss-forensics",
+      "title": "改策略前的交易亏损病因体检框架（Trade Autopsy）",
+      "domain": "03-backtesting-validation",
+      "subdomain": "forensics",
+      "kind": "checklist",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities",
+        "futures"
+      ],
+      "tags": [
+        "forensics",
+        "mae",
+        "mfe",
+        "edge-ratio",
+        "implementation-shortfall",
+        "runs-test",
+        "meta-labeling"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。",
+      "path": "kb/03-backtesting-validation/trade-loss-forensics.md",
+      "lines": 51,
+      "headings": [
+        "七大诊断模块（先定病因，再谈改动）",
+        "常见误诊与反直觉教训",
+        "可执行配套工具与关联卡片"
+      ],
+      "body_excerpt": "# 改策略前的交易亏损病因体检框架（Trade Autopsy）\n\n> **核心判断**：动任何一行策略规则之前，先做量化尸检。把“执行滑点/漏单问题”、“入场没优势问题”、“止损过紧被插针扫损问题”和“持仓过山车回吐问题”彻底拆开，避免用错药把原本赚钱的右尾砍死。\n\n---\n\n## 七大诊断模块（先定病因，再谈改动）\n\n| 模块 | 回答的核心问题 | 关键指标与方法 |\n| :--- | :--- | :--- |\n| **M0 执行缺口与实盘对账** | 亏在策略本身，还是亏在实盘与回测的偏差？ | 1-to-1 匹配实盘与基准回测成交（Perold Implementation Shortfall），拆出等权收益 vs 名义加权收益（Sizing Drag）、费率/资金费占比与漏单机会成本。 |\n| **M1 MAE / MFE 亏损分型** | 亏单是“一进就错”还是“先赚后吐”？ | 用盘中最大不利偏移（MAE）与最大有利偏移（MFE）把亏损分为 4 类：死水单、瞬间打脸单、先盈后亏过山车单、深套反弹单。 |\n| **M2 入场优势比（Edge Ratio）** | 入场信号本身到底有没有正向预测力？ | 计算入场后 $N$ 根 K 线内平均 MFE / 平均 MAE（按波动率 ATR 归一化）；若各窗口均 $\\le 1.0$，说明入场本身无边际，改出场救不了。 |\n| **M3 盘中插针与平仓后追踪** | 止损是不是经常被瞬间插针扫掉后行情立刻反转？ | 追踪触发止损后 1h/4h/24h 的价格回归比例，以及若改用收盘确认在真破位时会多亏多少（切忌只看“躲过假破位”，忘了“真破位放大亏损”）。 |\n| **M4 连亏聚簇检验** | 连续亏损是正常随机波动，还是特定市场体制下的聚集失效？ | 对按时间排序的盈亏序列做 Wald-Wolfowitz 游程检验，判断亏损是否显著聚簇。 |\n| **M5 反手双杀矩阵** | 策略是不是在震荡市被反复多空打脸？ | 统计平仓后立即反手开仓的连续双亏频率与损耗占比，区分是全部规则问题还是少数规则在特定状态下的反手问题。 |\n| **M6 因果元标签特征初筛** | 有没有严格零前视的盘前特征能预测哪些单子该缩仓？ | 在 Purged K-Fold 交叉验证下评估盘前特征对盈亏的区分度（AUC + Hanley-McNeil 置信区间）；AUC 接近 0.50 时立刻放弃，绝不强行拟合。 |\n\n---\n\n## 常见误诊与反直觉教训\n\n1. **把“高胜率 + 少数大亏”误当成止损太宽**：收紧硬止损往往会在插针中提前扫掉大量本该翻盈的大趋势单，实证中常常导致长期复利暴跌。\n2. **只看亏损单的盘后反弹**：统计止损后价格收回比例时，必须同时计算“真破位继续单边暴跌”时的额外损失，二者期望相加才是净效应。\n3. **先治执行摩擦，再动信号逻辑**：若 M0 暴露执行滑点与 Taker 费吃掉了大半毛利，优化挂单执行（如 Maker-First）的确定性回报通常远高于改信号参数。\n\n---\n\n## 可执行配套工具与关联卡片\n\n- **可执行开源工具**：[trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)（纯 Python 标准库 CLI 与 Agent Skill，直接输出结构化 JSON 与诊断报告）。\n- 关联卡片：[6 层反过拟合统计审计框架](overfitting-six-layer-audit.md) · [回测引擎真实度 6 大失真陷阱](backtest-engine-realism-pitfalls.md) · [外汇自动化系统 7 个月实盘尸检](../07-postmortems-cases/case-forex-postmortem.md)"
+    },
+    {
+      "id": "bt-twelve-backtest-pitfalls",
+      "title": "12 个回测陷阱",
+      "domain": "03-backtesting-validation",
+      "subdomain": "",
+      "kind": "pitfall",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "backtesting",
+        "validation",
+        "twelve-backtest-pitfalls"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "每一个都曾让某个策略在纸面上光彩夺目、实盘却亏钱。每一个都包括：**是什么**、**如何发现**、**如何修正**。",
+      "path": "kb/03-backtesting-validation/twelve-backtest-pitfalls.md",
+      "lines": 103,
+      "headings": [
+        "1. 未来函数（前视偏差）",
+        "2. 幸存者偏差",
+        "3. 忽略交易成本",
+        "4. 不现实的成交与容量",
+        "5. 数据窥探 / p 值操纵",
+        "6. 过拟合",
+        "7. 没有样本外检验",
+        "8. 样本过短或只有一种市场体制",
+        "9. 坏数据",
+        "10. 忽视风险",
+        "11. 隐藏的杠杆和贝塔",
+        "12. 假设过去会重演",
+        "最快的合理性检验"
+      ],
+      "body_excerpt": "# 12 个回测陷阱\n\n每一个都曾让某个策略在纸面上光彩夺目、实盘却亏钱。每一个都包括：**是什么**、**如何发现**、**如何修正**。\n\n---\n\n## 1. 未来函数（前视偏差）\n\n**是什么：**使用了当时还无法获得的信息：用今天的收盘价在今天收盘时交易、用全样本平均值来标准化信号、在财报公布前就使用了财报数据。\n\n**如何发现：**资金曲线平滑得可疑；加上一天的延迟后表现崩塌。\n\n**修正：**信号滞后一根K线（`weights.shift(1)`），所有统计量都用滚动/扩展窗口计算，基本面数据按其发布延迟滞后。\n\n## 2. 幸存者偏差\n\n**是什么：**只在*今天*还存在的资产上测试。你悄悄丢掉了每一家破产或退市的公司，以及每一个归零的币。\n\n**如何发现：**你的范围是「当前的标普 500 成分股」或「今天前 100 的币」。\n\n**修正：**使用历史时点的成分股名单和包含已消亡资产的数据。如果做不到，至少要知道你的结果偏乐观，以及大约偏多少。\n\n## 3. 忽略交易成本\n\n**是什么：**假设你能以收盘价免费交易。\n\n**修正：**每笔交易都收取佣金 + 一半买卖价差 + 滑点；空头加上融券费，杠杆/永续合约加上资金成本。然后把成本估计**翻倍**，看看优势是否还在。高换手策略（[反转](../02-strategies/equities/short-term-reversal.md)）的生死就在这里。\n\n## 4. 不现实的成交与容量\n\n**是什么：**假设任何规模都能以报价成交，价格一碰到限价单就成交，或者能随意交易流动性差的股票。\n\n**修正：**把交易规模限制在日成交量的一小部分，对[市场冲击](https://hft.md/formulas/market-making/square-root-impact/)建模，假设只有价格*穿过*限价时限价单才成交。\n\n## 5. 数据窥探 / p 值操纵\n\n**是什么：**尝试了很多变体（回看期、阈值、选股范围），只报告最好的那个。只要尝试足够多次，噪声总会产生一个赢家。\n\n**如何发现：**策略的参数奇怪地具体（37 天回看期、RSI 23）。\n\n**修正：**先写下假设，记录尝试过的每一个变体，要求 t > 3 而不是 t > 2，优先使用整数/默认参数。见[多重检验](../01-foundations/statistics.md)。\n\n## 6. 过拟合\n\n**是什么：**一个灵活到学会了你特定样本中噪声的模型。是数据窥探的近亲。\n\n**修正：**更少的参数、正则化、滚动前推测试，并检查相邻参数值的表现（稳健的优势形成平台，而不是尖峰）。\n\n## 7. 没有样本外检验\n\n**是什么：**在同一份数据上调参和评估。\n\n**修正：**分成训练 → 验证 → **从未碰过的样本外**。样本外只看一次。本仓库的脚本会自动打印样本外统计。\n\n## 8. 样本过短或只有一种市场体制\n\n**是什么：**五年牛市只能告诉你策略在牛市里表现如何。\n\n**修正：**至少包含一次崩盘和一段横盘；检查分时段统计；记住 t ≈ 夏普 × √年数。\n\n## 9. 坏数据\n\n**是什么：**未复权的拆股、缺失的交易日、陈旧价格、错误的跳价、资产之间的时区错位。\n\n**修正：**把原始数据画出来；检查第二天就反转的 30% 以上跳变；对齐时间戳；计算收益时使用复权价格。\n\n## 10. 忽视风险\n\n**是什么：**只看总收益。一个年化 30% 但回撤 −70% 的策略，你根本拿不住。\n\n**修正：**看[最大回撤](https://hft.md/formulas/risk/max-drawdown/)、最差月份、水下时间和[预期损失](https://hft.md/formulas/risk/expected-shortfall/)。见[指标](backtest-metrics.md)。\n\n## 11. 隐藏的杠杆和贝塔\n\n**是什么：**一个「市场中性」策略其实偷偷做多市场，或者一个看起来很棒的策略只是 2 倍杠杆的指数暴露。\n\n**修正：**把策略收益对市场和常见因子回归；报告[阿尔法和贝塔](../01-foundations/statistics.md)。\n\n## 12. 假设过去会重演\n\n**是什么：**优势在公开发表后会衰减、变得拥挤，或在市场结构变化时消失。\n\n**修正：**为优势*为什么*存在、对手方*是谁*准备一个经济逻辑；在实盘前设定熔断规则；预期实盘表现低于回测。\n\n---\n\n## 最快的合理性检验\n\n在**随机数据**上运行你的策略。本仓库的每个脚本都支持 `--synthetic`。如果它在噪声上表现惊艳，你的回测有 bug（通常是第 1 条）。"
+    },
+    {
+      "id": "exec-cex-fees-and-symbol-selection",
+      "title": "CEX 交易费率优化与交易对选择策略",
+      "domain": "04-execution-microstructure",
+      "subdomain": "fees",
+      "kind": "concept",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot"
+      ],
+      "tags": [
+        "fees",
+        "maker",
+        "taker",
+        "symbol-selection",
+        "liquidity",
+        "usdc",
+        "usdt",
+        "binance"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "高换手加密策略中手续费可吃掉过半毛利；选对计价币对（如低/零 Maker 费率的 USDC 永续）、叠加平台币折扣并配合受控限价单，同时兼顾盘口深度，是最直接的零过拟合增厚。",
+      "path": "kb/04-execution-microstructure/cex-fees-and-symbol-selection.md",
+      "lines": 44,
+      "headings": [
+        "1. 费率优化的三层杠杆（按效果排序）",
+        "2. 选币与选交易对的四步核查流程",
+        "关联卡片"
+      ],
+      "body_excerpt": "# CEX 交易费率优化与交易对选择策略\n\n> **核心判断**：交易对与费率结构不是“部署时的杂项”，而是决定中高频策略生死的一等变量。在不改任何信号逻辑的前提下，切换低费率计价币对与合理使用 Maker 限价单，往往能直接把净收益提升数倍。\n\n---\n\n## 1. 费率优化的三层杠杆（按效果排序）\n\n1. **计价币对与零费率活动**：主流 CEX 常对特定计价币对（如 `BTCUSDC` / `ETHUSDC` 永续合约）提供显著低于 USDT 对的 Maker 费率（甚至 0% Maker 费率），Taker 费率也往往更低。\n2. **订单类型切换（Taker → Maker-First）**：对非紧急入场与目标止盈单使用 Post-Only 限价单，配合超时市价回退，在保证成交率的同时显著压低有效费率。\n3. **平台币抵扣与 VIP 阶梯**：使用平台币抵扣（如 U 本位合约常见的 10% 折扣）并定期核对 30 日成交量对应费率档位。\n\n---\n\n## 2. 选币与选交易对的四步核查流程\n\n确定目标标的（如 BTC、ETH）后，按以下顺序选择具体交易对：\n1. **查可用计价对**：对比 `USDT`、`USDC`、币本位等所有合约/现货对；\n2. **现查官方实时费率**：费率与优惠活动随时调整，严禁凭历史记忆硬编码回测费率（典型坑：把真实 0.05% Taker 错按旧版 0.04% 回测，导致实盘成本高出 25%）；\n3. **核对流动性与滑点权衡**：低费率计价对（如 USDC）的盘口深度和成交量通常弱于 USDT 主力对；对中小资金往往净赚，但大仓位或高频吃单需用实测滑点与盘口深度验证，避免“省了 2 bps 手续费、多付 5 bps 滑点”；\n4. **回测引擎强制拆开 `maker_fee` 与 `taker_fee`**：严禁所有订单共用单一平均费率。\n\n---\n\n## 关联卡片\n\n- [Maker-First 被动限价执行与逆向选择](maker-first-and-adverse-selection.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [R-Breaker 日内突破与反转策略](../02-strategies/multi-asset/r-breaker.md)"
+    },
+    {
+      "id": "exec-defi-and-amms",
+      "title": "面向量化的 DeFi 与 AMM",
+      "domain": "04-execution-microstructure",
+      "subdomain": "onchain",
+      "kind": "concept",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "defi"
+      ],
+      "tags": [
+        "onchain",
+        "microstructure",
+        "defi-and-amms"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "Uniswap v2 式的池子持有两种代币，储备分别为 x 和 y，并保持二者乘积不变。价格为 y / x。买入代币 X 会移出 X、加入 Y，于是价格沿曲线移动：大额交易会大幅推动价格（**价格冲击**）。",
+      "path": "kb/04-execution-microstructure/defi-and-amms.md",
+      "lines": 49,
+      "headings": [
+        "恒定乘积 AMM（x · y = k）",
+        "无常损失（LP 是在卖出波动率）",
+        "MEV（最大可提取价值）",
+        "借贷市场与资金费率"
+      ],
+      "body_excerpt": "# 面向量化的 DeFi 与 AMM\n\n## 恒定乘积 AMM（x · y = k）\n\nUniswap v2 式的池子持有两种代币，储备分别为 x 和 y，并保持二者乘积不变。价格为 y / x。买入代币 X 会移出 X、加入 Y，于是价格沿曲线移动：大额交易会大幅推动价格（**价格冲击**）。\n\n**例子：**池子里有 100 ETH 和 300,000 USDC（k = 30,000,000，价格 3,000）。买入 10 ETH：新的 x = 90，新的 y = 30,000,000 / 90 ≈ 333,333 → 你支付约 33,333 USDC，平均**每 ETH 3,333**，比起始价格高约 11%（未计池子手续费）。\n\n## 无常损失（LP 是在卖出波动率）\n\n流动性提供者赚取手续费，但价格变动时会相对于单纯持有代币亏损，因为池子会自动卖出涨的、买入跌的。\n\n价格变动倍数为 r 时：**IL = 2√r / (1 + r) − 1**\n\n| 价格变动 | 无常损失 |\n|---|---|\n| ±25%（r = 1.25） | −0.6% |\n| 2 倍（r = 2） | −5.7% |\n| 4 倍（r = 4） | −20% |\n\n做 LP 在经济上类似于**卖出期权**：稳定的手续费收入，大幅波动时亏损。集中流动性的 AMM（Uniswap v3 式）会同时放大手续费和这种有效的空头波动率暴露。\n\n## MEV（最大可提取价值）\n\n由于待处理的交易在被打包进区块之前是可见的，区块构建者和机器人可以通过安排交易顺序获利：\n- **套利：**让 DEX 价格与 CEX 价格重新对齐（有益，使市场更有效）\n- **三明治攻击：**在大额兑换之前买入、之后立即卖出（让受害者付出代价）\n- **清算：**抢先清算抵押不足的贷款以获得奖励\n\n保护自己的方法：设置严格的滑点限制、使用私有交易中继、把大额兑换拆分。\n\n## 借贷市场与资金费率\n\nDeFi 中的借贷利率和永续合约资金费率，是加密版的利率套息，也是[资金费率策略](../02-strategies/crypto/funding-rate-basis.md)的基础。"
+    },
+    {
+      "id": "exec-maker-first-and-adverse-selection",
+      "title": "Maker-First 被动限价执行与逆向选择控制",
+      "domain": "04-execution-microstructure",
+      "subdomain": "execution",
+      "kind": "concept",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot",
+        "equities"
+      ],
+      "tags": [
+        "maker",
+        "taker",
+        "execution",
+        "slippage",
+        "adverse-selection",
+        "limit-order",
+        "microstructure"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "对高换手策略而言，将开仓与常规平仓由市价 Taker 切换为受控的 Maker-First 被动挂单，往往比调优信号参数具有更高确定性的零过拟合收益，但保护性止损绝不可改为被动单。",
+      "path": "kb/04-execution-microstructure/maker-first-and-adverse-selection.md",
+      "lines": 58,
+      "headings": [
+        "1. 适用边界：哪些单能做 Maker，哪些绝对不能",
+        "2. 核心设计参数与权衡",
+        "3. 逆向选择陷阱与离线评估方法",
+        "关联卡片"
+      ],
+      "body_excerpt": "# Maker-First 被动限价执行与逆向选择控制\n\n> **核心判断**：执行降摩擦是少数**几乎没有过拟合风险**的确定性 Alpha 来源。对于中高换手策略，单边省下 3–5 bps 的手续费与滑点，经过复利累积足以让夏普与净值跃升一个量级；但必须精确控制逆向选择与漏单风险。\n\n---\n\n## 1. 适用边界：哪些单能做 Maker，哪些绝对不能\n\n| 订单类型 | 是否适合 Maker-First | 物理原因 |\n| :--- | :---: | :--- |\n| **常规开仓单 / 计划调仓单** | ✅ 强烈推荐 | 信号产生后有数秒至数十秒的价格缓冲窗口，可挂 BBO（买一/卖一）Post-Only 被动成交，超时再回退市价。 |\n| **目标价分批止盈单** | ✅ 强烈推荐 | 提前挂在目标位等待行情触及，天然是流动性提供方，零滑点且享 Maker 费率（部分交易对甚至 0 费率或返佣）。 |\n| **定时/规则主动平仓** | ⚠️ 谨慎受控 | 可设较短超时与严格追价上限（`max_chase_bps`）；若单边急跌/急涨导致频繁追丢，反而不如直接市价。 |\n| **保护性硬止损（`STOP_MARKET`）** | ❌ **严禁改被动单** | 止损的唯一目标是截断尾部破产风险。极端单边瀑布行情中被动限价单极易完全踏空不成交，酿成爆仓事故。 |\n\n---\n\n## 2. 核心设计参数与权衡\n\n1. **挂单模式（Post-Only / GTX）**：确保绝不意外跨盘口吃单付 Taker 费；若因盘口瞬移被拒，立即按最新 BBO 重挂。\n2. **重挂间隔（Reprice Interval）**：过短触发交易所频控与排队位置反复重置；过长在行情启动时容易漏单。常见实战区间为 `2s–5s`。\n3. **最大追价上限（Max Chase Cap）**：防止行情快速单边脱离时一路追高吃尽不利滑点；但上限设得过紧（如在反手平仓腿仅设 2–3 bps）会导致高频超时回退 Taker，反而放大滑点。\n4. **总超时回退（Timeout Fallback）**：例如 `15s–30s` 未完全成交则撤单并以市价补齐剩余仓位，保证状态机与策略信号不错拍。\n\n---\n\n## 3. 逆向选择陷阱与离线评估方法\n\n- **什么是逆向选择（Adverse Selection）**：被动挂单更容易在“行情马上要对你不利”时被知情交易者扫单成交，而在“行情马上要大涨大赚”时飞走踏空——表面省了手续费，实则丢掉了最肥的盈利单。\n- **离线微结构回放必须遵守两条底线**：\n  1. **Strict-Through（严格穿透）保守口径**：只有逐笔成交价真正穿过你的挂单价才算成交，绝不能按“盘口触碰即 100% 成交（Touch）”乐观估测。\n  2. **按盈利分桶核查成交率**：重点检查大赢单（如收益 $\\ge 3\\%$ 的主升浪单）的 Maker 成交率与净节省 bps，确认没有因为省几 bps 手续费而把大趋势单踏空。\n  3. **队列深度压测**：模拟不同订单体量（如 1× / 5× / 10× 名义规模）在盘口排队时的成交衰减。\n\n---\n\n## 关联卡片\n\n- [最优执行](../02-strategies/market-microstructure/optimal-execution.md)\n- [做市策略](../02-strategies/market-microstructure/market-making.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)"
+    },
+    {
+      "id": "exec-onchain-data",
+      "title": "链上数据",
+      "domain": "04-execution-microstructure",
+      "subdomain": "onchain",
+      "kind": "concept",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "defi"
+      ],
+      "tags": [
+        "onchain",
+        "microstructure",
+        "onchain-data"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "区块链是公开的数据库：每一笔转账、兑换和清算都有记录。这是一个独特的数据源，但网上看到的大多数「链上阿尔法」都是未经检验的故事。像对待其他信号一样对待它：假设 → 诚实的回测。",
+      "path": "kb/04-execution-microstructure/onchain-data.md",
+      "lines": 47,
+      "headings": [
+        "你能衡量什么",
+        "证据检查",
+        "免费数据源"
+      ],
+      "body_excerpt": "# 链上数据\n\n区块链是公开的数据库：每一笔转账、兑换和清算都有记录。这是一个独特的数据源，但网上看到的大多数「链上阿尔法」都是未经检验的故事。像对待其他信号一样对待它：假设 → 诚实的回测。\n\n## 你能衡量什么\n\n| 类别 | 例子 | 典型用途 |\n|---|---|---|\n| 资金流 | 交易所流入/流出、稳定币铸造、跨链桥流量 | 供需压力、风险偏好开启/关闭 |\n| 持有者 | 巨鲸钱包余额、持有集中度、聪明钱钱包 | 仓位、拥挤度 |\n| 衍生品 | 资金费率、持仓量、强平、基差 | 杠杆与拥挤；套息交易 |\n| DeFi | TVL、DEX 成交量、借贷利用率、收益率 | 板块轮动、套息 |\n| 供应 | 代币解锁、归属计划、排放 | 可预测的抛压 |\n| 网络 | 活跃地址、手续费、交易数 | 长周期的估值故事（证据薄弱） |\n\n## 证据检查\n\n- **有一定证据 / 机制清晰：**资金费率与基差（套息）、强平连锁反应（短期）、代币解锁（供应事件）、稳定币流动（流动性）。\n- **证据薄弱或不一致：**「活跃地址预测价格」、大多数链上「估值比率」、跟踪单个巨鲸。\n- 一定要检查：数据在**当时**是否可得（没有修订）？标签（例如「交易所钱包」）是否是**事后**才加上的？\n\n## 免费数据源\n\n- DEX/池子数据：DexPaprika MCP（无需密钥）\n- 市场数据：CoinGecko MCP（无需密钥）\n- DeFi 指标：defillama-skills\n- 跨链分析：Bitquery MCP\n- 永续合约历史：0xArchive MCP\n- 原始合约状态：onchain-mcp\n- 巨鲸与聪明钱追踪（含加密）：[hft.md/insider](https://hft.md/insider/)\n\n更多见[数据源](../06-research-systems/data-sources-and-brokers.md)。"
+    },
+    {
+      "id": "exec-prediction-markets",
+      "title": "预测市场",
+      "domain": "04-execution-microstructure",
+      "subdomain": "onchain",
+      "kind": "concept",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "defi"
+      ],
+      "tags": [
+        "onchain",
+        "microstructure",
+        "prediction-markets"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "我的概率估计是否比市场**校准得更好**，并且差距超过手续费 + 价差？",
+      "path": "kb/04-execution-microstructure/prediction-markets.md",
+      "lines": 48,
+      "headings": [
+        "唯一重要的问题",
+        "一套有纪律的流程",
+        "已知规律",
+        "Claude Code 工具（quants.md）"
+      ],
+      "body_excerpt": "# 预测市场\n\n一份「事件发生就支付 1 美元」的合约，价格在 0 到 1 美元之间。它的价格就是群体隐含的概率。Polymarket（基于加密）和 Kalshi（受美国监管）是最大的两个平台。\n\n## 唯一重要的问题\n\n> 我的概率估计是否比市场**校准得更好**，并且差距超过手续费 + 价差？\n\n当你认为概率为 p、以价格 q 买入一份 1 美元合约时，每份的期望值：**EV = p − q**（未计手续费）。\n\n## 一套有纪律的流程\n\n1. 在看价格**之前先写下你的概率**（避免锚定）。\n2. 从**基准率**出发（这类事件通常多久发生一次？），再用证据更新。这就是[贝叶斯](../01-foundations/probability.md)。\n3. 只有当 |p − q| 超过成本加安全边际时才交易。\n4. 用**分数凯利**确定仓位：买入「是」时，二元合约的 f\\* = (p − q) / (1 − q)。使用其中的四分之一到一半。见[凯利](../05-risk-portfolio/kelly-criterion.md)。\n5. **跟踪校准度**：在你判断为 70% 的所有事件中，是否大约 70% 发生了？没有这个，你就不知道自己是否有能力。\n6. 阅读**结算规则**；很多亏损源于误解了什么才算数。\n\n## 已知规律\n\n- **热门–冷门偏差：**在博彩式市场中，冷门往往被高估。\n- 薄弱市场在新闻发布后**更新缓慢**。\n- 同一事件的**跨平台价差**（如果结算规则完全一致，就是纯套利）。\n\n## Claude Code 工具（quants.md）\n\nPolymarket 工具 · Kalshi 工具 · kalshi-ai-trading-bot（先衡量优势是否真实）· prediction-market-mcp（多个平台的赔率）· DepthFeed MCP（订单簿深度）\n\n策略页面：[预测市场错误定价](../02-strategies/market-microstructure/prediction-market-mispricing.md)\n\n> [!CAUTION]\n> 请确认预测市场在你所在地区是合法的。永远不要利用你无权使用的信息进行交易。"
+    },
+    {
+      "id": "risk-drawdowns-and-crashes",
+      "title": "回撤与崩盘",
+      "domain": "05-risk-portfolio",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "risk",
+        "position-sizing",
+        "drawdowns-and-crashes"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "所需涨幅 = 1 / (1 − 亏损) − 1。📘 [亏损回本（3D）](https://hft.md/formulas/mental-math/loss-recovery/)",
+      "path": "kb/05-risk-portfolio/drawdowns-and-crashes.md",
+      "lines": 55,
+      "headings": [
+        "亏损的不对称性",
+        "每个系统化交易者都应该了解的崩盘",
+        "专业人士如何保护自己",
+        "你的崩盘演习"
+      ],
+      "body_excerpt": "# 回撤与崩盘\n\n## 亏损的不对称性\n\n| 亏损 | 回本所需涨幅 |\n|---|---|\n| −10% | +11% |\n| −20% | +25% |\n| −30% | +43% |\n| −50% | +100% |\n| −75% | +300% |\n| −90% | +900% |\n\n> 所需涨幅 = 1 / (1 − 亏损) − 1。\n\n这就是为什么避免大亏比抓住大涨更重要。\n\n## 每个系统化交易者都应该了解的崩盘\n\n| 年份 | 事件 | 教训 |\n|---|---|---|\n| 1987 | 黑色星期一，标普单日 −20% | 厚尾是真实的；「投资组合保险」放大了抛售 |\n| 1998 | LTCM 崩溃 | 杠杆 + 拥挤的收敛交易 + 相关性飙升 |\n| 2007 | 量化地震（8 月） | 拥挤的统计套利组合同时去杠杆 |\n| 2008 | 全球金融危机 | 套息交易和卖波动率爆仓；相关性 → 1 |\n| 2009 | 动量崩盘 | 超跌股暴力反弹，重创空头一侧 |\n| 2010 | 闪电崩盘 | 流动性可能在几分钟内消失 |\n| 2018 | 波动率末日（2 月） | 做空 VIX 的产品一天内损失大部分价值 |\n| 2020 | 新冠崩盘 | 史上最快的熊市；连债券都出现流动性紧张 |\n| 2022 | 股债双杀；加密崩盘（Terra、FTX） | 60/40 和风险平价受损；加密中的对手方风险 |\n\n## 专业人士如何保护自己\n\nhft.md 的指南 **[顶级基金如何熬过崩盘](https://hft.md/crash/)** 把它分为五个层次：生存仓位、风险均衡的组合、趋势跟踪与波动率目标、用期权做尾部对冲，以及把它们全部结合起来，配有实时模型和 1987 年以来的每一次崩盘。\n\n在本仓库中：\n- **平衡：**[风险平价](../02-strategies/multi-asset/risk-parity.md)\n- **适应：**[时间序列动量](../02-strategies/multi-asset/time-series-momentum.md)、[趋势过滤](../02-strategies/multi-asset/trend-filter-asset-allocation.md)、[波动率目标](../02-strategies/multi-asset/volatility-targeting.md)\n- **仓位：**[仓位管理](position-sizing.md)、[凯利](kelly-criterion.md)\n\n## 你的崩盘演习"
+    },
+    {
+      "id": "risk-kelly-criterion",
+      "title": "凯利公式",
+      "domain": "05-risk-portfolio",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "risk",
+        "position-sizing",
+        "kelly-criterion"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "f\\\\* = p − q / b",
+      "path": "kb/05-risk-portfolio/kelly-criterion.md",
+      "lines": 54,
+      "headings": [
+        "公式",
+        "例子",
+        "为什么实践者用半凯利（或更少）",
+        "它出现在哪里"
+      ],
+      "body_excerpt": "# 凯利公式\n\n当你有优势时，应该拿多少本金去下注？太少增长慢，太多即使有优势也会破产。凯利就是让长期增长最大化的那个规模。\n\n## 公式\n\n对于一个以概率 p 赢得 b 倍本金、以概率 q = 1 − p 输掉本金的赌注：\n\n> **f\\* = p − q / b**\n\n对于平均超额收益为 μ、波动率为 σ 的连续收益：\n\n> **f\\* ≈ μ / σ²**（基于夏普的增长最优组合版本：杠杆 ≈ 夏普 / σ）\n\n## 例子\n\n胜率 55%，赔率 1:1（b = 1）→ f\\* = 0.55 − 0.45 / 1 = **每次下注本金的 10%**。\n\n超额收益 8%、波动率 16% 的策略 → f\\* ≈ 0.08 / 0.16² = **3.1 倍杠杆**。这个数字正好说明了为什么全凯利很危险。\n\n## 为什么实践者用半凯利（或更少）\n\n- **你对优势的估计是错的。**高估优势会让凯利过度下注，后果可能是灾难性的。下注不足只损失一点增长。\n- **回撤巨大。**在全凯利下，你的本金某个时候被腰斩的概率大约是 50%。\n- **半凯利**保留了约 75% 的增长率，回撤却小得多。\n\n| 凯利比例 | 增长率（相对全凯利） | 波动率（相对全凯利） |\n|---|---|---|\n| 0.25 | 约 44% | 25% |\n| 0.5 | 约 75% | 50% |\n| 1.0 | 100% | 100% |\n| 2.0 | **0%**（增长消失） | 200% |\n\n下注**两倍**凯利，长期增长为零；超过这个比例，即使有正优势也必然破产。\n\n## 它出现在哪里\n\n- [预测市场](../04-execution-microstructure/prediction-markets.md)中的仓位（根据你的概率优势使用分数凯利）\n- [风险平价](../02-strategies/multi-asset/risk-parity.md)中的杠杆决策\n- 面试经典题：见 [hft.md 题库](https://hft.md/questions/)"
+    },
+    {
+      "id": "risk-position-sizing",
+      "title": "仓位管理",
+      "domain": "05-risk-portfolio",
+      "subdomain": "",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "risk",
+        "position-sizing"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "仓位 =（权益 × 风险 %）/（入场价 − 止损价）",
+      "path": "kb/05-risk-portfolio/position-sizing.md",
+      "lines": 57,
+      "headings": [
+        "1. 固定比例（每笔风险）",
+        "2. 波动率仓位（单个仓位的风险平价）",
+        "3. 基于 ATR 的止损与仓位",
+        "4. 对整个组合做波动率目标",
+        "5. 凯利（以及为什么不该用全凯利）",
+        "组合层面的限制"
+      ],
+      "body_excerpt": "# 仓位管理\n\n两个使用相同信号的交易者，仅仅因为仓位不同，结果就可能完全不同。\n\n## 1. 固定比例（每笔风险）\n\n每笔交易拿权益的固定百分比去冒险，以止损被触发时的亏损来衡量。\n\n> **仓位 =（权益 × 风险 %）/（入场价 − 止损价）**\n\n例子：20,000 美元账户，1% 风险 = 200 美元。50 美元买入，止损 46 美元 → 每股风险 4 美元 → **50 股**。\n\n系统化策略常见的风险比例：每笔 0.25–1%。\n\n## 2. 波动率仓位（单个仓位的风险平价）\n\n让每个仓位的预期波动率相同，而不是金额相同。\n\n> **权重 = 目标波动率 / 资产波动率**\n\n例子：每个仓位目标年化 10% 波动率。债券波动 6% → 权重 1.67（需要杠杆）或上限设为 1；比特币波动 60% → 权重 0.17。[时间序列动量](../02-strategies/multi-asset/time-series-momentum.md)和[风险平价](../02-strategies/multi-asset/risk-parity.md)就是这样确定仓位的。\n\n## 3. 基于 ATR 的止损与仓位\n\n平均真实波幅（ATR）衡量包括跳空在内的典型日内波动。把止损设在 k × ATR（例如 2 ATR），再用固定比例公式计算仓位，在波动大的市场中会自动缩小仓位。\n\n## 4. 对整个组合做波动率目标\n\n调整整个组合，使其估计波动率保持在目标附近（例如 10–15%）。见[波动率管理组合](../02-strategies/multi-asset/volatility-targeting.md)，并运行 `python code/strategies/volatility_targeting.py`。\n\n## 5. 凯利（以及为什么不该用全凯利）\n\n数学上增长最优的仓位，但对回撤极其残酷，并且对优势估计的误差非常敏感。阅读[凯利页面](kelly-criterion.md)。\n\n## 组合层面的限制\n\n| 限制 | 合理的起点 |\n|---|---|\n| 每笔最大风险 | 权益的 0.5–1% |\n| 每日最大亏损 | 2–3% → 当天停止交易 |\n| 单一仓位上限 | 权益的 10–20%（不加杠杆） |\n| 总杠杆上限 | 实盘满一年之前 1–2 倍 |\n| 触发复盘的最大回撤 | 15–20% → 停下、复盘、调整仓位 |"
+    },
+    {
+      "id": "sys-ai-agent-quant-boundaries",
+      "title": "AI Agent 加密量化技术栈与确定性边界",
+      "domain": "06-research-systems",
+      "subdomain": "architecture",
+      "kind": "architecture",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot",
+        "multi-asset"
+      ],
+      "tags": [
+        "ai-agent",
+        "deterministic-core",
+        "architecture",
+        "guardrails",
+        "monitoring",
+        "crypto"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。",
+      "path": "kb/06-research-systems/ai-agent-quant-boundaries.md",
+      "lines": 48,
+      "headings": [
+        "1. 职责切分：AI 该做什么 vs 确定性代码该做什么",
+        "2. 个人 / 小团队“最少后悔”准生产栈",
+        "关联卡片"
+      ],
+      "body_excerpt": "# AI Agent 加密量化技术栈与确定性边界\n\n> **核心判断**：一句话架构原则——**AI 做辅助侧车（Sidecar），确定性代码（Deterministic Code）做主控制面**。让 AI 帮你大幅提速研究、代码审查与异常诊断，但绝不让非确定性 LLM 直接掌控实盘下单权。\n\n---\n\n## 1. 职责切分：AI 该做什么 vs 确定性代码该做什么\n\n| 能力域 | 归属 | 原因 |\n| :--- | :---: | :--- |\n| 论文/帖子拆解、假设生成、回测脚本编写与消融归因 | **AI Agent** | 信息整合与代码迭代杠杆极高，容错成本低。 |\n| 独立挑刺审查、实盘亏损尸检、日志异常总结与日报 | **AI Agent** | 只读消费结构化数据，辅助人类快速定位根因。 |\n| 信号计算、下单状态机、保护止损、仓位限额与熔断 | **确定性代码** | 必须 100% 可复现、可单测、毫秒级响应、无幻觉风险。 |\n| 实盘发版、参数切换、资金划转与异常恢复决策 | **人工授权 + 确定性事务** | 涉及真金白银与不可逆外部副作用，必须显式范围授权。 |\n\n---\n\n## 2. 个人 / 小团队“最少后悔”准生产栈\n\n- **研究与探索**：Python + DuckDB + Parquet + 向量化扫描（如 vectorbt）+ 离线统计审计；\n- **执行与模拟盘**：确定性交易引擎 / Freqtrade（或自研轻量严格状态机）+ 官方交易所 SDK / CCXT；\n- **观测与审计**：结构化只追加成交/订单日志 + 轻量指标告警 + 每日对账；\n- **部署**：单机 VPS + Docker Compose（克制过早引入微服务、Kafka、K8s）；\n- **AI 接入层**：仅挂载只读数据/报告查询工具与离线研究脚本，严格遵守 [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)。\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)"
+    },
+    {
+      "id": "sys-crypto-factor-layer",
+      "title": "面向 CEX 中低频研究的加密因子层设计",
+      "domain": "06-research-systems",
+      "subdomain": "factors",
+      "kind": "architecture",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "crypto",
+        "factors",
+        "funding",
+        "open-interest",
+        "liquidity",
+        "cross-sectional",
+        "data-requirements"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。",
+      "path": "kb/06-research-systems/crypto-factor-layer.md",
+      "lines": 58,
+      "headings": [
+        "1. 五大核心因子家族",
+        "2. 因子研究的数据最低要求",
+        "3. CTA 时间序列 vs 横截面多空的关系",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 面向 CEX 中低频研究的加密因子层设计\n\n> **核心判断**：对 CEX 中低频加密研究，真正的问题不是“怎么把股票几百个因子照搬过来”，而是**哪些加密原生状态变量能在扣除真实费率与流动性约束后，稳定解释时间序列或横截面收益**。\n\n---\n\n## 1. 五大核心因子家族\n\n1. **收益 / 动量 / 趋势（最稳健的跨市场迁移主干）**：\n   - 多周期收益、均线差、突破距离、趋势持续性、残差动量（剥离 BTC 大盘 Beta 后的相对强弱）。\n2. **波动率 / 路径特征（更适合做仓位缩放与体制过滤）**：\n   - 已实现波动率、ATR%、上下行波动不对称、波动率的波动率（vol-of-vol）、趋势效率比。这类特征多数时候不适合单独做方向信号，但非常适合作为**波动率目标杠杆**和**风险体制开关**。\n3. **流动性 / 可交易性（既是过滤器也是风控输入）**：\n   - 成交额（quote/dollar volume）、成交笔数、换手持续性、成交量冲击。很多纸面高夏普山寨币因子一旦剔除低流动性尾部币种会瞬间消失。\n4. **Funding / Basis / Open Interest（最加密原生的变量）**：\n   - 资金费率水平/变化/z-score、永续相对指数/标记价基差、持仓量（OI）水平与价量/价仓背离。\n   - **关键区分**：这类指标既是潜在 Alpha，但更常扮演**拥挤度（crowding）与清算崩盘风险预警**角色。\n5. **横截面变换原语（多币种选币必需）**：\n   - 按同一时间戳做截面百分位排名（percentile rank）、截面对齐 z-score、剥离大盘后的残差排序、市场广度（breadth）与离散度（dispersion）。\n\n---\n\n## 2. 因子研究的数据最低要求\n\n- **OHLCV + 成交额 + 成交笔数**：统一 UTC 时间戳、无缺失跳洞、明确标注标的上市/下架时间（防幸存者偏差）；\n- **永续合约历史资金费率（8h/周期）与标记/指数价格**：绝不能用常数假设替代历史真实资金费；\n- **持仓量（OI）与盘口快照（可选）**：用于拥挤度与容量评估。\n\n---\n\n## 3. CTA 时间序列 vs 横截面多空的关系\n\n- **时间序列（TSMOM / 单币趋势）**：赚单边大趋势与波动扩张的钱，对 BTC/ETH 主流币容量大；\n- **横截面（CS 排序多空）**：做多强币、做空弱币以对冲大盘 Beta，但对山寨币借币/资金费、换手摩擦与极端逼空尾部风险极度敏感。两者应分层评估，不可混用同一套止损逻辑。\n\n---\n\n## 关联卡片\n\n- [加密货币横截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)\n- [资金费率套息 / 期现基差](../02-strategies/crypto/funding-rate-basis.md)\n- [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)\n- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)"
+    },
+    {
+      "id": "sys-crypto-quant-five-layer-architecture",
+      "title": "加密量化系统五层架构总图",
+      "domain": "06-research-systems",
+      "subdomain": "architecture",
+      "kind": "architecture",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "architecture",
+        "crypto",
+        "five-layer",
+        "research",
+        "portfolio",
+        "execution",
+        "operations"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "从数据准备、研究验证、研究自动化、组合与风险、执行与运营五层划分加密量化系统边界，避免把研究探索、回测验证和实盘资金控制揉成一团。",
+      "path": "kb/06-research-systems/crypto-quant-five-layer-architecture.md",
+      "lines": 47,
+      "headings": [
+        "五层职责与边界",
+        "演进顺序建议",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 加密量化系统五层架构总图\n\n> **核心判断**：一套能长期演进的加密量化系统，必须在架构上把**“发现和验证 Alpha”**与**“确定性管钱执行”**彻底解耦。任何把研究脚本、组合风控和实盘发单写在一起的单体架构，都会在二次迭代时陷入难以归因的泥潭。\n\n---\n\n## 五层职责与边界\n\n| 层级 | 核心职责 | 关键产物 | 严禁越界 |\n| :---: | :--- | :--- | :--- |\n| **L1 数据与特征层** | 原始行情、8h 资金费、持仓量、交易对元数据清洗对齐，Point-in-time Parquet 落盘 | 干净时序数据集 + 因子特征表 | 不含任何未来函数或临时手工修补 |\n| **L2 研究与验证层** | 因子 IC/Rank IC 诊断、策略回测、滚动前推、6 层反过拟合与跨币种零重调审计 | 标准化实验报告 + 证伪封箱记录 | 不直接碰实盘 API 密钥 |\n| **L3 研究自动化层（可选）** | AI Agent 辅助提假设、写实验、汇总消融与排查归因（如 RD-Agent 范式） | 候选假设、对比报告与缺陷线索 | **绝不直接绕过人工与门禁改线上参数** |\n| **L4 组合与风险层** | 多策略权重分配、波动率目标动态杠杆、相关性/尾部回撤约束与资金容量控制 | 目标仓位与风控预算 | 不依赖单一策略局部视角决定账户总风险 |\n| **L5 执行与运营层** | 确定性下单引擎、Maker-First 拆单、保护止损、交易所实态对账、告警与灰度发版 | 订单状态机与只追加审计日志 | 不由非确定性 LLM 直接决定下单动作 |\n\n---\n\n## 演进顺序建议\n\n1. **先打通 L1 + L2 + L5 最小闭环**：保证数据干净、回测诚实、实盘确定性可控；\n2. **再补强 L4 组合与风控层**：用波动率目标与低相关多策略压降尾部回撤、扩大容量；\n3. **最后引入 L3 研究自动化层**：只有在 L2 验证门禁已经机械化（如 `overfit-guard` / `trade-autopsy`）之后，AI 自动研究才不会沦为“高速制造过拟合噪声的工厂”。\n\n---\n\n## 关联卡片\n\n- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)"
+    },
+    {
+      "id": "sys-data-sources-and-brokers",
+      "title": "量化数据源、券商 API 与免费替代清单",
+      "domain": "06-research-systems",
+      "subdomain": "tooling",
+      "kind": "tooling",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp",
+        "fx",
+        "futures"
+      ],
+      "tags": [
+        "data-sources",
+        "brokers",
+        "apis",
+        "tooling",
+        "free-data"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "汇总美股、宏观、期权、加密货币与链上量化常用数据源、券商/交易所 API 及零成本起步替代方案。",
+      "path": "kb/06-research-systems/data-sources-and-brokers.md",
+      "lines": 152,
+      "headings": [
+        "数据源地图",
+        "股票与 ETF",
+        "因子与学术数据",
+        "宏观",
+        "期货、外汇与期权",
+        "加密与链上",
+        "谁在交易什么（公开申报）",
+        "数据卫生检查清单",
+        "券商、交易所与 API",
+        "选择前要检查什么",
+        "低成本与免费替代方案",
+        "一套 0 元起步组合"
+      ],
+      "body_excerpt": "# 量化数据源、券商 API 与免费替代清单\n\n## 数据源地图\n\n<sub>[工具](data-sources-and-brokers.md)</sub>\n\n好的研究始于你真正理解的数据。免费数据足够学习使用；在相信结果之前，要了解它的局限。\n\n### 股票与 ETF\n\n| 来源 | 成本 | 说明 |\n|---|---|---|\n| Yahoo Finance，通过 [yfinance](https://github.com/ranaroussi/yfinance) | 免费 | 日度复权价格，历史较长；非官方，偶有缺口；只有**当前**代码（幸存者偏差） |\n| Alpha Vantage | 免费密钥 / 付费 | 价格、基本面、带希腊字母的期权、指标；有面向 Claude 的官方 MCP |\n| Massive（原 Polygon） | 免费层 / 付费 | 股票、期权、外汇、加密、新闻；官方 MCP |\n| Financial Datasets | 付费 | 为 AI 智能体整理的价格、财报和申报文件 |\n| [SEC EDGAR](https://www.sec.gov/edgar/search/) | 免费 | 美国官方申报；使用 [edgartools](https://github.com/dgunning/edgartools) 或 SEC EDGAR MCP |\n| 券商 API（Alpaca、IBKR、Zerodha……） | 需开户 | 往往是最好的免费实时数据，见[券商与 API](data-sources-and-brokers.md) |\n| quants.md 上的印度市场 | 免费 / 需开户 | 通过 Kite MCP 和社区服务器获取 NSE/BSE |\n\n### 因子与学术数据\n\n| 来源 | 说明 |\n|---|---|\n| [Ken French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | 免费的因子收益（市场、规模、价值、动量、盈利能力、投资），可追溯到 1926 年。检查「我的阿尔法是不是只是一个因子？」的必备工具 |\n| [AQR datasets](https://www.aqr.com/Insights/Datasets) | 免费的因子和策略收益序列（价值、动量、质量、BAB、时间序列动量） |\n| [Open Source Asset Pricing](https://www.openassetpricing.com/) | 200 多个已发表股票收益预测因子的免费复现 |\n\n### 宏观\n\n| 来源 | 说明 |\n|---|---|\n| [FRED](https://fred.stlouisfed.org/) | 80 万多个美国及全球宏观序列；有面向 Claude 的 FRED MCP。注意数据修订：需要历史时点数据时使用 ALFRED 的历史版本 |\n| [World Bank](https://data.worldbank.org/)、[IMF](https://data.imf.org/)、[OECD](https://data.oecd.org/) | 跨国宏观数据 |\n\n### 期货、外汇与期权\n\n| 来源 | 说明 |\n|---|---|\n| 券商 API（IBKR） | 开户后可获得期货和期权数据 |\n| [CBOE](https://www.cboe.com/) | VIX 和指数期权数据，部分免费 |\n| QuantConnect | 平台内的大型多资产数据集；官方 MCP |\n\n### 加密与链上\n\n| 来源 | 说明 |\n|---|---|\n| 通过 [CCXT](https://github.com/ccxt/ccxt) 访问交易所 API | 来自 100 多家交易所的免费 K 线、订单簿、资金费率 |\n| CoinGecko | 免费、无需密钥的市场数据；托管 MCP |\n| DexPaprika | 30 多条链上的 DEX 池子和交易，无需密钥 |\n| [DefiLlama](https://defillama.com/) | TVL、收益率、费用、稳定币；面向 Claude 的技能 |\n| Bitquery | 链上交易分析 |\n| 0xArchive | Hyperliquid 和 Lighter 的历史订单簿、成交和资金费率 |\n\n值得衡量什么，见[链上数据](../04-execution-microstructure/onchain-data.md)。\n\n### 谁在交易什么（公开申报）\n\n13F 持仓、内部人交易、国会议员交易、空头头寸和巨鲸钱包：hft.md 列出了 **[58 个免费追踪工具](https://hft.md/insider/)**，**[Jane Street 实时终端](https://hft.md/js-live/)**展示 Jane Street 申报的持仓。\n\n### 数据卫生检查清单\n\n- [ ] 已针对拆股/分红复权（或你自己复权）\n- [ ] 包含已消亡/退市的资产，或者已承认存在幸存者偏差\n- [ ] 时间戳和时区已对齐\n- [ ] 历史时点：基本面/宏观数据是**当时**已知的，而不是后来修订的\n- [ ] 抽查过：画出来，找找尖峰和平线\n\n---\n\n## 券商、交易所与 API\n\n<sub>[工具](data-sources-and-brokers.md)</sub>\n\n根据 **API**、**模拟交易**、**成本**和**你需要的市场**来选择券商。只有在装好[安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)之后，才把它连接到 Claude "
+    },
+    {
+      "id": "sys-open-source-quant-projects-landscape",
+      "title": "开源量化生态项目横向评析",
+      "domain": "06-research-systems",
+      "subdomain": "ecosystem",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp",
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "open-source",
+        "ecosystem",
+        "qlib",
+        "lean",
+        "vn-py",
+        "tradingagents",
+        "finrl",
+        "comparison"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "从工程成熟度与落地可行性将主流开源量化项目分为三档：生产级基础设施（Qlib / LEAN / VeighNa）、研究与演示型多 Agent/RL 框架（TradingAgents / FinRL）以及偏教学原型项目。",
+      "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
+      "lines": 48,
+      "headings": [
+        "1. 按落地可行性分档",
+        "2. 选型避坑准则",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 开源量化生态项目横向评析\n\n> **核心判断**：评估开源量化项目时，必须把**“叙事很性感（如多 Agent 角色扮演讨论买卖）”**和**“工程上真能拿来做严谨回测与稳定执行”**彻底分开。多个 LLM 一起开会讨论行情，并不会凭空创造正期望 Alpha。\n\n---\n\n## 1. 按落地可行性分档\n\n| 档位 | 代表项目 | 核心定位 | 适合场景与局限 |\n| :--- | :--- | :--- | :--- |\n| **第一档：成熟基础设施** | **Qlib** | AI/ML 因子研究与验证平台 | 因子挖掘、模型对比与滚动研究极强；非实盘执行引擎。 |\n| **第一档：成熟基础设施** | **QuantConnect LEAN** | 全栈量化回测与实盘引擎 | Alpha/组合/风控/执行分层最规范；单人部署维护偏重。 |\n| **第一档：成熟基础设施** | **VeighNa (vn.py)** | 国内期货/多市场事件驱动交易框架 | 实盘接口与国内期货生态成熟；偏执行栈而非现代 ML 因子研究栈。 |\n| **第一档：加密执行专长** | **Freqtrade / Nautilus Trader** | 加密实盘验证 / Rust+Python 高保真事件引擎 | 分别适合中小规模加密执行校验与机构级高频/多资产升级。 |\n| **第二档：研究与原型型** | **TradingAgents** | 多智能体角色协作投研框架 | 适合做投研辅助报告与原型展示；“多 Agent 讨论”不等于稳定 Alpha，缺乏严谨滑点/风控底座。 |\n| **第二档：研究与原型型** | **FinRL** | 强化学习量化实验框架 | 适合学术实验与 RL 教学；直接上实盘极易因非平稳性与奖励塑形缺陷失效。 |\n| **第三档：教学/早期项目** | 各类轻量演示框架（如早期 `abu` 等） | 入门概念体验 | 维护停滞或架构陈旧，不建议作为现代量化生产底座。 |\n\n---\n\n## 2. 选型避坑准则\n\n1. **看验证底座，不看宣传曲线**：任何宣称自带高收益策略的开源项目，默认先怀疑样本内过拟合与缺失成本。\n2. **先定场景再选框**：做股票因子研究看 Qlib，做加密中低频执行校验看 Freqtrade / Nautilus，做投研信息整理才参考多 Agent 框架。\n\n---\n\n## 关联卡片\n\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)"
+    },
+    {
+      "id": "sys-qlib-methodology-and-crypto-migration",
+      "title": "Qlib 方法论深度评析与加密市场迁移指南",
+      "domain": "06-research-systems",
+      "subdomain": "frameworks",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "qlib",
+        "workflow",
+        "datahandler",
+        "factors",
+        "ic",
+        "rolling-validation",
+        "crypto"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操作系统；迁移到加密市场应借其分层研究链路、Score 评价体系与滚动实验纪律，而绝不照搬其股票默认标签与 Alpha158 配置。",
+      "path": "kb/06-research-systems/qlib-methodology-and-crypto-migration.md",
+      "lines": 54,
+      "headings": [
+        "1. Qlib 到底是什么、不是什么",
+        "2. 最值得迁移的三大方法论",
+        "3. 迁移到加密市场必须重写的四大假设",
+        "关联卡片"
+      ],
+      "body_excerpt": "# Qlib 方法论深度评析与加密市场迁移指南\n\n> **核心判断**：把 Qlib 用在加密货币上，正确姿态是**迁移它的方法论骨架（数据 → 特征 → 标准化 → Score → 诊断 → 组合 → 滚动验证）**，而不是机械克隆它的美股/A 股默认配置与 Alpha158 因子集。\n\n---\n\n## 1. Qlib 到底是什么、不是什么\n\n- **是什么**：微软开源的 **AI-oriented 量化研究与验证平台**，核心链路为 `Expression Engine → DataHandlerLP / Processor → Dataset → Model → Recorder / Workflow → Portfolio Strategy → Backtest Report`。\n- **不是什么**：它不是低延迟实盘 OMS/EMS，也不是原生支持 24/7 加密永续合约资金费与爆仓机制的交易引擎。\n\n---\n\n## 2. 最值得迁移的三大方法论\n\n1. **`DataHandlerLP` 的拟合/变换分离**：严格区分在训练集上 `fit` 的标准化器（如截面去极值、Z-score）与在验证/测试集上 `transform` 的推理流程，从架构上杜绝全样本统计前视泄露。\n2. **Score-Based 评价范式**：把模型输出视为可排序的横截面 `score`，先独立跑 IC / Rank IC、分层单调性与换手率诊断，再讨论怎么映射到组合权重，而不是直接端到端调最终净值。\n3. **Rolling Task 与实验可复现管理**：针对金融市场强非平稳性，把 `train / valid / test` 滚动切分、配置快照与实验指标全部自动化记录，避免不可复现的手工实验。\n\n---\n\n## 3. 迁移到加密市场必须重写的四大假设\n\n| 维度 | 股票默认约定（不可照搬） | 加密市场正确口径 |\n| :--- | :--- | :--- |\n| **交易时钟** | 固定交易日、开收盘集合竞价、T+1/涨跌停 | 24/7 连续市场，按 UTC 小时/分钟切分，无停板保护 |\n| **价格与标签** | 复权收盘价收益率 | 区分 `last / mark / index` 价格，明确执行延迟与盘口滑点 |\n| **持有成本** | 佣金 + 印花税 + 融券费 | Maker/Taker 双费率 + **每 8 小时真实资金费率** + 杠杆强平风险 |\n| **因子特征** | 财报基本面 + Alpha158 日频量价 | 动量/波动/流动性 + **Funding / Basis / Open Interest** 加密原生状态 |\n\n---\n\n## 关联卡片\n\n- [面向 CEX 中低频研究的加密因子层设计](crypto-factor-layer.md)\n- [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)\n- [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](transformer-vs-tabular-in-quant.md)\n- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)"
+    },
+    {
+      "id": "sys-quant-research-stack-overview",
+      "title": "程序化交易栈 vs 真正的量化研究栈",
+      "domain": "06-research-systems",
+      "subdomain": "architecture",
+      "kind": "architecture",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities"
+      ],
+      "tags": [
+        "architecture",
+        "research-stack",
+        "factor",
+        "portfolio",
+        "backtesting",
+        "workflow"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "接行情、写规则、跑回测、连交易所只是程序化交易栈；真正的量化研究栈必须一等公民地支持特征工程、因子评分诊断、横截面排序、组合优化与实验管理。",
+      "path": "kb/06-research-systems/quant-research-stack-overview.md",
+      "lines": 48,
+      "headings": [
+        "1. 两类系统栈的核心分野",
+        "2. 完整量化研究系统的核心分层",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 程序化交易栈 vs 真正的量化研究栈\n\n> **核心判断**：**程序化交易栈**解决的是“怎么把规则自动跑起来”，而**量化研究栈**解决的是“这个信号到底有没有稳定可迁移的预测结构”。把两者混为一谈，是绝大多数个人/小团队量化项目长期在调参里打转的根因。\n\n---\n\n## 1. 两类系统栈的核心分野\n\n| 维度 | 程序化交易栈（Execution Stack） | 量化研究栈（Quant Research Stack） |\n| :--- | :--- | :--- |\n| **核心问题** | 怎么接行情、发订单、管仓位、做风控？ | 怎么发现、检验、组合有预测力的信号？ |\n| **典型模块** | Feed Adapter、事件驱动回测、OMS/EMS、滑点/费用模型、监控对账 | DataHandler、特征/因子工厂、IC/Rank IC 诊断、横截面排序、组合优化、滚动实验管理 |\n| **代表范式** | 各类交易机器人、纯事件回测框架 | Qlib、Alphalens、Quantopian Pipeline、LEAN 的 Alpha/Portfolio/Risk/Execution 四层分离 |\n| **主要盲区** | 容易把偶然过拟合的规则直接推上实盘 | 若无诚实执行层验证，高 IC 因子在真实摩擦下可能无法变现 |\n\n---\n\n## 2. 完整量化研究系统的核心分层\n\n1. **数据与特征准备层**：Point-in-time 清洗、复权与缺失值处理、严格零前视标签构造、横截面标准化（rank / z-score）。数据对齐一旦出错，下游全部研究作废。\n2. **因子挖掘与 Alpha 生成层**：从价格、波动、流动性、衍生品结构或基本面中提炼候选特征，统一输出可比较的预测分值。\n3. **因子诊断与验证层**：用 IC / Rank IC、分层单调性（quantile spread）、换手率、衰减曲线与多重检验（DSR/PBO/SPA）淘汰伪因子。\n4. **组合构建与风险控制层**：将预期收益与风险模型（协方差、波动率目标、相关性、敞口上限）转化为受约束的目标权重，而不是孤立看单策略。\n5. **诚实执行与实盘闭环层**：将目标权重交给确定性执行引擎，记录实盘与回测的执行缺口（Implementation Shortfall）并回灌研究。\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [面向 CEX 中低频研究的加密因子层](crypto-factor-layer.md)\n- [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)"
+    },
+    {
+      "id": "sys-quant-tech-stack-selection",
+      "title": "量化系统 10 维度技术选型指南",
+      "domain": "06-research-systems",
+      "subdomain": "tooling",
+      "kind": "architecture",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot",
+        "equities",
+        "multi-asset"
+      ],
+      "tags": [
+        "tech-stack",
+        "backtesting",
+        "duckdb",
+        "parquet",
+        "pandas",
+        "polars",
+        "freqtrade",
+        "nautilus",
+        "vectorbt"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "用成熟开源组件搭建量化研究栈，不为基础设施重造轮子：Pandas 研究 + Polars ETL + Parquet/DuckDB 存储 + 薄研究引擎配合专业执行仿真框架做交叉验证。",
+      "path": "kb/06-research-systems/quant-tech-stack-selection.md",
+      "lines": 55,
+      "headings": [
+        "1. 回测与研究引擎横向对比",
+        "2. 其余关键维度推荐组合",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 量化系统 10 维度技术选型指南\n\n> **核心判断**：单人或小团队做量化，最致命的时间浪费是“花 80% 精力重造通用基础设施”。原则是**核心研究层保持极薄可控，重型执行仿真、资金费建模与前视检测交给成熟开源框架交叉校验**。\n\n---\n\n## 1. 回测与研究引擎横向对比\n\n| 框架 | 加密永续支持 | Funding 建模 | 多资产/组合 | 前视防护 | 推荐定位 |\n| :--- | :---: | :---: | :---: | :---: | :--- |\n| **Freqtrade** | ✅ 原生 | ✅ 原生 | 部分 | ✅ 强 | 执行真实度验证 / dry-run / live bridge |\n| **Nautilus Trader** | ✅ 原生 | 需扩展 | ✅ 强 | ✅ 强 | 后期高保真事件驱动升级（Rust 核心 + Python API） |\n| **QuantConnect LEAN** | ✅ 原生 | ✅ 原生 | ✅ 强 | ✅ 强 | 全栈最完整，但单人维护偏重 |\n| **VectorBT (OSS)** | 部分 | ❌ | ✅ 强 | 手动 | 高速向量化初筛与参数高原扫描 |\n| **Backtrader / Zipline** | ❌ | ❌ | 股票为主 | 弱/部分 | 偏传统美股/旧生态，不适合加密永续 |\n\n**为什么不要强行用交易 Bot 框架当因子研究核心**：Bot 框架的心智模型是“单交易对回调发单”，而因子研究需要“横截面排序 → IC 诊断 → 组合权重 → 滚动前推”。最佳实践是**薄自研研究层 + 成熟执行框架交叉校验**（同一组信号在两边跑，净值差超阈值即报警查 Bug）。\n\n---\n\n## 2. 其余关键维度推荐组合\n\n| 维度 | 推荐默认方案 | 取舍理由 |\n| :--- | :--- | :--- |\n| **数据处理** | **Pandas（研究默认）+ Polars（重型 ETL）** | Alphalens / QuantStats / scikit-learn 均原生吃 Pandas，研究层省去反复转换；大文件清洗交 Polars。 |\n| **历史数据存储** | **Parquet + DuckDB** | 零运维单文件列存，DuckDB 直接 SQL 聚合数百万根 K 线，初期无需重型时序数据库。 |\n| **因子诊断** | **Alphalens / 自建轻量 IC 管线** | 独立交叉核验 IC / Rank IC、分层收益与换手。 |\n| **组合优化** | 初期规则化分配（等权/反波动率/风险平价），有稳健 Alpha 后再上 **CVXPY** | 避免在弱信号上做病态协方差矩阵求逆。 |\n| **参数与实验管理** | **Optuna + 结构化实验台账（JSONL/YAML）** | 记录全量试验池 $N_{\\text{total}}$ 以支撑后续 DSR/PBO 审计。 |\n| **交易所接入** | 单所主力先用官方 SDK，多所再引入 **CCXT** | 官方 SDK 对永续合约特殊订单类型（Post-Only/Reduce-Only/条件单）语义更精准。 |\n| **监控与部署** | **Docker Compose + 结构化日志 + 轻量指标告警** | 个人 VPS 够稳够简，避免过早引入 Kubernetes / Kafka。 |\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)"
+    },
+    {
+      "id": "sys-rd-agent-and-research-automation",
+      "title": "RD-Agent 与量化研究自动化层的定位边界",
+      "domain": "06-research-systems",
+      "subdomain": "automation",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "rd-agent",
+        "research-automation",
+        "agent-loop",
+        "qlib",
+        "overfitting",
+        "workflow"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "RD-Agent 不是直接接交易所的交易机器人，而是围绕“提假设→写代码→跑实验→看反馈→迭代”构建的研发自动化层；它必须架在诚实回测与严格反过拟合门禁之上。",
+      "path": "kb/06-research-systems/rd-agent-and-research-automation.md",
+      "lines": 55,
+      "headings": [
+        "1. 核心架构与运行闭环",
+        "2. Qlib × RD-Agent × 执行引擎的分层协作",
+        "3. 使用研究自动化层的三大风险红线",
+        "关联卡片"
+      ],
+      "body_excerpt": "# RD-Agent 与量化研究自动化层的定位边界\n\n> **核心判断**：RD-Agent 的准确位置是**“量化研究自动化层 / 研发工厂”**，而不是“自主实盘交易 Agent”。如果底层数据与验证门禁不诚实，自动化研究闭环只会以百倍速度批量生产过拟合假策略。\n\n---\n\n## 1. 核心架构与运行闭环\n\nRD-Agent 把研发拆成 **R（Research 提假设）** 与 **D（Development 实现与验证）** 两个交替推进的阶段，核心模块分为：\n- **`core/`**：围绕 `Scenario → Proposal → Experiment → Evaluation → Evolving` 驱动进化闭环；\n- **`components/`**：文档/论文阅读、代码生成、基准测试、知识反馈管理；\n- **`scenarios/`**：落地到量化因子挖掘、模型迭代、数据科学等垂直场景（与 Qlib 配合最为紧密）。\n\n---\n\n## 2. Qlib × RD-Agent × 执行引擎的分层协作\n\n| 层级 | 角色 | 代表组件 |\n| :--- | :--- | :--- |\n| **自动化研发层** | 批量提出因子/模型假设、读论文转代码、根据反馈迭代 | RD-Agent 或轻量自定义研究 Agent |\n| **研究与验证底座** | 提供统一数据契约、诚实回测、IC 诊断与反过拟合打分 | Qlib / 自建薄研究层 + `overfit-guard` |\n| **实盘执行层** | 确定性下单、仓位风控、对账与熔断 | 独立确定性交易网关（绝不由研究 Agent 直接接管） |\n\n---\n\n## 3. 使用研究自动化层的三大风险红线\n\n1. **隐性多重检验爆炸**：Agent 一晚就能自动跑出上百个变体；必须强制自动累加试验池计数 $N_{\\text{total}}$ 并跑 DSR / PBO / SPA，否则选出来的全是噪声冠军。\n2. **反馈指标诱导作弊**：如果只把样本内夏普喂给 Agent 当奖励信号，Agent 会迅速学会钻回测口径漏洞（如过拟合极端行情或利用数据泄露）。\n3. **算力与 Token 成本**：小团队在没有建立干净数据与诚实评估标准之前，不应盲目上重型全自动闭环；先用人工主导 + Agent 辅助单轮深度证伪，收益远高于盲目自动搜索。\n\n---\n\n## 关联卡片\n\n- [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)"
+    },
+    {
+      "id": "sys-transformer-vs-tabular-in-quant",
+      "title": "为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型",
+      "domain": "06-research-systems",
+      "subdomain": "modeling",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "transformer",
+        "lightgbm",
+        "xgboost",
+        "machine-learning",
+        "tabular",
+        "non-stationary",
+        "overfitting"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "低信噪比、非平稳且高度表格化的因子排序任务，归纳偏置天然偏向 GBDT（LightGBM/XGBoost）与轻量时序模型；Transformer 参数过重且易拟合过期噪声，不能盲目迷信大模型。",
+      "path": "kb/06-research-systems/transformer-vs-tabular-in-quant.md",
+      "lines": 45,
+      "headings": [
+        "1. 六大结构性原因",
+        "2. 实战模型选型建议",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型\n\n> **核心判断**：不是 Transformer 不够强，而是金融收益预测本质上是**高噪声表格学习 + 横截面排序 + 体制持续漂移**问题，而不是 NLP 式的稳态长序列建模。在此类场景下，LightGBM / XGBoost / 轻量 GRU/LSTM 击败重型 Transformer 是常态而非反常。\n\n---\n\n## 1. 六大结构性原因\n\n1. **信噪比极低，高容量模型优先记住噪声**：真实可预测信号极弱，Transformer 庞大的注意力参数极易拟合样本期偶然波动、短期风格偏移或标签瑕疵，导致样本内惊艳、样本外坍塌。\n2. **因子预测本质是表格任务（Tabular ML）**：在 Alpha158/Alpha360 这类按日/按小时横截面因子排序任务中，树模型天然擅长处理异质特征、阈值切分、缺失值与中小样本非线性交互。\n3. **非平稳性与体制切换**：自然语言语法千年不变，但金融市场的风格、拥挤度与流动性结构每隔几个季度就会切换，全局注意力学到的复杂长程依赖极易过期。\n4. **有效样本量远小于表面行数**：同日横截面资产共享宏观因子、相邻 K 线高度自相关，表面百万行数据对应的独立有效样本量其实非常有限，喂不饱吃数据的深层 Transformer。\n5. **训练损失与实盘目标错位**：模型最小化 MSE 或最大化 Rank IC，但实盘赚的是扣完换手费、滑点与回撤后的净复利。高频抖动的高 IC 预测常常在扣费后翻负。\n6. **金融局部结构偏置**：多数有效量价特征是局部、短周期、稀疏的；TCN/GRU 捕捉短中期局部时序、LightGBM 做表格因子集成，往往比全连接全局注意力更贴合问题结构。\n\n---\n\n## 2. 实战模型选型建议\n\n- **第一基线永远从简单开始**：线性岭回归 / ElasticNet → LightGBM / CatBoost → 轻量时序（GRU/TCN）；\n- **仅在具备真实长序列高频/多模态结构数据时尝试 Transformer**：例如超高频盘口微结构序列、跨资产多源事件流，并强制配合 Purged/Embargoed CV、严格成本评估与滚动重训；\n- **把主要精力花在特征、标签与执行真实度上**，而不是无休止堆模型复杂度。\n\n---\n\n## 关联卡片\n\n- [量化机器学习基础与防泄露](../01-foundations/machine-learning.md)\n- [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)"
+    },
+    {
+      "id": "case-falsification-log",
+      "title": "案例拆解：raphaelbgr/falsification-log（假设证伪日志与执行现实主义）",
+      "domain": "07-postmortems-cases",
+      "subdomain": "postmortem",
+      "kind": "case-study",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "prediction-markets"
+      ],
+      "tags": [
+        "falsification",
+        "kill-filter",
+        "execution-realism",
+        "postmortem",
+        "microstructure"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "以“主动证伪而非寻找证据”为核心的量化研究纪律：通过 12 项杀伤测试与 8 步否决清单在投入开发前快速枪毙脆弱假设，并警惕 K 线采样频率与真实轮询执行脱节。",
+      "path": "kb/07-postmortems-cases/case-falsification-log.md",
+      "lines": 51,
+      "headings": [
+        "1. 核心机制：假设杀伤滤网（Hypothesis Kill Filter）",
+        "2. 经典反面教训：K 线定价 vs 轮询执行的模型崩塌",
+        "3. 工程化落地建议",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 案例拆解：raphaelbgr/falsification-log（假设证伪日志与执行现实主义）\n\n> **核心判断**：量化研究的核心产出往往不是“发现 1 个有效策略”，而是**低成本、不可逆地证伪 99 个看似诱人的假信号**，并把证伪边界封箱记录下来，防止半年后重蹈覆辙。\n\n---\n\n## 1. 核心机制：假设杀伤滤网（Hypothesis Kill Filter）\n\n面对一个新交易想法（来自论文、社区帖子或盘感），在写完整回测之前先过两道硬筛：\n1. **8 步快速否决清单（Discard Checklist）**：检查是否存在清晰的对手方与经济机制、是否依赖未复权/幸存者数据、成本翻倍后是否必然归零、容量是否远低于目标资金、是否依赖无法实现的盘口成交假设。\n2. **12 项证伪测试（Kill Tests）**：为每项测试事前设定明确的 `FAIL` 阈值（如执行现实主义、样本外坍塌、单笔离群依赖、费用敏感度、时间错位），触发任意核心硬否决项即立刻归档为 `DEAD`，停止投入算力。\n\n---\n\n## 2. 经典反面教训：K 线定价 vs 轮询执行的模型崩塌\n\n案例中一个高频剥头皮策略在实盘 66 笔真实成交后出现账本级亏损，核心根因属于**事前本可测量的执行模型失败**：\n- 回测按 1 分钟 K 线价格假设成交；\n- 实盘则是每 30 秒轮询一次，而高波动资产在单根 1 分钟 K 线内部就已经发生剧烈闪崩，导致真实成交价远劣于 K 线采样价。\n- **教训**：当策略的持仓周期或止损宽度接近 K 线颗粒度时，OHLCV K 线回测完全不可信，必须下沉到逐笔成交（tick/aggTrades）或盘口微结构回放。\n\n---\n\n## 3. 工程化落地建议\n\n- **建立“证伪封箱清单”**：每次证伪一个方向，记录标的、时间窗、核心证伪指标与失效原因；未来再有人提出类似点子时，先查封箱清单，除非底层市场结构发生根本变化，否则严禁重测。\n- **先测反面，再测正面**：写完假设后，优先设计最容易把它证伪的测试（例如 2× 摩擦 + 跳空穿价 + 未触碰标的盲测），能活下来再做精细优化。\n\n---\n\n## 关联卡片\n\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [案例拆解：clee12111/polymarket-autopsy](case-polymarket-autopsy.md)\n- [独立挑刺审查清单](../08-agent-workflows/hostile-quant-review-checklist.md)"
+    },
+    {
+      "id": "case-forex-postmortem",
+      "title": "案例拆解：djctwo/forex-postmortem（7 个月外汇自动化系统实盘尸检）",
+      "domain": "07-postmortems-cases",
+      "subdomain": "postmortem",
+      "kind": "case-study",
+      "markets": [
+        "fx"
+      ],
+      "tags": [
+        "postmortem",
+        "pre-registered-gate",
+        "entry-edge",
+        "counterfactual",
+        "analytics",
+        "forex"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "公开真实亏损账本的 7 个月外汇 EA 尸检：事前写死量化退出门禁，并用“同入场 + 事后上帝视角最优出场”反事实上限，彻底证伪系统入场边际并果断止损关停。",
+      "path": "kb/07-postmortems-cases/case-forex-postmortem.md",
+      "lines": 55,
+      "headings": [
+        "1. 案例事实速览",
+        "2. 最值得吸收的 3 条方法论",
+        "2.1 用“事后上帝视角最优出场”测入场边际上限",
+        "2.2 版本化修订纪律（Revision Discipline）",
+        "2.3 先排静默配置与实现 Bug，再归因市场",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 案例拆解：djctwo/forex-postmortem（7 个月外汇自动化系统实盘尸检）\n\n> **核心判断**：绝大多数亏损交易项目之所以无止境空转，是因为从未在数据到来之前写死“什么结果算失败”。本案例最有价值的遗产不是策略本身，而是**事前锁定退出门禁 + 反事实上限检验**两把手术刀。\n\n---\n\n## 1. 案例事实速览\n\n- **周期与系统**：约 7 个月运行 5 个 M15 流动性扫荡（liquidity-sweep）外汇自动化策略（ECN 真实行情模拟盘），配套 13 模块分析引擎与 24/7 自动监控流水线。\n- **真实结果**：`$5,000 → $3,807.61`，**0 个盈利月**，最终验证期单笔期望 `-$23.18`（胜率 `32%` vs 盈亏平衡所需 `58.7%`）。\n- **事前锁定门禁（Pre-Registered Gate）**：固定出场规则下，100 笔以上交易期望必须 $\\ge +\\$5.00/\\text{笔}$。\n- **结局**：数据未过门禁，项目按原定契约直接关停，不继续编故事调参。\n\n---\n\n## 2. 最值得吸收的 3 条方法论\n\n### 2.1 用“事后上帝视角最优出场”测入场边际上限\n很多交易者亏损后会陷入无限优化止盈/止损的循环。作者做了一个极其锋利的反事实测试：\n- 保持原有全部入场点不变，假设你能用**事后上帝视角（hindsight-optimal）**在每笔交易的最佳点位出场；\n- 结果即使在这种现实中不可能达到的理想上限下，单笔期望也只有 `+$0.65`（仅为门禁 `+$5.00` 的 13%）。\n- **结论**：这直接从数学上证明了**入场信号本身没有正向边际**，任何止盈止损微调都不可能把系统救活，省去了数月无效优化。\n\n### 2.2 版本化修订纪律（Revision Discipline）\n禁止在服务器上随手改参数。每次策略修改必须走闭环记录：\n1. 读取累计修订日志与最新分析快照；\n2. 给出带明确参数值和预期影响的改动假设；\n3. **在上线前写明验收失败的撤回标准**，上线后严格对照数据复核。\n\n### 2.3 先排静默配置与实现 Bug，再归因市场\n项目早期曾出现周期配置与代码行为不一致导致“Bug 伪装成策略表现”的阶段。核心教训：**逐项核查每个配置字段是否真实生效**，避免把实现缺陷误判为市场规律。\n\n---\n\n## 关联卡片\n\n- [改策略前的交易亏损病因体检框架](../03-backtesting-validation/trade-loss-forensics.md)\n- [案例拆解：raphaelbgr/falsification-log](case-falsification-log.md)\n- [案例拆解：clee12111/polymarket-autopsy](case-polymarket-autopsy.md)\n- [平台无关量化研究流水线](../08-agent-workflows/quant-research-pipeline.md)"
+    },
+    {
+      "id": "case-nefedov-2026-illusory-sharpe",
+      "title": "案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击",
+      "domain": "07-postmortems-cases",
+      "subdomain": "academic-audit",
+      "kind": "case-study",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "nefedov",
+        "sharpe",
+        "overfitting",
+        "ablation",
+        "capacity",
+        "market-impact",
+        "dsr",
+        "crypto"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "用 S1→S5 五级消融阶梯、累计试验数 N 校正与平方根市场冲击模型，定量剥离加密量化回测中由成本低估、数据窥探和流动性容量制造的虚假夏普。",
+      "path": "kb/07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md",
+      "lines": 64,
+      "headings": [
+        "1. 核心框架：S1 → S5 五级夏普消融阶梯",
+        "2. 平方根市场冲击与容量定律",
+        "3. 对量化研究流程的硬约束",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击\n\n> **核心判断**：加密市场看似遍地高夏普策略，但把朴素回测依次放进“留出样本 → 诚实成本与执行 → 市场冲击容量 → 累计多重检验”四道滤网后，绝大多数高夏普会迅速塌缩。\n\n---\n\n## 1. 核心框架：S1 → S5 五级夏普消融阶梯\n\n与其一次性汇报一个看似完美的回测数字，应强制把策略拆成五个递进档位，逐层暴露收益水分：\n\n| 阶段 | 含义 | 剥离的幻觉 |\n| :---: | :--- | :--- |\n| **S1 朴素回测** | 理想收盘成交、低估成本、全样本内调参 | 未过滤的纸面上限 |\n| **S2 严格留出期（Holdout）** | 冻结一切参数后的未触碰样本外表现 | 样本内过拟合与体制巧合 |\n| **S3 诚实执行模型** | 补齐跳空穿价止损、真实 Taker/Maker 费率、资金费与保守滑点 | 引擎假象与摩擦低估 |\n| **S4 市场冲击容量曲线** | 按不同资金体量（如 `$100k / $500k / $2M / $5M`）叠加速度与冲击拖拽 | 小资金有效、上规模即亏损的容量天花板 |\n| **S5 累计 $N$ 统计终审** | 对全历史累计尝试过的总试验数 $N_{\\text{total}}$ 计算 DSR / PBO / SPA | 隐藏失败实验带来的多重检验膨胀 |\n\n---\n\n## 2. 平方根市场冲击与容量定律\n\n在微观结构理论与实证中，单笔或元订单（metaorder）对价格的冲击近似服从平方根定律：\n\n$$\\iota \\approx \\eta \\cdot \\sigma \\cdot \\sqrt{\\pi} = \\eta \\cdot \\sigma \\cdot \\sqrt{\\frac{Q}{\\text{ADV}}}$$\n\n- $\\sigma$：标的波动率；\n- $\\pi = Q / \\text{ADV}$：订单名义规模占市场日均成交量（或对应时段成交量）的参与率；\n- $\\eta$：市场冲击系数（通常取经验常数区间 `0.5–1.0` 做保守压测）。\n\n**工程含义**：\n1. 冲击成本随资金规模的**平方根**增长，而高换手策略的年化拖拽是 `单次冲击 × 年换手次数`，因此高换手策略在资金体量跨过临界点后，净夏普会断崖式衰减甚至翻负。\n2. 资金规模分层是架构问题，不是调参问题：小资金靠高换手微结构策略赚高弹性，大资金必须向低换手多标的篮子、高 ADV 标的或被动做市执行迁移。\n\n---\n\n## 3. 对量化研究流程的硬约束\n\n1. **事前锁定累计试验数 $N$**：每次研究周期结束把所有跑过的变体（含淘汰项）记入实验台账，在终审 DSR 时以累计 $N$ 而非“最后一次对比的 3 个变体”作为分母。\n2. **禁止脱离资金规模谈夏普**：报告任何高换手策略时，必须附带 `$100k / $500k / $2M` 至少三档 AUM 的冲击后夏普。\n\n---\n\n## 关联卡片\n\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [最优执行](../02-strategies/market-microstructure/optimal-execution.md)\n- [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)"
+    },
+    {
+      "id": "case-polymarket-autopsy",
+      "title": "案例拆解：clee12111/polymarket-autopsy（135 倍模拟盘幻觉与测量 Bug 尸检）",
+      "domain": "07-postmortems-cases",
+      "subdomain": "postmortem",
+      "kind": "case-study",
+      "markets": [
+        "prediction-markets",
+        "crypto-spot"
+      ],
+      "tags": [
+        "postmortem",
+        "measurement-bug",
+        "paper-trading",
+        "polymarket",
+        "anti-predictive",
+        "agent-workflow"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "45 天预测市场量化机器人尸检：三类测量 Bug 将模拟盘收益虚增 135 倍，且模拟盘期望与实盘期望呈显著负相关（ρ = -0.43）——“高收益第一秒必疑 Bug”。",
+      "path": "kb/07-postmortems-cases/case-polymarket-autopsy.md",
+      "lines": 46,
+      "headings": [
+        "1. 震撼数据对照",
+        "2. 留存下来的高价值工程原则",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 案例拆解：clee12111/polymarket-autopsy（135 倍模拟盘幻觉与测量 Bug 尸检）\n\n> **核心判断**：当一个回测或模拟盘结果好得惊人时，第一反应不是庆祝，而是默认存在测量或状态 Bug。被污染的模拟盘不仅“偏乐观”，甚至可能与实盘表现**完全负相关**——模拟盘排名最高的机器人，实盘亏得最惨。\n\n---\n\n## 1. 震撼数据对照\n\n- **投入规模**：250+ 小时、分类 2,409 个钱包、部署 180 个模拟盘机器人、模拟 417,008 笔交易。\n- **纸面幻觉 vs 真实清洗**：模拟盘账面总盈利 `+$157,115`，但排查出三类测量 Bug 后，干净模拟盘盈利仅剩 `+$1,162`——**虚增高达 ~135 倍（99% 是幻觉）**。\n- **小资金实盘检验**：投入 `$300` 真金、跑完 105 笔实盘成交，净亏 `-$96`。\n- **反预测现象（Anti-Prediction）**：在 6 套上线架构中，模拟盘期望收益（Paper EV）与实盘期望收益（Live EV）的 Spearman 秩相关系数为 **`ρ = -0.43`**。原因在于：那些最擅长利用模拟盘测量缺陷（如前瞻/幻影成交/事件前向填充错位）的架构，在模拟盘得分最高，到了真金白银的盘口上反而最脆弱。\n\n---\n\n## 2. 留存下来的高价值工程原则\n\n策略虽然以小亏收尾，但沉淀了四条跨市场通用的铁律：\n1. **高收益第一秒必疑 Bug**：尤其要重点排查代理盈亏（proxy PnL）计算、前向填充（`ffill`）造成的时间错位、仓位数量（`qty`）累计误算、以及“零成本截断止损”制造的免费期权假象。\n2. **模拟盘必须与实盘共用同一套结算与成交口径**：一旦模拟盘用简化假设替代真实订单簿成交，排名选优就会反向筛选出“最会钻模拟盘漏洞”的策略。\n3. **小资金尽早真金验证**：`$300` 真金 105 笔成交快速戳破了 41 万笔模拟交易的假象，远比继续在脏模拟环境里迭代数月划算。\n4. **分层模型成本与角色分离**：在 AI 辅助研究流水线中，按任务复杂度做模型分层（轻量模型初筛 → 强模型复核），并强制分离 **Planner / Critic / Executor** 角色，绝不让写代码的同一上下文自我审批。\n\n---\n\n## 关联卡片\n\n- [预测市场量化基础](../04-execution-microstructure/prediction-markets.md)\n- [预测市场定价偏差](../02-strategies/market-microstructure/prediction-market-mispricing.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [独立挑刺审查清单](../08-agent-workflows/hostile-quant-review-checklist.md)"
+    },
+    {
+      "id": "wf-agent-knowledge-base-progressive-disclosure",
+      "title": "面向人类与 AI Agent 的渐进式按需知识库设计范式",
+      "domain": "08-agent-workflows",
+      "subdomain": "knowledge-ops",
+      "kind": "architecture",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "knowledge-base",
+        "progressive-disclosure",
+        "llms-txt",
+        "llm-wiki",
+        "context-management",
+        "bm25"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "把大量文档塞进 Agent 上下文不仅烧 Token，还会显著拉低安全与准确率；正确做法是“编译式原子卡片 + 统一 Frontmatter + 自动生成索引 + 三层渐进式按需检索”。",
+      "path": "kb/08-agent-workflows/agent-knowledge-base-progressive-disclosure.md",
+      "lines": 55,
+      "headings": [
+        "1. 为什么“暴力塞上下文”和“盲目切块 RAG”都不够好",
+        "2. 四大成熟开源范式的融合架构",
+        "3. 什么时候该升级检索栈",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 面向人类与 AI Agent 的渐进式按需知识库设计范式\n\n> **核心判断**：给 Agent 喂知识的核心矛盾从来不是“信息不够多”，而是**上下文信噪比塌陷**。全量注入数百份文档时，实际打开率往往不到 1%，反而会稀释安全边界、推高 Token 消耗与耗时；唯有极薄常驻入口 + 毫秒级按需检索，才能同时做到人类易读与 Agent 高效。\n\n---\n\n## 1. 为什么“暴力塞上下文”和“盲目切块 RAG”都不够好\n\n1. **全量塞上下文（Context Bloat）**：\n   - 盲法消融实证表明：将庞大的历史文档库与十余个技能目录常驻注入系统提示后，99% 以上文档从未被打开，且冗长模糊的指令更容易诱发越权操作；相反，精简根目录规范 + 极薄按需路由表在保持高准确率的同时，可降低约 **35%–40% 输入 Token** 与 **50% 耗时**。\n2. **传统无状态向量 RAG**：\n   - 每次提问都临时对原始长文做切块检索、重新归纳，既无法发现跨文档口径打架，也不会把历史研究结论沉淀成复利。\n\n---\n\n## 2. 四大成熟开源范式的融合架构\n\n| 层级 | 借鉴范式 | 在本知识库中的落地形态 |\n| :--- | :--- | :--- |\n| **L1 发现层（常驻 ~50 tokens）** | Agent Skills（AAIF）渐进式披露 | 仅注册极薄 `SKILL.md` 触发描述，正文 0 字节进入默认上下文。 |\n| **L2 路由检索层（~300 tokens）** | `llms.txt` + `tobi/qmd` 本地检索思路 | 用零依赖 CLI（`kb.py query`）对预编译 `index.json` 做双语 BM25 + 量化同义词检索，1 次命令返回 Top-5 标题、摘要与章节提纲。 |\n| **L3 原子正文层（按需 1–3 篇）** | Karpathy `LLM Wiki` + Anthropic `knowledge-wiki` | 每张卡片控制在 100–300 行，带来源、日期、证据等级与反面证据，读完即走。 |\n| **维护与防烂层（自动门禁）** | CI Lint + 只追加日志 | `kb.py build` 自动重建 `INDEX.md` / `llms.txt` / `index.json`；`kb.py lint --strict` 机械拦截断链、格式缺失、平台绑定残留与隐私泄露。 |\n\n---\n\n## 3. 什么时候该升级检索栈\n\n- **50–300 张卡片**：纯 Python 标准库 BM25 + 中英双语 bigram 分词 + 领域同义词表已足够在 `< 20ms` 内精准命中，零外部依赖、`git clone` 即用。\n- **> 500–1000 张卡片**：因为底层全是标准 Markdown + YAML Frontmatter，可零改造直接挂载本地混合检索引擎（如 `tobi/qmd` 的 BM25 + `sqlite-vec` + MCP），无需重构知识库本身。\n\n---\n\n## 关联卡片\n\n- [平台无关的量化策略 7 步研究流水线](quant-research-pipeline.md)\n- [独立挑刺审查清单](hostile-quant-review-checklist.md)"
+    },
+    {
+      "id": "wf-agent-trading-safety-guardrails",
+      "title": "AI 交易系统的平台无关安全护栏原则",
+      "domain": "08-agent-workflows",
+      "subdomain": "safety",
+      "kind": "checklist",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "crypto-spot",
+        "equities"
+      ],
+      "tags": [
+        "guardrails",
+        "safety",
+        "risk",
+        "kill-switch",
+        "api-security",
+        "paper-trading",
+        "audit-log"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。",
+      "path": "kb/08-agent-workflows/agent-trading-safety-guardrails.md",
+      "lines": 51,
+      "headings": [
+        "7 条不可妥协的安全原则",
+        "工具风险分级标签规范",
+        "关联卡片"
+      ],
+      "body_excerpt": "# AI 交易系统的平台无关安全护栏原则\n\n> **核心判断**：把权限交给 AI Agent 之前，永远假设提示词可能被误解或忽略。凡是涉及真实资金的边界——单笔限额、日内熔断、实盘开关、密钥防泄露——**必须由确定性代码在工具/网关层硬拦截，绝不能只靠 Prompt 口头约束**。\n\n---\n\n## 7 条不可妥协的安全原则\n\n1. **只读先行（Read-Only First）**：研究阶段只给行情、账本查询、只读分析工具；在策略未通过完整离线与模拟盘验收前，不挂载任何可下单工具。\n2. **默认模拟盘（Paper by Default）**：实盘下单必须同时满足“显式环境变量开关 + 人工明确范围授权”双条件，默认状态永远 fail-closed 拒绝真实下单。\n3. **硬限制写进代码，不写进提示词**：\n   - 单笔名义金额上限（Max Order Notional）；\n   - 日内累计亏损熔断（Daily Loss Kill Switch）；\n   - 交易时段/白名单标的检查；\n   - 未知回执（timeout / 5xx）严禁换 ID 盲目重试，必须先查交易所原订单状态再按实时事实恢复。\n4. **每次外部写操作先确认**：在系统未经过长期稳定验证前，任何发单、改单、撤单、改权限或发版操作必须有明确授权边界。\n5. **全量只追加审计日志（Append-Only Audit Log）**：记录每一笔发出的订单意图、参数、交易所原始回执与异常堆栈，不可篡改、不可静默吞错。\n6. **零密钥入代码或对话**：API Key/Secret 严格从环境变量或受控密钥管理读取，并在提交门禁中运行静态密钥扫描。\n7. **子账户与最小权限隔离**：实盘必须使用独立子账户、小额初始资金，API Key **严禁开启提现权限**并绑定出口 IP 白名单。\n\n---\n\n## 工具风险分级标签规范\n\n在为 Agent 配置任何外部交易插件、MCP 或脚本时，先按资金风险贴清三级标签：\n- **🟢 Read-Only（只读）**：仅获取行情、财报、链上数据或只读持仓快照。\n- **🟡 Paper-First（仅模拟）**：支持模拟盘发单与组合仿真，无法触达真实资金。\n- **🔴 Can Trade Live（可实盘）**：具备真实下单/改仓能力——挂载前必须先通过上述全部 7 条硬护栏测试。\n\n---\n\n## 关联卡片\n\n- [平台无关的量化策略 7 步研究流水线](quant-research-pipeline.md)\n- [AI Agent 加密量化技术栈与确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)\n- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)"
+    },
+    {
+      "id": "wf-hostile-quant-review-checklist",
+      "title": "量化策略与回测的独立挑刺审查清单（Skeptic Review）",
+      "domain": "08-agent-workflows",
+      "subdomain": "review",
+      "kind": "checklist",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities",
+        "futures"
+      ],
+      "tags": [
+        "review",
+        "skeptic",
+        "audit",
+        "checklist",
+        "overfitting",
+        "lookahead",
+        "verification"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "以挑剔量化基金经理视角对策略规格、回测代码与实验结果进行冷酷审计的标准化核查清单，要求明确给出 PASS / FIX / REJECT 裁定与下一步必跑测试。",
+      "path": "kb/08-agent-workflows/hostile-quant-review-checklist.md",
+      "lines": 69,
+      "headings": [
+        "审查角色与输出契约",
+        "必查 10 项核心拷问",
+        "审查报告固定模板",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 量化策略与回测的独立挑刺审查清单（Skeptic Review）\n\n> **核心判断**：AI 和人类研究者都天然倾向于帮自己的策略找理由。唯一有效的纠偏方式，是在全新上下文中运行一份无情、按严重度分级的证伪审查清单——**不客气、不编造数字、直接跑代码拿证据**。\n\n---\n\n## 审查角色与输出契约\n\n1. **必须独立上下文**：负责审查的会话/人员不能是刚写完策略代码的那一个，防止确认偏差。\n2. **必须输出明确三选一裁定**：\n   - `PASS`：关键红线全过，可进入下一阶段（模拟盘或小资金灰度）；\n   - `FIX`：发现具体可修复的工程/口径缺陷，列出必须修完再复审的清单；\n   - `REJECT`：底层逻辑不成立、过拟合穿帮或摩擦后无边际，直接证伪封箱。\n3. **每条问题必须带精确证据**：代码行号、具体交易样本或复现命令，拒绝泛泛而谈。\n\n---\n\n## 必查 10 项核心拷问\n\n1. **高收益第一秒必疑 Bug**：日频夏普 > 2.5 或异常平滑的资金曲线，先查 `shift(1)` 漏写、收盘价成交收盘信号、`ffill` 错位、止损跳空穿价或代理 PnL 算错。\n2. **幸存者偏差与时点数据**：标的池是否是“今天仍存活的头部资产”？基本面/事件数据是否按公告发布日滞后而非报告期末？\n3. **成本与费率极性**：是否计入双向佣金 + 半价差 + 滑点 + 融券/资金费？保护性止损是否按 Taker 扣费？**成本翻倍后策略还活着吗？**\n4. **合成随机数据照妖镜**：把真实价格替换成带轻微漂移的随机游走后，策略是否依然表现亮眼？（若是，100% 有代码 Bug 或隐含多头偏置。）\n5. **多重检验与隐形试验池**：一共试过多少组回看期、阈值和过滤条件？如果计入全部尝试数 $N_{\\text{total}}$，通缩夏普（DSR）和过拟合概率（PBO）还过关吗？\n6. **参数高原 vs 针尖悬崖**：把核心参数上下浮动 15%–25%，收益是平缓变化还是断崖暴跌？\n7. **离群依赖与反作弊基准**：剔除最赚钱的前 3–5 笔交易后是否翻负？若策略靠降低平均杠杆降了回撤，与“等平均杠杆静态基线”相比还有超额吗？\n8. **隐藏贝塔与市场体制**：把策略收益对大盘/主流币做回归，去掉 Beta 后 Alpha 显著吗？样本是否覆盖了至少一次大崩盘和一段长期横盘震荡？\n9. **容量与微结构现实主义**：在目标资金体量下，单笔订单占盘口/日成交量的比例是多少？限价单有没有按严格穿透（Strict-Through）检验？\n10. **经济逻辑与对手方**：到底是谁在持续稳定地亏钱给你？如果说不出对手方是谁、为什么他们不会明天消失，大概率是数据挖掘产物。\n\n---\n\n## 审查报告固定模板\n\n```markdown\n- **裁定 (Verdict)**：PASS / FIX / REJECT\n- **阻断级问题（按严重度排序）**：\n  1. [问题] — 证据（文件:行号 / 指标）— 最小修法\n- **接下来必须立刻跑的 3 个证伪测试**：\n  1. ...\n  2. ...\n  3. ...\n- **Proves（本次已证实）** vs **DoesNotProve（未覆盖边界）**\n```\n\n---\n\n## 关联卡片\n\n- [12 个回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [案例拆解：clee12111/polymarket-autopsy](../07-postmortems-cases/case-polymarket-autopsy.md)"
+    },
+    {
+      "id": "wf-quant-research-pipeline",
+      "title": "平台无关的量化策略 7 步研究流水线",
+      "domain": "08-agent-workflows",
+      "subdomain": "research-process",
+      "kind": "checklist",
+      "markets": [
+        "multi-asset",
+        "crypto-perp",
+        "equities",
+        "futures"
+      ],
+      "tags": [
+        "workflow",
+        "pipeline",
+        "spec",
+        "backtest",
+        "walk-forward",
+        "paper-trading",
+        "graduation"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "从松散交易想法到小资金实盘的 7 步闭环流程：假设规格化 → 文献转规则 → 诚实回测 → 滚动前推 → 独立挑刺评审 → 模拟盘带护栏验证 → 实盘复盘日志。",
+      "path": "kb/08-agent-workflows/quant-research-pipeline.md",
+      "lines": 76,
+      "headings": [
+        "7 步标准闭环",
+        "第 1 步：想法 → 一页纸书面规格（Spec First）",
+        "第 2 步：论文 / 社区帖子 → 可复现规则",
+        "第 3 步：诚实回测（Honest Backtest）",
+        "第 4 步：滚动前推与多维稳健性（Walk-Forward & Robustness）",
+        "第 5 步：独立挑刺评审（Skeptic Review）",
+        "第 6 步：带护栏的模拟盘（Paper Trading）",
+        "第 7 步：交易日志与实盘对账（Review & Journal）",
+        "模拟盘“毕业”上实盘的最低门槛（事前写死）",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 平台无关的量化策略 7 步研究流水线\n\n> **核心判断**：决定策略能不能活过实盘的，不是想法有多惊艳，而是每一步都有书面契约、可证伪门槛和独立复核，绝不跳过模拟盘或靠感觉上线。\n\n---\n\n## 7 步标准闭环\n\n```mermaid\nflowchart LR\n    A[1 · 想法→书面规格] --> C[3 · 诚实回测]\n    B[2 · 论文/帖子→规则] --> C\n    C --> D[4 · 滚动前推与稳健性]\n    D --> E[5 · 独立挑刺评审]\n    E -->|修补| C\n    E -->|通过| F[6 · 模拟盘 + 护栏]\n    F --> G[7 · 复盘与交易日志]\n    G -->|达毕业门槛| H[小资金实盘]\n```\n\n### 第 1 步：想法 → 一页纸书面规格（Spec First）\n在写任何回测代码前，先落盘写清 9 项：交易标的池、信号精确数学公式、入场与出场规则、仓位与杠杆算法、调仓频率、交易成本假设（含滑点与资金费）、对照基准、**以及什么结果会直接否决这个想法**（Pre-Registered Kill Gate）。\n\n### 第 2 步：论文 / 社区帖子 → 可复现规则\n提取原文献的精确规则、数据范围与样本区间，**逐条标出复现时必须补做的隐含假设**（例如调仓时间点、退市处理、借券/资金费），先排查数据挖掘嫌疑，再列样本外复现计划。\n\n### 第 3 步：诚实回测（Honest Backtest）\n- 信号严格仅用当期可得信息，下一根 K 线成交（`lag >= 1`）；\n- 先在纯随机噪声/合成数据上跑通（好策略在随机噪声上绝不应表现出色，若出色立刻查未来函数）；\n- 同时输出毛收益与净收益、全样本与留出样本、$t$ 统计量、最大回撤、换手率与 2× 成本压测。\n\n### 第 4 步：滚动前推与多维稳健性（Walk-Forward & Robustness）\n只用历史窗口选参数、严格应用到下一段未见窗口并拼接样本外曲线；同步做参数邻域高原检验、分年度切片、离群剔除与未触碰跨标的盲测。\n\n### 第 5 步：独立挑刺评审（Skeptic Review）\n切换**全新干净上下文**（或由独立审查者）扮演挑剔的量化基金经理，按 [独立挑刺审查清单](hostile-quant-review-checklist.md) 逐项审计，输出明确裁定：`PASS` / `FIX` / `REJECT`。写代码的同一上下文严禁自我审批。\n\n### 第 6 步：带护栏的模拟盘（Paper Trading）\n接入真实行情但只走模拟账户，强制具备：幂等下单、日内最大亏损熔断开关、每笔下单与成交的只追加日志、以及每日收盘对账报告。先阅读 [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)。\n\n### 第 7 步：交易日志与实盘对账（Review & Journal）\n每日/每周对比“计划入场 vs 实际成交”，量化滑点（bps）、规则遵守率、漏单原因与最昂贵的错误类型，持续回灌到知识库。\n\n---\n\n## 模拟盘“毕业”上实盘的最低门槛（事前写死）\n\n> 满足全部四条才允许切小资金实盘：\n> 1. 至少跑满 **30 笔完整模拟成交**（或连续 2 个月）；\n> 2. 模拟盘夏普不低于回测的一半，且实测平均滑点低于成本假设；\n> 3. 最近 2 周零规则违背、零未解释状态异常；\n> 4. 初始仓位足够小，确保触发日内熔断的最大亏损低于净资产的 **2%**。\n\n---\n\n## 关联卡片\n\n- [独立挑刺审查清单](hostile-quant-review-checklist.md)\n- [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)\n- [回测发车前检查清单](../03-backtesting-validation/preflight-checklist.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)"
+    }
+  ]
+}

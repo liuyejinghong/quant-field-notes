@@ -1,0 +1,76 @@
+---
+id: wf-quant-research-pipeline
+title: "平台无关的量化策略 7 步研究流水线"
+domain: 08-agent-workflows
+subdomain: research-process
+kind: checklist
+markets: [multi-asset, crypto-perp, equities, futures]
+tags: [workflow, pipeline, spec, backtest, walk-forward, paper-trading, graduation]
+evidence: practitioner
+sources:
+  - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+updated: 2026-12-10
+summary: "从松散交易想法到小资金实盘的 7 步闭环流程：假设规格化 → 文献转规则 → 诚实回测 → 滚动前推 → 独立挑刺评审 → 模拟盘带护栏验证 → 实盘复盘日志。"
+---
+
+# 平台无关的量化策略 7 步研究流水线
+
+> **核心判断**：决定策略能不能活过实盘的，不是想法有多惊艳，而是每一步都有书面契约、可证伪门槛和独立复核，绝不跳过模拟盘或靠感觉上线。
+
+---
+
+## 7 步标准闭环
+
+```mermaid
+flowchart LR
+    A[1 · 想法→书面规格] --> C[3 · 诚实回测]
+    B[2 · 论文/帖子→规则] --> C
+    C --> D[4 · 滚动前推与稳健性]
+    D --> E[5 · 独立挑刺评审]
+    E -->|修补| C
+    E -->|通过| F[6 · 模拟盘 + 护栏]
+    F --> G[7 · 复盘与交易日志]
+    G -->|达毕业门槛| H[小资金实盘]
+```
+
+### 第 1 步：想法 → 一页纸书面规格（Spec First）
+在写任何回测代码前，先落盘写清 9 项：交易标的池、信号精确数学公式、入场与出场规则、仓位与杠杆算法、调仓频率、交易成本假设（含滑点与资金费）、对照基准、**以及什么结果会直接否决这个想法**（Pre-Registered Kill Gate）。
+
+### 第 2 步：论文 / 社区帖子 → 可复现规则
+提取原文献的精确规则、数据范围与样本区间，**逐条标出复现时必须补做的隐含假设**（例如调仓时间点、退市处理、借券/资金费），先排查数据挖掘嫌疑，再列样本外复现计划。
+
+### 第 3 步：诚实回测（Honest Backtest）
+- 信号严格仅用当期可得信息，下一根 K 线成交（`lag >= 1`）；
+- 先在纯随机噪声/合成数据上跑通（好策略在随机噪声上绝不应表现出色，若出色立刻查未来函数）；
+- 同时输出毛收益与净收益、全样本与留出样本、$t$ 统计量、最大回撤、换手率与 2× 成本压测。
+
+### 第 4 步：滚动前推与多维稳健性（Walk-Forward & Robustness）
+只用历史窗口选参数、严格应用到下一段未见窗口并拼接样本外曲线；同步做参数邻域高原检验、分年度切片、离群剔除与未触碰跨标的盲测。
+
+### 第 5 步：独立挑刺评审（Skeptic Review）
+切换**全新干净上下文**（或由独立审查者）扮演挑剔的量化基金经理，按 [独立挑刺审查清单](hostile-quant-review-checklist.md) 逐项审计，输出明确裁定：`PASS` / `FIX` / `REJECT`。写代码的同一上下文严禁自我审批。
+
+### 第 6 步：带护栏的模拟盘（Paper Trading）
+接入真实行情但只走模拟账户，强制具备：幂等下单、日内最大亏损熔断开关、每笔下单与成交的只追加日志、以及每日收盘对账报告。先阅读 [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)。
+
+### 第 7 步：交易日志与实盘对账（Review & Journal）
+每日/每周对比“计划入场 vs 实际成交”，量化滑点（bps）、规则遵守率、漏单原因与最昂贵的错误类型，持续回灌到知识库。
+
+---
+
+## 模拟盘“毕业”上实盘的最低门槛（事前写死）
+
+> 满足全部四条才允许切小资金实盘：
+> 1. 至少跑满 **30 笔完整模拟成交**（或连续 2 个月）；
+> 2. 模拟盘夏普不低于回测的一半，且实测平均滑点低于成本假设；
+> 3. 最近 2 周零规则违背、零未解释状态异常；
+> 4. 初始仓位足够小，确保触发日内熔断的最大亏损低于净资产的 **2%**。
+
+---
+
+## 关联卡片
+
+- [独立挑刺审查清单](hostile-quant-review-checklist.md)
+- [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)
+- [回测发车前检查清单](../03-backtesting-validation/preflight-checklist.md)
+- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)

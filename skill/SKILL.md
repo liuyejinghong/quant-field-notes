@@ -1,0 +1,59 @@
+---
+name: quant-field-notes
+description: On-demand quantitative trading knowledge base (strategies, backtesting pitfalls, overfitting audits, execution microstructure, risk/Kelly math, research architectures, postmortem cases). Use whenever the user asks to consult quant experience/knowledge base, look up trading strategies or pitfalls, or compile a new quant article/paper/lesson into the knowledge base.
+---
+
+# quant-field-notes — 按需量化知识库接入协议
+
+> **铁律：严禁遍历或批量读取 `kb/` 全部文档。** 永远走“1 次极薄检索 → 只读 1–3 张命中卡片”的三层渐进式披露路径，将上下文消耗压到最低。
+
+---
+
+## 0. 定位 CLI（零硬编码路径）
+
+优先直接调用全局软链 `quant-kb`；若不在 `PATH` 中，则通过本 `SKILL.md` 的真实路径解析仓库根目录的 `scripts/kb.py`：
+
+```bash
+KB_CLI="$(command -v quant-kb || true)"
+if [ -z "$KB_CLI" ]; then
+  KB_ROOT="$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().parents[1])' "<path-to-this-SKILL.md>")"
+  KB_CLI="python3 $KB_ROOT/scripts/kb.py"
+fi
+```
+
+---
+
+## 工作流 A：低开销按需查经验（默认只花 1 次命令 + 1–3 次读卡）
+
+1. **一次检索拿 Top-5 摘要**（支持中英文混合与量化同义词，耗时 `< 20ms`，输出 `< 1.5 KB`）：
+   ```bash
+   $KB_CLI query "<2-6 个中英文关键词>" --top 5
+   # 按需缩小范围：
+   # $KB_CLI query "滑点 挂单" --domain 04-execution-microstructure --top 5
+   # $KB_CLI map   # 仅在需要看全库 8 大领域分布时运行
+   ```
+2. **只打开最相关的 1–3 张卡片**：
+   - 使用 `read_file` 读取命中结果的 `Path`，或运行 `$KB_CLI show <card-id> --section "<章节名>"` 仅抽取目标小节。
+3. **基于卡片给出指引并标注出处**：
+   - 明确引用命中的卡片标题、核心结论与**失效方式/反面证据**；
+   - 若命中卡片关联了可执行工具（如 `overfit-guard`、`trade-autopsy`），提示用户可直接运行对应体检工具。
+
+---
+
+## 工作流 B：把新文章 / 论文 / 复盘编译入库
+
+当用户丢来一篇新文章、GitHub 仓库、论文或脱敏后的实战踩坑要求入库时：
+
+1. **先查重**：运行 `$KB_CLI query "<主题>" --top 5`，判断是**更新已有卡片**还是**新建一张原子卡片**。
+2. **按规范编写**：参照仓库内 `SCHEMA.md` 与 `templates/`，控制单卡在 100–300 行内，写清：
+   - 必填 YAML Frontmatter（`id`, `title`, `domain`, `kind`, `tags`, `evidence`, `updated`, `summary`）；
+   - 正文结论先行，**必须包含“失效方式 / 反面证据”**与外部来源链接；
+   - **公开仓库脱敏红线**：绝不写入任何私有项目名、实盘账户/实例名、私有策略参数或密钥。
+3. **登记并重建索引 + 门禁校验**：
+   - 在 `sources/README.md` 登记新来源，在 `LOG.md` 追加一行记录；
+   - 运行：
+     ```bash
+     $KB_CLI build
+     $KB_CLI lint --strict
+     ```
+   - 确认 0 error 后再提交或汇报。
