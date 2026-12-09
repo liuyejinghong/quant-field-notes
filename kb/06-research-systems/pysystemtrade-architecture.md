@@ -1,0 +1,82 @@
+---
+id: sys-pysystemtrade-architecture
+title: "PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路"
+domain: 06-research-systems
+subdomain: frameworks
+kind: architecture
+markets: [futures, multi-asset]
+tags: [pysystemtrade, carver, cta, futures, modular, architecture]
+evidence: practitioner
+sources:
+  - "pst-group/pysystemtrade (GPL-3.0)"
+  - "Robert Carver (2015), Systematic Trading"
+updated: 2026-12-10
+summary: "PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。"
+---
+
+# PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路
+
+> **核心判断**：PySystemTrade 不是追求纳秒级速度的高频框架，而是**“如何正确地构建一个永不崩溃、低过拟合、可全自动运行的多品种期货 CTA 组合”**的工程教科书；它把信号生成、规则加权、品种配权、缓冲区调仓与实盘执行拆解为彻底正交的管道阶段（Stages）。
+
+---
+
+## 1. 核心架构：Pipeline Stage + DataBlob + Cache
+
+PySystemTrade（`pst-group/pysystemtrade`）的 `System` 对象由一串可插拔的 **Stage** 组成，数据流严格单向传递（DAG），并通过 `system.cache` 自动缓存中间结果避免重复计算：
+
+```text
+simData (期货历史价格/展期拼接/FX汇率/合约参数)
+   │
+   ▼
+[1. Rules]          各子策略独立输出 Raw Forecast（如 EWMAC、Carry、Breakout）
+   │
+   ▼
+[2. ForecastScale]  跨品种池化缩放（E[|Forecast|]=10）并硬封顶 ±20
+   │
+   ▼
+[3. ForecastCombine]按规则相关性矩阵计算 FDM，加权合并为 CombinedForecast
+   │
+   ▼
+[4. PositionSize]   结合目标年化波动率、品种近期波动率、资本金计算子系统头寸
+   │
+   ▼
+[5. Portfolio]      按品种权重 × IDM 汇总全组合理论最优手数
+   │
+   ▼
+[6. Buffering/Cost] 应用 10% No-Trade Band 与整数手数取整 → 最终目标仓位
+   │
+   ▼
+[7. Production/IB]  每日定时生成差异订单，经 IBKR API 执行、对账与展期管理
+```
+
+### 工程设计亮点
+1. **期货连续合约的“Back-Adjusted + Raw Price”双轨制**：计算收益率与均线信号使用消除跳空的后复权拼接序列（`backadjusted`），而计算当前合约名义价值与波动率比例时严格使用真实未复权价格（`underlying`），彻底避免负价格或百分比波动率失真。
+2. **显式配置驱动（YAML Config + 缺省继承）**：所有品种参数、交易规则、权重与封顶值全部通过声明式 YAML 管理，研究阶段与生产阶段共享同一套 `System` 定义。
+3. **内置反过拟合约束（Handcrafted Weights / Shrinkage）**：支持手动分组配权（Handcrafting）与基于样本外扩展窗口（Expanding Window）的权重/标定估计，严禁在全样本上直接跑无约束优化。
+
+---
+
+## 2. 工程取舍与适用场景
+
+| 维度 | 优势 | 局限与代价 |
+| :--- | :--- | :--- |
+| **策略范式** | 多品种期货 CTA（趋势、Carry、偏度、季节性等中低频策略）的黄金标准 | 纯面向日频/数小时级再平衡，**完全不适合日内高频或毫秒级订单簿策略** |
+| **实盘耦合** | 自带完整的期货展期日历（Roll Calendar）、滑点监控、盈亏归因与 IBKR 接口 | 生产模块深度绑定 Interactive Brokers（IBKR）与 ArcticDB/Parquet，迁移至加密永续需重写数据与执行层 |
+| **研究效率** | `system.cache` + 标准化 Stage 极大简化了消融实验与成本敏感性测试 | 基于 Pandas 逐品种串行/字典循环，品种数扩至数千只股票时内存与速度会遇到瓶颈 |
+
+---
+
+## 3. 失效方式与局限边界
+
+1. **展期日历与流动性切换风险**：期货主力合约切换（Roll）若未及时跟进真实成交量/持仓量迁移，可能出现向已无流动性的近月合约发单或基差跳变错误。
+2. **日频采样忽略日内止损**：标准 PySystemTrade 按日终或固定时段检查信号与波动率；在极端日内崩盘（如商品连续跌停或闪崩）时，依赖次日调仓会承受较大的日内裸露风险（需配合盘中止损或熔断模块）。
+3. **GPL-3.0 开源协议约束**：`pysystemtrade` 采用 GPL-3.0 协议，商业闭源衍生系统需注意传染性条款（但内部自用部署运行不受限制）。
+
+---
+
+## 关联卡片
+
+- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)
+- [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
+- [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](timeseries-storage-parquet-duckdb-clickhouse.md)

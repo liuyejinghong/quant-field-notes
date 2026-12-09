@@ -1,0 +1,70 @@
+---
+id: exec-market-impact-kyle-amihud-sqrt
+title: "市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律"
+domain: 04-execution-microstructure
+subdomain: impact
+kind: concept
+markets: [equities, futures, crypto-perp, crypto-spot]
+tags: [market-impact, kyle-lambda, amihud, square-root-law, capacity, liquidity]
+evidence: peer-reviewed
+sources:
+  - "Albert S. Kyle (1985), Continuous Auctions and Insider Trading, Econometrica"
+  - "Yakov Amihud (2002), Illiquidity and Stock Returns, Journal of Financial Markets"
+  - "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices"
+updated: 2026-12-10
+summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前精确测算策略的真实资金容量天花板。"
+---
+
+# 市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律
+
+> **核心判断**：策略在 1 万美元实盘下夏普 3.0，放大到 100 万美元时可能变成负收益——原因不是策略失效，而是**冲击成本按订单占比的平方根（甚至线性）吞噬了每笔微薄的超额**。不测算市场冲击与容量上限的策略回测都是不完整的。
+
+---
+
+## 1. 三大经典市场冲击与非流动性度量
+
+| 模型 / 指标 | 核心公式 | 物理含义 | 主要应用场景 |
+| :--- | :--- | :--- | :--- |
+| **Kyle's Lambda ($\lambda$)** | $\Delta P_t = \lambda \cdot \text{OFI}_t + \epsilon_t$ | 每单位净主动买/卖订单流（Order Flow Imbalance）引发的价格永久变动 | 微观流动性监控、高频冲击系数回归标定 |
+| **Amihud Illiquidity** | $\text{ILLIQ}_i = \frac{1}{D}\sum_{d=1}^{D} \frac{\lvert r_{i,d} \rvert}{\text{DollarVol}_{i,d}}$ | 每单位成交金额引发的日收益率绝对波动幅度 | 仅凭日线 OHLCV 即可筛选全市场流动性最差的垃圾标的 |
+| **Glosten-Milgrom 价差模型** | 做市商报价差源自“知情交易者占比 $\mu$”的逆向选择补偿 | 揭示价差并非单纯手续费，而是市场对信息不对称的定价 | 理解为何突发新闻前流动性撤离、价差瞬间拉宽 |
+
+---
+
+## 2. 跨市场普适的平方根冲击定律（Square-Root Law）
+
+在股票、期货、外汇与加密货币等几乎所有电子订单簿市场中，一个母单（Meta-Order）总成交额为 $Q$、日均成交量为 $V$、日波动率为 $\sigma$ 时，其平均价格冲击 $\Delta P / P$ 惊人地遵循凹函数平方根律：
+
+$$\text{Impact}(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
+
+- **无量纲常数 $Y$**：跨市场实证通常稳定在 $Y \in [0.5, 1.0]$ 量级（具体依资产与执行紧迫度标定）。
+- **核心推论**：
+  1. 冲击对单量呈凹函数（$\sqrt{Q/V}$），意味着把 10% ADV 的单子再放大 4 倍到 40% ADV，单笔相对冲击只翻 2 倍，但总金额损失翻 8 倍；
+  2. 在相同换手率下，当资产波动率 $\sigma$ 翻倍或成交量 $V$ 腰斩时，冲击成本会同步暴涨，直接挤压高换手策略的容量极限。
+
+---
+
+## 3. 策略资金容量（Capacity）测算落地法
+
+1. **回测引擎注入冲击函数**：对每笔交易按 $\text{Cost}_{\text{impact}} = \eta \cdot \sigma_{\text{daily}} \cdot \sqrt{\frac{Q_{\text{trade}}}{\text{ADV}}}$ 扣减收益（或叠加盘口深度吃单模拟）。
+2. **绘制 AUM–Sharpe 衰减曲线**：将起始资金从 $1\times \to 5\times \to 20\times \to 100\times$ 阶梯放大重跑回测，找到税费+冲击后夏普跌破及格线（如 `SR < 1.0`）的临界 AUM，**取其 30%–50% 作为实盘安全部署上限**。
+3. **流动性准入硬过滤**：在横截面选股/选币中，直接用滚动 Amihud 指标或最小日成交额（如要求单笔下单 $< 0.5\% \times \text{ADV}$）剔除尾部非流动性标的。
+4. **区分临时冲击与永久冲击**：短期套利或高换手做市更受临时冲击（瞬时点差与盘口深度回弹）制约；低频大规模调仓则必须评估价格被永久推高后的长期成本。
+
+---
+
+## 失效方式与常见陷阱
+
+- **用线性滑点（如固定 2 bps）代替冲击随资金量缩放**：固定滑点会让人误以为“只要策略 1 万美元能赚，1,000 万美元也能按同比例赚钱”，掩盖容量天花板。
+- **忽略多日连续同向调仓的永久冲击残留**：平方根公式衡量的是单日母单冲击；若策略连续多天在同一方向建仓或清仓，冲击会跨日累积并显著放大。
+- **只看全天平均成交量 ADV，忽略时段流动性分布**：美股午盘或加密周末的实时流动性往往只有日均峰值的 20%，按全天 ADV 估算会在冷清时段严重超估容量。
+- **把高刷量（Wash Trading）山寨币的虚高成交量当真实深度**：部分小所成交量存在大量对倒刷单，直接套用平方根公式会严重低估真实冲击成本。
+
+---
+
+## 关联卡片
+
+- [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)
+- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
+- [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)

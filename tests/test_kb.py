@@ -20,7 +20,7 @@ class TestKnowledgeBase(unittest.TestCase):
         cls.cards = kb.collect_cards(REPO_ROOT)
 
     def test_minimum_card_count_and_unique_ids(self) -> None:
-        self.assertGreaterEqual(len(self.cards), 80)
+        self.assertGreaterEqual(len(self.cards), 185)
         ids = [c["id"] for c in self.cards]
         self.assertEqual(len(ids), len(set(ids)))
 
@@ -37,6 +37,12 @@ class TestKnowledgeBase(unittest.TestCase):
             ("paper PnL bug polymarket", "case-polymarket-autopsy"),
             ("Qlib 加密因子", "sys-qlib-methodology-and-crypto-migration"),
             ("凯利", "risk-kelly-criterion"),
+            ("Alpha101 公式因子", "ind-worldquant-101-alphas"),
+            ("海龟 唐奇安 突破", "strat-turtle-donchian-breakout"),
+            ("订单簿 队列 延迟", "exec-queue-position-and-latency-modeling"),
+            ("HRP 层次风险平价", "risk-hierarchical-risk-parity-hrp"),
+            ("Knight Capital 事故", "case-knight-capital-2012"),
+            ("COT 持仓 拥挤度", "ind-cot-and-sentiment-positioning"),
         ]
         for query, expected_id in cases:
             hits = kb.score_cards(self.cards, query)[:3]

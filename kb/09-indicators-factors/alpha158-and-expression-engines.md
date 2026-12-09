@@ -1,0 +1,73 @@
+---
+id: ind-alpha158-and-expression-engines
+title: "Qlib Alpha158/360 与 KunQuant 表达式因子体系"
+domain: 09-indicators-factors
+subdomain: alpha-factors
+kind: indicator
+markets: [equities, crypto-perp, futures]
+tags: [alpha158, qlib, kunquant, feature-engineering, expression-engine, simd]
+evidence: empirical
+sources:
+  - "Microsoft Qlib — Alpha158 & Alpha360 Benchmark Feature Sets"
+  - "Menooker/KunQuant (Apache-2.0) — 表达式优化器、C++ SIMD/GPU 代码生成与算子融合"
+  - "wukan1986/ta_cn (MIT) — 二维矩阵化公式与前缀算子抽象"
+updated: 2026-12-10
+summary: "Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。"
+---
+
+# Qlib Alpha158/360 与 KunQuant 表达式因子体系
+
+> **核心判断**：Alpha158 解决了“给 GBDT 喂什么无量纲标准化量价特征”的问题，而 KunQuant 解决了“表达式因子在生产与高频回测中 Pandas 计算过慢”的工程瓶颈。
+
+---
+
+## 1. Alpha158 与 Alpha360 的结构差异
+
+| 特征集 | 维度规模 | 核心构成 | 适配模型 |
+|---|---|---|---|
+| **Alpha158** | 158 维 | K 线形态（`KMID`, `KLEN`, `KUP`, `KLOW`, `KSFT`）+ 5/10/20/30/60 日滚动算子（`ROC`, `MA`, `STD`, `BETA`, `RSQR`, `RESI`, `MAX`, `MIN`, `QTLU`, `QTLD`, `RANK`, `RSV`, `IMAX`, `IMIN`, `IMXD`, `CORR`, `CORD`, `CNTP`, `CNTN`, `CNTD`, `SUMP`, `SUMN`, `SUMD`, `VMA`, `VSTD`, `WVMA`, `VSUMP`） | LightGBM / XGBoost / CatBoost 等表格模型 |
+| **Alpha360** | 360 维 | 过去 60 天每天的 `OPEN`, `HIGH`, `LOW`, `CLOSE`, `VWAP`, `VOLUME` 直接按当日收盘价/成交量归一化展平 | GRU / LSTM / Transformer 等序列模型 |
+
+Alpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以当期 `close`（如 `(close - open) / open`），成交量特征全部除以 `mean(volume, d)`，使不同股价与市值标的具备可比性。
+
+---
+
+## 2. 表达式引擎的优化原理（KunQuant 范式）
+
+传统 Pandas 逐条计算表达式会产生大量临时数组并反复触发内存分配。`KunQuant` 通过三层编译优化将 Alpha101/Alpha158 提速 **100x–170x+**：
+
+1. **公共子表达式消除（CSE）**：`avg(x, d)` 与 `stddev(x, d)` 共用 `sum(x, d)` 结果，只计算一次滚动和。
+2. **算子融合（Operator Fusion）**：把 `(a + b) / 2` 编译进同一个 C++ 循环寄存器操作，消除中间缓冲区读写。
+3. **内存布局与 SIMD 对齐**：采用 `STs`（Stock-Time-Stock blocking，如 AVX2 下 `blocking_len = 8`）或 `TS` 布局，使连续 8 只标的在同一时刻进入同一条向量指令；并支持 Batch（历史回测）与 Stream（实盘逐 Bar 增量状态更新）双模式。
+
+### 典型 Alpha158 核心特征公式族
+| 特征子族 | 代表公式 | 经济学含义 |
+|---|---|---|
+| **K 线几何** | `KMID = (close - open) / open`，`KLEN = (high - low) / open` | 日内多空实体推进与振幅 |
+| **价格位置** | `RSV_d = (close - min(low, d)) / (max(high, d) - min(low, d) + eps)` | 类似随机指标 KDJ 的区间分位 |
+| **线性回归斜率** | `BETA_d = slope(close, d) / close`，`RSQR_d = R^2(close, d)` | 趋势斜率与线性拟合优度（信噪比） |
+| **量价相关** | `CORR_d = corr(close/ref(close,1), log(volume+1), d)` | 量价协同性或背离强度 |
+
+---
+
+## 3. 实战用法与参数边界
+
+- **树模型特征裁剪**：Alpha158 中 `5/10/20/30/60` 五个窗口存在高度共线性，直接全量喂给线性模型会发散；树模型虽能容忍共线性，但实盘迁移时建议做特征重要性聚类与单调性筛选。
+- **低频迁移加密/期货**：在 1h/4h 加密 K 线上使用 Alpha158 时，原 `5/10/20/30/60` 天窗口需按持仓周期重新映射（如 `6/12/24/72/168` 小时），且必须处理无涨跌停但存在极端插针导致的 `HIGH/LOW` 比率畸变。
+- **Batch 与 Stream 一致性验证**：使用 KunQuant 等流式引擎上线前，需对同一段历史窗口分别运行 Batch 与逐 Bar Stream 模式，验证末端特征值误差 `< 1e-5`。
+
+---
+
+## 4. 失效方式与反面证据
+
+- **Alpha360 的过拟合风险**：360 维原始滞后序列自由度极高，在样本量有限（如仅 2–3 年日线）时极易记忆特定牛熊阶段的绝对形态，样本外往往不如精简后的 Alpha158 + GBDT 稳健。
+- **单精度浮点累积误差**：KunQuant 在 GPU/AVX2 单精度（`float32`）下跑 `stddev` 或长窗口累加时，若原始价格量级极大（如 BTC 100,000 级别），`E[X^2] - (E[X])^2` 公式会发生严重灾难性抵消，必须先对价格做对数或减去基准再算方差。
+
+---
+
+## 关联卡片
+
+- [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)
+- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
+- [Qlib 方法论与加密迁移](../06-research-systems/qlib-methodology-and-crypto-migration.md)
+- [Transformer 与表格模型对比](../06-research-systems/transformer-vs-tabular-in-quant.md)

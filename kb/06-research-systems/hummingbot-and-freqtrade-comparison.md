@@ -1,0 +1,65 @@
+---
+id: sys-hummingbot-and-freqtrade-comparison
+title: "加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利"
+domain: 06-research-systems
+subdomain: frameworks
+kind: architecture
+markets: [crypto-spot, crypto-perp]
+tags: [hummingbot, freqtrade, market-making, arbitrage, crypto, execution]
+evidence: practitioner
+sources:
+  - "hummingbot/hummingbot (Apache-2.0)"
+  - "freqtrade/freqtrade (GPL-3.0)"
+  - "0voice/Awesome-QuantDev-Learn"
+updated: 2026-12-10
+summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 则围绕订单簿挂单、CEX/DEX 连接器与做市/套利控制器构建；选型取决于策略微结构。"
+---
+
+# 加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利
+
+> **核心判断**：Freqtrade 与 Hummingbot 虽同为加密量化最流行的两大开源执行框架，但底层心智模型完全不同——**Freqtrade 是“以 K 线和持仓槽位为中心的趋势/波段机器人”，Hummingbot 是“以盘口挂单生命周期和库存管理为中心的做市/套利框架”**；强行用错底座会导致灾难性的工程摩擦。
+
+---
+
+## 1. 核心架构与范式对比
+
+| 对比维度 | Freqtrade | Hummingbot (V2 Controllers) |
+| :--- | :--- | :--- |
+| **核心驱动模型** | **K 线周期驱动**（1m/5m/1h Bar 闭合触发 `populate_indicators` + 买卖信号） | **事件与高频轮询/WebSocket 驱动**（盘口深度、成交与挂单状态变化触发撤改单） |
+| **底层交易所封装** | 基于 **CCXT** 统一 REST/WS 接口（快速支持数十家 CEX） | 自研 **Connector** 架构（同时支持 CEX 永续/现货与 Gateway 链上 DEX/AMM） |
+| **内置策略原语** | 向量化指标、多时间框架、FreqAI（LightGBM/PyTorch 滚动重训）、止盈止损槽位 | 纯做市（Pure MM）、网格、Avellaneda-Stoikov、跨所套利、资金费率套利、DEX-CEX 套利 |
+| **回测引擎形态** | 内置高效向量化/逐 Bar 回测 + Hyperopt 参数搜索 + 干跑（Dry-Run） | 内置 **Backtesting Engine**（V2 支持历史 K 线+交易仿真，但对真实 L2 队列仿真仍弱于 HftBacktest） |
+| **多策略与仓位模型** | 以“Trade Slot（最大同时持仓币种数 `max_open_trades`）”隔离资金 | 以 **Executor + Controller** 管理并发挂单、双边库存（Inventory）与跨所净敞口 |
+| **开源协议** | **GPL-3.0** | **Apache-2.0**（商业闭源集成更友好） |
+
+---
+
+## 2. 工程取舍与选型决策树
+
+1. **做中低频方向性 CTA / 多币种轮动 / 轻度机器学习信号（5m–4h 级别）→ 选 Freqtrade**：
+   - 开箱即用的历史数据下载、FreqAI 滚动训练框架、Telegram 交互监控与完善的 Docker 部署。
+   - 适合快速验证多币种趋势/反转信号在真实手续费与持仓并发约束下的净收益。
+   - **注意点**：避开内置 `Hyperopt` 盲目搜参过拟合，回测务必开启 `lookahead-analysis` 与 `recursive-analysis` 检查前视偏差。
+2. **做被动挂单做市（Maker Rebate）、跨所/期现/DEX-CEX 套利、多腿对冲 → 选 Hummingbot**：
+   - 原生理解“同时挂多档限价单、库存偏斜调整报价、一腿成交另一腿市价对冲（Taker Hedge）”等微结构逻辑。
+   - 支持直接通过 Gateway 对接链上流动性池与永续 DEX，适合做混合 CeDeFi 套利验证。
+   - **注意点**：Hummingbot V2 引入了 Quants Lab 研究工作流，但极高频抢单（毫秒级以下）仍因 Python 异步循环开销受限，应迁移至 NautilusTrader 或 Rust 自研引擎。
+
+---
+
+## 3. 失效方式与局限边界
+
+1. **Freqtrade 的 K 线撮合幻觉**：在 1m/5m 策略中若使用高频止盈或限价单挂单，Freqtrade 默认基于 OHLCV 柱内高低价假设成交，无法反映盘口队列深度与滑点冲击；实盘前必须经过 Dry-Run 实盘影子跑验证滑点差异。
+2. **Hummingbot 的单腿暴露风险（Legging Risk）**：在跨所或 DEX-CEX 套利中，若一方挂单成交而对冲腿因 API 限频、Gas 波动或链上回滚失败，会瞬间转化为裸露的单边方向头寸，必须配置超时自动市价对冲与单边净敞口熔断。
+3. **Python 异步事件循环与 GIL 瓶颈**：当单实例同时做市 30+ 交易对或高频撤改单时，Python `asyncio` 延迟抖动会导致撤单慢于毒流；高频抢单场景应迁移至 NautilusTrader 或 Rust 自研核心。
+4. **两者的共同边界**：均依赖第三方交易所 WebSocket 稳定性与本地状态持久化的完整性；生产部署必须自建外部进程守护、API 权重监控、心跳检测与独立断网全撤单保护（Dead Man's Switch）。
+5. **版本与生态迁移成本**：Freqtrade 绑定 GPL-3.0 协议且偏重单账户多币种轮动，难以直接扩展为跨所多账户统一保证金组合引擎；Hummingbot 从 V1 脚本向 V2 Controller 迁移后架构更清晰，但自定义复杂期权/组合保证金风控仍需二次开发。
+
+---
+
+## 关联卡片
+
+- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
+- [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
+- [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
+- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)

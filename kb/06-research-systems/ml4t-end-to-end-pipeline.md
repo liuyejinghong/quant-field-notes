@@ -1,0 +1,83 @@
+---
+id: sys-ml4t-end-to-end-pipeline
+title: "ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理"
+domain: 06-research-systems
+subdomain: frameworks
+kind: architecture
+markets: [equities, futures, crypto-perp, multi-asset]
+tags: [ml4t, pipeline, feature-engineering, lightgbm, validation, governance]
+evidence: practitioner
+sources:
+  - "stefan-jansen/machine-learning-for-trading (MIT)"
+  - "Marcos López de Prado (2018), Advances in Financial Machine Learning"
+updated: 2026-12-10
+summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄漏特征/标签管道、Purged K-Fold 交叉验证与信号到组合优化的四层架构，核心在防过拟合与可复现治理。"
+---
+
+# ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理
+
+> **核心判断**：金融机器学习失败的 90% 原因不在模型算法（LightGBM vs Transformer），而在**管道工程污染**——生存者偏差、Point-in-Time（PIT）财报前视、跨期重叠标签泄露以及用未去噪的预测值直接重仓交易。
+
+---
+
+## 1. 四层端到端架构总览
+
+基于 Stefan Jansen（`machine-learning-for-trading`）与工业级 ML 投研范式，完整链路必须严格隔离以下四个层次：
+
+```text
+[Layer 1: 数据与宇宙层 (PIT Universe & Storage)]
+  - 退市/并购股票全量保留（无生存者偏差）
+  - 财报/宏观数据按发布时间戳 (As-Of / PIT) 对齐，而非财报期
+  - 统一定价基准与复权因子（仅在滚动窗口内做局部归一化）
+          │
+          ▼
+[Layer 2: 特征与标签工程层 (Features & Labels)]
+  - 特征：截面排名 (Cross-sectional Rank)、技术/基本面/NLP 因子、分数阶差分
+  - 标签：未来 N 期超额收益 / Triple-Barrier 三栏位标签 + 样本唯一性加权
+          │
+          ▼
+[Layer 3: 时序防泄漏验证层 (Purged CV & Model Zoo)]
+  - 严格禁用随机打乱 K-Fold；采用 Expanding Walk-Forward 或 Purged/Embargo K-Fold
+  - 主力模型：LightGBM / CatBoost（表格异构特征基准）+ 线性 Ridge（基线）+ 深度时序对照
+  - 评估：IC / RankIC 衰减曲线、DSR / PBO 多重检验校准
+          │
+          ▼
+[Layer 4: 信号转化与组合风控层 (Portfolio & Execution)]
+  - 预测分数 → 截面中性化（行业/市值去极值）→ Ledoit-Wolf / HRP / 优化器求解权重
+  - 叠加换手率惩罚、流动性上限与交易成本后验归因
+```
+
+---
+
+## 2. 金融 ML 管道与通用 ML 管道的三大本质差异
+
+| 维度 | 通用互联网 ML | 金融量化 ML4T |
+| :--- | :--- | :--- |
+| **信噪比（SNR）** | 极高（猫狗识别特征明确） | 极低（日频收益中 95%+ 为随机噪声，极易记住噪声） |
+| **样本独立性** | 样本基本独立同分布（i.i.d.） | 高度自相关、横截面相关，且多期预测标签存在时间重叠（Overlapping） |
+| **分布平稳性** | 相对平稳 | 非平稳（Regime Shift、Alpha 拥挤衰减），必须用特征飘移监控与滚动重训 |
+
+---
+
+## 3. 工程取舍与关键治理实践
+
+1. **先建强线性基线（Ridge/ElasticNet）与 GBDT 基准**：任何复杂深度学习模型（LSTM/Transformer）必须在相同 PIT 数据、相同摩擦成本与相同 Purged CV 下稳定战胜 LightGBM，才允许进入候选池。
+2. **因果与可解释性审查（SHAP + 因子消融）**：定期检查树模型 Top 特征的 SHAP 归因是否符合金融经济学直觉；若模型高度依赖某个不可解释的日历伪相关（如周几效应或单一数据商编号），立即剔除。
+3. **特征注册表与版本冻结（Feature Store）**：训练与实盘推理必须调用**同一套特征计算代码**（或从同一 Feature Store 读取），严禁“离线用 Pandas 算全表、线上用 SQL 近似重写”。
+
+---
+
+## 4. 失效方式与局限边界
+
+1. **隐性前视偏差（Subtle Leakage）**：在切分训练/测试集之前对全数据集做了全局均值方差标准化（`StandardScaler`）、全局缺失值填充或全局分位数截断，会导致测试集分布信息泄露进训练集。
+2. **多重检验与超参过拟合**：在同一个验证集上反复调参 LightGBM 的树深与学习率上百次，最终选出的模型本质上已对验证集过拟合（必须保留完全未碰过的终极留出集 Holdout）。
+3. **预测方向对、但换手吃光收益**：分类准确率 53% 的短周期模型若直接按每日信号满仓翻空，双边滑点与冲击成本足以使其净夏普为负。
+
+---
+
+## 关联卡片
+
+- [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)
+- [量化模型选型：树模型 vs Transformer vs 线性模型在低信噪比下的表现](transformer-vs-tabular-in-quant.md)
+- [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](../05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
+- [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](alternative-data-and-nlp-sentiment.md)

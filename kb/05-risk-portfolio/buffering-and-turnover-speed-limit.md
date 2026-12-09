@@ -1,0 +1,81 @@
+---
+id: risk-buffering-and-turnover-speed-limit
+title: "调仓缓冲区 No-Trade Band 与交易成本“限速规则”"
+domain: 05-risk-portfolio
+subdomain: turnover
+kind: concept
+markets: [futures, equities, crypto-perp, multi-asset]
+tags: [buffering, no-trade-band, turnover, transaction-cost, carver]
+evidence: practitioner
+sources:
+  - "Robert Carver (2015), Systematic Trading (Buffering & Speed Limit)"
+  - "pst-group/pysystemtrade (GPL-3.0)"
+  - "Markowitz & van Dijk (2003), Single-Period Mean-Variance Analysis in a Changing World"
+updated: 2026-12-10
+summary: "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。"
+---
+
+# 调仓缓冲区 No-Trade Band 与交易成本“限速规则”
+
+> **核心判断**：连续信号模型最大的隐形杀手不是信号不准，而是**为了追逐 1% 的理论权重微调而支付 100% 的双边摩擦成本**；调仓缓冲区（No-Trade Band）与交易成本限速规则（Speed Limit）是把理论 Alpha 保留到实盘净值的必要工程护栏。
+
+---
+
+## 1. 调仓缓冲区（No-Trade Band / Buffering）
+
+给定当前实际持仓 $P_{t-1}$ 与模型计算的理论目标仓位 $P_t^*$，设定缓冲区半宽 $B_t > 0$，形成允许不交易的区间 $[P_t^* - B_t,\ P_t^* + B_t]$：
+
+$$P_t^{\text{new}} = \begin{cases}
+P_t^* - B_t, & \text{if } P_{t-1} < P_t^* - B_t \\
+P_t^* + B_t, & \text{if } P_{t-1} > P_t^* + B_t \\
+P_{t-1}, & \text{otherwise (不交易)}
+\end{cases}$$
+
+### 关键细节：拉回边界，而非拉回中心
+- **错误做法**：超出缓冲区后直接交易到 $P_t^*$。这会在下一次微小反向波动时再次触发换手。
+- **正确做法（Carver / Garleanu-Pedersen 最优控制）**：只交易到**最近的缓冲区边界**（$P_t^* \pm B_t$），最大化降低交易次数与成交量。
+
+### 缓冲区宽度的设定方式
+1. **按组合标准仓位比例**（PySystemTrade 常用）：取平均绝对仓位（Position at Forecast=10）的 **10%** 作为半宽 $B_t = 0.10 \times |P_{\text{avg}}|$。
+2. **按交易成本动态标定**：交易成本（点差 + 手续费 + 滑点）越高、资产波动率越低，理论最优的无交易区间 $B_t$ 应越宽（与 $(\text{Cost} / \sigma^2)^{1/3}$ 成正比）。
+
+---
+
+## 2. 交易成本“限速规则”（Speed Limit）
+
+在策略研发或组合配权前，必须计算每条子策略的**标准化成本夏普损耗（Standardised Cost in SR units）**：
+
+$$\text{Cost}_{\text{SR}} = \text{Turnover}_{\text{annual}} \times \text{OneWayCost}_{\text{SR}}$$
+
+其中 $\text{Turnover}_{\text{annual}}$ 为年化双边换手倍数（以平均持仓名义价值为 1），$\text{OneWayCost}_{\text{SR}}$ 为单次满仓换手的成本占年化波动率之比（即 $\frac{\text{Spread}/2 + \text{Fee} + \text{Slippage}}{\text{DailyVol} \times \sqrt{252}}$）。
+
+**Carver 限速规则（Speed Limit Rule）**：
+- 任意子策略或规则变体的年化成本夏普损耗 **不得超过组合预期毛夏普的 1/3**（实践中通常设硬上限 **$\text{Cost}_{\text{SR}} \le 0.13$**，或更严格地 $\le 0.05$）。
+- **为什么不是在回测后硬减手续费再挑参数？** 在优化器里直接用“净夏普”挑参数极易过拟合到偶然少交易几笔的样本噪声；先用 Speed Limit 把高换手快信号直接剔除或降频（如平滑 Forecast），在逻辑上更稳健。
+
+---
+
+## 3. 工程取舍与适用场景
+
+| 机制 | 解决的问题 | 典型代价 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **No-Trade Band** | 过滤日内/日间波动导致的微小再平衡 | 仓位轻微滞后于理论最优值（追踪误差略增） | 波动率目标组合、CTA、多因子权重再平衡 |
+| **Signal EMA 平滑** | 从源头降低 Forecast 抖动频率 | 信号响应变慢，可能错过 V 型反转初期 | 高频噪音大的趋势/回归信号 |
+| **Speed Limit 过滤** | 防止策略毛夏普被摩擦成本吃光 | 淘汰短周期高换手信号 | 期货 CTA、中低频股票/加密组合 |
+
+---
+
+## 4. 失效方式与局限边界
+
+1. **缓冲过宽导致风险漂移**：若市场波动率暴涨（$\sigma_t$ 翻倍）而 $B_t$ 按固定名义金额设定，可能因未触发缓冲而迟迟不减仓，导致实际风险暴露超标。**对策**：风险急剧放大触发硬风控时，应绕过缓冲区强制减仓，或按当前风险预算动态缩放 $B_t$。
+2. **多品种相关性忽略**：单品种独立设缓冲可能使组合整体净敞口意外偏离中性目标；股票多空市场中性组合更适合在优化器目标函数中直接加入 L1 换手惩罚 $\lambda_{\text{tc}} \|w - w_{t-1}\|_1$。
+3. **小合约整数手数冲突**：当单品种平均持仓仅 1–2 手时，四舍五入本身已构成巨大的离散阶梯，再叠加 10% 缓冲区可能导致长期锁死在原手数。
+
+---
+
+## 关联卡片
+
+- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
+- [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)
+- [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](mvo-shrinkage-and-black-litterman.md)
+- [仓位管理](position-sizing.md)

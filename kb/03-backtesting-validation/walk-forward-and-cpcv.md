@@ -1,0 +1,72 @@
+---
+id: bt-walk-forward-and-cpcv
+title: "滚动前推 WFO 与组合清除交叉验证 CPCV"
+domain: 03-backtesting-validation
+subdomain: validation
+kind: concept
+markets: [equities, futures, crypto-perp, multi-asset]
+tags: [walk-forward, cpcv, cross-validation, purging, embargo, overfitting, pbo]
+evidence: peer-reviewed
+sources:
+  - "Marcos López de Prado (2018), Advances in Financial Machine Learning (Ch. 7 & Ch. 12)"
+  - "stefan-jansen/machine-learning-for-trading (MIT)"
+  - "rolling-panda-san/notebooks (MIT)"
+updated: 2026-12-10
+summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。"
+---
+
+# 滚动前推 WFO 与组合清除交叉验证 CPCV
+
+> **核心判断**：金融时间序列具有强自相关与标签跨期重叠特性，直接套用标准 K-Fold 会把未来信息泄进训练集。**WFO（Walk-Forward Optimization）** 模拟真实时间推进，而 **CPCV（Combinatorial Purged Cross-Validation）** 通过清除重叠样本、加设禁运期并穷举训练/测试组合，直接生成样本外净值分布以计算过拟合概率（PBO）。
+
+---
+
+## 1. 为什么标准 K-Fold 在金融回测中失效
+
+1. **序列相关性（Serial Correlation）**：相邻 K 线的收益率、波动率与因子值高度相关，随机打乱切分会让测试集样本的“近邻”留在训练集里。
+2. **标签跨期重叠（Overlapping Labels）**：例如 Triple-Barrier 或未来 $H$ 根 K 线收益率作为标签时，第 $t$ 笔交易的持仓区间 $[t, t+H]$ 与邻近训练样本直接重叠，导致严重前视泄漏。
+3. **单路径运气偏差**：传统单次 Train/Test 切分只给出 1 条样本外路径，无法区分策略是真有效还是恰好撞上某一段顺风体制。
+
+---
+
+## 2. 滚动前推（WFO）的两种模式与适用边界
+
+| 模式 | 窗口结构 | 核心优势 | 主要局限 |
+| :--- | :--- | :--- | :--- |
+| **Anchored（锚定扩展）** | 起点固定，训练窗随时间拉长 | 样本量持续增加，参数估计方差更小 | 早期陈旧体制权重过大，难适应结构突变 |
+| **Rolling（滑动固定窗）** | 训练窗长度固定 $W_{\text{train}}$ 向前滑动 | 始终贴合近期市场体制，抗体制漂移 | 训练样本偏少，高频重优易追逐近期噪声 |
+
+- **实操底线**：每次前推窗口只选**参数平台（Plateau）中心**而非单点最高夏普；若相邻窗口的最优参数剧烈跳变（如均线周期从 10 跳到 200），说明策略在拟合随机噪声而非稳定规律。
+
+---
+
+## 3. CPCV 的三大核心机制（Purging + Embargo + Combinatorial）
+
+1. **Purging（清除重叠）**：若训练集某样本的标签决定区间 $[t_{i,0}, t_{i,1}]$ 与测试集区间 $[t_{\text{test},0}, t_{\text{test},1}]$ 存在任何交集，必须将该训练样本剔除。
+2. **Embargo（禁运期）**：在测试集结束时间 $t_{\text{test},1}$ 之后紧接着划出一段禁运隔离区（如总样本的 $1\%–5\%$ 或 $\ge 2 \times \text{Max Holding Period}$），防止测试期尾部的自相关特征泄漏进紧随其后的训练窗。
+3. **Combinatorial Paths（组合路径生成）**：将时间轴均分为 $N$ 组，每次选 $k$ 组作测试集、其余 $N-k$ 组经 Purging/Embargo 后作训练集，共产生 $\binom{N}{k}$ 次分割；每个测试块被覆盖 $\phi = \frac{k}{N}\binom{N}{k}$ 次，从而拼接出 $\phi$ 条完整的样本外历史净值曲线。
+
+---
+
+## 4. 实战落地建议
+
+- **小样本 / 强规则策略**：优先用 **Rolling WFO** + 参数高原热力图，直观检查策略在各历史年份的稳健性。
+- **ML 因子 / 多参数策略**：必须采用 **Purged K-Fold** 或 **CPCV**（如 `N=10, k=2` 生成 45 次分割、9 条完整 OOS 路径），计算 **PBO（Probability of Backtest Overfitting）** 与样本外夏普中位数。
+- **代码实现要点**：绝不跨分割边界做全局标准化（Z-Score / MinMax / PCA 必须在每个训练折内独立 `fit`，再 `transform` 测试折）。
+
+---
+
+## 失效方式与常见陷阱
+
+- **忽略持仓周期设 Embargo**：只按 1 根 K 线做 purge，但策略持仓长达 20 根 K 线，标签尾部依然泄漏。
+- **在 WFO 中“事后选最佳窗口长度”**：反复调整 `W_train / W_test` 直到样本外曲线好看，实质上把 WFO 本身变成了更高一层的过拟合。
+- **特征工程提前泄露**：在切分前对全序列计算分数阶差分截断阈值或去极值分位数，破坏了样本外独立性。
+
+---
+
+## 关联卡片
+
+- [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
+- [12 个回测陷阱](twelve-backtest-pitfalls.md)
+- [蒙特卡洛路径重排与白氏现实检验](monte-carlo-and-permutation-tests.md)
+- [回测发车前检查清单](preflight-checklist.md)

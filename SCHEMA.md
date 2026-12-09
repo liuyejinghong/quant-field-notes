@@ -12,7 +12,7 @@ id: domain-short-slug           # 全局唯一英文 kebab-case ID
 title: "卡片中文标题"             # 简明清晰，不加无意义前缀
 domain: 03-backtesting-validation # 必须与 kb/ 下的一级目录名完全一致
 subdomain: engine-realism       # 可选，二级主题标签
-kind: pitfall                   # strategy | concept | pitfall | case-study | architecture | checklist | glossary | tooling
+kind: pitfall                   # strategy | concept | pitfall | case-study | architecture | checklist | glossary | tooling | indicator
 markets: [crypto-perp, equities]# 可选，适用市场列表
 tags: [backtesting, slippage]   # 英文小写检索关键词（3-8 个）
 evidence: empirical             # peer-reviewed | empirical | practitioner | heuristic

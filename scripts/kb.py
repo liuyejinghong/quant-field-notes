@@ -26,6 +26,7 @@ DOMAIN_META: dict[str, tuple[str, str]] = {
     "06-research-systems": ("量化系统与模型架构", "Research Systems, Models & Data"),
     "07-postmortems-cases": ("外部案例与实证尸检", "Postmortems & Empirical Case Studies"),
     "08-agent-workflows": ("AI 辅助量化工作流与护栏", "Agent Workflows & Safety Guardrails"),
+    "09-indicators-factors": ("技术指标与量化因子库", "Indicators & Alpha Factors"),
 }
 
 REQUIRED_FIELDS = ("id", "title", "domain", "kind", "tags", "evidence", "updated", "summary")
@@ -38,6 +39,7 @@ ALLOWED_KINDS = {
     "checklist",
     "glossary",
     "tooling",
+    "indicator",
 }
 ALLOWED_EVIDENCE = {"peer-reviewed", "empirical", "practitioner", "heuristic"}
 
@@ -108,6 +110,20 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["ablation", "消融", "消融阶梯"],
     ["mae", "mfe", "edge-ratio", "插针", "扫损", "游程"],
     ["r-breaker", "rbreaker", "突破", "日内"],
+    ["indicator", "指标", "技术指标", "公式因子", "alpha101", "alpha158"],
+    ["vwap", "cvd", "delta", "主动买卖", "量价"],
+    ["rsi", "macd", "adx", "supertrend", "donchian", "bollinger", "布林", "唐奇安", "均线"],
+    ["turtle", "海龟", "dual-thrust", "orb", "开盘突破"],
+    ["grid", "martingale", "网格", "马丁"],
+    ["hrp", "mvo", "black-litterman", "层次风险平价", "均值方差", "协方差"],
+    ["lob", "queue", "latency", "hft", "订单簿", "队列", "延迟", "做市", "glft", "avellaneda"],
+    ["cointegration", "kalman", "hurst", "ou", "garch", "协整", "卡尔曼", "赫斯特", "半衰期"],
+    ["triple-barrier", "meta-labeling", "fracdiff", "cpcv", "三栏位", "元标签", "分数阶差分"],
+    ["knight", "ltcm", "volmageddon", "xiv", "ftx", "崩盘", "暴雷", "清算"],
+    ["barra", "toraniko", "风格因子", "中性化"],
+    ["breadth", "cot", "市场广度", "派发日", "持仓报告"],
+    ["smc", "fvg", "ict", "订单块", "流动性扫荡"],
+    ["nautilus", "hftbacktest", "pysystemtrade", "ml4t", "hummingbot", "freqtrade"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)
