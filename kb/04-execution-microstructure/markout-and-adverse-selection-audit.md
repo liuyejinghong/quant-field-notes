@@ -79,6 +79,7 @@ $$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}
 
 ## 关联卡片
 
+- [高频回测中的概率队列位置与双边延迟建模（含 Taker 成交条件化逆向选择）](queue-position-and-latency-modeling.md)
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
 - [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](retail-zero-fee-market-making.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)

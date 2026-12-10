@@ -94,7 +94,7 @@ maker_amount, taker_amount = to_token_decimals(raw_maker), to_token_decimals(raw
 | 维度 | Polymarket | Kalshi |
 |---|---|---|
 | 结算层 | 链上条件代币；撮合在链下 CLOB，结算上链 | CFTC 监管的指定合约市场（DCM），法币 USD |
-| 费用 | 以平台规则为准（本卡不列数值） | 从业口径：按成交额计费、费率约为 $p(1-p)$ 型凹函数，50¢ 附近达峰、两端趋零（practitioner，未核对官方费率表） |
+| 费用 | 官方公式 `fee = C × feeRate × p(1 - p)`（仅 Taker 付费，Maker 恒为 0；Geopolitics `0`，常规 `0.01`，BTC 短周期/Sports/Finance/Tech/Elections/Combos `0.05`，见 [全品类策略卡](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)） | 从业口径：按成交额计费、费率约为 $p(1-p)$ 型凹函数，50¢ 附近达峰、两端趋零（practitioner，未核对官方费率表） |
 | 仓位上限 | 以市场规则为准 | 从业口径：单市场仓位上限量级约 \$25k（practitioner，未核对） |
 | 结算源 | UMA Optimistic Oracle | 交易所规则文档指定的结算源 |
 | 资金路径 | USDC（Polygon） | 银行转账 / USD |
@@ -154,7 +154,8 @@ $$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
 ## 关联卡片
 
 - [预测市场微结构与错价套利](prediction-markets.md)
-- [预测市场 CLOB 做市：三资产库存、sqrt 恒定函数阶梯与结算前逆向选择](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
+- [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)
+- [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [跨市场领先-滞后套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [Polymarket 实盘解剖：135 倍模拟盘幻觉](../07-postmortems-cases/case-polymarket-autopsy.md)
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)

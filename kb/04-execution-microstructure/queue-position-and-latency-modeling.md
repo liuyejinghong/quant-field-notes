@@ -11,8 +11,9 @@ sources:
   - "nkaz001/hftbacktest (MIT)"
   - "Moallemi & Yuan (2017), A Model of Queue Position Valuation in a Limit Order Book"
   - "Cont, Stoikov & Talreja (2010), A Stochastic Model for Order Book Dynamics"
+  - "Albers, J., Cucuringu, M., Howison, S. & Shestopaloff, A. Y. (2025). *The good, the bad, and latency: exploratory trading on Bybit and Binance.* Quantitative Finance, 25(6), 919–947. DOI: 10.1080/14697688.2025.2515933."
 updated: 2026-12-10
-summary: "L2 订单簿深度数据不包含逐笔订单编号，无法直接追踪精准排队序号；参考 hftbacktest，必须通过概率队列衰减模型与行情/下单双边延迟分布，才能避免做市与被动单回测的幻影成交。"
+summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰减与双边延迟分布防幻影成交；主动吃单（Taker）同样受延迟下的成交条件化逆向选择支配——盈利单高概率失败或滑点恶化、亏损单几乎必成交，静态滑点回测会系统性高估 PnL 22%–34%。"
 ---
 
 # 高频回测中的概率队列位置与双边延迟建模
@@ -43,7 +44,18 @@ summary: "L2 订单簿深度数据不包含逐笔订单编号，无法直接追�
 
 ---
 
-## 3. 实战落地建议
+## 3. Taker 侧镜像问题：延迟下的“成交条件化”逆向选择（Albers et al., 2025）
+
+多数回测只关注 Maker 被动挂单排队，却误以为 Taker 吃单只要扣除固定平均滑点即可。Albers, Cucuringu, Howison & Shestopaloff（2025，*Quantitative Finance* 25(6), 919–947）在加密永续实盘开展的超大规模探索性交易实验彻底打破了这一假设：
+
+- **实盘实验规模**：2023 年 4 月一周内于 Bybit BTC 反向永续（最小面额 `1 USD`、taker 费 `3 bps`）发送 **6,277,628 笔订单**（`3,138,814` 张市价单与等量不成交的 IOC 探针单，实验净亏约 `$990`），并在 Bybit ETH 永续（超 100 万单）及 Binance BTC 反向永续（`40,588` 张市价单，`100 USD` 面额）做跨所复验。
+- **核心发现（成交结果与未来收益强相关）**：定义 IOC/FOK 立即成交型限价单零成交为“失败”（最小面额下等价于市价单发生不利滑点 $\text{slip} < 0$）。尽管全局失败率仅 **`1.354%`**，但按未来短窗收益（事件时间 10 次触发，均值 `1.48 s`）条件切片后，**失败率在未来收益跨零处呈阶跃式跳升并随未来正收益单调上升**——事后会盈利的吃单更容易因在途延迟期间盘口已被更快的竞争者扫光而遭遇失败或负滑点，而事后会亏损的吃单几乎总是满额成交；同向连续订单的结果存在显著序列相关，且 Binance（Taker 竞争更激烈）失败率高于 Bybit。
+- **回测修正模型与策略折损实证**：论文提出极简条件修正框架——① 失败概率分段建模（未来负收益区间取常数基线，正收益区间线性上升）；② 市价单滑点线性回归 $\text{slip} \approx \beta_0 + \beta_1 \cdot r_{\text{fut}}$。用首日标定参数、后 6 日验证显示：**朴素快照回测高估 OBI 策略真实 PnL 约 `22%`，高估跨所 Lead-Lag 策略约 `34%`**（纯模拟 PnL 偏高约 `14%`）；作者进一步指出，由于市场高度拥挤的公开信号触发同步抢跑，其实际失败率高于随机探针估计，该修正模型对拥挤策略仍略偏乐观。
+- **外推边界**：实验以最小面额为主、样本集中于 BTC/ETH 反向永续（Binance 为约 1 小时窗口），大额扫穿多档订单簿时的价格冲击须叠加冲击模型（见 [市场冲击模型](market-impact-kyle-amihud-sqrt.md)）。
+
+---
+
+## 4. 实战落地建议
 
 1. **绝不用常数延迟**：用实盘录制的订单 Ack 时间戳与行情时间戳拟合**经验延迟分布（含长尾尖峰）** 或分位数插值（如 `hftbacktest` 的 `IntpOrderLatency`），覆盖交易所拥堵时的延迟毛刺。
 2. **保守验收原则**：如果一个做市策略只有在“零延迟 + 撤单全扣前方”的乐观假设下才赚钱，一旦切到“实测延迟 + Risk-Averse 队列模型”立刻亏损，说明该策略没有足够的安全边际。
@@ -57,6 +69,7 @@ summary: "L2 订单簿深度数据不包含逐笔订单编号，无法直接追�
 - **回测中允许“瞬时撤单免死”**：盘口剧烈波动时策略发出撤单，回测立刻把挂单删掉；而实盘撤单还在路上就已经被毒流扫穿成交。
 - **把 Rest 定时轮询快照当作逐笔 L2 增量**：低频快照（如 100ms/500ms）会丢失大量柱内穿价与队列重置事件，导致队列估计完全失真。
 - **忽略撤单失败回执（Unknown / Too Late to Cancel）**：实盘中订单已成交但撤单回报晚到，若状态机未处理好并发竞态，会误以为挂单已撤而重复开仓。
+- **对 Taker 策略套用“与信号无关的固定滑点”**：固定滑点假设盈亏单承受同等执行摩擦，掩盖了“好单成交失败、坏单全额接盘”的选择性逆向偏差，对 OBI / Lead-Lag / 跨所套利尤为致命。
 - **忽视交易所撮合引擎的限频与撮合排队拥堵**：极端行情下 API 请求延迟会从日常 5ms 骤升至 500ms+，常数延迟模型无法覆盖尾部风险。
 
 ---
@@ -64,6 +77,8 @@ summary: "L2 订单簿深度数据不包含逐笔订单编号，无法直接追�
 ## 关联卡片
 
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
+- [Markout 曲线与逆向选择实证审计](markout-and-adverse-selection-audit.md)
+- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)

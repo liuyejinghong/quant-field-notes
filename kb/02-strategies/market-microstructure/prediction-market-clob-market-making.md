@@ -1,149 +1,104 @@
 ---
 id: strat-prediction-market-clob-mm
-title: "预测市场 CLOB 做市：Yes / No / 抵押品三资产库存、sqrt 恒定函数阶梯报价与结算前逆向选择"
+title: "预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计"
 domain: 02-strategies
 subdomain: market-microstructure
 kind: strategy
 markets: [prediction-markets, crypto-spot]
-tags: [prediction-markets, market-making, polymarket, poly-market-maker, inventory, amm, adverse-selection]
+tags: [prediction-markets, market-making, polymarket, poly-market-maker, logit-space, avellaneda-stoikov, bs-p, poly-maker, liquidity-rewards, inventory]
 evidence: practitioner
 sources:
-  - "Polymarket/poly-market-maker (MIT), poly_market_maker/{constants.py, app.py::get_balances, price_feed.py::PriceFeedClob.get_price, orderbook.py, strategies/amm.py::{AMM.__init__, set_price, phi, _buy_size, _sell_size, AMMManager.get_expected_orders, collateral_allocation}, strategies/amm_strategy.py::get_orders, strategies/bands_strategy.py::get_orders} 源码审计（gh api, 2026-12-10）"
-  - "Practitioner field notes on binary-event market making near resolution（结算前 gamma 跳跃、外部公允价防守为经验口径）"
+  - "Polymarket/poly-market-maker (MIT), poly_market_maker/{constants.py, app.py, price_feed.py, orderbook.py, strategies/{amm,amm_strategy,bands_strategy}.py} 源码审计"
+  - "holypolyfoundation/bs-p (MIT, 162★), packages/crates/c_src/{kernel.c, kernel.h, analytics.c}, src/lib.rs 源码审计"
+  - "warproxxx/poly-maker (MIT, 1549★), src/polymaker/strategy/{quoting.py, estimators.py} 源码审计"
+  - "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/{fees,place-orders,market-making}, programs/{maker-rebates,liquidity-rewards}, market-data/{market-details,realtime-data}"
 updated: 2026-12-10
-summary: "预测市场做市是 Yes / No / 抵押品三资产库存问题：官方 poly-market-maker 用 sqrt 恒定函数阶梯、15 份最小补单与 CLOB 中价目标，但 AMM 策略按链上余额报价不计在途挂单会重复报价，配置非法时静默不报价，中价追踪在结算前被逆向选择。"
+summary: "预测市场做市是 Yes / No / USDC 三资产有界价格库存问题：官方规则含 p(1-p) 分类费率、双边奖励评分与动态 tick；硬套 A-S 在边界失效，源码审计揭示官方 poly-market-maker 重复报价、bs-p 填充项分母写错 k 且无跳跃项、poly-maker 奖励带夹紧价差压制毒性防守。"
 ---
 
-# 预测市场 CLOB 做市：Yes / No / 抵押品三资产库存、sqrt 恒定函数阶梯报价与结算前逆向选择
+# 预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计
 
-> **核心判断**：预测市场做市不是"在一个资产上挂双边"，而是 **Yes、No、USDC 三种库存之间的转换与对冲**——净库存 $q = y - n$ 才是方向性风险，$\min(y, n)$ 只是以份额形式持有的抵押品，用之前要先付一次链上合并的代价。Polymarket 官方 `poly-market-maker` 给出了一条可读的参考实现（sqrt 恒定函数阶梯 + 15 份最小补单 + CLOB 中价目标），但它的 AMM 策略按链上余额报价、不计在途挂单，bands 配置非法时静默退化，目标价只会追中价——在结算前的二元跳跃里，这三点分别对应重复报价、单边敞口与被信息流扫单。
-
-| 维度 | 结论 |
-|---|---|
-| 参考实现 | `Polymarket/poly-market-maker`（MIT，331★，最后推送 2024-07）：`amm_strategy` 与 `bands_strategy` 共用同一套"期望订单集 → 差集撤单 / 补单"同步循环 |
-| 定价 | 目标价 = CLOB 中价（`PriceFeedClob`）；围绕目标价按 `spread` / `delta` / `depth` 生成阶梯，每档数量由 $\sqrt{p}$ 恒定函数曲线给出 |
-| 规模纪律 | `MIN_TICK = 0.01`、`MIN_SIZE = 15.0`、`MAX_DECIMALS = 2` |
-| 适合 | 理解预测市场做市的库存结构与订单簿同步循环；作为被审计对象 |
-| 不适合 | 结算前高 gamma 阶段裸挂；把链上余额当可用库存的实盘 |
+> **核心判断**：预测市场做市不是“单资产对称挂单”，而是 **Yes、No、USDC 三资产有界区间 $[0, 1]$ 的库存转换与激励博弈**——净库存 $q = y - n$ 才是方向风险，$\min(y, n)$ 只是待合并的锁定抵押品。直接搬用经典 Avellaneda–Stoikov（A-S）算术布朗运动会在边界失效，而高星开源做市库同样暗藏公式与风控缺陷（`poly-market-maker` 按链上余额重复报价、`bs-p` 填充项分母写错导致价差缩水一个数量级且无跳跃项、`poly-maker` 奖励带夹紧价差压制毒性防守）。
 
 ---
 
-## 1. 三资产库存：与单资产 A-S / GLFT 的本质差异
+## 1. 三资产库存与 A-S 在 $[0, 1]$ 边界的三大数学缺陷
 
-Avellaneda-Stoikov 与 GLFT 的状态是（现金, 单一风险资产）：库存 $q \in [-Q, Q]$，保留价 $r = s - q\gamma\sigma^2\tau$，报价围绕 $r$ 偏斜。预测市场的状态是 $(c, y, n)$：USDC 抵押品 $c$、`Yes` 份额 $y$、`No` 份额 $n$，结算支付为
+预测市场状态为 $(c, y, n)$（USDC 抵押品 $c$、`Yes` 份额 $y$、`No` 份额 $n$），结算支付等价于：
 
-$$\text{Yes 胜}:\; c + y, \qquad \text{No 胜}:\; c + n \quad\Longrightarrow\quad \text{仓位} \equiv \underbrace{c + \min(y, n)}_{\text{无风险}} + \underbrace{|y - n|}_{\text{单边敞口，方向由 } \mathrm{sign}(y-n)}$$
+$$\text{仓位} \equiv \underbrace{c + \min(y, n)}_{\text{无风险（合并后可用）}} + \underbrace{|y - n|}_{\text{净方向敞口 } q = y - n}$$
 
-由此得到三条与单资产做市不同的规则：
+| 维度 | 单资产 A-S / GLFT | 预测市场三资产有界做市 |
+| :--- | :--- | :--- |
+| 风险库存与资金 | 单标量 $q$，成交即转换现金 | $q = y - n$；买 `Yes`@p 等价卖 `No`@(1−p)；$\min(y, n)$ 需链上合并（gas + 延迟）才能变回保证金 |
+| 价格边界与终态 | 无硬边界，连续扩散 $dS = \sigma dW$ | $[0, 1]$ 硬边界；到期跳跃至 $0$ 或 $1$，结算前二元期权 $\partial^2 P/\partial S^2 \to \infty$ |
 
-| 维度 | 单资产 A-S / GLFT | 预测市场三资产做市 |
-|---|---|---|
-| 风险库存 | $q$ 一个量 | $q = y - n$；$\min(y, n)$ 是待合并的抵押品，不是可用保证金 |
-| 现金 ↔ 资产 | 成交即转换 | 拆分 / 合并是链上交易（gas + 确认延迟）；买 `Yes`@p 与卖 `No`@(1−p) 对库存的作用相同、现金流方向相反 |
-| 价格边界 | 无硬边界 | $[0, 1]$ 硬边界；接近 0 / 1 时 0.01 tick 占价格的比例剧增，报价分辨率不足 |
-| 终态 | 无到期 | 到期跳跃至 0 / 1，扩散假设失效 |
-| 模型假设 | 价格连续、库存惩罚二次 | 价格是终态 0 / 1 的鞅 + 跳跃；库存惩罚应作用于 $\lvert y-n\rvert$ 而不是份额数 |
+**直接把 A-S 公式 $r = s - q\gamma\sigma^2\tau,\;\delta = \gamma\sigma^2\tau + \frac{2}{\gamma}\ln(1 + \frac{\gamma}{k})$ 硬套到预测市场有三大缺陷**：
 
-`poly-market-maker` 的 `AMMManager` 正是围绕这条规则构造的：它为 `Token.A`（Yes）与 `Token.B`（No）各建一个 AMM 阶梯，再用 `collateral_allocation` 把抵押品在两侧之间分配，使两侧的（卖出库存 + 买入抵押品）大致对称。
-
----
-
-## 2. `poly-market-maker` 代码审计
-
-### 2.1 阶梯生成：`AMM.set_price`
-
-以目标价 $p_i$ 为中心：
-
-$$p_u = \mathrm{round}\big(\min(p_i + d,\, p_{\max}),\, 2\big), \qquad p_l = \mathrm{round}\big(\max(p_i - d,\, p_{\min}),\, 2\big)$$
-
-买阶梯从 $p_i - s$ 起每次减 $\delta$、直到 $< p_l$；卖阶梯从 $p_i + s$ 起每次加 $\delta$、直到 $> p_u$；每一步都 `round(·, 2)`。构造函数在 `spread >= depth` 时直接抛出 `Depth does not exceed spread`。逐步取整使实际深度与配置相差至多（档数 × 0.005），`depth` 只有几档时不可忽略。
-
-### 2.2 sqrt 恒定函数曲线：`_buy_size` / `_sell_size` / `phi`
-
-给定抵押品 $y$ 与卖出库存 $x$，累计规模曲线为
-
-$$L = \frac{y}{\sqrt{p_i} - \sqrt{p_l}}, \quad \text{buy}(p_t) = L\left(\frac{1}{\sqrt{p_t}} - \frac{1}{\sqrt{p_i}}\right); \qquad L' = \frac{x}{1/\sqrt{p_i} - 1/\sqrt{p_u}}, \quad \text{sell}(p_t) = \frac{L'}{\sqrt{p_u}} - \frac{L'}{\sqrt{p_t}} + x$$
-
-每档数量取累计曲线的一阶差分（`diff`）并向下取整到 2 位。曲线对 $p_t$ 是凸的：**离中价越远，档位规模越大**——形式上与 Uniswap v3 集中流动性的 $\sqrt{p}$ 储备曲线同构，是"用一份库存给一段价格区间提供递增深度"的离散化。`phi = buy(p_i − s) / y` 是押在最优买价上的抵押品份额，$1/\phi$ 就是阶梯的深度倍数。
-
-抵押品在两侧的分配：
-
-$$y_A = \frac{x^{(1)}_A - x^{(1)}_B + y\,\phi_B}{\phi_A + \phi_B}, \quad \text{clip 到 } [0, y], \quad y_B = y - y_A$$
-
-其中 $x^{(1)}$ 是各侧最优卖单规模：卖库存更大的一侧分到更少的买入抵押品，使总敞口对称；库存失衡到一侧分到 0 时，该侧只剩卖单、不再挂买单——这是阶梯版的库存偏斜，而不是 A-S 式的连续偏斜。
-
-### 2.3 同步循环与四个陷阱：`amm_strategy.get_orders`
-
-循环先算期望订单集，按 `(price, side, token)` 做差集：不在期望集里的挂单撤掉；同一订单类型下若挂单总量 > 期望量则全撤，否则只补差额，且**只有差额 ≥ `MIN_SIZE = 15.0` 时才下单**。
-
-1. **重复报价（在途挂单不计入余额）**：`orderbook.balances` 来自 `app.get_balances` → 链上 `token_balance_of`；挂单不会减少链上余额。`get_expected_orders` 用 `min(balances[Collateral], max_collateral)` 算买单、用链上份额余额算卖单，于是挂单被重复计入"可用量"，成交在途时会对同一档位反复补单。对照组 `bands_strategy.get_orders` 显式扣减 `balance_locked_by_open_buys` / `balance_locked_by_open_sells` 得到 free balance——同一仓库里两种策略的会计口径不一致。
-2. **最小补单死区**：差额 < 15 份永不下单。小额成交后阶梯长期欠量，库存再平衡停滞；15 份 × 0.50 = \$7.5 的最小下单额本身就大于很多预测市场的一档深度。
-3. **配置非法时静默不报价**：`Bands(config.get("bands"))` 包在 `try/except` 里，失败只写一条日志（"Config is invalid ... Treating the config as if it has no bands."）后继续运行，结果是静默不报价而不是显式失败。
-4. **中价追踪**：`PriceFeedClob.get_price` 直接返回 `clob_api.get_price(token_id)` 的中价，没有任何外部公允价值防守；每次成交后阶梯围绕新中价重新居中。
+1. **短视窗下填充项主导且不防毒流**：当持有期 $\tau$ 极短、满足 $\gamma\sigma^2\tau \ll \frac{2}{\gamma}\ln(1 + \frac{\gamma}{k})$ 时，最优价差退化为静态订单流弹性函数，完全失去对临近结算跳跃波动的敏感度。
+2. **伯努利标准差掩盖极端左尾**：二元合约持有至结算的标准差为 $|q|\sqrt{p(1-p)}$。在 $p = 0.95$ 处，$\sqrt{p(1-p)} \approx 0.218$ 不到 $p = 0.50$（$0.50$）的一半——若按固定波动预算 `risk_budget / sqrt(p(1-p))` 设库存上限，会在 95¢ 处允许超 2 倍仓位，把 `95¢` 的单笔归零左尾（$4.4\sigma$ 跳跃）包装成“低波安全敞口”。
+3. **算术扩散越界与 Logit 空间正确改造**：为守住 $[0, 1]$ 边界，工程上应先映射至对数赔率空间 $x = \operatorname{logit}(p) = \ln\frac{p}{1-p}$，在 $x$ 空间做保留价偏斜与半价差计算后再经 $\operatorname{sigmoid}$ 映回概率空间：
+   $$r_x = x - q\gamma\sigma_x^2\tau, \qquad \delta_x = \frac{1}{2}\gamma\sigma_x^2\tau + \frac{1}{\gamma}\ln\!\left(1 + \frac{\gamma}{k}\right), \qquad b, a = \operatorname{sigmoid}(r_x \mp \delta_x)$$
+   但仍需注意：logit 变换不自动消除二元到期跳跃，且映射回价格空间时半价差近似缩放为 $p(1-p)\delta_x$，在 $p = 0.95$ 处被压缩约 5 倍，必须叠加上下文外部公允价与临近结算硬撤单。
 
 ---
 
-## 3. 结算前逆向选择与二元跳跃风险
+## 2. Polymarket 官方规则核查（费率、返佣、奖励与动态 Tick）
 
-A-S 的最优价差假设价格是扩散过程；二元事件合约临近结算时价格是收敛到 0 / 1 的跳跃过程：以二元期权近似，$P = N(d_2)$，平值附近 $\partial^2 P / \partial S^2 \to \infty$（$t \to T$），单位新闻引起的价格跳变越来越大。此时中价追踪的报价会在被信息流扫单后才跟着移动——成交永远在错误的一侧，然后围绕新中价重报。
+以下均经 `docs.polymarket.com`（2026-12-10）核实，切勿沿用社媒“全市场免手续费 / 0.04 边界自动切 0.001”等过时或无据传言：
 
-从业护栏（经验口径，非实证）：
-
-- 结算窗口内撤单或把 `spread` / `depth` 拉宽到"跳变一个 tick 也吃不掉我"的量级；
-- 对 $|y - n|$ 设按 USDC 计的硬上限，并对同一事件簇（同一选举、同一场比赛的多张合约）合并计算；
-- 用相关市场、跨平台价格或模型概率做外部公允价，偏离中价超过阈值时停报，而不是盲追中价；
-- 对 NegRisk 事件检查 $\sum_i P_i$，偏离 1 过大时先怀疑自己的目标价而不是市场；
-- 把买 `Yes`@p 与卖 `No`@(1−p) 视为同一笔流动性：库存会计按 $y - n$ 记账，否则一次互补成交会被记成两次。
+- **分类费率与 Maker 返佣**：`fee = C × feeRate × p(1 - p)`，**仅 Taker 付费，Maker 费率恒为 `0`**；Taker 费率分三档（Geopolitics `0`，多数常规品类 `0.01`，BTC 5m/15m、Sports、Finance、Tech、Elections、Combos 为 `0.05`）。**Maker 返佣并非人手都有**：按 30 日加权量 $wV = C \cdot p(1-p)$ 分档（`< $200k` 为 `0%`，`$200k–1M` `3%`，`1M–4M` `7%`，`4M–10M` `10%`，`≥ $10M` `15%`），且**免手续费市场与 Combos 不产生返佣**。
+- **Liquidity Rewards 平方评分**：$S(v, s) = \left(\frac{v - s}{v}\right)^2 b$（$v$ 为距中价最大有效价差，$s$ 为距规模门槛调整中价的价差，$b$ 为市场乘数）。每个 UTC 日随机每分钟采样（$\le 1440$ 次）。关键规则：中价在 `[0.10, 0.90]` 时单边报价按 `max(min(Q1, Q2), max(Q1, Q2)/3)` 折损计分；**中价落在 `[0, 0.10)` 或 `(0.90, 1]` 时必须双边报价才计分**；带 `150 ms` taker 延迟的市场须挂满同等时长才计分。
+- **动态 Tick 与 `post-only` 工程纪律**：最小价位按市场配置（`0.1 / 0.01 / 0.005 / 0.0025 / 0.001 / 0.0001`），官方未公布固定价格切换阈值，必须通过 `GET /tick-size` 读取并订阅 WebSocket `tick_size_change` 事件刷新，违例直接拒单（`breaks minimum tick size rule`）。实盘应一律加 `post-only` 拒绝穿价吃单，并**仅当取整后的目标 tick 变化时才发撤重挂**以节约 API 限频。
 
 ---
 
-## 4. 最小可用改造：按净库存与空闲余额记账
+## 3. 三大开源做市仓库源码审计对比
 
-把上面的事实压成两段会计代码，就是 AMM 策略与 bands 策略的差别：
+| 仓库（MIT） | 核心算法与精读路径 | 源码审计发现的真实缺陷与边界 |
+| :--- | :--- | :--- |
+| **`Polymarket/poly-market-maker`**（331★，2024-07 停更） | `amm.py` / `amm_strategy.py` / `bands_strategy.py`：以 CLOB 中价为中心按 $\sqrt{p}$ 恒定函数生成递增深度阶梯（$L = y/(\sqrt{p_i}-\sqrt{p_l})$），用 `phi` 在 Yes/No 间分配抵押品，差额 $\ge$ `MIN_SIZE=15` 才补单 | ① **`amm_strategy` 重复报价**：直接读取链上 `token_balance_of` 而不扣减在途挂单（同库 `bands_strategy` 却显式扣减 `balance_locked_by_open_*`，会计口径矛盾）；② `< 15` 份补单死区导致小额成交后库存再平衡停滞；③ `Bands` 配置非法时 `try/except` 静默退化为零报价；④ 仅追 CLOB 中价，无外部公允价防守；⑤ 逐步 `round(·, 2)` 累积深度误差 |
+| **`holypolyfoundation/bs-p`**（162★，C/Rust SIMD） | `c_src/kernel.c` / `analytics.c`：在 logit 空间算 `r_x = x - q·γσ_b²τ`、`δ_x = ½γσ_b²τ + log1p(γ/k)/k` 再 `sigmoid` 映回；附隐含波动率反推与自适应 Kelly | ① **填充项分母写错**：A-S 原式分母是 $\gamma$，代码写成 `/k`；README 示例（$\gamma=0.08, k=1.2, \sigma=0.2, \tau=0.5$）下原式半价差 `0.807` logit（50¢ 处约 `19¢`），代码仅输出 `0.0546` logit（约 `1.4¢`），且 $\gamma \to 0$ 时价差归零而非 $1/k$；三条 SIMD 路径与隐含波动率反推全用 `/k`，**错误自洽**；② **无任何跳跃项**（`grep -i jump` 仅一行注释），“Logit Jump-Diffusion”名不副实；③ 无 tick 取整、无费用/奖励、无 Yes/No 三资产库存；④ 隐波从对手价差循环反推，对手缩价差时 $\sigma_b \to 0$ 导致库存偏斜消失；⑤ `edge/var` 为均值-方差近似，$p=0.05$ 时比精确 Kelly 大 20 倍 |
+| **`warproxxx/poly-maker`**（1549★，Python） | `strategy/quoting.py` / `estimators.py`：归一化库存 $u=(y-n)/q_{\max}$，线性偏斜 `skew = γ·σ_short·u`、`δ = base + c_vol·σ_short + c_tox·toxicity`，`MarkoutTracker` 用 300s 视窗 / 1800s 半衰期 EWMA 负 markout 计毒性 | ① **并非真正 A-S**：偏斜不含 $\tau$ 与 $\sigma^2$，价差为线性加权；② **奖励带夹紧压制风控**：`QUIET` 状态下把半价差硬夹在 `[base, rewards_max_spread/100]` 内，导致盘口毒性上升时无法把价差拉出奖励带外逃逸；本质是为“双边挂单刷流动性奖励”妥协了价差保护 |
+
+---
+
+## 4. 最小可用会计与防守改造
 
 ```python
-def net_inventory(balances, open_orders):
-    """链上余额 -> 净库存 q 与空闲余额；挂单占用量必须显式扣减。"""
+def net_inventory_and_free_balance(balances, open_orders):
+    """链上余额 -> 净库存 q 与空闲余额；必须扣除在途挂单占用，避免重复报价。"""
     locked_c = sum(o.size * o.price for o in open_orders if o.side == "BUY")
     locked_yes = sum(o.size for o in open_orders if o.side == "SELL" and o.token == "YES")
     locked_no = sum(o.size for o in open_orders if o.side == "SELL" and o.token == "NO")
-    free = {"USDC": balances["USDC"] - locked_c,
-            "YES": balances["YES"] - locked_yes,
-            "NO": balances["NO"] - locked_no}
-    # 买 YES@p 与卖 NO@(1-p) 对 q 的作用相同：成交回报统一折算到 q
-    q = free["YES"] - free["NO"]
-    return q, free  # 阶梯围绕 q 偏斜；min(free["YES"], free["NO"]) 合并前不可当保证金
-
-def ladder_depth_multiplier(spread, phi):
-    """phi = buy(p_i - spread) / y；1/phi 即最优档占抵押品的倍数，决定阶梯"厚度"。"""
-    return 1.0 / phi if phi > 0 else float("inf")
+    free = {
+        "USDC": balances["USDC"] - locked_c,
+        "YES": balances["YES"] - locked_yes,
+        "NO": balances["NO"] - locked_no,
+    }
+    # 买 YES@p 与卖 NO@(1-p) 对净敞口 q 作用等价；min(YES, NO) 链上合并前不可作可用保证金
+    return free["YES"] - free["NO"], free
 ```
 
-两处要点：① 空闲余额扣减必须与 `bands_strategy` 一致，否则就是第 2.3 节的重复报价；② 阶梯"厚度"由 $1/\phi$ 与 `depth` 共同决定，结算前应同时压低两者而不是只拉宽 `spread`。
+**从业防守护栏（经验口径）**：结算窗口内主动撤单或大幅拉宽价差；对同一事件簇（同一选举/比赛的多张合约）合并计算 $|y - n|$ 的 USDC 硬上限（避免按 $\sqrt{p(1-p)}$ 在 95¢ 处加倍放仓）；用外部盘口（Deribit / Pinnacle / 跨所价格）做公允价防守，偏离中价超阈值立即停报而非盲追 CLOB 中价。
 
 ---
 
-## 5. 失效方式与反面证据
+## 失效方式与反面证据
 
-1. **链上余额 ≠ 可用库存**：AMM 策略的重复报价不是边界情况而是常态——只要有挂单在簿，期望订单集就会把同一档位再算一遍；成交越活跃，超报越严重。
-2. **最小补单死区让库存偏斜失灵**：阶梯靠补单来响应成交，差额 < 15 份的补单永远不发，小额多次成交后实际挂单与期望脱节。
-3. **静默退化**：配置文件一处非法就变成"零报价机器人"，只有日志里一条异常；做市系统必须把"不报价"当成需要告警的状态。
-4. **中价追踪 = 逆向选择**：目标价唯一来源是 CLOB 中价，结算前 gamma 跳变阶段没有防守；见 [Markout 与逆向选择审计](../../04-execution-microstructure/markout-and-adverse-selection-audit.md) 的测量方法。
-5. **逐步取整的累积偏差**：`round(·, 2)` 在 `set_price` 的每一步执行，深度与档位数量都偏离配置；`depth` 不足 10 档时偏差占比可观。
-6. **拆分 / 合并的链上延迟**：$\min(y, n)$ 要变成可用抵押品需要一次 Polygon 交易，成交（链下）与合并（链上）之间的时差会让会计口径再次漂移。
-7. **模型层假设不匹配**：A-S 的扩散 / 二次库存惩罚在终态 0 / 1 的合约上不成立；把单资产做市参数平移到预测市场，等于用错误的 gamma 定价跳跃风险。
-8. **审计范围**：本卡基于 `amm.py`、`amm_strategy.py`、`bands_strategy.py`、`orderbook.py`、`price_feed.py`、`constants.py`、`app.py` 的精读；`clob_api.py` 的下单与 `lifecycle.py` 未精读，订单生命周期管理的事实不在本卡范围。
+1. **链上余额 $\ne$ 可用库存**：`poly-market-maker` 的 AMM 策略漏扣在途挂单，活跃成交期会反复超报同档位；且链下成交与链上 `merge` 的确认时差会让资金会计再次漂移。
+2. **公式抄错与“错误自洽”**：`bs-p` 把 A-S 填充项分母 $\gamma$ 误写为 $k$ 且连同隐波反推一起写错，单元测试全部通过但实盘报价窄了一个数量级——任何开源做市核上线前必须手工核验量纲与极限行为（如 $\gamma \to 0$ 应收敛至 $1/k$）。
+3. **为了刷奖励牺牲毒性逃逸**：如 `poly-maker` 在 `QUIET` 状态下把半价差锁死在奖励带内，一旦突发消息驱动单边扫盘，微薄奖励远不足以覆盖毒流 Markout 失血（见 [Markout 审计](../../04-execution-microstructure/markout-and-adverse-selection-audit.md)）。
+4. **误判返佣与费率门槛**：30 日加权量低于 `$200k` 的中小做市者 Maker 返佣为 `0%`，免费品类同样无返佣；把高档返佣当成盈亏平衡前提会导致中小资金实盘持续负漂。
+5. **极端价格下按标准差放仓导致左尾爆仓**：在 `p = 0.95` 处仅看 $|q|\sqrt{p(1-p)}$ 会放任头寸翻倍，一次 5% 概率反转即可清空多月盈利。
 
 ## 关联卡片
 
+- [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](prediction-market-category-strategies-and-pricing.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](../../04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md)
 - [Maker-First 被动限价执行与逆向选择控制](../../04-execution-microstructure/maker-first-and-adverse-selection.md)
 - [Markout 曲线与逆向选择实证审计](../../04-execution-microstructure/markout-and-adverse-selection-audit.md)
 - [预测市场微结构与错价套利](../../04-execution-microstructure/prediction-markets.md)
 - [Polymarket 套利实战：NegRisk、py-clob-client 与跨平台 / UMA 风险](../../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)
-- [跨市场领先-滞后套利与防御](cross-venue-lead-lag-arbitrage.md)
-- [个人小资金零费率高频做市](../../04-execution-microstructure/retail-zero-fee-market-making.md)
-- [集中流动性 AMM、LVR 与 JIT 流动性博弈](../../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)
-- [HftBacktest 架构：队列与延迟仿真](../../06-research-systems/hftbacktest-architecture.md)
 - [Polymarket 实盘解剖：135 倍模拟盘幻觉](../../07-postmortems-cases/case-polymarket-autopsy.md)
-- [GitHub 量化开源生态全景与选型](../../06-research-systems/open-source-quant-projects-landscape.md)
+- [HftBacktest 架构：队列与延迟仿真](../../06-research-systems/hftbacktest-architecture.md)

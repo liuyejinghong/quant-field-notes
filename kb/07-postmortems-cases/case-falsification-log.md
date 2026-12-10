@@ -1,51 +1,85 @@
 ---
 id: case-falsification-log
-title: "案例拆解：raphaelbgr/falsification-log（假设证伪日志与执行现实主义）"
+title: "假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试"
 domain: 07-postmortems-cases
 subdomain: postmortem
 kind: case-study
-markets: [crypto-spot, crypto-perp, prediction-markets]
-tags: [falsification, kill-filter, execution-realism, postmortem, microstructure]
+markets: [crypto-spot, crypto-perp, equities, futures, prediction-markets]
+tags: [falsification, kill-filter, failure-library, failure-taxonomy, execution-realism, postmortem, microstructure]
 evidence: empirical
 sources:
   - "raphaelbgr/falsification-log (https://github.com/raphaelbgr/falsification-log)"
+  - "Practitioner methodology on structured Quant Failure Libraries (10-class failure taxonomy & executable regression gate patterns)"
 updated: 2026-12-10
-summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律：通过 12 项杀伤测试与 8 步否决清单在投入开发前快速枪毙脆弱假设，并警惕 K 线采样频率与真实轮询执行脱节。"
+summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。"
 ---
 
-# 案例拆解：raphaelbgr/falsification-log（假设证伪日志与执行现实主义）
+# 假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试
 
-> **核心判断**：量化研究的核心产出往往不是“发现 1 个有效策略”，而是**低成本、不可逆地证伪 99 个看似诱人的假信号**，并把证伪边界封箱记录下来，防止半年后重蹈覆辙。
-
----
-
-## 1. 核心机制：假设杀伤滤网（Hypothesis Kill Filter）
-
-面对一个新交易想法（来自论文、社区帖子或盘感），在写完整回测之前先过两道硬筛：
-1. **8 步快速否决清单（Discard Checklist）**：检查是否存在清晰的对手方与经济机制、是否依赖未复权/幸存者数据、成本翻倍后是否必然归零、容量是否远低于目标资金、是否依赖无法实现的盘口成交假设。
-2. **12 项证伪测试（Kill Tests）**：为每项测试事前设定明确的 `FAIL` 阈值（如执行现实主义、样本外坍塌、单笔离群依赖、费用敏感度、时间错位），触发任意核心硬否决项即立刻归档为 `DEAD`，停止投入算力。
+> **核心判断**：量化研究的核心产出往往不是“发现 1 个有效策略”，而是**低成本、不可逆地证伪 99 个看似诱人的假信号**，并把证伪边界沉淀成可检索、可执行的回归测试资产；在 AI 能批量生成策略的时代，缺乏结构化失败案例库意味着研究效率越高、重复踩旧坑的效率也越高。
 
 ---
 
-## 2. 经典反面教训：K 线定价 vs 轮询执行的模型崩塌
+## 1. 事前筛查：假设杀伤滤网（`raphaelbgr/falsification-log`）
 
-案例中一个高频剥头皮策略在实盘 66 笔真实成交后出现账本级亏损，核心根因属于**事前本可测量的执行模型失败**：
-- 回测按 1 分钟 K 线价格假设成交；
-- 实盘则是每 30 秒轮询一次，而高波动资产在单根 1 分钟 K 线内部就已经发生剧烈闪崩，导致真实成交价远劣于 K 线采样价。
-- **教训**：当策略的持仓周期或止损宽度接近 K 线颗粒度时，OHLCV K 线回测完全不可信，必须下沉到逐笔成交（tick/aggTrades）或盘口微结构回放。
+面对任何新交易想法（来自论文、社区帖子或盘感），在编写完整回测之前先过两道硬筛：
+
+1. **8 步快速否决清单（Discard Checklist）**：核查是否存在清晰的对手方与经济机制、是否依赖未复权或幸存者数据、成本翻倍后是否必然归零、市场容量是否远低于目标资金、是否依赖无法落地的盘口撮合假设。
+2. **12 项证伪测试（Kill Tests）**：为每项测试事前锁死 `FAIL` 硬阈值（执行现实主义、样本外坍塌、单笔离群依赖、费用敏感度、时间错位等），触发任意核心硬否决项立即归档为 `DEAD`，停止继续投入算力。
+
+### 经典反面教训：K 线定价 vs 轮询执行的模型崩塌
+
+该案例库记录了一个高频剥头皮策略在实盘 66 笔真实成交后出现账本级亏损，根因属于**事前本可测量的执行模型失败**：回测按 1 分钟 K 线价格假设成交，实盘却每 30 秒轮询一次，高波动资产在单根 1 分钟 K 线内部即发生剧烈闪崩，导致真实成交价远劣于 K 线采样价。当策略持仓周期或止损宽度接近 K 线颗粒度时，OHLCV 回测完全不可信，必须下沉到逐笔成交（tick / aggTrades）或盘口微结构回放。
+
+---
+
+## 2. 10 类失败机制分类法与知识库映射
+
+把零散踩坑记录升级为可检索的 **量化失败案例库（Quant Failure Library）**，应按根本失效机制而非策略名称建档，每类直接挂载对应验真工具与反面案例：
+
+| 失败机制类别 | 典型症状 | 对应的本库验真 / 排雷入口 |
+| :--- | :--- | :--- |
+| **1. 虚假 Alpha** | 收益来自市场 Beta、波动杠杆或纯随机性，而非信号预测力 | [反过拟合六层审计](../03-backtesting-validation/overfitting-six-layer-audit.md) |
+| **2. Alpha 衰减** | 因子发表或拥挤后样本外归零（如隔夜漂移、Noise Area） | [隔夜收益与漂移消失实证](../02-strategies/equities/overnight-vs-intraday.md) |
+| **3. 统计过拟合** | 网格搜参挑出幸存曲线、未做多重检验校正 | [Nefedov 2026 虚幻夏普案例](case-nefedov-2026-illusory-sharpe.md) |
+| **4. 数据错误** | 未来函数、幸存者偏差、未复权除息、UTC/夏令时错位 | [时点数据与公司行为复权](../03-backtesting-validation/point-in-time-and-corporate-actions.md) |
+| **5. 交易成本失控** | 点差、滑点、借券费、资金费率吞噬毛收益 | [滑点拆解与交易成本分析](../04-execution-microstructure/slippage-decomposition-tca.md) |
+| **6. 执行失败** | 延迟导致的 Taker 成交选择性逆向偏差、单腿残仓、拒单 | [概率队列与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md) |
+| **7. 程序故障** | 重复下单、并发状态竞态、平仓拆单失控、重连丢单 | [实盘 OMS 对账与崩溃恢复](../06-research-systems/live-oms-reconciliation-and-recovery.md) |
+| **8. 风险模型失效** | 危机相关性趋 1、极端跳空穿止损、杠杆复利拖累 | [相关性崩溃与尾部分散失灵](../05-risk-portfolio/correlation-breakdown-and-diversification.md) |
+| **9. 交易对手风险** | 平台破产、账户冻结、UMA 预言机争议、出金限制 | [FTX 2022 交易对手风险复盘](case-ftx-2022-counterparty-risk.md) |
+| **10. 人为干预** | 盘中情绪化扛单、临时修改参数、手动绕过风控上限 | [交易前纪律检查闸门](../08-agent-workflows/pre-trade-discipline-gate.md) |
 
 ---
 
-## 3. 工程化落地建议
+## 3. 失败资产化架构：从“事后叹气”到可执行回归测试
 
-- **建立“证伪封箱清单”**：每次证伪一个方向，记录标的、时间窗、核心证伪指标与失效原因；未来再有人提出类似点子时，先查封箱清单，除非底层市场结构发生根本变化，否则严禁重测。
-- **先测反面，再测正面**：写完假设后，优先设计最容易把它证伪的测试（例如 2× 摩擦 + 跳空穿价 + 未触碰标的盲测），能活下来再做精细优化。
+单靠散文复盘无法阻断团队或 Agent 半年后重犯同样错误，生产级失败案例库应按三层资产维护：
+
+1. **三层存储格式**：
+   - **Markdown（人类审阅）**：记录原始来源与证据、策略类型与市场环境、原始盈利假设、实际失败结果、根因剖析与适用边界；
+   - **JSONL（Agent / 程序检索）**：每条失败案例按固定 Schema 落行（`case_id`, `mechanism_class`, `evidence_tier`, `markets`, `kill_rule`, `regression_test_id`），在 AI 生成新策略或因子前强制做事前撞库检索；
+   - **Python（可执行验证代码）**：把高频失败机制固化为不可绕过的自动回归测试。
+2. **四类高杠杆可执行证伪测试**：
+   - **反向信号测试（Signal Inversion）**：将入场方向整体取反；若正反方向扣除摩擦前都接近随机或同时亏损，说明盈亏由仓位/止损结构而非方向 Alpha 驱动。
+   - **随机入场对照（Random Entry Benchmark）**：固定出场与仓位管理规则，用蒙特卡洛随机入场生成 1,000 条基准分布，检验原信号的真实统计增量。
+   - **成本翻倍与条件延迟压力测试**：将费率/滑点翻倍并叠加 Taker 盈利单失败折扣，检验毛收益向净收益的塌缩斜率。
+   - **订单状态机并发与幂等回归测试**：针对“重复触发平仓被拆成多次执行”或“撤单晚到引发重复开仓”等真实事故，直接写成确定性状态机单元测试，永久锁死防回归。
+3. **四级证据污染隔离红线**：
+   - 案例库必须显式区分 **`live`（实盘账本）**、**`backtest`（可复现回测）**、**`paper`（模拟盘）** 与 **`unverified_claim`（未经核实的社区自述）**，严禁把未核实的社交媒体盈亏宣称与实盘证据混排训练或检索。
 
 ---
+
+## 失效方式与反面证据
+
+1. **把失败案例库写成“情绪日记”而非可检索约束**：若记录只停留在“当时没忍住扛单了”而未提炼触发条件与自动化回归测试，半年后换个品种或由 Agent 重新研究时依然会 100% 复现同类亏损。
+2. **用单一环境证伪过度推广到全市场**：某策略在 A 股 T+1 或高费率小盘加密币上证伪，不等于在零费率期货或美股机构盘口必然无效；每条封箱记录必须锁定标的、费率口径与时间窗，市场结构发生实质变化时才允许解封复测。
+3. **混淆“未验证有效”与“已证伪无效”**：小样本（如几十笔交易）亏损可能是正常方差波动；在将方向标记为 `DEAD` 前须确认统计功效足以排除偶然噪声。
 
 ## 关联卡片
 
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [案例拆解：clee12111/polymarket-autopsy](case-polymarket-autopsy.md)
+- [实盘 OMS 对账与崩溃恢复](../06-research-systems/live-oms-reconciliation-and-recovery.md)
 - [独立挑刺审查清单](../08-agent-workflows/hostile-quant-review-checklist.md)

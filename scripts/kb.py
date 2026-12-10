@@ -168,6 +168,12 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["imom", "intraday-momentum", "日内动量", "首半小时", "尾半小时"],
     ["orb", "opening-range", "stocks-in-play", "rvol", "开盘区间", "开盘突破"],
     ["overnight-drift", "disappearing-overnight-drift", "nightshares", "nspy", "niwm", "隔夜漂移", "隔夜收益", "欧洲开盘"],
+    ["fill-conditioned", "fail-to-fill", "order-failure", "slippage-vs-return", "exploratory-trading", "成交条件化", "成交失败", "吃单延迟"],
+    ["liquidity-rewards", "maker-rebates", "taker-rebates", "rewards-min-size", "rewards-max-spread", "流动性奖励", "做市返佣", "奖励评分"],
+    ["logit-space", "avellaneda-logit", "bs-p", "logit-jump-diffusion", "poly-maker", "logit空间", "有界价格做市", "binary-market-making"],
+    ["favorite-longshot", "longshot", "flb", "optimism-tax", "maker-taker-gap", "wealth-transfer", "热门冷门偏差", "冷门偏差", "乐观税", "做市者吃单者"],
+    ["failure-library", "kill-test", "failure-taxonomy", "jsonl-regression", "失败案例库", "失败机制", "杀伤测试", "反向信号测试"],
+    ["opensourceap", "crosssection", "open-source-asset-pricing", "signaldoc", "openassetpricing", "开源资产定价", "因子复现基准", "异象复现"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

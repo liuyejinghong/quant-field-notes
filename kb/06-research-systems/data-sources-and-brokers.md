@@ -9,6 +9,7 @@ tags: [data-sources, brokers, apis, tooling, free-data, pit-data]
 evidence: practitioner
 sources:
   - "Ken French Data Library / FRED / SEC EDGAR / Binance Vision / CCXT Official Documentation"
+  - "Chen, A. Y. & Zimmermann, T. (2022). *Open Source Cross-Sectional Asset Pricing.* Critical Finance Review, 11(2), 207–264. DOI: 10.1561/104.00000112; OpenSourceAP/CrossSection (GPL-2.0)"
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, cleaned and restructured)"
   - "hello245m/free-stockdb (MIT; `cpp/src/server.cpp`、`cpp/src/updater.cpp`、`sync_url.txt` 源码审计)"
 updated: 2026-12-10
@@ -30,7 +31,7 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 | **Yahoo Finance (`yfinance`)** | 免费 | 日线复权 OHLCV、ETF 历史 | **仅含当前存续代码（严重幸存者偏差）**；非官方接口偶发缺口与复权跳变 |
 | **SEC EDGAR (`edgartools`)** | 免费 | 美股 10-K/10-Q/8-K/13F 官方原始申报 | 需按 **Filing Date（公告日）** 而非 Fiscal Period End 对齐，否则引入 30–90 天前视 |
 | **Polygon / Massive / Databento** | 免费层 / 按量付费 | 美股/期货/期权 1m、逐笔成交与盘口快照（含退市标的） | 历史 Tick/L2 体积大，需用 Parquet + DuckDB 分区存储 |
-| **Ken French / AQR / Open Asset Pricing** | 免费 | 1926 年起学术因子与 200+ 复现股票因子收益 | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准 |
+| **Ken French / AQR / Open Source Asset Pricing** | 免费（`OpenSourceAP/CrossSection` GPL-2.0） | 1926 年起学术因子与 Chen & Zimmermann (2022) 复现的 **319 个**美股横截面特征（原显著 161 个中 `98%` 复现 $t > 1.96$，复现与原 $t$ 值回归斜率 `0.88`、$R^2=82\%$） | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准；注意复现数据偏重学术样本内构建，实盘须补流动性与做空成本约束 |
 | **`hello245m/free-stockdb`（A 股快照镜像）** | 免费（MIT 壳） | A 股日线 / 分钟线与复权因子的本地 LevelDB 快照，经 `manifest.txt` 增量同步 | **上游行情商未披露**（仓库 `sync_url.txt` 只有注释示例），Python 查询引擎闭源 `stockdb.pyd`；退市 / 幸存者处理与复权因子生成均不在仓库，**不可审计**；本地 HTTP 服务无鉴权、`CORS *` 且 `cmd=set` 可写库 |
 | **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |
 

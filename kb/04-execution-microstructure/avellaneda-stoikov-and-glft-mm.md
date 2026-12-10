@@ -60,6 +60,7 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 - **照搬文献公式却忽略手续费与返佣**：若交易所 Maker 费率为正（而非负返佣），当 $2/k$ 算出的最优半价差小于双边手续费时，做市每成交一笔都在稳定亏损。
 - **毒流冲击下未做逆向选择惩罚**：AS/GLFT 假设价格变化与市价单到达独立；实盘中大单扫盘往往伴随后续价格永久移动（Alpha 毒流），此时仅靠线性库存偏斜来不及逃跑，必须叠加 VPIN/毒性熔断。
 - **固定 $\gamma$ 跨品种硬套**：高波动山寨币与低波动稳定币对的波动率相差十倍以上，未按波动率量纲自适应缩放 $\gamma$ 会导致要么价差宽到完全不成交、要么库存失控。
+- **把无界算术布朗运动硬套到 $[0, 1]$ 有界二元合约**：预测市场或二元期权存在硬边界与到期 $0/1$ 跳跃，算术扩散会在边界报出非法价格且低估临近结算的跳跃风险，须改用 logit 空间与三资产库存框架（见 [预测市场 CLOB 做市](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)）。
 
 ---
 
@@ -67,5 +68,6 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
 - [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)
+- [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)

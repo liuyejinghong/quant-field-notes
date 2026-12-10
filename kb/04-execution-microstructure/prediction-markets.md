@@ -57,7 +57,7 @@ $$\text{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - y_i)^2 \quad (y_i \in \{0, 1\}), \
 
 ## 实证可捕捉的三类结构性错价
 
-1. **热门–冷门偏差（Favorite–Longshot Bias）**：散户因彩票偏好与概率扭曲，系统性高估极低概率事件（市场价 $2\text{--}8\text{ ¢}$ 的冷门实际发生率常低于一半），同时低估高确定性事件（$85\text{--}95\text{ ¢}$）；系统性做空长尾「不可能叙事」长期正期望，但须严控黑天鹅尾损与组合相关性。
+1. **热门–冷门偏差（Favorite–Longshot Bias）**：散户因彩票偏好与乐观税系统性高估极低概率事件。以 Kalshi 72.1M 笔已结算成交为例（Becker, 2026；Bürgi, Deng & Whelan, 2025/2026），**1¢ 合约** Taker 真实胜率仅 `0.43%`（低于隐含概率一半），**5¢ 合约**胜率 `4.18%`，而 **95¢ 合约**胜率 `95.83%`；Taker 在 99 个整分价位中 80 个为负、平均 `-1.12%`。系统性回避低价 `YES` 或做空高估长尾须严控黑天鹅尾损与组合相关性（按品类拆解见 [预测市场全品类策略图谱](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)）。
 2. **多结局组合约束违背**：例如「某候选人胜选」与「某政党胜选」或「年内降息 $\ge 2$ 次」与「年内降息 $\ge 3$ 次」之间出现违背概率单调性（$P(A) > P(B)$ 当 $A \subset B$）的错价。
 3. **非主流盘口的新闻反应滞后**：重大宏观/体育/链上治理事件落地后的 5–120 秒内，尾部关联盘口价格更新显著慢于主盘与衍生品市场。
 
@@ -92,5 +92,6 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
 - [流动性做市模型：Avellaneda-Stoikov 与 GLFT](avellaneda-stoikov-and-glft-mm.md)
 - [链上数据与 PIT 实证边界](onchain-data.md)
 - [Polymarket 套利实战：NegRisk 多结局、py-clob-client 陷阱与跨平台 / UMA 风险](polymarket-arbitrage-negrisk-and-oracle-risk.md)
-- [预测市场 CLOB 做市：三资产库存、sqrt 恒定函数阶梯与结算前逆向选择](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
+- [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)
+- [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [Polymarket 实盘解剖案例](../07-postmortems-cases/case-polymarket-autopsy.md)
