@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **208** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **209** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 18 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 71 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 72 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 16 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 17 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 12 |
@@ -75,6 +75,7 @@ python3 scripts/kb.py map
 | [应计异象](kb/02-strategies/equities/accrual-anomaly.md) | `equities` | `strategy` | `peer-reviewed` | 高应计利润因持续性低于现金流且常隐含过度扩张或激进会计确认而长期跑输，但美股经典营运资本应计异象在 2000 年代中期后显著衰减，实盘须升级为现金营业利润或广义净经营资产口径。 |
 | [资产增长效应](kb/02-strategies/equities/asset-growth.md) | `equities` | `strategy` | `peer-reviewed` | 总资产同比激进扩张的企业后续长期跑输保守扩张企业，构成 FF5 投资因子 CMA 与 q 因子模型核心，但实盘须区分内生高回报再投资与外延股权融资扩张，并严防小盘集中与行业偏置。 |
 | [押注低贝塔（BAB）](kb/02-strategies/equities/betting-against-beta.md) | `equities` | `strategy` | `peer-reviewed` | 通过杠杆放大低贝塔多头并缩减高贝塔空头构建零贝塔组合，收割市场杠杆约束导致的证券市场线平坦化溢价，但实盘高度依赖估值估计、融券成本与融资流动性。 |
+| [Concretum Noise Area 与指数日内动量（IMOM）](kb/02-strategies/equities/concretum-noise-area-intraday-momentum.md) | `equities` | `strategy` | `empirical` | 以过去 14 日同分钟绝对偏离构造日内动态噪声区（Concretum Bands），配 VWAP 追踪止损与 2% 波动率目标（上限 4x）捕捉 SPY/ES 日内动量；但 1,985% 收益主因动态杠杆，且两份独立开源复现证实 2024-05 发表后样本外已显著衰减。 |
 | [2 周期 RSI 与趋势过滤超短线均值回归](kb/02-strategies/equities/connors-rsi2-mean-reversion.md) | `equities` | `strategy` | `empirical` | 在 200 日均线确认长期多头趋势的前提下，利用极短周期 RSI(2) 极度超卖（<10）捕捉短期流动性踩踏后的快速反弹。 |
 | [基于 Copula 尾部相依的非线性统计套利](kb/02-strategies/equities/copula-pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 通过 Sklar 定理分离边缘分布与联合相依结构，利用条件概率 P(U<=u\|V=v) 捕捉非正态、非线性的尾部协同偏离。 |
 | [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](kb/02-strategies/equities/corporate-events-ma-rebalance-spinoff.md) | `equities` | `strategy` | `peer-reviewed` | 三大经典公司行为套利分化显著：并购套利本质是卖出虚值看跌期权的极端负偏态；S&P 500 指数纳入效应已因提前抢跑近乎归零；公司分拆的制度性强制抛售仍是中小资金最有韧性的结构缝隙。 |
@@ -85,8 +86,8 @@ python3 scripts/kb.py map
 | [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md) | `equities` | `strategy` | `empirical` | 用单根 K 线收盘价在日内高低点中的相对位置 IBS=(C-L)/(H-L) 度量尾盘失衡，低位买入、高位平仓捕捉隔日反弹。 |
 | [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。 |
 | [低波动异象](kb/02-strategies/equities/low-volatility.md) | `equities` | `strategy` | `peer-reviewed` | 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。 |
-| [开盘区间突破 ORB 与 Noise Area 日内动量](kb/02-strategies/equities/opening-range-breakout.md) | `equities` | `strategy` | `empirical` | 以开盘前 N 分钟高低点或历史分位噪声区（Noise Area）为基准，在量价共振突破时顺势入场并尾盘平仓。 |
-| [隔夜收益与日内收益](kb/02-strategies/equities/overnight-vs-intraday.md) | `equities` | `strategy` | `peer-reviewed` | 将日收益率拆解为隔夜（收盘至次日开盘）与日内（开盘至收盘）两段，揭示了标普指数长期超额收益几乎全由隔夜贡献与“投资者群体拔河”机制；更适合作为因子诊断与执行择时工具，直接日频往返交易极易被双边集合竞价摩擦击穿。 |
+| [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](kb/02-strategies/equities/opening-range-breakout.md) | `equities` | `strategy` | `empirical` | 以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。 |
+| [隔夜收益、隔夜漂移消失实证与日内突破时段互补](kb/02-strategies/equities/overnight-vs-intraday.md) | `equities` | `strategy` | `peer-reviewed` | 将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。 |
 | [配对交易](kb/02-strategies/equities/pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。 |
 | [抛物线暴涨衰竭做空策略与逼空风控红线](kb/02-strategies/equities/parabolic-short-exhaustion.md) | `equities` | `strategy` | `practitioner` | 针对无基本面支撑的小盘妖股多日连续加速抛物线拉升，严禁在正面（Front-Side）逆势摸顶，仅在情绪衰竭反面（Back-Side）确认破位后轻仓做空。 |
 | [PCA 统计套利](kb/02-strategies/equities/pca-statistical-arbitrage.md) | `equities` | `strategy` | `peer-reviewed` | 用滚动主成分（特征组合）剥离股票截面共同因子后，对数百只股票的特质累计残差拟合 OU 均值回归模型并按 s-score 交易；本质是大规模广义配对套利，成败系于因子维数控制、换手执行与极端去杠杆风控。 |

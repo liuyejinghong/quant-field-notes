@@ -164,6 +164,10 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["vectorbt", "vectorbt-pro", "commons-clause", "commons_clause", "cash-sharing", "cash_sharing", "call-seq", "call_seq", "partial-fill", "partialfill", "收盘撮合", "现金复用", "拒单码"],
     ["free-stockdb", "stockdb", "finrl-x", "finrl-trading", "finrl", "alpaca", "占位价", "镜像分发", "复权因子库"],
     ["alphagen", "gplearn", "formulaic", "符号回归", "公式化因子", "因子挖掘", "gtja-191", "遗传规划"],
+    ["noise-area", "concretum", "concretum-bands", "beat-the-market", "噪声区", "噪声边界", "动态噪声带"],
+    ["imom", "intraday-momentum", "日内动量", "首半小时", "尾半小时"],
+    ["orb", "opening-range", "stocks-in-play", "rvol", "开盘区间", "开盘突破"],
+    ["overnight-drift", "disappearing-overnight-drift", "nightshares", "nspy", "niwm", "隔夜漂移", "隔夜收益", "欧洲开盘"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

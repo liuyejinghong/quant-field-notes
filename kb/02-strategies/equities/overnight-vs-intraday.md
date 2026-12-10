@@ -1,88 +1,121 @@
 ---
 id: strat-overnight-vs-intraday
-title: "隔夜收益与日内收益"
+title: "隔夜收益、隔夜漂移消失实证与日内突破时段互补"
 domain: 02-strategies
 subdomain: equities
 kind: strategy
-markets: [equities]
-tags: [equities, overnight, vs, intraday, microstructure, auction, clienteles]
+markets: [equities, futures]
+tags: [equities, futures, overnight, overnight-drift, intraday, microstructure, auction, clienteles, post-publication-decay]
 evidence: peer-reviewed
 sources:
   - "Lou, D., Polk, C. & Skouras, S. (2019). *A Tug of War: Overnight Versus Intraday Expected Returns.* Journal of Financial Economics, 134(1), 192–213."
-  - "Kelly, B. & Clark, S. P. (2011). *Returns in Trading Versus Non-Trading Hours: The Difference Is Day and Night.* Journal of Asset Management, 12(2), 132–145."
-  - "Boyarchenko, N., Larsen, L. C. & Whelan, P. (2023). *The Overnight Drift.* Federal Reserve Bank of New York Staff Report / Journal of Financial Economics."
-  - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "Kelly, M. A. & Clark, S. P. (2011). *Returns in Trading Versus Non-Trading Hours: The Difference Is Day and Night.* Journal of Asset Management, 12(2), 132–145."
+  - "Boyarchenko, N., Larsen, L. C. & Whelan, P. (2023). *The Overnight Drift.* The Review of Financial Studies, 36(9), 3502–3547. DOI: 10.1093/rfs/hhad020."
+  - "Boyarchenko, N., Larsen, L. C. & Whelan, P. (2026-07-01). *The Disappearing Overnight Drift.* Federal Reserve Bank of New York, Liberty Street Economics. DOI: 10.59576/lse.20260701."
+  - "Qiao, K. & Dam, L. (2020). *The Overnight Return Puzzle and the 'T+1' Trading Rule in Chinese Stock Markets.* Journal of Financial Markets, 50, 100534."
+  - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, adapted and restructured); 反例源码审计：chungderson/PUBLIC-overnight-drift"
 updated: 2026-12-10
-summary: "将日收益率拆解为隔夜（收盘至次日开盘）与日内（开盘至收盘）两段，揭示了标普指数长期超额收益几乎全由隔夜贡献与“投资者群体拔河”机制；更适合作为因子诊断与执行择时工具，直接日频往返交易极易被双边集合竞价摩擦击穿。"
+summary: "将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。"
 ---
 
-# 隔夜收益与日内收益
+# 隔夜收益、隔夜漂移消失实证与日内突破时段互补
 
-> **核心判断**：美股及多数发达股市近三十年来超过 80%–100% 的累计股指超额收益产生于**隔夜休市时段**（前收盘至次日开盘），而日内交易时段长期近似零收益甚至微负；但在每日两次往返交易的高换手下，该现象的核心价值不是机械“买隔夜卖日内”，而是**横截面因子时段归因（Tug-of-War）** 与**降低执行滑点的择时滤网**。
+> **核心判断**：历史样本中美股指数长期超额收益高度集中于隔夜休市时段，但**2021–2025 年的新证据彻底改写了“隔夜稳赚”叙事**——纽约联储原作者于 **2026 年 7 月**证实，历史上贡献标普期货超 60% 收益的 **美东 2:00–3:00 a.m. 欧盘开盘隔夜漂移已基本消失（均值接近 0）**，同时主打全隔夜持有的商业 ETF（NightShares NSPY / NIWM）也在上市 14 个月后清盘。该现象当前更适合作为**横截面因子拆解视角（Tug-of-War）** 与**降低调仓滑点的执行择时参考**，而非盲目与日内突破（ORB / Concretum Bands）拼凑的“无脑稳赚组合”。
 
 | 维度 | 机构实务画像 |
-|---|---|
-| 难度与定位 | 🟡 实证结构研究 / 🔴 实盘变现高门槛（更常作为多因子拆解特征与执行优化视角） |
-| 核心观察 | 大盘指数隔夜收益显著为正且波动低于日内；高散户关注度个股呈“隔夜涨、日内跌”强烈负相关 |
-| 理论机制 | 投资者群体交易时段分离（散户开盘情绪单 vs 机构收盘调仓与做市商隔夜库存风险补偿） |
-| 实盘瓶颈 | 每日 2 次进出（年化单边换手约 500 倍），开盘集合竞价宽价差与 ETF 实盘追踪失败 |
+| :--- | :--- |
+| 难度与定位 | 🟡 实证结构研究 / 🔴 纯多头变现已显著衰减（高价值在横截面因子归因与执行时点优化） |
+| 三种易混口径 | ① 狭义 **2:00–3:00 a.m. ET 期货欧盘漂移**；② 广义 **Close-to-Open 全隔夜持有**；③ 个股 **横截面隔夜–日内拔河因子** |
+| 2026 最新反转 | Boyarchenko et al. (2026-07-01)：2:00–3:00 a.m. 窗口由 `3.7%/年` 跌至 **接近 0**，尾盘订单失衡离散度压缩过半 |
+| 实盘瓶颈 | 每日 2 次进出（年化 504 次单边换手）、休市不可止损跳空尾部、宏观冲击夜与日内突破的双边连杀 |
 
-## 核心机制与经济逻辑
+---
 
-Lou, Polk & Skouras (2019) 与 Boyarchenko et al. (2023) 的实证揭示了传统“收盘到收盘（Close-to-Close）”日频研究长期掩盖的微观结构断层：
+## 1. 三类容易混淆的“隔夜现象”与经济机制
 
-1. **投资者群体拔河（Clientele Tug of War）**：不同类型的市场参与者集中在一天中的不同时间窗口交易。个人投资者在盘后阅读新闻并集中提交开盘市价单（MOO），推高热门股开盘价；而机构投资者（公募、量化、做市商）主要在盘中尤其是尾盘集合竞价（MOC）提供流动性并修正错误定价。结果是：**动量等因子收益几乎全部发生在隔夜，而反转、价值、盈利等基本面因子收益高度集中在日内**，两股力量在隔夜与日内持续反向拉锯。
-2. **做市商隔夜库存与不可交易跳空补偿（Overnight Inventory Risk）**：美股休市期间（包含欧亚盘宏观数据、盘后财报与央行讲话），股票现货流动性急剧下降，流动性提供者与期货做市商在欧洲开盘前后（美东凌晨 2:00–4:00）消化隔夜风险，要求显著正的风险溢价。
-3. **日内噪声与卖压结构**：日内时段承载了绝大部分日内波动率（约占总方差的 65%–75%），却往往未获得相应风险补偿，使得日内夏普远低于隔夜夏普。
+实务与社交媒体经常把三种完全不同的机制混为一谈，回测与落地前必须严格拆分：
 
-## 精确信号与数学定义
+| 口径分类 | 交易窗口与标的 | 核心经济学机制 | 2021–2026 样本外现状 |
+| :--- | :--- | :--- | :--- |
+| **1. 狭义隔夜漂移（Overnight Drift）** | 美股股指期货（ES / NQ / YM）**美东 `2:00–3:00 a.m.`**（欧盘开盘窗口） | 做市商承接美股尾盘失衡库存并要求折扣，待欧洲流动性入场消化库存后价格回弹：$E[R_{\text{ON}}] \propto \text{美元订单失衡} \times \text{收益方差} \times \text{风险承受力}^{-1}$ | **已基本消失**（NY Fed 2026 实证：均值近 0） |
+| **2. 广义全隔夜持有（Close-to-Open）** | 指数现货 / ETF（SPY / IWM）尾盘 MOC 买、次日开盘 MOO 卖 | 消化盘后财报、欧亚盘宏观消息与开盘散户情绪单溢价，叠加全时段风险补偿 | 2022–2023 高通胀 CPI 盘前冲击叠加 504 次/年摩擦，**NightShares NSPY / NIWM 上市 14 个月清盘** |
+| **3. 横截面拔河因子（Clientele Tug of War）** | 美股个股多空组合（Lou, Polk & Skouras, 2019） | 散户集中于盘后读新闻发开盘市价单推高开盘价，机构集中于盘中/尾盘派发纠偏：动量偏向隔夜、价值/反转/盈利偏向日内 | 仍具横截面结构解释力，需按周/月调仓并行业中性化 |
 
-对交易日 $t$，记含分红与拆股调整后的开盘价为 $O_t$、收盘价为 $C_t$（严禁使用未正确调整除息日的粗糙免费数据）。将日度总收益 $r_t^{\text{cc}}$ 精确分解为**隔夜收益** $r_t^{\text{on}}$ 与**日内收益** $r_t^{\text{id}}$：
+---
+
+## 2. 精确数学定义与复权防坑
+
+对交易日 $t$，记含分红与拆股复权后的开盘价为 $O_t$、收盘价为 $C_t$。将收盘到收盘总收益 $r_t^{\text{cc}}$ 精确分解为**隔夜收益** $r_t^{\text{on}}$ 与**日内收益** $r_t^{\text{id}}$：
 
 $$r_t^{\text{on}} = \frac{O_t}{C_{t-1}} - 1, \qquad r_t^{\text{id}} = \frac{C_t}{O_t} - 1, \qquad 1 + r_t^{\text{cc}} = \left(1 + r_t^{\text{on}}\right)\left(1 + r_t^{\text{id}}\right)$$
 
-### 两种机构级用法：时间序列 vs 横截面拔河因子
-
-| 策略维度 | 纯指数隔夜持有（SPY / ES） | 横截面隔夜-日内动量/情绪因子（Lou et al. / Akbas et al.） | 实务要点 |
-|---|---|---|---|
-| 核心信号 | 每日 MOC 买入、次日 MOO 卖出（仅暴露隔夜风险） | 统计过去 20–60 日个股隔夜收益与日内收益的**持久化差异**（Tug-of-War 强度）：$S_i = \bar{r}_i^{\text{on}} - \bar{r}_i^{\text{id}}$ | 个股上“过去隔夜持续强、日内持续弱”代表散户持续拉升、机构盘中持续派发 |
-| 预期收益方向 | 指数层面长期做多隔夜溢价 | 短期（1 月内）隔夜高溢价股往往**日内继续下跌**（机构持续套利），跨月维度呈现强持续性 | **按周或按月调仓**，避免每日双边 500 倍换手 |
-| 中性化与风控 | 无行业中性，直接暴露隔夜宏观跳空尾部 | 美元中性 + 行业中性 + 剔除财报公告夜（财报夜由事件波动主导） | 剥离标普指数整体隔夜 Beta，专注横截面群体错配 |
-| 适用执行工具 | E-mini S&P 500 期货（ES，23 小时交易、极窄价差） | 流动性大盘股组合，在收盘 MOC 调仓降低开盘滑点 | 个股直接做日频“隔夜买/日内卖”几乎必被成本消灭 |
+横截面拔河强度（Tug-of-War Persistence）通常以过去 20–60 日个股隔夜与日内平均收益之差衡量：$S_i = \bar{r}_i^{\text{on}} - \bar{r}_i^{\text{id}}$。个股层面“过去持续隔夜涨、日内跌”反映散户持续开盘追价与机构盘中持续派发的长期分歧，应在收盘 MOC 按周/月调仓、做美元中性与行业中性，并剔除财报公告夜。
 
 ```python
-# 精确处理除息日的隔夜/日内拆分与横截面 Tug-of-War 特征计算
 def overnight_intraday_split(raw_open, raw_close, adj_close):
-    # 使用调整因子比例还原复权开盘价，避免除息日把分红错算进隔夜跳空下跌
+    """用复权比例还原复权开盘价，避免除息日把分红错算成隔夜跳空亏损。"""
     adj_factor = adj_close / raw_close
     adj_open = raw_open * adj_factor
     r_overnight = adj_open / adj_close.shift(1) - 1.0
     r_intraday = adj_close / adj_open - 1.0
-    # 过去 21 日隔夜均值减日内均值（衡量散户开盘追价 vs 机构盘中派发分歧）
     tug_of_war_21d = r_overnight.rolling(21).mean() - r_intraday.rolling(21).mean()
     return r_overnight, r_intraday, tug_of_war_21d
 ```
 
-## 摩擦与容量现实
+---
 
-- **每日双边换手是散户与 ETF 产品的坟墓**：如果每天收盘买 SPY、次日开盘卖 SPY，一年 252 个交易日即产生 **504 次单边交易**。哪怕单边隐性摩擦（开盘/收盘集合竞价滑点、价差与冲击）仅为 **3 bps**，全年成本即高达 $504 \times 0.03\% \approx 15.1\%$，瞬间吞噬全部约 8%–10% 的隔夜毛年化收益！2022–2023 年在美股上市的隔夜主题 ETF（如 NSPY、NQQQ）正是因为执行滑点、管理费（55 bps）与 2022–2023 年隔夜表现转弱，在成立不到两年内即宣布清盘退市。
-- **数据复权误差导致伪隔夜负收益**：许多免费行情源仅对 `Adj Close` 做分红后复权而未同步调整 `Open`。在除息日（Ex-Dividend Date），股价开盘自然向下除息，未复权 `Open` 相对前一日 `Close` 会被系统性错算为一次虚假的隔夜亏损；必须用当日 `Adj Close / Raw Close` 反算复权开盘价。
-- **期货 vs 现货执行差异**：机构若确实需要捕捉指数级隔夜漂移，通常使用 E-mini 股指期货（ES/NQ，滑点可压至 0.5–1 bp/单边且享 60/40 税收优惠），或通过调整常规多头组合的再平衡时点（例如将减仓安排在开盘、加仓安排在尾盘）来**零新增换手**地顺带收割隔夜溢价。
+## 3. 2026 纽约联储重磅追踪：*The Disappearing Overnight Drift*
+
+Boyarchenko, Larsen & Whelan 在 2023 年 *Review of Financial Studies* 论文发表后，于 **2026 年 7 月 1 日**在纽约联储 *Liberty Street Economics* 发布了 5 年样本外追踪，直接量化了狭义隔夜漂移的结构性消退：
+
+| 指标（E-mini S&P 500 期货 ES） | 原样本（1998–2020，5,691 日） | 样本外追踪（2021-01 至 2025-12，1,245 日） |
+| :--- | :--- | :--- |
+| 美东 `2:00–3:00 a.m.` 年化收益 | **约 `3.7%`**（占合约 `5.9%` 年化 close-to-close 收益 **>60%**） | **均值接近 `0`**（NQ、YM 期货同步消退） |
+| 末小时（`15:15–16:15` ET）相对成交量失衡（RSV）252 日滚动标准差 | **`6.5%`** | **`2.9%`**（**离散度压缩过半**） |
+
+**消失的根本原因**：按作者的库存风险定价框架，当美股尾盘最后 1 小时的订单失衡离散度腰斩（市场流动性吸收效率提升、尾盘对冲机制演变与策略拥挤共同作用），做市商隔夜被迫承接的极端单边库存风险大幅降低，因此不再要求高额的欧盘开盘风险溢价。
+
+---
+
+## 4. 与日内突破（ORB / Concretum Bands）的时段互补与双边连杀陷阱
+
+交易社区常主张将“隔夜漂移（Overnight Drift）”与“日内突破（ORB / Concretum Noise Area）”打包成互补组合。这种组合在直觉上确实有两点结构优势，但在实盘中存在四重容易被忽视的致命伤：
+
+### 4.1 表面上的互补机制
+- **交易时段零重叠**：隔夜腿持有非常规时段（`16:00 → 次日 09:30` 或欧盘窗口），日内腿持有常规时段（`09:30 → 16:00`），两腿不会在同一分钟同时暴露相同头寸。
+- **震荡 vs 趋势的体制对冲预期**：在低波动正 Gamma 的美股震荡日，日内突破容易双边打脸止损，组合寄希望于隔夜端平滑权益曲线；而在单边趋势日，日内 Noise Area 捕捉大幅日内动量。
+
+### 4.2 实盘中必须穿透的四重现实检验
+1. **双腿样本外同步衰减风险**：狭义 `2–3 a.m.` 隔夜漂移已在 2021–2025 年均值归零（NY Fed 2026），而 Concretum Noise Area 在 2024-05 发表后的独立复现中也出现显著衰减（2025–2026 年负收益或 Sharpe 跌至 `0.39`，见 [Concretum Noise Area 与指数日内动量](concretum-noise-area-intraday-momentum.md)）。把两段均处于历史高光样本内曲线拼在一起，极易造出虚假的“低相关高夏普组合”。
+2. **宏观黑天鹅夜的“双边连杀”（Left-Tail Double Whammy）**：时间轴不重叠不等于风险独立（见 [相关性崩溃与尾部分散失灵](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)）。在 2020 年 3 月熔断、2022 年 9 月 CPI 爆表或 2024 年 8 月日元套息平仓等重大宏观冲击日，**隔夜多头先在盘前不可止损地硬吃 `-3%` 至 `-8%` 跳空亏损，次日开盘后极端宽幅震荡再把日内突破多空双杀**，单日两腿叠加放大净值回撤。
+3. **杠杆共享净值回撤**：若日内腿叠加最高 `4x` 动态波动率目标杠杆，即便隔夜与日内分时持仓，只要由同一账户净值承载，隔夜大亏会直接压低次日开盘 AUM 与保证金缓冲，引发强制降仓或复利拖累。
+4. **执行摩擦与数据口径陷阱（反面源码案例 `chungderson/PUBLIC-overnight-drift`）**：源码审计显示，该 19★ 公开复现脚本犯了三类极具代表性的工程错误：① 在 `helperMethods.py::getDriftDataFrames` 中把 UTC 时间戳硬编码按夏令时 EDT 换算（`13:30 UTC = 09:30`、`19:30 UTC = 15:30`），导致冬令时 EST 月份实际抓成 `08:30` 盘前与 `14:30` K 线，甚至静默跳过整日数据；② 请求 Alpaca 行情使用 `adjustment="raw"` 未复权价格，把除息日分红错误算成隔夜负收益；③ 名义上研究“Overnight Drift”，实际测的是 Close-to-Open，根本没有测 Boyarchenko 等人定义的 `2:00–3:00 a.m.` 期货窗口。
+
+---
+
+## 5. 摩擦与容量现实
+
+- **每日双边换手是现货与 ETF 的坟墓**：每日收盘买 SPY、次日开盘卖 SPY 每年产生 **504 次单边交易**。哪怕单边隐性摩擦（开盘/收盘集合竞价价差与冲击）仅 **3 bps**，全年摩擦成本即高达 `15.1%`，直接吞没全部隔夜毛收益。2022 年 6 月上市的 NightShares 隔夜主题 ETF（**NSPY** 与 **NIWM**）受执行摩擦、管理费与隔夜跑输三重夹击，成立仅 **14 个月**即清盘退市。
+- **零新增换手的正确用法**：对长期多头组合，若想保留隔夜结构敞口而不交双边过路费，更稳妥的方式是**优化既有调仓的日内执行时点**（例如将常规减仓放在开盘后、加仓放在尾盘 MOC），或使用极窄价差的 E-mini 期货（ES/NQ，滑点可压至 `0.5–1 bp/单边`）严格做扣除滑点后的样本外检验。
+
+---
 
 ## 失效方式与反面证据
 
-1. **隔夜 ETF 实盘折戟与样本外失效（2022–2024 实证）**：随着“隔夜收益占标普 100%”在 2019–2022 年成为网红策略并引发多只主题 ETF（NightShares NSPY/NIWM）入场，2022–2023 年美股出现显著的**隔夜跑输日内**反转（高通胀 CPI 数据、欧亚盘地缘冲击与债市抛售频发于盘前，导致隔夜连续跳空低开而日内逢低买盘拉升），直接击垮单纯押注隔夜多头的商业化产品。
-2. **极端尾部跳空风险与止损完全失灵（Unhedgable Gap Risk）**：隔夜持有最大隐患是在休市期间完全无法止损。诸如 2020 年 3 月熔断前夜、2022 年 9 月 CPI 爆表、2024 年 8 月日元套息平仓冲击等重大宏观黑天鹅，价格直接在盘前跳空 $-4\%$ 至 $-10\%$，隔夜多头全额承接跳空缺口，杠杆账户甚至直接穿仓。
-3. **跨市场结构反向（中国 A 股与部分新兴市场）**：A 股由于实行 **T+1 制度**（当日买入无法当日卖出），机构与游资为规避不可卖出的日内锁仓风险，在开盘与隔夜呈现显著的**隔夜负收益、日内正收益**特征（Qiao & Dam, 2020），与美股完全相反；盲目把美股隔夜结论套用到 T+1 市场会得到完全反向的亏损结果。
-4. **开盘集合竞价流动性薄与成交价偏差**：个股开盘第一分钟买卖价差通常是午盘的 3–5 倍；回测若默认以官方开盘竞价价（Official Open）无冲击全额成交，在中大资金规模下会严重低估真实市场冲击。
-
-## 原始研究与文献
-
-- Lou, D., Polk, C. & Skouras, S. (2019). *A Tug of War: Overnight Versus Intraday Expected Returns.* Journal of Financial Economics, 134(1), 192–213.
-- Kelly, B. & Clark, S. P. (2011). *Returns in Trading Versus Non-Trading Hours: The Difference Is Day and Night.* Journal of Asset Management, 12(2), 132–145.
-- Boyarchenko, N., Larsen, L. C. & Whelan, P. (2023). *The Overnight Drift.* Federal Reserve Bank of New York Staff Report No. 917.
-- Qiao, K. & Dam, L. (2020). *The Overnight Return Puzzle and the "T+1" Trading Rule in Chinese Stock Markets.* Journal of Financial Markets, 50, 100534.
+1. **狭义漂移发表后消失（NY Fed 2026）**：`2:00–3:00 a.m.` ET 期货隔夜漂移在 2021–2025 年（1,245 日）已均值归零，证明依赖单一微观结构失衡的时段异象会随流动性结构演进与资金拥挤而失效。
+2. **休市期间止损完全失灵（Unhedgable Gap Risk）**：隔夜持有在盘前突发地缘政治、通胀数据或央行决议时完全无法触发常规止损，杠杆账户面临跳空穿仓风险。
+3. **跨市场制度反转（中国 A 股 T+1）**：Qiao & Dam (2020) 实证表明，A 股因 T+1 制度锁住当日卖出权限，呈现与美股完全相反的**隔夜负收益、日内正收益**特征；盲目跨市场搬运美股隔夜策略必然亏损。
+4. **夏令时/冬令时错位与未复权除息偏差**：如 `chungderson` 反例所示，未做 IANA 时区转换（`America/New_York`）或未对开盘价同步除息复权，足以让隔夜回测结论完全失真。
 
 ## 关联卡片
 
-[开盘区间突破（ORB）](opening-range-breakout.md) · [短期反转](short-term-reversal.md) · [横截面动量](cross-sectional-momentum.md) · [财报公告溢价](earnings-announcement-premium.md) · [月末效应](turn-of-the-month.md) · [宏观事件日历（FOMC/CPI/OpEx）](../multi-asset/macro-calendar-fomc-cpi-opex.md) · [时点数据与公司行为复权](../../03-backtesting-validation/point-in-time-and-corporate-actions.md) · [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md)
+- [Concretum Noise Area 与指数日内动量（IMOM）](concretum-noise-area-intraday-momentum.md)
+- [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](opening-range-breakout.md)
+- [相关性崩溃与尾部分散失灵](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+- [短期反转](short-term-reversal.md)
+- [横截面动量](cross-sectional-momentum.md)
+- [财报公告溢价](earnings-announcement-premium.md)
+- [月末效应](turn-of-the-month.md)
+- [宏观事件日历（FOMC/CPI/OpEx）](../multi-asset/macro-calendar-fomc-cpi-opex.md)
+- [时点数据与公司行为复权](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+- [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md)

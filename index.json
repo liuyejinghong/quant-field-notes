@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 208,
+  "card_count": 209,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -10,7 +10,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 71
+      "count": 72
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -1408,6 +1408,48 @@
       "body_excerpt": "# 押注低贝塔（BAB）\n\n> **核心判断**：BAB 的理论内核极其优雅——它是“替受杠杆约束的投资者加杠杆”的流动性供给策略；但在实盘复制中，原论文的秩加权（Rank-Weighting）严重偏向微盘股，且多头杠杆融资与空头融券成本叠加融资流动性收缩时的强制去杠杆风险，导致可投资大盘 BAB 的真实费后夏普远低于学术回测。\n\n| 难度 | 持有周期 | 市场 | 典型换手与容量 |\n|---|---|---|---|\n| 🔴 高级（需杠杆融资、融券与 Beta 估计） | 月度再平衡 | 股票（亦可跨资产延展至国债、信用债、期货） | 中等换手（单边年化 50%–100%）、受杠杆与微盘约束 |\n\n## 核心机制与经济逻辑\n\n在标准 CAPM 中，投资者可通过无风险利率借贷放大低贝塔资产以到达有效前沿；但现实中养老金、共同基金与散户普遍面临杠杆上限或借贷利差约束。\n\n- **证券市场线（SML）平坦化机制**：Frazzini & Pedersen（2014）证明，当大量投资者无法加杠杆却想提高组合风险回报时，只能超配高 $\\beta$ 资产作为“内置杠杆”，从而抬高高 $\\beta$ 资产价格、压低其预期回报；对应地，低 $\\beta$ 资产被冷落而产生显著正 CAPM Alpha，使实际证券市场线斜率远平于理论值。\n- **杠杆套利与融资流动性风险溢价**：能够以接近无风险利率融资的机构可做多加杠杆的低 $\\beta$ 组合、做空缩杠杆的高 $\\beta$ 组合，构建零市场贝塔自融资组合。该组合本质上在做空“融资流动性风险”（Funding Liquidity Risk）——市场流动性宽裕时平稳收割溢价，融资利差（如 TED 利差 / SOFR-OIS）飙升时集中承压。\n\n## 精确财务定义与公式\n\nFrazzini & Pedersen（2014）为消除异步交易噪声与估计误差，采用**分离波动率与相关性窗口 + 3 日重叠收益 + Vasicek 贝叶斯收缩**估计个股事前 $\\beta$：\n\n$$\\hat{\\beta}_i^{\\text{TS}} = \\hat{\\rho}_{i,m}^{(5\\text{Y}, 3\\text{d})} \\cdot \\frac{\\hat{\\sigma}_i^{(1\\text{Y}, 1\\text{d})}}{\\hat{\\sigma}_m^{(1\\text{Y}, 1\\text{d})}}, \\qquad \\hat{\\beta}_i = w \\cdot \\hat{\\beta}_i^{\\text{TS}} + (1 - w) \\cdot \\beta^{\\text{XS}}$$\n\n其中波动率 $\\hat{\\sigma}$ 用过去 1 年日度对数收益计算，相关系数 $\\hat{\\rho}_{i,m}$ 用过去 5 年 3 日滚动对数收益计算（要求至少 750 个交易日）；横截面先验 $\\beta^{\\text{XS}} = 1$，收缩权重取 $w = 0.6$（亦可按估计方差动态设定 Vasicek 权重）。\n\n令 $z_i = \\operatorname{rank}(\\hat{\\beta}_i)$ 为横截面贝塔排名，$\\bar{z}$ 为均值，高/低贝塔权重向量 $\\mathbf{w}_H, \\mathbf{w}_L$ 按距中位数排名距离线性赋权并归一化，BAB 零贝塔组合超额收益定义为：\n\n$$w_{H,i} = k\\,(z_i - \\bar{z})^+, \\quad w_{L,i} = k\\,(\\bar{z} - z_i)^+, \\qquad k = \\frac{2}{\\sum_i |z_i - \\bar{z}|}$$\n\n$$r_{t+1}^{\\text{BAB}} = \\frac{1}{\\beta_t^L}\\bigl(r_{t+1}^L - r_f\\bigr) - \\frac{1}{\\beta_t^H}\\bigl(r_{t+1}^H - r_f\\bigr)$$\n\n典型实盘中 $\\beta_t^L \\approx 0.6\\text{–}0.7$（多头名义杠杆 $1.4\\times\\text{–}1.7\\times$），$\\beta_t^H \\approx 1.4\\text{–}1.6$（空头名义杠杆 $0.6\\times\\text{–}0.7\\times$），从而保证事前组合净市场贝塔 $\\beta_t^{\\text{BAB}} = 0$，但净多头名义敞口显著大于零（典型净多头约 $+70\\%\\text{–}+100\\%$）。\n\n| 构造维度 | Frazzini–Pedersen (2014) 原版 | 机构可投资修正版（Value-Weighted / Beta-Neutral） |\n|---|---|---|\n| **权重方案** | 秩加权（近似等权，微盘股权重极高） | 市值加权或 $\\sqrt{ME}$ 加权 + 剔除微盘股（NYSE 后 20%） |\n| **Beta 缩减与匹配** | 固定 $w=0.6$，全市场单排序 | 行业内去极值 + 动态滚动协方差，控制事前与事后 $\\beta$ 漂移 |\n| **净资金占用与融资** | 假设无风险利率 $r_f$ 无摩擦加杠杆 | 显式计入 Prime Broker 融资利差（SOFR + 40–80 bps）与空头借券费 |\n| **实证 Alpha（Novy-Marx & Velikov, 2022）** | 美股月均约 $0.70\\%$（$t > 5$） | 剔除微盘并市值加权后，CAPM Alpha 衰减逾半，FF5 调整后显著性大幅下降 |\n\n## PIT 滞后处理、中性化与组合构造\n\n1. **严格 PIT 滚动估计与停牌处理**：\n   - 5 年相关性窗口与 1 年波动率窗口必须严格使用截至调仓前一日 $t-1$ 的 PIT 复权收益序列，绝不跨过调仓日采样；对上市不足 3 年或频繁停牌"
     },
     {
+      "id": "strat-concretum-noise-area-intraday-momentum",
+      "title": "Concretum Noise Area 与指数日内动量（IMOM）",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "futures"
+      ],
+      "tags": [
+        "intraday-momentum",
+        "imom",
+        "noise-area",
+        "concretum-bands",
+        "vwap",
+        "volatility-targeting",
+        "spy",
+        "es",
+        "post-publication-decay"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "以过去 14 日同分钟绝对偏离构造日内动态噪声区（Concretum Bands），配 VWAP 追踪止损与 2% 波动率目标（上限 4x）捕捉 SPY/ES 日内动量；但 1,985% 收益主因动态杠杆，且两份独立开源复现证实 2024-05 发表后样本外已显著衰减。",
+      "path": "kb/02-strategies/equities/concretum-noise-area-intraday-momentum.md",
+      "lines": 138,
+      "headings": [
+        "1. 学术渊源与经济机制",
+        "2. 精确数学定义与交易规则",
+        "2.1 时变噪声边界（Noise Area / Concretum Bands）",
+        "2.2 离散检查网格、入场与 VWAP 追踪止损",
+        "2.3 波动率目标定仓（每日开盘一次定仓）",
+        "3. 原论文实证拆解：穿透“1,985%”的杠杆真相",
+        "4. 做市商 Gamma 体制假说（经验代理口径）",
+        "5. 发表后样本外衰减与开源复现代码陷阱",
+        "5.1 两份独立开源 OOS 复现实证",
+        "5.2 源码审计发现的 5 类典型复现 Bug",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# Concretum Noise Area 与指数日内动量（IMOM）\n\n> **核心判断**：Concretum Bands（Noise Area）把传统固定分钟数的开盘突破进化为随日内时段自适应的动态噪声边界，但原论文广为流传的 **1,985%** 收益高度依赖最高 4x 的波动率目标杠杆（不加杠杆为 **380% / Sharpe 1.24**，杠杆仅把夏普微推至 **1.33**）；更重要的是，两份独立开源源码复现均显示，该策略在 2024 年 5 月发表后的样本外（2024-05 至 2026 年中）已出现显著衰减甚至录得负收益。\n\n| 维度 | 实务画像 |\n| :--- | :--- |\n| 学术谱系 | Gao-Han-Li-Zhou (2018) 首尾半小时 IMOM → Baltussen et al. (2021) 杠杆 ETF / 期权对冲需求 → Zarattini-Aziz-Barbon (2024, rev. 2025) 全时段 Noise Area |\n| 适用标的 | 标普 500 ETF（SPY）、E-mini 标普期货（ES）等高流动性宽基指数工具 |\n| 持有周期 | 纯日内（美东 `10:00–15:30` 每半点检查，收盘 `16:00` 全平，零隔夜敞口） |\n| 核心风险 | 发表后拥挤衰减、低波震荡期双边止损、动态杠杆放大回撤与开源复现偏差 |\n\n---\n\n## 1. 学术渊源与经济机制\n\n指数级日内动量（Market Intraday Momentum, IMOM）并非技术图形巧合，而是由机构日内再平衡与衍生品对冲流共同驱动：\n\n1. **首尾半小时动量（Gao, Han, Li & Zhou, 2018）**：基于 1993–2013 年 SPY 高频数据发现，当日首 30 分钟收益（自前收盘算起）显著正向预测最后 30 分钟收益，在高波动日、高成交量日、衰退期与宏观数据发布日尤为强劲，核心解释是不频繁调仓机构的集中执行与尾盘知情交易。\n2. **衍生品与杠杆 ETF 对冲需求（Baltussen, Da, Lammers & Martens, 2021）**：杠杆 ETF 日终再平衡与期权做市商的负 Gamma 对冲在价格下跌时被迫追卖、上涨时被迫追买，系统性放大盘中趋势延续。\n3. **Noise Area 全时段扩展（Zarattini, Aziz & Barbon, 2024/2025）**：相比仅交易尾盘 30 分钟，利用过去 14 个交易日同一分钟相对开盘价的绝对波动均值划定“常规噪声带”；只要价格在整点或半点有效脱离该动态边界，就视为供需失衡触发的机构趋势流，进场并用 VWAP 动态追踪止损锁利。\n\n---\n\n## 2. 精确数学定义与交易规则\n\n### 2.1 时变噪声边界（Noise Area / Concretum Bands）\n\n对交易日 $t$ 的盘中任一分钟时刻 $m = \\text{HH:MM}$，取过去 $D = 14$ 个交易日同一时刻相对于当日 `09:30` 开盘价的绝对涨跌幅均值（严格使用 `.shift(1)` 防前视）：\n\n$$\\sigma_{t,m} = \\frac{1}{14} \\sum_{i=1}^{14} \\left| \\frac{\\text{Close}_{t-i,m}}{\\text{Open}_{t-i,09:30}} - 1 \\right|$$\n\n为吸收隔夜跳空缺口，上下轨分别锚定当日开盘价 $O_t$ 与前一日收盘价 $C_{t-1}$ 的外包络：\n\n$$UB_{t,m} = \\max(O_t, C_{t-1}) \\cdot (1 + \\sigma_{t,m}), \\qquad LB_{t,m} = \\min(O_t, C_{t-1}) \\cdot (1 - \\sigma_{t,m})$$\n\n- **高开场景**（$O_t > C_{t-1}$）：上轨锚定较高的 $O_t$ 防止追高假突破，下轨锚定较低的 $C_{t-1}$ 防止把普通回补缺口误判为空头趋势；低开场景对称。\n\n### 2.2 离散检查网格、入场与 VWAP 追踪止损\n\n- **检查频率**：仅在美东常规时段的整点与半点（`HH:00` 与 `HH:30`，如 `10:00` 至 `15:30`）检查信号，避免分钟级高频反复洗盘。\n- **入场条件**：收盘价高于 $UB_{t,m}$ 做多，低于 $LB_{t,m}$ 做空。**关键澄清：原论文入场条件只看价格突破上下轨，不要求同时站上或跌破 VWAP**（多个社区开源实现擅自增加了入场 VWAP 过滤，改变了原始策略逻辑）。\n- **动态追踪止损**：同样仅在 `HH:00` / `HH:30` 检查离场：\n  - 多头止损线：$\\text{Stop}^{\\text{long}}_{t,m} = \\max(UB_{t,m},\\, \\text{VWAP}_{t,m})$；价格跌破即平仓。\n  - 空头止损线：$\\text{Stop}^{\\text{short}}_{t,m} = \\min(LB_{t,m},\\, \\text{VWAP}_{t,m})$；价格升破即平仓。\n- **收盘强平**：美东 `16:00` 收盘前全部清仓，不留隔夜头寸。\n\n### 2.3 波动率目标定仓（每日开盘一次定仓）\n\n记 $\\sigma_{\\text{SPY},t}$ 为截至前一日计算的 SPY 过去 14 个交易日日度收益率标准差，目标日波动率为 $\\sigma^* = 2\\%$，杠杆上限为 $4\\times$：\n\n$$\\text{Shares}_t = \\frac{\\text{AUM}_{t-1} \\cdot \\min\\!\\left(4,\\; \\frac{0.02}{\\sigma_{\\text{SPY},t}}\\right)}{O_{t,09:30}}$$\n\n该股数在当日开盘确定并贯穿当日全部"
+    },
+    {
       "id": "strat-connors-rsi2-mean-reversion",
       "title": "2 周期 RSI 与趋势过滤超短线均值回归",
       "domain": "02-strategies",
@@ -1748,7 +1790,7 @@
     },
     {
       "id": "strat-opening-range-breakout",
-      "title": "开盘区间突破 ORB 与 Noise Area 日内动量",
+      "title": "开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选",
       "domain": "02-strategies",
       "subdomain": "equities",
       "kind": "strategy",
@@ -1760,59 +1802,64 @@
         "orb",
         "intraday",
         "breakout",
-        "noise-area",
-        "momentum",
+        "rvol",
+        "stocks-in-play",
         "equities"
       ],
       "evidence": "empirical",
       "updated": "2026-12-10",
-      "summary": "以开盘前 N 分钟高低点或历史分位噪声区（Noise Area）为基准，在量价共振突破时顺势入场并尾盘平仓。",
+      "summary": "以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。",
       "path": "kb/02-strategies/equities/opening-range-breakout.md",
-      "lines": 72,
+      "lines": 98,
       "headings": [
-        "核心机制与经济逻辑",
-        "精确规则与数据需求",
-        "1. 经典 ORB（以 5 分钟 / 15 分钟为例）",
-        "2. Noise Area 动态通道变体",
-        "3. 数据需求",
+        "1. 核心机制与文献脉络",
+        "2. 精确规则、基础版基准与 RVOL 过滤",
+        "2.1 基础版 5 分钟 ORB 规则（SSRN 4729284）",
+        "2.2 全市场基础版实证 vs Stocks in Play（RVOL）",
+        "3. 开源复现审计与撮合陷阱（`MK27MK/orb_paper_reproduction`）",
         "失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# 开盘区间突破 ORB 与 Noise Area 日内动量\n\n> **核心判断**：纯固定分钟数的 ORB 已被高频做市商反复收割；现代机构级有效变体需结合“历史日内噪声边界（Noise Area）”与“盘中相对成交量（RVOL）”过滤无效毛刺。\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 进阶 | 日内（收盘前平仓） | 美股高流动性个股、指数 ETF（SPY/QQQ）、股指期货 |\n\n## 核心机制与经济逻辑\n\n开盘区间突破（Opening Range Breakout, ORB）最早由 Toby Crabel 于 1990 年系统化。美股开盘前 5–30 分钟集中消化隔夜财报、宏观新闻与散户市价单，导致开盘阶段买卖价差大、微结构噪声剧烈：\n\n- **价格发现后的方向共识**：当开盘博弈期结束、价格放量脱离早期震荡区间时，代表机构执行算法（TWAP/VWAP）或基本面买盘已确立当日主导方向。\n- **Noise Area 理论演进**：Zarattini 等（2024）证明，相较于固定 5/15 分钟高低点，利用过去 $14$ 天同一分钟时刻相对于开盘价的绝对偏离均值构建动态“噪声区边界”，能显著降低无信息突破的假信号率。\n\n## 精确规则与数据需求\n\n### 1. 经典 ORB（以 5 分钟 / 15 分钟为例）\n\n- **区间定义**：记录常规交易时段（美东 `09:30–09:35` 或 `09:30–09:45`）的最高价 $OR_H$ 与最低价 $OR_L$。\n- **方向筛选与 RVOL 过滤**：\n  - 只在开盘首根 K 线实体与突破方向一致、且相对成交量 $\\text{RVOL} \\ge 1.5\\text{–}2.0$（当日首 5 分钟成交量 / 过去 14 日同窗口均量）的“Stocks in Play”上交易。\n- **入场与风控**：\n  - 突破 $OR_H$ 做多（或跌破 $OR_L$ 做空）；\n  - 止损设于区间中线或对侧边界（更严格可用 $0.1 \\times \\text{ATR}_{14}$）；\n  - 尾盘收盘前 5 分钟（`15:55` ET）全部平仓，零隔夜敞口。\n\n### 2. Noise Area 动态通道变体\n\n在每分钟 $m$ 计算过去 $D=14$ 天同一时刻相对于开盘价的绝对涨跌幅均值 $\\sigma_m$：\n\n$$\\text{Upper}_m = \\max(Open_t, C_{t-1}) \\times (1 + \\sigma_m), \\quad \\text{Lower}_m = \\min(Open_t, C_{t-1}) \\times (1 - \\sigma_m)$$\n\n价格仅在突破 $\\text{Upper}_m$ 或 $\\text{Lower}_m$ 且站稳 VWAP 同侧时触发入场，配合移动 VWAP 或尾盘平仓离场。\n\n### 3. 数据需求\n\n- 股票盘中 1m/5m OHLCV（需剔除盘前盘后干扰，或单独区分常规时段）、过去 14 日同分钟成交量分布、真实做空券源可用性（Short Locate）与手续费/滑点模型。\n- 实盘参数参考：\n  - RVOL 阈值通常取 $\\ge 2.0$，低流动性小盘股建议剔除日均成交额 $< 5000$ 万美元标的；\n  - 仓位按当日区间宽度 $R = OR_H - OR_L$ 倒数缩放（固定单笔止损金额占净值 $0.5\\%\\text{–}1.0\\%$），避免宽幅开盘日重仓；\n  - Noise Area 模型中可剔除前 14 日中的财报跳空极值日，防止 $\\sigma_m$ 被单次异常事件拉宽。\n\n## 失效方式与反面证据\n\n- **无催化剂指数盘的均值回归**：在缺乏财报、宏观事件驱动的常规交易日，标普 500 ETF 等宽基指数在早盘突破后极易迅速回归 VWAP，纯 ORB 长期期望收益扣除滑点后接近零甚至为负。\n- **高波动跳空后的假突破陷阱**：个股大幅高开超过 $1.5 \\times \\text{ATR}$ 后，早盘追高突破往往正好接盘隔夜获利了结资金（Gap-and-Crap 形态）。\n- **高频滑点与借券成本错估**：做空端若未计入小盘催化剂股票的高额借券费（HTB）与 Uptick Rule 限制，回测中空头贡献的收益在实盘中往往无法兑现。\n\n## 关联卡片\n\n[隔夜收益 vs 日内收益](overnight-vs-intraday.md) · [Dual Thrust 日内区间突破](../multi-asset/dual-thrust.md) · [伦敦开盘区间突破](../currencies/london-session-breakout.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md)\n\n> [!CAUTION]\n> 仅供学习与研究参考，不构成投资建议。日内股票突破策略高度依赖催化剂筛选（RVOL）与真实滑点建模。"
+      "body_excerpt": "# 开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选\n\n> **核心判断**：纯固定分钟数的全市场 ORB 早已微利化（Zarattini 等 2024 全市场基础版夏普仅 **0.48**、年化 IRR **3.2%**）；个股 ORB 真正能活下来的前提，是叠加高相对成交量（**RVOL**）把交易池压缩到当日有真实催化剂的 **Stocks in Play**，并严控空头借券与滑点摩擦。若是宽基指数 ETF（SPY/ES）的动态噪声区突破（Concretum Bands），请直接查阅 [Concretum Noise Area 与指数日内动量](concretum-noise-area-intraday-momentum.md)。\n\n| 难度 | 持有周期 | 适用市场 |\n| :--- | :--- | :--- |\n| 🟡 进阶 | 纯日内（收盘前全平，零隔夜敞口） | 美股高流动性催化剂个股（Stocks in Play）、股指期货 |\n\n---\n\n## 1. 核心机制与文献脉络\n\n开盘区间突破（Opening Range Breakout, ORB）最早由 Toby Crabel（1990）系统化，近年由 Zarattini 等人在两篇独立研究中分别在指数 ETF 与全市场个股上做了大样本回测（**注意区分三篇常被混淆的论文**）：\n\n- **QQQ / TQQQ 5 分钟 ORB**：Zarattini & Aziz (2023), *Can Day Trading Really Be Profitable?*（SSRN 4416622）。\n- **美股全市场个股 5 分钟 ORB + Stocks in Play**：Zarattini, Barbon & Aziz (2024), *A Profitable Day Trading Strategy For The U.S. Equity Market*（SSRN 4729284）。\n- **SPY 全时段动态 Noise Area / Concretum Bands**：Zarattini, Aziz & Barbon (2024, rev. Sep 2025), *Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)*（SSRN 4824172）——已拆分为独立主卡 [Concretum Noise Area 与指数日内动量](concretum-noise-area-intraday-momentum.md)。\n\n**微观经济逻辑**：美股开盘前 5–15 分钟集中释放隔夜财报、评级变动与散户开盘市价单（MOO），买卖价差极宽、多空博弈剧烈。当开盘区间形成且放量突破单侧极值时，代表机构算法执行流（TWAP/VWAP）或基本面重估买盘确立了当日主导方向。\n\n---\n\n## 2. 精确规则、基础版基准与 RVOL 过滤\n\n### 2.1 基础版 5 分钟 ORB 规则（SSRN 4729284）\n\n1. **标的流动性预筛**（均按截至前一日数据 `.shift(1)` 计算，严禁当日数据前视）：\n   - 股价 `> $5`，过去 14 日日均成交量 $\\ge 100$ 万股，14 日平均真实波幅 $\\text{ATR}_{14} > \\$0.50$。\n2. **区间与方向锁定**：\n   - 记录美东 `09:30–09:35` 首根 5 分钟 K 线的开盘价 $O_1$、收盘价 $C_1$、最高价 $OR_H$ 与最低价 $OR_L$；\n   - 首根 K 线收阳（$C_1 > O_1$）只挂突破 $OR_H$ 的做多止损入场单；收阴（$C_1 < O_1$）只挂跌破 $OR_L$ 的做空止损入场单；十字星（$C_1 = O_1$）当日放弃。\n3. **风控与定仓**：\n   - 止损设于区间对侧边界或固定比例 ATR（如 $0.1 \\times \\text{ATR}_{14}$）；\n   - 按单笔固定净值风险（如 `1%` AUM）反推股数，同时受最大组合杠杆上限（如 `4x`）约束；\n   - 收盘前（`15:55–16:00` ET）全部市价平仓，零隔夜风险。\n\n### 2.2 全市场基础版实证 vs Stocks in Play（RVOL）\n\n根据 SSRN 4729284 Table 1（2016–2023，全市场美股基础版，无 RVOL 过滤）：\n\n| 指标 | 全市场基础版（2016–2023） | 实务含义 |\n| :--- | ---: | :--- |\n| 累计收益 / 年化 IRR | `29%` / `3.2%` | 扣除真实滑点与借券后接近盈亏平衡 |\n| 年化波动率 / 夏普比率 | `6.6%` / **`0.48`** | **裸跑全市场 ORB 缺乏足够安全边际** |\n| 胜率 / 最大回撤 | `41.4%` / `13%` | 典型低胜率、右偏截断止损分布 |\n| 年化 Alpha / 市场 Beta | `3.3%` / `0.01` | 几乎零市场方向暴露，收益完全看筛选质量 |\n\n论文第 4 节证明，策略的真正边际收益来自 **Stocks in Play（相对成交量 RVOL 排序）**：只交易当日首 5 分钟成交量相对过去 14 日同窗口均量显著放大（如高 RVOL 头部标的，常见实盘门槛 $\\text{RVOL} \\ge 2.0$）且处于新闻/财报催化中的个股，剔除无催化剂的随机噪声突破。\n\n---\n\n## 3. 开源复现审计与撮合陷阱（`MK27MK/orb_paper_reproduction`）\n\n源码审计 MIT 开源复现仓库 `MK27MK/orb_paper_reproduction`（`orb/strategy.py`、`orb/port"
     },
     {
       "id": "strat-overnight-vs-intraday",
-      "title": "隔夜收益与日内收益",
+      "title": "隔夜收益、隔夜漂移消失实证与日内突破时段互补",
       "domain": "02-strategies",
       "subdomain": "equities",
       "kind": "strategy",
       "markets": [
-        "equities"
+        "equities",
+        "futures"
       ],
       "tags": [
         "equities",
+        "futures",
         "overnight",
-        "vs",
+        "overnight-drift",
         "intraday",
         "microstructure",
         "auction",
-        "clienteles"
+        "clienteles",
+        "post-publication-decay"
       ],
       "evidence": "peer-reviewed",
       "updated": "2026-12-10",
-      "summary": "将日收益率拆解为隔夜（收盘至次日开盘）与日内（开盘至收盘）两段，揭示了标普指数长期超额收益几乎全由隔夜贡献与“投资者群体拔河”机制；更适合作为因子诊断与执行择时工具，直接日频往返交易极易被双边集合竞价摩擦击穿。",
+      "summary": "将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。",
       "path": "kb/02-strategies/equities/overnight-vs-intraday.md",
-      "lines": 88,
+      "lines": 121,
       "headings": [
-        "核心机制与经济逻辑",
-        "精确信号与数学定义",
-        "两种机构级用法：时间序列 vs 横截面拔河因子",
-        "摩擦与容量现实",
+        "1. 三类容易混淆的“隔夜现象”与经济机制",
+        "2. 精确数学定义与复权防坑",
+        "3. 2026 纽约联储重磅追踪：*The Disappearing Overnight Drift*",
+        "4. 与日内突破（ORB / Concretum Bands）的时段互补与双边连杀陷阱",
+        "4.1 表面上的互补机制",
+        "4.2 实盘中必须穿透的四重现实检验",
+        "5. 摩擦与容量现实",
         "失效方式与反面证据",
-        "原始研究与文献",
         "关联卡片"
       ],
-      "body_excerpt": "# 隔夜收益与日内收益\n\n> **核心判断**：美股及多数发达股市近三十年来超过 80%–100% 的累计股指超额收益产生于**隔夜休市时段**（前收盘至次日开盘），而日内交易时段长期近似零收益甚至微负；但在每日两次往返交易的高换手下，该现象的核心价值不是机械“买隔夜卖日内”，而是**横截面因子时段归因（Tug-of-War）** 与**降低执行滑点的择时滤网**。\n\n| 维度 | 机构实务画像 |\n|---|---|\n| 难度与定位 | 🟡 实证结构研究 / 🔴 实盘变现高门槛（更常作为多因子拆解特征与执行优化视角） |\n| 核心观察 | 大盘指数隔夜收益显著为正且波动低于日内；高散户关注度个股呈“隔夜涨、日内跌”强烈负相关 |\n| 理论机制 | 投资者群体交易时段分离（散户开盘情绪单 vs 机构收盘调仓与做市商隔夜库存风险补偿） |\n| 实盘瓶颈 | 每日 2 次进出（年化单边换手约 500 倍），开盘集合竞价宽价差与 ETF 实盘追踪失败 |\n\n## 核心机制与经济逻辑\n\nLou, Polk & Skouras (2019) 与 Boyarchenko et al. (2023) 的实证揭示了传统“收盘到收盘（Close-to-Close）”日频研究长期掩盖的微观结构断层：\n\n1. **投资者群体拔河（Clientele Tug of War）**：不同类型的市场参与者集中在一天中的不同时间窗口交易。个人投资者在盘后阅读新闻并集中提交开盘市价单（MOO），推高热门股开盘价；而机构投资者（公募、量化、做市商）主要在盘中尤其是尾盘集合竞价（MOC）提供流动性并修正错误定价。结果是：**动量等因子收益几乎全部发生在隔夜，而反转、价值、盈利等基本面因子收益高度集中在日内**，两股力量在隔夜与日内持续反向拉锯。\n2. **做市商隔夜库存与不可交易跳空补偿（Overnight Inventory Risk）**：美股休市期间（包含欧亚盘宏观数据、盘后财报与央行讲话），股票现货流动性急剧下降，流动性提供者与期货做市商在欧洲开盘前后（美东凌晨 2:00–4:00）消化隔夜风险，要求显著正的风险溢价。\n3. **日内噪声与卖压结构**：日内时段承载了绝大部分日内波动率（约占总方差的 65%–75%），却往往未获得相应风险补偿，使得日内夏普远低于隔夜夏普。\n\n## 精确信号与数学定义\n\n对交易日 $t$，记含分红与拆股调整后的开盘价为 $O_t$、收盘价为 $C_t$（严禁使用未正确调整除息日的粗糙免费数据）。将日度总收益 $r_t^{\\text{cc}}$ 精确分解为**隔夜收益** $r_t^{\\text{on}}$ 与**日内收益** $r_t^{\\text{id}}$：\n\n$$r_t^{\\text{on}} = \\frac{O_t}{C_{t-1}} - 1, \\qquad r_t^{\\text{id}} = \\frac{C_t}{O_t} - 1, \\qquad 1 + r_t^{\\text{cc}} = \\left(1 + r_t^{\\text{on}}\\right)\\left(1 + r_t^{\\text{id}}\\right)$$\n\n### 两种机构级用法：时间序列 vs 横截面拔河因子\n\n| 策略维度 | 纯指数隔夜持有（SPY / ES） | 横截面隔夜-日内动量/情绪因子（Lou et al. / Akbas et al.） | 实务要点 |\n|---|---|---|---|\n| 核心信号 | 每日 MOC 买入、次日 MOO 卖出（仅暴露隔夜风险） | 统计过去 20–60 日个股隔夜收益与日内收益的**持久化差异**（Tug-of-War 强度）：$S_i = \\bar{r}_i^{\\text{on}} - \\bar{r}_i^{\\text{id}}$ | 个股上“过去隔夜持续强、日内持续弱”代表散户持续拉升、机构盘中持续派发 |\n| 预期收益方向 | 指数层面长期做多隔夜溢价 | 短期（1 月内）隔夜高溢价股往往**日内继续下跌**（机构持续套利），跨月维度呈现强持续性 | **按周或按月调仓**，避免每日双边 500 倍换手 |\n| 中性化与风控 | 无行业中性，直接暴露隔夜宏观跳空尾部 | 美元中性 + 行业中性 + 剔除财报公告夜（财报夜由事件波动主导） | 剥离标普指数整体隔夜 Beta，专注横截面群体错配 |\n| 适用执行工具 | E-mini S&P 500 期货（ES，23 小时交易、极窄价差） | 流动性大盘股组合，在收盘 MOC 调仓降低开盘滑点 | 个股直接做日频“隔夜买/日内卖”几乎必被成本消灭 |\n\n```python\n# 精确处理除息日的隔夜/日内拆分与横截面 Tug-of-War 特征计算\ndef overnight_intraday_split(raw_open, raw_close, adj_close):\n    # 使用调整因子比例还原复权开盘价，避免除息日把分红错算进隔夜跳空下跌\n    adj_factor = adj_close / raw_close\n    adj_open = raw_open * adj_factor\n    r_overnight = adj_open / adj_close.shift(1) - 1.0\n    r_intraday = adj_close / adj_open - 1.0\n    # 过去 21 日隔夜均值减日内均值（衡量散户开盘追价 vs 机构盘中派发分歧）\n    tug_of_war_21d = r_overnight.rolling(21).mean() - r_intraday.rolling(21).mean()\n    return r_overnight, r_intraday, tug_of_war_21d\n```\n\n## 摩擦与容量现实\n\n- **每日双边换手是散户与 ETF 产品的坟"
+      "body_excerpt": "# 隔夜收益、隔夜漂移消失实证与日内突破时段互补\n\n> **核心判断**：历史样本中美股指数长期超额收益高度集中于隔夜休市时段，但**2021–2025 年的新证据彻底改写了“隔夜稳赚”叙事**——纽约联储原作者于 **2026 年 7 月**证实，历史上贡献标普期货超 60% 收益的 **美东 2:00–3:00 a.m. 欧盘开盘隔夜漂移已基本消失（均值接近 0）**，同时主打全隔夜持有的商业 ETF（NightShares NSPY / NIWM）也在上市 14 个月后清盘。该现象当前更适合作为**横截面因子拆解视角（Tug-of-War）** 与**降低调仓滑点的执行择时参考**，而非盲目与日内突破（ORB / Concretum Bands）拼凑的“无脑稳赚组合”。\n\n| 维度 | 机构实务画像 |\n| :--- | :--- |\n| 难度与定位 | 🟡 实证结构研究 / 🔴 纯多头变现已显著衰减（高价值在横截面因子归因与执行时点优化） |\n| 三种易混口径 | ① 狭义 **2:00–3:00 a.m. ET 期货欧盘漂移**；② 广义 **Close-to-Open 全隔夜持有**；③ 个股 **横截面隔夜–日内拔河因子** |\n| 2026 最新反转 | Boyarchenko et al. (2026-07-01)：2:00–3:00 a.m. 窗口由 `3.7%/年` 跌至 **接近 0**，尾盘订单失衡离散度压缩过半 |\n| 实盘瓶颈 | 每日 2 次进出（年化 504 次单边换手）、休市不可止损跳空尾部、宏观冲击夜与日内突破的双边连杀 |\n\n---\n\n## 1. 三类容易混淆的“隔夜现象”与经济机制\n\n实务与社交媒体经常把三种完全不同的机制混为一谈，回测与落地前必须严格拆分：\n\n| 口径分类 | 交易窗口与标的 | 核心经济学机制 | 2021–2026 样本外现状 |\n| :--- | :--- | :--- | :--- |\n| **1. 狭义隔夜漂移（Overnight Drift）** | 美股股指期货（ES / NQ / YM）**美东 `2:00–3:00 a.m.`**（欧盘开盘窗口） | 做市商承接美股尾盘失衡库存并要求折扣，待欧洲流动性入场消化库存后价格回弹：$E[R_{\\text{ON}}] \\propto \\text{美元订单失衡} \\times \\text{收益方差} \\times \\text{风险承受力}^{-1}$ | **已基本消失**（NY Fed 2026 实证：均值近 0） |\n| **2. 广义全隔夜持有（Close-to-Open）** | 指数现货 / ETF（SPY / IWM）尾盘 MOC 买、次日开盘 MOO 卖 | 消化盘后财报、欧亚盘宏观消息与开盘散户情绪单溢价，叠加全时段风险补偿 | 2022–2023 高通胀 CPI 盘前冲击叠加 504 次/年摩擦，**NightShares NSPY / NIWM 上市 14 个月清盘** |\n| **3. 横截面拔河因子（Clientele Tug of War）** | 美股个股多空组合（Lou, Polk & Skouras, 2019） | 散户集中于盘后读新闻发开盘市价单推高开盘价，机构集中于盘中/尾盘派发纠偏：动量偏向隔夜、价值/反转/盈利偏向日内 | 仍具横截面结构解释力，需按周/月调仓并行业中性化 |\n\n---\n\n## 2. 精确数学定义与复权防坑\n\n对交易日 $t$，记含分红与拆股复权后的开盘价为 $O_t$、收盘价为 $C_t$。将收盘到收盘总收益 $r_t^{\\text{cc}}$ 精确分解为**隔夜收益** $r_t^{\\text{on}}$ 与**日内收益** $r_t^{\\text{id}}$：\n\n$$r_t^{\\text{on}} = \\frac{O_t}{C_{t-1}} - 1, \\qquad r_t^{\\text{id}} = \\frac{C_t}{O_t} - 1, \\qquad 1 + r_t^{\\text{cc}} = \\left(1 + r_t^{\\text{on}}\\right)\\left(1 + r_t^{\\text{id}}\\right)$$\n\n横截面拔河强度（Tug-of-War Persistence）通常以过去 20–60 日个股隔夜与日内平均收益之差衡量：$S_i = \\bar{r}_i^{\\text{on}} - \\bar{r}_i^{\\text{id}}$。个股层面“过去持续隔夜涨、日内跌”反映散户持续开盘追价与机构盘中持续派发的长期分歧，应在收盘 MOC 按周/月调仓、做美元中性与行业中性，并剔除财报公告夜。\n\n```python\ndef overnight_intraday_split(raw_open, raw_close, adj_close):\n    \"\"\"用复权比例还原复权开盘价，避免除息日把分红错算成隔夜跳空亏损。\"\"\"\n    adj_factor = adj_close / raw_close\n    adj_open = raw_open * adj_factor\n    r_overnight = adj_open / adj_close.shift(1) - 1.0\n    r_intraday = adj_close / adj_open - 1.0\n    tug_of_war_21d = r_overnight.rolling(21).mean() - r_intraday.rolling(21).mean()\n    return r_overnight, r_intraday, tug_of_war_21d\n```\n\n---\n\n## 3. 2026 纽约联储重磅追踪：*The Disappearing Overnight Drift*\n\nBoyarchenko, Larsen & Whelan "
     },
     {
       "id": "strat-pairs-trading",
