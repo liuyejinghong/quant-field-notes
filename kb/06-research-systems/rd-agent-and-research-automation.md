@@ -54,3 +54,4 @@ RD-Agent 把研发拆成 **R（Research 提假设）** 与 **D（Development 实
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)
 - [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)（`alphagen` 是“反馈指标诱导作弊”的代码级实例）
+- [RAG 与 LLM 在量化投研中的合规使用边界与反模式](../08-agent-workflows/rag-and-llm-in-quant-research.md)

@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Polymarket/py-clob-client (MIT), py_clob_client/order_builder/{builder.py::create_order, get_order_amounts, ROUNDING_CONFIG; helpers.py::round_down/round_up/round_normal} 源码审计（gh api, 2026-12-10）"
   - "ImMike/polymarket-arbitrage, core/cross_platform_arb.py::{MarketMatcher (L168/L299/L344), CrossPlatformArbitrageEngine.__init__ (L592-609)}、core/risk_manager.py::RiskConfig、config.yaml 源码审计（gh api 读码记录）"
-  - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值未在会话内核对官方文档，按 practitioner 口径）"
+  - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）"
 updated: 2026-12-10
 summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
 ---

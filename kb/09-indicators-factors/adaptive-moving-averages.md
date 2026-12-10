@@ -69,3 +69,4 @@ for i in range(start, len(close)):
 - [抛物线转向 SAR、吊灯止损与动态追踪出场](parabolic-sar-and-chandelier-exit.md)
 - [一目均衡表与唐奇安通道突破机制](ichimoku-and-donchian-channels.md)
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
+- [Ehlers 数字信号处理（DSP）滤波与周期指标](ehlers-dsp-filters-and-cycles.md)

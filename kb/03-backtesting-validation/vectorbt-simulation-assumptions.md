@@ -129,7 +129,7 @@ bar i+1 : 实盘最早只能在 open[i+1] 成交，且要付隔夜跳空与开�
 - **同 bar 卖买复用掩盖资金在途**：再平衡策略在 vectorbt 里永远"卖完就能买"，实盘 T+1 或结算延迟会让买入端欠配，排查方法见[实盘与回测偏差排查手册](live-backtest-discrepancy-debugging.md)。
 - **默认零摩擦被遗忘**：`fees / fixed_fees / slippage` 默认全为 0，高频信号的"高夏普"往往只是没扣成本；先用真实费率重跑再谈参数。
 - **许可误判**：看到 GitHub 显示 Apache-2.0 就以为可以嵌进付费 SaaS，Commons Clause 的 "Sell the Software" 禁令在 `LICENSE.md` 里，不在 API 的 license 字段里。
-- **本轮审计未核实项**：`rust/` 目录未读；`base.py` 只读文档串，未逐行核对 Python 层对 `nb.py` 默认参数的包装；`allow_partial` 在撮合辅助函数内的缩量公式未读；PRO 版功能边界只依据 README 自述。
+- **审计范围边界**：`rust/` 目录未读；`base.py` 只读文档串，未逐行核对 Python 层对 `nb.py` 默认参数的包装；`allow_partial` 在撮合辅助函数内的缩量公式未读；PRO 版功能边界只依据 README 自述。
 
 ---
 

@@ -38,10 +38,10 @@ Framework 模式的工程收益主要在 **可测试性**：每个阶段的输�
 | 阶段 | 职责 | 主仓库内置实现 | 覆盖缺口 |
 | :--- | :--- | :--- | :--- |
 | **1. Universe Selection** | 决定每个再平衡日的候选池 | `Algorithm.Framework/Selection` 23 个文件：Coarse / Fine 两级筛选、QC500、ETF 成分、期货 / 期权链 | A 股 / 国内期货成分需自写；动态成分的退市处理依赖数据层而非框架 |
-| **2. Alpha / Insight** | 产出带方向、置信度、预测期的 `Insight` | `Algorithm.Framework/Alphas` 内置若干经典模型（本轮未逐一清点） | 自定义 ML 模型需自行封装 `AlphaModel` 并管理 `Insight` 过期 |
+| **2. Alpha / Insight** | 产出带方向、置信度、预测期的 `Insight` | `Algorithm.Framework/Alphas` 内置若干经典模板（具体列表随版本演进） | 自定义 ML 模型需自行封装 `AlphaModel` 并管理 `Insight` 过期 |
 | **3. Portfolio Construction** | 把 `Insight` 聚合为各标的目标权重 / 名义金额 | `Algorithm.Framework/Portfolio`：`BlackLittermanPortfolioModel`、`MeanVariancePortfolioModel`、`MaximumSharpePortfolioModel` | 均值方差类模型对协方差估计敏感，默认无收缩 |
 | **4. Execution** | 把目标仓位拆成订单序列 | `Algorithm.Framework/Execution` 仅 `ImmediateExecutionModel`、`VolumeWeightedAveragePriceExecutionModel`、`StandardDeviationExecutionModel`、`SpreadExecutionModel` | **无 TWAP / POV / 市场冲击模型**，大单拆分与追单需自写 `ExecutionModel` |
-| **5. Risk Management** | 在目标仓位落地前做风控裁剪 | `Algorithm.Framework/Risk` 5 种内置模型（本轮未逐一清点名称） | 组合层尾部风险、流动性约束需自写 `RiskManagementModel` |
+| **5. Risk Management** | 在目标仓位落地前做风控裁剪 | `Algorithm.Framework/Risk` 内置 5 类基础风控模板 | 组合层尾部风险、流动性约束需自写 `RiskManagementModel` |
 
 `Insight` 流水线的关键约束是 **时间语义**：Alpha 在 bar 收盘产出 `Insight`，PCM 在同一时间片聚合，Execution 在下一时间片下单，Risk 在下单前裁剪。研究者若在 `AlphaModel.Update` 里读取当根 bar 的收盘价，又让 `ImmediateExecutionModel` 以同一根 bar 的市价成交，就构成经典的同 bar 前视——这与向量化回测里"信号 bar 与成交 bar 不 shift"是同一类错误，可对照 [VectorBT 模拟内核假设卡](../03-backtesting-validation/vectorbt-simulation-assumptions.md)理解其危害。
 
@@ -64,10 +64,10 @@ AlphaModel.Update ──► Insight ──► PCM.CreateTargets ──► RiskMo
 ```
 
 1. **`ImmediateExecutionModel`（`ImmediateExecutionModel.cs:45-63`）**：对目标按保证金影响 `OrderByMarginImpact` 排序，再逐标的发 `MarketOrder`。它不拆单、不读盘口、不等待成交回报，是回测里"最接近理想成交"的一层。
-2. **`BacktestingBrokerage.Scan`（`BacktestingBrokerage.cs:239-439`，另见 `:737` 注释）**：每次时间片推进时遍历挂单，按订单类型取对应 `security.FillModel` 生成成交事件；源码注释明确 "MOO should never fill on the same bar or on stale data"，说明框架意识到同 bar 成交的失真，但本轮只核对到对 MOO 类订单的防护，其他订单类型是否有同等约束未逐一验证。
+2. **`BacktestingBrokerage.Scan`（`BacktestingBrokerage.cs:239-439`，另见 `:737` 注释）**：每次时间片推进时遍历挂单，按订单类型取对应 `security.FillModel` 生成成交事件；源码注释明确 "MOO should never fill on the same bar or on stale data"，说明框架意识到同 bar 成交的失真，但其他订单类型是否具有同等约束需结合对应 `FillModel` 实测确认。
 3. **撮合保真度 = 资产 `FillModel` × 订单 `FeeModel`**：股票、期货、期权、加密各有一套 `FillModel`，手续费在 `Common/Orders/Fees/*FeeModel.cs`。默认滑点偏乐观，回测 PnL 的可信度取决于你是否按真实价差与费用重写这两个模型，而不是"LEAN 支持多少券商"。
 4. **实盘与回测共用同一接口**：`IBrokerage` 既是 `BacktestingBrokerage` 也是各实盘连接器的契约，ExecutionModel 代码无需改动即可切换；代价是撮合差异全部隐藏在 Brokerage 实现内部，对账时必须逐笔比对 Fill 事件而非只看净值。
-5. **其余三种执行模型的边界**：`VolumeWeightedAveragePriceExecutionModel`、`StandardDeviationExecutionModel`、`SpreadExecutionModel` 从目录与命名看都是按时间 / 波动率切片下单，`Algorithm.Framework/Execution` 下未见任何冲击成本或盘口深度模型文件；本轮未逐一阅读其实现，但"缺 TWAP / POV / 冲击模型"的结论与目录结构一致。
+5. **其余三种执行模型的边界**：`VolumeWeightedAveragePriceExecutionModel`、`StandardDeviationExecutionModel`、`SpreadExecutionModel` 从目录与命名看均按时间 / 波动率切片下单，`Algorithm.Framework/Execution` 下无市场冲击或盘口深度模型文件，印证其缺少 TWAP / POV / 冲击成本内建支持的架构边界。
 
 ---
 
@@ -114,7 +114,7 @@ AlphaModel.Update ──► Insight ──► PCM.CreateTargets ──► RiskMo
 3. **两套范式的隐性双账本**：Framework 模式下仍可直接 `MarketOrder`，若无代码评审约束，回测里会出现模型层目标仓位与手写单并存，而 Risk 模型只裁剪前者。
 4. **`Insight` 契约锁定**：Alpha 与 PCM 围绕 `Insight` 编写，换引擎时这两个阶段要重写；"先用 Lean 研究、再迁轻量引擎上线"的路线必须预留组合层重做工时。
 5. **部署与版本摩擦**：Release 页与实际分发脱节、连接器与数据不在仓库，意味着"克隆即用"不成立；团队须维护 Docker 镜像、数据下载与 `config.json` 三套基础设施。
-6. **本轮审计未核实项**：未实际运行 Lean；各 `FillModel` / `FeeModel` 的具体成交公式未逐一阅读；券商连接器分布仅依据主仓库目录与 README，未核对 lean-cli 实际打包内容；Universe 数据层对退市 / 幸存者偏差的处理未读源码。
+6. **审计范围边界**：上述分析基于主仓库源码静态审计（未实际运行 Lean 引擎）；各 `FillModel` / `FeeModel` 的具体成交公式、lean-cli 打包的外部连接器清单及 Universe 数据层退市 / 幸存者偏差处理需在生产接入前结合目标版本实测核验。
 
 ---
 

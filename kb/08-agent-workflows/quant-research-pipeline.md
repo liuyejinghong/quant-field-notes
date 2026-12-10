@@ -74,3 +74,4 @@ flowchart LR
 - [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)
 - [回测发车前检查清单](../03-backtesting-validation/preflight-checklist.md)
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
+- [RAG 与 LLM 在量化投研中的合规使用边界与反模式](rag-and-llm-in-quant-research.md)

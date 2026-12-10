@@ -71,3 +71,5 @@ def assert_no_repainting(compute_fn, df, check_idx: int, tol: float = 1e-9):
 - [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](smart-money-concepts-fvg-ob.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [回测引擎拟真度陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [Ehlers 数字信号处理（DSP）滤波与周期指标](ehlers-dsp-filters-and-cycles.md)
+- [核回归、Nadaraya-Watson 与 KNN 指标重绘陷阱](kernel-regression-and-knn-indicators.md)

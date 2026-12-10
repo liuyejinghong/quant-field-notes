@@ -46,3 +46,4 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
+- [AI Agent 量化知识库渐进式披露架构](../08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)

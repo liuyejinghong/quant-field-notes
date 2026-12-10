@@ -68,3 +68,4 @@ summary: "LLM 与 RAG 在量化投研中最适合承担非结构化文献检索�
 - [平台无关的量化策略 7 步研究流水线](quant-research-pipeline.md)
 - [恶意量化审稿清单](hostile-quant-review-checklist.md)
 - [行情与因子数据入库前的 8 项质量审计 SOP](data-quality-audit-sop.md)
+- [AI Agent 量化知识库渐进式披露架构](agent-knowledge-base-progressive-disclosure.md)

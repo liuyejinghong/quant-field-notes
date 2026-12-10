@@ -61,6 +61,17 @@ CLAUDE_RESIDUE_PATTERNS = [
     "img.shields.io/badge/Follow-@RitOnchain",
 ]
 
+SESSION_RESIDUE_PATTERNS = [
+    "本会话",
+    "本轮未",
+    "本轮审计",
+    "本轮只核对",
+    "未在会话",
+    "未在本会话",
+    "本次扫描",
+    "本次审计",
+]
+
 PRIVACY_PATTERNS = [
     r"/Users/",
     r"\bproduction-01\b",
@@ -675,6 +686,9 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
         for bad in CLAUDE_RESIDUE_PATTERNS:
             if bad in text:
                 errors.append(f"{rel}: Claude-Code/promo residue detected: '{bad}'")
+        for bad in SESSION_RESIDUE_PATTERNS:
+            if bad in text:
+                errors.append(f"{rel}: conversational session residue detected: '{bad}'")
 
         # Quality density & table integrity guards
         summary_txt = str(meta.get("summary", "")).strip()
@@ -724,7 +738,7 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
                 continue
             if in_md_math:
                 continue
-            for m in re.finditer(r"\*\*([^\n*]+?)\*\*", raw_line):
+            for m in re.finditer(r"\*\*((?:[^*\n]|\*(?!\*))+?)\*\*", raw_line):
                 if raw_line[: m.start()].count("`") % 2 == 1:
                     continue
                 inner = m.group(1)

@@ -79,3 +79,4 @@ $$\text{SR}_{\text{net}} \approx \text{IC} \cdot \sqrt{\text{BR}} - \frac{2 \cdo
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [特征重要性：MDI、MDA 与 SFI](../01-foundations/feature-importance-mdi-mda-sfi.md)
 - [滚动前推与组合清除交叉验证 CPCV](../03-backtesting-validation/walk-forward-and-cpcv.md)
+- [“复杂性的美德”争议：过参数化岭回归与样本外崩塌实证](../07-postmortems-cases/case-virtue-of-complexity-debate.md)

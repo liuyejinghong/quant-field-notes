@@ -62,3 +62,4 @@ summary: "把常规回测直接套在事件驱动策略上极易制造虚假高 
 - [点位时间数据（PIT）与公司行为复权](point-in-time-and-corporate-actions.md)
 - [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](../02-strategies/equities/corporate-events-ma-rebalance-spinoff.md)
 - [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](../02-strategies/crypto/crypto-token-unlocks-delistings-governance.md)
+- [宏观事件日历交易：FOMC 漂移、CPI 波动率坍塌与 OpEx 伽马钉扎](../02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md)

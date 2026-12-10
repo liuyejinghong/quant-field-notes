@@ -85,4 +85,4 @@ def overnight_intraday_split(raw_open, raw_close, adj_close):
 
 ## 关联卡片
 
-[开盘区间突破（ORB）](opening-range-breakout.md) · [短期反转](short-term-reversal.md) · [横截面动量](cross-sectional-momentum.md) · [财报公告溢价](earnings-announcement-premium.md) · [时点数据与公司行为复权](../../03-backtesting-validation/point-in-time-and-corporate-actions.md) · [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md)
+[开盘区间突破（ORB）](opening-range-breakout.md) · [短期反转](short-term-reversal.md) · [横截面动量](cross-sectional-momentum.md) · [财报公告溢价](earnings-announcement-premium.md) · [月末效应](turn-of-the-month.md) · [宏观事件日历（FOMC/CPI/OpEx）](../multi-asset/macro-calendar-fomc-cpi-opex.md) · [时点数据与公司行为复权](../../03-backtesting-validation/point-in-time-and-corporate-actions.md) · [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md)
