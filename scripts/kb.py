@@ -119,7 +119,8 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["ablation", "消融", "消融阶梯"],
     ["mae", "mfe", "edge-ratio", "插针", "扫损", "游程"],
     ["r-breaker", "rbreaker", "突破", "日内"],
-    ["indicator", "指标", "技术指标", "公式因子", "alpha101", "alpha158"],
+    ["indicator", "指标", "技术指标", "alpha158"],
+    ["alpha101", "worldquant", "公式因子", "公式化因子", "formulaic-alpha"],
     ["vwap", "cvd", "delta", "主动买卖", "量价"],
     ["rsi", "macd", "adx", "supertrend", "donchian", "bollinger", "布林", "唐奇安", "均线"],
     ["turtle", "海龟", "dual-thrust", "orb", "开盘突破"],
@@ -151,6 +152,7 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["lean", "quantconnect", "qcalgorithm", "insight", "algorithm-framework", "fill-model", "execution-model", "portfolio-construction", "五阶段框架", "执行模型", "撮合模型"],
     ["vectorbt", "vectorbt-pro", "commons-clause", "commons_clause", "cash-sharing", "cash_sharing", "call-seq", "call_seq", "partial-fill", "partialfill", "收盘撮合", "现金复用", "拒单码"],
     ["free-stockdb", "stockdb", "finrl-x", "finrl-trading", "finrl", "alpaca", "占位价", "镜像分发", "复权因子库"],
+    ["alphagen", "gplearn", "formulaic", "符号回归", "公式化因子", "因子挖掘", "gtja-191", "遗传规划"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

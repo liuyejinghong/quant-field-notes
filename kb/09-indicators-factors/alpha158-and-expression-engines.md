@@ -9,7 +9,7 @@ tags: [alpha158, qlib, kunquant, feature-engineering, expression-engine, simd]
 evidence: empirical
 sources:
   - "Microsoft Qlib — Alpha158 & Alpha360 Benchmark Feature Sets"
-  - "Menooker/KunQuant (Apache-2.0) — 表达式优化器、C++ SIMD/GPU 代码生成与算子融合"
+  - "Menooker/KunQuant (Apache-2.0) — 表达式优化器、C++ SIMD/GPU 代码生成与算子融合（源码审计：ops/CompOp.py、cpp/Kun/Rank.hpp、cpp/Kun/Ops/Quantile.hpp、cpp/Kun/StreamBuffer.hpp、predefined/Alpha101.py）"
   - "wukan1986/ta_cn (MIT) — 二维矩阵化公式与前缀算子抽象"
 updated: 2026-12-10
 summary: "Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。"
@@ -54,20 +54,22 @@ Alpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以�
 
 - **树模型特征裁剪**：Alpha158 中 `5/10/20/30/60` 五个窗口存在高度共线性，直接全量喂给线性模型会发散；树模型虽能容忍共线性，但实盘迁移时建议做特征重要性聚类与单调性筛选。
 - **低频迁移加密/期货**：在 1h/4h 加密 K 线上使用 Alpha158 时，原 `5/10/20/30/60` 天窗口需按持仓周期重新映射（如 `6/12/24/72/168` 小时），且必须处理无涨跌停但存在极端插针导致的 `HIGH/LOW` 比率畸变。
-- **Batch 与 Stream 一致性验证**：使用 KunQuant 等流式引擎上线前，需对同一段历史窗口分别运行 Batch 与逐 Bar Stream 模式，验证末端特征值误差 `< 1e-5`。
+- **Batch 与 Stream 一致性验证**：使用 KunQuant 等流式引擎上线前，需对同一段历史窗口分别运行 Batch 与逐 Bar Stream 模式，验证末端特征值误差 `< 1e-5`。源码层面的三个约束：`cpp/Kun/Rank.hpp::RankStocks` 跳过 NaN 后 `std::sort` + `equal_range` 取平均秩，与 pandas `rank(method='average')` 一致，但 extern 模板只实例化 `Float`，**仅支持 `float32`**；`cpp/Kun/Ops/Quantile.hpp::SkipListStateImpl::step` 用跳表维护 `TsRank` 窗口有序集，淘汰 / 插入均判 `isnan`，带 `Serializer` 可序列化供 Stream 续算；`cpp/Kun/StreamBuffer.hpp` 按 SIMD lane 组组织环形缓冲并 `assert(stock_count % 4 == 0)`，Stream 模式需用 `roundUp(stock_count, simd_len)` 把标的数补齐到 SIMD 长度，否则直接断言失败。
+- **NaN 策略比 pandas 更严格**：`KunQuant/ops/CompOp.py::WindowedVar.decompose` 用 `Select(Abs(observed - window) < 0.001, var, nan)` 判定窗口是否满员——窗内任一 NaN 即输出 NaN，而 pandas `std / var` 默认 `skipna=True` 会跳过；与 pandas 对拍时停牌日必然出现差异，这不是引擎 bug，但上线前必须把 NaN 策略写进数据契约。`predefined/Alpha101.py::AllData.__init__` 的 `vwap = amount / (volume + 1e-7)` 只防除零，停牌日 `vwap = 0` 而非 NaN，Alpha#2 / #3 / #6 外层的 `SetInfOrNanToValue` 会把这些 0 带进信号。
 
 ---
 
 ## 4. 失效方式与反面证据
 
 - **Alpha360 的过拟合风险**：360 维原始滞后序列自由度极高，在样本量有限（如仅 2–3 年日线）时极易记忆特定牛熊阶段的绝对形态，样本外往往不如精简后的 Alpha158 + GBDT 稳健。
-- **单精度浮点累积误差**：KunQuant 在 GPU/AVX2 单精度（`float32`）下跑 `stddev` 或长窗口累加时，若原始价格量级极大（如 BTC 100,000 级别），`E[X^2] - (E[X])^2` 公式会发生严重灾难性抵消，必须先对价格做对数或减去基准再算方差。
+- **单精度浮点的真实抵消点在协方差快路径，不在方差**：`KunQuant/ops/CompOp.py::WindowedVar.decompose` 的快路径是 **Welford 在线递推** $v \leftarrow v + (x - \mu_{\text{prev}})(x - \mu_{\text{new}})$ 并带 Kahan 补偿求和（慢路径为两遍法 $\sum (x - \bar{x})^2 / (n - 1)$），**并非** `E[X^2] - E[X]^2`，方差本身在 `float32` 下不易灾难性抵消。真正的风险在 `WindowedCovariance` / `WindowedCorrelation.decompose` 的快路径分子 $(\overline{xy} - \bar{x}\bar{y}) \cdot n / (n - 1)$：价格 × 成交额这类大量级乘积相减会丢有效位，Alpha#6 的 `correlation(open, volume, 10)` 正是这种形态；修复是对这类算子用 `no_optimization=True` / `no_fast_stat` 关闭快路径（`_is_fast_stat`）退回两遍法，或先对价格做对数 / 去量纲再算。
 
 ---
 
 ## 关联卡片
 
 - [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)
+- [公式化因子自动挖掘（GP / RL / LLM）陷阱](formulaic-alpha-mining-gp-rl-pitfalls.md)
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
 - [Qlib 方法论与加密迁移](../06-research-systems/qlib-methodology-and-crypto-migration.md)
 - [Transformer 与表格模型对比](../06-research-systems/transformer-vs-tabular-in-quant.md)

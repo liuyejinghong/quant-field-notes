@@ -13,6 +13,7 @@ sources:
   - "Microstructure, agent MCP & LOB research repos (DaruFinance/crypto-adverse-selection, zadescoxp/order-flow-mcp, jpmorganchase/abides-jpmc-public, JJJerome/mbt_gym, zcakhaa/DeepLOB, LeonardoBerti00/TLOB)"
   - "Prediction-market & CTA component repos (Polymarket/py-clob-client, Polymarket/poly-market-maker, ImMike/polymarket-arbitrage, vnpy/vnpy_ctastrategy, tschm/TinyCTA)"
   - "QuantConnect/Lean, polakowo/vectorbt, hello245m/free-stockdb, FinRL-Trading source audits (see sources/README.md)"
+  - "Formulaic alpha mining & Alpha101 replication audits (ICT-FinD-Lab/alphagen, trevorstephens/gplearn, yli188/WorldQuant_alpha101_code, STHSF/alpha101)"
 updated: 2026-12-10
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -46,6 +47,8 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |
 | **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |
 | **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |
+| **`ICT-FinD-Lab/alphagen`** | Python | RL 公式化 Alpha 协同挖掘（策略网络逐 token 生成表达式，以“加入因子池后的集成 IC”为奖励），1.3k★。 | **未声明许可证（`license=null`），只可读码参考，不可再分发或商用**；奖励仅训练窗 IC、无换手项，搜索空间无截面 `rank` / 行业中性化，`eval_cnt` 无门禁，见[公式化因子挖掘陷阱卡](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)。 |
+| **`trevorstephens/gplearn`** | Python | 遗传规划符号回归通用基线（1.9k★），可作公式化因子 GP 挖掘的方法学起点。 | 面向表格特征，无时序 / 截面算子与成本模型；适应度只在训练窗计算，评估树数 = 种群 × 代数须全部计入试验池；仅作方法参照。 |
 
 ---
 
@@ -112,6 +115,9 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - **镜像分发的 A 股"内置完整复权因子"行情库（`hello245m/free-stockdb`，3.3k★，MIT）**：开源部分只是 LevelDB KV 服务的 C++ HTTP 壳——`cpp/src/server.cpp` 单线程 `recv` 8KB 缓冲、无鉴权、响应固定带 `Access-Control-Allow-Origin: *`、`cmd=set` 可直接写库；Python 查询引擎是闭源 `stockdb.pyd`，镜像地址 `sync_url.txt` 只有注释示例，上游行情商、退市 / 幸存者处理与复权因子生成均不在仓库，README 的"清洗 / 退市 / 复权"无对应代码可审。`pybao/stock_sdk.py::_apply_fq_in_memory` 以最新因子为基准做前复权且不调成交量，每次除权后整段历史被改写。只能当"不可审计的 A 股快照"看待，陷阱拆解见[时点数据与复权卡](../03-backtesting-validation/point-in-time-and-corporate-actions.md)。
 
 ### 按场景的最小可用开源组合栈
+
+### 最高星 Alpha101 复现的算子语义陷阱
+- **`yli188/WorldQuant_alpha101_code`（887★，2019-03 停更）与 `STHSF/alpha101`（190★，MIT）**：前者按单只股票 Series 构造 `Alphas`，`rank` 退化为时序百分位秩（注释掉的 `axis=1` 才是面板版）、`scale` 用全样本绝对值和归一（前视泄露）、`decay_linear` 先 `ffill` 再 `bfill` 以未来值填早期 NaN、`ts_rank` 返回 `[1, window]` 而非 `[0, 1]`、`indneutralize` 无定义，且 `alpha001` 就地别名修改 `self.close`，使 #2–#101 全部读到被篡改的收盘价；后者 `rank(axis=1)` 正确，但 `scale` 的 `sum()` 默认 `axis=0` 沿时间轴泄露、同样 `bfill`。逐算子审计表与 pandas 参考实现见 [WorldQuant 101 卡](../09-indicators-factors/worldquant-101-alphas.md)。
 1. **个人中低频多策略研究栈（推荐起步）**：`DuckDB + Parquet`（存储）→ `arch / alphalens-reloaded / vectorbt`（初筛）→ `Riskfolio-Lib / skfolio`（组合权重）→ `NautilusTrader` 或自研极简事件内核（高保真验真与实盘）。
 2. **多标的股票/加密截面 ML 栈**：`Qlib`（因子与滚动模型实验）→ `skfolio`（风险约束优化）→ `LEAN` / `vn.py` / `NautilusTrader`（实盘路由）。
 3. **高频盘口微结构与做市栈**：`Tardis / Databento`（逐笔数据）→ `hftbacktest`（队列与双延迟仿真）→ `ClickHouse / QuestDB`（Markout 归因）→ `Rust`（`hftbacktest` live / `barter-rs` / 原生 SBE+WS 执行）。

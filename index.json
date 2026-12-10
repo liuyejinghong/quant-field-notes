@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 205,
+  "card_count": 206,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -45,7 +45,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 22
+      "count": 23
     }
   },
   "cards": [
@@ -5213,7 +5213,7 @@
       "updated": "2026-12-10",
       "summary": "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。",
       "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
-      "lines": 134,
+      "lines": 140,
       "headings": [
         "1. 行情接入与数据管道层",
         "2. 因子研究、计量统计与衍生品定价层",
@@ -5224,9 +5224,10 @@
         "7. 高星避坑区与“最小可用组合栈”推荐",
         "谨慎对待的高星类型（研究可看，切勿直接上实盘）",
         "按场景的最小可用开源组合栈",
+        "最高星 Alpha101 复现的算子语义陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# GitHub 量化交易高含金量开源生态全景与选型指南\n\n> **核心判断**：GitHub 量化项目极度两极分化——真正能打的开源轮子都集中在**数据管道、计量统计、高保真回测、组合优化与稳定执行底座**；而标榜“开箱即赚、多 Agent 讨论炒股、AI 自动印钞”的高星项目大多只有演示价值。**选型第一铁律：把“研究栈”与“执行栈”解耦，绝不为了图省事把所有环节绑死在单一重型框架里。**\n\n---\n\n## 1. 行情接入与数据管道层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`ccxt/ccxt`** | TS/Py/PHP | 加密交易所统一 REST/WS 接口事实标准，覆盖 100+ CEX/DEX，封装鉴权、限流与精度规整。 | 适合中低频实盘与采集；高频毫秒级场景应直连交易所原生二进制/WS 协议。 |\n| **`tardis-dev/tardis-python`** | Python/Node | 加密高频逐笔增量订单簿（L2/L3）与成交带回放标准客户端。 | 商业数据源（每月首日提供免费样本），微结构研究几乎绕不开。 |\n| **`OpenBB-finance/OpenBB`** | Python | 开源多资产投研数据终端与统一 SDK（整合美股、宏观 FRED、SEC、加密等）。 | 适合基本面、宏观与事件研究数据聚合，不适合低延迟逐笔执行。 |\n| **`akfamily/akshare`** | Python | 国内 A 股、期货、期权、宏观与基金最全免费开源数据接口。 | 依赖公开网页接口，生产环境须自建本地 Parquet 落盘与断点校验。 |\n| **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |\n| **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |\n| **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |\n\n---\n\n## 2. 因子研究、计量统计与衍生品定价层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`microsoft/qlib`** | Python/C++ | AI 导向横截面因子研究与滚动验证标杆（支持 Alpha158/360、树/深度模型、组合回测与 `RD-Agent`）。 | 强在股票/多标的截面研究与实验管理，**不是实盘执行引擎**。 |\n| **`lballabio/QuantLib`** | C++/Python | 金融工程与衍生品定价界开源绝对标准（期权 Greeks、波动率曲面、利率期限结构、蒙特卡洛）。 | 期权/固收量化核心底座，API 偏重但数值精度经数十年机构验证。 |\n| **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |\n| **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |\n| **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |\n\n---\n\n## 3. 回测引擎三范式（按频率选，切忌混用）\n\n| 范式与项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界与避坑 |\n| :--- | :---: | :--- | :--- |\n| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 | 适合**快速排雷与参数高原检验**；默认当根收盘成交、同 bar 卖出款即时被买单复用、`PartialFill` 是拒单而非成交，易掩盖路径依赖与盘口撮合细节，严禁单凭它上实盘。许可为 Apache-2.0 + Commons Clause（禁止转售 / 托管服务），限价单 / 杠杆 / 合约乘数 / 并行化归 PRO，见[VectorBT 模拟假设卡](../03-backtesting-validation/vectorbt-simulation-assumptions.md)。 |\n| **高保真多资产：`nautechsystems/nautilus_trader`** | Rust + Python | 现代事件驱动天花板：Rust 纳秒级核心 + Python 策略层，原生支持 L2/L3 盘口与回测/实盘完全同构。 | 架构最现代，学习曲线中等偏陡；中小团队从验证升生产的最佳长期底座之一。 |\n| **全栈企业级：`QuantConnect/Le"
+      "body_excerpt": "# GitHub 量化交易高含金量开源生态全景与选型指南\n\n> **核心判断**：GitHub 量化项目极度两极分化——真正能打的开源轮子都集中在**数据管道、计量统计、高保真回测、组合优化与稳定执行底座**；而标榜“开箱即赚、多 Agent 讨论炒股、AI 自动印钞”的高星项目大多只有演示价值。**选型第一铁律：把“研究栈”与“执行栈”解耦，绝不为了图省事把所有环节绑死在单一重型框架里。**\n\n---\n\n## 1. 行情接入与数据管道层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`ccxt/ccxt`** | TS/Py/PHP | 加密交易所统一 REST/WS 接口事实标准，覆盖 100+ CEX/DEX，封装鉴权、限流与精度规整。 | 适合中低频实盘与采集；高频毫秒级场景应直连交易所原生二进制/WS 协议。 |\n| **`tardis-dev/tardis-python`** | Python/Node | 加密高频逐笔增量订单簿（L2/L3）与成交带回放标准客户端。 | 商业数据源（每月首日提供免费样本），微结构研究几乎绕不开。 |\n| **`OpenBB-finance/OpenBB`** | Python | 开源多资产投研数据终端与统一 SDK（整合美股、宏观 FRED、SEC、加密等）。 | 适合基本面、宏观与事件研究数据聚合，不适合低延迟逐笔执行。 |\n| **`akfamily/akshare`** | Python | 国内 A 股、期货、期权、宏观与基金最全免费开源数据接口。 | 依赖公开网页接口，生产环境须自建本地 Parquet 落盘与断点校验。 |\n| **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |\n| **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |\n| **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |\n\n---\n\n## 2. 因子研究、计量统计与衍生品定价层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`microsoft/qlib`** | Python/C++ | AI 导向横截面因子研究与滚动验证标杆（支持 Alpha158/360、树/深度模型、组合回测与 `RD-Agent`）。 | 强在股票/多标的截面研究与实验管理，**不是实盘执行引擎**。 |\n| **`lballabio/QuantLib`** | C++/Python | 金融工程与衍生品定价界开源绝对标准（期权 Greeks、波动率曲面、利率期限结构、蒙特卡洛）。 | 期权/固收量化核心底座，API 偏重但数值精度经数十年机构验证。 |\n| **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |\n| **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |\n| **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |\n| **`ICT-FinD-Lab/alphagen`** | Python | RL 公式化 Alpha 协同挖掘（策略网络逐 token 生成表达式，以“加入因子池后的集成 IC”为奖励），1.3k★。 | **未声明许可证（`license=null`），只可读码参考，不可再分发或商用**；奖励仅训练窗 IC、无换手项，搜索空间无截面 `rank` / 行业中性化，`eval_cnt` 无门禁，见[公式化因子挖掘陷阱卡](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)。 |\n| **`trevorstephens/gplearn`** | Python | 遗传规划符号回归通用基线（1.9k★），可作公式化因子 GP 挖掘的方法学起点。 | 面向表格特征，无时序 / 截面算子与成本模型；适应度只在训练窗计算，评估树数 = 种群 × 代数须全部计入试验池；仅作方法参照。 |\n\n---\n\n## 3. 回测引擎三范式（按频率选，切忌混用）\n\n| 范式与项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界与避坑 |\n| :--- | :---: | :--- | :--- |\n| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 |"
     },
     {
       "id": "sys-passivbot-architecture",
@@ -5424,14 +5425,14 @@
       "updated": "2026-12-10",
       "summary": "RD-Agent 不是直接接交易所的交易机器人，而是围绕“提假设→写代码→跑实验→看反馈→迭代”构建的研发自动化层；它必须架在诚实回测与严格反过拟合门禁之上。",
       "path": "kb/06-research-systems/rd-agent-and-research-automation.md",
-      "lines": 55,
+      "lines": 56,
       "headings": [
         "1. 核心架构与运行闭环",
         "2. Qlib × RD-Agent × 执行引擎的分层协作",
         "3. 使用研究自动化层的三大风险红线",
         "关联卡片"
       ],
-      "body_excerpt": "# RD-Agent 与量化研究自动化层的定位边界\n\n> **核心判断**：RD-Agent 的准确位置是“**量化研究自动化层 / 研发工厂**”，而不是“自主实盘交易 Agent”。如果底层数据与验证门禁不诚实，自动化研究闭环只会以百倍速度批量生产过拟合假策略。\n\n---\n\n## 1. 核心架构与运行闭环\n\nRD-Agent 把研发拆成 **R（Research 提假设）** 与 **D（Development 实现与验证）** 两个交替推进的阶段，核心模块分为：\n- **`core/`**：围绕 `Scenario → Proposal → Experiment → Evaluation → Evolving` 驱动进化闭环；\n- **`components/`**：文档/论文阅读、代码生成、基准测试、知识反馈管理；\n- **`scenarios/`**：落地到量化因子挖掘、模型迭代、数据科学等垂直场景（与 Qlib 配合最为紧密）。\n\n---\n\n## 2. Qlib × RD-Agent × 执行引擎的分层协作\n\n| 层级 | 角色 | 代表组件 |\n| :--- | :--- | :--- |\n| **自动化研发层** | 批量提出因子/模型假设、读论文转代码、根据反馈迭代 | RD-Agent 或轻量自定义研究 Agent |\n| **研究与验证底座** | 提供统一数据契约、诚实回测、IC 诊断与反过拟合打分 | Qlib / 自建薄研究层 + `overfit-guard` |\n| **实盘执行层** | 确定性下单、仓位风控、对账与熔断 | 独立确定性交易网关（绝不由研究 Agent 直接接管） |\n\n---\n\n## 3. 使用研究自动化层的三大风险红线\n\n1. **隐性多重检验爆炸**：Agent 一晚就能自动跑出上百个变体；必须强制自动累加试验池计数 $N_{\\text{total}}$ 并跑 DSR / PBO / SPA，否则选出来的全是噪声冠军。\n2. **反馈指标诱导作弊**：如果只把样本内夏普喂给 Agent 当奖励信号，Agent 会迅速学会钻回测口径漏洞（如过拟合极端行情或利用数据泄露）。\n3. **算力与 Token 成本**：小团队在没有建立干净数据与诚实评估标准之前，不应盲目上重型全自动闭环；先用人工主导 + Agent 辅助单轮深度证伪，收益远高于盲目自动搜索。\n\n---\n\n## 关联卡片\n\n- [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)"
+      "body_excerpt": "# RD-Agent 与量化研究自动化层的定位边界\n\n> **核心判断**：RD-Agent 的准确位置是“**量化研究自动化层 / 研发工厂**”，而不是“自主实盘交易 Agent”。如果底层数据与验证门禁不诚实，自动化研究闭环只会以百倍速度批量生产过拟合假策略。\n\n---\n\n## 1. 核心架构与运行闭环\n\nRD-Agent 把研发拆成 **R（Research 提假设）** 与 **D（Development 实现与验证）** 两个交替推进的阶段，核心模块分为：\n- **`core/`**：围绕 `Scenario → Proposal → Experiment → Evaluation → Evolving` 驱动进化闭环；\n- **`components/`**：文档/论文阅读、代码生成、基准测试、知识反馈管理；\n- **`scenarios/`**：落地到量化因子挖掘、模型迭代、数据科学等垂直场景（与 Qlib 配合最为紧密）。\n\n---\n\n## 2. Qlib × RD-Agent × 执行引擎的分层协作\n\n| 层级 | 角色 | 代表组件 |\n| :--- | :--- | :--- |\n| **自动化研发层** | 批量提出因子/模型假设、读论文转代码、根据反馈迭代 | RD-Agent 或轻量自定义研究 Agent |\n| **研究与验证底座** | 提供统一数据契约、诚实回测、IC 诊断与反过拟合打分 | Qlib / 自建薄研究层 + `overfit-guard` |\n| **实盘执行层** | 确定性下单、仓位风控、对账与熔断 | 独立确定性交易网关（绝不由研究 Agent 直接接管） |\n\n---\n\n## 3. 使用研究自动化层的三大风险红线\n\n1. **隐性多重检验爆炸**：Agent 一晚就能自动跑出上百个变体；必须强制自动累加试验池计数 $N_{\\text{total}}$ 并跑 DSR / PBO / SPA，否则选出来的全是噪声冠军。\n2. **反馈指标诱导作弊**：如果只把样本内夏普喂给 Agent 当奖励信号，Agent 会迅速学会钻回测口径漏洞（如过拟合极端行情或利用数据泄露）。\n3. **算力与 Token 成本**：小团队在没有建立干净数据与诚实评估标准之前，不应盲目上重型全自动闭环；先用人工主导 + Agent 辅助单轮深度证伪，收益远高于盲目自动搜索。\n\n---\n\n## 关联卡片\n\n- [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)\n- [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)（`alphagen` 是“反馈指标诱导作弊”的代码级实例）"
     },
     {
       "id": "sys-timeseries-storage-parquet-duckdb-clickhouse",
@@ -6481,7 +6482,7 @@
       "updated": "2026-12-10",
       "summary": "Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。",
       "path": "kb/09-indicators-factors/alpha158-and-expression-engines.md",
-      "lines": 73,
+      "lines": 75,
       "headings": [
         "1. Alpha158 与 Alpha360 的结构差异",
         "2. 表达式引擎的优化原理（KunQuant 范式）",
@@ -6490,7 +6491,7 @@
         "4. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# Qlib Alpha158/360 与 KunQuant 表达式因子体系\n\n> **核心判断**：Alpha158 解决了“给 GBDT 喂什么无量纲标准化量价特征”的问题，而 KunQuant 解决了“表达式因子在生产与高频回测中 Pandas 计算过慢”的工程瓶颈。\n\n---\n\n## 1. Alpha158 与 Alpha360 的结构差异\n\n| 特征集 | 维度规模 | 核心构成 | 适配模型 |\n|---|---|---|---|\n| **Alpha158** | 158 维 | K 线形态（`KMID`, `KLEN`, `KUP`, `KLOW`, `KSFT`）+ 5/10/20/30/60 日滚动算子（`ROC`, `MA`, `STD`, `BETA`, `RSQR`, `RESI`, `MAX`, `MIN`, `QTLU`, `QTLD`, `RANK`, `RSV`, `IMAX`, `IMIN`, `IMXD`, `CORR`, `CORD`, `CNTP`, `CNTN`, `CNTD`, `SUMP`, `SUMN`, `SUMD`, `VMA`, `VSTD`, `WVMA`, `VSUMP`） | LightGBM / XGBoost / CatBoost 等表格模型 |\n| **Alpha360** | 360 维 | 过去 60 天每天的 `OPEN`, `HIGH`, `LOW`, `CLOSE`, `VWAP`, `VOLUME` 直接按当日收盘价/成交量归一化展平 | GRU / LSTM / Transformer 等序列模型 |\n\nAlpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以当期 `close`（如 `(close - open) / open`），成交量特征全部除以 `mean(volume, d)`，使不同股价与市值标的具备可比性。\n\n---\n\n## 2. 表达式引擎的优化原理（KunQuant 范式）\n\n传统 Pandas 逐条计算表达式会产生大量临时数组并反复触发内存分配。`KunQuant` 通过三层编译优化将 Alpha101/Alpha158 提速 **100x–170x+**：\n\n1. **公共子表达式消除（CSE）**：`avg(x, d)` 与 `stddev(x, d)` 共用 `sum(x, d)` 结果，只计算一次滚动和。\n2. **算子融合（Operator Fusion）**：把 `(a + b) / 2` 编译进同一个 C++ 循环寄存器操作，消除中间缓冲区读写。\n3. **内存布局与 SIMD 对齐**：采用 `STs`（Stock-Time-Stock blocking，如 AVX2 下 `blocking_len = 8`）或 `TS` 布局，使连续 8 只标的在同一时刻进入同一条向量指令；并支持 Batch（历史回测）与 Stream（实盘逐 Bar 增量状态更新）双模式。\n\n### 典型 Alpha158 核心特征公式族\n| 特征子族 | 代表公式 | 经济学含义 |\n|---|---|---|\n| **K 线几何** | `KMID = (close - open) / open`，`KLEN = (high - low) / open` | 日内多空实体推进与振幅 |\n| **价格位置** | `RSV_d = (close - min(low, d)) / (max(high, d) - min(low, d) + eps)` | 类似随机指标 KDJ 的区间分位 |\n| **线性回归斜率** | `BETA_d = slope(close, d) / close`，`RSQR_d = R^2(close, d)` | 趋势斜率与线性拟合优度（信噪比） |\n| **量价相关** | `CORR_d = corr(close/ref(close,1), log(volume+1), d)` | 量价协同性或背离强度 |\n\n---\n\n## 3. 实战用法与参数边界\n\n- **树模型特征裁剪**：Alpha158 中 `5/10/20/30/60` 五个窗口存在高度共线性，直接全量喂给线性模型会发散；树模型虽能容忍共线性，但实盘迁移时建议做特征重要性聚类与单调性筛选。\n- **低频迁移加密/期货**：在 1h/4h 加密 K 线上使用 Alpha158 时，原 `5/10/20/30/60` 天窗口需按持仓周期重新映射（如 `6/12/24/72/168` 小时），且必须处理无涨跌停但存在极端插针导致的 `HIGH/LOW` 比率畸变。\n- **Batch 与 Stream 一致性验证**：使用 KunQuant 等流式引擎上线前，需对同一段历史窗口分别运行 Batch 与逐 Bar Stream 模式，验证末端特征值误差 `< 1e-5`。\n\n---\n\n## 4. 失效方式与反面证据\n\n- **Alpha360 的过拟合风险**：360 维原始滞后序列自由度极高，在样本量有限（如仅 2–3 年日线）时极易记忆特定牛熊阶段的绝对形态，样本外往往不如精简后的 Alpha158 + GBDT 稳健。\n- **单精度浮点累积误差**：KunQuant 在 GPU/AVX2 单精度（`float32`）下跑 `stddev` 或长窗口累加时，若原始价格量级极大（如 BTC 100,000 级别），`E[X^2] - (E[X])^2` 公式会发生严重灾难性抵消，必须先对价格做对数或减去基准再算方差。\n\n---\n\n## 关联卡片\n\n- [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [Qlib 方法论"
+      "body_excerpt": "# Qlib Alpha158/360 与 KunQuant 表达式因子体系\n\n> **核心判断**：Alpha158 解决了“给 GBDT 喂什么无量纲标准化量价特征”的问题，而 KunQuant 解决了“表达式因子在生产与高频回测中 Pandas 计算过慢”的工程瓶颈。\n\n---\n\n## 1. Alpha158 与 Alpha360 的结构差异\n\n| 特征集 | 维度规模 | 核心构成 | 适配模型 |\n|---|---|---|---|\n| **Alpha158** | 158 维 | K 线形态（`KMID`, `KLEN`, `KUP`, `KLOW`, `KSFT`）+ 5/10/20/30/60 日滚动算子（`ROC`, `MA`, `STD`, `BETA`, `RSQR`, `RESI`, `MAX`, `MIN`, `QTLU`, `QTLD`, `RANK`, `RSV`, `IMAX`, `IMIN`, `IMXD`, `CORR`, `CORD`, `CNTP`, `CNTN`, `CNTD`, `SUMP`, `SUMN`, `SUMD`, `VMA`, `VSTD`, `WVMA`, `VSUMP`） | LightGBM / XGBoost / CatBoost 等表格模型 |\n| **Alpha360** | 360 维 | 过去 60 天每天的 `OPEN`, `HIGH`, `LOW`, `CLOSE`, `VWAP`, `VOLUME` 直接按当日收盘价/成交量归一化展平 | GRU / LSTM / Transformer 等序列模型 |\n\nAlpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以当期 `close`（如 `(close - open) / open`），成交量特征全部除以 `mean(volume, d)`，使不同股价与市值标的具备可比性。\n\n---\n\n## 2. 表达式引擎的优化原理（KunQuant 范式）\n\n传统 Pandas 逐条计算表达式会产生大量临时数组并反复触发内存分配。`KunQuant` 通过三层编译优化将 Alpha101/Alpha158 提速 **100x–170x+**：\n\n1. **公共子表达式消除（CSE）**：`avg(x, d)` 与 `stddev(x, d)` 共用 `sum(x, d)` 结果，只计算一次滚动和。\n2. **算子融合（Operator Fusion）**：把 `(a + b) / 2` 编译进同一个 C++ 循环寄存器操作，消除中间缓冲区读写。\n3. **内存布局与 SIMD 对齐**：采用 `STs`（Stock-Time-Stock blocking，如 AVX2 下 `blocking_len = 8`）或 `TS` 布局，使连续 8 只标的在同一时刻进入同一条向量指令；并支持 Batch（历史回测）与 Stream（实盘逐 Bar 增量状态更新）双模式。\n\n### 典型 Alpha158 核心特征公式族\n| 特征子族 | 代表公式 | 经济学含义 |\n|---|---|---|\n| **K 线几何** | `KMID = (close - open) / open`，`KLEN = (high - low) / open` | 日内多空实体推进与振幅 |\n| **价格位置** | `RSV_d = (close - min(low, d)) / (max(high, d) - min(low, d) + eps)` | 类似随机指标 KDJ 的区间分位 |\n| **线性回归斜率** | `BETA_d = slope(close, d) / close`，`RSQR_d = R^2(close, d)` | 趋势斜率与线性拟合优度（信噪比） |\n| **量价相关** | `CORR_d = corr(close/ref(close,1), log(volume+1), d)` | 量价协同性或背离强度 |\n\n---\n\n## 3. 实战用法与参数边界\n\n- **树模型特征裁剪**：Alpha158 中 `5/10/20/30/60` 五个窗口存在高度共线性，直接全量喂给线性模型会发散；树模型虽能容忍共线性，但实盘迁移时建议做特征重要性聚类与单调性筛选。\n- **低频迁移加密/期货**：在 1h/4h 加密 K 线上使用 Alpha158 时，原 `5/10/20/30/60` 天窗口需按持仓周期重新映射（如 `6/12/24/72/168` 小时），且必须处理无涨跌停但存在极端插针导致的 `HIGH/LOW` 比率畸变。\n- **Batch 与 Stream 一致性验证**：使用 KunQuant 等流式引擎上线前，需对同一段历史窗口分别运行 Batch 与逐 Bar Stream 模式，验证末端特征值误差 `< 1e-5`。源码层面的三个约束：`cpp/Kun/Rank.hpp::RankStocks` 跳过 NaN 后 `std::sort` + `equal_range` 取平均秩，与 pandas `rank(method='average')` 一致，但 extern 模板只实例化 `Float`，**仅支持 `float32`**；`cpp/Kun/Ops/Quantile.hpp::SkipListStateImpl::step` 用跳表维护 `TsRank` 窗口有序集，淘汰 / 插入均判 `isnan`，带 `Serializer` 可序列化供 Stream 续算；`cpp/Kun/StreamBuffer.hpp` 按 SIMD lane 组组织环形缓冲并 `assert(stock_count % 4 == 0)`，Stream 模式需用 `roundUp(stock_count, simd_len)` 把标的数补齐到 SIMD 长度，否则直接断言失败"
     },
     {
       "id": "ind-atr-and-volatility-estimators",
@@ -6694,6 +6695,46 @@
         "关联卡片"
       ],
       "body_excerpt": "# John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA\n\n> **核心判断**：传统 SMA/EMA 在“平滑度”与“滞后性”上的权衡效率远低于数字信号处理（DSP）滤波器；Ehlers 系列的真正量化价值在于**替换高滞后低通平滑器与剥离趋势/周期分量**，而非幻想用希尔伯特变换精准预测固定周期顶底。\n\n---\n\n## 1. 核心滤波器家族与数学定义\n\n金融 K 线采样间隔固定为 1 Bar，奈奎斯特（Nyquist）截止周期为 2 Bars；Ehlers 将经典 IIR（无限脉冲响应）滤波器离散化，用极少递归阶数大幅压低高频噪声：\n\n| 滤波器 | 核心结构 | 物理作用 | 典型参数 |\n|---|---|---|---|\n| **SuperSmoother（二阶巴特沃斯低通）** | $S_t = c_1 \\frac{P_t + P_{t-1}}{2} + c_2 S_{t-1} + c_3 S_{t-2}$ | 在同等滞后下，高频衰减远陡峭于 EMA/SMA，且消除采样混叠噪声 | 截止周期 $N \\in [8, 20]$ |\n| **Roofing Filter（屋顶滤波器）** | 先过二阶高通滤波器（去长周期趋势漂移），再过 SuperSmoother（去短周期毛刺） | 形成带通窗口 $[N_{\\text{low}}, N_{\\text{high}}]$，为震荡指标（RSI/Stoch）提供去趋势平稳输入 | 低截 `10`、高截 `48` |\n| **MAMA / FAMA** | 经希尔伯特变换估算瞬时相位变化率 $\\Delta\\phi_t$，动态调整 $\\alpha_t = \\text{clip}(\\text{FastLimit} / \\Delta\\phi_t, \\text{SlowLimit}, \\text{FastLimit})$ | 趋势加速时快跟、震荡盘整时急刹车，形成极简双线自适应交叉 | `Fast=0.5`, `Slow=0.05` |\n| **Decycler / Instantaneous Trendline** | 价格减去高通分量：$D_t = P_t - \\text{HP}_t$ | 保留低频趋势主干，相位滞后远低于同周期传统均线 | 截止周期 `40–125` |\n\n### SuperSmoother 严格因果实现（零未来函数）\n\n```python\nimport math\nimport numpy as np\n\ndef ehlers_supersmoother(price: np.ndarray, period: int = 10) -> np.ndarray:\n    \"\"\"二阶巴特沃斯 SuperSmoother 低通滤波器（严格因果递归）。\"\"\"\n    a1 = math.exp(-math.sqrt(2.0) * math.pi / period)\n    b1 = 2.0 * a1 * math.cos(math.sqrt(2.0) * math.pi / period)\n    c2 = b1\n    c3 = -(a1 * a1)\n    c1 = 1.0 - c2 - c3\n    out = np.copy(price).astype(float)\n    for t in range(2, len(price)):\n        out[t] = c1 * 0.5 * (price[t] + price[t - 1]) + c2 * out[t - 1] + c3 * out[t - 2]\n    return out\n```\n\n---\n\n## 2. 实战用法与正确定位\n\n1. **作为基础特征预处理层（最稳健用法）**：在构建动量、均值回归或跨资产趋势核时，用 `SuperSmoother(10–20)` 替代普通 EMA 对价格或收益率平滑，可在同等信号频率下降低噪声误触发。\n2. **Roofing Filter 改造震荡器**：先对价格施加 Roofing Filter 剥离单边漂移，再输入随机指标或 RSI，能显著缓解强单边趋势中传统震荡器长期钝化贴边的问题。\n3. **趋势与周期体制（Regime）分离**：利用高通/带通能量占比区分当前处于“强趋势漂移”还是“窄幅周期震荡”，作为子策略仓位开关而非单点择时箭头。\n4. **严格因果边界**：所有实盘可用的 DSP 滤波器**必须为单侧因果 IIR/FIR**（仅依赖 $t, t-1, \\dots$）；绝不可使用 `scipy.signal.filtfilt`（双向零相位滤波）回测，否则等价于全段未来函数。\n\n---\n\n## 3. 失效方式与反面证据\n\n1. **金融市场不存在稳定的主导正弦周期**：通信工程假设信号围绕稳定载波频率振荡，而金融价格更接近带跳跃的非平稳扩散过程；实证中依赖希尔伯特变换（Hilbert Transform）或自相关周期图（Autocorrelation Periodogram）实时估测“当前主导周期”往往高度不稳定，导致 MAMA/FAMA 在急转 V 型反转中出现滞后甩尾。\n2. **极点振铃效应（Ringing / Overshoot）**：高阶或低阻尼 IIR 滤波器遇到突发财报跳空、插针瀑布等阶跃/脉冲冲击时，会产生持续多根 K 线的伪振荡“余波”，在急跌后制造虚假抄底信号。\n3. **递归预热期漂移**：二阶高通与 SuperSmoother 属于强递归 IIR 滤波器，若实盘流式拉取的预热长度不足（尤其 `HighPass(48+)`），初值误差衰减缓慢，需保证至少 `5 × 最大截止周期` 的稳定预热窗口。\n4. **参数过拟合幻觉**：在单品种上精细扫描带通区间 $[N_{\\text{low}}, N_{\\text{high}}]$ 极易拟合历史特定波段长"
+    },
+    {
+      "id": "ind-formulaic-alpha-mining-gp-rl-pitfalls",
+      "title": "公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱",
+      "domain": "09-indicators-factors",
+      "subdomain": "alpha-factors",
+      "kind": "pitfall",
+      "markets": [
+        "equities",
+        "crypto-perp",
+        "futures"
+      ],
+      "tags": [
+        "alpha-mining",
+        "genetic-programming",
+        "reinforcement-learning",
+        "alphagen",
+        "gplearn",
+        "reward-design",
+        "multiple-testing",
+        "turnover"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。",
+      "path": "kb/09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md",
+      "lines": 142,
+      "headings": [
+        "1. 三种自动挖掘范式与各自的首要失真",
+        "2. 搜索空间审计：缺失的算子会变成隐藏暴露",
+        "已启用算子的语义偏差",
+        "3. 奖励函数审计：只有 IC 的奖励必然挖出高换手",
+        "回测口径与奖励脱节",
+        "4. 多重检验：万级公式树必须计入 DSR / PBO",
+        "把换手直接写进奖励",
+        "5. 上线前检查清单",
+        "6. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱\n\n> **核心判断**：公式化因子挖掘器不是“发现 Alpha”的机器，而是**最大化你写下的奖励函数的搜索器**——奖励里没有换手项就挖出高换手，搜索空间里没有截面 rank 与行业中性化就挖出隐蔽的行业 / 规模暴露，评估计数不进门禁就挖出多重检验的噪声冠军。动手调超参之前，先审计搜索空间与奖励。\n\n---\n\n## 1. 三种自动挖掘范式与各自的首要失真\n\n| 范式 | 代表实现 | 搜索机制 | 首要失真来源 |\n| :--- | :--- | :--- | :--- |\n| **遗传规划（GP）** | `trevorstephens/gplearn`（★1,902，通用符号回归） | 对表达式树做选择、子树交叉与变异，按训练集适应度择优 | 评估树数 = 种群 × 代数，全部计入试验池；适应度只在训练窗计算；树膨胀（Bloat）偏爱复杂而脆弱的公式 |\n| **RL 协同挖掘** | `ICT-FinD-Lab/alphagen`（★1,313，**未声明许可证**，只可读码参考、不可再分发） | 策略网络逐 token 生成公式，环境以“加入因子池后的集成 IC”作奖励 | 奖励只看训练窗 IC、无换手项；搜索空间缺截面算子；被淘汰与持平同奖励 |\n| **LLM 表达式闭环** | RD-Agent 类研究 Agent，见[RD-Agent 卡](../06-research-systems/rd-agent-and-research-automation.md) | LLM 提假设 → 写表达式 → 回测反馈 → 迭代 | 反馈指标诱导作弊（钻回测口径漏洞）、试验计数无人登记 |\n\n三者的共同点：**挖掘器负责搜索，验证必须由独立门禁完成**。gplearn 是面向表格特征的通用符号回归工具，没有时序 / 截面算子与成本模型，只能作为 GP 挖掘的方法学起点；本卡所有代码级结论均来自对 alphagen master 分支的读码审计（该分支已含 `dso/`、`alphagen_llm/`，超出论文版范围，本卡未审）。\n\n## 2. 搜索空间审计：缺失的算子会变成隐藏暴露\n\n`alphagen/config.py::OPERATORS` 实际激活的算子集为 `Abs, Log, Add, Sub, Mul, Div, Greater, Less, Ref, Mean, Sum, Std, Var, Max, Min, Med, Mad, Delta, WMA, EMA, Cov, Corr`；`Sign / Pow / Skew / Kurt / Rank(ts_rank)` 被注释掉，`CSRank` 不在列；`DELTA_TIMES = [1, 5, 10, 20, 40]`，`MAX_EXPR_LENGTH = 15`。`alphagen_qlib/stock_data.py::FeatureType` 只有 `OPEN / CLOSE / HIGH / LOW / VOLUME / VWAP` 六个特征，没有行业或市值字段。\n\n| 缺失项 | 在 Alpha101 语法中的角色 | 对挖出因子的隐性后果 |\n| :--- | :--- | :--- |\n| 截面 `CSRank` | `rank(x)` 出现在绝大多数公式，剥离量纲并压缩极端值 | 价格水平、成交额等原始量纲直接进入线性池，IC 被高价股 / 大盘股主导 |\n| 时序 `ts_rank` | 时序分位，取值 $[0, 1]$ | 只剩 `Delta / Ref` 差分，表达式对绝对价位敏感 |\n| `IndNeutralize` | 行业内去均值 | 挖出的“Alpha”可能是行业动量或小盘暴露（见 [Barra 卡](barra-style-factors.md)） |\n| `DecayLinear` | 线性衰减平滑，是论文控制换手的主要手段 | 只剩 `WMA / EMA`，且 `WMA` 语义有偏（见下） |\n| 行业 / 市值数据 | 中性化与风格归因的输入 | 既无法在表达式中、也无法在奖励中做中性化 |\n\n### 已启用算子的语义偏差\n\n- **`CSRank._apply` 是序数秩**：`argsort().argsort() / n`（`n` 为非 NaN 样本数）后再置回 NaN——并列值按股票索引顺序打破，而不是 pandas 的 `average` 并列秩，对 `Greater / Less` 这类低基数输出会产生系统性排序偏置。\n- **`WMA._apply` 把最旧一期权重置零**：`weights = arange(n) / sum`，等价于 `decay_linear(x, n - 1)`，与论文 $d, d-1, \\ldots, 1$ 的全非零权重不同。\n- **`EMA._apply` 是截断归一化 EMA**：`alpha = 1 - 2 / (1 + n)`，再做 `alpha^k` 归一化，不是 Wilder 递归口径，窗口之外的历史被硬截断。\n- **`Mean / Std / Var._apply` 非 NaN-aware**：裸 `mean / std / var(dim = -1)`，窗内任一 NaN 即输出 NaN。A 股停牌与新股上市初期高发，大量样本被静默变成零奖励。\n- **`Corr._apply` 用绝对阈值**：`stdmul[(nlvar < 1e-6) | (nrvar < 1e-6)] = 1`——阈值量纲依赖，价格量级大时近常数窗口不被识别。\n- **被禁用的 `Rank._apply`（时序 rank）分母含 NaN**：`(right + left + (right > left)) / (2n)`，`n` 取窗口长，窗内 NaN 不剔除，秩被系统性压"
     },
     {
       "id": "ind-heikin-ashi-and-renko-bars",
@@ -7113,7 +7154,7 @@
     },
     {
       "id": "ind-worldquant-101-alphas",
-      "title": "WorldQuant 101 公式化 Alpha 体系与衰减规律",
+      "title": "WorldQuant Alpha101 公式化因子体系、算子排雷与衰减规律",
       "domain": "09-indicators-factors",
       "subdomain": "alpha-factors",
       "kind": "indicator",
@@ -7128,21 +7169,25 @@
         "cross-sectional",
         "operators",
         "turnover",
-        "decay"
+        "decay",
+        "operator-audit",
+        "cross-market"
       ],
       "evidence": "peer-reviewed",
       "updated": "2026-12-10",
-      "summary": "Kakushadze 公开的 101 个实盘公式化短周期 Alpha 集合，以量价截面排序与时序算子组合为核心，但高换手特性使其极度依赖低摩擦执行且已大幅拥挤衰减。",
+      "summary": "WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。",
       "path": "kb/09-indicators-factors/worldquant-101-alphas.md",
-      "lines": 80,
+      "lines": 132,
       "headings": [
         "1. 算子体系与核心结构族",
         "2. 工程落地与两阶段计算范式",
+        "开源 Alpha101 算子语义审计表",
         "3. 实战用法与参数边界",
+        "跨市场边界：A 股与 24/7 加密",
         "4. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# WorldQuant 101 公式化 Alpha 体系与衰减规律\n\n> **核心判断**：Alpha101 的真正价值不在直接照搬其中某个公式去实盘，而在于它示范了“基础量价原语 + 时序/截面算子 + 行业中性化”的标准化因子语法与低相关性组合工程。\n\n---\n\n## 1. 算子体系与核心结构族\n\nAlpha101 基于 5 类基础量价输入（`open`, `high`, `low`, `close`, `volume`, `vwap`, `returns`, `adv{d}`）与两类算子正交组合而成：\n\n| 算子类别 | 代表算子 | 数学/工程语义 |\n|---|---|---|\n| **时序算子 (`ts_`)** | `ts_rank(x, d)`, `ts_argmax(x, d)`, `delta(x, d)`, `decay_linear(x, d)` | 刻画单标的在过去 $d$ 日窗口内的相对位置、极值时间差与线性衰减动量 |\n| **截面算子** | `rank(x)`, `scale(x)`, `indneutralize(x, g)` | 剥离量纲并压缩极端值；`indneutralize` 对行业组 $g$ 做去均值 |\n| **量价耦合** | `correlation(x, y, d)`, `covariance(x, y, d)` | 捕捉量价背离或共振（如 Alpha#6：`(-1 * correlation(open, volume, 10))`） |\n\n从经济学直觉看，101 个因子中超过 70% 属于**短周期均值回归**（如 `close - vwap` 偏离修复）与**量价背离反转**（如高换手放量滞涨做空），平均持仓期仅 **0.6–6.4 天**。\n\n---\n\n## 2. 工程落地与两阶段计算范式\n\n参考 `STHSF/alpha101` 与 `Menooker/KunQuant` 的生产实践，直接按单只标的双重循环计算会导致内存带宽瓶颈，标准工程做法分为两步：\n\n1. **时序中间变量层**：按标的分组预先计算 `returns`、`vwap`、`adv20` 及各 `ts_*` 窗口统计量，利用算子融合（Operator Fusion）消除 `sum`/`avg`/`stddev` 的重复扫描。\n2. **截面合成层**：在指定可交易股票池（排除停牌、ST 与涨跌停不可成交样本）上统一执行 `rank()` 与 `indneutralize()`，避免把流动性枯竭标的的极端排序污染组合权重。\n\n```python\n# 典型 Alpha101 风格短周期反转公式结构（以 Alpha#6 / Alpha#12 为例）\n# Alpha#6: 量价开盘负相关（量升价跌或放量滞涨反转）\nalpha_6 = -1.0 * ts_corr(open_px, volume, window=10)\n\n# Alpha#12: 放量下跌做多、缩量下跌做空\nalpha_12 = np.sign(delta(volume, 1)) * (-1.0 * delta(close_px, 1))\n\n# 工程合成前必须做截面去极值（Winsorize）与行业中性化\nalpha_clean = indneutralize(winsorize(rank(alpha_6) - 0.5, 0.025), sector)\n```\n\n---\n\n## 3. 实战用法与参数边界\n\n- **多因子去相关**：论文统计 101 个因子的平均两两相关性低于 `0.16`，单因子 Sharpe 普遍不高，必须通过等权、IC 加权或正交化合成为综合 Alpha。\n- **跨市场迁移边界**：美股/A 股日频中性设计依赖大截面（数百至数千只股票）；迁移至加密永续合约（截面常不足 100 个高流动性标的）时，`rank()` 离散度下降且行业中性（`indneutralize`）需替换为板块或市值分组中性。\n- **换手惩罚与缓冲带**：直接按每日全截面排序调仓换手过高，实盘常加入目标权重缓冲带（如仅当新旧目标仓位偏离超过 `15%` 时调仓）或对因子做指数平滑（`decay_linear`）。\n\n---\n\n## 4. 失效方式与反面证据\n\n- **高换手摩擦击穿**：Alpha101 原生换手率极高（日均单边换手常达 40%–100%+），在普通 Taker 费率或高冲击成本下，交易费用可直接吞噬全部毛收益。\n- **公开拥挤衰减**：自 2016 年论文公开以来，原始公式（如 Alpha#1、Alpha#6、Alpha#12）在主流股票池的样本外 IC 已显著衰减甚至转负，仅作为表达式挖掘的基准对照（Baseline）与算子模板。\n- **VWAP 不可交易幻觉**：部分公式直接用当期 `vwap` 与 `close` 差值做信号并在同根 K 线收盘成交，若未区分执行窗口与信号窗口，会引入隐性前视偏差。\n\n---\n\n## 关联卡片\n\n- [Qlib Alpha158/360 与 KunQuant 表达式因子体系](alpha158-and-expression-engines.md)\n- [Barra/Toraniko 多因子风险模型](barra-style-factors.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)"
+      "body_excerpt": "# WorldQuant Alpha101 公式化因子体系、算子排雷与衰减规律\n\n> **核心判断**：Alpha101 的真正价值不在直接照搬其中某个公式去实盘，而在于它示范了“基础量价原语 + 时序/截面算子 + 行业中性化”的标准化因子语法与低相关性组合工程。\n\n---\n\n## 1. 算子体系与核心结构族\n\nAlpha101 基于 5 类基础量价输入（`open`, `high`, `low`, `close`, `volume`, `vwap`, `returns`, `adv{d}`）与两类算子正交组合而成：\n\n| 算子类别 | 代表算子 | 数学/工程语义 |\n|---|---|---|\n| **时序算子 (`ts_`)** | `ts_rank(x, d)`, `ts_argmax(x, d)`, `delta(x, d)`, `decay_linear(x, d)` | 刻画单标的在过去 $d$ 日窗口内的相对位置、极值时间差与线性衰减动量 |\n| **截面算子** | `rank(x)`, `scale(x)`, `indneutralize(x, g)` | 剥离量纲并压缩极端值；`indneutralize` 对行业组 $g$ 做去均值 |\n| **量价耦合** | `correlation(x, y, d)`, `covariance(x, y, d)` | 捕捉量价背离或共振（如 Alpha#6：`(-1 * correlation(open, volume, 10))`） |\n\n从经济学直觉看，101 个因子中超过 70% 属于**短周期均值回归**（如 `close - vwap` 偏离修复）与**量价背离反转**（如高换手放量滞涨做空），平均持仓期仅 **0.6–6.4 天**。\n\n---\n\n## 2. 工程落地与两阶段计算范式\n\n参考 `STHSF/alpha101` 与 `Menooker/KunQuant` 的生产实践，直接按单只标的双重循环计算会导致内存带宽瓶颈，标准工程做法分为两步：\n\n1. **时序中间变量层**：按标的分组预先计算 `returns`、`vwap`、`adv20` 及各 `ts_*` 窗口统计量，利用算子融合（Operator Fusion）消除 `sum`/`avg`/`stddev` 的重复扫描。\n2. **截面合成层**：在指定可交易股票池（排除停牌、ST 与涨跌停不可成交样本）上统一执行 `rank()` 与 `indneutralize()`，避免把流动性枯竭标的的极端排序污染组合权重。\n\n```python\n# 典型 Alpha101 风格短周期反转公式结构（以 Alpha#6 / Alpha#12 为例）\n# Alpha#6: 量价开盘负相关（量升价跌或放量滞涨反转）\nalpha_6 = -1.0 * ts_corr(open_px, volume, window=10)\n\n# Alpha#12: 放量下跌做多、缩量下跌做空\nalpha_12 = np.sign(delta(volume, 1)) * (-1.0 * delta(close_px, 1))\n\n# 工程合成前必须做截面去极值（Winsorize）与行业中性化\nalpha_clean = indneutralize(winsorize(rank(alpha_6) - 0.5, 0.025), sector)\n```\n\n### 开源 Alpha101 算子语义审计表\n\n最高星的两份 Python 复现在算子语义上都偏离论文，且偏差方向一致：截面算子被实现成时序算子、归一化用全样本求和。复现或二开前必须逐项对照，否则“论文复现 IC 对不上”时根本分不清是因子衰减还是算子写错：\n\n| 算子 | 论文语义 | `yli188/WorldQuant_alpha101_code`（★887） | `STHSF/alpha101`（★190，MIT） | 修复准则 |\n| :--- | :--- | :--- | :--- | :--- |\n| `rank(x)` | 当日**截面**百分位秩，取值 $[0, 1]$ | `Alphas` 由单只股票 Series 构造，`df.rank(pct=True)` 沿时间轴计算——退化为**时序百分位秩**，注释掉的 `axis=1` 才是面板版 | `df.rank(axis=1, pct=True)`，截面正确 | 永远按日期分组或 `axis=1`，用当日股票数校验分母 |\n| `scale(x)` | 截面按绝对值之和归一，使每日 $\\sum_i \\lvert x_i \\rvert = 1$ | `df / np.abs(df).sum()` 对单只股票**全样本**求和——未来数据进入历史归一化，量级随样本长度漂移 | `df.mul(k).div(np.abs(df).sum())`，`sum()` 默认 `axis=0`，按时间轴对每只股票求和——同样是时间轴泄露 | `axis=1` 逐日归一；对拍每日 $\\sum_i \\lvert x_i \\rvert$ |\n| `decay_linear(x, d)` | 线性加权 $d, d-1, \\ldots, 1$，前 $d-1$ 期应为 NaN | 先 `ffill` 再 `bfill` 再补 0；`na_lwma[:period] = 原值`；`inplace=True`——**以未来值填早期 NaN**，预热段未置 NaN，且污染入参 | 同类 `bfill` 缺陷 | 不做 `bfill`，预热段置 NaN，复制后计算 |\n| `ts_rank(x, d)` | 时序分位，取值 $[0, 1]$ | `rankdata(na)[-1]` 返回原始秩 $\\in [1, d]$，未除以窗口 | `rankdata(na)[-1]`，同样返回 $[1, d]$ | 除以 $d"
     }
   ]
 }

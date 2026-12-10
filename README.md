@@ -1,7 +1,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
 **不卖课，不吹圣杯，先写清楚怎么会亏钱。**  
-收录 **205 篇**经过去水提纯的量化实战知识卡，覆盖数理基础、指标因子、多资产策略、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+收录 **206 篇**经过去水提纯的量化实战知识卡，覆盖数理基础、指标因子、多资产策略、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -78,7 +78,7 @@ python3 scripts/kb.py lint --strict
 
 ---
 
-## 九大知识主题（205 篇）
+## 九大知识主题（206 篇）
 
 > 想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
@@ -92,7 +92,7 @@ python3 scripts/kb.py lint --strict
 | **量化系统与架构** | GitHub 开源全景、国内期货 CTA（`vnpy_ctastrategy`）、Passivbot/Nautilus/HftBacktest/LEAN 架构审计、DeepLOB/TLOB 与一人对冲基金架构 | 23 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
 | **真实暴雷与实证复盘** | Knight Capital、LTCM、Volmageddon XIV、2010 闪崩、加密 3·12/FTX、2024 日元套息与公开实盘尸检 | 16 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |
 | **AI 辅助研究工作流** | 7 步量化研究流水线、独立挑刺审查清单、实盘安全护栏、数据质量 SOP 与变更控制规范 | 10 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/08-agent-workflows/) |
-| **技术指标与因子库** | WQ101/Alpha158、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、足迹图与网红指标排雷 | 22 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
+| **技术指标与因子库** | WQ101/Alpha158、公式化因子自动挖掘（GP/RL/LLM）、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、足迹图与网红指标排雷 | 23 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
 
 ---
 
