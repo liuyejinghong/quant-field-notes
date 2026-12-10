@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 220,
+  "card_count": 224,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -10,7 +10,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 77
+      "count": 78
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -20,7 +20,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 19
+      "count": 22
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -3024,6 +3024,41 @@
       "body_excerpt": "# 波动率管理组合（Volatility Targeting / Managed Portfolios）\n\n> **核心判断**：波动率目标化（Volatility Targeting）是现代多资产 CTA、风险平价与因子组合的底层风险引擎——它通过在高波恐慌期机械降仓、在低波平稳期适度加仓，大幅压平组合净值波动并截断持续性熊市左尾；但学术界（Cederburg et al., 2020）已证实，**原始论文的高额 Alpha 高度依赖无限制杠杆与忽略真实融资成本**，施加 $1.5\\times$ 杠杆上限与交易摩擦后，它对美股大盘的核心价值在于**改善尾部风险与净值平滑度**，而非凭空变出暴利。\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟢 入门 | 每日监测、带缓冲调仓（或周度/月度调仓） | 股票指数、债券、外汇、商品、加密及各类因子组合 |\n\n## 核心机制与经济逻辑\n\n传统金融模型假设预期风险溢价与方差成正比（$\\mathbb{E}[r_t] / \\sigma_t^2 = \\text{const}$），这意味着高波动时期应获得成倍增加的预期收益。但 Moreira & Muir (2017) 与 Harvey et al. (2018) 在近百年股票、信用债与因子数据中发现了截然相反的实证规律：\n\n- **波动率高度可预测（Volatility Clustering）**：受 GARCH 聚集效应影响，过去 10–20 个交易日的已实现波动率能非常准确地预测下周至下月的波动率（自相关系数常 $> 0.7$）。\n- **风险收益权衡在短期内解体**：在危机恐慌期，市场波动率飙升 $2\\times\\text{–}4\\times$，但未来一个月的预期回报并未同比例上升，反而常因去杠杆抛压而为负或接近零——换言之，**高波动期是单位风险回报（夏普比率）最差的时期**。\n- **杠杆效应与负收益-波动相关性**：在股票、高收益债等风险资产中，大跌直接推升波动率（Leverage Effect），因此按波动率倒数减仓天然起到了“右侧危机减震器”的作用；但在国债、黄金等避险资产上，波动率飙升常伴随避险大涨，波动率目标化反而可能提前砍掉上涨仓位。\n\n## 精确信号公式与数学定义\n\n1. **Moreira-Muir 方差倒数缩放 vs 实务波动率倒数缩放**：\n   - Moreira & Muir (2017) 原始论文按**方差倒数**缩放（等价于固定期望收益假设下的均值-方差最优权重）：$w_t^{\\text{MM}} = \\frac{c}{\\hat{\\sigma}_{t-1}^2}$。该形式在低波期杠杆波动过于剧烈。\n   - 机构实盘（Harvey et al., 2018）普遍采用**恒定目标波动率缩放**（按标准差倒数缩放），使组合事前年化波动率锚定在常数 $\\sigma_{\\text{target}}$（例如 $10\\%$）：\n\n$$w_t = \\min\\!\\left(\\frac{\\sigma_{\\text{target}}}{\\hat{\\sigma}_{t-1}},\\ w_{\\max}\\right)$$\n\n2. **快慢融合波动率估计量（防止单一窗口滞后或过敏）**：单一 20 日窗口在刚经历暴跌后退仓偏慢，而单一 5 日窗口换手过高；实务常取短窗与长窗指数加权波动率（EWMA）的较大值或加权平均，并至少滞后 1 个交易日以防前视偏差：\n\n$$\\hat{\\sigma}_{t-1}^2 = \\max\\!\\left(\\hat{\\sigma}_{\\text{fast},t-1}^2,\\ \\hat{\\sigma}_{\\text{slow},t-1}^2\\right), \\quad \\text{其中 } \\hat{\\sigma}_{\\text{ewma},t}^2 = \\lambda \\hat{\\sigma}_{\\text{ewma},t-1}^2 + (1 - \\lambda) r_t^2$$\n\n常用衰减系数对应半衰期约 10–15 日（快窗）与 40–60 日（慢窗），确保波动飙升时**快速减仓**、波动回落时**审慎加仓**。\n\n3. **实际杠杆收益核算（必须计入现金收益与杠杆融资利差）**：设无风险利率 $r_{f,t}$，杠杆融资加点 $s_{\\text{borrow}}$（如 $50\\text{–}150\\text{ bps}$）：\n\n$$r_{p,t} = w_{t-1} r_t + \\max(1 - w_{t-1}, 0)\\, r_{f,t} - \\max(w_{t-1} - 1, 0)\\,(r_{f,t} + s_{\\text{borrow}}) - c_{\\text{tc}} |w_{t-1} - w_{t-2}|$$\n\n## 组合构建、权重与执行规则\n\n| 配置参数 | 股票/多资产机构基准 | 关键调优逻辑 |\n|---|---|---|\n| 目标年化波动率 $\\sigma_{\\text{target}}$ | 股票 $10\\%\\text{–}15\\%$；加密 $25\\%\\text{–}40\\%$ | 与底层资产长期中位数波动率对齐，避免长期卡死在杠杆上限 |\n| 杠杆硬上限 $w_{\\max}$ | $1.5\\times$（仅现货账户为 $1.0\\times$） | 防止极低波平静期（如 2017 年标普年化波动 $7\\%$）过度加杠杆至 $2.5\\times$ 踩雷 |\n| 调仓死区缓冲（No-Trade Band） | 当 $\\lvert w_t^{\\text{raw}} - w_{t-1}\\rvert < 0.10 \\cdot w_{t-1}$（或绝对值 $< 5\\%$）时不调仓 | 在几乎不损失夏普的前提下削减 $50\\%\\text{–}70\\%$ 无效日度换手 |\n| 执行工具 | 股指期货（ES/NQ/MES）或低费率 ETF | 期货"
     },
     {
+      "id": "strat-covered-call-csp-wheel-and-collar-mechanics",
+      "title": "备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities",
+        "crypto-spot"
+      ],
+      "tags": [
+        "covered-call",
+        "cash-secured-put",
+        "wheel-strategy",
+        "collar",
+        "pmcc",
+        "0dte",
+        "put-call-parity",
+        "vrp"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "由看涨-看跌平价可知，同到期同行权价的备兑看涨（Covered Call）与现金担保看跌（CSP）风险收益完全等价，车轮策略并非无风险收租机器；AQR 实证将其拆解为权益风险溢价、波动率风险溢价及占总风险约 25% 却几乎零补偿的朴素反转赌注。",
+      "path": "kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md",
+      "lines": 80,
+      "headings": [
+        "1. 平价铁律：为什么 Covered Call $\\equiv$ Cash-Secured Put",
+        "2. AQR *Covered Calls Uncovered*：三因子精确归因",
+        "3. 常见衍生变体的真实边界：Collar、PMCC 与 0DTE",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因\n\n> **核心判断**：90% 刚接触期权的交易者都会被“Covered Call 稳健收租”或“Wheel 车轮策略低买高卖永远赚钱”吸引。但用看涨-看跌平价一拆就原形毕露：**备兑看涨与现金担保看跌在数学上完全等价**，本质都是**保留几乎全部暴跌左尾、却把暴涨右尾廉价卖给市场**；AQR 实证更揭示其隐藏着占总风险约 25% 的无补偿择时噪声。\n\n| 难度 | 持有周期 | 市场 | 真实收益结构 |\n| :--- | :--- | :--- | :--- |\n| 🟢 入门（认知易误入歧途） | 月度 / 周度滚动（或 0DTE 日内） | 美股 ETF / 个股期权、加密 Deribit 期权 | 低波动、高胜率、**强负偏度（慢赚快亏）** |\n\n---\n\n## 1. 平价铁律：为什么 Covered Call $\\equiv$ Cash-Secured Put\n\n对同一标的、同一行权价 $K$ 与同一到期日 $T$ 的欧式期权，由无套利看涨-看跌平价（Put-Call Parity）：\n\n$$C - P = S - K e^{-rT} \\quad \\Longrightarrow \\quad \\underbrace{S - C}_{\\text{Covered Call（现货 + 卖 Call）}} = \\underbrace{K e^{-rT} - P}_{\\text{Cash-Secured Put（国债现金 + 卖 Put）}}$$\n\n- **直接推论**：在相同行权价与到期日下，持有股票并卖出 Call（BuyWrite / BXM），与持有对应面额无风险现金并卖出 Put（PutWrite / PUT），**在任意到期价格下的盈亏曲线完全一致**（仅受美式提前行权、股息与买卖价差微小影响，见 Israelov, 2019）。\n- **“车轮策略（The Wheel）”真相**：所谓“先卖 Put 接盘 → 跌破被指派拿到股票 → 再卖 Call 收租直到涨破被叫走 → 回到第一步”，并不是什么神奇永动机，只是在**同一个短波动率 + 做多权益的复合头寸**里来回切换记账名目——标的进入长期单边熊市时，卖 Put 接满飞刀后，高于成本价的 Call 权利金几乎归零，若强行下移 Call 行权价则会在反弹时永久锁死本金亏损。\n\n---\n\n## 2. AQR *Covered Calls Uncovered*：三因子精确归因\n\nIsraelov & Nielsen (2015, *Financial Analysts Journal*) 拆解了 CBOE S&P 500 BuyWrite（BXM）等备兑指数的真实收益来源，彻底打破“备兑看涨既能增强收益又能保护下行”的营销话术：\n\n| 拆解出的隐含风险敞口 | 经济含义 | 风险占比与补偿效率 |\n| :--- | :--- | :--- |\n| **1. 被动权益风险溢价（Passive Equity ERP）** | 平均约 `0.5`–`0.7` 的长期股票多头 Beta | 正期望收益主力，但**并不提供真正的崩盘保护**（大跌 30% 时权利金只缓冲 2%–3%） |\n| **2. 做空波动率风险溢价（Short VRP）** | 卖期权系统性赚取 $\\text{IV} > \\text{RV}$ 的方差溢价 | 真正的高夏普超额来源（见[波动率风险溢价卡](volatility-risk-premium.md)） |\n| **3. 无补偿的朴素短期反转赌注（Naïve Reversal）** | 固定行权价的 Short Call 在市场大涨时 Delta 变小（被迫减仓错失主升浪）、大跌时 Delta 逼近 1（被迫满仓硬扛下跌） | 占策略总方差的 **约 25%**，却提供**几乎为零甚至为负**的长期期望回报 |\n\n- **机构级改进（Risk-Managed Covered Call）**：通过动态调整股指期货或标的头寸中和因价格变动引起的 Delta 漂移（保持恒定目标权益 Beta），即可剥离这 25% 的无补偿反转噪声，在保留 ERP + VRP 的同时显著提升夏普比率并压降下行波动。\n\n---\n\n## 3. 常见衍生变体的真实边界：Collar、PMCC 与 0DTE\n\n1. **领口保护（Protective Collar = 持现货 + 买 OTM Put + 卖 OTM Call）**：\n   - 本质是用卖掉上行涨幅（Call）的钱去补贴下行保险（Put）。由于美股存在显著的**负偏度（Put IV 远高于同距离 Call IV）**，要做到“零成本领口（Zero-Cost Collar）”，卖出的 Call 往往必须选得比买入的 Put 更贴近平值，等价于用廉价右尾换昂贵左尾保护。\n2. **穷人备兑（PMCC / Poor Man's Covered Call = 买深实值远期 LEAPS Call + 卖近期虚值 Call）**：\n   - 本质是**看涨对角价差（Bull Diagonal Spread）**，用远期深实值 Call（通常要求 $\\Delta \\ge 0.80$、外在价值极低）替代昂贵现货以提高资本效率。\n   - **硬约束**：`远期多头行权价 + 净支付权利金 <= 近期空头行权价`，否则一旦标的暴力跳空飙升穿过空头行权价，组合反而会出现**上涨亏钱**的倒挂惨剧。\n3. **0DTE（零日到期期权）卖方与日内策略**：\n   - 极短剩余时间（数小时）令期权对标的微小波动具有**近乎垂直的极端 Gamma**；虽然名义 Theta 衰减最快，但单次宏观数据发布或尾盘失衡冲击即可令卖方在 5 分钟内亏损数十倍权利金，且盘口买卖价差在最后两小时急剧扩大，散户裸卖 0DTE 极易"
+    },
+    {
       "id": "strat-crypto-inverse-options",
       "title": "币本位反向期权 Inverse Options 的非线性 Delta 与损益结构",
       "domain": "02-strategies",
@@ -3182,7 +3217,7 @@
       "updated": "2026-12-10",
       "summary": "铁鹰价差通过买入外翼封顶裸卖宽跨式的尾部风险，而日历价差则通过近远月错配直接交易波动率期限结构的斜率回归。",
       "path": "kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md",
-      "lines": 74,
+      "lines": 76,
       "headings": [
         "核心公式与直觉",
         "1. 铁鹰价差（Iron Condor）：区间震荡 + 封顶风险",
@@ -4274,7 +4309,7 @@
       "updated": "2026-12-10",
       "summary": "链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。",
       "path": "kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md",
-      "lines": 68,
+      "lines": 69,
       "headings": [
         "1. 提议者-构建者分离（PBS / MEV-Boost）运作链条",
         "2. 两大核心链上 MEV 博弈机制",
@@ -4282,7 +4317,7 @@
         "失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制\n\n> **核心判断**：在以太坊等公链上直接把大额 Swap 发进公共内存池（Public Mempool），等同于在全市场面前明牌喊出你的底价与最大滑点容忍度。理解 **PBS（Proposer-Builder Separation）** 拍块竞争与 **MEV 捕获链条**，是链上量化策略避免沦为三明治猎物的第一课。\n\n---\n\n## 1. 提议者-构建者分离（PBS / MEV-Boost）运作链条\n\n1. **搜索者（Searchers）**：监听内存池与 CEX 实时盘口，寻找套利、清算或三明治机会，将交易打包成原子交易束（Bundles）并附上小费（Tip / Priority Fee）竞价。\n2. **构建者（Builders）**：聚合来自私有订单流、公开内存池与多个 Searchers 的 Bundles，以最大化区块总收益为目标排序打包成完整区块，向验证者出价竞拍。\n3. **提议者（Proposers / Validators）**：通过 Relay（如 Flashbots）盲签接收出价最高的区块头，只负责广播出块并拿走竞拍收益，不再亲自参与复杂的排序套利。\n\n---\n\n## 2. 两大核心链上 MEV 博弈机制\n\n| 机制 | 攻击/套利路径 | 对量化交易者的影响 |\n| :--- | :--- | :--- |\n| **三明治攻击（Sandwich Attack）** | 抢在受害者大额买单前推高池价（Front-Run），等受害者以接近最大滑点成交后，立刻反向卖出平仓（Back-Run） | 若 `slippage_tolerance` 设得过宽（如 1%–3%），交易几乎必定被精确吃满滑点上限 |\n| **DEX-CEX 非原子套利** | CEX 价格率先变动时，套利者竞拍区块**顶部位置（Top-of-Block）** 在 DEX 吃掉过时报价，同时在 CEX 对冲 | 占全链 DEX 交易量的重要部分，也是 AMM LP 承受 LVR 亏损的直接来源；Block Time 越短（如 L2），CEX 领先优势越小 |\n\n---\n\n## 3. 链上订单流保护（Orderflow Protection）实战准则\n\n1. **默认走私有 RPC / 保护性路由**：严禁将大额或低流动性池子的 Swap 发往公共 Mempool；使用私有交易通道（如 Flashbots Protect、MEV Blocker）或基于意图竞价的聚合协议（CoW Swap / 1inch Fusion），将排序权剥离给竞争性的 Solver 拍卖返现。\n2. **极窄滑点 + 拆分路由**：按当前池子深度与预期冲击精确计算 `minAmountOut`，绝不使用前端默认的宽松滑点；极大型调仓应拆分至多条 DEX 路径或直接转回 CEX 限价执行。\n3. **DEX-CEX 套利落地风控**：\n   - 必须把**失败成本（Gas 费或 Revert 损失）** 与 **Builder 竞价抽成（通常高达毛利的 80%–95%）** 计入预期净利；\n   - 防范 **CEX 腿在途对冲滑点**：DEX 上链确认存在区块延迟，一旦发生链上重组（Reorg）或 CEX 瞬间撤单，会暴露出裸露单边仓位。\n4. **交易回执与状态验证**：发送私有 Bundle 后必须显式跟踪目标区块号与状态回执，超时未上链立即撤销并重算报价，绝不让过期价格的签名长期暴露。\n\n---\n\n## 失效方式与常见陷阱\n\n- **把链上交易 Gas 费设得过低导致长期卡池（Stuck Tx）**：在公共池里挂起数分钟的买单相当于给全网公开一张免费看跌/看涨期权——行情对你有利时矿工不打包，行情反转跌破你的保护价时立刻被打包吃满滑点。\n- **迷信“零滑点”却忽视 Solver 的隐藏点差加价**：部分意图拍卖路由虽然防住了三明治，但如果缺乏足够多的做市商（Solvers）充分竞价，报价本身可能已隐含较宽点差。\n- **忽略多链差异（如 Solana 优先费抢跑 vs 以太坊 PBS 拍卖）**：不同公链的排序与费率市场结构完全不同，跨链照搬单一抢跑或防夹参数极易失效。\n- **未模拟 Revert 保护**：直接在合约调用中硬编码交易路径而未设置原子回滚检查，导致套利失败或滑点超限后依然白白烧掉巨额 Gas。\n- **忽略跨区块延迟引起的“过期签名（Stale Quote）”**：在链上预言机更新或波动剧烈时，旧区块报价签名若未设严格 `deadline`，极易在后续区块被恶意打包成交。\n- **盲目信任未审计的私有 RPC 节点**：部分第三方 RPC 存在隐蔽订单流转卖行为，选择私有通道时须确认其无抢跑承诺与返利透明度。\n\n---\n\n## 关联卡片\n\n- [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](uniswap-v3-lvr-and-jit.md)\n- [DeFi 与自动做市商 AMM 基础](uniswap-v3-lvr-and-jit.md)\n- [链上数据与指标分析](onchain-data.md)\n- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)"
+      "body_excerpt": "# 提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制\n\n> **核心判断**：在以太坊等公链上直接把大额 Swap 发进公共内存池（Public Mempool），等同于在全市场面前明牌喊出你的底价与最大滑点容忍度。理解 **PBS（Proposer-Builder Separation）** 拍块竞争与 **MEV 捕获链条**，是链上量化策略避免沦为三明治猎物的第一课。\n\n---\n\n## 1. 提议者-构建者分离（PBS / MEV-Boost）运作链条\n\n1. **搜索者（Searchers）**：监听内存池与 CEX 实时盘口，寻找套利、清算或三明治机会，将交易打包成原子交易束（Bundles）并附上小费（Tip / Priority Fee）竞价。\n2. **构建者（Builders）**：聚合来自私有订单流、公开内存池与多个 Searchers 的 Bundles，以最大化区块总收益为目标排序打包成完整区块，向验证者出价竞拍。\n3. **提议者（Proposers / Validators）**：通过 Relay（如 Flashbots）盲签接收出价最高的区块头，只负责广播出块并拿走竞拍收益，不再亲自参与复杂的排序套利。\n\n---\n\n## 2. 两大核心链上 MEV 博弈机制\n\n| 机制 | 攻击/套利路径 | 对量化交易者的影响 |\n| :--- | :--- | :--- |\n| **三明治攻击（Sandwich Attack）** | 抢在受害者大额买单前推高池价（Front-Run），等受害者以接近最大滑点成交后，立刻反向卖出平仓（Back-Run） | 若 `slippage_tolerance` 设得过宽（如 1%–3%），交易几乎必定被精确吃满滑点上限 |\n| **DEX-CEX 非原子套利** | CEX 价格率先变动时，套利者竞拍区块**顶部位置（Top-of-Block）** 在 DEX 吃掉过时报价，同时在 CEX 对冲 | 占全链 DEX 交易量的重要部分，也是 AMM LP 承受 LVR 亏损的直接来源；Block Time 越短（如 L2），CEX 领先优势越小 |\n\n---\n\n## 3. 链上订单流保护（Orderflow Protection）实战准则\n\n1. **默认走私有 RPC / 保护性路由**：严禁将大额或低流动性池子的 Swap 发往公共 Mempool；使用私有交易通道（如 Flashbots Protect、MEV Blocker）或基于意图竞价的聚合协议（CoW Swap / 1inch Fusion），将排序权剥离给竞争性的 Solver 拍卖返现。\n2. **极窄滑点 + 拆分路由**：按当前池子深度与预期冲击精确计算 `minAmountOut`，绝不使用前端默认的宽松滑点；极大型调仓应拆分至多条 DEX 路径或直接转回 CEX 限价执行。\n3. **DEX-CEX 套利落地风控**：\n   - 必须把**失败成本（Gas 费或 Revert 损失）** 与 **Builder 竞价抽成（通常高达毛利的 80%–95%）** 计入预期净利；\n   - 防范 **CEX 腿在途对冲滑点**：DEX 上链确认存在区块延迟，一旦发生链上重组（Reorg）或 CEX 瞬间撤单，会暴露出裸露单边仓位。\n4. **交易回执与状态验证**：发送私有 Bundle 后必须显式跟踪目标区块号与状态回执，超时未上链立即撤销并重算报价，绝不让过期价格的签名长期暴露。\n\n---\n\n## 失效方式与常见陷阱\n\n- **把链上交易 Gas 费设得过低导致长期卡池（Stuck Tx）**：在公共池里挂起数分钟的买单相当于给全网公开一张免费看跌/看涨期权——行情对你有利时矿工不打包，行情反转跌破你的保护价时立刻被打包吃满滑点。\n- **迷信“零滑点”却忽视 Solver 的隐藏点差加价**：部分意图拍卖路由虽然防住了三明治，但如果缺乏足够多的做市商（Solvers）充分竞价，报价本身可能已隐含较宽点差。\n- **忽略多链差异（如 Solana 优先费抢跑 vs 以太坊 PBS 拍卖）**：不同公链的排序与费率市场结构完全不同，跨链照搬单一抢跑或防夹参数极易失效。\n- **未模拟 Revert 保护**：直接在合约调用中硬编码交易路径而未设置原子回滚检查，导致套利失败或滑点超限后依然白白烧掉巨额 Gas。\n- **忽略跨区块延迟引起的“过期签名（Stale Quote）”**：在链上预言机更新或波动剧烈时，旧区块报价签名若未设严格 `deadline`，极易在后续区块被恶意打包成交。\n- **盲目信任未审计的私有 RPC 节点**：部分第三方 RPC 存在隐蔽订单流转卖行为，选择私有通道时须确认其无抢跑承诺与返利透明度。\n\n---\n\n## 关联卡片\n\n- [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](uniswap-v3-lvr-and-jit.md)\n- [DeFi 与自动做市商 AMM 基础](uniswap-v3-lvr-and-jit.md)\n- [链上数据与指标分析](onchain-data.md)\n- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)\n- [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)"
     },
     {
       "id": "exec-onchain-data",
@@ -4319,6 +4354,77 @@
         "关联卡片"
       ],
       "body_excerpt": "# 链上数据与 PIT 实证边界\n\n> **核心判断**：公开账本让每一笔转账、铸币、借贷与清算皆可审计，但互联网流传的绝大多数「链上 Alpha」要么是未经检验的叙事故事，要么被**实体地址标签事后回填（Retroactive Labeling）** 严重污染；只有经得起严格时点（Point-in-Time, PIT）还原且机制清晰的指标，才具备实盘价值。\n\n## PIT 链上指标分类与实证强度\n\n将链上数据按「底层经济机制是否闭合」与「历史时点还原难度」分为五类：\n\n| 指标类别 | 核心链上观测量 | 实证可交易性 | PIT 还原难度与主要噪声源 |\n|---|---|---|---|\n| **供应冲击与解锁** | 合约锁仓悬崖解锁、团队/机构归属释放、通胀排放 | **高**（事件驱动做空/对冲） | **低**（智能合约参数事前可查）；需核对是否已通过 OTC 提前对冲 |\n| **借贷与清算结构** | DeFi 借贷健康因子分布、质押率、抵押物清算价格簇 | **中高**（短期流动性瀑布/反转） | **低**（链上区块状态完全确定）；需结合 CEX 永续未平仓量联合评估 |\n| **稳定币与跨链流动性** | 稳定币净铸造/销毁、DEX 池深度变化、跨链桥净流入 | **中**（中低频宏观体制过滤） | **中**；部分铸造仅是国库库存调拨，需区分「进流通」与「滞留国库」 |\n| **交易所资金流与实体余额** | CEX 充值/提现净流、巨鲸/基金/聪明钱持仓变化 | **低至中**（高度依赖标签质量） | **极高**（实体聚类标签普遍存在事后回填与内部冷热钱包倒腾噪声） |\n| **网络活跃与估值叙事** | 活跃地址数、Gas 费、NVT、MVRV、SOPR | **弱**（多为慢变量体制参考） | **中**；空投女巫刷量、L2 迁移与托管合并使历史口径剧烈漂移 |\n\n## 核心量化构造与标准化公式\n\n### 1. 解锁抛压吸收比（Unlock Overhang Ratio）\n\n单纯看解锁金额毫无意义，必须相对当前流通盘与真实二级市场日均成交量（ADV）标准化：\n\n$$\\text{UOR}_i = \\frac{V_{\\text{unlock}, i}}{\\text{ADV}_{30d, i}}, \\qquad \\text{FloatShock}_i = \\frac{Q_{\\text{unlock}, i}}{Q_{\\text{circulating}, i}}$$\n\n实证经验：当机构/投资人份额的单次解锁满足 $\\text{FloatShock} > 3\\%$ 且 $\\text{UOR} > 0.5$ 时，解锁前 14 天至解锁后 3 天往往存在统计显著的负超额收益（需扣除高昂借币/负资金费率成本）。\n\n### 2. 已实现市值与链上持仓成本（MVRV / SOPR）\n\n$$\\text{MVRV}_t = \\frac{\\text{MarketCap}_t}{\\sum_{u \\in \\text{UTXO}_t} q_u \\cdot P_{\\text{last\\_move}(u)}}, \\qquad \\text{SOPR}_t = \\frac{\\sum_{u \\in \\text{Spent}_t} q_u \\cdot P_t}{\\sum_{u \\in \\text{Spent}_t} q_u \\cdot P_{\\text{created}(u)}}$$\n\n这类指标在 BTC 等 UTXO 链上能刻画中长周期（周/月级）浮盈拥挤度（如极端高位 $\\text{MVRV} > 3.5$ 或投降低位 $< 1.0$），但**样本独立周期极少**（全历史仅 3–4 轮牛熊），只能作宏观仓位调节因子，绝不能当作高频择时信号。\n\n### 3. 交易所净流入标准化（防极端单笔内部归集干扰）\n\n$$\\text{NetflowZ}_t = \\frac{\\text{Inflow}_t - \\text{Outflow}_t - \\text{Median}_{90d}(\\Delta F)}{\\text{MAD}_{90d}(\\Delta F) \\times 1.4826}$$\n\n必须使用中位数与绝对中位差（MAD）替代均值/标准差，防止单笔数亿美元冷钱包迁移把 Z-Score 撑爆。\n\n## 实体地址标签的 PIT 过滤实现\n\n**地址标签事后泄露**是链上回测最隐蔽的作弊：某分析平台在 2025 年把地址 `0xABC` 标注为「某高胜率基金」或「交易所热钱包」，并在数据库里回溯应用到 2022–2024 年。你在 2023 年回测时「跟随聪明钱买入」，本质是用了 2025 年才知道的赢家名单（严重幸存者偏差 + 前视泄露）。\n\n```python\ndef filter_pit_entity_events(transfers, label_registry, decision_ts):\n    \"\"\"严格按时点过滤链上实体转账，禁止使用 decision_ts 之后才发现或修订的地址标签。\"\"\"\n    valid_labels = {\n        addr: meta[\"entity\"]\n        for addr, meta in label_registry.items()\n        if meta[\"first_published_ts\"] <= decision_ts\n    }\n    return [\n        tx for tx in transfers\n        if tx[\"finalized_ts\"] <= decision_ts and (tx[\"from\"] in valid_labels or tx[\"to\"] in valid_labels)\n    ]\n```\n\n## 失效方式与反面证据\n\n1. **「聪明钱」标签的幸存者与前视泄露**：第三方榜单"
+    },
+    {
+      "id": "exec-onchain-wallet-stablecoin-oracle-and-bridge-risks",
+      "title": "链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险",
+      "domain": "04-execution-microstructure",
+      "subdomain": "onchain-security",
+      "kind": "pitfall",
+      "markets": [
+        "crypto-spot",
+        "defi"
+      ],
+      "tags": [
+        "eip-2612",
+        "permit-phishing",
+        "erc20-approval",
+        "stablecoin-depeg",
+        "oracle-risk",
+        "sequencer-downtime",
+        "escape-hatch",
+        "bridge-risk"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-10",
+      "summary": "链上量化与 DeFi 交易的最大本金损失往往来自底层基建而非策略亏损：系统梳理 EIP-2612 离线签名授权钓鱼、稳定币黑名单冻结与脱锚、预言机陈旧/操纵、L2 排序器停机强制逃生舱、跨链桥信任模型及蜜罐代币排雷清单。",
+      "path": "kb/04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md",
+      "lines": 90,
+      "headings": [
+        "1. 钱包授权与签名安全（ERC-20 Approval & EIP-2612 Permit）",
+        "2. 稳定币三类架构风险：脱锚、冻结与银行传导",
+        "3. 预言机（Oracle）三大故障模式",
+        "4. L2 Rollup 排序器停机与跨链桥安全模型",
+        "5. 链上交易排雷前置检查清单（自动化必检）",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险\n\n> **核心判断**：中心化交易所（CEX）的风险主要是对手方挪用与强平；链上（On-Chain / DeFi）消除了交易所托管风险，却把**私钥、合约授权、稳定币储备、预言机报价、L2 排序器活性与跨链桥安全**的责任 100% 移交给了交易者本人。任何链上实盘系统上线前，必须逐项封堵以下六大基础设施级致命漏洞。\n\n---\n\n## 1. 钱包授权与签名安全（ERC-20 Approval & EIP-2612 Permit）\n\n| 攻击向量 | 底层机制 | 量化 / 实操硬防线 |\n| :--- | :--- | :--- |\n| **无限授权（`approve(MAX_UINT256)`）** | 协议路由合约日后若被黑客攻破，攻击者可调用 `transferFrom` 一次性转空所有曾给过无限授权的钱包余额 | 实盘脚本严格按**单笔精确额度授权**；严禁对不熟悉合约签无限授权；定期撤销闲置 `allowance` |\n| **EIP-2612 `permit()` 离线签名钓鱼** | 允许用户用 EIP-712 **零 Gas 离线签名** 直接授予代币花费权限；攻击者诱导签名后，单笔链上交易即可瞬间抽干资产 | 看到签名弹窗出现 `Permit`、`Permit2`、`spender`、`deadline` 字段时**等同于直接转账审慎核验**；交互钱包与主资金库物理隔离 |\n| **地址投毒（Address Poisoning）** | 攻击者生成首尾 4–6 位与你常用收款地址完全相同的伪造地址，向你转 0 U 污染交易记录，诱导复制粘贴错误地址 | 严禁从区块浏览器历史记录复制地址；大额转账仅从**本地校验和（EIP-55）白名单**读取 |\n| **热/冷/多签仓位隔离** | 策略机器人热钱包私钥常驻内存/服务器，一旦主机失守或依赖库投毒全盘归零 | 遵循**三层资金隔离**：大额金库存硬件冷钱包/多签（Safe Multisig）→ 中转仓 → 机器人热钱包仅保留单日必要运转保证金 |\n\n---\n\n## 2. 稳定币三类架构风险：脱锚、冻结与银行传导\n\n稳定币绝非“零风险美元现金”，其风险取决于底层支撑机制：\n\n1. **法币托管型（USDC / USDT）**：\n   - **银行储备脱锚风险**：2023 年 3 月硅谷银行（SVB）被接管期间，Circle 披露约 **\\$33 亿美元** USDC 现金储备滞留 SVB，叠加上周末一级市场美元赎回通道关闭，二级市场 USDC 最低跌至 **`$0.87`**（随后在美国政府全额兜底存款后恢复锚定）。\n   - **链上地址黑名单冻结风险**：发行方合约内置 `blacklist` / `freeze` 管理员权限；若链上资金不慎混入受制裁地址污染流，钱包内稳定币可被单方面永久冻结。\n2. **超额抵押型（DAI / USDS / LUSD）**：去中心化抗审查更强，但极端暴跌时若链上 Gas 飙升导致清算机器人（Liquidation Keeper）失灵或抵押品深度不足，会产生坏账脱锚；且若底层 PSM 锚定模块大量持有 USDC，仍间接继承法币托管风险。\n3. **算法/内生抵押/高息合成型**：本质依赖外部新资金流入或衍生品资金费率套利（高收益 = 隐含尾部信用或负费率穿仓风险），极端单边熊市中极易触发死亡螺旋（参见 [2022 LUNA/UST 脱锚尸检](../07-postmortems-cases/case-defi-luna-ust-depeg-2022.md)）。\n\n---\n\n## 3. 预言机（Oracle）三大故障模式\n\n借贷协议与链上永续合约的定价与清算完全依赖预言机，常见三类致命故障：\n\n1. **报价陈旧（Price Staleness）**：行情剧烈波动或 L2 排序器拥堵期间，预言机心跳未能及时上链更新，调用方未校验 `block.timestamp - updatedAt <= maxStaleness` 导致按过期旧价成交或错误清算。\n2. **精度错配（Decimal Mismatch）**：不同代币（USDC 6 位、WBTC 8 位、ETH 18 位）与不同预言机 Feed（8 位 vs 18 位）混算时少除/多乘 $10^k$，瞬间放大 100 万倍造成合约被掏空。\n3. **单池现货价操纵 vs TWAP 滞后**：直接读取单个低流动性 AMM 池瞬时储备比作价格源，可被**闪电贷（Flash Loan）** 在同一笔原子交易内零本金砸穿价格触发错误清算；而改用长窗口 TWAP 虽防闪电贷，却在真实闪崩时严重滞后产生坏账。\n\n---\n\n## 4. L2 Rollup 排序器停机与跨链桥安全模型\n\n- **L2 排序器单点停机（Sequencer Downtime）**：Arbitrum、Optimism 等主流 Rollup 当前依赖中心化排序器即时出块。若排序器宕机而你的借贷仓位正濒临清算，常规 L2 RPC 交易无法上链补保证金；此时协议应接入**排序器活性监测 Feed**（如 Chainlink L2 Sequencer Uptime Feed）并在恢复后设置宽限期防瞬间清算。\n- **L1 强制纳入逃生舱（Forced Inclusion / Escape Hatch）**：当排序器长期宕机或审查你的地址时，用户可直接向以太坊 L1 的 Rollup 收件箱合约（Inbox）发送交易强制上链，代价是支付 L1 Gas 并等待固定时间锁（例如 Arbitrum 延迟窗口最长约 24 小时），这是主权资金的最后安全阀。\n- **跨链桥信任分层**：\n  - **官方规范桥（Canonical Bridge）**：直接继承底层 L1/Rollup 安全假设，但 Optimistic R"
+    },
+    {
+      "id": "exec-options-exercise-assignment-pin-risk-and-settlement",
+      "title": "期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk、AM/PM 结算与 Box Spread",
+      "domain": "04-execution-microstructure",
+      "subdomain": "options-clearing",
+      "kind": "concept",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "occ",
+        "exercise-by-exception",
+        "assignment-risk",
+        "pin-risk",
+        "ex-dividend",
+        "am-settlement",
+        "soq",
+        "box-spread"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "期权交易者最惨烈的意外亏损往往不是看错方向，而是栽在清算与到期机制上：OCC $0.01 自动行权与 17:30 ET 盘后反行权窗口引发价差“断腿”裸敞口、除息日前夕被提前指派赔付股息、到期钉扎风险（Pin Risk）以及 SPX AM 结算 SOQ 跳空。",
+      "path": "kb/04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md",
+      "lines": 89,
+      "headings": [
+        "1. OCC 自动行权（Exercise by Exception）与 17:30 ET 盘后“断腿”灾难",
+        "2. 除息日前夕的提前指派（Ex-Dividend Early Assignment）",
+        "3. Pin Risk（钉扎风险）与 AM / PM 结算差异",
+        "4. Box Spread（箱式价差）隐含融资：欧式 vs 美式的生死线",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk、AM/PM 结算与 Box Spread\n\n> **核心判断**：书本里的期权到期收益图假设“16:00 收盘瞬间一锤定音、价差最大亏损严格封顶”。现实中的美股实物交割期权却存在长达 **90 分钟的盘后行权博弈窗口（16:00–17:30 ET）**——只要你把垂死的价差空腿留到到期日收盘，一次盘后突发公告就足以击穿保护腿、把看似有限风险的价差变成百倍杠杆的裸股票爆仓。\n\n---\n\n## 1. OCC 自动行权（Exercise by Exception）与 17:30 ET 盘后“断腿”灾难\n\n根据 OCC 与 FINRA Rule 2360 规定：\n\n1. **`$0.01` 自动行权阈值**：美股实物交割期权到期日 16:00 ET 收盘时，凡实值（ITM）达到或超过 **`$0.01`** 的合约，OCC 将默认自动行权（Exercise by Exception）。\n2. **17:30 ET 反行权指令（Contrary Exercise Advice, CEA / Do-Not-Exercise, DNE）**：\n   - 期权买方在 16:00 ET 期权停盘后，仍有权在 **17:30 ET 前**（各券商内部截单常提前至 16:30–17:00 ET）提交反向指令：**强行行权一张 16:00 时还是虚值的期权**，或放弃行权一张实值期权。\n3. **经典价差“断腿”爆仓剧本**：\n   - 假设你持有看涨熊市价差：卖 `$100` Call + 买 `$105` Call，最大理论亏损看似锁定在 `$500`/手。\n   - 周五 16:00 ET 标的收盘在 **`$99.80`**，两条腿都是虚值，你以为安全归零便关机过周末。\n   - 16:15 ET 公司盘后突发利好，股价暴涨至 **`$115`**！你的对手盘（`$100` Call 买方）立刻提交 CEA 强行行权，你被迫按 `$100` 做空 100 股股票；而你持有的 `$105` Call 保护腿因为你未主动提交 CEA 而作废过期！\n   - 周一开盘股价若继续冲至 `$120`，你的真实亏损变成 `($120 - $100) × 100 = $2,000`/手——**4 倍于原以为封顶的最大亏损**。\n\n> **铁律**：绝不为了省最后几美分权利金把实物交割期权卖方或价差留到到期日 16:00 收盘！临近到期（如剩余价值 `< $0.05`）务必提前买回平仓（Close Cheap Short Options）。\n\n---\n\n## 2. 除息日前夕的提前指派（Ex-Dividend Early Assignment）\n\n美式股票看涨期权（American Call）平时极少被提前行权（因为提前行权会放弃剩余时间价值），**唯一高频例外是标的除息日（Ex-Dividend Date）前一个交易日收盘前**。\n\n**精确提前行权数学条件**：设即将派发的现金股息为 $D$，同行权价同到期日的对应看跌期权市场价（即时间价值下界）为 $P(K, T)$。若不计极短贴现利息，只要满足：\n\n$$P(K, T) < D$$\n\n此时持有实值 Call 的买方（尤其是做市商）立刻行权换取股票拿股息、同时买入一份 Put 锁定下行保护，比继续持有原 Call 净赚 $D - P(K, T) > 0$ 的无风险套利。\n\n- **卖方惨痛后果**：如果你做空了深实值 Call（如 Covered Call 或空头 Call 价差），在除息日前夕极高概率被 OCC 随机指派（Random Assignment）；次日你变为股票空头且**必须自掏腰包向股票借出方赔付全额现金股息 $D$**。\n\n---\n\n## 3. Pin Risk（钉扎风险）与 AM / PM 结算差异\n\n| 机制 | 核心定义 | 实盘隐蔽风险 |\n| :--- | :--- | :--- |\n| **Pin Risk（钉扎风险）** | 到期日 16:00 ET 标的收盘价死死卡在你的卖方行权价附近（如 `$100.00 ± $0.05`） | 你在周五晚上**完全不知道自己周一开盘会持有 0 股、+100 股还是 -100 股**，无法提前做 Delta 对冲，只能裸抗周末跳空风险 |\n| **AM 结算（标准月度 SPX 期权）** | 每月第三个周五到期，但**周四 16:00 ET 就停止交易**；最终结算价按周五早盘各成分股在主交易所的第一笔实际开盘成交价计算 **SOQ（Special Opening Quotation）** | 周四停盘后仍有整晚隔夜风险无法平仓；且 SOQ 并非周五 09:30 的连续实时 SPX 报价，因为 500 只成分股开盘竞价时间错落，SOQ 常显著偏离 09:30 屏幕点位（甚至跳出周五全天最高/最低价之外） |\n| **PM 结算（SPX 周度/0DTE、SPY）** | 到期日当天 16:00 ET 正常收盘价结算（SPX 现金交割，SPY 实物交割股票） | 现金交割的欧式指数期权（如 SPX/XSP）**零提前指派风险、零实物股票交割断腿风险**，但到期最后半小时 Gamma 极度陡峭 |\n\n---\n\n## 4. Box Spread（箱式价差）隐含融资：欧式 vs 美式的生死线\n\n由看涨-看跌平价构造的 **Box Spread**（买低行权价 $K_1$ Call + 卖 $K_1$ Put + 卖高行权价 $K_2$ Call + 买 $K_2$ Put，到期恒定价值 $K_2 - K_1$）本质是一张零息合成债券：\n- **做空 Box Spread（Short Box）**：期初收到略低于 $K_2 - K_1$ 的现金，到期偿还 $K_2 - K_1$，等价于按市场隐含无风险利率（常仅比国债利率高 `20–50 bps`，远低"
     },
     {
       "id": "exec-perp-mechanics-mark-adl-margin",
@@ -4573,6 +4679,41 @@
         "关联卡片"
       ],
       "body_excerpt": "# 集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈\n\n> **核心判断**：衡量 AMM 做市（LP）是否赚钱，传统“无常损失（IL）”是个容易误导的静态指标。真正每天从 LP 口袋里流向 CEX 套利者的真金白银是 **LVR（Loss-Versus-Rebalancing，再平衡损失）**——集中流动性收窄区间虽然让手续费翻倍，但 LVR 往往以更快的速度吞噬本金。\n\n---\n\n## 1. 从恒定乘积（v2）到集中流动性（v3）\n\n传统自动做市商（AMM，如 Uniswap v2）按恒定乘积公式 $x \\cdot y = k$ 自动定价，边际价格 $P = y / x$。当价格相对入池时变化倍数为 $r = P_t / P_0$ 时，相对单纯持币（HODL）的**静态无常损失（Impermanent Loss, IL）** 为：\n\n$$\\text{IL}(r) = \\frac{2\\sqrt{r}}{1 + r} - 1 \\le 0$$\n\n例如价格翻倍（$r=2$）时静态 IL 约 `-5.7%`，涨 4 倍（$r=4$）时达 `-20.0%`。\n\n在 Uniswap v3 集中流动性架构中，LP 将资金集中在自定义价格区间 $[P_a, P_b]$：\n- **资本效率提升**：相同本金在窄区间内的有效深度可达全区间 v2 的数十倍，赚取的交易手续费占比大幅提高。\n- **Gamma 与出界风险**：一旦市场价格跌破 $P_a$ 或涨破 $P_b$，LP 仓位 100% 转化为贬值/踏空一侧的单一资产，完全停止赚取手续费，并承受最大凹性亏损。\n\n---\n\n## 2. 再平衡损失 LVR（Loss-Versus-Rebalancing）核心公式\n\nMilionis 等人（2022）证明：在无摩擦套利基准下，AMM 因为在区块链出块间隔 $\\Delta t$ 内报价静态滞后于 CEX 公允价格，每次价格波动都会被套利者以过时报价“低买高卖”收割，这部分**不可逆流血成本**的瞬时速率为：\n\n$$\\text{LVR}_t = \\frac{1}{2} \\cdot \\lvert x''(P_t) \\rvert \\cdot P_t^2 \\cdot \\sigma^2 \\quad \\text{（对于 v2 全区间恒定乘积：}\\frac{\\sigma^2}{8} \\cdot \\text{Pool Value}\\text{）}$$\n\n- **关键洞见**：\n  1. **LVR 与波动率平方 $\\sigma^2$ 成正比**：波动率翻倍，LP 被套利收割的流血速度直接变成 **4 倍**；\n  2. **窄区间放大系数**：在 v3 中将流动性集中在宽度 $\\pm \\delta$ 的窄区间，有效虚拟流动性放大 $M$ 倍的同时，套利收割速率 $\\text{LVR}$ 也同步放大 $M$ 倍；\n  3. **真实净收益判据**：LP 唯一盈利条件是 $\\text{手续费收入} > \\text{LVR} + \\text{Gas 调仓成本}$。实证显示主流蓝筹池（如 ETH/USDC 0.05%）的被动 LP 长期扣除 LVR 后大多呈净亏损。\n\n---\n\n## 3. JIT（Just-In-Time）流动性狙击博弈\n\n在支持单区块原子交易的链上，出现了专门收割被动 LP 的 **JIT 做市商**：\n1. 监控内存池（Mempool）中即将上链的大额 Swap 交易；\n2. 在同一个区块内，紧贴该 Swap 交易**之前**铸造一个极窄区间的巨额 v3 仓位；\n3. 吃掉该笔大额 Swap 90%+ 的手续费，并在该 Swap 交易**之后**立刻撤出流动性；\n4. **后果**：JIT 几乎不承担跨区块隔夜波动与 LVR 风险，却把最肥的散户大单手续费截胡，把高毒性的套利单留给全天候挂池的被动 LP。\n\n---\n\n## 4. 实战 LP 对冲与选池准则\n\n1. **高费率/低毒流池优先**：优先选择长尾交易对或高手续费档位（如 0.30% / 1.00% 池），或相关性极高的同锚定资产池（如稳定币对、LST/ETH），把 $\\sigma^2$ 压到极低。\n2. **Delta-Neutral 动态对冲评估**：机构级 v3 LP 常在永续合约端做 Delta 对冲以剥离方向性风险；但即便完美对冲，若池子手续费仍低于 $\\text{LVR} + \\text{对冲摩擦}$ 依然净亏，因此选池核心是对比“手续费率 vs 隐含波动率”。\n\n---\n\n## 5. CEX 网格 = 离散化的链下集中流动性\n\n把一条 CEX 网格（固定步长、每格等量、区间 $[P_a, P_b]$）与 Uniswap v3 区间 LP 并排看：两者都在区间内“跌买涨卖”、都在出界后退化为单边资产、都对价格持负凸性。恒定乘积是全区间连续几何网格的极限形式，v3 区间就是网格区间；网格每笔被动成交后的即时逆向选择（约 $\\tfrac{1}{2}\\lvert\\Gamma\\rvert\\cdot(\\Delta P)^2$ 量级）就是 LVR 在离散时间下的逐笔体现，必须由价差 / 手续费覆盖。网格策略的逐格盈亏公式与破网死法见[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。\n\n## 失效方式与常见陷阱\n\n- **只看页面显示的“APR 年化手续费率”盲目入池**：UI 面板显示的 APR 只算毛手续费，完全不扣除 LVR 与价格下跌引起的资产净值缩水。\n- **在高波动单边行情里频繁手动窄区间追价再平衡（Rebalance）**：每次撤池再建池都在低位割肉买入上涨资产、或高位卖出下跌资产，把账面浮亏永久锁定为实际亏损（Realized LVR）。\n- **忽略 L1/L2 出块时间对 LVR 的差异**：在出块慢（12s）的链上，套利者有充足时间积累价差；而在 L2 或高频链（0.25s"
+    },
+    {
+      "id": "exec-us-equities-account-margin-settlement-and-luld-rules",
+      "title": "美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱",
+      "domain": "04-execution-microstructure",
+      "subdomain": "market-rules",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "t-plus-1",
+        "pdt",
+        "finra-4210",
+        "portfolio-margin",
+        "luld",
+        "circuit-breaker",
+        "wash-sale",
+        "dilution"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "梳理美股实盘最常触发限仓、强平与税务亏损的五大基础制度：T+1 结算与现金账户 GFV、2026 年 FINRA Rule 4210 废除 25,000 美元 PDT 门槛后的实时保证金制、Reg T 与组合保证金差异、MWCB/LULD 熔断规则以及 61 天洗售与小盘股增发稀释陷阱。",
+      "path": "kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md",
+      "lines": 87,
+      "headings": [
+        "1. T+1 结算与现金账户违规（Good Faith Violation）",
+        "2. FINRA Rule 4210 变革：从 \\$25,000 PDT 门槛到实时盘中保证金",
+        "3. Reg T 保证金 vs 组合保证金（Portfolio Margin）",
+        "4. 全市场熔断（MWCB）与个股涨跌停保护（LULD）",
+        "5. 洗售税负（Wash Sale）与小盘股增发稀释",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱\n\n> **核心判断**：很多在回测里夏普漂亮的策略，一上美股实盘就撞墙——原因往往不是信号失效，而是触发了**账户结算违规（GFV）、熔断停牌（LULD）、组合保证金集中度冲击、61 天洗售税负**，或在小盘股做多时踩中静默增发（ATM Offering）。懂制度是写美股交易系统的零号前置条件。\n\n---\n\n## 1. T+1 结算与现金账户违规（Good Faith Violation）\n\n自 **2024 年 5 月 28 日** 起，SEC 将美股、ETF 及大部分经纪商证券的标准交割周期由 T+2 缩短为 **T+1**（成交日加 1 个工作日完成资金与证券交割）。\n\n- **现金账户（Cash Account）无融券权限且受交割约束**：\n  - **Good Faith Violation（GFV，诚信违规）**：在现金账户中，用“卖出 A 股票后尚未结算的在途资金”买入 B 股票，并在 A 的资金正式 T+1 结算之前又把 B 卖出。\n  - **惩罚后果**：12 个月内累计触发 3 次 GFV，账户通常会被券商强制限制 **90 天仅允许使用已结算现金（Settled Cash）买入**，彻底打断高频/日内轮动策略的资金周转率。\n- **工程对策**：日内高换手美股策略必须使用**保证金账户（Margin Account）**；若只能在现金账户运行，回测与实盘 OMS 必须把可用资金严格分为 `settled_cash` 与 `unsettled_cash` 两本账。\n\n---\n\n## 2. FINRA Rule 4210 变革：从 \\$25,000 PDT 门槛到实时盘中保证金\n\n| 维度 | 旧版 PDT 规则（2001–2026） | 新版 Rule 4210（SR-FINRA-2025-017，2026-06-04 生效） |\n| :--- | :--- | :--- |\n| **核心限制逻辑** | 滚动 5 个交易日内执行 $\\ge 4$ 次日内交易即触发 Pattern Day Trader 标记 | **废除机械日内次数计数与 \\$25,000 统一净值门槛** |\n| **风控抓手** | 强制要求账户净值 `≥ $25,000`，否则冻结日内交易 90 天 | 转为**实时盘中保证金（Intraday Margin）标准**：按账户当前实时权益与实际持仓波动/敞口动态核定购买力 |\n| **实盘过渡注意** | — | SEC 给予券商至 **2027 年 10 月 20 日** 的分批迁移过渡期；**上线前务必核查所用券商是否已完成新规切换**，切勿假设所有券商已同步放开 |\n\n---\n\n## 3. Reg T 保证金 vs 组合保证金（Portfolio Margin）\n\n- **Reg T 保证金（标准保证金账户）**：按静态百分比计提（股票初始保证金通常 50%，即 2:1 隔夜杠杆；对冲组合仍按固定规则锁死大量资金）。\n- **组合保证金（Portfolio Margin，基于 TIMS 情景压力测试）**：对净值达标账户（多数券商要求 `≥ $100,000–$125,000`），按标的在预设跌幅/涨幅情景（如股指 $-8\\%/+6\\%$、个股 $\\pm 15\\%$）下的最大组合净亏计提保证金，使 Delta 中性/跨式/配对组合的资金利用率提升数倍。\n- **致命暗坑——集中度冲击（Concentration Shock）**：若组合保证金账户把大部分资金押注在单一高波动股票上，券商风控会触发集中度惩罚，瞬间把压力测试区间从 $\\pm 15\\%$ 扩大到 $\\pm 30\\%\\text{–}100\\%$，引发毫无预警的日内强平（House Call）。\n\n---\n\n## 4. 全市场熔断（MWCB）与个股涨跌停保护（LULD）\n\n量化程序必须区分两套完全独立的停牌机制，避免把停牌期间的静默无成交误判成“行情断线”或“市价止损已触发”：\n\n| 机制 | 触发基准 | 阈值与停牌规则 | 对自动化交易的致命影响 |\n| :--- | :--- | :--- | :--- |\n| **全市场熔断（MWCB）** | 标普 500 指数（SPX）较前收盘跌幅 | **Level 1（`-7%`）** 与 **Level 2（`-13%`）**：15:25 ET 前触发 **15 分钟**全美股与期权休市（15:25 ET 及之后不触发）；**Level 3（`-20%`）**：全天任意时段触发**当日直接休市** | 恢复撮合瞬间的开盘竞价价差极大，市价止损单会遭遇灾难性滑点 |\n| **个股涨跌停（LULD）** | 个股前 5 分钟均价动态价格带 | **Tier 1**（标普 500 / 罗素 1000 / 指定 ETP）：常规时段 **5%**（开收盘 15 分钟加倍至 10%）；**Tier 2**（其他股价 `> $3` 股票）：常规 **10%**（开收盘 20%）。价格触碰边界且 **15 秒** 内未能回到带内即触发 **5 分钟个股临停** | 暴涨暴跌小盘股常在一天内连续触发数次 LULD 临停，每次复牌均可能跳空 15%–40% 穿破止损价 |\n\n---\n\n## 5. 洗售税负（Wash Sale）与小盘股增发稀释\n\n1. **IRS 洗售规则（IRC Section 1091）**：\n   - **61 天窗口**（亏损卖出日**前 30 天 + 当日 + 后 30 天**）：若在该窗口内买回“实质相同（Substantially Identical）”证券（**包含同标的看涨期权或深实值看跌期权，且跨普通账户与 IRA 账户合并计算**），当笔亏损在当年报税时**不允许抵扣盈利**，而是递延计入新仓位的成本基数。\n   - **高频/高换手灾难场景**："
     },
     {
       "id": "exec-vpin-and-order-flow-toxicity",

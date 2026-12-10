@@ -185,6 +185,10 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["lazy-prices", "limited-attention", "distraction", "friday-earnings", "text-similarity", "懒惰价格", "有限注意力", "财报文本变动", "分心日", "周五财报"],
     ["option-to-stock", "iv-spread", "volatility-spread", "volatility-smirk", "os-ratio", "put-call-parity", "期权到现货", "平价偏离", "波动率偏斜", "期权成交量比"],
     ["credit-to-equity", "equity-to-bond", "cds", "merton-model", "cross-asset-spillover", "股债溢出", "信用债动量", "资本结构传导"],
+    ["t-plus-1", "pdt", "pattern-day-trader", "finra-4210", "gfv", "luld", "mwcb", "wash-sale", "美股结算", "洗售", "美股熔断", "组合保证金"],
+    ["occ", "exercise-by-exception", "pin-risk", "early-assignment", "ex-dividend", "soq", "am-settlement", "box-spread", "期权行权", "提前指派", "钉扎风险", "箱式价差"],
+    ["covered-call", "cash-secured-put", "wheel-strategy", "collar", "pmcc", "0dte", "bxm", "备兑看涨", "现金担保看跌", "车轮策略", "领口保护"],
+    ["eip-2612", "permit-phishing", "erc20-approval", "stablecoin-depeg", "sequencer-downtime", "escape-hatch", "honeypot", "授权钓鱼", "稳定币脱锚", "排序器停机", "跨链桥", "蜜罐代币"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

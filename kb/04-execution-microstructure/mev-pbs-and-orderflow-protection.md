@@ -66,3 +66,4 @@ summary: "链上公共内存池的交易排序透明性催生了三明治抢跑�
 - [DeFi 与自动做市商 AMM 基础](uniswap-v3-lvr-and-jit.md)
 - [链上数据与指标分析](onchain-data.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
+- [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)

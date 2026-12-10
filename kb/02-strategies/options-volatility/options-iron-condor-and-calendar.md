@@ -69,6 +69,8 @@ $$\Pi_{\text{Calendar}} = V(S, K, T_2, \sigma_2) - V(S, K, T_1, \sigma_1)$$
 - [波动率偏度与尾部保护](options-skew-and-tail-hedging.md)
 - [波动率风险溢价](volatility-risk-premium.md)
 - [交易者的期权数学](../../01-foundations/options-math.md)
+- [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk 与 AM/PM 结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
+- [备兑看涨、现金担保看跌、车轮策略与领口保护](covered-call-csp-wheel-and-collar-mechanics.md)
 
 > [!NOTE]
 > 实盘中 Iron Condor 与 Calendar Spread 的保证金效率差异很大：Iron Condor 属于有限风险组合（保证金近似等于单侧翼宽 $W - N_{\text{credit}}$），而 Calendar Spread 在近月到期时可能因保证金规则切换导致临时保证金骤增。
