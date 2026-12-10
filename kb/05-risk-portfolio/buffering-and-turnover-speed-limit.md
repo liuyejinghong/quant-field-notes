@@ -26,11 +26,13 @@ summary: "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，�
 
 给定当前实际持仓 $P_{t-1}$ 与模型计算的理论目标仓位 $P_t^*$，设定缓冲区半宽 $B_t > 0$，形成允许不交易的区间 $[P_t^* - B_t,\ P_t^* + B_t]$：
 
-$$P_t^{\text{new}} = \begin{cases}
+$$
+P_t^{\text{new}} = \begin{cases}
 P_t^* - B_t, & \text{if } P_{t-1} < P_t^* - B_t \\
 P_t^* + B_t, & \text{if } P_{t-1} > P_t^* + B_t \\
 P_{t-1}, & \text{otherwise (不交易)}
-\end{cases}$$
+\end{cases}
+$$
 
 ### 关键细节：拉回边界，而非拉回中心
 - **错误做法**：超出缓冲区后直接交易到 $P_t^*$。这会在下一次微小反向波动时再次触发换手。
