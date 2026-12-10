@@ -1,0 +1,86 @@
+---
+id: exec-markout-and-adverse-selection-audit
+title: "Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断"
+domain: 04-execution-microstructure
+subdomain: market-making
+kind: concept
+markets: [crypto-perp, crypto-spot, equities, futures]
+tags: [markout, adverse-selection, market-making, toxic-flow, asof-join, tca, passive-execution]
+evidence: empirical
+sources:
+  - "DaruFinance/crypto-adverse-selection — Quoting the Touch Does Not Pay Its Adverse Selection (Binance, Bybit, Hyperliquid empirical replication)"
+  - "Cartea, Á., Jaimungal, S., & Penalva, J. (2015), Algorithmic and High-Frequency Trading, Cambridge University Press"
+  - "Oxford-Man Institute Empirical Studies on Passive Fill Probability vs. Post-Fill Returns in Perpetual Swaps"
+  - "QuestDB & ClickHouse Post-Trade Markout ASOF JOIN Engineering Patterns"
+updated: 2026-12-10
+summary: "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。"
+---
+
+# Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断
+
+> **核心判断**：专业高频做市与执行团队判断策略生死的头号指标不是胜率、也不是净值曲线，而是 **多时间窗口 Markout 曲线**。实证研究表明，在主流加密永续盘口裸挂买一/卖一（Quoting the Touch），成交后 10 秒的净 Markout 普遍为负（`-0.4 ~ -1.0 bps`）——**半价差天然会被逆向选择吃光，被动限价单离开返佣或短窗防毒流信号几乎必然失血**。
+
+---
+
+## 1. 精确定义与盈亏分解方程
+
+当一笔买单或卖单在时刻 $t_0$ 以成交价 $P_{\text{fill}}$ 成交后，追踪未来多个离散时间窗口 $\Delta t \in \{100\text{ms}, 500\text{ms}, 1\text{s}, 5\text{s}, 10\text{s}, 60\text{s}\}$ 的中间价 $P_{\text{mid}}(t_0 + \Delta t)$，定义方向对齐的 **Markout（成交后漂移）** 为：
+
+$$\text{MO}(\Delta t) = s \cdot \frac{P_{\text{mid}}(t_0 + \Delta t) - P_{\text{fill}}}{P_{\text{fill}}}, \qquad s = \begin{cases} +1 & \text{买入成交} \\ -1 & \text{卖出成交} \end{cases}$$
+
+由此可将单笔被动成交的净收益严格拆解为三项：
+
+$$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}}_{\text{名义半价差捕获}} + \underbrace{r_{\text{maker}}}_{\text{Maker 返佣 / 负费率}} - \underbrace{\text{AS}(\Delta t)}_{\text{逆向选择漂移}}$$
+
+其中 $\text{AS}(\Delta t) = s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text{mid}}(t_0 + \Delta t)}{P_{\text{mid}}(t_0)}$ 度量成交后价格朝不利方向继续穿行的幅度。
+
+---
+
+## 2. 四种典型 Markout 曲线形态与诊断含义
+
+把所有成交按 $\Delta t$ 求成交额加权均值，画出的曲线会直接暴露策略的真实病因：
+
+| 曲线形态 | `0 -> 1s` 表现 | `1s -> 60s` 表现 | 真实病因与处方 |
+| :--- | :--- | :--- | :--- |
+| **健康做市曲线** | 略低于半价差（轻度逆向） | 快速走平并稳定在 `+0.3 ~ +1.0 bps` 之上 | 吃到了噪音流价差，仅需控库存与防尾部脉冲。 |
+| **毒流收割曲线（悬崖下跌）** | 100ms–1s 内断崖跌破 0 | 持续走低且不反弹 | **被延迟套利/知情流反复打穿旧报价**；必须接入主场 Lead-Lag 公允价、降延迟或撤离该标的。 |
+| **队列末位陷阱曲线** | 成交瞬间即亏，1–5s 持续下探 | 小幅均值回归但仍为负 | 排在队列后段，只在盘口被彻底砸穿时才轮到成交；应改写报价逻辑或优先抢新档位队头。 |
+| **中低频 Alpha 有效曲线** | 初始因 Taker 吃单为负 | 10s–60s 以上稳步爬升翻正 | 具备真实方向 Alpha，但当前执行偏急；可引入 Maker 贴盘或拆单降低初始冲击。 |
+
+---
+
+## 3. 加密永续的硬核实证发现
+
+对 Binance、Bybit、Hyperliquid 永续逐笔盘口与成交带的大规模复现研究（如开源基准 `DaruFinance/crypto-adverse-selection` 与牛津 Man Institute 永续做市实证）揭示了两条反直觉规律：
+
+1. **裸挂买一/卖一的净 Markout 为负**：在不含返佣的情况下，静态贴盘口（BBO）被动成交在 10 秒窗口内的净 Markout 跨交易所普遍落在 **`-0.4 bps` 至 `-1.0 bps`** 区间。也就是说，表面上每笔赚了半个价差，实际上全被知情扫单方的后续顺势漂移吞没。
+2. **成交概率与成交后收益严格负相关**：离盘口越近、越容易成交的挂单（尤其是排在厚队列末尾的被动单），成交后的逆向漂移越惨烈；挂在偏离盘口 1–2 档的保守单 Markout 显著改善，但成交率骤降且容易漏掉反弹行情。
+
+---
+
+## 4. 工程落地：构建生产级 Markout 审计管道
+
+1. **必须用原生主动成交标志，禁用启发式猜方向**：
+   - 在加密与衍生品交易所中，务必记录交易所原生推送的 `is_buyer_maker` / 主动方字段；使用 Lee-Ready 或 Tick Rule 推断方向在高频波动期会产生 10%–25% 的符号误判，足以扭曲整条 Markout 曲线。
+2. **用 `ASOF JOIN` 批量对齐多窗口中间价**：
+   - 在 ClickHouse、QuestDB 或 DuckDB 中，用成交时间戳加上偏移量（如 `ts + INTERVAL 1 SECOND`）与 `mid_price` 流做向前 `ASOF JOIN`，避免 Python 循环逐笔查找导致千万级成交回溯卡死。
+3. **按条件切片归因，而不是只看全局均值**：
+   - 至少按**品种、挂单档位、排队耗时、挂单侧（开仓 vs 去库存平仓）、盘口毒性分位（VPIN / OBI 高低）与交易所主盘冲量**六个维度切片。往往 80% 的负 Markout 集中在 10% 的高毒性切片里，精准停挂这部分切片就能让策略扭亏为盈。
+
+---
+
+## 5. 失效方式与常见陷阱
+
+- **用本地慢盘口 `Mid-Price` 算 Markout 造成自欺**：在小所或链上 DEX 上，成交后 500ms 本地盘口还没来得及跟跌，表面看 Markout 为正；一旦对齐高流动性主场（如币安现货/永续）的同步中间价，才发现成交瞬间就已经亏了 2 bps。
+- **忽略撤单失败（Cancel-Reject）的幸存偏差**：盘口剧烈跳动时，你发出撤单但因网络抖动被拒绝而被动成交的那批单子，往往贡献了全场最毒的负 Markout，必须在审计中单独标红归类。
+- **只看短窗口不看持仓平仓窗口**：如果策略实际平均持仓 30 秒才平完库存，只优化 500ms Markout 而忽略 30s 漂移，依然会在慢趋势中持续流血。
+
+---
+
+## 关联卡片
+
+- [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](retail-zero-fee-market-making.md)
+- [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
+- [跨市场领先-滞后（Lead-Lag）套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)
+- [滑点分解与交易成本分析（TCA）](slippage-decomposition-tca.md)

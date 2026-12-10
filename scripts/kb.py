@@ -134,6 +134,9 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["nadaraya", "kernel", "lorentzian", "knn", "核回归", "洛伦兹", "近邻", "重绘", "repainting"],
     ["volume-profile", "poc", "vah", "val", "footprint", "筹码分布", "成交量分布", "足迹图"],
     ["nautilus", "hftbacktest", "pysystemtrade", "ml4t", "hummingbot", "freqtrade"],
+    ["markout", "adverse-selection", "toxic-flow", "逆向选择", "毒流", "成交后漂移", "asof"],
+    ["mlofi", "hawkes", "queue-reactive", "deeplob", "tlob", "多档", "自激过程", "分支比", "队列反应"],
+    ["github", "open-source", "开源", "vectorbt", "quantlib", "riskfolio", "skfolio", "ccxt", "lean", "vnpy", "openbb", "akshare", "abides"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

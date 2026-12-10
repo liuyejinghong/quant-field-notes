@@ -5,14 +5,14 @@ domain: 04-execution-microstructure
 subdomain: hft-sim
 kind: concept
 markets: [crypto-perp, crypto-spot, futures, equities]
-tags: [hft, queue-position, latency, hftbacktest, l2-data, fill-model]
+tags: [lob, hft, queue-position, latency, hftbacktest, l2-data, fill-model]
 evidence: peer-reviewed
 sources:
   - "nkaz001/hftbacktest (MIT)"
   - "Moallemi & Yuan (2017), A Model of Queue Position Valuation in a Limit Order Book"
   - "Cont, Stoikov & Talreja (2010), A Stochastic Model for Order Book Dynamics"
 updated: 2026-12-10
-summary: "L2 深度数据不包含逐笔订单编号，无法直接追踪精准排队序号；参考 hftbacktest，必须通过概率队列衰减模型与行情/下单双边延迟分布，才能避免做市与被动单回测的幻影成交。"
+summary: "L2 订单簿深度数据不包含逐笔订单编号，无法直接追踪精准排队序号；参考 hftbacktest，必须通过概率队列衰减模型与行情/下单双边延迟分布，才能避免做市与被动单回测的幻影成交。"
 ---
 
 # 高频回测中的概率队列位置与双边延迟建模

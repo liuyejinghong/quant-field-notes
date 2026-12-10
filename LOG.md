@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-10** `[expand]`：补齐高频微结构 4 大实战空白并全面升级 GitHub 量化开源全景卡——新增 `exec-markout-and-adverse-selection-audit`（Markout 曲线与逆向选择实证审计）、`strat-cross-venue-lead-lag-arbitrage`（跨市场 Lead-Lag 套利与做市防御）、`ind-multilevel-ofi-hawkes-and-queue-reactive`（多档 OFI / Stoikov 微价格 / Hawkes 自激过程 / Queue-Reactive）、`sys-deep-lob-and-transformer-microstructure`（DeepLOB / TLOB 架构与实盘落地边界），重写升级 `sys-open-source-quant-projects-landscape` 为覆盖数据/因子/三类回测/组合风控/执行/微结构与避坑区的 GitHub 开源量化生态全景指南，全库达 **192 张**。
+
+- **2026-12-10** `[expand]`：新增 `06-research-systems` 专题卡 `sys-one-person-hedge-fund`（一人对冲基金的商业经济学、能力边界、小资金容量甜蜜区与四类载体成本门槛），全库达 **188 张**；同步完成全库 CommonMark 中日韩加粗贴边与 KaTeX 货币符号门禁治理。
+
 - **2026-12-10** `[expand]`：新增 `04-execution-microstructure` 专题卡 `exec-retail-zero-fee-market-making`（个人小资金零费率高频做市：费率盈亏平衡方程、USDT→USDC Lead-Lag 公允价、GLFT 偏斜、UFR 限频规则与低容量/负偏态黑天鹅约束），补充零费率/UFR/Lead-Lag 同义词组，全库达 **187 张**。
 
 - **2026-12-10** `[quality]`：全库 P0+P1+P2 高密度质量治理——① **P0**：清除早期迁移残留的 30 处 `让 Claude 来写 ↓`（修复 31 张列数错位表格）、9 处 `hft.md`/`quants.md` 推广外链与 44 处免责套话，并在 `scripts/kb.py lint --strict` 中固化残留词、破损表格、摘要/正文最低密度机械门禁；② **P1**：将 8 张已被深度新卡覆盖的冗余薄卡合并退场（`market-making`、`optimal-execution`、`defi-and-amms`、`prediction-market-mispricing`、`position-sizing`、`drawdowns-and-crashes`、`dollar-carry`、`halloween-sell-in-may`）并重定向 48 处站内互链，全库收敛至 **186 张**；③ **P2**：将剩余 50 张偏薄旧卡全部深度重写为含精确 LaTeX 公式、参数/中性化规则与实证失效方式的高密度卡片，全库均值从 `1,854` 字提升至 **`2,785` 字/卡**（最短卡 `1,118` 字、`0` 缺核心判断、`0` 破损表）。
