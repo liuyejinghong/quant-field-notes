@@ -40,7 +40,7 @@
 - [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md): 期货合约有到期日，拼接连续序列时必须区分配对换月规则与 Panama 价差复权/比例复权，否则会引入虚假跳空或负价格失真。
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md): 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。
 - [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。
-- [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md): 网格交易本质上是无到期日的被动做市（Short Gamma）：在区间震荡中持续高胜率收割买卖价差，但单边破网时线性或指数级累积逆势库存导致净值非对称崩塌。
+- [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md): 网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md): 利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。
 - [交易所新币上线高估值衰减与做空结构性风险](kb/02-strategies/crypto/crypto-new-listing-momentum-and-short.md): 低流通高 FDV 新币上线后常因早期空投抛压与持续解锁稀释呈现长期均值衰减，但极低流通盘使其极易成为做市商与大户联合逼空的重灾区。
 - [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md): 加密原生结构事件具备大资金难以下手的容量甜蜜区：Keyrock 16,000+ 次解锁实证显示 90% 解锁承压且团队断崖解锁均跌约 25%（须提前 30 天布局而非当日追空）；下架看多空 OI 偏斜，费用开关看现金流重估。
@@ -108,7 +108,7 @@
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md): 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。
 - [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md): 非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。
 - [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md): 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。
-- [回测引擎真实度 6 大失真陷阱与修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md): 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。
+- [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md): 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md): 实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。
 - [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md): 夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。
 - [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md): 单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。
@@ -137,20 +137,21 @@
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md): 当市场出现大量单边知情交易时，做市商与被动挂单方会持续遭受逆向选择损失；VPIN 在成交量时钟下实时度量买卖不平衡占比，用于提前预警流动性枯竭与闪崩。
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [11]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [12]
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md): 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。
 - [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md): 止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。
-- [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md): 几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2）；加 L 倍杠杆会使方差放大 L² 倍，导致高波动震荡市下必然出现复利侵蚀。
+- [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md): 几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md): 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md): HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md): MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md): 净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md): Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md): 杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。
+- [马丁格尔、定投 DCA 与反马丁加仓：有限资金破产数学与生产去毒化](kb/05-risk-portfolio/martingale-dca-anti-martingale-sizing.md): 马丁格尔是“越亏越加倍”的反凯利仓位规则：有限资金下每周期期望为零或负，破产概率随可承受加倍次数指数下降却永不为零；定投 DCA 只降方差不造 Alpha，反马丁/金字塔才是与凯利同向的加仓方式。
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [20]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [21]
 - [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md): AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。
 - [加密量化系统五层架构总图](kb/06-research-systems/crypto-quant-five-layer-architecture.md): 从数据准备、研究验证、研究自动化、组合与风险、执行与运营五层划分加密量化系统边界，避免把研究探索、回测验证和实盘资金控制揉成一团。
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md): 拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。
@@ -159,9 +160,10 @@
 - [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](kb/06-research-systems/alternative-data-and-nlp-sentiment.md): 另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、防 LLM 训练语料前视污染，以及对极短半衰期拥挤 Alpha 的成本约束。
 - [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md): 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md): 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。
+- [Passivbot 架构审计：Rust 核心 DCA 机器人、动态间距、unstuck 认亏与回测真实度边界](kb/06-research-systems/passivbot-architecture.md): Passivbot 是 Rust 核心的多币种 DCA/马丁类机器人标杆：钱包敞口硬上限、次几何加仓、动态间距与 unstuck 认亏构成能活下来的风控骨架，但其 K 线穿价成交、同根先止盈后入场与净值下限强平三项假设使回测系统性偏乐观。
 - [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md): 加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](kb/06-research-systems/hftbacktest-architecture.md): HftBacktest 专为高频做市与挂单策略设计，通过精确建模双向网络延迟与多种盘口队列位置模型，揭穿传统 K 线回测中“挂单必成交”的幻觉。
-- [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](kb/06-research-systems/hummingbot-and-freqtrade-comparison.md): Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 则围绕订单簿挂单、CEX/DEX 连接器与做市/套利控制器构建；选型取决于策略微结构。
+- [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](kb/06-research-systems/hummingbot-and-freqtrade-comparison.md): Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 围绕挂单生命周期与做市/套利控制器构建；网格/DCA 层面前者是策略回调槽位加仓，后者只有等差分层与逐层独立止盈。
 - [ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理](kb/06-research-systems/ml4t-end-to-end-pipeline.md): ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄漏特征/标签管道、Purged K-Fold 交叉验证与信号到组合优化的四层架构，核心在防过拟合与可复现治理。
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](kb/06-research-systems/nautilus-trader-architecture.md): NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md): PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。

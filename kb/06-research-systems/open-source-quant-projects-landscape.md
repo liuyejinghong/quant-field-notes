@@ -76,6 +76,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | :--- | :---: | :--- | :--- |
 | **`freqtrade/freqtrade`** | Python | 加密中低频实盘机器人标杆（Telegram 控制、风控保护、回测/Dry-Run/实盘闭环完整）。 | 适合分钟/小时级趋势与均值回归快速落地，不适合亚秒级做市。 |
 | **`hummingbot/hummingbot`** | Python/Cython | 加密做市与跨所/DEX 套利最成熟开源框架，接入数十家 CEX 与链上协议。 | 极佳的做市原型与多所执行验证器；拼顶级交易所毫秒级延迟力不从心。 |
+| **`enarjord/passivbot`** | Rust + Python | 加密多币种 DCA / 马丁类机器人标杆：钱包敷口硬上限裁剪、次几何加仓、动态间距与 unstuck 认亏四道护栏，回测 / 优化 / 实盘共享同一份入场 / 止盈数学。 | 作为被审计对象而非被推荐策略；回测器 K 线穿价即足额成交、同根先止盈后入场、净值下限代替强平，三项假设系统性偏乐观。 |
 | **`robcarver17/pysystemtrade`** | Python | 《Systematic Trading》作者开源的多资产期货趋势与波动率目标化系统范本。 | 学习规则化预测合成、工具权重与去杠杆风控的教科书级源码。 |
 | **`barter-rs/barter-rs`** / **`OrderBook-rs`** | Rust | 异步多所行情执行框架与线程安全内存订单簿组件。 | 自研 Rust 低延迟加密执行层与 L2 盘口维护的优质参考底座。 |
 
@@ -100,6 +101,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - **多 LLM Agent 角色扮演交易框架**（如各类 `TradingAgents`）：让“基本面/技术面/风控 Agent 开会投票买卖”适合生成投研简报，但**多 Agent 辩论不会凭空创造正期望 Alpha**，且普遍缺乏严谨复权、滑点与成本约束。
 - **端到端强化学习炒股框架**（如 `FinRL`）：极佳的 RL 学术实验床，但金融时间序列极度非平稳，端到端策略在样本外极易因奖励塑形漏洞与摩擦失真崩溃。
 - **内置“高夏普策略”的营销仓库**：凡是 README 首屏贴 500% 年化曲线且不写手续费、滑点与样本外区间者，默认先按过拟合或未来函数排雷。
+- **交易所网格 / 马丁 DCA 机器人（含已停更的 FTX 网格仓与二元期权倍投 bot）**：这类仓库的“必胜”来自 K 线穿价即成交、同根先止盈后入场的回测幻觉与有限样本下的高胜率，而不是正期望；只有带敷口硬上限、加仓倍数 < 2、摊低阶段就止损的实现才值得读码，见[Passivbot 架构审计](passivbot-architecture.md)与[马丁格尔 / DCA / 反马丁仓位卡](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 
 ### 按场景的最小可用开源组合栈
 1. **个人中低频多策略研究栈（推荐起步）**：`DuckDB + Parquet`（存储）→ `arch / alphalens-reloaded / vectorbt`（初筛）→ `Riskfolio-Lib / skfolio`（组合权重）→ `NautilusTrader` 或自研极简事件内核（高保真验真与实盘）。
@@ -112,6 +114,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
+- [Passivbot 架构审计：Rust 核心 DCA 机器人与回测真实度边界](passivbot-architecture.md)
 - [NautilusTrader 架构评析：Rust 核心 + Python 接口的高保真事件驱动底座](nautilus-trader-architecture.md)
 - [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](one-person-hedge-fund-economics-and-architecture.md)

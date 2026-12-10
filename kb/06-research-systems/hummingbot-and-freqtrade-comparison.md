@@ -8,11 +8,11 @@ markets: [crypto-spot, crypto-perp]
 tags: [hummingbot, freqtrade, market-making, arbitrage, crypto, execution]
 evidence: practitioner
 sources:
-  - "hummingbot/hummingbot (Apache-2.0)"
-  - "freqtrade/freqtrade (GPL-3.0)"
+  - "hummingbot/hummingbot (Apache-2.0), strategy_v2/executors/{grid_executor, dca_executor}/*.{py}, controllers/generic/grid_strike.py, controllers/directional_trading/dman_v3.py 源码审计"
+  - "freqtrade/freqtrade (GPL-3.0), freqtrade/freqtradebot.py::check_and_call_adjust_trade_position 源码审计"
   - "0voice/Awesome-QuantDev-Learn"
 updated: 2026-12-10
-summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 则围绕订单簿挂单、CEX/DEX 连接器与做市/套利控制器构建；选型取决于策略微结构。"
+summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 围绕挂单生命周期与做市/套利控制器构建；网格/DCA 层面前者是策略回调槽位加仓，后者只有等差分层与逐层独立止盈。"
 ---
 
 # 加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利
@@ -47,13 +47,31 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 
 ---
 
-## 3. 失效方式与局限边界
+## 3. 网格 / DCA 执行器的代码级事实
+
+### Hummingbot（V2 Executors，已读 `grid_executor.py` / `dca_executor.py` / `grid_strike.py` / `dman_v3.py`）
+
+- **GridExecutor 只支持等差分层**：`_generate_grid_levels` 用 `Distributions.linear` 生成层级，`n_levels = min(按最小下单额可拆层数, 按最小步长可拆层数)`，每层等报价量，`step = grid_range / (n_levels − 1)`；`get_take_profit_price = 层价 × (1 + take_profit)`，**每层独立止盈、无聚合**，库存风险是所有未止盈层之和。
+- **全局出口只有 `limit_price` / 整体止损**：`control_triple_barrier` 顺序为止损 → `limit_price` → 到期 → 追踪止盈 → 网格完成（中间价超出 `end_price`）；`limit_price_condition` 触发后整体 `STOP_LOSS`（或 `keep_position`）。
+- **`coerce_tp_to_step` 默认 `False`**：默认 `take_profit = 0.001`（0.1%）可能小于步长或往返费用，止盈不强制对齐步长，需用户自行开启；`grid_strike` 控制器默认 `leverage = 20`、HEDGE、`max_open_orders = 2`，费率是否覆盖须按交易所实际档位核对。
+- **DCAExecutor 的止损门控陷阱**：`DCAMode.MAKER` 下 `control_stop_loss` 要求 `all_open_orders_executed and net_pnl_pct <= −stop_loss`——**摊低阶段（全部层级成交前）止损不生效**，只剩 `time_limit` 或控制器提前停止；TAKER 模式用 `net_pnl_quote <= −max_loss_quote`，其中 `max_loss_quote = max_amount_quote × stop_loss`。
+- **均价口径不是真实 VWAP**：`target_position_average_price = Σ(价 × 报价量) / Σ报价量` 是报价量加权的算术平均；等报价量在 100 / 85 / 75 买入时真实 VWAP $\sum q / \sum (q/p)$ 为 85.48，代码给 86.67，**高估盈亏平衡价** 1.40%，间距越宽偏差越大。
+- `dman_v3` 控制器默认 `dca_spreads = 0.001, 0.018, 0.15, 0.25`、`DCAMode.MAKER`、布林 %B 信号、`dynamic_order_spread` 乘数 = `BBB / 200`。
+
+### Freqtrade（已读 `freqtradebot.py::check_and_call_adjust_trade_position`）
+
+- **DCA 是纯策略回调槽位加仓**：引擎在 `strategy.position_adjustment_enable` 为真时每轮调用 `adjust_trade_position`，由用户策略返回 `(stake_amount, order_tag)`；分层间距、每层数量、止损规则全部在策略代码里，引擎不提供任何内置 DCA 风控。
+- **引擎只做四件事**：按交易所限制算 `min_stake` / `max_stake`（上限再与 `wallets.get_available_stake_amount()` 取小）；`stake_amount > 0` 时以 `price=current_entry_rate` 走 `execute_entry(mode="pos_adjust")` 把新单并入同一 `Trade`；`stake_amount < 0` 时按 `stake_amount × trade.amount / trade.stake_amount` 比例部分止盈；`max_entry_position_adjustment > −1` 时用 `trade.nr_of_successful_entries` 限制加仓次数。机器人 `PAUSED` 时直接跳过加仓。
+- **后果**：与 Hummingbot 相反，Freqtrade 的 DCA 没有现成的“MAKER 全成交才止损”门控，也没有逐层独立止盈——盈亏平衡、强平距离与止损都是交易级均价口径，正确性完全取决于策略作者；其回测对加仓单同样基于 OHLCV 柱内高低价假设成交，见[回测引擎真实度陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)。
+
+## 4. 失效方式与局限边界
 
 1. **Freqtrade 的 K 线撮合幻觉**：在 1m/5m 策略中若使用高频止盈或限价单挂单，Freqtrade 默认基于 OHLCV 柱内高低价假设成交，无法反映盘口队列深度与滑点冲击；实盘前必须经过 Dry-Run 实盘影子跑验证滑点差异。
 2. **Hummingbot 的单腿暴露风险（Legging Risk）**：在跨所或 DEX-CEX 套利中，若一方挂单成交而对冲腿因 API 限频、Gas 波动或链上回滚失败，会瞬间转化为裸露的单边方向头寸，必须配置超时自动市价对冲与单边净敞口熔断。
 3. **Python 异步事件循环与 GIL 瓶颈**：当单实例同时做市 30+ 交易对或高频撤改单时，Python `asyncio` 延迟抖动会导致撤单慢于毒流；高频抢单场景应迁移至 NautilusTrader 或 Rust 自研核心。
 4. **两者的共同边界**：均依赖第三方交易所 WebSocket 稳定性与本地状态持久化的完整性；生产部署必须自建外部进程守护、API 权重监控、心跳检测与独立断网全撤单保护（Dead Man's Switch）。
 5. **版本与生态迁移成本**：Freqtrade 绑定 GPL-3.0 协议且偏重单账户多币种轮动，难以直接扩展为跨所多账户统一保证金组合引擎；Hummingbot 从 V1 脚本向 V2 Controller 迁移后架构更清晰，但自定义复杂期权/组合保证金风控仍需二次开发。
+6. **网格 / DCA 类策略的共同负偏态**：两边的执行器都只是“挂单机器”，Hummingbot 等差逐层独立止盈与 Freqtrade 回调式加仓都不会替你算“全部层级成交后的名义 / 余额”；上线前先定敞口硬上限、再加仓倍数 < 2、摊低阶段就有总敞口止损，见[马丁格尔 / DCA / 反马丁仓位卡](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)与[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。
 
 ---
 
@@ -63,3 +81,6 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
+- [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
+- [马丁格尔、定投 DCA 与反马丁加仓](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)
+- [Passivbot 架构审计](passivbot-architecture.md)

@@ -24,6 +24,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **Alpha（阿尔法）**：无法用市场或已知因子暴露解释的收益，即「技能」部分。
 - **AMM（自动做市商）**：根据公式（例如 x·y = k）报价的智能合约。见 [DeFi 与 AMM](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)。
 - **Annualise（年化）**：换算成年度数字：收益 × 252（天），波动率 × √252。加密用 365。
+- **Anti-Martingale / Pyramiding（反马丁 / 金字塔加仓）**：只在浮盈时加仓、亏损即停，单笔风险恒定；正偏、低胜率，是凯利“按余额比例下注”的离散化。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 - **Arbitrage（套利）**：（理想情况下）无风险地从价差中获利。真正的套利很少见，而且转瞬即逝。
 - **ATR（平均真实波幅）**：包含跳空的典型日波幅；用于止损和仓位计算。
 - **Backtest（回测）**：在历史数据上模拟一个策略。见回测。
@@ -45,6 +46,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 ## D–G
 
 - **Data snooping（数据窥探）**：在同一份数据上测试太多想法而「找到」规律。见[陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)。
+- **DCA（Dollar-Cost Averaging，定投 / 分批建仓）**：按日历等额买入（时间维）或按亏损幅度加仓（价格维“摊平”）；前者只降方差不造 Alpha，后者本质是次几何马丁格尔。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 - **Delta**：标的每变动 1 美元时期权价格的变化。
 - **Diversification（分散化）**：组合不完全相关的押注以降低风险。
 - **Drawdown（回撤）**：从前一高点下跌的幅度。
@@ -56,8 +58,10 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **Factor（因子）**：驱动许多资产收益的共同因素（市场、价值、动量、规模……）。
 - **Fat tails（肥尾）**：极端波动比正态分布预测的更常发生。
 - **Funding rate（资金费率）**：永续合约多空之间的定期支付。见[资金费率基差](../02-strategies/crypto/funding-rate-basis.md)。
+- **Gambler's ruin（赌徒破产）**：有限资金下连续下注最终亏光的概率；加倍下注不改变期望，只把破产概率压到“很小但非零”。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 - **Gamma**：delta 变化的速度。
 - **GARCH**：波动率取决于近期冲击和过去波动率的模型。
+- **Grid trading（网格交易）**：在价格区间内按格挂买单 / 卖单、每往返赚一格的被动做市；等于区间内卖出跨式期权，破位后逆势库存线性或指数累积。见[网格交易](../02-strategies/crypto/crypto-grid-trading.md)。
 - **Gross / net（毛 / 净）**：扣除成本之前 / 之后。
 
 ## H–L
@@ -82,6 +86,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 
 - **Market impact（市场冲击）**：你自己的交易对价格的推动。
 - **Market making（做市）**：同时报买价和卖价以赚取价差。见[做市](../04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md)。
+- **Martingale（马丁格尔策略 vs 鞅过程）**：交易语境指“输了就加倍”的加仓规则（负偏、高胜率、有限资金下期望为零或负）；概率论语境指条件期望等于当前值的随机过程（做市、反转文献里“价格是鞅”指后者）。两者无关。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 - **Mean reversion（均值回归）**：某个量回到平均值附近的倾向。
 - **MEV（最大可提取价值）**：通过排序区块链交易获得的利润。见 [DeFi 与 AMM](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)。
 - **Microprice（微观价格）**：按订单簿不平衡调整后的中间价。
@@ -99,6 +104,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **p-value（p 值）**：如果没有真实效应，出现至少如此极端结果的概率。
 - **R-multiple（R 倍数）**：交易盈亏除以承担的风险金额（1R = 初始风险）。
 - **Rebalance（再平衡）**：把权重重新调回目标。
+- **Rebalancing premium（再平衡溢价 / 波动率收割）**：常数权重组合的几何增长比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)；是波动率拖累恒等式的对偶面，对照基准不是最佳资产。见[波动率拖累与再平衡溢价](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)。
 - **Regime（市场状态）**：行为稳定的市场环境（例如低利率、高通胀）。
 - **Risk of ruin（破产风险）**：亏到无法继续的概率。
 - **Risk parity（风险平价）**：让每个资产贡献相等风险的加权方式。见[风险平价](../02-strategies/multi-asset/risk-parity.md)。

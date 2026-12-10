@@ -51,6 +51,7 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 - **波动率与到达率在线标定**：$\sigma$ 用最近数分钟已实现波动率（或 Parkinson/Garman-Klass 估计）；$A, k$ 需按近期逐笔成交深度统计定期重标定。
 - **极值保护（Price Protection）**：报价必须受限于盘口 Tick 精度与最小盈利价差（必须覆盖手续费率与预期逆向选择成本），遇波动率剧烈跳升或单边剧烈失衡时触发暂停报价（Quoting Halt）。
 - **多档阶梯挂单（Multi-Level Layering）**：大资金做市时不可把全部额度压在最前档，可按 GLFT 中心向外延展 2–4 档分层挂单，兼顾被动成交率与深层尾部防插针。
+- **网格是 AS / GLFT 的退化形式**：固定价差、保留价 $r$ 不随库存 $q$ 偏斜（即 $\gamma \to 0$ 且无 $Q_{\max}$ 截断）的多层挂单就是一张网格；它放弃了 AS/GLFT 最核心的库存偏斜与硬库存上限，所以在单边行情里必然满仓逆势。把网格当独立“圣杯”之前先问：为什么不做偏斜？见[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。
 
 ---
 
@@ -67,3 +68,4 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
 - [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
+- [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)

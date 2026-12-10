@@ -1,23 +1,23 @@
 ---
 id: risk-volatility-drag-and-leverage-decay
-title: "波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学"
+title: "波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割"
 domain: 05-risk-portfolio
 subdomain: leverage
 kind: concept
 markets: [equities, crypto-perp, multi-asset]
-tags: [volatility-drag, leverage-decay, compounding, kelly, path-dependence]
+tags: [volatility-drag, leverage-decay, compounding, kelly, path-dependence, rebalancing-premium, volatility-harvesting]
 evidence: peer-reviewed
 sources:
   - "Edward O. Thorp (2006), The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market"
   - "Cheng & Madhavan (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds"
   - "Robert Carver (2015), Systematic Trading"
 updated: 2026-12-10
-summary: "几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2）；加 L 倍杠杆会使方差放大 L² 倍，导致高波动震荡市下必然出现复利侵蚀。"
+summary: "几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。"
 ---
 
-# 波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学
+# 波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割
 
-> **核心判断**：投资者的真实财富增长取决于**几何平均收益**而非算术平均收益；加 $L$ 倍杠杆只把期望收益放大 $L$ 倍，却把方差拖累放大 $L^2$ 倍——在震荡市中，即使标的最终回到原点，高倍杠杆组合也会因为**每日再平衡的复利损耗（Volatility Drag）** 而严重缩水。
+> **核心判断**：投资者的真实财富增长取决于**几何平均收益**而非算术平均收益；加 $L$ 倍杠杆只把期望收益放大 $L$ 倍，却把方差拖累放大 $L^2$ 倍——在震荡市中，即使标的最终回到原点，高倍杠杆组合也会因为**每日再平衡的复利损耗（Volatility Drag）** 而严重缩水。同一恒等式反过来读就是**再平衡溢价（Rebalancing Premium）**：分散并定期调回目标权重的组合，几何增长比成分几何增长的加权平均多出一项与“成分间收益差方差”成正比的溢价。
 
 ---
 
@@ -60,10 +60,29 @@ $$g(L) = L\mu - \frac{1}{2}L^2\sigma^2$$
 
 ---
 
-## 4. 失效方式与局限边界
+## 4. 对偶面：再平衡溢价 / 波动率收割（Shannon's Demon / Diversification Return）
+
+第 1 节的 $g = \mu - \tfrac{1}{2}\sigma^2$ 对组合同样成立：常数权重 $w_i$ 的组合满足 $\mu_p = \sum_i w_i\mu_i$、$\sigma_p^2 = \sum_i\sum_j w_i w_j\sigma_{ij}$，于是
+
+$$g_p = \sum_i w_i g_i + \frac{1}{2}\left(\sum_i w_i\sigma_i^2 - \sigma_p^2\right) = \sum_i w_i g_i + \frac{1}{2}\sum_{i<j} w_i w_j\,\mathrm{var}(r_i - r_j)$$
+
+第二项就是再平衡溢价（也叫 diversification return 或 volatility harvesting）：
+
+- **两资产等权、等 $\sigma$、相关系数 $\rho$**：溢价 $= \tfrac{1}{4}\sigma^2(1-\rho)$，相关性越低溢价越大，$\rho = 1$ 时为零；
+- **单资产 + 现金、风险资产权重 $w$**：买入持有的拖累是 $w\cdot\tfrac{1}{2}\sigma^2$，定期调回 $w$ 后降为 $w^2\cdot\tfrac{1}{2}\sigma^2$，差额 $\tfrac{1}{2}w(1-w)\sigma^2$ 即溢价；
+- **Shannon's Demon**：50/50 股票 / 现金，股票先跌 50% 再涨 100% 回到原点，调回 50/50 两次的组合净值为 $1 \to 0.75 \to 1.125$，而买入持有仍是 1——价格零净变动、组合却赚了 12.5%，赚的是“跌时买、涨时卖”的再平衡流。
+
+溢价成立的三个前提必须说清：
+
+1. **对照基准是成分几何增长的加权平均 $\sum_i w_i g_i$**，既不是最佳资产，也不是同一篮子的买入持有（后者长期由增长最快的成分主导）；强趋势中持续卖出领先者，再平衡组合跑输买入持有是常态而非失效。
+2. **溢价是 $\sigma^2$ 量级的二阶项**，必须盖过换手成本；网格、缓冲带、限速规则都是在“收割多少波动”与“付多少费用”之间取平衡，见[缓冲与换手限速](buffering-and-turnover-speed-limit.md)与[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)——后者是再平衡溢价在单资产、价格维度上的离散化实现。
+3. **崩盘接刀**：溢价假设“跌了会回来”，结构性下跌（信用破产、退市）时再平衡只是纪律性地持续买入归零资产，见[LUNA / UST 尸检](../07-postmortems-cases/case-defi-luna-ust-depeg-2022.md)。
+
+## 5. 失效方式与局限边界
 
 1. **厚尾与跳空修正**：$\mu - \frac{1}{2}\sigma^2$ 仅在连续扩散（高斯）假设下成立；真实市场存在负偏度（$S < 0$）与高峰度（$K > 3$）跳空，实际拖累远大于 $\frac{1}{2}L^2\sigma^2$，且单日跌幅超过 $1/L$ 时固定杠杆组合直接爆仓归零。
 2. **融资成本与资金费率叠加**：公式中的 $\mu$ 必须扣除 $(L-1)r_{\text{borrow}}$（借贷利息或永续多头资金费率）；在高利率或高正资金费率环境下，即使标的横盘低波，杠杆持仓也会被融资成本持续放血。
+3. **再平衡溢价不是免费午餐**：它只在“波动 + 多个不完全相关的正漂移资产 + 低换手成本”同时满足时为正；把单资产网格或马丁格尔摊平当成“波动率收割”，忽略的是成分只有一个是负漂移调整后的资产，$\sum_i w_i g_i$ 本身就可能是负的，见[马丁格尔 / DCA / 反马丁仓位卡](martingale-dca-anti-martingale-sizing.md)。
 
 ---
 
@@ -72,4 +91,6 @@ $$g(L) = L\mu - \frac{1}{2}L^2\sigma^2$$
 - [凯利公式（以及为什么不该用全凯利）](kelly-criterion.md)
 - [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
-- [仓位管理](kelly-criterion.md)
+- [马丁格尔、定投 DCA 与反马丁加仓](martingale-dca-anti-martingale-sizing.md)
+- [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
+- [缓冲区与换手限速](buffering-and-turnover-speed-limit.md)

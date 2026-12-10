@@ -80,6 +80,7 @@ def safe_fractional_kelly(mu_ann, sigma_ann, n_years, fraction=0.35, max_leverag
 2. **厚尾跳跃击穿连续凯利假设**：连续凯利公式 $f^* = \mu/\sigma^2$ 依赖二阶泰勒展开（忽略三阶偏度与四阶峰度）；在卖期权、加密永续高杠杆或套息策略中，一次 $-30\%$ 闪崩跳空可以直接在 $1\times$ 凯利下触发强平，根本等不到长期收敛。
 3. **多策略独立算凯利忽略相关矩阵 $\boldsymbol{\Sigma}$**：对 5 个表面不同的加密山寨币策略各自按单资产半凯利分配 $1\times$ 杠杆，总名义敞口达 $5\times$；一旦比特币暴跌导致山寨币相关性跃升至 $0.9$，组合实际处于严重超凯利状态。
 4. **忽略融资成本与维持保证金路径依赖**：套用无摩擦凯利杠杆，未扣除永续资金费率、借贷利率或交易所阶梯维持保证金率（MMR），在连续逆风期因强平或 ADL 提前出局。
+5. **反向加仓序列就是反凯利**：马丁格尔“越亏越加倍”等价于让有效凯利系数随回撤递增，必然穿过 $2f^*$ 的零增长边界；反马丁 / 金字塔只加浮盈仓，则是凯利“按余额比例下注”的离散化。有限资金下的破产概率与每周期期望推导见[马丁格尔 / DCA / 反马丁仓位卡](martingale-dca-anti-martingale-sizing.md)。
 
 ## 关联卡片
 
@@ -88,4 +89,5 @@ def safe_fractional_kelly(mu_ann, sigma_ann, n_years, fraction=0.35, max_leverag
 - [回撤熔断与退出纪律](drawdown-circuit-breakers-and-exit.md)
 - [波动率目标策略](../02-strategies/multi-asset/volatility-targeting.md)
 - [相关性崩溃与分散化失效](correlation-breakdown-and-diversification.md)
+- [马丁格尔、定投 DCA 与反马丁加仓（马丁格尔 = 反凯利）](martingale-dca-anti-martingale-sizing.md)
 - [交易者的概率论](../01-foundations/probability.md)

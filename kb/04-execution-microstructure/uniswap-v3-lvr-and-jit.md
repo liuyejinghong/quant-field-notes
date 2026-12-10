@@ -64,6 +64,10 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 
 ---
 
+## 5. CEX 网格 = 离散化的链下集中流动性
+
+把一条 CEX 网格（固定步长、每格等量、区间 $[P_a, P_b]$）与 Uniswap v3 区间 LP 并排看：两者都在区间内“跌买涨卖”、都在出界后退化为单边资产、都对价格持负凸性。恒定乘积是全区间连续几何网格的极限形式，v3 区间就是网格区间；网格每笔被动成交后的即时逆向选择（约 $\tfrac{1}{2}\lvert\Gamma\rvert\cdot(\Delta P)^2$ 量级）就是 LVR 在离散时间下的逐笔体现，必须由价差 / 手续费覆盖。网格策略的逐格盈亏公式与破网死法见[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。
+
 ## 失效方式与常见陷阱
 
 - **只看页面显示的“APR 年化手续费率”盲目入池**：UI 面板显示的 APR 只算毛手续费，完全不扣除 LVR 与价格下跌引起的资产净值缩水。
@@ -77,3 +81,4 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 - [MEV、PBS 与 DEX-CEX 套利机制](mev-pbs-and-orderflow-protection.md)
 - [链上数据与指标分析](onchain-data.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
+- [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
