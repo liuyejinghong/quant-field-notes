@@ -7,7 +7,7 @@
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
 > - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
-[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [外挂技能定义](skill/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
+[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [查库 Skill](skill/SKILL.md) · [扫库 Skill](skills/kb-scan/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 
@@ -31,18 +31,25 @@ cd quant-field-notes
 mkdir -p ~/.local/bin
 ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
 
-# 按你使用的 AI 工具挂接 Skill（任选其一或多个）
+# 按你使用的 AI 工具挂接查库 Skill（任选其一或多个）
 ln -sfn "$(pwd)/skill" ~/.gemini/config/skills/quant-field-notes   # Antigravity / Gemini
 ln -sfn "$(pwd)/skill" ~/.claude/skills/quant-field-notes          # Claude Code
 ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes          # Codex / 通用 .agents 生态
+
+# （可选）挂接批量扫库与开源源码审计入库 Skill（kb-scan）
+ln -sfn "$(pwd)/skills/kb-scan" ~/.gemini/config/skills/kb-scan    # Antigravity / Gemini
+ln -sfn "$(pwd)/skills/kb-scan" ~/.claude/skills/kb-scan           # Claude Code
+ln -sfn "$(pwd)/skills/kb-scan" ~/.agents/skills/kb-scan           # Codex / 通用 .agents 生态
 ```
 
 挂接完成后，在任意项目里直接对 Agent 说：
 - *“先查一下量化知识库，看看这个指标有没有重绘或过拟合先例”*
 - *“对照知识库里的回测引擎失真和反过拟合清单，帮我审一遍这套策略代码”*
 - *“检索知识库里关于零费率做市、挂单队列和逆向选择的实战经验”*
+- *“用 kb-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”*（挂接 `kb-scan` 后可用）
+- *“用 kb-scan 审计这个 GitHub 量化仓库的源码，把核心机制和失效边界沉淀进知识库”*（挂接 `kb-scan` 后可用）
 
-Agent 会自动调用检索工具精准定位并读取对应卡片，不需要你手动贴文档。
+Agent 会自动调用检索工具精准定位并读取对应卡片，或在执行 `kb-scan` 时按“存量盘点与源码审计 → 三分流提案确认 → 按规范入库过门禁 → 独立编辑复核”三阶段沉淀新知识。
 
 ### 2. 升级本地混合语义检索 + MCP（可选，推荐重度用户）
 
@@ -110,5 +117,5 @@ python3 scripts/kb.py lint --strict
 ## 协议与致谢 / License & Attribution
 
 - **代码（`scripts/`、`tests/`、`.github/`）**：[MIT License](LICENSE)。
-- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skill/`）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skill/`、`skills/`）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - **上游致谢**：本库在严格遵守原始开源协议前提下，去壳改编并综合提炼自 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（CC BY 4.0）、[tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（MIT）、[stefan-jansen/machine-learning-for-trading](https://github.com/stefan-jansen/machine-learning-for-trading)（MIT）、[nkaz001/hftbacktest](https://github.com/nkaz001/hftbacktest)（MIT）、[je-suis-tm/quant-trading](https://github.com/je-suis-tm/quant-trading)（Apache-2.0）、[rolling-panda-san/notebooks](https://github.com/rolling-panda-san/notebooks)（MIT）、[pst-group/pysystemtrade](https://github.com/pst-group/pysystemtrade)（GPL-3.0）等开源社区资产；完整来源与协议清单见 [sources/README.md](sources/README.md)。

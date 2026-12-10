@@ -434,6 +434,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
         "- [SCHEMA.md](SCHEMA.md): Card frontmatter schema, evidence levels, and ingestion workflow.",
         "- [INDEX.md](INDEX.md): Full human-readable categorized catalog.",
         "- [skill/SKILL.md](skill/SKILL.md): Thin cross-agent skill for on-demand retrieval and ingestion.",
+        "- [skills/kb-scan/SKILL.md](skills/kb-scan/SKILL.md): Portable 3-stage domain sweep, GitHub source-code audit, and batch curation skill.",
         "- [sources/README.md](sources/README.md): External source registry and licenses.",
         "",
         "## Knowledge Domains",

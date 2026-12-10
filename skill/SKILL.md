@@ -51,6 +51,8 @@ description: On-demand quantitative trading knowledge base (strategies, backtest
 
 ## 工作流 B：把新文章 / 论文 / 复盘编译入库
 
+> 若需系统扫描整个量化子领域或批量审计多个 GitHub 开源仓库源码后入库，请直接使用配套的 [kb-scan Skill](../skills/kb-scan/SKILL.md)。
+
 当用户丢来一篇新文章、GitHub 仓库、论文或脱敏后的实战踩坑要求入库时：
 
 1. **先查重**：运行 `$KB_CLI query "<主题>" --top 5`，判断是**更新已有卡片**还是**新建一张原子卡片**。
