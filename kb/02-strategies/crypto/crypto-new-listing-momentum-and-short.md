@@ -10,7 +10,8 @@ evidence: empirical
 sources:
   - "Binance Research (2024). *Low Float & High FDV: How Did We Get Here?*"
   - "Crypto empirical tokenomics studies on post-listing TGE return decay & unlock overhangs."
-updated: 2026-12-10
+  - "suoha888/Trader-Archives (MIT) — vida_bwe (@Vida_BWE) shell-value floor heuristic; agintender (@agintender) delisting-squeeze mechanics; thankucrypto (@thankUcrypto) pre-delisting shell-dump case (heuristic)"
+updated: 2026-12-11
 summary: "低流通高 FDV 新币上线后常因早期空投抛压与持续解锁稀释呈现长期均值衰减，但极低流通盘使其极易成为做市商与大户联合逼空的重灾区。"
 ---
 
@@ -53,6 +54,12 @@ summary: "低流通高 FDV 新币上线后常因早期空投抛压与持续解�
 - 实盘回测必须包含新币池的**完整样本（含已下架/归零或暴涨退市币种）**，避免因交易所下架高风险合约导致的幸存者偏差。
 - 建仓时应优先采用限价拆单并结合实时盘口深度监控，避免在流动性极薄的新币合约上被大额市价冲击吃掉数日利润。
 
+### 4. 壳价值底价、重新定单位与下架前逼空（`heuristic`）
+
+- **壳价值底价**：大所合约/现货上市席位本身给低流动性小币一个**隐性市值下限**——从业者给出的加法式：币安合约席位约 `$10M` + Coinbase 现货席位约 `$5M` + Upbit KRW 市场席位约 `$10M` + Meme 属性溢价约 `$3M`，合计约 `$28M` 作为“软底”。用法：小币市值跌到席位总和附近时，继续做空的赔率变差；但它不是硬底——席位随下架公告归零，且提出者自述持有相关仓位（立场偏差）。
+- **重新定单位的二次上币效应**：当代币以固定比率（如 1:10）换成新代码并获交易所支持时，会同时获得“新代码 + 更低名义单价 + 重新曝光”，盘面表现近似二次上币；基本面未变，只是注意力与单位偏差被重置。换币窗口存在新旧代码比价套利，未及时兑换的旧币持仓会失去流动性。
+- **下架前空头逼空**：交易所宣布下架某合约时，通常同步前移维持保证金/强平线、调整结算规则并剥离保险基金；空头必须平仓但现货无券可借，任何一点买盘都能把价格与资金费率推向极端。有案例显示项目方在下架前增发一倍代币、“卖壳给游资”后异常拉盘，再归于归零路径。因此“下架 = 无脑做空”是错的：逼空先于崩塌，空头往往死在最后一段。
+
 ## 失效方式与反面证据
 
 - **低流通高度控盘与恶意逼空（Short Squeeze）**：由于新币初期大部分筹码集中于项目方、做市商与少数大户手中，现货借币几乎为零。一旦散户与量化基金一致做空新币永续，控盘方只需少量资金拉升现货即可制造现货溢价，同时把永续资金费率打到每 4 小时 $-2\%$（年化超过 $-4000\%$），空头在“价格上涨 + 天价负费率扣血”双重绞杀下极易爆仓。
@@ -65,7 +72,7 @@ Binance Research (2024). *Low Float & High FDV: How Did We Get Here?*
 
 ## 关联卡片
 
-[加密跨截面因子](crypto-cross-sectional-factors.md) · [加密趋势跟踪](crypto-trend-following.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md)
+[加密跨截面因子](crypto-cross-sectional-factors.md) · [加密趋势跟踪](crypto-trend-following.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md) · [永续下架清算与解锁重估](crypto-token-unlocks-delistings-governance.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。做空低流通新币面临控盘逼空与天价负资金费率双杀，必须严格限制单币权重与组合总空头杠杆。

@@ -12,7 +12,8 @@ sources:
   - "Edward O. Thorp (2006), The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market"
   - "enarjord/passivbot (Unlicense), passivbot-rust/src/{entries.rs, closes.rs, dynamic.rs} 源码审计"
   - "hummingbot/hummingbot (Apache-2.0), hummingbot/strategy_v2/executors/dca_executor/dca_executor.py 源码审计"
-updated: 2026-12-10
+  - "suoha888/Trader-Archives (MIT) — 17zxhold (@17zxhold) profit-pyramiding (“滚仓”) practice; ztzzbtc (@ZTZZBTC) exhaustion-tactics postmortem (heuristic)"
+updated: 2026-12-11
 summary: "马丁格尔是“越亏越加倍”的反凯利仓位规则：有限资金下每周期期望为零或负，破产概率随可承受加倍次数指数下降却永不为零；定投 DCA 只降方差不造 Alpha，反马丁/金字塔才是与凯利同向的加仓方式。"
 ---
 
@@ -99,6 +100,20 @@ $$\mathbb{E}[V_{\text{DCA}}] = \frac{S_0}{n}\sum_{i=1}^{n} e^{\mu (T - t_i)} \;\
 - 收益分布：正偏、低胜率、依赖趋势持续（Hurst $H > 0.5$ 类体制，见[Hurst 指数与方差比](../01-foundations/hurst-exponent-and-variance-ratio.md)）；震荡市会连续被止损，必须与趋势过滤器或波动率目标同用。
 - 与凯利同向：凯利仓位 $f^* = \mu/\sigma^2$ 是**按当前余额比例下注**，余额增长则注额增长、回撤则注额收缩；反马丁正是这一规则的离散化。马丁格尔恰好相反——回撤越深注额越大，等价于让有效凯利系数随回撤递增，必然穿过 $2f^*$ 的零增长边界，见[凯利公式](kelly-criterion.md)。一句话：**马丁格尔 = 反凯利**。
 
+### 4.1 实战变体：浮盈滚仓的硬性前提（`heuristic`）
+
+小资金实战者口中的“滚仓”是反马丁的离散化版本，但只有满足以下全部条件时才与亏损倍投本质相反，缺一条就退化为另一种形式的加杠杆：
+
+| 要素 | 滚仓规则 | 与马丁格尔的对照 |
+|---|---|---|
+| 加仓触发 | 仅当浮盈 ≥ $k \cdot \text{ATR}$ 或 ≥ 预设涨幅时加仓 | 马丁格尔在浮亏时加仓 |
+| 资金来源 | 加仓保证金来自浮盈，不注入新本金 | 马丁格尔依赖外部本金续命 |
+| 止损迁移 | 每次加仓后把整体止损抬到**新成本位 + 费用**的保本点 | 马丁格尔没有止损，只有“再等一档” |
+| 单笔上限 | 单笔保证金不超过预设上限，总名义有硬顶 | 马丁格尔仓位按 $m^k$ 无顶增长 |
+| 退出 | 止损被抬后即为“免费期权”，最差保本离场 | 最差情形是全部层级同时套牢 |
+
+反杀警示：浮盈滚仓的正偏度是用**回撤放大**换来的——仓位越滚越大，止损距离 × 放大后的仓位意味着一次正常回吐就会抹掉大部分浮盈；若价格跳空穿过保本止损，“免费期权”会以远低于保本价的成交变成实亏。公开叙事里“滚仓成功”的样本几乎全部来自单边行情中的幸存者，同一批人在其他阶段的滚仓爆仓记录不会被晒出来；有实战者自述其滚仓多单在疲劳战术下被耗死后，才重建为带硬止损的系统。结论：滚仓可以当作反马丁的执行细节，但不能被当作独立 Alpha。
+
 ## 5. 生产去毒化：把马丁类骨架做成能活的系统
 
 开源实现里没有“真马丁格尔”，只有被护栏阉割后的次几何 DCA：
@@ -143,3 +158,4 @@ $$\mathbb{E}[V_{\text{DCA}}] = \frac{S_0}{n}\sum_{i=1}^{n} e^{\mu (T - t_i)} \;\
 - [Passivbot 架构审计](../06-research-systems/passivbot-architecture.md)
 - [Hummingbot 与 Freqtrade 框架对比](../06-research-systems/hummingbot-and-freqtrade-comparison.md)
 - [海龟唐奇安突破（反马丁实践例）](../02-strategies/multi-asset/turtle-donchian-breakout.md)
+- [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)

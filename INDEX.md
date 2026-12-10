@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **231** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **241** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,12 +15,12 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 19 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 79 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 83 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 17 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 24 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 13 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 27 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 15 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 27 |
-| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 18 |
+| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 19 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 24 |
 
@@ -65,6 +65,9 @@ python3 scripts/kb.py map
 | [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md) | `crypto` | `strategy` | `practitioner` | 网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。 |
 | [加密永续合约强平瀑布与去杠杆后流动性反弹](kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md) | `crypto` | `strategy` | `empirical` | 利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。 |
 | [交易所新币上线高估值衰减与做空结构性风险](kb/02-strategies/crypto/crypto-new-listing-momentum-and-short.md) | `crypto` | `strategy` | `empirical` | 低流通高 FDV 新币上线后常因早期空投抛压与持续解锁稀释呈现长期均值衰减，但极低流通盘使其极易成为做市商与大户联合逼空的重灾区。 |
+| [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](kb/02-strategies/crypto/crypto-news-trading-latency-and-mm-defense.md) | `crypto` | `strategy` | `practitioner` | 新闻交易的本质是对信息滞后群体抢先定价：只做距一手源 60 秒内、突发、发生在人气龙头且盘面无内幕痕迹的事件，以官方原文核验真伪、分钟级持仓、约 1% 硬止损；延迟量级与做市商反制决定可行边界。 |
+| [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](kb/02-strategies/crypto/crypto-perp-dex-mechanism-arb-and-points-ev.md) | `crypto` | `strategy` | `practitioner` | Perp DEX 积分挖矿的账本只有两行：磨损率（手续费 + 双腿滑点 + 净资金费 / 单边交易量）与每分期望价值（FDV × 空投比例 / 总积分）；机制套利（负点差、亏损返还）半衰期极短，规则突变可让 EV 在两周内转负。 |
+| [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md) | `crypto` | `strategy` | `practitioner` | 股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。 |
 | [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md) | `crypto` | `strategy` | `empirical` | 加密原生结构事件具备大资金难以下手的容量甜蜜区：Keyrock 16,000+ 次解锁实证显示 90% 解锁承压且团队断崖解锁均跌约 25%（须提前 30 天布局而非当日追空）；下架看多空 OI 偏斜，费用开关看现金流重估。 |
 | [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) | `crypto` | `strategy` | `peer-reviewed` | 利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。 |
 | [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) | `crypto` | `strategy` | `peer-reviewed` | 单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。 |
@@ -82,6 +85,7 @@ python3 scripts/kb.py map
 | [基于 Copula 尾部相依的非线性统计套利](kb/02-strategies/equities/copula-pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 通过 Sklar 定理分离边缘分布与联合相依结构，利用条件概率 P(U<=u\|V=v) 捕捉非正态、非线性的尾部协同偏离。 |
 | [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](kb/02-strategies/equities/corporate-events-ma-rebalance-spinoff.md) | `equities` | `strategy` | `peer-reviewed` | 三大经典公司行为套利分化显著：并购套利本质是卖出虚值看跌期权的极端负偏态；S&P 500 指数纳入效应已因提前抢跑近乎归零；公司分拆的制度性强制抛售仍是中小资金最有韧性的结构缝隙。 |
 | [横截面动量](kb/02-strategies/equities/cross-sectional-momentum.md) | `equities` | `strategy` | `peer-reviewed` | 买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。 |
+| [币股（DAT / Digital Asset Treasury）：mNAV 溢价、每股含币增速与融资稀释飞轮](kb/02-strategies/equities/digital-asset-treasury-mnav-and-dilution.md) | `equities` | `concept` | `practitioner` | 币股 = 上市公司持币 + 以高于净值的价格增发/发债买币的反射性飞轮：只有“每股含币增速 > 完全稀释股数增速”时融资才增值；mNAV 跌向 1 的瞬间飞轮反转，增发变毁灭性摊薄。 |
 | [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md) | `equities` | `strategy` | `peer-reviewed` | 股票在预期财报公告前后数日平均录得显著高于非公告期的超额收益，但该策略极度依赖无前视偏差的预期公告日历，且面临极高换手成本、季报日历集中与公告跳空尾险。 |
 | [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md) | `equities` | `strategy` | `practitioner` | 结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的高换手跳空爆发（Episodic Pivot），捕捉机构建仓启动段。 |
 | [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md) | `equities` | `strategy` | `peer-reviewed` | 在行业或细分板块横截面上买强卖弱，可用低成本 ETF 直接捕捉宏观盈利周期轮动；其统计显著性高度依赖最近 1 个月的行业续涨而非 12-1，且窄池集中度与样本外回撤不可低估。 |
@@ -163,6 +167,7 @@ python3 scripts/kb.py map
 | 卡片 | 子类 | 类型 | 证据等级 | 一句话核心判断 |
 | :--- | :--- | :--- | :--- | :--- |
 | [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md) | `auctions` | `concept` | `practitioner` | 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。 |
+| [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md) | `counterparty-risk` | `concept` | `practitioner` | 成交量可零成本刷，未平仓合约每张都锁真实保证金；用日均量/核心储备与未平仓名义/核心储备两把尺子，以链上全额锁仓平台为基准识别刷量与储备口径粉饰；盈利后的冻结、回滚与和解是更直接的对手方风险。 |
 | [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](kb/04-execution-microstructure/perp-mechanics-mark-adl-margin.md) | `crypto-perp` | `concept` | `empirical` | 永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。 |
 | [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md) | `execution` | `concept` | `peer-reviewed` | 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。 |
 | [Maker-First 被动限价执行与逆向选择控制](kb/04-execution-microstructure/maker-first-and-adverse-selection.md) | `execution` | `concept` | `empirical` | 对高换手策略而言，将开仓与常规平仓由市价 Taker 切换为受控的 Maker-First 被动挂单，往往比调优信号参数具有更高确定性的零过拟合收益，但保护性止损绝不可改为被动单。 |
@@ -173,6 +178,7 @@ python3 scripts/kb.py map
 | [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](kb/04-execution-microstructure/lob-queue-priority-and-microprice.md) | `lob` | `concept` | `peer-reviewed` | 限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）撮合排队订单；相比简单中间价，按盘口不平衡度加权的 Microprice 能更准确预测短期真实公允价格移动。 |
 | [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](kb/04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md) | `market-making` | `concept` | `peer-reviewed` | 做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。 |
 | [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](kb/04-execution-microstructure/markout-and-adverse-selection-audit.md) | `market-making` | `concept` | `empirical` | Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。 |
+| [加密做市商借币期权协议（Token Loan + Call Option）与低流通控盘足迹](kb/04-execution-microstructure/mm-token-loan-call-option-and-operator-terms.md) | `market-making` | `concept` | `practitioner` | 山寨币做市协议的标准骨架是“借币 + 欧式看涨期权”：项目方零现金借出 1%–5% 流通量，做市商获得免费上行期权并用 Delta 对冲在更高价位持续卖出，形成结构性抛压；MOVE 案例证明条款会在 TGE 当日被兑现为砸盘。 |
 | [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](kb/04-execution-microstructure/retail-zero-fee-market-making.md) | `market-making` | `concept` | `empirical` | 零 Maker 费率（如 USDC 永续 0% 挂单或 0/0 链上订单簿）是个人小资金跨过高频做市费率死线的唯一门票；盈利依赖主场 Lead-Lag 公允价与 GLFT 偏斜，但受极低容量、UFR 限频与负偏态黑天鹅硬约束。 |
 | [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md) | `market-rules` | `concept` | `practitioner` | 程序化交易须先报告后交易、重大变更即报；高频交易按单账户申报加撤单每秒 ≥300 笔或单日 ≥20,000 笔认定，附带额外报告、更严监控与差异化收费；四类异常行为应在下单通道上用双窗口限流器事前拦截。 |
 | [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md) | `market-rules` | `concept` | `practitioner` | 梳理美股实盘最常触发限仓、强平与税务亏损的五大基础制度：T+1 结算与现金账户 GFV、2026 年 FINRA Rule 4210 废除 25,000 美元 PDT 门槛后的实时保证金制、Reg T 与组合保证金差异、MWCB/LULD 熔断规则以及 61 天洗售与小盘股增发稀释陷阱。 |
@@ -184,6 +190,7 @@ python3 scripts/kb.py map
 | [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk、AM/PM 结算与 Box Spread](kb/04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md) | `options-clearing` | `concept` | `practitioner` | 期权交易者最惨烈的意外亏损往往不是看错方向，而是栽在清算与到期机制上：OCC $0.01 自动行权与 17:30 ET 盘后反行权窗口引发价差“断腿”裸敞口、除息日前夕被提前指派赔付股息、到期钉扎风险（Pin Risk）以及 SPX AM 结算 SOQ 跳空。 |
 | [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md) | `order-flow` | `concept` | `peer-reviewed` | 当市场出现大量单边知情交易时，做市商与被动挂单方会持续遭受逆向选择损失；VPIN 在成交量时钟下实时度量买卖不平衡占比，用于提前预警流动性枯竭与闪崩。 |
 | [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](kb/04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md) | `order-routing` | `concept` | `peer-reviewed` | 零佣金不等于零成本：零售单被批发商以次美分内部化通常可获 NBBO 内侧价格改善（E/Q < 1），但跨券商来回执行损耗仍相差近 6.5 倍，叠加 Make-Take 返佣路由冲突与 BJZZ 方向误判，必须用 Rule 605/606 实测审计。 |
+| [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](kb/04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md) | `perpetual-futures` | `concept` | `practitioner` | 永续引擎三大黑盒：资金费率（利率项 + 溢价项 clamp、动态 8/N 结算）、标记价算法（TWAP vs 深度加权）与清算瀑布三阶段（IOC 砸盘→保险基金→ADL 分段排名），共同决定持仓成本、爆仓价与盈利腿被强平的顺序。 |
 | [Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险](kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md) | `prediction-markets` | `strategy` | `practitioner` | Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。 |
 | [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md) | `tca` | `checklist` | `empirical` | 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。 |
 
@@ -194,6 +201,8 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | :--- | :--- |
 | [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) | `—` | `concept` | `peer-reviewed` | 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。 |
 | [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md) | `covariance-cleaning` | `concept` | `peer-reviewed` | 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。 |
+| [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md) | `discretionary-practice` | `concept` | `practitioner` | 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。 |
+| [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](kb/05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md) | `discretionary-practice` | `checklist` | `practitioner` | 高杠杆下满仓复利的终点是零：一次穿仓、一次交易所暴雷或一次情绪失控就清空此前全部收益。把“交易所账面数字”换成不可回撤的场外净值，靠的是战役完结定比提现、场内余额硬上限与场外储备 ≥ 场内风险金三条机械规则。 |
 | [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) | `exits` | `concept` | `empirical` | 止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。 |
 | [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md) | `leverage` | `concept` | `peer-reviewed` | 几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。 |
 | [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md) | `portfolio` | `pitfall` | `empirical` | 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。 |
@@ -255,6 +264,7 @@ python3 scripts/kb.py map
 | [案例尸检：LUNA/UST 死亡螺旋（算法稳定币套利失效与链上预言机延迟教训）](kb/07-postmortems-cases/case-defi-luna-ust-depeg-2022.md) | `defi-crash` | `case-study` | `empirical` | 2022 年 5 月算法稳定币 UST 脱离 1 美元锚定，因内生铸销机制在信心崩溃时触发 LUNA 无限增发死亡螺旋，同时多协议预言机喂价延迟被套利者掏空池子，一周蒸发逾 400 亿美元市值。 |
 | [案例尸检：2009 动量崩盘与 Daniel-Moskowitz 动态波动率缩放补救](kb/07-postmortems-cases/case-momentum-crash-2009.md) | `factor-crash` | `case-study` | `peer-reviewed` | 2009 年 3–5 月美股危机见底反弹时，传统赢家减输家动量组合因做空高 Beta 崩盘股暴亏逾 40%；Daniel & Moskowitz 揭示其期权性左尾结构并提出动态波动率缩放补救，使夏普几乎翻倍。 |
 | [案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md) | `leverage-crisis` | `case-study` | `empirical` | 1998 年 LTCM 以 25:1 以上高杠杆运行全球固定收益收敛套利，在俄罗斯违约引发的流动性踩踏中遭遇跨策略相关性趋 1，4 个月亏损 46 亿美元并触发系统性救助。 |
+| [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](kb/07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md) | `market-structure-failure` | `case-study` | `empirical` | JELLY 用碎片化现货污染预言机，把巨亏空头转嫁给共享抵押的 HLP；10·11 全网约 190–200 亿美元爆仓中，Binance 盘内 USDe 砸至 0.65 美元而链上近 1 美元，内部价折算抵押品触发被动加杠杆级联。 |
 | [案例尸检：2010 美股闪电崩盘（无价限执行算法、做市商撤单与跨市场流动性真空）](kb/07-postmortems-cases/case-flash-crash-2010.md) | `microstructure` | `case-study` | `empirical` | 2010 年 5 月 6 日，某基金用无价格限制的成交量比例算法抛售 41 亿美元 E-mini 标普期货，引发做市商库存饱和撤单与跨市场传导，道指在 20 分钟内暴跌近千点并出现 1 美分成交荒诞报价。 |
 | [案例尸检：Knight Capital 2012（废弃开关复用与漏部署致 45 分钟亏 4.4 亿美元）](kb/07-postmortems-cases/case-knight-capital-2012.md) | `ops-disaster` | `case-study` | `empirical` | 2012 年 Knight Capital 因复用废弃功能开关且 8 台路由服务器漏部署 1 台，开盘 45 分钟内向纽交所狂发数百万笔错单亏损 4.4 亿美元并濒临破产。 |
 | [假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试](kb/07-postmortems-cases/case-falsification-log.md) | `postmortem` | `case-study` | `empirical` | 以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。 |

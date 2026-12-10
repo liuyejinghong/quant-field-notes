@@ -10,7 +10,8 @@ evidence: peer-reviewed
 sources:
   - "Jason Milionis, Ciamac C. Moallemi, Tim Roughgarden & Anthony Lee Zhang (2022), Automated Market Making and Loss-Versus-Rebalancing (LVR)"
   - "Empirical Uniswap v3 LP & JIT liquidity studies"
-updated: 2026-12-10
+  - "suoha888/Trader-Archives (MIT) — cj (@gch_enbsbxbs) CLMM practitioner heuristics (heuristic): range-exit loss, 1-hour fee cover, rebalancing, private RPC"
+updated: 2026-12-11
 summary: "集中流动性（Uniswap v3）虽然成倍放大手续费资本效率，但也以同样倍数放大了 LP 被套利者收割的再平衡损失 LVR；被动 LP 必须与单区块精准插入的 JIT 流动性激烈竞争。"
 ---
 
@@ -61,6 +62,11 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 
 1. **高费率/低毒流池优先**：优先选择长尾交易对或高手续费档位（如 0.30% / 1.00% 池），或相关性极高的同锚定资产池（如稳定币对、LST/ETH），把 $\sigma^2$ 压到极低。
 2. **Delta-Neutral 动态对冲评估**：机构级 v3 LP 常在永续合约端做 Delta 对冲以剥离方向性风险；但即便完美对冲，若池子手续费仍低于 $\text{LVR} + \text{对冲摩擦}$ 依然净亏，因此选池核心是对比“手续费率 vs 隐含波动率”。
+3. **从业者 CLMM 经验阈值**（`heuristic`，来自集中流动性实盘者的经验规则，未经严格样本外检验）：
+   - **出界损耗 ≈ 区间宽度的一半**：价格从区间一沿穿到另一沿时，LP 相对“拿到另一沿才换手”的基准少赚/多付约半个区间宽度（宽度 10% 约 5%）——本质是整段 traverse 的 LVR 一次性实现；按 HODL 口径的 v2 式无常损失公式算出的数字明显更小，差额就是出界后停止赚手续费并被动单边持仓的机会成本。
+   - **1 小时手续费覆盖出界损耗**：要求年化手续费率满足 $\text{APR}_{\text{fee}} / 8760 \gtrsim W / 2$（$W$ 为区间宽度），即 $\text{APR} \gtrsim 4{,}400 \times W$；宽度 0.5% 需要约 2,200% 以上。从业者的可操作阈值：瞬时手续费 APR ≥ 约 3,000% 才值得放窄区间，< 约 1,000% 不碰。
+   - **频繁手动再平衡 = 追涨杀跌**：每次撤池—换区间—重建都把上一段的 LVR 锁定为已实现亏损，并在新区间重复一遍；再平衡频率 × 单次出界损耗必须小于同期手续费，否则再平衡本身是净亏损源。
+   - **私有 RPC + 最小接收量防夹**：调仓交易（撤流动性 + 兑换 + 建仓）若经公共内存池广播，会被 MEV 机器人夹在撤池与建仓之间；改走私有 RPC/私有中继，并为每一跳设置 `minAmountOut` 与滑点上限。
 
 ---
 

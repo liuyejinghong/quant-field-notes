@@ -197,6 +197,12 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["dma", "多空收益互换", "贴水", "negative-basis", "backwardation", "雪球", "snowball", "微盘", "micro-cap", "指数增强", "index-enhancement", "market-neutral", "市场中性", "中性产品", "china-quant"],
     ["factor-preprocessing", "因子预处理", "再标准化", "restandardization", "robust-zscore", "robustzscorenorm", "去极值", "winsorize", "中性化", "icir", "ic_ir", "rank-ic", "rankic", "因子合成", "factor-composite", "fillna"],
     ["ch-3", "ch3", "ch-4", "ch4", "china-three-factor", "china-four-factor", "q-factor", "qfactor", "壳价值", "异象复现", "anomaly-replication", "china-anomalies", "size-and-value-china"],
+    ["news-trading", "formula-news", "bwenews", "新闻交易", "快讯交易", "假新闻反手", "做市商反制"],
+    ["imn", "impact-margin-notional", "adl-ranking", "liquidation-waterfall", "冲击保证金", "资金费率算法", "清算瀑布", "adl排名"],
+    ["token-loan", "call-option-mm", "operator-footprint", "借币期权", "做市协议", "控盘足迹", "扒庄", "盘前点火"],
+    ["rwa-perp", "stock-perp", "weekend-oracle", "orderbook-ewma", "股票永续", "周末预言机", "美股永续", "adr溢价"],
+    ["points-farming", "wear-rate", "rfq-mm", "olp", "sybil", "积分挖矿", "磨损率", "亏损返还", "国库做市", "反女巫"],
+    ["vol-por", "oi-por", "clawback", "dat", "mnav", "btc-yield", "profit-withdrawal", "leverage-ladder", "copy-trading", "unimmr", "币股", "盈利提现", "场外隔离", "浮盈滚仓", "跟单逆向选择", "刷量审计"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

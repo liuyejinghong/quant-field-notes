@@ -11,7 +11,8 @@ sources:
   - "Robert Carver (2019), Leveraged Trading"
   - "pst-group/pysystemtrade (GPL-3.0)"
   - "Binance / OKX / CME Portfolio Margin Specifications"
-updated: 2026-12-10
+  - "suoha888/Trader-Archives (MIT) — yourQuantGuy (@yourQuantGuy) unified-account uniMMR ledger; metabape (@Metabape) borrow-pool utilization note; thankucrypto (@thankUcrypto) double-loss practice; ztzzbtc (@ZTZZBTC) three-account isolation (heuristic)"
+updated: 2026-12-11
 summary: "杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。"
 ---
 
@@ -56,6 +57,13 @@ $$\Delta P_{\text{liq}} \approx \frac{E - N \cdot m}{N} = \frac{1}{\text{Effecti
 2. **负余额自动兑换与利息**：联合保证金账户在某计价币种产生未实现亏损时，若未及时补充稳定币，会自动触发借币利息甚至强平抵押品。
 3. **工程原则**：核心保证金缓冲优先使用高流动性现金/T-Bills/主流合规稳定币；非稳定币抵押品在风控系统内须按 **额外 30%–50% 内部折价** 计入有效净值。
 
+### 3.4 统一账户的隐性负债、双损策略与账户隔离
+
+- **`uniMMR` 隐性负债陷阱**：统一账户里用非计价币种（如某稳定币/币本位交易对）产生的亏损或利息，会形成一笔 USDT **负债**；账户健康度按 `uniMMR`（如 `< 1.05` 触发强平）计算，分子是按折价系数折算后的统一账户净权益，分母是持仓与负债对应的维持保证金要求。把抵押资产转出后，**即便零持仓**也会被强平：账本案例一，约 2.7 u 的利息把账户拖到强平线，非稳定币抵押品按指数价约 9 折清算，实际亏损约 740 u；案例二，转出抵押品后留下约 7.7 万 u 的 USDT 债务，而标的仅波动 0.03%。工程规则：统一账户每日对账“各币种负债 + 应计利息”，转出抵押品前先清零负债。
+- **借贷池利用率跳变**：抵押品/借币利率是利用率的凸函数，在 90% 附近有拐点——某 Perp DEX 的 USDC 借贷池利用率从 87% 升到 91% 时，借款年化从约 5.8% 跳到约 10.1%。保证金模型必须用压力利率（而非当前利率）估算持仓期成本，并在利用率 > 85% 时禁止新增依赖借款的仓位。
+- **双损策略**：开仓后挂止损单，同时把用不到的保证金移出，让强平价停在止损**外侧**一点。由于强平价本身含穿仓缓冲（50x 多单实际约跌 1.75% 即强平而非 2%），大资金止损滑点可能多亏 1%；双损让单笔最大亏损锁定在场内保证金之内，止损触发时还能多保留一点保证金。逐仓模式在每个交易所都已具备时，效果等价。
+- **三账户隔离**：大账户放 BTC 现货 + 低杠杆左侧仓；中账户放高流动性山寨（BTC:山寨 ≤ 4:6）；小账户放新币/小币合约；约 30% 的救命钱放理财类低风险资产而**不进 DeFi**；期权名义不超过中账户的 15%。三账户之间不互保——中账户爆掉不影响大账户的左侧仓。
+
 ---
 
 ## 4. 失效方式与局限边界
@@ -71,3 +79,5 @@ $$\Delta P_{\text{liq}} \approx \frac{E - N \cdot m}{N} = \frac{1}{\text{Effecti
 - [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学](volatility-drag-and-leverage-decay.md)
 - [仓位管理](kelly-criterion.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
+- [盈利提现纪律与场外本金隔离](profit-withdrawal-and-off-exchange-reserve.md)
+- [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)

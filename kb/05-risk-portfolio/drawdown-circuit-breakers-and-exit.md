@@ -11,7 +11,8 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "Robert Carver (2015), Systematic Trading"
   - "Howard Bandy, Quantitative Trading Systems"
-updated: 2026-12-10
+  - "suoha888/Trader-Archives (MIT) — thankucrypto (@thankUcrypto) post-scaling drawdown causes; 17zxhold (@17zxhold) forced-interruption practice; coolish (@coolish) stake-expiry heuristic (heuristic)"
+updated: 2026-12-11
 summary: "净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。"
 ---
 
@@ -79,9 +80,31 @@ $$r_{\text{recover}} = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}$$
 
 ---
 
+## 5. 非净值曲线触发的行为熔断器
+
+净值回撤熔断的前提是“回撤已经发生”。实战中出现更早、更隐蔽的失效信号——它们不在净值曲线上，而在**行为与资金状态**里，需要独立的触发器：
+
+| 触发器 | 阈值示例 | 自动动作 | 恢复条件 |
+| :--- | :--- | :--- | :--- |
+| **月度亏损硬预算** | 当月已实现亏损 ≥ 月初权益的 `x%`（如 3%–5%） | 当月只减仓不开新仓 | 次月 1 日 + 复盘报告 |
+| **资金上台阶后的三大回撤诱因** | ① 沿用上台阶前的高杠杆；② 忽视容量冲击（同等名义的滑点/冲击系统性上升）；③ 盈利膨胀（连胜后单笔风险上调） | 杠杆表按当前权益重算；冲击成本 > 阈值即降频或上迁；单笔风险回到预设 $R$ | 人工核查三项全部通过 |
+| **连亏后的物理中断** | 连续 `N` 笔止损（如 3 笔）或单日亏损 > 日预算 | 强制中断 24–72 小时：撤销 API key 权限、移出闲置保证金、卸载或登出行情端 | 写完连亏归因（方向/执行/规则三分类）后以半仓恢复 |
+
+设计要点：
+
+- **预算先于曲线**：月度预算与回撤熔断取**先触发者**，避免“净值还在高位但本月已经失控”的盲区。
+- **上台阶重算**：权益每上一个量级（如翻倍），杠杆上限与单笔风险必须按新容量重算，而不是沿用旧参数——见[资金体量分层进化](capital-tier-leverage-ladder-and-venue-migration.md)。
+- **物理隔离优于意志力**：中断体系的有效性取决于“恢复交易需要多少步骤”；把步骤写多（重新绑定 key、重新入金），比“我歇一歇”可靠得多。
+- **下注带保质期**：每笔主观仓位预设“过期即出”的时间止损，防止“止损没到就一直扛”把小亏拖成战役级回撤。
+- **提现即熔断**：大额盈利后先按[提现纪律](profit-withdrawal-and-off-exchange-reserve.md)出场一部分，再决定是否加仓——账户里没有那部分钱，就不会有那部分回撤。
+
+---
+
 ## 关联卡片
 
 - [凯利公式、波动率缩放与仓位管理体系](kelly-criterion.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
 - [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](stop-loss-geometry-and-tail-cost.md)
 - [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学](volatility-drag-and-leverage-decay.md)
+- [盈利提现纪律与场外本金隔离](profit-withdrawal-and-off-exchange-reserve.md)
+- [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)

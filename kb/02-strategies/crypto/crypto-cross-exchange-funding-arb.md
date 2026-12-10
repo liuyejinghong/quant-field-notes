@@ -10,7 +10,8 @@ evidence: practitioner
 sources:
   - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetual Futures.* SSRN / arXiv:2212.06888."
   - "Ackerer, D., Hugonnier, J. & Jermann, U. (2024). *Perpetual Futures Pricing.* Wharton / Swiss Finance Institute."
-updated: 2026-12-10
+  - "suoha888/Trader-Archives (MIT) — yourQuantGuy (@yourQuantGuy) CrossEx unified-margin, USDC/USDT mismatch & Boros fixed-rate notes; metabape (@Metabape) stablecoin-index mismatch note; cj (@gch_enbsbxbs) spread-funding alignment filter"
+updated: 2026-12-11
 summary: "在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。"
 ---
 
@@ -55,6 +56,13 @@ $$\text{APR}_{\text{funding}} = F_{\text{period}} \times \frac{24}{H} \times 365
 - 多交易所实时 WebSocket 订单簿（L2）、标记价格（Mark Price）、指数价格、实时预测资金费率及各所链上提现拥堵状态。
 - 历史回测需精确记录两家交易所每次资金费率结算窗口的时间对齐关系，并计入借币保证金折算率（Collateral Haircut）与 API 限频约束。
 
+### 5. 统一保证金跨所模式与计价币错配（2025–26 补充）
+
+- **跨所统一保证金（如 CrossEx）**：在同一平台内用一笔保证金同时在两家交易所开反向头寸、盈亏互抵，把“单边腿先爆仓”的风险转换成“两所价差走阔”的风险。算术：传统模式单边名义 $N$、逐所保证金 $M$ 时，价格相对开仓价反向变动约 $M/N$ 即爆一腿；统一保证金下两腿盈亏对冲，只有两所**价差**相对开仓时走阔约 $2M/N$ 才亏光保证金。从业者记录到 2025-10-10 极端行情中 BTC 跨所价差一度达约 5%——“价差风险”并非零，只是比单边价格风险小一个量级，且引入了对统一保证金平台本身的对手方依赖。
+- **计价币错配**：部分 Perp DEX 以 USDC 作保证金，合约却锚定 USDT 计价指数（或相反）。当 USDC/USDT 偏离 1（历史上份额最高的合规稳定币曾在银行危机期间短暂脱锚至 `$0.9` 下方），保证金折算与盈亏之间出现隐性汇率敞口；对冲腿需预留稳定币偏离缓冲，不能按 1:1 记账。
+- **同向开仓过滤**：只在高费率所价格**高于**低费率所（$P_B > P_A$ 且 $F_B > F_A$）时开仓，让价差收敛与费率差同向贡献；方向相反时费率收益会被价差扩大的浮亏吃掉，应放弃或缩小规模。
+- **固定费率锁定（利率互换）**：Boros 一类协议把浮动资金费率换成固定费率，可用于锁定套息收益或对冲持仓期的负费率；代价是互换对手方/清算风险与期限流动性，锁定价本身就是市场对费率的预期，不是免费保险。
+
 ## 失效方式与反面证据
 
 - **单边强平导致敞口裸奔（Leg Liquidation Risk）**：山寨币出现 15 分钟暴涨 $80\%$ 时，空头腿交易所瞬间触发强制平仓；此时多头腿虽有巨额浮盈，但因链上提币审核延迟或全市场拥堵无法及时划转救火，紧接着价格回撤时多头腿利润回吐甚至倒亏。
@@ -67,7 +75,7 @@ He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetua
 
 ## 关联卡片
 
-[期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md)
+[期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [2025 双尸检：JELLY 与 10·11 抵押品级联](../../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。跨所套利的最大风险不是方向看错，而是极端行情下保证金无法实时跨所划转导致的单腿爆仓。
