@@ -29,7 +29,7 @@ summary: "盈余超预期后的价格漂移源于投资者对季度盈余自相�
 Ball & Brown（1968）最早观察到盈余公布后的持续同向收益，Bernard & Thomas（1989, 1990）系统证实该漂移无法用风险溢价解释，而是纯粹的**延迟价格反应（Underreaction）**：
 
 - **低估季度盈余的正自相关结构**：季度盈余变动在滞后 1、2、3 季呈显著正自相关（滞后 4 季轻度负自相关），而投资者天真地假设盈余遵循季节性随机游走，未能将本季超预期充分映射到未来三个季度的盈利预测中，导致下一次财报公告窗集中再现同向意外。
-- **有限注意力与分析师保守主义**：Hirshleifer, Lim & Teoh（2009）证明，在同日扎堆发布财报的高峰期（如季报季周三/周四盘后），市场注意力被稀释，公告日即时反应偏弱，后续漂移显著更强；同时卖方分析师修正目标价存在锚定效应，机构买方建仓与尽调亦需数周消化。
+- **有限注意力与分析师保守主义**：Hirshleifer, Lim & Teoh（2009）证明，在同日扎堆发布财报的高峰期（如季报季周三/周四盘后），市场注意力被稀释，公告日即时反应偏弱，后续漂移显著更强；DellaVigna & Pollet（2009）进一步证实周五财报公告的即时反应比周中低 15%、而后续延迟漂移高 70%（详见[有限注意力与“懒惰价格”卡](lazy-prices-and-limited-attention-signals.md)）；同时卖方分析师修正目标价存在锚定效应，机构买方建仓与尽调亦需数周消化。
 - **动量的底层基本面引擎**：Chan, Jegadeesh & Lakonishok（1996）与 Novy-Marx（2015）指出，[横截面动量](cross-sectional-momentum.md)的大部分收益可被盈余动量（SUE 与公告日超额收益）解释。
 
 ## 精确财务定义与公式
@@ -90,4 +90,4 @@ $$\text{Score}_{i,q}^{\text{PEAD}} = 0.4\,z\bigl(\text{SUE}_{i,q}^{\text{AF}}\bi
 
 ## 关联卡片
 
-[财报公告溢价](earnings-announcement-premium.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [横截面动量](cross-sectional-momentum.md) · [残差动量](residual-momentum.md) · [空头头寸信号](short-interest.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+[财报公告溢价](earnings-announcement-premium.md) · [有限注意力与“懒惰价格”](lazy-prices-and-limited-attention-signals.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [横截面动量](cross-sectional-momentum.md) · [残差动量](residual-momentum.md) · [空头头寸信号](short-interest.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)

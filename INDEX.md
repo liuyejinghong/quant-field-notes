@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **216** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **220** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 19 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 73 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 77 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 16 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 19 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 13 |
@@ -84,8 +84,10 @@ python3 scripts/kb.py map
 | [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md) | `equities` | `strategy` | `peer-reviewed` | 股票在预期财报公告前后数日平均录得显著高于非公告期的超额收益，但该策略极度依赖无前视偏差的预期公告日历，且面临极高换手成本、季报日历集中与公告跳空尾险。 |
 | [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md) | `equities` | `strategy` | `practitioner` | 结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的高换手跳空爆发（Episodic Pivot），捕捉机构建仓启动段。 |
 | [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md) | `equities` | `strategy` | `peer-reviewed` | 在行业或细分板块横截面上买强卖弱，可用低成本 ETF 直接捕捉宏观盈利周期轮动；其统计显著性高度依赖最近 1 个月的行业续涨而非 12-1，且窄池集中度与样本外回撤不可低估。 |
+| [信息扩散与动量溢出（Information Diffusion）：供应链、复杂集团、地理与共享分析师传导](kb/02-strategies/equities/information-diffusion-and-lead-lag-spillovers.md) | `equities` | `strategy` | `peer-reviewed` | 由于投资者注意力有限与机构研究分割，基本面新闻不会瞬间传遍全部关联公司；供应链客户、行业龙头、专利技术邻居、同城跨行业公司与复杂集团单业同行均存在系统性领先滞后，并可由共享卖方分析师覆盖网络统一解释。 |
 | [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md) | `equities` | `strategy` | `empirical` | 用单根 K 线收盘价在日内高低点中的相对位置 IBS=(C-L)/(H-L) 度量尾盘失衡，低位买入、高位平仓捕捉隔日反弹。 |
 | [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。 |
+| [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md) | `equities` | `strategy` | `peer-reviewed` | 即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。 |
 | [低波动异象](kb/02-strategies/equities/low-volatility.md) | `equities` | `strategy` | `peer-reviewed` | 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。 |
 | [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](kb/02-strategies/equities/opening-range-breakout.md) | `equities` | `strategy` | `empirical` | 以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。 |
 | [隔夜收益、隔夜漂移消失实证与日内突破时段互补](kb/02-strategies/equities/overnight-vs-intraday.md) | `equities` | `strategy` | `peer-reviewed` | 将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。 |
@@ -106,6 +108,7 @@ python3 scripts/kb.py map
 | [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md) | `market-microstructure` | `strategy` | `peer-reviewed` | 通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。 |
 | [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md) | `market-microstructure` | `strategy` | `empirical` | 系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。 |
 | [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](kb/02-strategies/market-microstructure/prediction-market-clob-market-making.md) | `market-microstructure` | `strategy` | `practitioner` | 预测市场做市是 Yes / No / USDC 三资产有界价格库存问题：官方规则含 p(1-p) 分类费率、双边奖励评分与动态 tick；硬套 A-S 在边界失效，源码审计揭示官方 poly-market-maker 重复报价、bs-p 填充项分母写错 k 且无跳跃项、poly-maker 奖励带夹紧价差压制毒性防守。 |
+| [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md) | `multi-asset` | `strategy` | `peer-reviewed` | 同一企业的股票、公司债与 CDS 是同一资产的不同索取权，却由高度割裂的交易群体定价；股票特质动量向高收益/投资级公司债缓慢溢出，而银行贷后知情流推动 CDS 利差在重大信用恶化前显著领先股票下跌。 |
 | [双动量](kb/02-strategies/multi-asset/dual-momentum.md) | `multi-asset` | `strategy` | `peer-reviewed` | 双动量将跨市场相对强弱与绝对超额收益过滤串联，本质是仅含两只风险资产与一只避险债的极简门控轮动；低换手、容量大，但极度依赖少数历史熊市切换且对单一避险债的股债同跌高度脆弱。 |
 | [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md) | `multi-asset` | `strategy` | `practitioner` | 基于前 N 日振幅与开盘价构建上下动态突破阈值，允许不对称系数 $K_1, K_2$ 适配多空结构差异。 |
 | [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md) | `multi-asset` | `strategy` | `practitioner` | 用多组快慢指数均线差除以价格波动率生成连续预测值，经标准乘数缩放到均值 10、封顶 ±20 后加权合成仓位。 |
@@ -121,6 +124,7 @@ python3 scripts/kb.py map
 | [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) | `options-volatility` | `strategy` | `practitioner` | 币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现 S/(S) 非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。 |
 | [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) | `options-volatility` | `strategy` | `peer-reviewed` | 卖出宽基指数波动率并按权买入成分股波动率，保持整体 Vega/Delta 近似中性以收割指数隐含相关性持续高于实际相关性的相关性风险溢价；属于多腿高摩擦专业交易台策略，核心风险是危机期相关性趋近 1。 |
 | [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md) | `options-volatility` | `strategy` | `peer-reviewed` | Gamma Scalping 通过对多头期权持续进行 Delta 中性再平衡，把标的日内震荡低买高卖转化为现金流，以覆盖 Theta 租金并赚取 RV 与 IV 之差。 |
+| [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md) | `options-volatility` | `strategy` | `peer-reviewed` | 由于期权提供高隐含杠杆并可规避股票现货的高额融券限制，掌握私有信息的交易者常率先在期权市场建仓；看涨-看跌平价 IV 偏离、个股波动率偏斜陡峭度与期权/现货成交量比（O/S）是三大经顶刊验证的跨市场领先信号。 |
 | [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md) | `options-volatility` | `strategy` | `practitioner` | 铁鹰价差通过买入外翼封顶裸卖宽跨式的尾部风险，而日历价差则通过近远月错配直接交易波动率期限结构的斜率回归。 |
 | [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md) | `options-volatility` | `strategy` | `peer-reviewed` | 波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。 |
 | [跨式 Straddle 与宽跨式 Strangle 波动率交易](kb/02-strategies/options-volatility/options-straddle-and-strangle.md) | `options-volatility` | `strategy` | `practitioner` | 跨式与宽跨式通过同时买卖同到期日的 Call 与 Put 纯粹押注波动率高低，盈利取决于已实现波动与隐含波动率的差值。 |

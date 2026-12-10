@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 216,
+  "card_count": 220,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -10,7 +10,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 73
+      "count": 77
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -1725,6 +1725,41 @@
       "body_excerpt": "# 行业 / 板块动量\n\n> **核心判断**：行业动量（Industry Momentum）在短期（1–6 个月）呈现比个股更强的正自相关——与个股必须跳过最近 1 个月不同，行业指数在近 1 个月反而表现为续涨而非反转；但仅用 10–11 只大类行业 ETF 做轮动时横截面广度极窄，超额收益高度依赖细分行业颗粒度与风险预算控制。\n\n| 维度 | 机构实务画像 |\n|---|---|\n| 难度与定位 | 🟢 ETF 轮动入门 / 🟡 细分行业（48–60 行业）机构多空配置 |\n| 调仓频率 | 月度调仓为主（纯多头前 3 板块年化单边换手约 2.5–3.5 倍） |\n| 标的池颗粒度 | 粗粒度：11 只 GICS 一级行业 ETF（XLK/XLF/XLE 等）；细粒度：FF48 / GICS 四级子行业组合 |\n| 核心差异 | **不跳过最近 1 个月**（1-0 或 6-0 动量在行业层往往优于 12-1，与个股完全相反） |\n\n## 核心机制与经济逻辑\n\nMoskowitz & Grinblatt (1999) 首次提出行业成分解释了个股动量收益的相当大一部分，后续 Grundy & Martin (2001) 澄清：**个股动量与行业动量是两个独立并存的效应**，但二者的时间结构截然不同：\n\n1. **为什么行业在近 1 个月不反转反而续涨**：个股的短期 1 个月反转主要源于单只股票的流动性冲击与做市商存货再平衡；当把同行业数十只股票聚合成行业指数时，特质流动性噪声在横截面上相互抵消，留下的是**宏观政策、商品价格、利率周期与产业链上下游盈利修正**（Lead-Lag Across Supply Chains）驱动的共同基本面漂移，因此 1 个月期行业动量本身就具有强正自相关。\n2. **机构资金配置滞后**：公募基金、养老金与主题 ETF 的行业超配/低配调整受投委会审批与基准偏离限制，跨季度缓慢流入强势赛道（如能源周期、AI 算力、防御消费），进一步延长行业趋势持续期。\n\n## 精确信号与数学定义\n\n设行业集合为 $g \\in \\{1, \\dots, G\\}$（例如 $G=11$ 个 GICS 一级板块或 $G=49$ 个 Fama-French 行业）。行业 $g$ 在月末 $t$ 的市值加权总回报指数为 $P_g(t)$，过去 $L$ 个月（常见 $L \\in \\{1, 3, 6, 12\\}$，**不强制跳过第 $t$ 月**）的原始收益与波动率调整动量分别为：\n\n$$R_g(t, L) = \\frac{P_g(t)}{P_g(t-L)} - 1, \\qquad S_g(t) = \\frac{1}{|\\mathcal{L}|} \\sum_{L \\in \\mathcal{L}} \\frac{R_g(t, L)}{\\hat{\\sigma}_g(t) \\sqrt{L / 12}}$$\n\n其中 $\\hat{\\sigma}_g(t)$ 为行业 $g$ 过去 63 个交易日的年化实现波动率。波动率标准化至关重要：能源（XLE）、科技（XLK）的年化波动率常是公用事业（XLU）、必需消费（XLP）的 1.8–2.5 倍，若按原始收益排序，策略会在牛熊交替时自动变成“高波动行业赌博”。\n\n### 组合构建、纯多头 vs 多空与执行规则\n\n| 方案类型 | 信号与持仓规则 | 风险控制与中性化 | 典型换手与特征 |\n|---|---|---|---|\n| **纯多头 ETF 轮动** | 11 只 GICS 行业 ETF，按 3/6/12M 复合波动率调整得分等权持有前 3 名 | 叠加绝对动量门槛（得分对应收益 $< R_{\\text{RF}}$ 的仓位切入短债 BIL） | 年化双边换手 250%–350%，对标 SPY 年化追踪误差 6%–10% |\n| **细粒度多空行业中性** | 48–60 个二级/三级子行业组合，做多前 20%、做空后 20% | 事前 Beta 中性（按 60 日滚动 $\\hat{\\beta}_g$ 调整多空腿名义敞口使 $\\sum w_g \\hat{\\beta}_g = 0$） | 广度显著扩大（$N \\approx 50$），需底层一篮子个股或行业互换执行 |\n| **个股多因子耦合** | 在个股多因子模型中拆分行业动量与行业内个股动量 | 行业动量给予低权重与波动率封顶，避免与个股动量双重叠加同一赛道 | 防止全组合在单一热门板块（如科技/生物医药）敞口失控 |\n\n```python\n# 波动率调整复合行业动量 + 现金过滤骨架\ndef industry_momentum_weights(prices_daily, rf_prices, top_k=3, lookbacks=(21, 63, 126, 252)):\n    vol = prices_daily.pct_change().iloc[-63:].std() * (252 ** 0.5)\n    scores = sum((prices_daily.iloc[-1] / prices_daily.iloc[-1 - L] - 1.0) / (vol * (L / 252) ** 0.5)\n                 for L in lookbacks) / len(lookbacks)\n    top_sectors = scores.nlargest(top_k).index\n    r_12m = prices_daily.iloc[-1] / prices_daily.iloc[-253] - 1.0\n    rf_12m = rf_prices.iloc[-1] / rf_prices.iloc[-253] - 1.0\n    w = {s: (1.0 / top_k if r_12m[s] > rf_12m else 0.0) for s in top_sectors}\n    "
     },
     {
+      "id": "strat-information-diffusion-and-lead-lag-spillovers",
+      "title": "信息扩散与动量溢出（Information Diffusion）：供应链、复杂集团、地理与共享分析师传导",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "information-diffusion",
+        "lead-lag",
+        "momentum-spillover",
+        "supply-chain",
+        "customer-momentum",
+        "shared-analyst",
+        "complicated-firms"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "由于投资者注意力有限与机构研究分割，基本面新闻不会瞬间传遍全部关联公司；供应链客户、行业龙头、专利技术邻居、同城跨行业公司与复杂集团单业同行均存在系统性领先滞后，并可由共享卖方分析师覆盖网络统一解释。",
+      "path": "kb/02-strategies/equities/information-diffusion-and-lead-lag-spillovers.md",
+      "lines": 128,
+      "headings": [
+        "1. 底层机制：为什么市场会“慢半拍”",
+        "2. 六大经典信息扩散网络与统一框架",
+        "3. 统一数学定义与关系图谱加权构造",
+        "4. 迁移到加密市场：龙头 → 生态子币的信息扩散边界",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 信息扩散与动量溢出（Information Diffusion）：供应链、复杂集团、地理与共享分析师传导\n\n> **核心判断**：单只股票自身的价量动量早已极度拥挤，但**跨公司关系网络上的“渐进信息扩散”** 至今仍是机构股票多因子最具经济学深度的 Alpha 源之一。根因不在于复杂神经网络，而在于**人类与卖方机构的注意力分割**——当核心客户、行业龙头或技术邻居出现基本面冲击时，边缘关联标的往往滞后数周甚至数月才完成重估。\n\n| 难度 | 持有周期 | 市场 | 典型换手 |\n| :--- | :--- | :--- | :--- |\n| 🔴 高级（核心门槛在 PIT 关系图谱清洗） | 美股 1 个月（月频调仓为主）；加密数小时至数日 | 美股 / 全球股票（强）；加密龙头→生态子币（快衰减） | 年化单边约 400%–900%（月频关联动量） |\n\n---\n\n## 1. 底层机制：为什么市场会“慢半拍”\n\nHong & Stein (1999) 的渐进信息扩散模型指出：市场并非由全知全能的单一代表性投资者组成，而是由各自只盯一部分信息流的**有限理性观察者（Newswatchers）** 与机构研究部门割裂构成：\n\n1. **研究覆盖分割（Market Segmentation）**：卖方分析师与买方行业研究员按 GICS 行业分组，盯消费电子的团队很少实时跟踪上游化工或同城物流供应商的盈利弹性。\n2. **信息处理复杂度约束（Processing Complexity）**：单一业务纯标的（Standalone Firm）对行业冲击的定价极快；而跨越多行业的多元化集团（Conglomerate）需要投资者同时收集并加权多个分部财报，定价速度明显滞后。\n3. **跨股票动量溢出**：因此，与目标公司 $i$ 存在真实经济链接的关联公司集合 $j \\in \\mathcal{N}(i)$ 的过去收益 $r_{j,t-1}$，能显著预测目标公司下一期收益 $r_{i,t}$，且与公司自身过去的单股动量高度正交。\n\n---\n\n## 2. 六大经典信息扩散网络与统一框架\n\n| 扩散通道 | 代表顶刊文献 | 关系权重 $w_{i,j}$ 构造来源 | 实证核心发现 |\n| :--- | :--- | :--- | :--- |\n| **供应链客户 → 供应商** | Cohen & Frazzini (2008, *JF*) | SEC SFAS 131 / 10-K 披露的占营收 $\\ge 10\\%$ 主要客户占比 | 买强客户供应商 / 空弱客户供应商，论文测得月度超额收益 **$> 150\\text{ bps}$**，无法被 Fama-French 或行业动量解释 |\n| **上下游产业链行业** | Menzly & Ozbas (2010, *JF*) | 美国 BEA 投入产出表（Input-Output Table）行业间流向权重 | 上游与下游行业的滞后收益双向预测目标行业未来收益与盈利惊喜 |\n| **行业大盘 → 行业小盘** | Hou (2007, *RFS*) | 同一行业内按市值分层（Top 30% 大盘领涨/领跌预测 Bottom 30% 小盘） | 经典大盘领先小盘的 Lead-Lag 效应绝大部分发生在**行业内部**，源于行业共性信息向低覆盖小盘缓慢扩散 |\n| **复杂集团“伪集团”** | Cohen & Lou (2012, *JFE*) | 对多业务集团，用同行业单一业务纯标的按分部营收占比加权构造 Pseudo-Conglomerate | 伪集团滞后月度收益显著预测对应复杂集团未来收益（论文多空约 **$117\\text{ bps}$/月**） |\n| **专利 / 技术邻居** | Lee, Sun, Wang & Zhang (2019, *JFE*) | 两家公司历史专利技术分类向量 $\\mathbf{T}_i, \\mathbf{T}_j$ 的余弦相似度 | 技术空间近邻公司的收益预测目标公司未来收益，尤其在同行业分类之外的跨界技术公司更强 |\n| **地理同城跨行业** | Parsons, Sabbatucci & Titman (2020, *RFS*) | 总部位于同一都市区（MSA）、但属于**不同行业**的公司组合 | 卖方分析师按行业而非地理分工，导致本地经济冲击在同城跨行业公司间滞后扩散 |\n| **共享分析师统一引擎** | **Ali & Hirshleifer (2020, *JFE*)** | 同时覆盖公司 $i$ 与 $j$ 的卖方分析师人数 $n_{ij}$ 归一加权 | 构造的 **Connected-Stock（CS）动量因子** 能够**吸收并统一解释**上述供应链、行业、技术与地理全部动量溢出效应 |\n\n---\n\n## 3. 统一数学定义与关系图谱加权构造\n\n所有信息扩散信号均可抽象为图神经网络中最简洁的一阶邻居聚合（Graph Lagged Return）：\n\n$$S_{i,t}^{\\text{diff}} = \\frac{\\sum_{j \\ne i} w_{i,j,t-1} \\cdot r_{j,t-1}^{\\text{excl}}}{\\sum_{j \\ne i} w_{i,j,t-1}}$$\n\n其中：\n- $w_{i,j,t-1}$ 必须严格基于 **$t-1$ 时刻已公开可获得（Point-in-Time）** 的关系快照构造（例如 10-K 申报日之后才生效的客户列表，或截至 $t-1$ 过去 12 个月内实际发布过研报的共享分析师集合）；\n- $r_{j,t-1}^{\\text{excl}}$ 优先使用**过去 1 个月（约 21 个交易日）的收益**（区别于自身横截面动量的 12-1 个月窗口！关联动量极短且衰减极快，超过 2–3 个月通常转为反转）；\n- 进阶版可将 $r_{j,t-1}$ 替换为剥"
+    },
+    {
       "id": "strat-internal-bar-strength",
       "title": "IBS 日内相对收盘位置均值回归策略",
       "domain": "02-strategies",
@@ -1790,6 +1825,40 @@
         "关联卡片"
       ],
       "body_excerpt": "# 卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整\n\n> **核心判断**：静态 OLS 协整在样本外极易因基本面缓变而失效；卡尔曼滤波把对冲比率 $\\beta_t$ 变成实时自适应的隐藏状态，不仅动态追踪结构漂移，还能直接输出价差的一步预测方差用于开平仓。\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 进阶 | 数日至数周 | 同行业美股/A股配对、双上市股份、商品跨品种、ETF 配对 |\n\n## 核心机制与经济逻辑\n\n经典 [配对交易](pairs-trading.md) 依赖滚动窗口内的静态普通最小二乘法（OLS）回归 $y_t = \\alpha + \\beta x_t + \\epsilon_t$ 来锁定对冲比率 $\\beta$。但在真实市场中，两家公司的相对杠杆、产品结构与市场份额持续缓变，静态 OLS 面临三大痛点：滚动窗口长度难定、历史异常值“退出窗口”引发 $\\beta$ 阶跃跳变、以及协整关系缓慢漂移导致的持续浮亏。\n\n卡尔曼滤波（Kalman Filter）将线性关系建立为状态空间模型（State-Space Model）：\n\n- **状态转移方程（Hidden State）**：假设截距与对冲比率 $\\theta_t = [\\alpha_t, \\beta_t]^T$ 服从随机游走：\n  $$\\theta_t = \\theta_{t-1} + \\omega_t, \\quad \\omega_t \\sim \\mathcal{N}(0, Q)$$\n- **观测方程（Observation）**：每日资产价格 $y_t$ 由当期状态与观测噪声决定：\n  $$y_t = F_t \\theta_t + \\nu_t = [1, x_t] \\begin{bmatrix} \\alpha_t \\\\ \\beta_t \\end{bmatrix} + \\nu_t, \\quad \\nu_t \\sim \\mathcal{N}(0, R)$$\n\n其中过程噪声协方差 $Q$ 控制对冲比率跟踪新变化的速度（$Q$ 越大，自适应越快），观测噪声方差 $R$ 度量价差本身的短期偏离波动。\n\n## 精确规则与数据需求\n\n### 1. 在线递推更新步骤\n\n1. **先验预测**：$\\hat{\\theta}_{t|t-1} = \\hat{\\theta}_{t-1|t-1}$，先验协方差 $P_{t|t-1} = P_{t-1|t-1} + Q$。\n2. **预测残差（即交易价差 Spread）与预测方差**：\n   $$e_t = y_t - F_t \\hat{\\theta}_{t|t-1}, \\quad S_t = F_t P_{t|t-1} F_t^T + R$$\n3. **卡尔曼增益与后验更新**：\n   $$K_t = P_{t|t-1} F_t^T S_t^{-1}, \\quad \\hat{\\theta}_{t|t} = \\hat{\\theta}_{t|t-1} + K_t e_t, \\quad P_{t|t} = (I - K_t F_t) P_{t|t-1}$$\n\n### 2. 无量纲交易信号与动态调仓\n\n直接利用卡尔曼滤波原生输出的一步预测误差 $e_t$ 与标准差 $\\sqrt{S_t}$ 构造动态 z-score（无需额外计算固定窗口均值方差）：\n\n$$z_t = \\frac{e_t}{\\sqrt{S_t}}$$\n\n- **开仓**：$z_t > +z_{\\text{entry}}$（如 $2.0$）时做空 $1$ 单位 $y$、做多 $\\hat{\\beta}_{t|t}$ 单位 $x$；$z_t < -z_{\\text{entry}}$ 时反向开仓。\n- **平仓**：$|z_t| < z_{\\text{exit}}$（如 $0.5$ 或 $0$）时平仓；动态更新期间需按 $\\hat{\\beta}_{t|t}$ 变化阈值（加设缓冲带）微调对冲腿仓位。\n\n### 3. 数据需求\n\n- 经复权对齐的日线（或小时级）双腿收盘价；初期需预留预热期（Burn-in）或用 MLE/EM 算法在训练集估计超参数 $Q$ 与 $R$。\n\n## 失效方式与反面证据\n\n- **过度自适应（$Q$ 过大）吞噬价差利润**：若过程噪声 $Q$ 设置过大，卡尔曼滤波会将原本应回归的短期套利偏离（$e_t$）直接“吸收”进 $\\beta_t$ 的漂移中，导致 $e_t$ 迅速归零——模型看似拟合完美，实则根本无法触发开仓，或刚开仓就因 $\\beta_t$ 追随价格调整而认亏调仓。\n- **协整彻底断裂时的慢刀割肉**：当配对标的遭遇并购重组、退市风险或行业永久性分化时，动态 $\\beta_t$ 会不断适应新的发散价格，掩盖了“结构已永久破坏”的事实，若无最大偏离止损或半衰期检验（ADF/Hurst），仍会持续亏损。\n- **频繁调整对冲比例的换手成本**：$\\beta_t$ 每日微调会引入额外双边交易成本，尤其在融券费率高昂的做空腿上，高频再平衡极易侵蚀净收益。\n\n## 关联卡片\n\n[配对交易](pairs-trading.md) · [Copula 非线性统计套利](copula-pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [期现资金费率基差套利](../crypto/funding-rate-basis.md)\n\n> [!CAUTION]\n> 仅供学习与研究参考，不构成投资建议。超参数 $Q/R$ 必须严格在样本外滚动测试，严禁在全样本上用 MLE 拟合后回测。"
+    },
+    {
+      "id": "strat-lazy-prices-and-limited-attention-signals",
+      "title": "有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "lazy-prices",
+        "limited-attention",
+        "10-k",
+        "text-similarity",
+        "distraction",
+        "friday-earnings",
+        "sec-edgar",
+        "nlp"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。",
+      "path": "kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md",
+      "lines": 92,
+      "headings": [
+        "1. *Lazy Prices*：为什么“改写财报文本”通常是坏消息",
+        "核心文本相似度度量",
+        "2. 分心日（Driven to Distraction）与周五财报效应",
+        "3. 工程化落地与 PIT 合规红线",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应\n\n> **核心判断**：信息扩散不仅发生在“公司 A → 公司 B”的横向网络中，更剧烈地发生在**同一家公司内部的“文本披露 → 市场定价”纵向链条**上。投资者习惯盯着 EPS 数字和电话会标题，却懒得逐段比对上百页 10-K/10-Q 里悄悄新增的风险条款，或在财报扎堆的周五疲于消化——这种**结构性注意力稀缺**造就了三类顶刊实证的行为因子。\n\n| 难度 | 持有周期 | 市场 | 核心数据源 |\n| :--- | :--- | :--- | :--- |\n| 🟡 中级至 🔴 高级（NLP 清洗与 SEC 时间戳对齐） | 1–6 个月（文本变动慢扩散）；10–60 交易日（分心增强 PEAD） | 美股（SEC EDGAR 全量免费）及其他强信息披露股市 | SEC EDGAR 10-K/10-Q（可用 `edgartools`）与精确财报发布时间戳 |\n\n---\n\n## 1. *Lazy Prices*：为什么“改写财报文本”通常是坏消息\n\nCohen, Malloy & Nguyen (2020, *Journal of Finance*) 分析了美国上市公司数十年间的全部 10-K 年报与 10-Q 季报，发现了一个极其反直觉的现象：**绝大多数公司的定期报告实质上是上一年度报告的复制粘贴**；一旦管理层主动对文档措辞做出大幅修改（增删段落、调整风险提示），这几乎总是**负面基本面变化的先行指标**（新诉讼、大客户流失、供应链断裂、审计分歧或现金流紧张）。\n\n### 核心文本相似度度量\n\n设公司 $i$ 在报告期 $t$ 与上一年度同期 $t-1$（10-K 同比上年 10-K，10-Q 同比上年同季 10-Q，消除季节性差异）的词袋/TF-IDF 向量分别为 $\\mathbf{v}_{i,t}$ 与 $\\mathbf{v}_{i,t-1}$：\n\n$$\\text{CosineSim}_{i,t} = \\frac{\\mathbf{v}_{i,t} \\cdot \\mathbf{v}_{i,t-1}}{\\|\\mathbf{v}_{i,t}\\|_2 \\, \\|\\mathbf{v}_{i,t-1}\\|_2}, \\qquad \\text{Jaccard}_{i,t} = \\frac{|W_{i,t} \\cap W_{i,t-1}|}{|W_{i,t} \\cup W_{i,t-1}|}$$\n\n- **信号方向**：**高相似度（Non-Changers / 不改文档）做多，低相似度（Changers / 大幅改写）做空**。\n- **核心实证发现**：\n  1. 多空组合在申报日后持续产生显著超额收益，且主要来自**空头端（Changers 未来显著跑输）**；当聚焦于最具信息含量的敏感章节——如 **Item 1A（Risk Factors，风险因素）**、**Item 7（MD&A，管理层讨论与分析）** 以及涉及诉讼与高管变动的措辞改写时，论文测得月度超额收益最高可达 **188 bps/月**（年化超 22%）。\n  2. 文本剧烈改动不仅预测未来股价下跌，还显著预测未来盈利下滑、分析师下调预期与公司破产概率上升——说明公告当天市场根本没有把这些文字变化定进股价。\n\n```python\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\ndef lazy_prices_similarity(prev_section_text: str, curr_section_text: str) -> float:\n    \"\"\"计算同一公司相邻年度同章节（如 Item 1A Risk Factors）的 TF-IDF 余弦相似度。\"\"\"\n    vec = TfidfVectorizer(lowercase=True, stop_words=\"english\", ngram_range=(1, 2), min_df=1)\n    X = vec.fit_transform([prev_section_text, curr_section_text])\n    return float(cosine_similarity(X[0:1], X[1:2])[0, 0])\n```\n\n> **关键去噪步骤**：必须剔除全市场同年度因**监管新规或宏观黑天鹅**引发的公共新增套话（例如某年全体上市公司同时在 Item 1A 新增疫情、AI 监管或关税标准法务段落），做法是计算**相对同行业/全市场同期平均文本变动率的超额变动度**，否则会把法务模板升级误判成公司特质利空。\n\n---\n\n## 2. 分心日（Driven to Distraction）与周五财报效应\n\n即使财报数字本身已经极其清晰，外部信息过载与日历疲劳同样会人为拉长信息扩散时间：\n\n| 机制与文献 | 代理变量 | 实证核心发现 | 实战用法 |\n| :--- | :--- | :--- | :--- |\n| **同日财报扎堆分心**（Hirshleifer, Lim & Teoh, 2009, *JF*） | 同一交易日发布财报的公司总数（`NRANK` 分位） | 当日发布财报的公司越多，投资者与媒体注意力越分散：**公告日即时价格与成交量反应显著更弱，而随后 60 个交易日的 PEAD 漂移显著更强** | 作为 [PEAD](post-earnings-drift.md) 的**条件过滤器**：只在“高分心日”触发的盈余意外上重仓，过滤冷清日已被瞬间定价完毕的财报 |\n| **周五财报效应**（DellaVigna & Pollet, 2009, *JF*） | 财报发布日是否为周五"
     },
     {
       "id": "strat-low-volatility",
@@ -2070,7 +2139,7 @@
         "原始研究与文献",
         "关联卡片"
       ],
-      "body_excerpt": "# 财报公布后漂移（PEAD）\n\n> **核心判断**：PEAD 曾被 Fama 称为“所有异象之母”，但 Martineau（2022）的最新实证已明确宣告**大盘股传统 EPS 意外漂移基本终结**（价格在公告后几分钟至 1 个交易日内完成重估）；当前可交易的 PEAD 仅残存于中小盘低覆盖标的、财报扎堆日注意力受限窗口，以及叠加营收意外（SURGE）与业绩指引上修的复合事件信号。\n\n| 难度 | 持有周期 | 市场 | 典型换手与容量 |\n|---|---|---|---|\n| 🟡 中级至 🔴 高级（时间戳与预期数据极易踩坑） | 公告后 1 日至 60 个交易日（现代有效窗口缩短至 10–30 日） | 全球股票（中小盘及新兴市场残余漂移更显著） | 高换手（单边年化 300%–600%）、受中小盘流动性约束 |\n\n## 核心机制与经济逻辑\n\nBall & Brown（1968）最早观察到盈余公布后的持续同向收益，Bernard & Thomas（1989, 1990）系统证实该漂移无法用风险溢价解释，而是纯粹的**延迟价格反应（Underreaction）**：\n\n- **低估季度盈余的正自相关结构**：季度盈余变动在滞后 1、2、3 季呈显著正自相关（滞后 4 季轻度负自相关），而投资者天真地假设盈余遵循季节性随机游走，未能将本季超预期充分映射到未来三个季度的盈利预测中，导致下一次财报公告窗集中再现同向意外。\n- **有限注意力与分析师保守主义**：Hirshleifer, Lim & Teoh（2009）证明，在同日扎堆发布财报的高峰期（如季报季周三/周四盘后），市场注意力被稀释，公告日即时反应偏弱，后续漂移显著更强；同时卖方分析师修正目标价存在锚定效应，机构买方建仓与尽调亦需数周消化。\n- **动量的底层基本面引擎**：Chan, Jegadeesh & Lakonishok（1996）与 Novy-Marx（2015）指出，[横截面动量](cross-sectional-momentum.md)的大部分收益可被盈余动量（SUE 与公告日超额收益）解释。\n\n## 精确财务定义与公式\n\n实盘中度量盈余意外有三类主流口径，其中分析师预期口径与市场价格反应口径的复合效果显著优于单一口径：\n\n**1. 季节性随机游走标准化未预期盈余（Time-Series SUE）**：\n\n$$\\text{SUE}_{i,q}^{\\text{RW}} = \\frac{E_{i,q} - E_{i,q-4}}{\\sigma_{i,q}^{(8\\text{Q})}}, \\qquad \\sigma_{i,q}^{(8\\text{Q})} = \\operatorname{std}\\bigl(E_{i,q-k} - E_{i,q-k-4}\\bigr)_{k=1}^{8}$$\n\n**2. 分析师一致预期意外（Analyst-Based SUE，Livnat & Mendenhall, 2006）**：\n\n$$\\text{SUE}_{i,q}^{\\text{AF}} = \\frac{\\text{EPS}_{i,q}^{\\text{Actual}} - \\text{Median}(\\hat{\\text{EPS}}_{i,q}^{\\text{IBES}})}{P_{i,t_q - 2}}$$\n\n**3. 公告窗累计异常收益（EAR / CAR，无需会计口径对齐，直接捕捉指引与电话会信息）**：\n\n$$\\text{EAR}_{i,q} = \\prod_{\\tau \\in \\{-1, 0, +1\\}}\\bigl(1 + r_{i,t_q+\\tau}\\bigr) - \\prod_{\\tau \\in \\{-1, 0, +1\\}}\\bigl(1 + r_{m,t_q+\\tau}\\bigr)$$\n\n在机构现代版本中，常将 EPS 意外与**标准化营收意外（SURGE）** 及**公告日异常成交量（$\\text{Vol}_{t_q} / \\text{ADV}_{20}$）** 组合，以剔除靠回购或一次性税项“凑出来”的虚假 EPS 超预期：\n\n$$\\text{Score}_{i,q}^{\\text{PEAD}} = 0.4\\,z\\bigl(\\text{SUE}_{i,q}^{\\text{AF}}\\bigr) + 0.3\\,z\\bigl(\\text{SURGE}_{i,q}\\bigr) + 0.3\\,z\\bigl(\\text{EAR}_{i,q}\\bigr)$$\n\n| 意外信号口径 | 核心优点 | 致命缺陷与实盘注意 |\n|---|---|---|\n| **时间序列 $\\text{SUE}^{\\text{RW}}$** | 覆盖全部无分析师追踪的小微盘股 | 滞后于市场真实预期，易受去年同期一次性基数扭曲 |\n| **分析师预期 $\\text{SUE}^{\\text{AF}}$** | 贴合机构真实预期差，漂移幅度大于时间序列版 | **严禁使用复权四舍五入后的 IBES 数据**（Payne & Thomas, 2003 陷阱） |\n| **公告日超额收益 EAR** | 自动吸收营收、毛利率、业绩指引与管理层语调 | 易混入盘后流动性冲击与短期反转噪声，须过滤无放量假跳空 |\n| **营收意外 SURGE + 指引修正** | 极难财务造假，持续性强于纯 EPS 意外 | 需要 PIT 营收一致预期及公告文本/指引结构化数据 |\n\n## PIT 滞后处理、中性化与组合构造\n\n1. **精确时间戳对齐（BMO vs AMC，最易泄露的 PIT 环节）**：\n   - 财报发布分为**盘前（BMO, Before Market Open）**、**盘中（Intraday）** 与**盘后（AMC, After Market Close）** 三类。若某公司于 $t$ 日盘后 16:05 ET 发布财报，市场对该信息的首次正常交易日反应发生在 **"
+      "body_excerpt": "# 财报公布后漂移（PEAD）\n\n> **核心判断**：PEAD 曾被 Fama 称为“所有异象之母”，但 Martineau（2022）的最新实证已明确宣告**大盘股传统 EPS 意外漂移基本终结**（价格在公告后几分钟至 1 个交易日内完成重估）；当前可交易的 PEAD 仅残存于中小盘低覆盖标的、财报扎堆日注意力受限窗口，以及叠加营收意外（SURGE）与业绩指引上修的复合事件信号。\n\n| 难度 | 持有周期 | 市场 | 典型换手与容量 |\n|---|---|---|---|\n| 🟡 中级至 🔴 高级（时间戳与预期数据极易踩坑） | 公告后 1 日至 60 个交易日（现代有效窗口缩短至 10–30 日） | 全球股票（中小盘及新兴市场残余漂移更显著） | 高换手（单边年化 300%–600%）、受中小盘流动性约束 |\n\n## 核心机制与经济逻辑\n\nBall & Brown（1968）最早观察到盈余公布后的持续同向收益，Bernard & Thomas（1989, 1990）系统证实该漂移无法用风险溢价解释，而是纯粹的**延迟价格反应（Underreaction）**：\n\n- **低估季度盈余的正自相关结构**：季度盈余变动在滞后 1、2、3 季呈显著正自相关（滞后 4 季轻度负自相关），而投资者天真地假设盈余遵循季节性随机游走，未能将本季超预期充分映射到未来三个季度的盈利预测中，导致下一次财报公告窗集中再现同向意外。\n- **有限注意力与分析师保守主义**：Hirshleifer, Lim & Teoh（2009）证明，在同日扎堆发布财报的高峰期（如季报季周三/周四盘后），市场注意力被稀释，公告日即时反应偏弱，后续漂移显著更强；DellaVigna & Pollet（2009）进一步证实周五财报公告的即时反应比周中低 15%、而后续延迟漂移高 70%（详见[有限注意力与“懒惰价格”卡](lazy-prices-and-limited-attention-signals.md)）；同时卖方分析师修正目标价存在锚定效应，机构买方建仓与尽调亦需数周消化。\n- **动量的底层基本面引擎**：Chan, Jegadeesh & Lakonishok（1996）与 Novy-Marx（2015）指出，[横截面动量](cross-sectional-momentum.md)的大部分收益可被盈余动量（SUE 与公告日超额收益）解释。\n\n## 精确财务定义与公式\n\n实盘中度量盈余意外有三类主流口径，其中分析师预期口径与市场价格反应口径的复合效果显著优于单一口径：\n\n**1. 季节性随机游走标准化未预期盈余（Time-Series SUE）**：\n\n$$\\text{SUE}_{i,q}^{\\text{RW}} = \\frac{E_{i,q} - E_{i,q-4}}{\\sigma_{i,q}^{(8\\text{Q})}}, \\qquad \\sigma_{i,q}^{(8\\text{Q})} = \\operatorname{std}\\bigl(E_{i,q-k} - E_{i,q-k-4}\\bigr)_{k=1}^{8}$$\n\n**2. 分析师一致预期意外（Analyst-Based SUE，Livnat & Mendenhall, 2006）**：\n\n$$\\text{SUE}_{i,q}^{\\text{AF}} = \\frac{\\text{EPS}_{i,q}^{\\text{Actual}} - \\text{Median}(\\hat{\\text{EPS}}_{i,q}^{\\text{IBES}})}{P_{i,t_q - 2}}$$\n\n**3. 公告窗累计异常收益（EAR / CAR，无需会计口径对齐，直接捕捉指引与电话会信息）**：\n\n$$\\text{EAR}_{i,q} = \\prod_{\\tau \\in \\{-1, 0, +1\\}}\\bigl(1 + r_{i,t_q+\\tau}\\bigr) - \\prod_{\\tau \\in \\{-1, 0, +1\\}}\\bigl(1 + r_{m,t_q+\\tau}\\bigr)$$\n\n在机构现代版本中，常将 EPS 意外与**标准化营收意外（SURGE）** 及**公告日异常成交量（$\\text{Vol}_{t_q} / \\text{ADV}_{20}$）** 组合，以剔除靠回购或一次性税项“凑出来”的虚假 EPS 超预期：\n\n$$\\text{Score}_{i,q}^{\\text{PEAD}} = 0.4\\,z\\bigl(\\text{SUE}_{i,q}^{\\text{AF}}\\bigr) + 0.3\\,z\\bigl(\\text{SURGE}_{i,q}\\bigr) + 0.3\\,z\\bigl(\\text{EAR}_{i,q}\\bigr)$$\n\n| 意外信号口径 | 核心优点 | 致命缺陷与实盘注意 |\n|---|---|---|\n| **时间序列 $\\text{SUE}^{\\text{RW}}$** | 覆盖全部无分析师追踪的小微盘股 | 滞后于市场真实预期，易受去年同期一次性基数扭曲 |\n| **分析师预期 $\\text{SUE}^{\\text{AF}}$** | 贴合机构真实预期差，漂移幅度大于时间序列版 | **严禁使用复权四舍五入后的 IBES 数据**（Payne & Thomas, 2003 陷阱） |\n| **公告日超额收益 EAR** | 自动吸收营收、毛利率、业绩指引与管理层语调 | 易混入盘后流动性冲击与短期反转噪声，须过滤无放量假跳空 |\n| **营收意外 SURGE + 指引修正** | 极难财务造假，持续性强于纯 EPS 意外 | 需要 PIT 营收一致预期及公告文本/指引结构化数据 |\n\n## PIT 滞后处理、中性化与组合构造\n\n1. **精确时间戳对齐（BMO vs AMC，最易泄露的 PIT 环节）**：\n   - 财报发布分为**盘前（BM"
     },
     {
       "id": "strat-quality-profitability",
@@ -2495,6 +2564,42 @@
         "关联卡片"
       ],
       "body_excerpt": "# 预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计\n\n> **核心判断**：预测市场做市不是“单资产对称挂单”，而是 **Yes、No、USDC 三资产有界区间 $[0, 1]$ 的库存转换与激励博弈**——净库存 $q = y - n$ 才是方向风险，$\\min(y, n)$ 只是待合并的锁定抵押品。直接搬用经典 Avellaneda–Stoikov（A-S）算术布朗运动会在边界失效，而高星开源做市库同样暗藏公式与风控缺陷（`poly-market-maker` 按链上余额重复报价、`bs-p` 填充项分母写错导致价差缩水一个数量级且无跳跃项、`poly-maker` 奖励带夹紧价差压制毒性防守）。\n\n---\n\n## 1. 三资产库存与 A-S 在 $[0, 1]$ 边界的三大数学缺陷\n\n预测市场状态为 $(c, y, n)$（USDC 抵押品 $c$、`Yes` 份额 $y$、`No` 份额 $n$），结算支付等价于：\n\n$$\\text{仓位} \\equiv \\underbrace{c + \\min(y, n)}_{\\text{无风险（合并后可用）}} + \\underbrace{|y - n|}_{\\text{净方向敞口 } q = y - n}$$\n\n| 维度 | 单资产 A-S / GLFT | 预测市场三资产有界做市 |\n| :--- | :--- | :--- |\n| 风险库存与资金 | 单标量 $q$，成交即转换现金 | $q = y - n$；买 `Yes`@p 等价卖 `No`@(1−p)；$\\min(y, n)$ 需链上合并（gas + 延迟）才能变回保证金 |\n| 价格边界与终态 | 无硬边界，连续扩散 $dS = \\sigma dW$ | $[0, 1]$ 硬边界；到期跳跃至 $0$ 或 $1$，结算前二元期权 $\\partial^2 P/\\partial S^2 \\to \\infty$ |\n\n**直接把 A-S 公式 $r = s - q\\gamma\\sigma^2\\tau,\\;\\delta = \\gamma\\sigma^2\\tau + \\frac{2}{\\gamma}\\ln(1 + \\frac{\\gamma}{k})$ 硬套到预测市场有三大缺陷**：\n\n1. **短视窗下填充项主导且不防毒流**：当持有期 $\\tau$ 极短、满足 $\\gamma\\sigma^2\\tau \\ll \\frac{2}{\\gamma}\\ln(1 + \\frac{\\gamma}{k})$ 时，最优价差退化为静态订单流弹性函数，完全失去对临近结算跳跃波动的敏感度。\n2. **伯努利标准差掩盖极端左尾**：二元合约持有至结算的标准差为 $|q|\\sqrt{p(1-p)}$。在 $p = 0.95$ 处，$\\sqrt{p(1-p)} \\approx 0.218$ 不到 $p = 0.50$（$0.50$）的一半——若按固定波动预算 `risk_budget / sqrt(p(1-p))` 设库存上限，会在 95¢ 处允许超 2 倍仓位，把 `95¢` 的单笔归零左尾（$4.4\\sigma$ 跳跃）包装成“低波安全敞口”。\n3. **算术扩散越界与 Logit 空间正确改造**：为守住 $[0, 1]$ 边界，工程上应先映射至对数赔率空间 $x = \\operatorname{logit}(p) = \\ln\\frac{p}{1-p}$，在 $x$ 空间做保留价偏斜与半价差计算后再经 $\\operatorname{sigmoid}$ 映回概率空间：\n   $$r_x = x - q\\gamma\\sigma_x^2\\tau, \\qquad \\delta_x = \\frac{1}{2}\\gamma\\sigma_x^2\\tau + \\frac{1}{\\gamma}\\ln\\!\\left(1 + \\frac{\\gamma}{k}\\right), \\qquad b, a = \\operatorname{sigmoid}(r_x \\mp \\delta_x)$$\n   但仍需注意：logit 变换不自动消除二元到期跳跃，且映射回价格空间时半价差近似缩放为 $p(1-p)\\delta_x$，在 $p = 0.95$ 处被压缩约 5 倍，必须叠加上下文外部公允价与临近结算硬撤单。\n\n---\n\n## 2. Polymarket 官方规则核查（费率、返佣、奖励与动态 Tick）\n\n以下均经 `docs.polymarket.com`（2026-12-10）核实，切勿沿用社媒“全市场免手续费 / 0.04 边界自动切 0.001”等过时或无据传言：\n\n- **分类费率与 Maker 返佣**：`fee = C × feeRate × p(1 - p)`，**仅 Taker 付费，Maker 费率恒为 `0`**；Taker 费率分三档（Geopolitics `0`，多数常规品类 `0.01`，BTC 5m/15m、Sports、Finance、Tech、Elections、Combos 为 `0.05`）。**Maker 返佣并非人手都有**：按 30 日加权量 $wV = C \\cdot p(1-p)$ 分档（`< $200k` 为 `0%`，`$200k–1M` `3%`，`1M–4M` `7%`，`4M–10M` `10%`，`≥ $10M` `15%`），且**免手续费市场与 Combos 不产生返佣**。\n- **Liquidity Rewards 平方评分**：$S(v, s) = \\left(\\frac{v - s}{v}\\right)^2 b$（$v$ 为距中价最大有效价差，$s$ 为距规模门槛调整中价的价差，$b$ 为市场乘数）。每个 UTC 日随机每分钟采样（$\\le 1440$ 次）。关键规则：中价在 `[0.10, 0.90]` 时单边报价按 `max(min(Q1, Q2), max("
+    },
+    {
+      "id": "strat-credit-to-equity-and-cross-asset-spillovers",
+      "title": "跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "multi-asset",
+        "crypto-perp"
+      ],
+      "tags": [
+        "cross-asset",
+        "information-diffusion",
+        "credit-to-equity",
+        "equity-to-bond",
+        "cds",
+        "merton-model",
+        "residual-momentum"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "同一企业的股票、公司债与 CDS 是同一资产的不同索取权，却由高度割裂的交易群体定价；股票特质动量向高收益/投资级公司债缓慢溢出，而银行贷后知情流推动 CDS 利差在重大信用恶化前显著领先股票下跌。",
+      "path": "kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md",
+      "lines": 95,
+      "headings": [
+        "1. 双向资本结构传导机制",
+        "通道 A：股票 → 公司债动量溢出（Equity-to-Bond Spillover）",
+        "通道 B：CDS / 信用市场 → 股票负面信息领先（Credit-to-Equity Lead-Lag）",
+        "2. 跨市场扩散速度光谱对照",
+        "3. 工程构造要点",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导\n\n> **核心判断**：按 Merton (1974) 结构模型，一家公司的股票等价于“公司总资产的看涨期权”，公司债等价于“无风险债减去看跌期权”——**同一发行体的股票、公司债与信用违约互换（CDS）本质上锚定同一份企业现金流**。然而机构买方把“股票基金”和“信用债/固收团队”硬生生拆成了两个互不沟通的孤岛，造就了跨资产信息扩散最稳固的结构性温床。\n\n| 难度 | 持有周期 | 市场 | 主要摩擦瓶颈 |\n| :--- | :--- | :--- | :--- |\n| 🔴 高级（跨资产发行体映射 + OTC 流动性建模） | 1–6 个月（股→债）；数日至数周（CDS→股负面预警） | 美欧信用债、CDS、可转债与股票；对照加密永续/现货 | 公司债 OTC 双边买卖价差（常达 30–100+ bps）与做空受限 |\n\n---\n\n## 1. 双向资本结构传导机制\n\n```text\n           [企业真实基本面 / 现金流冲击]\n                 /                 \\\n                ▼                   ▼\n  [高流动性股票市场 (先动)]    [银行贷款关系 / CDS 市场 (先知利空)]\n        │  公开信息/盈利动量         │  私有贷后违约/展期预警\n        │  缓慢扩散 (月级)           │  不对称扩散 (仅坏消息领先)\n        ▼                            ▼\n  [OTC 公司债市场 (慢动)]      [股票市场 (滞后重估下跌)]\n```\n\n### 通道 A：股票 → 公司债动量溢出（Equity-to-Bond Spillover）\n\n- **经典实证（Gebhardt, Hvidkjaer & Swaminathan, 2005, *JFE*）**：由于公司债在场外（OTC）交易、流动性远低于股票且多由买入持有型险资/养老金持有，过去 6 个月股票赢家对应发行体的公司债在未来显著跑赢股票输家的公司债；相反，公司债自身历史动量极弱甚至呈短期反转。\n- **关键升级——从“总股票收益”到“残差股票收益”（Haesen, Houweling & van Zundert, 2017, *JBF*）**：\n  - 直接按公司股票过去总收益排序买债，会不可避免地在牛市中买进一堆**高 Beta、低评级的垃圾债**（实质是在裸赌信用风险溢价），一旦信用危机爆发就会遭遇剧烈回撤；\n  - Haesen 等人证明，改用**剥离市场与风格因子后的公司特质/残差股票收益（Residual Equity Return）** 对债券排序，能大幅剔除隐性违约 Beta 暴露，在投资级（IG）与高收益（HY）债池上都显著提升信息比率与下行保护。\n\n### 通道 B：CDS / 信用市场 → 股票负面信息领先（Credit-to-Equity Lead-Lag）\n\n- **经典实证（Acharya & Johnson, 2007, *JFE*, *Insider Trading in Credit Derivatives*）**：商业银行向企业发放银团贷款，天然掌握未公开的授信恶化、财务契约违约（Covenant Breach）与展期谈判信息。银行常通过 CDS 市场对冲信用敞口，导致 **CDS 利差异常走阔显著领先于对应股票的后续下跌**。\n- **强烈的不对称性**：这种由信用市场向股票的信息扩散**几乎只存在于负面信用事件（Bad News）**；对好消息，股票市场（上行无限）比债券/CDS（上行封顶）敏感得多，几乎不存在信用领先股票的正面信号。\n- **对股票策略的实战价值**：与其直接交易流动性门槛极高的 CDS，中小股票策略更现实的用法是把“**发行体信用利差/高收益债大幅异常走阔、但股票尚未下跌**”作为股票多头组合的**排雷避险信号（Credit Red Flag）**，及时剔除潜在暴雷标的。\n\n---\n\n## 2. 跨市场扩散速度光谱对照\n\n不同市场的制度摩擦决定了信息扩散的半衰期与可交易性：\n\n| 跨资产链路 | 领先市场 → 滞后市场 | 典型扩散半衰期 | 主导摩擦原因 | 可行落地方式 |\n| :--- | :--- | :--- | :--- | :--- |\n| **股票 → 公司债** | 交易所股票 → OTC 信用债 | 1–6 个月 | OTC 询价摩擦、机构买入持有、股债团队割裂 | 低换手多头增强（选债替代基准）、避开纯高换手多空 |\n| **CDS / 信用债 → 股票** | 信用衍生品 → 交易所股票 | 数日 – 数周 | 银行非公开贷后信息与负面事件不对称传导 | 股票多头排雷过滤 / 困境股空头筛选 |\n| **期权 → 股票** | 个股期权 → 现货股票 | 1 日 – 1 个月 | 股票融券约束与期权高隐含杠杆 | 见[期权到现货信息扩散卡](../options-volatility/option-to-stock-information-diffusion.md) |\n| **永续 / 大所 → 现货 / 小所（加密）** | 头部永续合约 → 现货/二线所 | 毫秒 – 数分钟 | 跨所网络延迟、资金转移与做市商报价更新滞后 | 见[跨交易所 Lead-Lag 套利卡](../market-microstructure/cross-venue-lead-lag-arbitrage.md) |\n\n---\n\n## 3. 工程构造要点\n\n1. **发行体实体映射（Issuer-to-Ticker Mapping）**：同一上市母公司往往通过多层融资子公司发行数十只不同到期日、不同偿付顺位（Senior Secured vs"
     },
     {
       "id": "strat-dual-momentum",
@@ -3021,6 +3126,40 @@
       "body_excerpt": "# Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利\n\n> **核心判断**：Gamma Scalping 的本质是用持续的「低买高卖」对冲操作，将期权组合的二阶凸性（Gamma）变现为已实现方差收益；盈亏不取决于方向，而取决于在路径上实现的波动率 $\\sigma_{\\text{RV}}$ 是否战胜入场隐含波动率 $\\sigma_{\\text{IV}}$。\n\n## 核心公式与直觉\n\n### 1. Black-Scholes 连续对冲下的局部 PnL 恒等式\n\n对一个持有期权 $V(S, t)$ 并做空 $\\Delta = \\frac{\\partial V}{\\partial S}$ 份标的的 Delta 中性组合，在微小时间步 $\\mathrm{d}t$ 内展开伊藤引理（参见 [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md)）：\n\n$$\\mathrm{d}\\Pi = \\mathrm{d}V - \\Delta\\,\\mathrm{d}S \\approx \\Theta\\,\\mathrm{d}t + \\frac{1}{2}\\Gamma\\,(\\mathrm{d}S)^2$$\n\n在 Black-Scholes 定价下，$\\Theta$ 与 $\\Gamma$ 满足偏微分方程（忽略无风险利率项）：\n\n$$\\Theta \\approx -\\frac{1}{2}\\Gamma\\,S^2\\,\\sigma_{\\text{IV}}^2$$\n\n将 $(\\mathrm{d}S)^2 = S^2\\,\\sigma_{\\text{RV}}^2\\,\\mathrm{d}t$ 代入，得到离散再平衡周期内的净盈亏核心方程：\n\n$$\\mathrm{d}\\Pi \\approx \\frac{1}{2}\\Gamma\\,S^2\\left(\\sigma_{\\text{RV}}^2 - \\sigma_{\\text{IV}}^2\\right)\\mathrm{d}t$$\n\n### 2. 经济直觉：为什么对冲能「低买高卖」\n\n- 当持有多头 Gamma（$\\Gamma > 0$）：\n  - 标的价格上涨 $\\Delta S > 0$ 时，组合净 Delta 变为正值，为恢复 Delta 中性必须**卖出** $\\Gamma \\Delta S$ 份标的（高卖）。\n  - 标的价格下跌 $\\Delta S < 0$ 时，组合净 Delta 变为负值，为恢复 Delta 中性必须**买入** $|\\Gamma \\Delta S|$ 份标的（低买）。\n- 只要价格来回震荡，每次对冲都在锁定现金流；这笔现金流必须跑赢每日流逝的 $\\Theta$ 租金。\n\n## 实战应用\n\n1. **对冲频率与阈值设计（Cost-Aware Hedging）**：\n   - 理论要求连续对冲，但实盘存在买卖价差与手续费。通常采用**Delta 带宽触发**（例如 $|\\Delta_{\\text{net}}| > 0.05$ 或 $0.10$ 时再平衡）或**固定时间切片**（每 30 分钟/收盘前），而非逐笔对冲。\n   - Zakamouline / Whalley-Wilmott 最优无交易带宽近似：\n     $$\\delta_{\\text{band}} \\propto \\left(\\frac{3\\,c\\,S\\,\\Gamma^2}{2\\,\\gamma}\\right)^{1/3}$$\n     其中 $c$ 为单边交易成本率，$\\gamma$ 为风险厌恶系数。成本越高、带宽越宽。\n2. **选择 Gamma / Theta 比率最优的合约**：\n   - 短期平值期权（如 14–30 DTE ATM Straddle）具有最高单位资金 Gamma，但临近 7 DTE 时 Theta 衰减过快且跳空风险剧增。\n3. **预测 $\\sigma_{\\text{RV}}$ 窗口**：\n   - 结合 [GARCH 与 HAR-RV 波动率模型](../../01-foundations/garch-and-har-rv-volatility.md) 寻找「IV 被事件或情绪压低、但日内真实振幅即将放大」的交易窗口。\n4. **PnL 归因拆解（日常监控）**：\n   - 每日收盘将组合总盈亏拆解为四项：\n     $$\\text{Total PnL} \\approx \\underbrace{\\text{Scalp PnL} + \\Theta \\Delta t}_{\\text{Gamma-Theta 净套利}} + \\underbrace{\\text{Vega}\\cdot\\Delta\\sigma_{\\text{IV}}}_{\\text{隐含波动率重估}} - \\underbrace{\\text{TxCost}}_{\\text{对冲摩擦}}$$\n   - 只有持续跟踪这四项的累计比值，才能分辨盈利究竟来自真实的已实现波动率边缘，还是偶然碰上 Vega 上涨。\n\n## 失效方式与常见误区\n\n- **对冲过频导致摩擦吞噬全部 Gamma 利润**：在震荡幅度小于交易成本的窄幅区间频繁调仓，会把本应赚取的二阶凸性收益变成纯粹的手续费亏损。\n- **对冲过疏引入路径依赖与方向暴露**：离散对冲的方差正比于 $\\frac{1}{N}$，若标的走出一轮「单边急跌后迅速 V 型拉回」而中间未触发对冲，或单边突破后才滞后对冲，理论 $\\sigma_{\\text{RV}}^2 - \\sigma_{\\text{IV}}^2$ 公式将产生巨大跟踪误差。\n- **Vega 风险未剥离**：若在持有期权期间隐含波动率自身大幅下行，即使当日 $\\sigma_{\\text{RV}} > \\sigma_{\\text{IV}}$，组合市值仍可能因 $\\text{Vega} \\cdot \\Delta\\sigma_{\\text{IV}}"
     },
     {
+      "id": "strat-option-to-stock-information-diffusion",
+      "title": "期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "option-to-stock",
+        "information-diffusion",
+        "put-call-parity",
+        "volatility-spread",
+        "volatility-smirk",
+        "os-ratio",
+        "informed-trading"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "由于期权提供高隐含杠杆并可规避股票现货的高额融券限制，掌握私有信息的交易者常率先在期权市场建仓；看涨-看跌平价 IV 偏离、个股波动率偏斜陡峭度与期权/现货成交量比（O/S）是三大经顶刊验证的跨市场领先信号。",
+      "path": "kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md",
+      "lines": 99,
+      "headings": [
+        "1. 理论机制：为什么知情资金先去期权，信息再流回现货",
+        "2. 三大顶级期刊验证的期权→现货领先信号",
+        "3. 严谨构造流程与关键清洗步骤",
+        "决定策略生死的 3 道数据卫门",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比\n\n> **核心判断**：如果把股票现货与同标的期权链看作同一信息流的双通道，**期权市场往往是知情交易者（尤其是掌握利空信息者）的第一落脚点**。因为股票做空面临融券难、借券费高与无限亏损约束，而买 Put 或合成空头自带杠杆与亏损封顶——这种非对称市场摩擦导致期权定价失真与成交放量系统性**领先现货股票价格调整**。\n\n| 难度 | 持有周期 | 市场 | 数据要求 |\n| :--- | :--- | :--- | :--- |\n| 🔴 高级（美式期权股息与报价清洗极难） | 1 周至 1 个月（部分平价偏离信号集中在 1–5 交易日） | 美股个股期权（OPRA / OptionMetrics）及高流动性加密期权 | 同日同步快照的期权链 Bid/Ask、IV、成交量、未平仓量与精确预期股息 |\n\n---\n\n## 1. 理论机制：为什么知情资金先去期权，信息再流回现货\n\nEasley, O'Hara & Srinivas (1998) 建立的多市场知情交易模型给出两大条件：当期权具备**足够高的隐含杠杆**且**股票现货存在做空摩擦（Short-Sale Constraints）** 时，知情交易者会主动选择在期权市场（特别是虚值合约）下单。\n\n期权做市商在承接单边买单后，会立刻抬高对应方向的隐含波动率（IV）并去现货市场做 Delta 对冲；但由于股票市场存在做空限制与流动性分割，**期权端的供需失衡往往在现货完全重估之前就已经清晰刻在波动率曲面上**。\n\n---\n\n## 2. 三大顶级期刊验证的期权→现货领先信号\n\n| 信号名称 | 权威出处 | 核心数学定义 | 预测方向与经济学直觉 |\n| :--- | :--- | :--- | :--- |\n| **看涨–看跌平价偏离（IV Spread / Volatility Spread）** | Cremers & Weinbaum (2010, *JFQA*) | $\\text{VS}_{i,t} = \\sum_{j} w_{i,j,t}\\bigl(\\text{IV}_{i,j,t}^{\\text{Call}} - \\text{IV}_{i,j,t}^{\\text{Put}}\\bigr)$（同到期 $T$、同行权价 $K$ 配对，按未平仓量加权） | **正相关**：Call 相对 Put 越贵（$\\text{VS} > 0$），未来股票越跑赢；Put 相对 Call 越贵（$\\text{VS} < 0$），未来股票越跑输（反映隐含借券成本飙升与知情看空买盘） |\n| **波动率偏斜陡峭度（Volatility Smirk / Skew）** | Xing, Zhang & Zhao (2010, *JFQA*) | $\\text{SKEW}_{i,t} = \\text{IV}_{i,t}^{\\text{OTM Put}} - \\text{IV}_{i,t}^{\\text{ATM Call}}$（常见取 30–60 天到期、Delta 约 $-0.25$ 虚值 Put 减平值 Call） | **负相关**：Smirk 越陡峭（虚值 Put 极度昂贵）的股票，未来数周至数月显著跑输偏斜最平坦的股票；反映知情空头集中扫货 OTM Put |\n| **期权/现货成交量比（O/S Ratio）** | Johnson & So (2012, *JFE*) | $\\text{O/S}_{i,t} = \\frac{\\text{OptionVol}_{i,t}}{\\text{StockVol}_{i,t}}$（通常按合约份额归一化，取过去 5 日或滚动均值） | **负相关**：即便完全不知道期权成交是买还是卖，**高 O/S 股票也显著跑输低 O/S 股票**——因为现货做空受阻，负面消息比正面消息更不成比例地涌向期权市场 |\n\n---\n\n## 3. 严谨构造流程与关键清洗步骤\n\n```python\nimport numpy as np\nimport pandas as pd\n\ndef compute_iv_spread_and_smirk(chain_df: pd.DataFrame) -> dict[str, float]:\n    \"\"\"\n    chain_df 须先剔除：零买价、价差过宽 (ask-bid)/mid > 0.5、到期 < 10d 或 > 90d、\n    以及未正确扣除离散预期股息的异常 IV 样本。\n    \"\"\"\n    calls = chain_df[chain_df[\"cp\"] == \"C\"]\n    puts = chain_df[chain_df[\"cp\"] == \"P\"]\n\n    # 1. Cremers-Weinbaum IV Spread（同行权价 + 同到期配对，按双边 OI 平均加权）\n    paired = calls.merge(puts, on=[\"expiry\", \"strike\"], suffixes=(\"_c\", \"_p\"))\n    if paired.empty:\n        iv_spread = np.nan\n    else:\n        w = 0.5 * (paired[\"open_interest_c\"] + paired[\"open_interest_p\"])\n        iv_spread = float(np.average(paired[\"iv_c\"] - paired[\"iv_p\"], weights=w)) if w.sum() > 0 else np.nan\n\n    # 2. Xing-Zhang-Zhao Volatility Smirk（OTM Put - ATM Call）\n    otm_p = puts[(puts[\"delta\"] <="
+    },
+    {
       "id": "strat-options-iron-condor-and-calendar",
       "title": "铁鹰价差 Iron Condor、日历价差与期限斜率交易",
       "domain": "02-strategies",
@@ -3077,7 +3216,7 @@
       "updated": "2026-12-10",
       "summary": "波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。",
       "path": "kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md",
-      "lines": 73,
+      "lines": 74,
       "headings": [
         "核心公式与直觉",
         "1. 波动率偏度（Volatility Skew）的量化度量",
@@ -6693,9 +6832,10 @@
       "updated": "2026-12-10",
       "summary": "从松散交易想法到小资金实盘的 7 步闭环流程：假设规格化 → 文献转规则 → 诚实回测 → 滚动前推 → 独立挑刺评审 → 模拟盘带护栏验证 → 实盘复盘日志。",
       "path": "kb/08-agent-workflows/quant-research-pipeline.md",
-      "lines": 77,
+      "lines": 88,
       "headings": [
         "7 步标准闭环",
+        "第 0 步：选题含金量分级（立项前排雷标尺）",
         "第 1 步：想法 → 一页纸书面规格（Spec First）",
         "第 2 步：论文 / 社区帖子 → 可复现规则",
         "第 3 步：诚实回测（Honest Backtest）",
@@ -6706,7 +6846,7 @@
         "模拟盘“毕业”上实盘的最低门槛（事前写死）",
         "关联卡片"
       ],
-      "body_excerpt": "# 平台无关的量化策略 7 步研究流水线\n\n> **核心判断**：决定策略能不能活过实盘的，不是想法有多惊艳，而是每一步都有书面契约、可证伪门槛和独立复核，绝不跳过模拟盘或靠感觉上线。\n\n---\n\n## 7 步标准闭环\n\n```mermaid\nflowchart LR\n    A[1 · 想法→书面规格] --> C[3 · 诚实回测]\n    B[2 · 论文/帖子→规则] --> C\n    C --> D[4 · 滚动前推与稳健性]\n    D --> E[5 · 独立挑刺评审]\n    E -->|修补| C\n    E -->|通过| F[6 · 模拟盘 + 护栏]\n    F --> G[7 · 复盘与交易日志]\n    G -->|达毕业门槛| H[小资金实盘]\n```\n\n### 第 1 步：想法 → 一页纸书面规格（Spec First）\n在写任何回测代码前，先落盘写清 9 项：交易标的池、信号精确数学公式、入场与出场规则、仓位与杠杆算法、调仓频率、交易成本假设（含滑点与资金费）、对照基准、**以及什么结果会直接否决这个想法**（Pre-Registered Kill Gate）。\n\n### 第 2 步：论文 / 社区帖子 → 可复现规则\n提取原文献的精确规则、数据范围与样本区间，**逐条标出复现时必须补做的隐含假设**（例如调仓时间点、退市处理、借券/资金费），先排查数据挖掘嫌疑，再列样本外复现计划。\n\n### 第 3 步：诚实回测（Honest Backtest）\n- 信号严格仅用当期可得信息，下一根 K 线成交（`lag >= 1`）；\n- 先在纯随机噪声/合成数据上跑通（好策略在随机噪声上绝不应表现出色，若出色立刻查未来函数）；\n- 同时输出毛收益与净收益、全样本与留出样本、$t$ 统计量、最大回撤、换手率与 2× 成本压测。\n\n### 第 4 步：滚动前推与多维稳健性（Walk-Forward & Robustness）\n只用历史窗口选参数、严格应用到下一段未见窗口并拼接样本外曲线；同步做参数邻域高原检验、分年度切片、离群剔除与未触碰跨标的盲测。\n\n### 第 5 步：独立挑刺评审（Skeptic Review）\n切换**全新干净上下文**（或由独立审查者）扮演挑剔的量化基金经理，按 [独立挑刺审查清单](hostile-quant-review-checklist.md) 逐项审计，输出明确裁定：`PASS` / `FIX` / `REJECT`。写代码的同一上下文严禁自我审批。\n\n### 第 6 步：带护栏的模拟盘（Paper Trading）\n接入真实行情但只走模拟账户，强制具备：幂等下单、日内最大亏损熔断开关、每笔下单与成交的只追加日志、以及每日收盘对账报告。先阅读 [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)。\n\n### 第 7 步：交易日志与实盘对账（Review & Journal）\n每日/每周对比“计划入场 vs 实际成交”，量化滑点（bps）、规则遵守率、漏单原因与最昂贵的错误类型，持续回灌到知识库。\n\n---\n\n## 模拟盘“毕业”上实盘的最低门槛（事前写死）\n\n> 满足全部四条才允许切小资金实盘：\n> 1. 至少跑满 **30 笔完整模拟成交**（或连续 2 个月）；\n> 2. 模拟盘夏普不低于回测的一半，且实测平均滑点低于成本假设；\n> 3. 最近 2 周零规则违背、零未解释状态异常；\n> 4. 初始仓位足够小，确保触发日内熔断的最大亏损低于净资产的 **2%**。\n\n---\n\n## 关联卡片\n\n- [独立挑刺审查清单](hostile-quant-review-checklist.md)\n- [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)\n- [回测发车前检查清单](../03-backtesting-validation/preflight-checklist.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [RAG 与 LLM 在量化投研中的合规使用边界与反模式](rag-and-llm-in-quant-research.md)"
+      "body_excerpt": "# 平台无关的量化策略 7 步研究流水线\n\n> **核心判断**：决定策略能不能活过实盘的，不是想法有多惊艳，而是每一步都有书面契约、可证伪门槛和独立复核，绝不跳过模拟盘或靠感觉上线。\n\n---\n\n## 7 步标准闭环\n\n```mermaid\nflowchart LR\n    A[1 · 想法→书面规格] --> C[3 · 诚实回测]\n    B[2 · 论文/帖子→规则] --> C\n    C --> D[4 · 滚动前推与稳健性]\n    D --> E[5 · 独立挑刺评审]\n    E -->|修补| C\n    E -->|通过| F[6 · 模拟盘 + 护栏]\n    F --> G[7 · 复盘与交易日志]\n    G -->|达毕业门槛| H[小资金实盘]\n```\n\n### 第 0 步：选题含金量分级（立项前排雷标尺）\n\n写规格书之前，先用“是否存在真实定价无效率或微结构摩擦”给研究方向分档，避免把几周算力耗在教科书玩具上：\n\n| 含金量档位 | 典型方向 | 核心判据 |\n| :--- | :--- | :--- |\n| **高价值区（优先投入）** | **信息扩散 / 跨资产动量溢出**（供应链、共享分析师、期权→现货、股→债）、**结构化微结构错价**（预测市场跨所/FLB、收盘集合竞价失衡、零费率做市队列博弈）、**低拥挤事件摩擦**（10-K 文本变动 *Lazy Prices*、解锁/分拆强制抛售） | 存在清晰的**制度摩擦、注意力分割或非知情强制资金流**，且能写出谁在对手盘稳定亏钱 |\n| **工程基建区（按需复用，不当策略）** | 行情采集与清洗管道（Crypto/Equities Data Pipeline）、回测封装器、看板工具 | 解决工程可靠性，本身不产生 Alpha；应优先复用开源轮子，绝不把造管道当成策略研发 |\n| **低含金量陷阱（切忌当实战主线）** | **直接用 LSTM/Transformer 预测次日收盘价**（易退化为 $\\hat{P}_t \\approx P_{t-1}$ 的伪高 $R^2$ 复读机）、**纯无摩擦 BSM / 蒙特卡洛期权教科书脚本**、无样本外检验的网红多指标堆叠打分 | 缺失真实市场摩擦、无套利曲面校准与对手盘经济学，纸面指标极好看但实盘零边际 |\n\n### 第 1 步：想法 → 一页纸书面规格（Spec First）\n在写任何回测代码前，先落盘写清 9 项：交易标的池、信号精确数学公式、入场与出场规则、仓位与杠杆算法、调仓频率、交易成本假设（含滑点与资金费）、对照基准、**以及什么结果会直接否决这个想法**（Pre-Registered Kill Gate）。\n\n### 第 2 步：论文 / 社区帖子 → 可复现规则\n提取原文献的精确规则、数据范围与样本区间，**逐条标出复现时必须补做的隐含假设**（例如调仓时间点、退市处理、借券/资金费），先排查数据挖掘嫌疑，再列样本外复现计划。\n\n### 第 3 步：诚实回测（Honest Backtest）\n- 信号严格仅用当期可得信息，下一根 K 线成交（`lag >= 1`）；\n- 先在纯随机噪声/合成数据上跑通（好策略在随机噪声上绝不应表现出色，若出色立刻查未来函数）；\n- 同时输出毛收益与净收益、全样本与留出样本、$t$ 统计量、最大回撤、换手率与 2× 成本压测。\n\n### 第 4 步：滚动前推与多维稳健性（Walk-Forward & Robustness）\n只用历史窗口选参数、严格应用到下一段未见窗口并拼接样本外曲线；同步做参数邻域高原检验、分年度切片、离群剔除与未触碰跨标的盲测。\n\n### 第 5 步：独立挑刺评审（Skeptic Review）\n切换**全新干净上下文**（或由独立审查者）扮演挑剔的量化基金经理，按 [独立挑刺审查清单](hostile-quant-review-checklist.md) 逐项审计，输出明确裁定：`PASS` / `FIX` / `REJECT`。写代码的同一上下文严禁自我审批。\n\n### 第 6 步：带护栏的模拟盘（Paper Trading）\n接入真实行情但只走模拟账户，强制具备：幂等下单、日内最大亏损熔断开关、每笔下单与成交的只追加日志、以及每日收盘对账报告。先阅读 [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)。\n\n### 第 7 步：交易日志与实盘对账（Review & Journal）\n每日/每周对比“计划入场 vs 实际成交”，量化滑点（bps）、规则遵守率、漏单原因与最昂贵的错误类型，持续回灌到知识库。\n\n---\n\n## 模拟盘“毕业”上实盘的最低门槛（事前写死）\n\n> 满足全部四条才允许切小资金实盘：\n> 1. 至少跑满 **30 笔完整模拟成交**（或连续 2 个月）；\n> 2. 模拟盘夏普不低于回测的一半，且实测平均滑点低于成本假设；\n> 3. 最近 2 周零规则违背、零未解释状态异常；\n> 4. 初始仓位足够小，确保触发日内熔断的最大亏损低于净资产的 **2%**。\n\n---\n\n## 关联卡片\n\n- [独立挑刺审查清单](hostile-quant-review-checklist.md)\n- [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)\n- [回测发车前检查清单](../03-backtesting-validation/preflight-checklist.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [RAG 与 LLM 在量化投研中的合规使用边界与反模式](rag-and-llm-in-quant-research.md)\n- [信息扩散与动量溢出：供应链、复杂"
     },
     {
       "id": "wf-rag-and-llm-in-quant-research",

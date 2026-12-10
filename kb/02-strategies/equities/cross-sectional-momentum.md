@@ -82,4 +82,4 @@ $$\hat{\sigma}_{\text{WML},t}^2 = \frac{252}{126} \sum_{d=0}^{125} r_{\text{WML}
 
 ## 关联卡片
 
-[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)

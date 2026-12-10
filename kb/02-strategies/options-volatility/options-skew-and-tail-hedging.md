@@ -71,3 +71,4 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - [极值理论与 Copula](../../01-foundations/extreme-value-theory-and-copulas.md)
 - [波动率风险溢价](volatility-risk-premium.md)
 - [CBOE 无模型 VIX 计算](vix-model-free-calculation.md)
+- [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](option-to-stock-information-diffusion.md)

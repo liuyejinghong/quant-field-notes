@@ -181,6 +181,10 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["basket-options", "reg-t", "senate-psi", "renaissance", "rentech", "medallion", "一篮子期权", "篮子期权", "税务套利"],
     ["heston", "sabr", "shifted-sabr", "little-heston-trap", "quantlib", "lazyobject", "pricingengine", "随机波动率", "波动率微笑", "分支割线"],
     ["arcticdb", "bsl", "gs-quant", "timestamp9", "jane-street", "aqr", "cfm", "optiver", "man-institute", "机构研究"],
+    ["information-diffusion", "momentum-spillover", "economic-links", "supply-chain", "customer-momentum", "shared-analyst", "complicated-firms", "信息扩散", "动量溢出", "供应链动量", "共享分析师"],
+    ["lazy-prices", "limited-attention", "distraction", "friday-earnings", "text-similarity", "懒惰价格", "有限注意力", "财报文本变动", "分心日", "周五财报"],
+    ["option-to-stock", "iv-spread", "volatility-spread", "volatility-smirk", "os-ratio", "put-call-parity", "期权到现货", "平价偏离", "波动率偏斜", "期权成交量比"],
+    ["credit-to-equity", "equity-to-bond", "cds", "merton-model", "cross-asset-spillover", "股债溢出", "信用债动量", "资本结构传导"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)
