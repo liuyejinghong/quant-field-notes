@@ -10,7 +10,7 @@ sources:
   - "Bailey, D. H. & López de Prado, M. (2014), The Deflated Sharpe Ratio"
   - "Harvey, C. R., Liu, Y., & Zhu, H. (2016), ... and the Cross-Section of Expected Returns (t-stat >= 3.0)"
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, heavily restructured)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。"
 ---
 
@@ -44,6 +44,7 @@ summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必�
 2. **样本外留存**：留出期（如最后 30% 时间或跨品种零重调）夏普与全样本差异过大时，直接触发过拟合警报。
 3. **收益集中度**：检查按年拆解胜率（如 6 年中几年跑赢基准）与 `exTop3`（剔除 Top 3 交易后是否仍为正）。
 4. **盈亏比与胜率联看**：盈亏平衡胜率为 $p^* = \frac{1}{1 + R}$（$R$ 为平均盈利/平均亏损）；70% 胜率配 0.3 盈亏比仍是负期望。
+5. **路径共变信息**：以上四步都先把整条资金曲线压成标量再比较，丢掉了相对基准的优势在窗口内**何时出现、何时反转、对基准回撤多敏感**；需要回答这类问题时，把样本外净值切成非重叠窗口的参考相对曲线做 FoSR / SoFR 函数回归并读系数曲线的均值与 rms，见 [回测路径的函数型数据分析（FoSR / SoFR）](functional-data-analysis-backtest-paths.md)。
 
 ---
 

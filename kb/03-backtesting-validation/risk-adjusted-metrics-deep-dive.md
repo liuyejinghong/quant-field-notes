@@ -11,7 +11,7 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "Bailey & López de Prado (2012), The Sharpe Ratio Efficient Frontier"
   - "Peter G. Martin & Byron B. McCann (1989), The Investor's Guide to Fidelity Funds (Ulcer Index)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。"
 ---
 
@@ -60,6 +60,7 @@ $$\text{Expectancy} = P_{\text{win}} \cdot \overline{W} - (1 - P_{\text{win}}) \
 - **年化因子错误**：加密 24/7 市场按股市 `252` 天年化，或小时线按 `sqrt(252)` 缩放，导致夏普/Sortino 系统性算错。
 - **未扣除无风险利率或资金费率**：在 $5\%$ 美元无风险利率环境下，跑出 $6\%$ 年化的低风险套利超额几乎为零，直接看绝对收益口径会高估夏普。
 - **用单笔交易口径替代逐日盯市（MTM）算回撤**：忽略持仓期间的浮亏波动（MAE），让账面最大回撤与 Ulcer Index 显得异常平滑。
+- **标量回撤指标仍不刻画路径形状**：Ulcer Index / Calmar 把回撤深度与持续时间压成一个数，回答不了“相对基准的优势在窗口内何时出现、何时反转、对基准回撤多敏感”；这类路径共变问题要用窗口化参考相对曲线的 FoSR / SoFR 函数回归，见 [回测路径的函数型数据分析（FoSR / SoFR）](functional-data-analysis-backtest-paths.md)。
 
 ---
 

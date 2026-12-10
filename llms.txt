@@ -118,7 +118,7 @@
 - [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md): VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。
 - [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md): 利用期权隐含方差系统性高于随后已实现方差的结构性保险溢价，通过现金担保卖出指数看跌期权或 Delta 对冲跨式组合收割 VRP；核心生死线在于严控杠杆与防范崩盘左尾跳跃。
 
-### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [17]
+### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [18]
 - [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md): 单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md): 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。
@@ -128,6 +128,7 @@
 - [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md): 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。
 - [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md): VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md): 实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。
+- [回测路径的函数型数据分析：FoSR / SoFR 回归、参考相对曲线与开源实现对照](kb/03-backtesting-validation/functional-data-analysis-backtest-paths.md): 夏普 / CAGR / MaxDD 把整条回测压成一个数，丢掉优势何时出现、何时反转、如何随基准状态变化；对窗口化净值曲线做 FoSR / SoFR 函数回归可量化策略对参考路径的条件反应度——只是方法学演示，不是 alpha 证明。
 - [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md): 夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。
 - [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md): 单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。
 - [实盘与回测偏差的系统排查手册](kb/03-backtesting-validation/live-backtest-discrepancy-debugging.md): 实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。

@@ -203,6 +203,7 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["rwa-perp", "stock-perp", "weekend-oracle", "orderbook-ewma", "股票永续", "周末预言机", "美股永续", "adr溢价"],
     ["points-farming", "wear-rate", "rfq-mm", "olp", "sybil", "积分挖矿", "磨损率", "亏损返还", "国库做市", "反女巫"],
     ["vol-por", "oi-por", "clawback", "dat", "mnav", "btc-yield", "profit-withdrawal", "leverage-ladder", "copy-trading", "unimmr", "币股", "盈利提现", "场外隔离", "浮盈滚仓", "跟单逆向选择", "刷量审计"],
+    ["fosr", "sofr", "fofr", "fda", "functional-data-analysis", "functional-regression", "pffr", "pfr", "refund", "scikit-fda", "skfda", "backtest-path", "函数型数据", "函数型回归", "路径评估", "回测路径"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)
