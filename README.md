@@ -21,47 +21,94 @@
 
 ## 30 秒接入你的 AI Agent
 
-### 1. 克隆仓库并挂接为 Agent Skill（通用推荐）
+> **最省事方式（让 Agent 自己装）**：如果你不想手敲命令，直接把下面这句话发给你的 Claude Code / Cursor / Antigravity / Codex：
+> *“请帮我把 `https://github.com/liuyejinghong/quant-field-notes.git` 克隆到本地，按它的 README 为当前 AI 工具创建目录并软链 `quant-field-notes`（以及可选的 `kb-scan`）Skill，然后跑一次 `python3 scripts/kb.py map` 验证安装成功。”*
+
+仓库提供两个可独立挂接的 Skill：
+
+| Skill | 路径 | 定位 |
+| :--- | :--- | :--- |
+| **`quant-field-notes`**（必装） | `skill/` | 日常按需查经验（1 次检索 + 只读 1–3 张卡）与单篇资料编译入库 |
+| **`kb-scan`**（可选） | `skills/kb-scan/` | 领域全景扫描、GitHub 开源源码实读审计、三分流提案与批量入库 |
+
+### 1. 克隆仓库并挂接为 Agent Skill（macOS / Linux）
 
 ```bash
 git clone https://github.com/liuyejinghong/quant-field-notes.git
 cd quant-field-notes
 
-# 注册零依赖命令行检索工具（仅需 Python 3.10+）
+# ① 注册零依赖命令行检索工具（仅需 Python 3.10+）
 mkdir -p ~/.local/bin
 ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
 
-# 按你使用的 AI 工具挂接查库 Skill（任选其一或多个）
-ln -sfn "$(pwd)/skill" ~/.gemini/config/skills/quant-field-notes   # Antigravity / Gemini
-ln -sfn "$(pwd)/skill" ~/.claude/skills/quant-field-notes          # Claude Code
-ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes          # Codex / 通用 .agents 生态
+# ② 按你使用的 AI 工具挂接查库 Skill（任选其一或多个，先建目录防报错）
+# Antigravity / Gemini
+mkdir -p ~/.gemini/config/skills && ln -sfn "$(pwd)/skill" ~/.gemini/config/skills/quant-field-notes
+# Claude Code
+mkdir -p ~/.claude/skills && ln -sfn "$(pwd)/skill" ~/.claude/skills/quant-field-notes
+# Cursor
+mkdir -p ~/.cursor/skills && ln -sfn "$(pwd)/skill" ~/.cursor/skills/quant-field-notes
+# Codex / 通用 .agents 生态
+mkdir -p ~/.agents/skills && ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes
 
-# （可选）挂接批量扫库与开源源码审计入库 Skill（kb-scan）
+# ③（可选）挂接批量扫库与开源源码审计入库 Skill（kb-scan）
 ln -sfn "$(pwd)/skills/kb-scan" ~/.gemini/config/skills/kb-scan    # Antigravity / Gemini
 ln -sfn "$(pwd)/skills/kb-scan" ~/.claude/skills/kb-scan           # Claude Code
+ln -sfn "$(pwd)/skills/kb-scan" ~/.cursor/skills/kb-scan           # Cursor
 ln -sfn "$(pwd)/skills/kb-scan" ~/.agents/skills/kb-scan           # Codex / 通用 .agents 生态
 ```
 
-挂接完成后，在任意项目里直接对 Agent 说：
-- *“先查一下量化知识库，看看这个指标有没有重绘或过拟合先例”*
-- *“对照知识库里的回测引擎失真和反过拟合清单，帮我审一遍这套策略代码”*
-- *“检索知识库里关于零费率做市、挂单队列和逆向选择的实战经验”*
-- *“用 kb-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”*（挂接 `kb-scan` 后可用）
-- *“用 kb-scan 审计这个 GitHub 量化仓库的源码，把核心机制和失效边界沉淀进知识库”*（挂接 `kb-scan` 后可用）
+> **macOS 提示**：如果终端里直接运行 `quant-kb` 报 `command not found`，可将 `export PATH="$HOME/.local/bin:$PATH"` 写入 `~/.zshrc`；即使不配也没关系，`SKILL.md` 会自动回退为 `python3 <仓库路径>/scripts/kb.py`。
 
-Agent 会自动调用检索工具精准定位并读取对应卡片，或在执行 `kb-scan` 时按“存量盘点与源码审计 → 三分流提案确认 → 按规范入库过门禁 → 独立编辑复核”三阶段沉淀新知识。
+<details>
+<summary>Windows（PowerShell）或不支持 Skill 的 AI 工具怎么接入？</summary>
 
-### 2. 升级本地混合语义检索 + MCP（可选，推荐重度用户）
+- **Windows（PowerShell）**：可直接将 `skill/` 复制到对应工具的全局 skills 目录（如 `%USERPROFILE%\.claude\skills\quant-field-notes`、`%USERPROFILE%\.cursor\skills\quant-field-notes`），或在管理员/开发者模式下使用 `New-Item -ItemType SymbolicLink -Path <目标路径> -Target <仓库内 skill 路径>` 建立软链；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
+- **不支持 Skill 的工具**：将仓库根目录的 [llms.txt](llms.txt) 或 [skill/SKILL.md](skill/SKILL.md) 加入你的项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
 
-如果你希望支持更自然的中文口语提问（BM25 + 本地向量 + 重排，零云端 API、原生支持 MCP），接入开源项目 [`tobi/qmd`](https://github.com/tobi/qmd)：
+</details>
+
+**10 秒验证是否生效 & 日常更新**：
+1. 终端运行 `python3 scripts/kb.py map`，能看到 9 大领域与卡片统计即说明底座就绪；
+2. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接发一句测试：
+   - *“先查一下量化知识库，看看止损跳空和滑点回测有哪些坑”*
+   - *“对照知识库里的反过拟合清单，帮我审一遍这套策略代码”*
+   - *“检索知识库里关于零费率做市、挂单队列和逆向选择的实战经验”*
+   - *“用 kb-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”*（挂接 `kb-scan` 后可用）
+   - *“用 kb-scan 审计这个 GitHub 量化仓库的源码，把核心机制和失效边界沉淀进知识库”*（挂接 `kb-scan` 后可用）
+   若看到 Agent 实际调用了 `quant-kb` / `kb.py`（或 `qmd`）并引用具体卡片标题与失效边界，就说明挂接成功。
+3. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片。
+
+### 2. 升级本地混合语义检索 + 中文 0.6B 嵌入模型（可选，推荐重度用户）
+
+零依赖的 `quant-kb`（双语同义词 + BM25）已覆盖绝大多数检索场景。如果你希望支持更自然的**中文口语语义提问**（BM25 + 本地向量 + 本地重排，零云端 API、原生支持 MCP），可叠加开源引擎 [`tobi/qmd`](https://github.com/tobi/qmd)（需 Node.js >= 22 或 Bun）：
 
 ```bash
+# ① 安装 qmd（二选一）
+npm install -g @tobilu/qmd
+# bun install -g @tobilu/qmd
+
+# ② 推荐切换中文表现更好的 Qwen3-Embedding-0.6B（qmd 默认 embeddinggemma-300M 偏英文）
+# 持久化写入 ~/.config/qmd/index.yml（若文件已含 models: 段，请手动合并 embed 行；也可改用环境变量 QMD_EMBED_MODEL）
+mkdir -p ~/.config/qmd
+if ! grep -q '^models:' ~/.config/qmd/index.yml 2>/dev/null; then
+  cat >> ~/.config/qmd/index.yml <<'EOF'
+models:
+  embed: "hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
+EOF
+fi
+
+# ③ 注册本知识库集合并构建本地向量（首次或切换模型后加 -f 强制重建）
 qmd collection add "$(pwd)/kb" --name quant-field-notes
-qmd embed
+qmd embed -f
+
+# ④ 验证中文口语语义检索
 qmd query "做市时一直被大单扫穿怎么降低逆向选择" -c quant-field-notes -n 5
 ```
 
-`skill/SKILL.md` 已内置自动检测：本地装了 `qmd` 时优先走语义混合检索，未安装时自动平滑回退到零依赖 `quant-kb`。
+- **模型体积与速度预期**：首次执行 `qmd embed` / `qmd query` 会从 Hugging Face 自动缓存本地 GGUF 模型到 `~/.cache/qmd/models/`（`Qwen3-Embedding-0.6B-Q8_0` 约 610 MB、`qwen3-reranker-0.6b-q8_0` 约 640 MB、`qmd-query-expansion-1.7B-q4_k_m` 约 1.1 GB，合计约 2.4 GB，全程离线零 API 费）。纯 CPU / 低配机器可用 `qmd query --no-rerank` 跳过重排，或用 `qmd search` 走毫秒级纯 BM25。
+- **自动检测与 MCP**：`skill/SKILL.md` 已内置自动检测，本地装了 `qmd` 时优先走混合检索，未安装时无缝回退到 `quant-kb`；如需以 MCP 方式接入 IDE/Agent，直接配置启动命令 `qmd mcp`（stdio）即可。
+- **换模型注意**：如先前已用默认 `embeddinggemma-300M` 建过索引，切换到 `Qwen3-Embedding-0.6B` 后**必须执行 `qmd embed -f`**（不同模型家族的向量不兼容）。
 
 ### 3. 命令行直接检索（零依赖）
 
