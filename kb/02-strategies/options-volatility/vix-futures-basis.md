@@ -44,7 +44,7 @@ $$S_{12,t} = \frac{F_{2,t} - F_{1,t}}{F_{1,t}}$$
 
 $$\Delta F_{t,\text{VX}} = \alpha + \beta_t \, \Delta F_{t,\text{ES}} + \varepsilon_t \implies h_t = -\hat{\beta}_t \cdot \frac{\text{Multiplier}_{\text{VX}}}{\text{Multiplier}_{\text{ES}}}$$
 
-（其中 VX 乘数为 $\$1,000/\text{点}$，ES 乘数为 $\$50/\text{点}$；经验上做空 1 手近月 VX 需同步做空约 $0.25\text{–}0.55$ 手 ES 以剥离股市方向敞口，具体随期限与波动率水平动态变化）。
+（其中 VX 乘数为 `$1,000/点`，ES 乘数为 `$50/点`；经验上做空 1 手近月 VX 需同步做空约 $0.25\text{–}0.55$ 手 ES 以剥离股市方向敞口，具体随期限与波动率水平动态变化）。
 
 ## 组合构建、权重与执行规则
 

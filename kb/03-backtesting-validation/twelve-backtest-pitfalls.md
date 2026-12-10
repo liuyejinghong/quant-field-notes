@@ -100,4 +100,14 @@ summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结
 
 ## 最快的合理性检验
 
-在**随机数据**上运行你的策略。本仓库的每个脚本都支持 `--synthetic`。如果它在噪声上表现惊艳，你的回测有 bug（通常是第 1 条）。
+在**纯随机合成数据**（如零漂移随机游走或打乱收益率序列的置换行情）上运行你的策略。如果它在纯噪声上表现惊艳，你的回测一定存在结构性 Bug（通常是第 1 条前视偏差或第 9 条数据泄露）。
+
+---
+
+## 关联卡片
+
+- [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)
+- [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
+- [滚动前推、Purged K-Fold 与 CPCV](walk-forward-and-cpcv.md)
+- [时点数据 PIT、生存者偏差与公司行动复权](point-in-time-and-corporate-actions.md)
+- [改策略前的交易亏损病因体检](trade-loss-forensics.md)

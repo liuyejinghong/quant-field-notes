@@ -791,6 +791,10 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
             dollars = [m.start() for m in re.finditer(r"(?<!\\)\$", clean_p)]
             for idx in range(0, len(dollars) - 1, 2):
                 inner_d = clean_p[dollars[idx] + 1 : dollars[idx + 1]]
+                if r"\$" in inner_d:
+                    errors.append(
+                        f"{rel}: escaped '\\$' inside inline KaTeX math breaks remark-math (use code span or prose '\\$' instead): {inner_d[:50]!r}"
+                    )
                 if (re.search(r"[\u4e00-\u9fff]", inner_d) and "\\text{" not in inner_d) or "\n" in inner_d:
                     errors.append(
                         f"{rel}: unescaped currency '$' collides with KaTeX math: {inner_d[:50]!r}"
