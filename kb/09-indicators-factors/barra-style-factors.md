@@ -11,7 +11,8 @@ sources:
   - "MSCI Barra USE4 / CNE5 Risk Model Methodology"
   - "0xfdf/toraniko (MIT) — 基于 Polars/NumPy 的机构级特征因子风险模型实现"
   - "Menchero, J. et al., Characteristics of Factor Portfolios"
-updated: 2026-12-10
+  - "microsoft/qlib (MIT) — qlib/data/dataset/processor.py::{ProcessInf, ZScoreNorm, Fillna} 缺省顺序源码审计（0 仅在标准化后为中性）"
+updated: 2026-12-11
 summary: "以市场、行业哑变量与风格因子（市值、价值、动量、波动率等）分解截面收益，用于剥离 Alpha 中的隐性风格暴露并构建因子协方差矩阵。"
 ---
 
@@ -49,7 +50,7 @@ $$\sum_{k=1}^{K} w_k^{\text{cap}} f_{k,t}^{\text{ind}} = 0$$
 1. **去极值（Winsorize）**：按截面 MAD（中位数绝对偏差）或 `1% / 99%` 分位数截断极端值；
 2. **市值加权零均值**：减去截面市值加权均值（使大盘基准组合在该风格上的净暴露严格为 0）；
 3. **等权单位标准差**：除以截面等权标准差，使不同风格暴露具备可比量纲（Z-Score）；
-4. **缺失值填充**：用同行业中位数或 `0`（中性暴露）填充，避免直接丢弃样本。
+4. **缺失值填充**：用同行业中位数或 `0`（中性暴露）填充，避免直接丢弃样本。`0` 只有在**标准化之后**才是中性暴露——Qlib 的 `Fillna(0)` 排在 `ZScoreNorm` 之后，所以 0 等价于截面均值；对未标准化的原始因子值应使用行业中位数，而 `ProcessInf` 把 ±inf 换成截面均值并不中性（均值受偏态与极值影响）。顺序与实现对照见[因子预处理、再标准化与中性化流水线卡](factor-preprocessing-neutralization-and-composite-pipeline.md)。
 
 ---
 
@@ -74,3 +75,4 @@ $$\sum_{k=1}^{K} w_k^{\text{cap}} f_{k,t}^{\text{ind}} = 0$$
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
 - [残差动量](../02-strategies/equities/residual-momentum.md)
 - [加密截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)
+- [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](factor-preprocessing-neutralization-and-composite-pipeline.md)

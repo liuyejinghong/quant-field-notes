@@ -191,6 +191,12 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["eip-2612", "permit-phishing", "erc20-approval", "stablecoin-depeg", "sequencer-downtime", "escape-hatch", "honeypot", "授权钓鱼", "稳定币脱锚", "排序器停机", "跨链桥", "蜜罐代币"],
     ["effective-spread", "realized-spread", "quoted-spread", "eq-ratio", "rule-605", "price-improvement", "有效价差", "已实现价差", "报价价差", "价格改善"],
     ["pfof", "wholesaler", "internalization", "make-take", "rule-606", "rule-612", "sub-penny", "bjzz", "订单流付费", "批发商", "内部化", "次美分"],
+    ["qmt", "miniqmt", "xtquant", "xtdata", "xttrader", "vnpy_xt", "迅投", "券商终端", "broker-terminal", "ptrade"],
+    ["program-trading", "程序化交易", "程序化交易报告", "高频认定", "高频交易", "hft-threshold", "报告制度", "异常交易行为", "瞬时撤单", "流量费", "撤单费", "csrc", "证监会"],
+    ["bse", "北交所", "北京证券交易所", "价格笼子", "price-cage", "涨跌停", "price-limit", "印花税", "stamp-duty", "过户费", "集合竞价", "a-share-rules"],
+    ["dma", "多空收益互换", "贴水", "negative-basis", "backwardation", "雪球", "snowball", "微盘", "micro-cap", "指数增强", "index-enhancement", "market-neutral", "市场中性", "中性产品", "china-quant"],
+    ["factor-preprocessing", "因子预处理", "再标准化", "restandardization", "robust-zscore", "robustzscorenorm", "去极值", "winsorize", "中性化", "icir", "ic_ir", "rank-ic", "rankic", "因子合成", "factor-composite", "fillna"],
+    ["ch-3", "ch3", "ch-4", "ch4", "china-three-factor", "china-four-factor", "q-factor", "qfactor", "壳价值", "异象复现", "anomaly-replication", "china-anomalies", "size-and-value-china"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

@@ -5,14 +5,15 @@ domain: 06-research-systems
 subdomain: tooling
 kind: tooling
 markets: [equities, crypto-spot, crypto-perp, fx, futures]
-tags: [data-sources, brokers, apis, tooling, free-data, pit-data]
+tags: [data-sources, brokers, apis, tooling, free-data, pit-data, xtquant, a-share]
 evidence: practitioner
 sources:
   - "Ken French Data Library / FRED / SEC EDGAR / Binance Vision / CCXT Official Documentation"
   - "Chen, A. Y. & Zimmermann, T. (2022). *Open Source Cross-Sectional Asset Pricing.* Critical Finance Review, 11(2), 207–264. DOI: 10.1561/104.00000112; OpenSourceAP/CrossSection (GPL-2.0)"
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, cleaned and restructured)"
   - "hello245m/free-stockdb (MIT; `cpp/src/server.cpp`、`cpp/src/updater.cpp`、`sync_url.txt` 源码审计)"
-updated: 2026-12-10
+  - "迅投 xtquant.xtdata / xttrader 公开 SDK 签名与 vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：get_market_data(fill_data, dividend_type)、get_financial_data(report_type)、xt_gateway.py、xt_datafeed.py"
+updated: 2026-12-11
 summary: "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。"
 ---
 
@@ -33,6 +34,7 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 | **Polygon / Massive / Databento** | 免费层 / 按量付费 | 美股/期货/期权 1m、逐笔成交与盘口快照（含退市标的） | 历史 Tick/L2 体积大，需用 Parquet + DuckDB 分区存储 |
 | **Ken French / AQR / Open Source Asset Pricing** | 免费（`OpenSourceAP/CrossSection` GPL-2.0） | 1926 年起学术因子与 Chen & Zimmermann (2022) 复现的 **319 个**美股横截面特征（原显著 161 个中 `98%` 复现 $t > 1.96$，复现与原 $t$ 值回归斜率 `0.88`、$R^2=82\%$） | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准；注意复现数据偏重学术样本内构建，实盘须补流动性与做空成本约束 |
 | **`hello245m/free-stockdb`（A 股快照镜像）** | 免费（MIT 壳） | A 股日线 / 分钟线与复权因子的本地 LevelDB 快照，经 `manifest.txt` 增量同步 | **上游行情商未披露**（仓库 `sync_url.txt` 只有注释示例），Python 查询引擎闭源 `stockdb.pyd`；退市 / 幸存者处理与复权因子生成均不在仓库，**不可审计**；本地 HTTP 服务无鉴权、`CORS *` 且 `cmd=set` 可写库 |
+| **迅投 `xtquant.xtdata`（券商终端行情）** | 随券商终端开通 | 沪深北股票的 K 线 / tick 与财务数据，先 `download_history_data` 落地再查询 | **缺省填充**：`fill_data=True` 把停牌或缺数日填成前收盘价加零成交量的假 K 线；`dividend_type` 缺省不复权；财务数据缺省按报告期而非公告期（前视）；客户端仅 Windows，逐项拆解见[QMT / miniQMT 卡](qmt-xtquant-broker-terminal-quant-platform.md) |
 | **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |
 
 ### 加密货币与衍生品
@@ -52,6 +54,7 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 | **美股 / 多资产券商** | Interactive Brokers (IBKR)、Alpaca、tastytrade | 均提供 Paper/Sandbox | 确认 API 限频、融资融券利率（Short Borrow Fee）、盘前盘后委托类型支持 |
 | **加密中心化交易所** | Binance、OKX、Bybit、Kraken、Coinbase | 均提供 Testnet（但流动性失真） | API 密钥必须**禁用提现 + 绑定 IP 白名单**；核对 `GTX/Post-Only`、`reduceOnly` 与 `MARK_PRICE` 条件单语义 |
 | **链上永续 / 预测市场** | Hyperliquid、dYdX、Polymarket、Kalshi | Testnet / 小额实测 | 关注签名私钥隔离、Nonce 冲突、链上确认延迟与预言机结算争议 |
+| **A 股券商终端** | QMT / miniQMT + `xtquant`（经券商开通） | 终端内“仿真交易”开关，只验证链路与状态机 | `fill_data=True` 填充、`report_type` 缺省 `report_time`（按报告期而非公告期，前视）、复权口径要固定、客户端仅 Windows；回报过滤与 T+1 可卖量见[QMT / miniQMT 卡](qmt-xtquant-broker-terminal-quant-platform.md) |
 
 ---
 
@@ -78,3 +81,5 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 - [时点数据（PIT）、复权与公司行动处理](../03-backtesting-validation/point-in-time-and-corporate-actions.md)
 - [数据质量审计 SOP](../08-agent-workflows/data-quality-audit-sop.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
+- [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)
+- [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)

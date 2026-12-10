@@ -12,7 +12,9 @@ sources:
   - "Daniel, K. & Moskowitz, T. J. (2016). *Momentum Crashes.* Journal of Financial Economics, 122(2), 221–247."
   - "Barroso, P. & Santa-Clara, P. (2015). *Momentum Has Its Moments.* Journal of Financial Economics, 116(1), 111–120."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+  - "Li, Z., Liu, L. X., Liu, X. & Wei, K. C. J. (2024). *Replicating and Digesting Anomalies in the Chinese A-Share Market.* Management Science, 70(8), 5066–5090. DOI: 10.1287/mnsc.2023.4904"
+  - "Liu, J., Stambaugh, R. F. & Yuan, Y. (2019). *Size and Value in China.* Journal of Financial Economics, 134(1), 48–69. DOI: 10.1016/j.jfineco.2019.03.008"
+updated: 2026-12-11
 summary: "买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。"
 ---
 
@@ -70,7 +72,7 @@ $$\hat{\sigma}_{\text{WML},t}^2 = \frac{252}{126} \sum_{d=0}^{125} r_{\text{WML}
 
 1. **动量崩盘（Momentum Crashes）**：历史上最惨烈的回撤发生在 **1932 年 7–8 月**（两月回撤 $-91\%$）与 **2009 年 3–5 月**（三个月回撤 $-73\%$），以及 **2020 年 11 月疫苗消息公布日**（单日超 6 倍标准差回撤）。共同触发条件是：前期大盘累计深跌（熊市状态）+ 市场波动率高位 + 政策/宏观突发利好引爆垃圾股与高杠杆股暴力逼空。
 2. **微盘假象与小盘成本吞噬**：等权全市场回测的超高年化收益（12%–15%）高度依赖市值后 3% 的微盘股；一旦限定在美股前 500–1000 流动性大盘股内按市值加权，1999 年之后原生横截面动量的毛夏普大幅回落至 $0.2$–$0.4$，若不控制换手极易被成本吞噬。
-3. **A 股与部分新兴市场的动量失效**：中国 A 股历史上长期呈现“月度与年度弱动量甚至强反转”特征（散户占比高、涨跌停板约束、投机炒作导致过度反应而非反应不足），直接照搬美股 12-1 价格动量在 A 股长期净值为负，必须改用基本面动量（盈利超预期）或剔除特质波动率后的路径平滑动量。
+3. **A 股与部分新兴市场的动量口径需要复核**：中国 A 股常被描述为“月度与年度弱动量甚至强反转”（散户占比高、涨跌停板约束、投机炒作导致过度反应而非反应不足），但这一结论对分组断点与加权方式高度敏感：Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，而等权 + 全 A 断点下的显著性主要来自被过度加权的微盘股。把 12-1 价格动量用于 A 股之前，应先按该口径复核：既不要假设美股结论可以直接迁移，也不要把等权微盘回测的“有效”或“无效”当作定论；实务中更多改用基本面动量（盈利超预期）或剔除特质波动率后的路径平滑动量。详见[案例拆解：A 股异象复现](../../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md)。
 4. **结构性高频化与信号衰减**：2010 年代以来，简单 12-1 价格动量已被 Smart Beta ETF（如 MTUM）高度商品化，信号拥挤导致常规年份溢价变薄、回撤期踩踏更陡峭。
 
 ## 原始研究与文献
@@ -79,7 +81,9 @@ $$\hat{\sigma}_{\text{WML},t}^2 = \frac{252}{126} \sum_{d=0}^{125} r_{\text{WML}
 - Daniel, K. & Moskowitz, T. J. (2016). *Momentum Crashes.* Journal of Financial Economics, 122(2), 221–247.
 - Barroso, P. & Santa-Clara, P. (2015). *Momentum Has Its Moments.* Journal of Financial Economics, 116(1), 111–120.
 - Frazzini, A., Israel, R. & Moskowitz, T. J. (2012). *Trading Costs of Asset Pricing Anomalies.* Fama-Miller Working Paper.
+- Li, Z., Liu, L. X., Liu, X. & Wei, K. C. J. (2024). *Replicating and Digesting Anomalies in the Chinese A-Share Market.* Management Science, 70(8), 5066–5090.
+- Liu, J., Stambaugh, R. F. & Yuan, Y. (2019). *Size and Value in China.* Journal of Financial Economics, 134(1), 48–69.
 
 ## 关联卡片
 
-[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [案例拆解：A 股异象复现](../../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)

@@ -4,12 +4,13 @@ title: "AI Agent 加密量化技术栈与确定性边界"
 domain: 06-research-systems
 subdomain: architecture
 kind: architecture
-markets: [crypto-perp, crypto-spot, multi-asset]
-tags: [ai-agent, deterministic-core, architecture, guardrails, monitoring, crypto]
+markets: [crypto-perp, crypto-spot, multi-asset, equities]
+tags: [ai-agent, deterministic-core, architecture, guardrails, monitoring, crypto, broker-gateway, order-remark]
 evidence: practitioner
 sources:
   - "Practitioner architecture guide for AI-assisted crypto quant systems"
-updated: 2026-12-10
+  - "vnpy/vnpy_xt (MIT, v1.4.7) — vnpy_xt/xt_gateway.py 源码审计（回报过滤、市价回报丢弃、撤单映射与 T+1 可卖量）"
+updated: 2026-12-11
 summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。"
 ---
 
@@ -40,6 +41,19 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 
 ---
 
+## 3. 编码代理 × 券商终端：先读网关的过滤规则
+
+让编码代理把策略接到券商终端（如 miniQMT 的开源网关 `vnpy_xt`）之前，先让它复述网关会丢掉什么：
+
+- **没有 `order_remark` 的委托与成交回报被直接过滤**：代理生成的下单代码若漏传备注字段，单子会成交，策略状态机却永远不知道。
+- **市价单回报被静默丢弃**：网关的订单类型映射只有限价一项，市价单的回报状态码不在映射内，代理会在“没有回报”的循环里重复下单。
+- **撤单依赖内存里的活动委托映射**：映射丢失时撤单必然失败，保护性撤单不能只靠代理进程的内存。
+- **可卖量由柜台字段决定**：当日买入不计入 `can_use_volume`，代理写出的“买入后立即止损”在 T+1 下不可能执行。
+
+规则是：网关的过滤与丢弃行为属于确定性主控制面，必须由经过测试的适配层处理；代理只能生成“意图”，不能绕过适配层直接拼下单调用。逐条审计见[QMT / miniQMT 券商终端卡](qmt-xtquant-broker-terminal-quant-platform.md)，事前拦截清单见[交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)。
+
+---
+
 ## 关联卡片
 
 - [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)
@@ -47,3 +61,5 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
 - [AI Agent 量化知识库渐进式披露架构](../08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)
+- [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)
+- [A 股程序化交易报告制度与高频交易认定](../04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)

@@ -33,7 +33,7 @@
 - [OU 均值回归过程与半衰期 Half-Life 估计](kb/01-foundations/ornstein-uhlenbeck-half-life.md): Ornstein-Uhlenbeck 过程是连续时间均值回归的标准模型，其离散化对应 AR(1)，半衰期直接决定了配对交易的持仓周期与止损时间窗口。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [78]
+### 02-strategies — 策略家族百科 (Strategy Library) [79]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
@@ -56,6 +56,7 @@
 - [应计异象](kb/02-strategies/equities/accrual-anomaly.md): 高应计利润因持续性低于现金流且常隐含过度扩张或激进会计确认而长期跑输，但美股经典营运资本应计异象在 2000 年代中期后显著衰减，实盘须升级为现金营业利润或广义净经营资产口径。
 - [资产增长效应](kb/02-strategies/equities/asset-growth.md): 总资产同比激进扩张的企业后续长期跑输保守扩张企业，构成 FF5 投资因子 CMA 与 q 因子模型核心，但实盘须区分内生高回报再投资与外延股权融资扩张，并严防小盘集中与行业偏置。
 - [押注低贝塔（BAB）](kb/02-strategies/equities/betting-against-beta.md): 通过杠杆放大低贝塔多头并缩减高贝塔空头构建零贝塔组合，收割市场杠杆约束导致的证券市场线平坦化溢价，但实盘高度依赖估值估计、融券成本与融资流动性。
+- [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](kb/02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md): 中国量化股票策略分指增、中性、CTA 与执行算法四类，共同命门是微盘流动性、股指期货贴水与杠杆资金；2024 年一季度微盘拥挤、雪球敲入、IM/IC 深度贴水与约 4 倍杠杆 DMA 强平形成级联（DMA 日均成交约占全市场 3%）。
 - [Concretum Noise Area 与指数日内动量（IMOM）](kb/02-strategies/equities/concretum-noise-area-intraday-momentum.md): 以过去 14 日同分钟绝对偏离构造日内动态噪声区（Concretum Bands），配 VWAP 追踪止损与 2% 波动率目标（上限 4x）捕捉 SPY/ES 日内动量；但 1,985% 收益主因动态杠杆，且两份独立开源复现证实 2024-05 发表后样本外已显著衰减。
 - [2 周期 RSI 与趋势过滤超短线均值回归](kb/02-strategies/equities/connors-rsi2-mean-reversion.md): 在 200 日均线确认长期多头趋势的前提下，利用极短周期 RSI(2) 极度超卖（<10）捕捉短期流动性踩踏后的快速反弹。
 - [基于 Copula 尾部相依的非线性统计套利](kb/02-strategies/equities/copula-pairs-trading.md): 通过 Sklar 定理分离边缘分布与联合相依结构，利用条件概率 P(U<=u|V=v) 捕捉非正态、非线性的尾部协同偏离。
@@ -113,12 +114,13 @@
 - [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md): VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。
 - [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md): 利用期权隐含方差系统性高于随后已实现方差的结构性保险溢价，通过现金担保卖出指数看跌期权或 Delta 对冲跨式组合收割 VRP；核心生死线在于严控杠杆与防范崩盘左尾跳跃。
 
-### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [16]
+### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [17]
 - [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md): 单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md): 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。
 - [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md): 非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。
 - [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md): 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。
+- [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](kb/03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md): A 股回测失真来自在填充 K 线、涨跌停封板与价格笼子外成交，以及当日买入当日卖出、按报告期使用财报和超低佣金零滑点；修复顺序是可交易性掩码 → 时点对齐 → T+1 状态机与费率，最后才是信号。
 - [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md): 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。
 - [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md): VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md): 实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。
@@ -131,7 +133,7 @@
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md): 单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
-### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [23]
+### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [24]
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md): 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。
 - [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](kb/04-execution-microstructure/perp-mechanics-mark-adl-margin.md): 永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md): 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。
@@ -144,6 +146,7 @@
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](kb/04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md): 做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。
 - [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](kb/04-execution-microstructure/markout-and-adverse-selection-audit.md): Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。
 - [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](kb/04-execution-microstructure/retail-zero-fee-market-making.md): 零 Maker 费率（如 USDC 永续 0% 挂单或 0/0 链上订单簿）是个人小资金跨过高频做市费率死线的唯一门票；盈利依赖主场 Lead-Lag 公允价与 GLFT 偏斜，但受极低容量、UFR 限频与负偏态黑天鹅硬约束。
+- [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md): 程序化交易须先报告后交易、重大变更即报；高频交易按单账户申报加撤单每秒 ≥300 笔或单日 ≥20,000 笔认定，附带额外报告、更严监控与差异化收费；四类异常行为应在下单通道上用双窗口限流器事前拦截。
 - [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md): 梳理美股实盘最常触发限仓、强平与税务亏损的五大基础制度：T+1 结算与现金账户 GFV、2026 年 FINRA Rule 4210 废除 25,000 美元 PDT 门槛后的实时保证金制、Reg T 与组合保证金差异、MWCB/LULD 熔断规则以及 61 天洗售与小盘股增发稀释陷阱。
 - [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md): 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。
 - [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md): 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。
@@ -171,7 +174,7 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [26]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [27]
 - [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md): AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。
 - [加密量化系统五层架构总图](kb/06-research-systems/crypto-quant-five-layer-architecture.md): 从数据准备、研究验证、研究自动化、组合与风险、执行与运营五层划分加密量化系统边界，避免把研究探索、回测验证和实盘资金控制揉成一团。
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md): 拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。
@@ -185,6 +188,7 @@
 - [LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦](kb/06-research-systems/lean-engine-architecture.md): LEAN 用 Universe→Alpha→PortfolioConstruction→Execution→RiskManagement 五阶段把信号、权重、下单与风控解耦，但撮合保真度只等于各资产 FillModel+FeeModel 的组合，且实盘连接器与数据都不在主仓库，自托管成本远高于 README 宣称。
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](kb/06-research-systems/live-oms-reconciliation-and-recovery.md): 本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。
 - [Passivbot 架构审计：Rust 核心 DCA 机器人、动态间距、unstuck 认亏与回测真实度边界](kb/06-research-systems/passivbot-architecture.md): Passivbot 是 Rust 核心的多币种 DCA/马丁类机器人标杆：钱包敞口硬上限、次几何加仓、动态间距与 unstuck 认亏构成能活下来的风控骨架，但其 K 线穿价成交、同根先止盈后入场与净值下限强平三项假设使回测系统性偏乐观。
+- [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](kb/06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md): QMT 是券商侧量化终端，miniQMT + xtquant 把它拆成 xtdata（行情，免交易登录）与 xttrader（交易）两个外部 Python 模块；接入前先读懂 T+1 可卖量、网关回报静默过滤与零成交量填充 K 线。
 - [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md): 加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](kb/06-research-systems/hftbacktest-architecture.md): HftBacktest 专为高频做市与挂单策略设计，通过精确建模双向网络延迟与多种盘口队列位置模型，揭穿传统 K 线回测中“挂单必成交”的幻觉。
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](kb/06-research-systems/hummingbot-and-freqtrade-comparison.md): Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 围绕挂单生命周期与做市/套利控制器构建；网格/DCA 层面前者是策略回调槽位加仓，后者只有等差分层与逐层独立止盈。
@@ -199,7 +203,8 @@
 - [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md): 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。
 - [量化系统 10 维度技术选型指南](kb/06-research-systems/quant-tech-stack-selection.md): 用成熟开源组件搭建量化研究栈，不为基础设施重造轮子：Pandas 研究 + Polars ETL + Parquet/DuckDB 存储 + 薄研究引擎配合专业执行仿真框架做交叉验证。
 
-### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [17]
+### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [18]
+- [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md): Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。
 - [案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击](kb/07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md): 用 S1→S5 五级消融阶梯、累计试验数 N 校正与平方根市场冲击模型，定量剥离加密量化回测中由成本低估、数据窥探和流动性容量制造的虚假夏普。
 - [学术争论尸检：复杂度之美（Kelly et al. vs 简约原则的高维岭回归边界）](kb/07-postmortems-cases/case-virtue-of-complexity-debate.md): 2024 年 JF 论文宣称参数量远超样本量的高维岭回归能提升美股择时样本外夏普，引发学界激烈反驳：后续复现揭示其收益高度依赖隐式杠杆波动率放大、极小样本窗口与正态特征生成假设。
 - [案例尸检：2024 日元套息平仓冲击（跨资产负偏度策略的同步流动性抽离）](kb/07-postmortems-cases/case-carry-trade-unwind-yen-2024.md): 2024 年 8 月初日本央行意外加息叠加美国非农走弱，触发全球数千亿美元日元套息交易同步平仓：USD/JPY 急跌 12%、日经 225 单日暴跌 12.4%、VIX 盘中飙升至 65。
@@ -230,8 +235,9 @@
 - [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md): 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [23]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [24]
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md): Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。
+- [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md): 因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。
 - [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](kb/09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md): 公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。
 - [WorldQuant Alpha101 公式化因子体系、算子排雷与衰减规律](kb/09-indicators-factors/worldquant-101-alphas.md): WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md): Heikin-Ashi 与 Renko 通过平滑或等幅离散重采样过滤噪声，但在合成 Bar 上直接按合成开盘/收盘价撮合回测会产生严重脱离真实盘口的虚假高夏普幻觉。

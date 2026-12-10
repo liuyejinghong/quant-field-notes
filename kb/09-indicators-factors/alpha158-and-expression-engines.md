@@ -5,13 +5,14 @@ domain: 09-indicators-factors
 subdomain: alpha-factors
 kind: indicator
 markets: [equities, crypto-perp, futures]
-tags: [alpha158, qlib, kunquant, feature-engineering, expression-engine, simd]
+tags: [alpha158, qlib, kunquant, feature-engineering, expression-engine, simd, alpha360]
 evidence: empirical
 sources:
   - "Microsoft Qlib — Alpha158 & Alpha360 Benchmark Feature Sets"
   - "Menooker/KunQuant (Apache-2.0) — 表达式优化器、C++ SIMD/GPU 代码生成与算子融合（源码审计：ops/CompOp.py、cpp/Kun/Rank.hpp、cpp/Kun/Ops/Quantile.hpp、cpp/Kun/StreamBuffer.hpp、predefined/Alpha101.py）"
   - "wukan1986/ta_cn (MIT) — 二维矩阵化公式与前缀算子抽象"
-updated: 2026-12-10
+  - "microsoft/qlib (MIT) — qlib/contrib/data/handler.py::{Alpha360, Alpha158} 缺省处理器、标签与 process_type 源码审计"
+updated: 2026-12-11
 summary: "Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。"
 ---
 
@@ -29,6 +30,17 @@ summary: "Alpha158/360 是面向树模型与序列模型的标准开源量价特
 | **Alpha360** | 360 维 | 过去 60 天每天的 `OPEN`, `HIGH`, `LOW`, `CLOSE`, `VWAP`, `VOLUME` 直接按当日收盘价/成交量归一化展平 | GRU / LSTM / Transformer 等序列模型 |
 
 Alpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以当期 `close`（如 `(close - open) / open`），成交量特征全部除以 `mean(volume, d)`，使不同股价与市值标的具备可比性。
+
+### Qlib 缺省处理器配置的实测差异
+
+| 配置项 | Alpha360 | Alpha158 |
+| :--- | :--- | :--- |
+| 推理处理器（infer） | `ProcessInf → ZScoreNorm → Fillna(0)` | 空列表，推理阶段不做处理 |
+| 学习处理器（learn） | `DropnaLabel` + `CSZScoreNorm(label)`，标签做逐期截面 Z-score | 同左 |
+| 标签 | `Ref($close,-2)/Ref($close,-1)-1`，即 T+1 收盘到 T+2 收盘 | 同左 |
+| 处理类型 | `PTYPE_A`（追加型，处理结果作为新增列写回） | 同左 |
+
+Alpha158 的 158 维特征在表达式层面已经去量纲，所以推理端什么都不做、直接交给能处理 NaN 的树模型；Alpha360 的 360 维归一化价格序列要经三步处理器才能喂给序列模型。两套配置的共同点是标签：信号在 T 日收盘后计算、T+1 收盘成交、T+2 收盘评估，回测若在 T 日收盘就成交会同时引入前视与可交易性高估。每一步的"中性值"定义与顺序陷阱见[因子预处理、再标准化与中性化流水线卡](factor-preprocessing-neutralization-and-composite-pipeline.md)。
 
 ---
 
@@ -72,4 +84,5 @@ Alpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以�
 - [公式化因子自动挖掘（GP / RL / LLM）陷阱](formulaic-alpha-mining-gp-rl-pitfalls.md)
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
 - [Qlib 方法论与加密迁移](../06-research-systems/qlib-methodology-and-crypto-migration.md)
+- [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](factor-preprocessing-neutralization-and-composite-pipeline.md)
 - [Transformer 与表格模型对比](../06-research-systems/transformer-vs-tabular-in-quant.md)

@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: ecosystem
 kind: architecture
 markets: [equities, crypto-spot, crypto-perp, futures, options, multi-asset]
-tags: [open-source, github, ecosystem, qlib, lean, nautilus, hftbacktest, vectorbt, riskfolio, ccxt, vnpy]
+tags: [open-source, github, ecosystem, qlib, lean, nautilus, hftbacktest, vectorbt, riskfolio, ccxt, vnpy, vnpy_xt]
 evidence: practitioner
 sources:
   - "GitHub open-source quantitative finance & HFT repository audits (microsoft/qlib, QuantConnect/Lean, nautechsystems/nautilus_trader, nkaz001/hftbacktest, ccxt/ccxt, freqtrade/freqtrade, hummingbot/hummingbot, vnpy/vnpy)"
@@ -15,7 +15,8 @@ sources:
   - "QuantConnect/Lean, polakowo/vectorbt, hello245m/free-stockdb, FinRL-Trading source audits (see sources/README.md)"
   - "Formulaic alpha mining & Alpha101 replication audits (ICT-FinD-Lab/alphagen, trevorstephens/gplearn, yli188/WorldQuant_alpha101_code, STHSF/alpha101)"
   - "Institutional open-source infrastructure audits (man-group/ArcticDB, goldmansachs/gs-quant, optiver/timestamp9, lballabio/QuantLib)"
-updated: 2026-12-10
+  - "vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：vnpy_xt/xt_gateway.py、xt_datafeed.py、xt_config.py、pyproject.toml（miniQMT / xtquant 券商网关）"
+updated: 2026-12-11
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
 
@@ -91,6 +92,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`barter-rs/barter-rs`** / **`OrderBook-rs`** | Rust | 异步多所行情执行框架与线程安全内存订单簿组件。 | 自研 Rust 低延迟加密执行层与 L2 盘口维护的优质参考底座。 |
 | **`Polymarket/py-clob-client`** | Python | Polymarket CLOB 官方客户端：EIP-712 订单签名、`neg_risk` 开关切换 exchange / NegRiskAdapter 地址、按 tick 的数量 / 金额取整。 | 签名域由 `neg_risk` 决定，标错即被撮合合约拒单；买方份额向下取整构成隐式成本，见 [Polymarket 套利实战卡](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)。 |
 | **`Polymarket/poly-market-maker`** | Python | 预测市场做市参考实现：围绕 CLOB 中价的 $\sqrt{p}$ 恒定函数阶梯报价、3 档 bands、差集撤单 / 补单同步循环。 | AMM 策略按链上余额报价不计在途挂单（重复报价）、`MIN_SIZE=15` 补单死区、配置非法时静默不报价，见[预测市场 CLOB 做市卡](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)。 |
+| **`vnpy/vnpy_xt`** | Python | VeighNa 生态的 miniQMT（`xtquant`）交易网关（MIT，v1.4.7，74★）：把券商柜台的行情与交易接进 `vnpy` 事件引擎，仅覆盖沪深北股票。 | 网关不提供历史 K 线（`query_history` 返回空列表）、仅限价单且市价单回报被静默丢弃、没有 `order_remark` 的回报被过滤、仅 Windows；涨跌停一侧盘口为空时五档整体丢失，见[QMT / miniQMT 券商终端卡](qmt-xtquant-broker-terminal-quant-platform.md)。 |
 
 ---
 
@@ -110,6 +112,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 ## 7. 高星避坑区与“最小可用组合栈”推荐
 
 ### 谨慎对待的高星类型（研究可看，切勿直接上实盘）
+- **券商终端文档的镜像仓库与无许可证的复现库**：`chengjon/miniqmt`（许可证栏为空）是把迅投 `xtdata` / `xttrader` 厂商文档整包拷贝再加兼容性规格表的镜像，没有独立实现；`fanyufan/xtquant` 的 LICENSE 写 MIT，README 却声明版权归迅投，许可自相矛盾，不是官方仓库。两者只能当作查阅接口签名的线索，不能作为引用或再分发的来源；接口语义以官方文档和 `vnpy/vnpy_xt` 这类许可证明确的实现为准，见[QMT / miniQMT 券商终端卡](qmt-xtquant-broker-terminal-quant-platform.md)。
 - **多 LLM Agent 角色扮演交易框架**（如各类 `TradingAgents`）：让“基本面/技术面/风控 Agent 开会投票买卖”适合生成投研简报，但**多 Agent 辩论不会凭空创造正期望 Alpha**，且普遍缺乏严谨复权、滑点与成本约束。
 - **端到端强化学习炒股框架**（如 `FinRL`，现 `AI4Finance-Foundation/FinRL-Trading` 已更名 FinRL-X，4.0k★）：极佳的 RL 学术实验床，但金融时间序列极度非平稳，端到端策略在样本外极易因奖励塑形漏洞与摩擦失真崩溃。源码现状：仅接 Alpaca 单券商、全为市价单、`src/` 无 `tests/` 也无 CI；`alpaca_manager.py::execute_portfolio_rebalance` 取不到报价时回退 `price = 100.0` 定股数，主 rebalance 路径绕过 `_apply_risk_checks`；`backtest_engine.py` 用 `ffill()` + `RunOnDate` 把全部交易日当再平衡日，与实盘按周 rebalance 错配。只可当 RL 教学与反例读码，见[实盘与回测偏差排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)与[AI 交易安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)。
 - **内置“高夏普策略”的营销仓库**：凡是 README 首屏贴 500% 年化曲线且不写手续费、滑点与样本外区间者，默认先按过拟合或未来函数排雷。
@@ -141,6 +144,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](one-person-hedge-fund-economics-and-architecture.md)
 - [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期与统计口径陷阱](china-futures-cta-engineering-vnpy.md)
+- [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)
 - [Polymarket 套利实战：NegRisk、py-clob-client 与跨平台 / UMA 风险](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)
 - [预测市场 CLOB 做市：三资产库存与 sqrt 恒定函数阶梯](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

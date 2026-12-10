@@ -13,7 +13,7 @@ sources:
   - "Robert Carver, Systematic Trading & Leveraged Trading (Solo Multi-Strategy Architecture)"
   - "SEC Exempt Reporting Adviser (ERA) & Interactive Brokers Family/Non-Professional Advisor Rules"
   - "Hyperliquid Vaults Documentation & Empirical On-Chain Vault Blowup Studies"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。"
 ---
 
@@ -52,7 +52,7 @@ summary: "拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个
 | **决策与迭代周期** | 投委会、风控审批、合规审查与部门博弈（数周至数月） | 构思 → 回测 → 审计 → 上线（数小时至数天） |
 | **极端回撤下的生存权** | Pod 触及硬回撤线即被砍仓清退，或面临 LP 顺周期赎回 | 自有资金无外部赎回挤兑，可穿越短期流动性枯竭周期 |
 
-> **关键结论**：一个夏普 3.0 但容量只有 \$50 万美元的策略，对百亿基金毫无意义（赚满也不够给组合贡献 0.01% 收益），对一人对冲基金却是极高质量的印钞机。**一人基金必须主动猎杀“大象钻不进去的缝隙”**。
+> **关键结论**：一个夏普 3.0 但容量只有 \$50 万美元的策略，对百亿基金毫无意义（赚满也不够给组合贡献 0.01% 收益），对一人对冲基金却是极高质量的印钞机。**一人基金必须主动猎杀“大象钻不进去的缝隙”**。缝隙市场的反面是退出流动性：微盘拥挤时的流动性枯竭与杠杆强平级联见[中国量化策略图谱卡](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)。
 
 ---
 
@@ -126,3 +126,4 @@ summary: "拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个
 - [六层反过拟合审计框架：PSR/DSR、CSCV-PBO、Hansen SPA 与跨标的零重调](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [个人小资金零费率高频做市：可行性、核心架构与容量边界](../04-execution-microstructure/retail-zero-fee-market-making.md)
 - [案例尸检：2007 年 8 月量化地震](../07-postmortems-cases/case-quant-quake-2007.md)
+- [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)

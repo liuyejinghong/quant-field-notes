@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "vnpy/vnpy_ctastrategy (MIT), vnpy_ctastrategy/backtesting.py::{BacktestingEngine.__init__, calculate_statistics L410-453, L1250-1272}、vnpy_ctastrategy/strategies/atr_rsi_strategy.py::AtrRsiStrategy 源码审计（gh api, 2026-12-10）"
   - "Practitioner field notes on China futures production engineering（主力换月、夜盘、涨跌停、CTP 流控；本卡未核对交易所规则原文，按 practitioner 口径）"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（CtaTemplate → BacktestingEngine → CtaEngine + CTP），但其回测统计把线性年化命名为 CAGR、用 240 天年化收益却用 252 天年化下行风险，模板固定手数与 ±5 价格偏移忽略波动率与 pricetick。"
 ---
 
@@ -101,6 +101,8 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（Cta
 | 时钟 | K 线时间戳连续 | 交易日 / 夜盘划分、服务器时间、集合竞价 |
 | 合约 | 单一复权序列 | 真实合约 + 换月 + 持仓限制 |
 
+股票端对应的券商终端网关（QMT / miniQMT 与 `vnpy_xt`）是另一套接口与另一组陷阱：回报过滤、T+1 可卖量与零成交量填充 K 线，见[QMT / miniQMT 券商终端卡](qmt-xtquant-broker-terminal-quant-platform.md)。
+
 ---
 
 ## 6. 审计范围与修复清单
@@ -140,4 +142,5 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（Cta
 - [GitHub 量化开源生态全景与选型](open-source-quant-projects-landscape.md)
 - [期货与永续合约保证金仓位计算](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

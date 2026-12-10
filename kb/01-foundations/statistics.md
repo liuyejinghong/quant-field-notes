@@ -10,7 +10,7 @@ sources:
   - "Lo, A. W. (2002). The Statistics of Sharpe Ratios. Financial Analysts Journal."
   - "Harvey, C. R., Liu, Y., & Zhu, H. (2016). ... and the Cross-Section of Expected Returns. Review of Financial Studies."
   - "Bailey, D. H., & López de Prado, M. (2014). The Deflated Sharpe Ratio. Journal of Portfolio Management."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。"
 ---
 
@@ -58,6 +58,7 @@ $$r_{p,t} - r_{f,t} = \alpha + \sum_{j=1}^{K}\beta_j F_{j,t} + \varepsilon_t$$
 
 - **信息比率（IR）**：$\text{IR} = \alpha / \sigma(\varepsilon)$，衡量扣除已知因子（市场、规模、动量、波动率）后的纯选标/择时能力；
 - **样本外判定标准**：不仅要看 $\hat{\alpha} > 0$ 且 Newey-West $t(\hat{\alpha}) > 2.5$，还要检查残差是否稳定、$\beta$ 是否随体制剧烈漂移。
+- **因子检验的口径**：逐期 IC 序列的 $t > 2$ 只是单次检验；在因子库里搜出来的候选，沿用本卡 $t > 3$ 与 DSR 的门槛。IC / ICIR 的定义、预处理顺序与“口头 IC 门槛无文献依据”的说明见[因子预处理、再标准化与中性化流水线卡](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)。
 
 ## 可落地 Python 检验片段
 
@@ -93,3 +94,4 @@ def psr_and_se(returns, sr_benchmark=0.0):
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [蒙特卡洛与置换检验](../03-backtesting-validation/monte-carlo-and-permutation-tests.md)
 - [风险调整指标深度解析](../03-backtesting-validation/risk-adjusted-metrics-deep-dive.md)
+- [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 225,
+  "card_count": 231,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -10,17 +10,17 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 78
+      "count": 79
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
       "en": "Backtesting & Validation",
-      "count": 16
+      "count": 17
     },
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 23
+      "count": 24
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -30,12 +30,12 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 26
+      "count": 27
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
       "en": "Postmortems & Empirical Case Studies",
-      "count": 17
+      "count": 18
     },
     "08-agent-workflows": {
       "zh": "AI 辅助量化工作流与护栏",
@@ -45,7 +45,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 23
+      "count": 24
     }
   },
   "cards": [
@@ -519,10 +519,10 @@
         "sharpe-ratio"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。",
       "path": "kb/01-foundations/statistics.md",
-      "lines": 95,
+      "lines": 97,
       "headings": [
         "核心公式与统计直觉",
         "1. 大数定律、中心极限定理与有效样本量",
@@ -533,7 +533,7 @@
         "失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# 交易者的统计学\n\n> **核心判断**：在低信噪比金融市场中，统计学决定你发现的是可复现的结构性溢价，还是参数搜索制造的假阳性；未经自相关修正与多重检验惩罚的夏普比率与 $t$ 统计量，几乎必然高估实盘表现。\n\n## 核心公式与统计直觉\n\n### 1. 大数定律、中心极限定理与有效样本量\n\n在独立同分布（i.i.d.）假设下，样本均值 $\\bar{r}$ 的标准误按 $\\text{SE} = \\sigma / \\sqrt{n}$ 收敛。但策略收益（尤其持仓跨期或低频平滑估值）常存在阶为 $k$ 的自相关 $\\rho_k$，真实方差放大、有效样本量坍缩：\n\n$$n_{\\text{eff}} \\approx \\frac{n}{1 + 2\\sum_{k=1}^{L}\\left(1 - \\frac{k}{L+1}\\right)\\rho_k}$$\n\n当策略日收益一阶自相关 $\\rho_1 = 0.25$ 时，有效样本量仅剩名义样本的约 $67\\%$；忽略自相关会把 $t$ 值虚增约 $22\\%$。实务中估算均值或回归系数显著性时，必须使用 **Newey-West (HAC) 异方差自相关稳健标准误**。\n\n### 2. 夏普比率的渐近分布与检验年限\n\n对年化夏普比率 $\\widehat{\\text{SR}}$，在 i.i.d. 正态假设下 $t \\approx \\widehat{\\text{SR}}\\cdot\\sqrt{Y}$（$Y$ 为样本年数）。但真实收益普遍存在负偏度 $\\gamma_3 < 0$ 与超额峰度 $\\gamma_4 > 0$（厚尾）。按 Lo (2002) 与 Bailey–López de Prado (2014)，夏普比率估计值的标准误为：\n\n$$\\sigma_{\\widehat{\\text{SR}}} = \\sqrt{\\frac{1 - \\gamma_3\\,\\widehat{\\text{SR}} + \\frac{\\gamma_4}{4}\\,\\widehat{\\text{SR}}^2}{n - 1}}$$\n\n其中 $n$ 为观测期数（非年化 $\\widehat{\\text{SR}}$）。负偏度（如卖权、套息策略）与厚尾会显著拉大 $\\sigma_{\\widehat{\\text{SR}}}$，使同等样本长度下达到统计显著所需时间更长。\n\n| 年化夏普 $\\text{SR}$ | 单次检验 $t \\ge 2$ 所需年数 | 多重检验 $t \\ge 3$ 所需年数 | 常见策略对应的现实分布 |\n|---|---|---|---|\n| **2.5** | 0.64 年 | 1.44 年 | 极少数高频/微结构套利（容量受限） |\n| **1.5** | 1.78 年 | 4.00 年 | 顶级多策略组合或强结构性加密套息 |\n| **1.0** | 4.00 年 | 9.00 年 | 优质中低频趋势/横截面因子实盘上限 |\n| **0.5** | 16.00 年 | 36.00 年 | 绝大多数公开学术单因子扣费后水平 |\n| **0.3** | 44.44 年 | 100.00 年 | 统计上在人类职业生涯内几乎不可证伪 |\n\n### 3. 多重检验与通胀夏普校正\n\n若你在零真实优势的策略池中尝试 $N$ 个近似独立的变体，纯凭运气出现的最大夏普比率期望值约为：\n\n$$\\mathbb{E}[\\max_{1\\le i\\le N} \\widehat{\\text{SR}}_i] \\approx \\sigma_{\\text{SR}}\\left[(1 - \\gamma)\\Phi^{-1}\\!\\left(1 - \\frac{1}{N}\\right) + \\gamma\\,\\Phi^{-1}\\!\\left(1 - \\frac{1}{Ne}\\right)\\right]$$\n\n其中 $\\gamma \\approx 0.5772$ 为欧拉常数。仅尝试 $N=100$ 组参数，纯噪声的最大 $t$ 值期望即可超过 $2.5$。因此 Harvey–Liu–Zhu (2016) 提出横截面新因子门槛应从 $t > 2.0$ 提高至 **$t > 3.0$**，或直接采用 **Deflated Sharpe Ratio (DSR)** 与 **Benjamini-Hochberg (FDR)** 控制假发现率。\n\n### 4. 线性回归与 Alpha/Beta 分解\n\n$$r_{p,t} - r_{f,t} = \\alpha + \\sum_{j=1}^{K}\\beta_j F_{j,t} + \\varepsilon_t$$\n\n- **信息比率（IR）**：$\\text{IR} = \\alpha / \\sigma(\\varepsilon)$，衡量扣除已知因子（市场、规模、动量、波动率）后的纯选标/择时能力；\n- **样本外判定标准**：不仅要看 $\\hat{\\alpha} > 0$ 且 Newey-West $t(\\hat{\\alpha}) > 2.5$，还要检查残差是否稳定、$\\beta$ 是否随体制剧烈漂移。\n\n## 可落地 Python 检验片段\n\n```python\nimport math\nfrom scipy.stats import norm\n\ndef psr_and_se(returns, sr_benchmark=0.0):\n    \"\"\"计算考虑偏度与超额峰度的夏普标准误及概率夏普比率 (PSR)。\"\"\"\n    n = len(returns)\n    mu = sum(returns) / n\n    var = sum((r - mu) ** 2 for r in returns) / (n - 1)\n    sd = math.sqrt(var)\n    sr = mu / sd\n    skew = sum(((r - mu) / sd) ** 3 for r in returns) / n\n "
+      "body_excerpt": "# 交易者的统计学\n\n> **核心判断**：在低信噪比金融市场中，统计学决定你发现的是可复现的结构性溢价，还是参数搜索制造的假阳性；未经自相关修正与多重检验惩罚的夏普比率与 $t$ 统计量，几乎必然高估实盘表现。\n\n## 核心公式与统计直觉\n\n### 1. 大数定律、中心极限定理与有效样本量\n\n在独立同分布（i.i.d.）假设下，样本均值 $\\bar{r}$ 的标准误按 $\\text{SE} = \\sigma / \\sqrt{n}$ 收敛。但策略收益（尤其持仓跨期或低频平滑估值）常存在阶为 $k$ 的自相关 $\\rho_k$，真实方差放大、有效样本量坍缩：\n\n$$n_{\\text{eff}} \\approx \\frac{n}{1 + 2\\sum_{k=1}^{L}\\left(1 - \\frac{k}{L+1}\\right)\\rho_k}$$\n\n当策略日收益一阶自相关 $\\rho_1 = 0.25$ 时，有效样本量仅剩名义样本的约 $67\\%$；忽略自相关会把 $t$ 值虚增约 $22\\%$。实务中估算均值或回归系数显著性时，必须使用 **Newey-West (HAC) 异方差自相关稳健标准误**。\n\n### 2. 夏普比率的渐近分布与检验年限\n\n对年化夏普比率 $\\widehat{\\text{SR}}$，在 i.i.d. 正态假设下 $t \\approx \\widehat{\\text{SR}}\\cdot\\sqrt{Y}$（$Y$ 为样本年数）。但真实收益普遍存在负偏度 $\\gamma_3 < 0$ 与超额峰度 $\\gamma_4 > 0$（厚尾）。按 Lo (2002) 与 Bailey–López de Prado (2014)，夏普比率估计值的标准误为：\n\n$$\\sigma_{\\widehat{\\text{SR}}} = \\sqrt{\\frac{1 - \\gamma_3\\,\\widehat{\\text{SR}} + \\frac{\\gamma_4}{4}\\,\\widehat{\\text{SR}}^2}{n - 1}}$$\n\n其中 $n$ 为观测期数（非年化 $\\widehat{\\text{SR}}$）。负偏度（如卖权、套息策略）与厚尾会显著拉大 $\\sigma_{\\widehat{\\text{SR}}}$，使同等样本长度下达到统计显著所需时间更长。\n\n| 年化夏普 $\\text{SR}$ | 单次检验 $t \\ge 2$ 所需年数 | 多重检验 $t \\ge 3$ 所需年数 | 常见策略对应的现实分布 |\n|---|---|---|---|\n| **2.5** | 0.64 年 | 1.44 年 | 极少数高频/微结构套利（容量受限） |\n| **1.5** | 1.78 年 | 4.00 年 | 顶级多策略组合或强结构性加密套息 |\n| **1.0** | 4.00 年 | 9.00 年 | 优质中低频趋势/横截面因子实盘上限 |\n| **0.5** | 16.00 年 | 36.00 年 | 绝大多数公开学术单因子扣费后水平 |\n| **0.3** | 44.44 年 | 100.00 年 | 统计上在人类职业生涯内几乎不可证伪 |\n\n### 3. 多重检验与通胀夏普校正\n\n若你在零真实优势的策略池中尝试 $N$ 个近似独立的变体，纯凭运气出现的最大夏普比率期望值约为：\n\n$$\\mathbb{E}[\\max_{1\\le i\\le N} \\widehat{\\text{SR}}_i] \\approx \\sigma_{\\text{SR}}\\left[(1 - \\gamma)\\Phi^{-1}\\!\\left(1 - \\frac{1}{N}\\right) + \\gamma\\,\\Phi^{-1}\\!\\left(1 - \\frac{1}{Ne}\\right)\\right]$$\n\n其中 $\\gamma \\approx 0.5772$ 为欧拉常数。仅尝试 $N=100$ 组参数，纯噪声的最大 $t$ 值期望即可超过 $2.5$。因此 Harvey–Liu–Zhu (2016) 提出横截面新因子门槛应从 $t > 2.0$ 提高至 **$t > 3.0$**，或直接采用 **Deflated Sharpe Ratio (DSR)** 与 **Benjamini-Hochberg (FDR)** 控制假发现率。\n\n### 4. 线性回归与 Alpha/Beta 分解\n\n$$r_{p,t} - r_{f,t} = \\alpha + \\sum_{j=1}^{K}\\beta_j F_{j,t} + \\varepsilon_t$$\n\n- **信息比率（IR）**：$\\text{IR} = \\alpha / \\sigma(\\varepsilon)$，衡量扣除已知因子（市场、规模、动量、波动率）后的纯选标/择时能力；\n- **样本外判定标准**：不仅要看 $\\hat{\\alpha} > 0$ 且 Newey-West $t(\\hat{\\alpha}) > 2.5$，还要检查残差是否稳定、$\\beta$ 是否随体制剧烈漂移。\n- **因子检验的口径**：逐期 IC 序列的 $t > 2$ 只是单次检验；在因子库里搜出来的候选，沿用本卡 $t > 3$ 与 DSR 的门槛。IC / ICIR 的定义、预处理顺序与“口头 IC 门槛无文献依据”的说明见[因子预处理、再标准化与中性化流水线卡](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)。\n\n## 可落地 Python 检验片段\n\n```python\nimport math\nfrom scipy.stats import norm\n\ndef psr_and_se(returns, sr_benchmark=0.0):\n    \"\"\"计算考虑偏度与超额峰度的夏普标"
     },
     {
       "id": "found-stochastic-calculus-ito-gbm",
@@ -1445,6 +1445,44 @@
       "body_excerpt": "# 押注低贝塔（BAB）\n\n> **核心判断**：BAB 的理论内核极其优雅——它是“替受杠杆约束的投资者加杠杆”的流动性供给策略；但在实盘复制中，原论文的秩加权（Rank-Weighting）严重偏向微盘股，且多头杠杆融资与空头融券成本叠加融资流动性收缩时的强制去杠杆风险，导致可投资大盘 BAB 的真实费后夏普远低于学术回测。\n\n| 难度 | 持有周期 | 市场 | 典型换手与容量 |\n|---|---|---|---|\n| 🔴 高级（需杠杆融资、融券与 Beta 估计） | 月度再平衡 | 股票（亦可跨资产延展至国债、信用债、期货） | 中等换手（单边年化 50%–100%）、受杠杆与微盘约束 |\n\n## 核心机制与经济逻辑\n\n在标准 CAPM 中，投资者可通过无风险利率借贷放大低贝塔资产以到达有效前沿；但现实中养老金、共同基金与散户普遍面临杠杆上限或借贷利差约束。\n\n- **证券市场线（SML）平坦化机制**：Frazzini & Pedersen（2014）证明，当大量投资者无法加杠杆却想提高组合风险回报时，只能超配高 $\\beta$ 资产作为“内置杠杆”，从而抬高高 $\\beta$ 资产价格、压低其预期回报；对应地，低 $\\beta$ 资产被冷落而产生显著正 CAPM Alpha，使实际证券市场线斜率远平于理论值。\n- **杠杆套利与融资流动性风险溢价**：能够以接近无风险利率融资的机构可做多加杠杆的低 $\\beta$ 组合、做空缩杠杆的高 $\\beta$ 组合，构建零市场贝塔自融资组合。该组合本质上在做空“融资流动性风险”（Funding Liquidity Risk）——市场流动性宽裕时平稳收割溢价，融资利差（如 TED 利差 / SOFR-OIS）飙升时集中承压。\n\n## 精确财务定义与公式\n\nFrazzini & Pedersen（2014）为消除异步交易噪声与估计误差，采用**分离波动率与相关性窗口 + 3 日重叠收益 + Vasicek 贝叶斯收缩**估计个股事前 $\\beta$：\n\n$$\\hat{\\beta}_i^{\\text{TS}} = \\hat{\\rho}_{i,m}^{(5\\text{Y}, 3\\text{d})} \\cdot \\frac{\\hat{\\sigma}_i^{(1\\text{Y}, 1\\text{d})}}{\\hat{\\sigma}_m^{(1\\text{Y}, 1\\text{d})}}, \\qquad \\hat{\\beta}_i = w \\cdot \\hat{\\beta}_i^{\\text{TS}} + (1 - w) \\cdot \\beta^{\\text{XS}}$$\n\n其中波动率 $\\hat{\\sigma}$ 用过去 1 年日度对数收益计算，相关系数 $\\hat{\\rho}_{i,m}$ 用过去 5 年 3 日滚动对数收益计算（要求至少 750 个交易日）；横截面先验 $\\beta^{\\text{XS}} = 1$，收缩权重取 $w = 0.6$（亦可按估计方差动态设定 Vasicek 权重）。\n\n令 $z_i = \\operatorname{rank}(\\hat{\\beta}_i)$ 为横截面贝塔排名，$\\bar{z}$ 为均值，高/低贝塔权重向量 $\\mathbf{w}_H, \\mathbf{w}_L$ 按距中位数排名距离线性赋权并归一化，BAB 零贝塔组合超额收益定义为：\n\n$$w_{H,i} = k\\,(z_i - \\bar{z})^+, \\quad w_{L,i} = k\\,(\\bar{z} - z_i)^+, \\qquad k = \\frac{2}{\\sum_i |z_i - \\bar{z}|}$$\n\n$$r_{t+1}^{\\text{BAB}} = \\frac{1}{\\beta_t^L}\\bigl(r_{t+1}^L - r_f\\bigr) - \\frac{1}{\\beta_t^H}\\bigl(r_{t+1}^H - r_f\\bigr)$$\n\n典型实盘中 $\\beta_t^L \\approx 0.6\\text{–}0.7$（多头名义杠杆 $1.4\\times\\text{–}1.7\\times$），$\\beta_t^H \\approx 1.4\\text{–}1.6$（空头名义杠杆 $0.6\\times\\text{–}0.7\\times$），从而保证事前组合净市场贝塔 $\\beta_t^{\\text{BAB}} = 0$，但净多头名义敞口显著大于零（典型净多头约 $+70\\%\\text{–}+100\\%$）。\n\n| 构造维度 | Frazzini–Pedersen (2014) 原版 | 机构可投资修正版（Value-Weighted / Beta-Neutral） |\n|---|---|---|\n| **权重方案** | 秩加权（近似等权，微盘股权重极高） | 市值加权或 $\\sqrt{ME}$ 加权 + 剔除微盘股（NYSE 后 20%） |\n| **Beta 缩减与匹配** | 固定 $w=0.6$，全市场单排序 | 行业内去极值 + 动态滚动协方差，控制事前与事后 $\\beta$ 漂移 |\n| **净资金占用与融资** | 假设无风险利率 $r_f$ 无摩擦加杠杆 | 显式计入 Prime Broker 融资利差（SOFR + 40–80 bps）与空头借券费 |\n| **实证 Alpha（Novy-Marx & Velikov, 2022）** | 美股月均约 $0.70\\%$（$t > 5$） | 剔除微盘并市值加权后，CAPM Alpha 衰减逾半，FF5 调整后显著性大幅下降 |\n\n## PIT 滞后处理、中性化与组合构造\n\n1. **严格 PIT 滚动估计与停牌处理**：\n   - 5 年相关性窗口与 1 年波动率窗口必须严格使用截至调仓前一日 $t-1$ 的 PIT 复权收益序列，绝不跨过调仓日采样；对上市不足 3 年或频繁停牌"
     },
     {
+      "id": "strat-china-quant-strategy-landscape-and-industry-evolution",
+      "title": "中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "futures"
+      ],
+      "tags": [
+        "china-quant",
+        "index-enhancement",
+        "market-neutral",
+        "basis-discount",
+        "dma",
+        "micro-cap",
+        "snowball",
+        "cta",
+        "execution-algos",
+        "liquidity-crisis"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-11",
+      "summary": "中国量化股票策略分指增、中性、CTA 与执行算法四类，共同命门是微盘流动性、股指期货贴水与杠杆资金；2024 年一季度微盘拥挤、雪球敲入、IM/IC 深度贴水与约 4 倍杠杆 DMA 强平形成级联（DMA 日均成交约占全市场 3%）。",
+      "path": "kb/02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md",
+      "lines": 122,
+      "headings": [
+        "1. 四类产品原型",
+        "2. 2024 年一季度：机制链",
+        "3. 证监会 2024-02-28 官方问答的可引用事实",
+        "4. 把机制写成公式",
+        "5. 行业启示",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机\n\n> **核心判断**：中国量化股票策略可以归为四类产品原型——指数增强、市场中性、CTA 与执行算法——它们共同的命门不是信号，而是**微观流动性、对冲工具的基差与杠杆资金结构**。2024 年一季度这三件事同时出问题：微盘股拥挤、雪球敲入加深 IM / IC 贴水、约 4 倍杠杆的 DMA 触发追保强平，形成\"卖出 → 流动性枯竭 → 被动再卖出\"的级联。证监会 2024-02-28 的官方问答给出了可引用的定量事实：春节后 DMA 日均成交约占全市场 3%，机构已主动压降 DMA 规模与杠杆。\n\n---\n\n## 1. 四类产品原型\n\n| 原型 | 收益来源 | 对冲 / 约束 | 主要失效方式 |\n| :--- | :--- | :--- | :--- |\n| 指数增强 | 满仓多头跟踪宽基指数，赚取选股超额 | T+1 约束下用存量底仓做日内换手（\"底仓 T+0\"），净敞口不做空 | 超额回撤来自风格暴露（微盘、小盘）；基准下跌时不能对冲 |\n| 市场中性 | 多头股票篮子的 Alpha 减去对冲成本 | 做空中金所 IC / IM 股指期货；期货贴水时每次展期都要付出成本 | 贴水加深、多头端超额回撤、保证金追缴三者叠加 |\n| CTA | 商品与金融期货的趋势、套利与截面策略 | 保证金交易、涨跌停与流动性约束 | 拥挤后的趋势反转、品种流动性枯竭 |\n| 执行算法 | 为机构拆单，按执行质量收费 | 受程序化交易报告与高频交易认定约束 | 合规阈值、同质化竞争、费率下行 |\n\nCTA 的架构见[管理期货 CTA 基金层架构](../multi-asset/managed-futures-cta-architecture.md)与[国内期货 CTA 引擎工程](../../06-research-systems/china-futures-cta-engineering-vnpy.md)，执行算法见[机构拆单算法卡](../../04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md)，合规阈值见[A 股程序化交易报告制度卡](../../04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)。\n\n---\n\n## 2. 2024 年一季度：机制链\n\n```text\n[拥挤]   量化选股 / 指增 / 微盘量化在中证 2000 及更小市值的微盘股上暴露拥挤\n   │\n   ▼ 指数下行\n[雪球敲入] 中证 500 / 1000 雪球产品触及敲入线，对冲端减仓 → 股指期货加速下跌\n   │\n   ▼\n[贴水加深] IM / IC 深度负基差 → 中性产品对冲成本飙升、期货端浮亏扩大\n   │\n   ▼\n[DMA 追保] 多空收益互换（约 4 倍杠杆、约 25% 保证金）触及追保线 → 被迫卖出\n   │\n   ▼\n[流动性枯竭] 微盘股成交萎缩 → 卖单成交率下降 → 价格进一步下跌（回到第一步）\n```\n\n这条链的每一环都是\"同向、同标的、同时\"：同类产品的持仓相似，遇到相同的风控触发条件，卖出行为高度同步。它与 2007 年 8 月量化地震的共同点是拥挤头寸的去杠杆踩踏，见[案例尸检：2007 年量化地震](../../07-postmortems-cases/case-quant-quake-2007.md)。\n\n---\n\n## 3. 证监会 2024-02-28 官方问答的可引用事实\n\n| 官方表述 | 含义 | 不应外推的地方 |\n| :--- | :--- | :--- |\n| 春节后证券公司与私募基金已主动压降 DMA 的杠杆与规模 | 杠杆收缩是监管确认的事实，不是市场传闻 | 不能据此推断压降的具体规模或时限 |\n| 春节后 DMA 日均成交占全市场约 3% | DMA 是放大器之一，不是全市场成交的主导力量 | 不能把整个微盘危机单独归因于 DMA |\n| 将加强对场外衍生品与杠杆资金的监测监管 | 杠杆资金的规模与节奏是监管变量 | 不能假设后续政策的力度与路径 |\n\n---\n\n## 4. 把机制写成公式\n\n**中性产品的收益分解**：\n\n$$r_{\\text{neutral}} = \\alpha_{\\text{long}} - c_{\\text{hedge}} - c_{\\text{trade}}, \\qquad c_{\\text{hedge}} \\approx \\frac{S - F}{S} \\times \\frac{365}{T}$$\n\n其中 $S$ 为指数现货、$F$ 为期货价格、$T$ 为合约剩余自然日。贴水（$F < S$）时 $c_{\\text{hedge}} > 0$，空头对冲方在每次展期都要再付一次。多头端的选股 Alpha 是日积月累的慢变量，贴水是一次性跳升的快变量——中性产品的最大回撤通常由后者触发。\n\n**DMA 的杠杆算术**：约 25% 保证金对应约 4 倍名义敞口，权益 $E$ 承担的是 $L$ 倍的标的损益：\n\n$$\\frac{\\Delta E}{E} = L \\cdot \\frac{\\Delta V}{V}, \\qquad L \\approx \\frac{1}{0.25} = 4$$\n\n| 标的篮子亏损 | 5% | 10% | 15% | 20% | 25% |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 4 倍杠杆下的权益亏损 | 20% | 40% | 60% | 80% | 100% |\n\n追保线在 4 倍杠杆下离强平线很近：微盘篮子一旦下跌 10% 就足以让一批 DMA 产品同时进入追保，卖出行为同向、同标"
+    },
+    {
       "id": "strat-concretum-noise-area-intraday-momentum",
       "title": "Concretum Noise Area 与指数日内动量（IMOM）",
       "domain": "02-strategies",
@@ -1606,10 +1644,10 @@
         "momentum-crash"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。",
       "path": "kb/02-strategies/equities/cross-sectional-momentum.md",
-      "lines": 85,
+      "lines": 89,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号与数学定义",
@@ -3402,6 +3440,43 @@
       "body_excerpt": "# 波动率风险溢价（卖出看跌期权 / VRP）\n\n> **核心判断**：波动率风险溢价（VRP）是跨资产市场中最持久、经济学解释最扎实的风险溢价之一，本质是充当金融市场的灾难保险承保人；但它具有极端负偏度与厚左尾，**无担保加杠杆裸卖期权在足够长时间跨度下破产概率趋近于 1**，机构落地必须以全额抵押或翼端封顶价差（Put Spread）限制尾部损失。\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🟡 中级 | 每月展期（21–45 DTE，常见 30 天到期） | 宽基股指期权（SPX/SPY、SX5E、NKY）、BTC/ETH 期权 |\n\n## 核心机制与经济逻辑\n\n期权定价反映的是风险中性测度 $\\mathbb{Q}$ 下的预期波动率（隐含波动率 IV），而非真实物理测度 $\\mathbb{P}$ 下的预期波动率（已实现波动率 RV）。Carr & Wu (2009) 通过构建跨行权价的合成方差互换证明，美股指数期权的隐含方差在约 $80\\%\\text{–}85\\%$ 的历史月份中高于随后的已实现方差。\n\n- **结构性保险需求失衡**：养老金、保险与多头机构持有巨额股票多头，对下跌尾部保护（虚值看跌期权 OTM Put）存在刚性买盘需求，且愿意为此支付远超精算公平价值的“恐慌保费”。\n- **杠杆效应与负相关性定价**：股市暴跌与波动率飙升高度负相关（$\\rho(r, \\Delta\\sigma) \\approx -0.7$），使做多波动率成为极佳的危机对冲工具；卖方承担“在所有资产同时暴跌、边际效用最高时刻赔钱”的系统性风险，因此获得正的长期风险补偿。\n- **区分两类实现路径**：裸卖/现金担保卖 Put（如 CBOE PUT 指数）同时承担股票方向性 Beta（约 $0.5\\text{–}0.6$）与纯 VRP；每日 Delta 对冲卖出跨式组合（Short Delta-Hedged Straddle）或卖出方差互换则剥离方向 Beta，纯净收割 $\\text{IV}^2 - \\text{RV}^2$。\n\n## 精确信号公式与数学定义\n\n1. **方差风险溢价（VRP）定义**（Carr & Wu, 2009）：在 $t$ 时刻至到期 $T$（通常 $\\tau = 30/365$ 年），无模型隐含方差 $IV_{t,T}^2$（即 $\\text{VIX}_t^2 / 100^2$）与随后区间已实现方差 $RV_{t,T}^2$ 之差为：\n\n$$\\text{VRP}_{t,T} = \\mathbb{E}_t^{\\mathbb{P}}\\!\\left[RV_{t,T}^2\\right] - \\mathbb{E}_t^{\\mathbb{Q}}\\!\\left[RV_{t,T}^2\\right] \\approx RV_{t,T}^2 - IV_{t,T}^2 < 0$$\n\n卖方收割的正是正向的 $-\\text{VRP}_{t,T} = IV_{t,T}^2 - RV_{t,T}^2$。事前择时或仓位过滤常采用**前瞻 VRP 代理指标**（当前隐含波动率减去 HAR-RV 或 21 日已实现波动率）：\n\n$$\\widehat{\\text{VRP}}_t = \\text{IV}_{t,30\\text{d}} - \\widehat{\\text{RV}}_{t,21\\text{d}}$$\n\n2. **Delta 对冲短 Gamma 组合的瞬时 PnL 分解**（Black-Scholes-Merton 近似）：持有单位空头期权并连续 Delta 对冲，其在 $[t, t+\\Delta t]$ 内的净损益由时间衰减（Theta）与实际跳跃（Gamma）博弈决定：\n\n$$\\Delta \\Pi_t \\approx \\frac{1}{2} |\\Gamma_t| S_t^2 \\left(\\sigma_{\\text{imp}}^2 \\Delta t - \\left(\\frac{\\Delta S_t}{S_t}\\right)^2\\right) - |\\mathcal{V}_t|\\,\\Delta\\sigma_{\\text{imp}}$$\n\n只要标的日实际波动小于隐含波动率且隐含波动率未暴涨，空头稳定赚取 Theta；一旦出现大跳空或 IV 飙升，短 Gamma 与短 Vega 会引发非线性加速亏损。\n\n## 组合构建、权重与执行规则\n\n| 配置维度 | 稳健现金担保型（Cash-Secured Put） | 机构纯 VRP 型（Delta-Hedged Short Strangle / Put Spread） |\n|---|---|---|\n| 合约选择 | 每月卖出 $30\\text{–}45\\text{ DTE}$、$\\Delta \\approx -0.30$ 至 $-0.50$ SPX/SPY Put | 卖出 $30\\text{ DTE}$ 25-Delta 宽跨式，并买入 5-Delta 深度虚值翼端封顶 |\n| 担保与杠杆 | $100\\%$ 短期美债（T-Bill）抵押，名义敞口 $\\le 1.0\\times$ 净值 | 按历史 5 倍标准差压力测试分配保证金，名义杠杆严控 $\\le 1.5\\times$ |\n| 对冲与展期 | 无需日频对冲；在到期前 $7\\text{–}10$ 天或盈利达 $50\\%\\text{–}70\\%$ 时展期，避开最后一周高 Gamma 风险 | 当净 $\\lvert\\Delta\\rvert > 0.10$ 或每日收盘前用股指期货对冲 Delta；按周错峰建仓（Tranching）平滑入场时点 |\n| 过滤开关 | $\\widehat{\\text{VRP}}_t < 0$ 且 VIX 曲线深度倒挂时减半名义仓位 | 维持常驻小仓位或叠加趋势过滤，防止在危机初段高位割肉后踏空高 IV 修复期 |\n\n```python\n# 每月现金担保/翼端封顶 Put Sprea"
     },
     {
+      "id": "bt-ashare-backtest-fill-realism-and-frictions",
+      "title": "A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率",
+      "domain": "03-backtesting-validation",
+      "subdomain": "engine-realism",
+      "kind": "pitfall",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "backtesting",
+        "a-share",
+        "t-plus-1",
+        "price-limit",
+        "bse",
+        "fill-simulation",
+        "stamp-duty",
+        "suspension",
+        "slippage",
+        "engine-realism"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-11",
+      "summary": "A 股回测失真来自在填充 K 线、涨跌停封板与价格笼子外成交，以及当日买入当日卖出、按报告期使用财报和超低佣金零滑点；修复顺序是可交易性掩码 → 时点对齐 → T+1 状态机与费率，最后才是信号。",
+      "path": "kb/03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md",
+      "lines": 114,
+      "headings": [
+        "1. 交易规则速查（回测撮合必须实现的约束）",
+        "2. 撮合与数据失真清单",
+        "3. 费率：法定下限与可变项",
+        "4. 成交量参与率上限（practitioner heuristic）",
+        "5. T+1 状态机（回测必须维护的两本账）",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率\n\n> **核心判断**：A 股回测失真主要来自三类\"现实中不可能发生的成交\"——在停牌填充 K 线上成交、在涨跌停封板或价格笼子外成交、在当日买入当日卖出；再加上把按报告期的财务数据和超低佣金零滑点当作默认口径。修复顺序应当是：**可交易性掩码 → 时点对齐 → T+1 状态机与费率 → 最后才是信号**。先修撮合再调信号，否则所有参数都在拟合失真。\n\n---\n\n## 1. 交易规则速查（回测撮合必须实现的约束）\n\n| 规则 | 内容 | 对撮合模型的要求 |\n| :--- | :--- | :--- |\n| 涨跌幅限制 | 主板 **±10%**；创业板 / 科创板 **±20%**；北交所 **±30%**；主板风险警示（ST）股票 **±5%** | 按标的所属板块与状态取阈值；北交所新股上市首日不设涨跌幅，盘中 30%、60% 两档临时停牌 |\n| 涨跌停价 | 以前收盘价为基准按比例计算，四舍五入到 0.01 元 | 优先使用交易所公布的涨跌停价（如 `UpStopPrice` / `DownStopPrice` 字段），不要用浮点重算后直接比较 |\n| 交易时段 | 开盘集合竞价 9:15–9:25；连续竞价 9:30–11:30、13:00–14:57；收盘集合竞价 14:57–15:00 | 信号时点与可成交时点分开：收盘后计算的信号最早在次日开盘竞价成交 |\n| 不可撤单窗口 | 9:20–9:25 与 14:57–15:00 不接受撤单 | 竞价段禁用撤单逻辑；止损单在这两个窗口\"撤不掉\"是制度而不是 bug |\n| T+1 | 当日买入的股票下一个交易日起才能卖出；资金与证券 T+1 交收 | 持仓拆成\"今日买入\"与\"可卖\"两本账；日内换手只能动用存量底仓 |\n| 北交所申报数量 | 最低 100 股，100 股以上按 1 股递增；不足 100 股的零股须一次性卖出 | 手数取整规则与主板不同，不能套用\"100 股整数倍\" |\n| 北交所价格笼子 | 连续竞价限价申报的价格相对基准价格不得超过 ±5%，超范围的限价单为废单 | 激进限价单不会\"排队等待\"而是直接被拒；回测里按废单处理 |\n| 北交所投资者适当性 | 申请开通权限前 20 个交易日日均资产不低于 50 万元，且具备 2 年以上证券交易经验 | 决定策略能否参与北交所；回测里当作准入过滤而不是信号 |\n\n其他板块风险警示股票的幅度、新股上市初期的无涨跌幅安排各有细则，以交易所现行规则为准，不要用单一阈值覆盖全市场。\n\n---\n\n## 2. 撮合与数据失真清单\n\n| 失真源 | 机制（源码级事实） | 回测里的表现 | 修复准则 |\n| :--- | :--- | :--- | :--- |\n| 零成交量填充 K 线 | `get_market_data(..., fill_data=True)` 在停牌或缺数日把 OHLC 填成前一条收盘价、成交量与成交额置 0 | 价格\"连续\"，策略在停牌照常买卖 | 以成交量大于 0 与停牌标志做可交易性掩码；填充只用于特征计算，不用于撮合 |\n| 涨跌停判定 | 涨跌停价由 `UpStopPrice` / `DownStopPrice` 给出；等比前复权（`front_ratio`）会改写历史价格 | 用复权价重算 ±10% / ±20% 阈值，遇四舍五入与除权就误判 | 用未复权价与交易所涨跌停价判定；涨停买入与跌停卖出默认不可成交 |\n| 封板日盘口缺失 | 开源数据适配层仅在 `bid_price_2` 非零时才填 2–5 档，涨跌停一侧为空时两侧深度全部丢失 | 最需要排队信息的日期反而没有盘口 | 当日按\"单边封板 + 排队\"模型处理，不要套普通滑点模型 |\n| 停牌状态查询 | `is_suspended_stock` 查不到结果时缺省为停牌 | 新股、退市整理期被误判为停牌 | 与证券基本表交叉校验，缺省值要可追溯 |\n| 时间戳口径 | 数据适配层把 K 线时间戳从结束时刻改成开始时刻；未走完的日线（15:00 前）丢弃；09:29 竞价 K 线并入首根 1 分钟线 | 与\"结束时刻\"数据源拼接会错位一根 bar，等同于前视一根 | 全部数据源统一到一种口径并对拍 |\n| 财务数据报告期 | `get_financial_data` 缺省 `report_type='report_time'`（按报告期），内置终端缺省 `'announce_time'`（按公告期） | 一季报在 3 月 31 日就\"可得\"，年报在 12 月 31 日就\"可得\" | 一律按公告时间对齐；报告期只用于字段归属 |\n| 标签口径 | Qlib 缺省标签 `Ref($close,-2)/Ref($close,-1)-1` | 信号在 T 日收盘后计算、T+1 收盘买入、T+2 收盘评估 | 回测成交时点与标签一致；若改为 T 日收盘成交，特征只能用到成交前可得的数据 |\n| 市价单回报 | 开源网关的订单类型映射只有一项，市价单回报被静默丢弃 | 模拟盘\"已成交\"而网关侧无状态，重复下单 | 验证阶段只用限价单，或先补齐网关的回报处理 |\n\n---\n\n## 3. 费率：法定下限与可变项\n\n| 费用项 | 费率 | 方向 | 说明 |\n| :--- | :--- | :--- | :--- |\n| 印花税 | 0.05% | 卖出单边 | 2023-08-28 起减半征收 |\n| 过户费 | 0.001%（万分之 0.1） | 双边 | 中国证券登记结算有限责任公司收取 |\n| 佣金 | 可协商 | 双边 | 各券商、各渠道不同，回测参数必须取自己账户的真实值 |\n| 滑点与冲击 | 随订单规模与流动性变化 | 双边 | 不能默认取 0，与参与率上限联动（见第 4 节） |\n\n往返成本（买卖各一次）的法定下限"
+    },
+    {
       "id": "bt-engine-realism-pitfalls",
       "title": "回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则",
       "domain": "03-backtesting-validation",
@@ -4076,6 +4151,42 @@
         "关联卡片"
       ],
       "body_excerpt": "# CEX 交易费率优化与交易对选择策略\n\n> **核心判断**：交易对与费率结构不是「部署时的杂项」，而是决定中高频策略生死的一等变量；在不改任何信号逻辑的前提下，切换低费率计价币对与受控 Maker-First 执行往往能把净收益提升数倍，但前提是实测滑点与逆向选择成本不反超省下的手续费。\n\n## 有效交易成本与策略盈亏平衡公式\n\n设策略单边换手比例中 Maker 成交占比为 $\\alpha \\in [0, 1]$，双边年化换手率为 $\\text{TO}_{\\text{ann}}$，单边 Maker/Taker 费率分别为 $f_m, f_t$，Taker 跨价差与市场冲击成本为 $s_{\\text{imp}}$，被动挂单因只在不利用走势时成交所承受的**逆向选择成本（Adverse Selection）** 为 $\\delta_{\\text{AS}}$，则单边有效综合成本为：\n\n$$c_{\\text{eff}} = \\alpha\\,(f_m + \\delta_{\\text{AS}}) + (1 - \\alpha)\\,(f_t + s_{\\text{imp}})$$\n\n全年毛夏普被摩擦侵蚀的精确量级为：\n\n$$\\Delta \\text{SR}_{\\text{drag}} = \\frac{2 \\cdot \\text{TO}_{\\text{ann}} \\cdot c_{\\text{eff}}}{\\sigma_{\\text{ann}}}$$\n\n**量化边界示例**：一个小时频策略年化双边换手 $150$ 次（单边 $300$ 次）、年化波动率 $35\\%$。若全用 VIP0 Taker（$5\\text{ bps}$ 手续费 + $2\\text{ bps}$ 滑点 = $7\\text{ bps}$），年化摩擦高达 $300 \\times 0.07\\% = 21\\%$，直接吃掉 $0.60$ 的年化夏普；若切换至低费率计价对并实现 $70\\%$ Maker 成交（$f_m = 0\\text{ bps}, \\delta_{\\text{AS}} = 1.5\\text{ bps}$），单边综合成本降至 $3.15\\text{ bps}$，**零过拟合凭空回收超过 $11.5\\%$ 年化收益**。\n\n## 费率优化的三层杠杆（按效果排序）\n\n1. **计价币对与零费率活动**：主流 CEX 常对特定计价币对（如 `BTCUSDC` / `ETHUSDC` 永续合约）提供显著低于 `USDT` 对的 Maker 费率（常见 $0\\text{ bps}$ 甚至负费率返佣），Taker 费率也常低 $1\\text{--}2\\text{ bps}$。\n2. **订单类型切换（Taker → Maker-First）**：对非紧急入场与目标止盈单采用 Post-Only 限价单（挂买一/卖一或偏离 1 tick），配合 $N$ 秒超时市价回退；而硬止损单仍坚持 Taker 以防穿仓踏空。\n3. **平台币抵扣与 VIP 阶梯**：开启平台币抵扣（如 U 本位合约常见的 $10\\%$ 折扣），并把多策略成交量归集至统一子母账户结构以抬升 30 日成交量 VIP 档位。\n\n## 主流计价币对与执行路径对照表\n\n| 维度 | `USDT` 永续主力对 | `USDC` 永续低费对 | 币本位（Coin-M）永续 | 现货（Spot） |\n|---|---|---|---|---|\n| **典型 VIP0 费率（M / T）** | 约 $2.0 / 5.0\\text{ bps}$ | 常见 $0.0 / 4.0\\text{ bps}$（随活动浮动） | 约 $2.0 / 5.0\\text{ bps}$ | 约 $10.0 / 10.0\\text{ bps}$（高阶/活动可降） |\n| **盘口深度与成交量** | **最高**（全市场流动性基准） | 约为 USDT 主力对的 $15\\%\\text{--}40\\%$ | 中等（集中于 BTC/ETH 头部） | 深度好但无原生杠杆与便捷做空 |\n| **单笔适配资金体量** | 中大资金与高频大额吃单 | **中小资金（单笔 `< $50k–$200k`）性价比极高** | 矿工/持币多头对冲 | 低换手现货轮动与期现套利底仓 |\n| **特有隐性成本** | 资金费率波动大、竞争拥挤 | 剧烈插针期点差扩张更快 | 非线性保证金凸性（暴跌加速强平） | 借币做空利息高且易被召回 |\n\n## 选币与选交易对的四步核查流程\n\n1. **穷举可用计价对**：确定目标标的（如 BTC、ETH、SOL）后，并排拉取 `USDT`、`USDC`、币本位等所有可交易合约与现货对；\n2. **现查官方实时费率**：费率表与优惠活动随时调整，严禁凭历史记忆硬编码回测费率（典型坑：把真实 $5\\text{ bps}$ Taker 错按旧版 $4\\text{ bps}$ 回测，导致实盘成本高出 $25\\%$）；\n3. **实测深度与滑点权衡**：抓取连续 7 天盘口快照计算不同名义金额（`$10k / $50k / $250k`）的实测冲击成本，避免「省了 $2\\text{ bps}$ 手续费、多付 $5\\text{ bps}$ 滑点」；\n4. **回测引擎强制拆分 `maker_fee` 与 `taker_fee`**：并按订单类型（信号开仓、追踪止盈、强制止损）分别计费，严禁全策略共用单一平均费率。\n\n## 有效费率与 Maker 经济性快速测算\n\n```python\ndef compare_quote_venues(turnover_ann, sigma_ann, maker_ratio, f_maker_bps, f_taker_bps, slip_taker_bps, adv_sel_bps):\n    \"\"\"估算单边有效摩擦（bps）及全年对策略年化夏普的精确拖累。\"\"\"\n    c_maker"
+    },
+    {
+      "id": "exec-china-program-trading-reporting-and-hft-rules",
+      "title": "A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）",
+      "domain": "04-execution-microstructure",
+      "subdomain": "market-rules",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "program-trading",
+        "hft-threshold",
+        "china-regulation",
+        "csrc",
+        "reporting",
+        "order-rate-limit",
+        "a-share",
+        "compliance"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-11",
+      "summary": "程序化交易须先报告后交易、重大变更即报；高频交易按单账户申报加撤单每秒 ≥300 笔或单日 ≥20,000 笔认定，附带额外报告、更严监控与差异化收费；四类异常行为应在下单通道上用双窗口限流器事前拦截。",
+      "path": "kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md",
+      "lines": 126,
+      "headings": [
+        "1. 规则层级与生效时间",
+        "2. 报告字段：首次报告与变更报告",
+        "3. 高频交易认定阈值",
+        "4. 四类重点监控的异常交易行为",
+        "5. 合规即代码：下单通道的双窗口限流器",
+        "6. 与其他制度的衔接",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控\n\n> **核心判断**：程序化交易报告是\"先报告、后交易、变更即报\"的准入型义务，而高频交易认定是两条可以写进代码的硬阈值——单账户每秒申报加撤单 **≥ 300** 笔，或单日累计 **≥ 20,000** 笔。对量化系统来说，合规不是一份法务文档，而是下单通道上的**每秒与每日双窗口计数器**：它必须在报单前拦截，因为交易所按申报与撤单的原始笔数计数，成交与否不影响。\n\n---\n\n## 1. 规则层级与生效时间\n\n| 层级 | 文件 | 发布 | 施行 | 作用 |\n| :--- | :--- | :--- | :--- | :--- |\n| 证监会 | 《证券市场程序化交易管理规定（试行）》 | 2024-05-15 | 2024-10-08 | 程序化交易的顶层规定：报告义务、高频交易差异化监管、交易所监控职责 |\n| 交易所 | 沪、深、北三家证券交易所《程序化交易管理实施细则》 | 2025-04-03 | 2025-07-07 | 把报告字段、高频认定阈值、异常交易行为监控与差异化收费落到交易环节 |\n| 北向 | 上交所《证券交易规则适用指引第 2 号——沪股通投资者程序化交易报告》 | 2025-07 | 2026-01-12 | 沪股通投资者的程序化交易报告，与境内报告口径对齐，依托沪港跨境监管合作机制执行 |\n\n规则截至 2026-01。阈值、字段与收费以交易所最新原文为准；卡内不引用条文号，落地前对照现行版本逐条核对。\n\n---\n\n## 2. 报告字段：首次报告与变更报告\n\n投资者经由委托的证券公司向交易所报告，分首次报告与变更报告两类；报告信息发生重大变更时必须履行变更报告义务。字段分五组：\n\n| 字段组 | 内容 | 对系统的直接要求 |\n| :--- | :--- | :--- |\n| 账户信息 | 报告主体与交易账户 | 账户、产品、策略三者要有可追溯的对应表 |\n| 资金规模与来源 | 资金来源，并单独申报**杠杆资金**的规模、来源与杠杆比例 | 融资、收益互换等杠杆资金不能在系统里\"隐形\" |\n| 策略类型与执行方式 | 策略类型、核心内容与执行方式 | 策略版本变更、新增子策略都可能构成重大变更 |\n| 交易软件 | 软件名称、版本、开发厂商 | 网关或终端升级（券商客户端版本、开源网关版本）要进入变更管理 |\n| 速率与数量上限 | 最高申报速率、单日最大申报笔数 | 报上去的数字就是系统的硬限幅，实际值不得超过报告值 |\n\n工程含义：报告内容与实际运行一致是一项持续义务。把\"策略名、软件版本、最高申报速率\"做成配置项并由变更流程签发，比事后补报便宜得多（见[实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)）。\n\n---\n\n## 3. 高频交易认定阈值\n\n按单账户计算，满足任一条件即被认定为高频交易：\n\n$$\\max_{t}\\left(N^{\\text{ord}}_t + N^{\\text{cxl}}_t\\right) \\ge 300 \\qquad \\text{or} \\qquad \\sum_{t=1}^{T}\\left(N^{\\text{ord}}_t + N^{\\text{cxl}}_t\\right) \\ge 20{,}000$$\n\n其中 $N^{\\text{ord}}_t$ 为第 $t$ 秒的申报笔数，$N^{\\text{cxl}}_t$ 为撤单笔数，$T$ 为该交易日的总秒数。\n\n- **认定后的后果**：额外报告义务、更严格的监控，以及差异化收费机制（交易所规则下更高的流量费 / 撤单费）。差异化收费是否已落地、费率多少，以交易所另行发布为准，卡内不写数字。\n- **两条阈值松紧不同**：只按连续竞价时段计算（9:30–11:30 共 7,200 秒，13:00–14:57 共 7,020 秒，合计 14,220 秒），全天平均每秒约 1.4 笔申报加撤单就会触到 20,000 笔的日上限；而 300 笔 / 秒只约束瞬时峰值。**日均速率才是多数股票策略的真实约束**。\n\n---\n\n## 4. 四类重点监控的异常交易行为\n\n| 异常行为 | 监控对象 | 系统侧自查指标（practitioner） |\n| :--- | :--- | :--- |\n| ① 瞬时申报速率异常 | 短时间内申报速率显著高于自身或市场常态 | 每秒申报数的滑动峰值，与报告的最高申报速率比对 |\n| ② 频繁瞬时撤单 | 申报后极短时间内撤单 | 下单到撤单的时间分布、撤单与申报之比、短时撤单笔数 |\n| ③ 频繁拉抬打压 | 连续申报推高或压低价格后反向成交 | 同方向连续申报的价格轨迹与成交方向 |\n| ④ 短时间大额成交 | 短时间内成交金额或占比异常 | 滚动成交金额、个股成交占比 |\n\n这四类属于交易所对程序化交易的异常交易行为监控范围；被认定为高频的账户再叠加更严格的监控。具体判定阈值由交易所掌握，卡内不给数字。量化系统的做法是把它们转成事前指标：限幅、撤单冷却、价格轨迹约束与成交占比上限。\n\n---\n\n## 5. 合规即代码：下单通道的双窗口限流器\n\n```text\n报单意图 ─▶ [每秒窗口] N_ord(t) + N_cxl(t) < 阈值_秒 ─▶ [当日窗口] Σ N_ord + Σ N_cxl < 阈值_日 ─▶ 报单\n                      │ 超限：排队到下一秒、降优先级               │ 接近上限：停止新开仓\n                      ▼                                            ▼\n         记录被延迟的报单（回测里看不到的机会成本）   "
     },
     {
       "id": "exec-closing-auction-nasdaq-cross-imbalance",
@@ -4812,10 +4923,10 @@
         "carver"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。",
       "path": "kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md",
-      "lines": 81,
+      "lines": 89,
       "headings": [
         "1. 调仓缓冲区（No-Trade Band / Buffering）",
         "关键细节：拉回边界，而非拉回中心",
@@ -4825,7 +4936,7 @@
         "4. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# 调仓缓冲区 No-Trade Band 与交易成本“限速规则”\n\n> **核心判断**：连续信号模型最大的隐形杀手不是信号不准，而是**为了追逐 1% 的理论权重微调而支付 100% 的双边摩擦成本**；调仓缓冲区（No-Trade Band）与交易成本限速规则（Speed Limit）是把理论 Alpha 保留到实盘净值的必要工程护栏。\n\n---\n\n## 1. 调仓缓冲区（No-Trade Band / Buffering）\n\n给定当前实际持仓 $P_{t-1}$ 与模型计算的理论目标仓位 $P_t^*$，设定缓冲区半宽 $B_t > 0$，形成允许不交易的区间 $[P_t^* - B_t,\\ P_t^* + B_t]$：\n\n$$P_t^{\\text{new}} = \\begin{cases}\nP_t^* - B_t, & \\text{if } P_{t-1} < P_t^* - B_t \\\\\nP_t^* + B_t, & \\text{if } P_{t-1} > P_t^* + B_t \\\\\nP_{t-1}, & \\text{otherwise (不交易)}\n\\end{cases}$$\n\n### 关键细节：拉回边界，而非拉回中心\n- **错误做法**：超出缓冲区后直接交易到 $P_t^*$。这会在下一次微小反向波动时再次触发换手。\n- **正确做法（Carver / Garleanu-Pedersen 最优控制）**：只交易到**最近的缓冲区边界**（$P_t^* \\pm B_t$），最大化降低交易次数与成交量。\n\n### 缓冲区宽度的设定方式\n1. **按组合标准仓位比例**（PySystemTrade 常用）：取平均绝对仓位（Position at Forecast=10）的 **10%** 作为半宽 $B_t = 0.10 \\times |P_{\\text{avg}}|$。\n2. **按交易成本动态标定**：交易成本（点差 + 手续费 + 滑点）越高、资产波动率越低，理论最优的无交易区间 $B_t$ 应越宽（与 $(\\text{Cost} / \\sigma^2)^{1/3}$ 成正比）。\n\n---\n\n## 2. 交易成本“限速规则”（Speed Limit）\n\n在策略研发或组合配权前，必须计算每条子策略的**标准化成本夏普损耗（Standardised Cost in SR units）**：\n\n$$\\text{Cost}_{\\text{SR}} = \\text{Turnover}_{\\text{annual}} \\times \\text{OneWayCost}_{\\text{SR}}$$\n\n其中 $\\text{Turnover}_{\\text{annual}}$ 为年化双边换手倍数（以平均持仓名义价值为 1），$\\text{OneWayCost}_{\\text{SR}}$ 为单次满仓换手的成本占年化波动率之比（即 $\\frac{\\text{Spread}/2 + \\text{Fee} + \\text{Slippage}}{\\text{DailyVol} \\times \\sqrt{252}}$）。\n\n**Carver 限速规则（Speed Limit Rule）**：\n- 任意子策略或规则变体的年化成本夏普损耗 **不得超过组合预期毛夏普的 1/3**（实践中通常设硬上限 **$\\text{Cost}_{\\text{SR}} \\le 0.13$**，或更严格地 $\\le 0.05$）。\n- **为什么不是在回测后硬减手续费再挑参数？** 在优化器里直接用“净夏普”挑参数极易过拟合到偶然少交易几笔的样本噪声；先用 Speed Limit 把高换手快信号直接剔除或降频（如平滑 Forecast），在逻辑上更稳健。\n\n---\n\n## 3. 工程取舍与适用场景\n\n| 机制 | 解决的问题 | 典型代价 | 适用场景 |\n| :--- | :--- | :--- | :--- |\n| **No-Trade Band** | 过滤日内/日间波动导致的微小再平衡 | 仓位轻微滞后于理论最优值（追踪误差略增） | 波动率目标组合、CTA、多因子权重再平衡 |\n| **Signal EMA 平滑** | 从源头降低 Forecast 抖动频率 | 信号响应变慢，可能错过 V 型反转初期 | 高频噪音大的趋势/回归信号 |\n| **Speed Limit 过滤** | 防止策略毛夏普被摩擦成本吃光 | 淘汰短周期高换手信号 | 期货 CTA、中低频股票/加密组合 |\n\n---\n\n## 4. 失效方式与局限边界\n\n1. **缓冲过宽导致风险漂移**：若市场波动率暴涨（$\\sigma_t$ 翻倍）而 $B_t$ 按固定名义金额设定，可能因未触发缓冲而迟迟不减仓，导致实际风险暴露超标。**对策**：风险急剧放大触发硬风控时，应绕过缓冲区强制减仓，或按当前风险预算动态缩放 $B_t$。\n2. **多品种相关性忽略**：单品种独立设缓冲可能使组合整体净敞口意外偏离中性目标；股票多空市场中性组合更适合在优化器目标函数中直接加入 L1 换手惩罚 $\\lambda_{\\text{tc}} \\|w - w_{t-1}\\|_1$。\n3. **小合约整数手数冲突**：当单品种平均持仓仅 1–2 手时，四舍五入本身已构成巨大的离散阶梯，再叠加 10% 缓冲区可能导致长期锁死在原手数。\n\n---\n\n## 关联卡片\n\n- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)\n- [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)\n- [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 "
+      "body_excerpt": "# 调仓缓冲区 No-Trade Band 与交易成本“限速规则”\n\n> **核心判断**：连续信号模型最大的隐形杀手不是信号不准，而是**为了追逐 1% 的理论权重微调而支付 100% 的双边摩擦成本**；调仓缓冲区（No-Trade Band）与交易成本限速规则（Speed Limit）是把理论 Alpha 保留到实盘净值的必要工程护栏。\n\n---\n\n## 1. 调仓缓冲区（No-Trade Band / Buffering）\n\n给定当前实际持仓 $P_{t-1}$ 与模型计算的理论目标仓位 $P_t^*$，设定缓冲区半宽 $B_t > 0$，形成允许不交易的区间 $[P_t^* - B_t,\\ P_t^* + B_t]$：\n\n$$P_t^{\\text{new}} = \\begin{cases}\nP_t^* - B_t, & \\text{if } P_{t-1} < P_t^* - B_t \\\\\nP_t^* + B_t, & \\text{if } P_{t-1} > P_t^* + B_t \\\\\nP_{t-1}, & \\text{otherwise (不交易)}\n\\end{cases}$$\n\n### 关键细节：拉回边界，而非拉回中心\n- **错误做法**：超出缓冲区后直接交易到 $P_t^*$。这会在下一次微小反向波动时再次触发换手。\n- **正确做法（Carver / Garleanu-Pedersen 最优控制）**：只交易到**最近的缓冲区边界**（$P_t^* \\pm B_t$），最大化降低交易次数与成交量。\n\n### 缓冲区宽度的设定方式\n1. **按组合标准仓位比例**（PySystemTrade 常用）：取平均绝对仓位（Position at Forecast=10）的 **10%** 作为半宽 $B_t = 0.10 \\times |P_{\\text{avg}}|$。\n2. **按交易成本动态标定**：交易成本（点差 + 手续费 + 滑点）越高、资产波动率越低，理论最优的无交易区间 $B_t$ 应越宽（与 $(\\text{Cost} / \\sigma^2)^{1/3}$ 成正比）。\n\n---\n\n## 2. 交易成本“限速规则”（Speed Limit）\n\n在策略研发或组合配权前，必须计算每条子策略的**标准化成本夏普损耗（Standardised Cost in SR units）**：\n\n$$\\text{Cost}_{\\text{SR}} = \\text{Turnover}_{\\text{annual}} \\times \\text{OneWayCost}_{\\text{SR}}$$\n\n其中 $\\text{Turnover}_{\\text{annual}}$ 为年化双边换手倍数（以平均持仓名义价值为 1），$\\text{OneWayCost}_{\\text{SR}}$ 为单次满仓换手的成本占年化波动率之比（即 $\\frac{\\text{Spread}/2 + \\text{Fee} + \\text{Slippage}}{\\text{DailyVol} \\times \\sqrt{252}}$）。\n\n**Carver 限速规则（Speed Limit Rule）**：\n- 任意子策略或规则变体的年化成本夏普损耗 **不得超过组合预期毛夏普的 1/3**（实践中通常设硬上限 **$\\text{Cost}_{\\text{SR}} \\le 0.13$**，或更严格地 $\\le 0.05$）。\n- **为什么不是在回测后硬减手续费再挑参数？** 在优化器里直接用“净夏普”挑参数极易过拟合到偶然少交易几笔的样本噪声；先用 Speed Limit 把高换手快信号直接剔除或降频（如平滑 Forecast），在逻辑上更稳健。\n\n**绝对预算口径（恒等式，heuristic）**：先定年成本预算 $B_{\\text{annual}}$（占净值的比例），再除以单次单边成本 $\\text{OneWayCost}$（占交易名义的比例），直接得到年换手上限：\n\n$$\\text{Turnover}^{\\max}_{\\text{annual}} = \\frac{B_{\\text{annual}}}{\\text{OneWayCost}}$$\n\n它只依赖算术，不确定的只有预算 $B_{\\text{annual}}$ 的取值，所以标 heuristic。举例（算术，非实证）：预算 $B_{\\text{annual}} = 2\\%$ 时，若单边成本只有 A 股法定下限约 2.6 个基点（卖出印花税 0.05% 加过户费 0.001%，买入仅过户费 0.001%，买卖平均），年换手上限约 77 倍；加入佣金与滑点后单边成本到 10 / 20 / 50 个基点，上限降到 20 / 10 / 4 倍。法定费率与生效日期见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)。\n\n---\n\n## 3. 工程取舍与适用场景\n\n| 机制 | 解决的问题 | 典型代价 | 适用场景 |\n| :--- | :--- | :--- | :--- |\n| **No-Trade Band** | 过滤日内/日间波动导致的微小再平衡 | 仓位轻微滞后于理论最优值（追踪误差略增） | 波动率目标组合、CTA、多因子权重再平衡 |\n| **Signal EMA 平滑** | 从源头降低 Forecast 抖动频率 | 信号响应变慢，可能错过 V 型反转初期 | 高频噪音大的趋势/回归信号 |\n| **Speed Limit 过滤** | 防止策略毛夏普被摩擦成本吃光 | 淘汰短周期高换手信号 | 期货 CTA、中低频股票/加密组合 |\n\n---\n\n## 4. 失效方式与局限边界\n\n1. **缓冲过宽导致风险漂移**：若市场波动率暴涨（$"
     },
     {
       "id": "risk-carver-forecast-scaling-and-idm",
@@ -5256,7 +5367,8 @@
       "markets": [
         "crypto-perp",
         "crypto-spot",
-        "multi-asset"
+        "multi-asset",
+        "equities"
       ],
       "tags": [
         "ai-agent",
@@ -5264,19 +5376,22 @@
         "architecture",
         "guardrails",
         "monitoring",
-        "crypto"
+        "crypto",
+        "broker-gateway",
+        "order-remark"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。",
       "path": "kb/06-research-systems/ai-agent-quant-boundaries.md",
-      "lines": 49,
+      "lines": 65,
       "headings": [
         "1. 职责切分：AI 该做什么 vs 确定性代码该做什么",
         "2. 个人 / 小团队“最少后悔”准生产栈",
+        "3. 编码代理 × 券商终端：先读网关的过滤规则",
         "关联卡片"
       ],
-      "body_excerpt": "# AI Agent 加密量化技术栈与确定性边界\n\n> **核心判断**：一句话架构原则——**AI 做辅助侧车（Sidecar），确定性代码（Deterministic Code）做主控制面**。让 AI 帮你大幅提速研究、代码审查与异常诊断，但绝不让非确定性 LLM 直接掌控实盘下单权。\n\n---\n\n## 1. 职责切分：AI 该做什么 vs 确定性代码该做什么\n\n| 能力域 | 归属 | 原因 |\n| :--- | :---: | :--- |\n| 论文/帖子拆解、假设生成、回测脚本编写与消融归因 | **AI Agent** | 信息整合与代码迭代杠杆极高，容错成本低。 |\n| 独立挑刺审查、实盘亏损尸检、日志异常总结与日报 | **AI Agent** | 只读消费结构化数据，辅助人类快速定位根因。 |\n| 信号计算、下单状态机、保护止损、仓位限额与熔断 | **确定性代码** | 必须 100% 可复现、可单测、毫秒级响应、无幻觉风险。 |\n| 实盘发版、参数切换、资金划转与异常恢复决策 | **人工授权 + 确定性事务** | 涉及真金白银与不可逆外部副作用，必须显式范围授权。 |\n\n---\n\n## 2. 个人 / 小团队“最少后悔”准生产栈\n\n- **研究与探索**：Python + DuckDB + Parquet + 向量化扫描（如 vectorbt）+ 离线统计审计；\n- **执行与模拟盘**：确定性交易引擎 / Freqtrade（或自研轻量严格状态机）+ 官方交易所 SDK / CCXT；\n- **观测与审计**：结构化只追加成交/订单日志 + 轻量指标告警 + 每日对账；\n- **部署**：单机 VPS + Docker Compose（克制过早引入微服务、Kafka、K8s）；\n- **AI 接入层**：仅挂载只读数据/报告查询工具与离线研究脚本，严格遵守 [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)。\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)\n- [AI Agent 量化知识库渐进式披露架构](../08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)"
+      "body_excerpt": "# AI Agent 加密量化技术栈与确定性边界\n\n> **核心判断**：一句话架构原则——**AI 做辅助侧车（Sidecar），确定性代码（Deterministic Code）做主控制面**。让 AI 帮你大幅提速研究、代码审查与异常诊断，但绝不让非确定性 LLM 直接掌控实盘下单权。\n\n---\n\n## 1. 职责切分：AI 该做什么 vs 确定性代码该做什么\n\n| 能力域 | 归属 | 原因 |\n| :--- | :---: | :--- |\n| 论文/帖子拆解、假设生成、回测脚本编写与消融归因 | **AI Agent** | 信息整合与代码迭代杠杆极高，容错成本低。 |\n| 独立挑刺审查、实盘亏损尸检、日志异常总结与日报 | **AI Agent** | 只读消费结构化数据，辅助人类快速定位根因。 |\n| 信号计算、下单状态机、保护止损、仓位限额与熔断 | **确定性代码** | 必须 100% 可复现、可单测、毫秒级响应、无幻觉风险。 |\n| 实盘发版、参数切换、资金划转与异常恢复决策 | **人工授权 + 确定性事务** | 涉及真金白银与不可逆外部副作用，必须显式范围授权。 |\n\n---\n\n## 2. 个人 / 小团队“最少后悔”准生产栈\n\n- **研究与探索**：Python + DuckDB + Parquet + 向量化扫描（如 vectorbt）+ 离线统计审计；\n- **执行与模拟盘**：确定性交易引擎 / Freqtrade（或自研轻量严格状态机）+ 官方交易所 SDK / CCXT；\n- **观测与审计**：结构化只追加成交/订单日志 + 轻量指标告警 + 每日对账；\n- **部署**：单机 VPS + Docker Compose（克制过早引入微服务、Kafka、K8s）；\n- **AI 接入层**：仅挂载只读数据/报告查询工具与离线研究脚本，严格遵守 [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)。\n\n---\n\n## 3. 编码代理 × 券商终端：先读网关的过滤规则\n\n让编码代理把策略接到券商终端（如 miniQMT 的开源网关 `vnpy_xt`）之前，先让它复述网关会丢掉什么：\n\n- **没有 `order_remark` 的委托与成交回报被直接过滤**：代理生成的下单代码若漏传备注字段，单子会成交，策略状态机却永远不知道。\n- **市价单回报被静默丢弃**：网关的订单类型映射只有限价一项，市价单的回报状态码不在映射内，代理会在“没有回报”的循环里重复下单。\n- **撤单依赖内存里的活动委托映射**：映射丢失时撤单必然失败，保护性撤单不能只靠代理进程的内存。\n- **可卖量由柜台字段决定**：当日买入不计入 `can_use_volume`，代理写出的“买入后立即止损”在 T+1 下不可能执行。\n\n规则是：网关的过滤与丢弃行为属于确定性主控制面，必须由经过测试的适配层处理；代理只能生成“意图”，不能绕过适配层直接拼下单调用。逐条审计见[QMT / miniQMT 券商终端卡](qmt-xtquant-broker-terminal-quant-platform.md)，事前拦截清单见[交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)。\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)\n- [AI Agent 量化知识库渐进式披露架构](../08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)\n- [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)\n- [A 股程序化交易报告制度与高频交易认定](../04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)"
     },
     {
       "id": "sys-alternative-data-and-nlp-sentiment",
@@ -5332,10 +5447,10 @@
         "execution-framework"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（CtaTemplate → BacktestingEngine → CtaEngine + CTP），但其回测统计把线性年化命名为 CAGR、用 240 天年化收益却用 252 天年化下行风险，模板固定手数与 ±5 价格偏移忽略波动率与 pricetick。",
       "path": "kb/06-research-systems/china-futures-cta-engineering-vnpy.md",
-      "lines": 143,
+      "lines": 146,
       "headings": [
         "1. 生命周期：CtaTemplate → BacktestingEngine → CtaEngine + CTP",
         "2. 统计口径陷阱：`backtesting.py::calculate_statistics`",
@@ -5430,13 +5545,15 @@
         "apis",
         "tooling",
         "free-data",
-        "pit-data"
+        "pit-data",
+        "xtquant",
+        "a-share"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。",
       "path": "kb/06-research-systems/data-sources-and-brokers.md",
-      "lines": 80,
+      "lines": 85,
       "headings": [
         "1. 按资产类别的核心数据源地图",
         "股票、基本面与学术因子基准",
@@ -5446,7 +5563,7 @@
         "4. 失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 量化数据源、交易所 API 与数据卫生核查清单\n\n> **核心判断**：免费数据足以完成 80% 的策略原型证伪，但**免费数据的最大成本不是钱，而是隐蔽的幸存者偏差与历史修订前视**；未过数据卫生核查就跑回测，所有结论都不可信。\n\n---\n\n## 1. 按资产类别的核心数据源地图\n\n### 股票、基本面与学术因子基准\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **Yahoo Finance (`yfinance`)** | 免费 | 日线复权 OHLCV、ETF 历史 | **仅含当前存续代码（严重幸存者偏差）**；非官方接口偶发缺口与复权跳变 |\n| **SEC EDGAR (`edgartools`)** | 免费 | 美股 10-K/10-Q/8-K/13F 官方原始申报 | 需按 **Filing Date（公告日）** 而非 Fiscal Period End 对齐，否则引入 30–90 天前视 |\n| **Polygon / Massive / Databento** | 免费层 / 按量付费 | 美股/期货/期权 1m、逐笔成交与盘口快照（含退市标的） | 历史 Tick/L2 体积大，需用 Parquet + DuckDB 分区存储 |\n| **Ken French / AQR / Open Source Asset Pricing** | 免费（`OpenSourceAP/CrossSection` GPL-2.0） | 1926 年起学术因子与 Chen & Zimmermann (2022) 复现的 **319 个**美股横截面特征（原显著 161 个中 `98%` 复现 $t > 1.96$，复现与原 $t$ 值回归斜率 `0.88`、$R^2=82\\%$） | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准；注意复现数据偏重学术样本内构建，实盘须补流动性与做空成本约束 |\n| **`hello245m/free-stockdb`（A 股快照镜像）** | 免费（MIT 壳） | A 股日线 / 分钟线与复权因子的本地 LevelDB 快照，经 `manifest.txt` 增量同步 | **上游行情商未披露**（仓库 `sync_url.txt` 只有注释示例），Python 查询引擎闭源 `stockdb.pyd`；退市 / 幸存者处理与复权因子生成均不在仓库，**不可审计**；本地 HTTP 服务无鉴权、`CORS *` 且 `cmd=set` 可写库 |\n| **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |\n\n### 加密货币与衍生品\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比 | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异 |\n| **CCXT（100+ 交易所统一接口）** | 开源免费 | 实时/历史 K 线、盘口、资金费率与下单执行 | 各交易所 REST 历史深度有限、时间戳单位与 `isBuyerMaker` 语义存在差异 |\n| **DefiLlama / CoinGecko / 链上 RPC** | 免费层 / 付费 | TVL、稳定币净流入、DEX 池子与协议收入 | 链上钱包标签常为事后标注；需警惕非交易性内部转账污染 |\n\n---\n\n## 2. 券商与交易所执行 API 选型清单\n\n| 平台类别 | 代表平台 | 沙盒 / 测试网 | 实盘接入必查项 |\n|---|---|---|---|\n| **美股 / 多资产券商** | Interactive Brokers (IBKR)、Alpaca、tastytrade | 均提供 Paper/Sandbox | 确认 API 限频、融资融券利率（Short Borrow Fee）、盘前盘后委托类型支持 |\n| **加密中心化交易所** | Binance、OKX、Bybit、Kraken、Coinbase | 均提供 Testnet（但流动性失真） | API 密钥必须**禁用提现 + 绑定 IP 白名单**；核对 `GTX/Post-Only`、`reduceOnly` 与 `MARK_PRICE` 条件单语义 |\n| **链上永续 / 预测市场** | Hyperliquid、dYdX、Polymarket、Kalshi | Testnet / 小额实测 | 关注签名私钥隔离、Nonce 冲突、链上确认延迟与预言机结算争议 |\n\n---\n\n## 3. 入库与回测前数据卫生核查（Data Hygiene Checklist）\n\n1. **复权与退市（PIT Universe）**：股票确认已按拆股/分红复权，且要么纳入退市标的，要么显式声明并量化幸存者偏差上限。\n2. **时间戳锚定**：统一转换为 UTC 并以 **Bar Close Timestamp（可交易时刻）** 作为索引，禁止 Open/Close 混拼。\n3. **缺口与脏点扫描**：检查 `high < low`、零成交量长平线、异常单根 >50% 脏刺、以及休市/交易所维护窗口断档。\n4. **基本面/宏观发布滞后**：财报、COT、宏观 CPI/非农数据一律以**真实可获取时间戳**入表，不按统计归属期对齐。\n5. **沙盒与实盘一致性**：交易所 Testnet 盘口深度通常严重失真，测试网只用于验证**状态机、鉴权与异常"
+      "body_excerpt": "# 量化数据源、交易所 API 与数据卫生核查清单\n\n> **核心判断**：免费数据足以完成 80% 的策略原型证伪，但**免费数据的最大成本不是钱，而是隐蔽的幸存者偏差与历史修订前视**；未过数据卫生核查就跑回测，所有结论都不可信。\n\n---\n\n## 1. 按资产类别的核心数据源地图\n\n### 股票、基本面与学术因子基准\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **Yahoo Finance (`yfinance`)** | 免费 | 日线复权 OHLCV、ETF 历史 | **仅含当前存续代码（严重幸存者偏差）**；非官方接口偶发缺口与复权跳变 |\n| **SEC EDGAR (`edgartools`)** | 免费 | 美股 10-K/10-Q/8-K/13F 官方原始申报 | 需按 **Filing Date（公告日）** 而非 Fiscal Period End 对齐，否则引入 30–90 天前视 |\n| **Polygon / Massive / Databento** | 免费层 / 按量付费 | 美股/期货/期权 1m、逐笔成交与盘口快照（含退市标的） | 历史 Tick/L2 体积大，需用 Parquet + DuckDB 分区存储 |\n| **Ken French / AQR / Open Source Asset Pricing** | 免费（`OpenSourceAP/CrossSection` GPL-2.0） | 1926 年起学术因子与 Chen & Zimmermann (2022) 复现的 **319 个**美股横截面特征（原显著 161 个中 `98%` 复现 $t > 1.96$，复现与原 $t$ 值回归斜率 `0.88`、$R^2=82\\%$） | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准；注意复现数据偏重学术样本内构建，实盘须补流动性与做空成本约束 |\n| **`hello245m/free-stockdb`（A 股快照镜像）** | 免费（MIT 壳） | A 股日线 / 分钟线与复权因子的本地 LevelDB 快照，经 `manifest.txt` 增量同步 | **上游行情商未披露**（仓库 `sync_url.txt` 只有注释示例），Python 查询引擎闭源 `stockdb.pyd`；退市 / 幸存者处理与复权因子生成均不在仓库，**不可审计**；本地 HTTP 服务无鉴权、`CORS *` 且 `cmd=set` 可写库 |\n| **迅投 `xtquant.xtdata`（券商终端行情）** | 随券商终端开通 | 沪深北股票的 K 线 / tick 与财务数据，先 `download_history_data` 落地再查询 | **缺省填充**：`fill_data=True` 把停牌或缺数日填成前收盘价加零成交量的假 K 线；`dividend_type` 缺省不复权；财务数据缺省按报告期而非公告期（前视）；客户端仅 Windows，逐项拆解见[QMT / miniQMT 卡](qmt-xtquant-broker-terminal-quant-platform.md) |\n| **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |\n\n### 加密货币与衍生品\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比 | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异 |\n| **CCXT（100+ 交易所统一接口）** | 开源免费 | 实时/历史 K 线、盘口、资金费率与下单执行 | 各交易所 REST 历史深度有限、时间戳单位与 `isBuyerMaker` 语义存在差异 |\n| **DefiLlama / CoinGecko / 链上 RPC** | 免费层 / 付费 | TVL、稳定币净流入、DEX 池子与协议收入 | 链上钱包标签常为事后标注；需警惕非交易性内部转账污染 |\n\n---\n\n## 2. 券商与交易所执行 API 选型清单\n\n| 平台类别 | 代表平台 | 沙盒 / 测试网 | 实盘接入必查项 |\n|---|---|---|---|\n| **美股 / 多资产券商** | Interactive Brokers (IBKR)、Alpaca、tastytrade | 均提供 Paper/Sandbox | 确认 API 限频、融资融券利率（Short Borrow Fee）、盘前盘后委托类型支持 |\n| **加密中心化交易所** | Binance、OKX、Bybit、Kraken、Coinbase | 均提供 Testnet（但流动性失真） | API 密钥必须**禁用提现 + 绑定 IP 白名单**；核对 `GTX/Post-Only`、`reduceOnly` 与 `MARK_PRICE` 条件单语义 |\n| **链上永续 / 预测市场** | Hyperliquid、dYdX、Polymarket、Kalshi | Testnet / 小额实测 | 关注签名私钥隔离、Nonce 冲突、链上确认延迟与预言机结算争议 |\n| **A 股券商终端** | QMT / miniQMT + `xtquant`（经券商开通） | 终端内“仿真交易”开关，只验证链路与状态机 | `fill_data=True` 填充、`report_type`"
     },
     {
       "id": "sys-deep-lob-and-transformer-microstructure",
@@ -5797,10 +5914,10 @@
         "vaults"
       ],
       "evidence": "empirical",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。",
       "path": "kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md",
-      "lines": 128,
+      "lines": 129,
       "headings": [
         "1. AI 真正拉平了什么，又拉不平什么？",
         "2. 一人对冲基金最反直觉的护城河：小资金的“容量甜蜜区”",
@@ -5810,7 +5927,7 @@
         "5. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# 一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构\n\n> **核心判断**：判断“一人对冲基金”是否成立，必须把**能力命题**与**商业载体命题**拆开看。**能力上完全成立**——借助 AI 与开源基础设施，单人已能跑通“多策略正交组合 + Beta/Greeks 对冲 + 波动率目标化 + 确定性风控”，从“单边赌方向的散户交易员”跃迁为“微型多策略基金”；但**商业上存在硬门槛**——一旦对外募资，传统合规基金的现金盈亏平衡线仍在 **\\$10M–\\$20M AUM** 以上（机构化标准 \\$50M–\\$86M），AI 能省掉 90% 的投研与编码人力，却替代不了资本信任、合规审计与抗单点故障背书。\n\n---\n\n## 1. AI 真正拉平了什么，又拉不平什么？\n\n过去十年，散户拿到行情终端、API 和回测工具后开始自称“交易员”；AI 普及后，个人拿到“研究团队 + 工程团队 + 风控报表助理”的杠杆，开始逼近“对冲基金”的能力门槛。但不同维度的护城河变化截然相反：\n\n| 维度 | AI 带来的变化 | 真实机制与边界 |\n| :--- | :---: | :--- |\n| **投研复现与数据处理** | **成本下降 10×–50×** | 论文拆解、财报/公告/链上另类数据抽取、因子脚手架、自动化过拟合体检与日报复盘，单人即可完成过去 3–5 人团队的工作量。 |\n| **多策略与对冲工程** | **门槛大幅下移** | 跨资产相关性矩阵、期权 Greeks（Delta/Gamma/Vega）动态对冲、波动率目标化、统一保证金风控不再是机构黑盒，开源栈 + AI 辅助编码即可落地。 |\n| **中后台运维与监控** | **显著自动化** | 持仓对账、滑点归因（TCA）、异常日志诊断、LP 月报与合规底稿起草均可由 AI 侧车辅助完成。 |\n| **公开 Alpha 拥挤度** | **反而恶化（半衰期缩短）** | 门槛降低导致公开论文因子、简单统计套利与常规技术面策略被更快榨干，同质化策略收益衰减加速。 |\n| **执行、费率与融资结构** | **几乎无法靠 AI 拉平** | 顶级机构拥有 Prime Broker 组合保证金、低成本融券、VIP 负 Maker 返佣与低延迟主机托管；个人在常规流动性大盘里直面结构性费率劣势。 |\n| **募资、牌照与机构信任** | **AI 无法替代** | 机构配置方（LP）对单人基金存在极强的**关键人风险（Key-Person Risk）** 顾虑，且审计、基金行政管理人（Fund Admin）、律所与牌照属刚性外部成本。 |\n\n---\n\n## 2. 一人对冲基金最反直觉的护城河：小资金的“容量甜蜜区”\n\n与直觉相反，个人量化最致命的错觉是“用小资金去跟百亿美元多策略平台（Pod Shops，如 Citadel、Millennium、Point72，行业总核心资本逾 \\$400B–\\$500B 且高杠杆运作）在标普 500 大盘股或主流高流动期货里拼延迟与另类数据”。\n\n一人对冲基金真正不可复制的结构性武器是**容量优势（Capacity Advantage）** 与**零赎回压力**：\n\n| 对比维度 | 大型多策略对冲基金（Pod Shop） | 一人对冲基金（Solo Quant / Micro-Fund） |\n| :--- | :--- | :--- |\n| **资金量级** | 数十亿至数百亿美元 | 数万美元至数百万美元 |\n| **核心瓶颈** | **规模太大导致冲击成本吞噬 Alpha** | **规模太小导致无法覆盖高固定成本与顶级费率** |\n| **最优猎场** | 极深流动性市场（大盘股、主流外汇、国债/股指期货） | **容量 \\$50 万–\\$500 万的缝隙市场**（小盘异象、跨所价差、期权局部错价、新兴加密衍生品/资金费、事件驱动） |\n| **决策与迭代周期** | 投委会、风控审批、合规审查与部门博弈（数周至数月） | 构思 → 回测 → 审计 → 上线（数小时至数天） |\n| **极端回撤下的生存权** | Pod 触及硬回撤线即被砍仓清退，或面临 LP 顺周期赎回 | 自有资金无外部赎回挤兑，可穿越短期流动性枯竭周期 |\n\n> **关键结论**：一个夏普 3.0 但容量只有 \\$50 万美元的策略，对百亿基金毫无意义（赚满也不够给组合贡献 0.01% 收益），对一人对冲基金却是极高质量的印钞机。**一人基金必须主动猎杀“大象钻不进去的缝隙”**。\n\n---\n\n## 3. 四种现实商业载体：真实成本、盈亏平衡线与边界\n\n“基金”二字既可以指**按基金方式管理自有资金**，也可以指**合法管理外部 LP 资金**。按资金规模与合规负担，现实中存在四条清晰路径：\n\n| 载体形态 | 代表模式 / 平台 | 启动与年度固定成本 | 盈利模式与盈亏平衡线 | 适用阶段与核心硬伤 |\n| :--- | :--- | :--- | :--- | :--- |\n| **A. 纯自营复利（一人家办）** | 自有资金多账户 / 多策略运行 | 仅服务器、数据与券商成本（年约 \\$1k–\\$10k） | **100% 收益归己**，无管理费压力 | **最推荐起点**。零合规包袱、无 LP 赎回踩踏；瓶颈是本金天花板与个人单点心理压力。 |\n| **B. 传统孵化 / 精品 SMA / 微型合规基金** | IBKR 亲友顾问（美区免注册上限 **15 客户**）；孵化基金（DIY \\$2.5k–\\$5k）；Fund-in-a-Box（如 Repool：设立 ~\\$10k + 年运维 \\$20k+）；完整合规基金（SEC ERA 豁免门槛 **<\\$150M AUM**） | 极简合规 Solo 基金年固定开销（审计 + 律所 + 行政管理人 + 保险 + 数据）约 **\\$120"
+      "body_excerpt": "# 一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构\n\n> **核心判断**：判断“一人对冲基金”是否成立，必须把**能力命题**与**商业载体命题**拆开看。**能力上完全成立**——借助 AI 与开源基础设施，单人已能跑通“多策略正交组合 + Beta/Greeks 对冲 + 波动率目标化 + 确定性风控”，从“单边赌方向的散户交易员”跃迁为“微型多策略基金”；但**商业上存在硬门槛**——一旦对外募资，传统合规基金的现金盈亏平衡线仍在 **\\$10M–\\$20M AUM** 以上（机构化标准 \\$50M–\\$86M），AI 能省掉 90% 的投研与编码人力，却替代不了资本信任、合规审计与抗单点故障背书。\n\n---\n\n## 1. AI 真正拉平了什么，又拉不平什么？\n\n过去十年，散户拿到行情终端、API 和回测工具后开始自称“交易员”；AI 普及后，个人拿到“研究团队 + 工程团队 + 风控报表助理”的杠杆，开始逼近“对冲基金”的能力门槛。但不同维度的护城河变化截然相反：\n\n| 维度 | AI 带来的变化 | 真实机制与边界 |\n| :--- | :---: | :--- |\n| **投研复现与数据处理** | **成本下降 10×–50×** | 论文拆解、财报/公告/链上另类数据抽取、因子脚手架、自动化过拟合体检与日报复盘，单人即可完成过去 3–5 人团队的工作量。 |\n| **多策略与对冲工程** | **门槛大幅下移** | 跨资产相关性矩阵、期权 Greeks（Delta/Gamma/Vega）动态对冲、波动率目标化、统一保证金风控不再是机构黑盒，开源栈 + AI 辅助编码即可落地。 |\n| **中后台运维与监控** | **显著自动化** | 持仓对账、滑点归因（TCA）、异常日志诊断、LP 月报与合规底稿起草均可由 AI 侧车辅助完成。 |\n| **公开 Alpha 拥挤度** | **反而恶化（半衰期缩短）** | 门槛降低导致公开论文因子、简单统计套利与常规技术面策略被更快榨干，同质化策略收益衰减加速。 |\n| **执行、费率与融资结构** | **几乎无法靠 AI 拉平** | 顶级机构拥有 Prime Broker 组合保证金、低成本融券、VIP 负 Maker 返佣与低延迟主机托管；个人在常规流动性大盘里直面结构性费率劣势。 |\n| **募资、牌照与机构信任** | **AI 无法替代** | 机构配置方（LP）对单人基金存在极强的**关键人风险（Key-Person Risk）** 顾虑，且审计、基金行政管理人（Fund Admin）、律所与牌照属刚性外部成本。 |\n\n---\n\n## 2. 一人对冲基金最反直觉的护城河：小资金的“容量甜蜜区”\n\n与直觉相反，个人量化最致命的错觉是“用小资金去跟百亿美元多策略平台（Pod Shops，如 Citadel、Millennium、Point72，行业总核心资本逾 \\$400B–\\$500B 且高杠杆运作）在标普 500 大盘股或主流高流动期货里拼延迟与另类数据”。\n\n一人对冲基金真正不可复制的结构性武器是**容量优势（Capacity Advantage）** 与**零赎回压力**：\n\n| 对比维度 | 大型多策略对冲基金（Pod Shop） | 一人对冲基金（Solo Quant / Micro-Fund） |\n| :--- | :--- | :--- |\n| **资金量级** | 数十亿至数百亿美元 | 数万美元至数百万美元 |\n| **核心瓶颈** | **规模太大导致冲击成本吞噬 Alpha** | **规模太小导致无法覆盖高固定成本与顶级费率** |\n| **最优猎场** | 极深流动性市场（大盘股、主流外汇、国债/股指期货） | **容量 \\$50 万–\\$500 万的缝隙市场**（小盘异象、跨所价差、期权局部错价、新兴加密衍生品/资金费、事件驱动） |\n| **决策与迭代周期** | 投委会、风控审批、合规审查与部门博弈（数周至数月） | 构思 → 回测 → 审计 → 上线（数小时至数天） |\n| **极端回撤下的生存权** | Pod 触及硬回撤线即被砍仓清退，或面临 LP 顺周期赎回 | 自有资金无外部赎回挤兑，可穿越短期流动性枯竭周期 |\n\n> **关键结论**：一个夏普 3.0 但容量只有 \\$50 万美元的策略，对百亿基金毫无意义（赚满也不够给组合贡献 0.01% 收益），对一人对冲基金却是极高质量的印钞机。**一人基金必须主动猎杀“大象钻不进去的缝隙”**。缝隙市场的反面是退出流动性：微盘拥挤时的流动性枯竭与杠杆强平级联见[中国量化策略图谱卡](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)。\n\n---\n\n## 3. 四种现实商业载体：真实成本、盈亏平衡线与边界\n\n“基金”二字既可以指**按基金方式管理自有资金**，也可以指**合法管理外部 LP 资金**。按资金规模与合规负担，现实中存在四条清晰路径：\n\n| 载体形态 | 代表模式 / 平台 | 启动与年度固定成本 | 盈利模式与盈亏平衡线 | 适用阶段与核心硬伤 |\n| :--- | :--- | :--- | :--- | :--- |\n| **A. 纯自营复利（一人家办）** | 自有资金多账户 / 多策略运行 | 仅服务器、数据与券商成本（年约 \\$1k–\\$10k） | **100% 收益归己**，无管理费压力 | **最推荐起点**。零合规包袱、无 LP 赎回踩踏；瓶颈是本金天花板与个人单点心理压力。 |\n| **B. 传统孵化 / 精品 SMA / 微型合规基金** | IBKR 亲友顾问（美区免注册上限 **15 客户**）；孵化基金（DIY \\$2.5k–\\$5k）；Fund-in-a-"
     },
     {
       "id": "sys-open-source-quant-projects-landscape",
@@ -5837,13 +5954,14 @@
         "vectorbt",
         "riskfolio",
         "ccxt",
-        "vnpy"
+        "vnpy",
+        "vnpy_xt"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。",
       "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
-      "lines": 149,
+      "lines": 153,
       "headings": [
         "1. 行情接入与数据管道层",
         "2. 因子研究、计量统计与衍生品定价层",
@@ -5964,6 +6082,44 @@
         "关联卡片"
       ],
       "body_excerpt": "# Qlib 方法论深度评析与加密市场迁移指南\n\n> **核心判断**：把 Qlib 用在加密货币上，正确姿态是**迁移它的方法论骨架（数据 → 特征 → 标准化 → Score → 诊断 → 组合 → 滚动验证）**，而不是机械克隆它的美股/A 股默认配置与 Alpha158 因子集。\n\n---\n\n## 1. Qlib 到底是什么、不是什么\n\n- **是什么**：微软开源的 **AI-oriented 量化研究与验证平台**，核心链路为 `Expression Engine → DataHandlerLP / Processor → Dataset → Model → Recorder / Workflow → Portfolio Strategy → Backtest Report`。\n- **不是什么**：它不是低延迟实盘 OMS/EMS，也不是原生支持 24/7 加密永续合约资金费与爆仓机制的交易引擎。\n\n---\n\n## 2. 最值得迁移的三大方法论\n\n1. **`DataHandlerLP` 的拟合/变换分离**：严格区分在训练集上 `fit` 的标准化器（如截面去极值、Z-score）与在验证/测试集上 `transform` 的推理流程，从架构上杜绝全样本统计前视泄露。\n2. **Score-Based 评价范式**：把模型输出视为可排序的横截面 `score`，先独立跑 IC / Rank IC、分层单调性与换手率诊断，再讨论怎么映射到组合权重，而不是直接端到端调最终净值。\n3. **Rolling Task 与实验可复现管理**：针对金融市场强非平稳性，把 `train / valid / test` 滚动切分、配置快照与实验指标全部自动化记录，避免不可复现的手工实验。\n\n---\n\n## 3. 迁移到加密市场必须重写的四大假设\n\n| 维度 | 股票默认约定（不可照搬） | 加密市场正确口径 |\n| :--- | :--- | :--- |\n| **交易时钟** | 固定交易日、开收盘集合竞价、T+1/涨跌停 | 24/7 连续市场，按 UTC 小时/分钟切分，无停板保护 |\n| **价格与标签** | 复权收盘价收益率 | 区分 `last / mark / index` 价格，明确执行延迟与盘口滑点 |\n| **持有成本** | 佣金 + 印花税 + 融券费 | Maker/Taker 双费率 + **每 8 小时真实资金费率** + 杠杆强平风险 |\n| **因子特征** | 财报基本面 + Alpha158 日频量价 | 动量/波动/流动性 + **Funding / Basis / Open Interest** 加密原生状态 |\n\n---\n\n## 关联卡片\n\n- [面向 CEX 中低频研究的加密因子层设计](crypto-factor-layer.md)\n- [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)\n- [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](transformer-vs-tabular-in-quant.md)\n- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)"
+    },
+    {
+      "id": "sys-qmt-xtquant-broker-terminal-quant-platform",
+      "title": "QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱",
+      "domain": "06-research-systems",
+      "subdomain": "execution-frameworks",
+      "kind": "architecture",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "qmt",
+        "miniqmt",
+        "xtquant",
+        "xtdata",
+        "xttrader",
+        "vnpy_xt",
+        "broker-terminal",
+        "a-share",
+        "execution",
+        "order-management"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-11",
+      "summary": "QMT 是券商侧量化终端，miniQMT + xtquant 把它拆成 xtdata（行情，免交易登录）与 xttrader（交易）两个外部 Python 模块；接入前先读懂 T+1 可卖量、网关回报静默过滤与零成交量填充 K 线。",
+      "path": "kb/06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md",
+      "lines": 129,
+      "headings": [
+        "1. 两种形态：内置终端 vs 外部 Python",
+        "2. `xtdata` 与 `xttrader` 的分工",
+        "3. `vnpy_xt` 网关源码审计（MIT，v1.4.7）",
+        "4. 接入前必查的数据与对账口径",
+        "5. 与其他国内网关的定位对比",
+        "6. 接入检查清单",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱\n\n> **核心判断**：QMT 是券商侧的量化终端，miniQMT + `xtquant` 把它拆成\"行情数据（`xtdata`）\"与\"交易（`xttrader`）\"两个可从外部 Python 调用的模块——它是**券商柜台之上的一层薄封装**，不是回测引擎，也不是自带数据卫生与 OMS 对账的研究平台。接 miniQMT 之前必须先读懂三件事：T+1 可卖量由柜台字段决定、回报会因缺 `order_remark` 或使用市价单而被开源网关静默丢弃、历史数据会被 `fill_data=True` 填出零成交量假 K 线。\n\n---\n\n## 1. 两种形态：内置终端 vs 外部 Python\n\n| 维度 | 标准 QMT（投研端 / 内置终端） | miniQMT（`XtMiniQmt.exe`）+ `xtquant` |\n| :--- | :--- | :--- |\n| 运行形态 | 完整 GUI 客户端，内置策略 IDE 与回测 | 轻量精简的无人值守式客户端，只负责连接柜台 |\n| Python | 内置 Python 3.6 运行时 | 外部现代 Python（3.8 / 3.10+），`xtquant` 作为普通包导入 |\n| 策略入口 | GUI 策略生命周期 `init → after_init → handlebar → on_backtest_finished`（运行器另外绑定 `stop` 与五个行情 / 交易回调） | 用户自己的进程与事件循环，按需调用 `xtdata` / `xttrader` |\n| 下单接口 | 旧式函数式兼容层：`passorder`、`order_lots` 等 | 面向对象：`XtQuantTrader` 的 `order_stock` / `order_stock_async` |\n| 适用场景 | 在终端内完成\"写策略 → 回测 / 仿真 → 实盘\"的闭环 | 把券商交易能力接进自研框架（`vnpy_xt`、自研 OMS、AI 编码代理） |\n\n两个容易混淆的点：\n\n- **`order_lots` 不在 `xtquant` 包里**：`passorder(opType, orderType, accountid, orderCode, prType, modelprice, volume, strategyName, quickTrade, userOrderId, C)` 是终端内置的函数式入口；`order_lots` / `order_value` / `order_target` / `set_universe` 这类便捷封装不在公开 SDK 源码中，属于终端内置环境或第三方策略框架提供的封装层，是否可用以所用客户端环境为准，不要默认它们在 miniQMT 的外部进程里存在。教程里混用两套接口的代码，搬到外部 Python 下往往直接 `NameError`。\n- **模式切换靠运行器**：`run_file` 把同一个策略文件绑定到 backtest / simulation / trading 三种模式，所以\"回测跑通\"只说明生命周期回调没有抛异常，不代表撮合与实盘一致（撮合失真清单见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)）。\n\n---\n\n## 2. `xtdata` 与 `xttrader` 的分工\n\n| 模块 | 是否需要交易登录 | 典型调用 | 工程含义 |\n| :--- | :--- | :--- | :--- |\n| **`xtquant.xtdata`** | 不需要 | `download_history_data`、`subscribe_quote`、`get_market_data_ex` / `get_market_data`、`get_financial_data` | 行情与财务数据的取数口；默认值里埋着填充、复权与报告期三类口径问题（见第 4 节） |\n| **`xtquant.xttrader`** | 需要 | `XtQuantTrader(path, session)`、`order_stock` / `order_stock_async`、`cancel_order_stock`、回调 `on_stock_order` / `on_stock_trade` | 交易主体；一切状态以柜台回报为准，本地只维护\"委托映射 + 可卖量\" |\n\n交易接口的三个语义要点：\n\n1. **异步下单签名**：`order_stock_async(account, stock_code, order_type, order_volume, price_type, price, strategy_name, order_remark)`。常量约定：买入 `STOCK_BUY = 23`、卖出 `STOCK_SELL = 24`、限价 `FIX_PRICE = 11`、废单 `ORDER_JUNK = 57`。`order_remark` 是客户端自定义标签，也是事后把回报对回自己订单的唯一线索。\n2. **撤单要柜台编号**：`cancel_order_stock` 按委托编号撤单，另有 `cancel_order_stock_sysid_async(account, market, sysid)` 走市场 + 柜台系统号。撤单前必须先从活动委托映射里查到这张单，映射缺失就撤不掉。\n3. **持仓以 `can_use_volume` 为准**：`XtPosition` 同时给出 `volume`、`can_use_volume`、`frozen_volume`、`on_road_vo"
     },
     {
       "id": "sys-quant-research-stack-overview",
@@ -6209,6 +6365,42 @@
         "关联卡片"
       ],
       "body_excerpt": "# 案例尸检：Amaranth 2006（天然气跨期价差过度集中、误判波动率与平仓陷阱）\n\n> **核心判断**：跨期价差（Calendar Spread）绝非低风险“无方向套利”；当你的持仓规模占到远期合约未平仓量（OI）的相当比例时，**你已经不再是流动性接受者，而是被所有对手盘围猎的唯一大象**。\n\n---\n\n## 1. 事故经过与关键数据\n\n- **背景与规模**：Amaranth Advisors 是一家管理约 **90 亿美元**的多策略对冲基金。旗下首席能源交易员 Brian Hunter 在 2005 年飓风卡特里娜期间做多天然气大赚，随后将巨额资金集中押注于 **NYMEX 与 ICE 天然气跨期价差**（主要是做多冬季合约如 3 月份、做空非冬季合约如 4 月份，赌冬季供暖需求推高近远月价差）。\n- **持仓集中度**：到 2006 年夏，Amaranth 在部分冬季-非冬季天然气价差上的持仓高达 **数万至十万余手期货等价头寸**，占 NYMEX 部分月度合约总未平仓量（Open Interest）的 **40%–70%**，甚至需要通过场外 ICE 平台规避交易所持仓限额。\n- **崩盘过程（2006 年 9 月）**：\n  - 9 月初由于当年北美气候温和且天然气库存创历史新高，冬夏价差并未如期走阔反而急剧收窄。\n  - 9 月 14 日起单周亏损超 **20 亿美元**，引发 NYMEX/摩根大通巨额追保。\n  - 9 月 18 日被迫向投行折价转让头寸时遭遇对手方趁火打劫，最终两周累计亏损 **66 亿美元**（基金净值暴跌超 65%），随即宣布清盘。\n\n| 致命错误 | 表象假象 | 真实风险实质 |\n|---|---|---|\n| 押注冬夏跨期价差 | 平时日波动率远低于单边期货 | 季节性与库存反转时价差波动放大 5–10 倍 |\n| 持仓占 OI 40%–70% | 账面 Mark-to-Market 浮盈巨大 | 远月浅池无人接盘，平仓滑点吞噬全部本金 |\n| 借道场外 ICE 绕开限额 | 单一交易所报表看起来合规 | 全市场合并敞口严重超标，追保同步引爆 |\n\n---\n\n## 2. 根因解剖\n\n### 2.1 把“历史季节性价差”当作低波动低风险敞口\n传统 VaR 模型看到的是天然气冬/夏价差在平常年份的日波动率远低于单边期货，从而允许交易员把名义杠杆放大到惊人的地步。但商品跨期价差的尾部波动具有极强的**状态切换（Regime Shift）** 特征，一旦库存周期与天气预期反转，价差波动率可在几天内放大 5–10 倍。\n\n### 2.2 持仓超过市场可承受容量（流动性陷阱）\nAmaranth 犯的最大错误是**在远月、流动性极差的合约上持有绝对主导仓位**。平时账面浮盈看起来很美（Mark-to-Market 虚胖），但一旦需要砍仓，市场上没有任何自然多头能接下占 OI 50% 以上的巨单；知情的对手盘甚至反手打压价差，逼迫 Amaranth 在更差的价格上被迫割肉。\n\n### 2.3 治理失灵：明星交易员凌驾于独立风控之上\nBrian Hunter 在 2005 年为基金贡献了超半数利润，导致公司风控部门对其仓位集中度、跨交易所总敞口（NYMEX + ICE 合并计算）的预警形同虚设。资金分配严重向单一策略、单一品种、单一交易员倾斜，彻底丧失了“多策略分散”的初衷。\n\n### 2.4 对手方趁火打劫的“捕食性流动性”（Predatory Liquidity）\n当全市场猜出 Amaranth 面临巨额追保且无法按期交割时，潜在接盘方刻意压低远期冬夏价差报价，逼迫其以远低于公允理论值的极端折价割肉平仓。\n\n---\n\n## 3. 可迁移的工程与风控铁律\n\n1. **仓位上限必须锚定品种未平仓量（OI）与日均成交量（ADV）**：任何策略在单一合约或价差上的名义敞口不得超过其 **20 日 ADV 的 5%–10%** 或 **OI 的 5%**；跨交易所头寸必须合并口径监控。\n2. **用“平仓周期（Days to Liquidate）”修正净值与风险预算**：如果按最大安全市场占比需要 10 天以上才能平完的仓位，必须对其施加渐进式流动性惩罚因子，绝不能按 1 天 VaR 计提保证金。\n3. **风控权限与盈利贡献物理隔离**：任何交易员或子策略哪怕过去三年夏普比率再高，只要触及单一因子/单一品种集中度硬红线，系统必须强制削减风险预算。\n4. **识别“Mark-to-Market 纸面幻觉”**：在浅池子市场里自己不断加仓推高价差所产生的账面浮盈，本质上是不可变现的虚假利润。\n5. **独立审计跨平台隐蔽集中度**：严禁通过切换场外平台（OTC / 替代交易所）规避主交易所持仓限额，全公司风控账本必须按底层商品与到期结构穿透合并。\n\n---\n\n## 关联卡片\n\n- [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)\n- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)\n- [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)\n- [交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)"
+    },
+    {
+      "id": "case-anomaly-replication-in-china-a-shares",
+      "title": "案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价",
+      "domain": "07-postmortems-cases",
+      "subdomain": "academic-audit",
+      "kind": "case-study",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "anomalies",
+        "replication",
+        "china-a-shares",
+        "ch-3",
+        "ch-4",
+        "q-factor",
+        "size",
+        "value",
+        "breakpoints",
+        "multiple-testing"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-11",
+      "summary": "Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。",
+      "path": "kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md",
+      "lines": 91,
+      "headings": [
+        "1. 两篇论文与关键数据",
+        "2. 为什么断点与加权方式决定结论",
+        "3. CH-3、CH-4 与 q-factor：用哪个模型判断\"是不是 Alpha\"",
+        "4. 对 A 股因子研究的硬约束",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价\n\n> **核心判断**：把美股文献里的异象搬到 A 股，结论高度依赖两个看似技术性的选择——**分组断点用主板还是全 A 股**、**组合用市值加权还是等权**。Li et al. (2024) 在主板断点 + 市值加权口径下复现 469 个异象，原始价差 83.37%、CAPM 84.22%、Fama-French 三因子 86.99% 不显著；换成全 A 断点 + 等权，显著性靠的是过度加权微盘股，容量有限。A 股的\"规模\"与\"价值\"要按 CH-3 的构造理解：剔除最小 30% 的壳股，价值用 E/P 而不是 B/M。\n\n---\n\n## 1. 两篇论文与关键数据\n\n| 研究 | 出处 | 设计 | 关键结果 |\n| :--- | :--- | :--- | :--- |\n| Li, Liu, Liu & Wei (2024) | *Management Science* 70(8): 5066–5090 | 在中国 A 股市场复现并消化 469 个异象 | 主板断点 + 市值加权：原始价差 83.37%、CAPM 84.22%、FF3 86.99% 不显著；全 A 断点 + 等权过度加权微盘、容量有限；CH-3 / CH-4 / q-factor 定价最优，q-factor 在 2007 年后最优 |\n| Liu, Stambaugh & Yuan (2019) | *Journal of Financial Economics* 134(1): 48–69 | 构造中国版规模与价值因子 | 规模因子剔除最小 30% 的股票（壳价值污染）；价值因子用 E/P，优于 B/M |\n\n两篇论文的关系是\"基准\"与\"复核\"：LSY (2019) 给出 A 股的规模与价值该怎么定义，Li et al. (2024) 用这套定义去检验几百个已发表异象在 A 股是否还成立。\n\n---\n\n## 2. 为什么断点与加权方式决定结论\n\n多空组合的构造要先把股票按因子值分组，分组要用分位数断点：\n\n- **断点样本**：用全部 A 股的分位数做断点时，数量庞大的微盘股把低分位组填满；用主板股票做断点（CH-3 的做法），壳价值最浓的微盘股被排除在分组之外。\n- **加权方式**：等权让每只微盘股权重相同，微盘组收益被最小市值的股票主导；市值加权后，微盘股对组合收益的贡献按市值缩放。\n- **结果**：等权 + 全 A 断点下\"显著\"的异象，很多在主板断点 + 市值加权下消失——显著性的来源不是可交易的 Alpha，而是微盘股的壳价值与投机性溢价；这类组合的容量受微盘股成交额限制。\n\n直观理解容量差异：同样一笔资金，在主板大盘股里微不足道，在微盘组里却可能超过单日成交额的可观比例。回测里的参与率上限写法见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)。\n\n---\n\n## 3. CH-3、CH-4 与 q-factor：用哪个模型判断\"是不是 Alpha\"\n\n| 模型 | 因子构成 | 在 A 股的使用要点 |\n| :--- | :--- | :--- |\n| CAPM / FF3 | 市场；市场 + SMB + HML（B/M） | 照搬到 A 股会把壳价值溢价与 E/P 价值效应留在残差里，被误读为 Alpha |\n| CH-3 | 市场 + 规模（剔除最小 30%）+ 价值（E/P） | A 股因子研究的基础基准；规模因子不包含壳价值最浓的微盘股 |\n| CH-4 | CH-3 的四因子扩展（第四个因子的构造以 Li et al. 2024 所用设定与原文献为准） | 与 CH-3 同属定价表现最好的一组模型 |\n| q-factor | 市场 + 规模 + 投资 + 盈利（ROE） | 2007 年后子样本定价最优；检验 2007 年后的 A 股异象应同时报告 q-factor 调整后的结果 |\n\n\"定价最优\"的含义是：被检验的异象在该模型的定价误差下最不显著。同一个多空组合，用 CAPM 判断是\"显著 Alpha\"，用 CH-3 判断可能只是规模与价值的组合暴露。\n\n---\n\n## 4. 对 A 股因子研究的硬约束\n\n1. **默认口径**：A 股截面研究的默认设置应是主板断点 + 市值加权；等权 + 全 A 断点的结果只能作为\"微盘效应\"的对照，不能直接当策略结论。\n2. **规模与价值的定义**：规模因子剔除最小 30%，价值用 E/P；用 B/M 构造的 A 股价值组合会把盈利质量差异混进来。\n3. **多重检验**：469 个异象在 5% 水平下纯凭运气就有约 23 个显著；判断一个\"新因子\"是否成立，先看它在 CH-3 / CH-4 / q-factor 下是否仍显著，再按试验次数校正（见[交易者的统计学](../01-foundations/statistics.md)）。\n4. **显著性与可交易分开**：学术口径是月度、市值加权、多空组合；实际交易受 T+1、涨跌停、融券约束与成本影响，净收益要另行验证。\n5. **动量类信号不预设结论**：A 股价格动量是否失效取决于断点与加权口径；按上述口径复核之前，既不要假设美股结论可以直接迁移，也不要假设它一定失效。\n\n---\n\n## 失效方式与反面证据\n\n- **不显著不等于没有结构性收益**：主板断点 + 市值加权回答的是\"大中盘、可容量化的多空组合有没有溢价\"；小资金在微盘股中的收益与此不矛盾，但受成交额、退出流动性与壳价值政策变化约束（微盘流动性的极端情形见[中国量化策略图谱卡](../02-strategies/equities/china-quant-strategy-landscape-and-indust"
     },
     {
       "id": "case-basket-options-tax-leverage-2014",
@@ -7185,22 +7377,24 @@
         "kunquant",
         "feature-engineering",
         "expression-engine",
-        "simd"
+        "simd",
+        "alpha360"
       ],
       "evidence": "empirical",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。",
       "path": "kb/09-indicators-factors/alpha158-and-expression-engines.md",
-      "lines": 75,
+      "lines": 88,
       "headings": [
         "1. Alpha158 与 Alpha360 的结构差异",
+        "Qlib 缺省处理器配置的实测差异",
         "2. 表达式引擎的优化原理（KunQuant 范式）",
         "典型 Alpha158 核心特征公式族",
         "3. 实战用法与参数边界",
         "4. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# Qlib Alpha158/360 与 KunQuant 表达式因子体系\n\n> **核心判断**：Alpha158 解决了“给 GBDT 喂什么无量纲标准化量价特征”的问题，而 KunQuant 解决了“表达式因子在生产与高频回测中 Pandas 计算过慢”的工程瓶颈。\n\n---\n\n## 1. Alpha158 与 Alpha360 的结构差异\n\n| 特征集 | 维度规模 | 核心构成 | 适配模型 |\n|---|---|---|---|\n| **Alpha158** | 158 维 | K 线形态（`KMID`, `KLEN`, `KUP`, `KLOW`, `KSFT`）+ 5/10/20/30/60 日滚动算子（`ROC`, `MA`, `STD`, `BETA`, `RSQR`, `RESI`, `MAX`, `MIN`, `QTLU`, `QTLD`, `RANK`, `RSV`, `IMAX`, `IMIN`, `IMXD`, `CORR`, `CORD`, `CNTP`, `CNTN`, `CNTD`, `SUMP`, `SUMN`, `SUMD`, `VMA`, `VSTD`, `WVMA`, `VSUMP`） | LightGBM / XGBoost / CatBoost 等表格模型 |\n| **Alpha360** | 360 维 | 过去 60 天每天的 `OPEN`, `HIGH`, `LOW`, `CLOSE`, `VWAP`, `VOLUME` 直接按当日收盘价/成交量归一化展平 | GRU / LSTM / Transformer 等序列模型 |\n\nAlpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以当期 `close`（如 `(close - open) / open`），成交量特征全部除以 `mean(volume, d)`，使不同股价与市值标的具备可比性。\n\n---\n\n## 2. 表达式引擎的优化原理（KunQuant 范式）\n\n传统 Pandas 逐条计算表达式会产生大量临时数组并反复触发内存分配。`KunQuant` 通过三层编译优化将 Alpha101/Alpha158 提速 **100x–170x+**：\n\n1. **公共子表达式消除（CSE）**：`avg(x, d)` 与 `stddev(x, d)` 共用 `sum(x, d)` 结果，只计算一次滚动和。\n2. **算子融合（Operator Fusion）**：把 `(a + b) / 2` 编译进同一个 C++ 循环寄存器操作，消除中间缓冲区读写。\n3. **内存布局与 SIMD 对齐**：采用 `STs`（Stock-Time-Stock blocking，如 AVX2 下 `blocking_len = 8`）或 `TS` 布局，使连续 8 只标的在同一时刻进入同一条向量指令；并支持 Batch（历史回测）与 Stream（实盘逐 Bar 增量状态更新）双模式。\n\n### 典型 Alpha158 核心特征公式族\n| 特征子族 | 代表公式 | 经济学含义 |\n|---|---|---|\n| **K 线几何** | `KMID = (close - open) / open`，`KLEN = (high - low) / open` | 日内多空实体推进与振幅 |\n| **价格位置** | `RSV_d = (close - min(low, d)) / (max(high, d) - min(low, d) + eps)` | 类似随机指标 KDJ 的区间分位 |\n| **线性回归斜率** | `BETA_d = slope(close, d) / close`，`RSQR_d = R^2(close, d)` | 趋势斜率与线性拟合优度（信噪比） |\n| **量价相关** | `CORR_d = corr(close/ref(close,1), log(volume+1), d)` | 量价协同性或背离强度 |\n\n---\n\n## 3. 实战用法与参数边界\n\n- **树模型特征裁剪**：Alpha158 中 `5/10/20/30/60` 五个窗口存在高度共线性，直接全量喂给线性模型会发散；树模型虽能容忍共线性，但实盘迁移时建议做特征重要性聚类与单调性筛选。\n- **低频迁移加密/期货**：在 1h/4h 加密 K 线上使用 Alpha158 时，原 `5/10/20/30/60` 天窗口需按持仓周期重新映射（如 `6/12/24/72/168` 小时），且必须处理无涨跌停但存在极端插针导致的 `HIGH/LOW` 比率畸变。\n- **Batch 与 Stream 一致性验证**：使用 KunQuant 等流式引擎上线前，需对同一段历史窗口分别运行 Batch 与逐 Bar Stream 模式，验证末端特征值误差 `< 1e-5`。源码层面的三个约束：`cpp/Kun/Rank.hpp::RankStocks` 跳过 NaN 后 `std::sort` + `equal_range` 取平均秩，与 pandas `rank(method='average')` 一致，但 extern 模板只实例化 `Float`，**仅支持 `float32`**；`cpp/Kun/Ops/Quantile.hpp::SkipListStateImpl::step` 用跳表维护 `TsRank` 窗口有序集，淘汰 / 插入均判 `isnan`，带 `Serializer` 可序列化供 Stream 续算；`cpp/Kun/StreamBuffer.hpp` 按 SIMD lane 组组织环形缓冲并 `assert(stock_count % 4 == 0)`，Stream 模式需用 `roundUp(stock_count, simd_len)` 把标的数补齐到 SIMD 长度，否则直接断言失败"
+      "body_excerpt": "# Qlib Alpha158/360 与 KunQuant 表达式因子体系\n\n> **核心判断**：Alpha158 解决了“给 GBDT 喂什么无量纲标准化量价特征”的问题，而 KunQuant 解决了“表达式因子在生产与高频回测中 Pandas 计算过慢”的工程瓶颈。\n\n---\n\n## 1. Alpha158 与 Alpha360 的结构差异\n\n| 特征集 | 维度规模 | 核心构成 | 适配模型 |\n|---|---|---|---|\n| **Alpha158** | 158 维 | K 线形态（`KMID`, `KLEN`, `KUP`, `KLOW`, `KSFT`）+ 5/10/20/30/60 日滚动算子（`ROC`, `MA`, `STD`, `BETA`, `RSQR`, `RESI`, `MAX`, `MIN`, `QTLU`, `QTLD`, `RANK`, `RSV`, `IMAX`, `IMIN`, `IMXD`, `CORR`, `CORD`, `CNTP`, `CNTN`, `CNTD`, `SUMP`, `SUMN`, `SUMD`, `VMA`, `VSTD`, `WVMA`, `VSUMP`） | LightGBM / XGBoost / CatBoost 等表格模型 |\n| **Alpha360** | 360 维 | 过去 60 天每天的 `OPEN`, `HIGH`, `LOW`, `CLOSE`, `VWAP`, `VOLUME` 直接按当日收盘价/成交量归一化展平 | GRU / LSTM / Transformer 等序列模型 |\n\nAlpha158 的关键设计在于**彻底去量纲**：价格类特征全部除以当期 `close`（如 `(close - open) / open`），成交量特征全部除以 `mean(volume, d)`，使不同股价与市值标的具备可比性。\n\n### Qlib 缺省处理器配置的实测差异\n\n| 配置项 | Alpha360 | Alpha158 |\n| :--- | :--- | :--- |\n| 推理处理器（infer） | `ProcessInf → ZScoreNorm → Fillna(0)` | 空列表，推理阶段不做处理 |\n| 学习处理器（learn） | `DropnaLabel` + `CSZScoreNorm(label)`，标签做逐期截面 Z-score | 同左 |\n| 标签 | `Ref($close,-2)/Ref($close,-1)-1`，即 T+1 收盘到 T+2 收盘 | 同左 |\n| 处理类型 | `PTYPE_A`（追加型，处理结果作为新增列写回） | 同左 |\n\nAlpha158 的 158 维特征在表达式层面已经去量纲，所以推理端什么都不做、直接交给能处理 NaN 的树模型；Alpha360 的 360 维归一化价格序列要经三步处理器才能喂给序列模型。两套配置的共同点是标签：信号在 T 日收盘后计算、T+1 收盘成交、T+2 收盘评估，回测若在 T 日收盘就成交会同时引入前视与可交易性高估。每一步的\"中性值\"定义与顺序陷阱见[因子预处理、再标准化与中性化流水线卡](factor-preprocessing-neutralization-and-composite-pipeline.md)。\n\n---\n\n## 2. 表达式引擎的优化原理（KunQuant 范式）\n\n传统 Pandas 逐条计算表达式会产生大量临时数组并反复触发内存分配。`KunQuant` 通过三层编译优化将 Alpha101/Alpha158 提速 **100x–170x+**：\n\n1. **公共子表达式消除（CSE）**：`avg(x, d)` 与 `stddev(x, d)` 共用 `sum(x, d)` 结果，只计算一次滚动和。\n2. **算子融合（Operator Fusion）**：把 `(a + b) / 2` 编译进同一个 C++ 循环寄存器操作，消除中间缓冲区读写。\n3. **内存布局与 SIMD 对齐**：采用 `STs`（Stock-Time-Stock blocking，如 AVX2 下 `blocking_len = 8`）或 `TS` 布局，使连续 8 只标的在同一时刻进入同一条向量指令；并支持 Batch（历史回测）与 Stream（实盘逐 Bar 增量状态更新）双模式。\n\n### 典型 Alpha158 核心特征公式族\n| 特征子族 | 代表公式 | 经济学含义 |\n|---|---|---|\n| **K 线几何** | `KMID = (close - open) / open`，`KLEN = (high - low) / open` | 日内多空实体推进与振幅 |\n| **价格位置** | `RSV_d = (close - min(low, d)) / (max(high, d) - min(low, d) + eps)` | 类似随机指标 KDJ 的区间分位 |\n| **线性回归斜率** | `BETA_d = slope(close, d) / close`，`RSQR_d = R^2(close, d)` | 趋势斜率与线性拟合优度（信噪比） |\n| **量价相关** | `CORR_d = corr(close/ref(close,1), log(volume+1), d)` | 量价协同性或背离强度 |\n\n---\n\n## 3. 实战用法与参数边界\n\n- **树模型特征裁剪**：Alpha158 中 `5/10/20/30/60` 五个窗口存在高度共线性，直接全量喂给线性模型会发散；树模型虽能容忍共线性，但实盘迁移时建议做特征重要性聚类与单调性筛选。\n- **低频迁移加密/期货**：在 1h/4h 加密 K 线上使用 Alpha158 时，原 `5/10/20/30/60` 天窗口需"
     },
     {
       "id": "ind-atr-and-volatility-estimators",
@@ -7254,10 +7448,10 @@
         "factor-covariance"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "以市场、行业哑变量与风格因子（市值、价值、动量、波动率等）分解截面收益，用于剥离 Alpha 中的隐性风格暴露并构建因子协方差矩阵。",
       "path": "kb/09-indicators-factors/barra-style-factors.md",
-      "lines": 76,
+      "lines": 78,
       "headings": [
         "1. 核心分解方程与风格因子定义",
         "2. 行业约束与识别共线性处理",
@@ -7266,7 +7460,7 @@
         "4. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# Barra/Toraniko 多因子风险模型：风格因子与中性化\n\n> **核心判断**：多因子风险模型不是用来直接预测涨跌的 Alpha，而是用来测量并剥离组合中“你以为是选股能力、实则是押注小盘或高波风格”的伪 Alpha。\n\n---\n\n## 1. 核心分解方程与风格因子定义\n\n截面加权最小二乘（WLS，通常以 $\\sqrt{\\text{市值}}$ 为权重以抑制微盘股噪声）在每个截面期 $t$ 将资产超额收益分解为：\n\n$$r_{i,t} = f_{m,t} + \\sum_{k} X_{i,k,t}^{\\text{ind}} f_{k,t}^{\\text{ind}} + \\sum_{s} X_{i,s,t}^{\\text{style}} f_{s,t}^{\\text{style}} + u_{i,t}$$\n\n其中 $f_{m,t}$ 为市场因子，$X^{\\text{ind}}$ 为行业哑变量（GICS Level 1 等），$u_{i,t}$ 为**特质收益（Specific Return）**。以开源实现 `toraniko` 为例，典型标准化风格因子包括：\n\n- **市值（Size）**：$\\ln(\\text{MarketCap})$ 经截面去极值（Winsorize）与标准化；\n- **价值（Value）**：账面市值比（B/P）、市销率倒数（S/P）、现金流价格比（CF/P）等合成；\n- **动量（Momentum）**：过去 252 日剔除最近 21 日（$12-1$ 月）的累计收益或残差动量；\n- **扩展风格（Barra USE4/CNE5）**：Beta、残差波动率（Residual Volatility）、流动性（Liquidity）、非线性市值（Mid-Cap）、盈利质量等。\n\n---\n\n## 2. 行业约束与识别共线性处理\n\n若同时包含截距项（市场因子 $f_m$）和全部 $K$ 个行业哑变量，回归矩阵会严格奇异（所有行业哑变量之和恒等于 1）。标准解法是在 WLS 中施加**市值加权行业因子收益之和为零**的线性约束：\n\n$$\\sum_{k=1}^{K} w_k^{\\text{cap}} f_{k,t}^{\\text{ind}} = 0$$\n\n由此 $f_{m,t}$ 严格代表市值加权市场组合收益，而各 $f_{k,t}^{\\text{ind}}$ 代表相对大盘的纯粹行业超额。\n\n### 风格因子标准化流水线\n原始风格暴露在进入 WLS 回归前必须经历四步标准化，防止单只微盘股或极端财报值扭曲回归斜率：\n1. **去极值（Winsorize）**：按截面 MAD（中位数绝对偏差）或 `1% / 99%` 分位数截断极端值；\n2. **市值加权零均值**：减去截面市值加权均值（使大盘基准组合在该风格上的净暴露严格为 0）；\n3. **等权单位标准差**：除以截面等权标准差，使不同风格暴露具备可比量纲（Z-Score）；\n4. **缺失值填充**：用同行业中位数或 `0`（中性暴露）填充，避免直接丢弃样本。\n\n---\n\n## 3. 实战用法与参数边界\n\n1. **Alpha 提纯（正交化）**：将原始 Alpha 向量对行业与风格暴露矩阵 $X$ 做截面回归取残差，确保新因子不是“变相买小盘股或高 Beta 股”。\n2. **因子协方差与特质风险估计**：使用指数加权（EWMA）计算因子收益协方差矩阵 $F$（半衰期通常为 60–90 交易日）与特质方差对角阵 $\\Delta$，通过 $V = X F X^\\top + \\Delta$ 构建高维低噪资产协方差矩阵用于组合优化。\n3. **跨市场适配边界**：在加密市场中不存在财报估值与 GICS 行业，可将“行业”替换为 Layer1 / DeFi / Meme 等赛道哑变量，风格保留市值（Size）、动量（Momentum）、波动率（Vol）与流动性（Volume/OI）。\n\n---\n\n## 4. 失效方式与反面证据\n\n- **风格拥挤与动量崩溃（Momentum Crash）**：在市场剧烈反转（如 2009 年 3 月或加密急跌后暴力反弹）时，动量风格因子可在数日内暴跌 5+ 个标准差，若组合未约束风格暴露上限，风控模型的事后协方差往往来不及反应。\n- **过度中性化吞噬真实 Alpha**：若把所有与历史动量/波动率略微相关的维度全部回归掉，可能把真正的结构性超额一并抹除；需在“暴露约束阈值（如 $|\\text{exposure}| \\le 0.2\\sigma$）”与“完全清零”之间权衡。\n\n---\n\n## 关联卡片\n\n- [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [残差动量](../02-strategies/equities/residual-momentum.md)\n- [加密截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)"
+      "body_excerpt": "# Barra/Toraniko 多因子风险模型：风格因子与中性化\n\n> **核心判断**：多因子风险模型不是用来直接预测涨跌的 Alpha，而是用来测量并剥离组合中“你以为是选股能力、实则是押注小盘或高波风格”的伪 Alpha。\n\n---\n\n## 1. 核心分解方程与风格因子定义\n\n截面加权最小二乘（WLS，通常以 $\\sqrt{\\text{市值}}$ 为权重以抑制微盘股噪声）在每个截面期 $t$ 将资产超额收益分解为：\n\n$$r_{i,t} = f_{m,t} + \\sum_{k} X_{i,k,t}^{\\text{ind}} f_{k,t}^{\\text{ind}} + \\sum_{s} X_{i,s,t}^{\\text{style}} f_{s,t}^{\\text{style}} + u_{i,t}$$\n\n其中 $f_{m,t}$ 为市场因子，$X^{\\text{ind}}$ 为行业哑变量（GICS Level 1 等），$u_{i,t}$ 为**特质收益（Specific Return）**。以开源实现 `toraniko` 为例，典型标准化风格因子包括：\n\n- **市值（Size）**：$\\ln(\\text{MarketCap})$ 经截面去极值（Winsorize）与标准化；\n- **价值（Value）**：账面市值比（B/P）、市销率倒数（S/P）、现金流价格比（CF/P）等合成；\n- **动量（Momentum）**：过去 252 日剔除最近 21 日（$12-1$ 月）的累计收益或残差动量；\n- **扩展风格（Barra USE4/CNE5）**：Beta、残差波动率（Residual Volatility）、流动性（Liquidity）、非线性市值（Mid-Cap）、盈利质量等。\n\n---\n\n## 2. 行业约束与识别共线性处理\n\n若同时包含截距项（市场因子 $f_m$）和全部 $K$ 个行业哑变量，回归矩阵会严格奇异（所有行业哑变量之和恒等于 1）。标准解法是在 WLS 中施加**市值加权行业因子收益之和为零**的线性约束：\n\n$$\\sum_{k=1}^{K} w_k^{\\text{cap}} f_{k,t}^{\\text{ind}} = 0$$\n\n由此 $f_{m,t}$ 严格代表市值加权市场组合收益，而各 $f_{k,t}^{\\text{ind}}$ 代表相对大盘的纯粹行业超额。\n\n### 风格因子标准化流水线\n原始风格暴露在进入 WLS 回归前必须经历四步标准化，防止单只微盘股或极端财报值扭曲回归斜率：\n1. **去极值（Winsorize）**：按截面 MAD（中位数绝对偏差）或 `1% / 99%` 分位数截断极端值；\n2. **市值加权零均值**：减去截面市值加权均值（使大盘基准组合在该风格上的净暴露严格为 0）；\n3. **等权单位标准差**：除以截面等权标准差，使不同风格暴露具备可比量纲（Z-Score）；\n4. **缺失值填充**：用同行业中位数或 `0`（中性暴露）填充，避免直接丢弃样本。`0` 只有在**标准化之后**才是中性暴露——Qlib 的 `Fillna(0)` 排在 `ZScoreNorm` 之后，所以 0 等价于截面均值；对未标准化的原始因子值应使用行业中位数，而 `ProcessInf` 把 ±inf 换成截面均值并不中性（均值受偏态与极值影响）。顺序与实现对照见[因子预处理、再标准化与中性化流水线卡](factor-preprocessing-neutralization-and-composite-pipeline.md)。\n\n---\n\n## 3. 实战用法与参数边界\n\n1. **Alpha 提纯（正交化）**：将原始 Alpha 向量对行业与风格暴露矩阵 $X$ 做截面回归取残差，确保新因子不是“变相买小盘股或高 Beta 股”。\n2. **因子协方差与特质风险估计**：使用指数加权（EWMA）计算因子收益协方差矩阵 $F$（半衰期通常为 60–90 交易日）与特质方差对角阵 $\\Delta$，通过 $V = X F X^\\top + \\Delta$ 构建高维低噪资产协方差矩阵用于组合优化。\n3. **跨市场适配边界**：在加密市场中不存在财报估值与 GICS 行业，可将“行业”替换为 Layer1 / DeFi / Meme 等赛道哑变量，风格保留市值（Size）、动量（Momentum）、波动率（Vol）与流动性（Volume/OI）。\n\n---\n\n## 4. 失效方式与反面证据\n\n- **风格拥挤与动量崩溃（Momentum Crash）**：在市场剧烈反转（如 2009 年 3 月或加密急跌后暴力反弹）时，动量风格因子可在数日内暴跌 5+ 个标准差，若组合未约束风格暴露上限，风控模型的事后协方差往往来不及反应。\n- **过度中性化吞噬真实 Alpha**：若把所有与历史动量/波动率略微相关的维度全部回归掉，可能把真正的结构性超额一并抹除；需在“暴露约束阈值（如 $|\\text{exposure}| \\le 0.2\\sigma$）”与“完全清零”之间权衡。\n\n---\n\n## 关联卡片\n\n- [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [残差动量](../02-strategies/equities/residual-momentum.md)\n- [加密截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)\n- [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](factor-preprocessing-neutraliz"
     },
     {
       "id": "ind-bollinger-and-keltner-squeeze",
@@ -7404,6 +7598,43 @@
         "关联卡片"
       ],
       "body_excerpt": "# John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA\n\n> **核心判断**：传统 SMA/EMA 在“平滑度”与“滞后性”上的权衡效率远低于数字信号处理（DSP）滤波器；Ehlers 系列的真正量化价值在于**替换高滞后低通平滑器与剥离趋势/周期分量**，而非幻想用希尔伯特变换精准预测固定周期顶底。\n\n---\n\n## 1. 核心滤波器家族与数学定义\n\n金融 K 线采样间隔固定为 1 Bar，奈奎斯特（Nyquist）截止周期为 2 Bars；Ehlers 将经典 IIR（无限脉冲响应）滤波器离散化，用极少递归阶数大幅压低高频噪声：\n\n| 滤波器 | 核心结构 | 物理作用 | 典型参数 |\n|---|---|---|---|\n| **SuperSmoother（二阶巴特沃斯低通）** | $S_t = c_1 \\frac{P_t + P_{t-1}}{2} + c_2 S_{t-1} + c_3 S_{t-2}$ | 在同等滞后下，高频衰减远陡峭于 EMA/SMA，且消除采样混叠噪声 | 截止周期 $N \\in [8, 20]$ |\n| **Roofing Filter（屋顶滤波器）** | 先过二阶高通滤波器（去长周期趋势漂移），再过 SuperSmoother（去短周期毛刺） | 形成带通窗口 $[N_{\\text{low}}, N_{\\text{high}}]$，为震荡指标（RSI/Stoch）提供去趋势平稳输入 | 低截 `10`、高截 `48` |\n| **MAMA / FAMA** | 经希尔伯特变换估算瞬时相位变化率 $\\Delta\\phi_t$，动态调整 $\\alpha_t = \\text{clip}(\\text{FastLimit} / \\Delta\\phi_t, \\text{SlowLimit}, \\text{FastLimit})$ | 趋势加速时快跟、震荡盘整时急刹车，形成极简双线自适应交叉 | `Fast=0.5`, `Slow=0.05` |\n| **Decycler / Instantaneous Trendline** | 价格减去高通分量：$D_t = P_t - \\text{HP}_t$ | 保留低频趋势主干，相位滞后远低于同周期传统均线 | 截止周期 `40–125` |\n\n### SuperSmoother 严格因果实现（零未来函数）\n\n```python\nimport math\nimport numpy as np\n\ndef ehlers_supersmoother(price: np.ndarray, period: int = 10) -> np.ndarray:\n    \"\"\"二阶巴特沃斯 SuperSmoother 低通滤波器（严格因果递归）。\"\"\"\n    a1 = math.exp(-math.sqrt(2.0) * math.pi / period)\n    b1 = 2.0 * a1 * math.cos(math.sqrt(2.0) * math.pi / period)\n    c2 = b1\n    c3 = -(a1 * a1)\n    c1 = 1.0 - c2 - c3\n    out = np.copy(price).astype(float)\n    for t in range(2, len(price)):\n        out[t] = c1 * 0.5 * (price[t] + price[t - 1]) + c2 * out[t - 1] + c3 * out[t - 2]\n    return out\n```\n\n---\n\n## 2. 实战用法与正确定位\n\n1. **作为基础特征预处理层（最稳健用法）**：在构建动量、均值回归或跨资产趋势核时，用 `SuperSmoother(10–20)` 替代普通 EMA 对价格或收益率平滑，可在同等信号频率下降低噪声误触发。\n2. **Roofing Filter 改造震荡器**：先对价格施加 Roofing Filter 剥离单边漂移，再输入随机指标或 RSI，能显著缓解强单边趋势中传统震荡器长期钝化贴边的问题。\n3. **趋势与周期体制（Regime）分离**：利用高通/带通能量占比区分当前处于“强趋势漂移”还是“窄幅周期震荡”，作为子策略仓位开关而非单点择时箭头。\n4. **严格因果边界**：所有实盘可用的 DSP 滤波器**必须为单侧因果 IIR/FIR**（仅依赖 $t, t-1, \\dots$）；绝不可使用 `scipy.signal.filtfilt`（双向零相位滤波）回测，否则等价于全段未来函数。\n\n---\n\n## 3. 失效方式与反面证据\n\n1. **金融市场不存在稳定的主导正弦周期**：通信工程假设信号围绕稳定载波频率振荡，而金融价格更接近带跳跃的非平稳扩散过程；实证中依赖希尔伯特变换（Hilbert Transform）或自相关周期图（Autocorrelation Periodogram）实时估测“当前主导周期”往往高度不稳定，导致 MAMA/FAMA 在急转 V 型反转中出现滞后甩尾。\n2. **极点振铃效应（Ringing / Overshoot）**：高阶或低阻尼 IIR 滤波器遇到突发财报跳空、插针瀑布等阶跃/脉冲冲击时，会产生持续多根 K 线的伪振荡“余波”，在急跌后制造虚假抄底信号。\n3. **递归预热期漂移**：二阶高通与 SuperSmoother 属于强递归 IIR 滤波器，若实盘流式拉取的预热长度不足（尤其 `HighPass(48+)`），初值误差衰减缓慢，需保证至少 `5 × 最大截止周期` 的稳定预热窗口。\n4. **参数过拟合幻觉**：在单品种上精细扫描带通区间 $[N_{\\text{low}}, N_{\\text{high}}]$ 极易拟合历史特定波段长"
+    },
+    {
+      "id": "ind-factor-preprocessing-neutralization-and-composite-pipeline",
+      "title": "因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱",
+      "domain": "09-indicators-factors",
+      "subdomain": "alpha-factors",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "factor-preprocessing",
+        "winsorize",
+        "robust-zscore",
+        "neutralization",
+        "ic",
+        "icir",
+        "qlib",
+        "alphalens",
+        "factor-pipeline",
+        "cross-sectional"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-11",
+      "summary": "因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。",
+      "path": "kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md",
+      "lines": 107,
+      "headings": [
+        "1. 流水线七步与参考实现",
+        "2. 顺序陷阱：三个\"看起来等价\"的做法",
+        "3. 两套 Qlib 缺省配置的实测差异",
+        "4. IC / ICIR 的定义与统计口径",
+        "5. 合成与体检的最小检查清单",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱\n\n> **核心判断**：从原始因子到组合权重要经过一条顺序固定的流水线——无穷与缺失处理 → 去极值 → 标准化 → （再标准化）→ 中性化 → 合成——每一步对\"什么是中性值\"的定义都不同。顺序错了（在标准化前填 0、把正负无穷换成截面均值当\"中性\"、用全样本统计量做标准化）会悄悄注入规模与行业暴露；IC 与 ICIR 只是这条流水线的体检指标，**不是优化目标**。\n\n---\n\n## 1. 流水线七步与参考实现\n\n| 步骤 | 操作 | 参考实现 | 这一步的\"中性值\" | 常见错误 |\n| :--- | :--- | :--- | :--- | :--- |\n| ① 无穷处理 | 把 ±inf 替换为可计算的值 | Qlib `ProcessInf`：±inf 替换为逐期列均值（源码自注该行为很奇怪） | 没有中性值：均值受偏态与极值影响 | 把替换后的均值当成\"无信息\" |\n| ② 去极值 | 按中位数与 MAD 截断 | `RobustZScoreNorm`：中位数、`MAD × 1.4826`（加极小量防除零）、截断 ±3，参数在 `fit_start_time` / `fit_end_time` 训练窗上拟合 | 截断点 ±3 | 用全样本拟合截断点（前视） |\n| ③ 标准化 | 整体 Z-score 或逐期截面 Z-score | `ZScoreNorm`（训练窗内全部标的与日期的整体统计量）与 `CSZScoreNorm`（按日期分组做截面，`method` 可取 `zscore` 或 `robust`） | 0 = 截面均值 | 把整体标准化当成截面中性 |\n| ④ 再标准化 | 截断后再做一次标准化 | `robust_zscore(x, zscore=True)`：先减中位数、按 MAD 截断 ±3，再对截断结果标准化 | 0 = 截断后分布的均值 | 截断后直接使用，两端堆积在 ±3 |\n| ⑤ 缺失填充 | 填充剩余 NaN | Qlib `Fillna(0)`，且排在 `ZScoreNorm` 之后 | 0 仅在标准化后才是中性 | 对原始值填 0 |\n| ⑥ 中性化 | 回归掉行业与风格暴露，或组内去均值 | Barra 式 WLS 残差；AlphaLens `group_adjust` 组内去均值 | 组内均值 | 先中性化后去极值，残差被极值主导 |\n| ⑦ 合成与体检 | 多因子加权，计算 IC / ICIR / 换手 | `SigAnaRecord`；AlphaLens `factor_information_coefficient` | — | 用 IC 高低挑变体而不做多重检验校正 |\n\n---\n\n## 2. 顺序陷阱：三个\"看起来等价\"的做法\n\n1. **填充 0 的位置**：`Fillna(0)` 只有在标准化之后才表示\"中性\"。Qlib 的 Alpha360 推理处理器顺序是 `ProcessInf → ZScoreNorm → Fillna`，所以 0 是均值；若对原始因子值填 0（例如把缺失的账面市值比填成 0），等于给这些股票一个\"极端便宜\"或\"毫无价值\"的信号。原始值的缺失应使用行业中位数，或保留 NaN 并在组合层剔除。\n2. **无穷不是中性**：`ProcessInf` 把 ±inf 换成逐期列均值。对于比率型因子（分母接近 0 时爆到无穷），这个替换把\"数据质量问题\"变成了\"平均水平的因子值\"，而且均值本身被同一截面的偏态决定。更稳妥的做法是把 ±inf 视为缺失，走上一条的缺失处理。\n3. **先截断再中性化**：去极值必须在中性化回归之前，否则单只极端股票主导回归斜率，残差在其他股票上系统性偏移。Barra 式四步流水线（去极值 → 市值加权零均值 → 单位标准差 → 缺失填充）与本卡顺序一致，细节见[Barra/Toraniko 多因子风险模型卡](barra-style-factors.md)。\n\n---\n\n## 3. 两套 Qlib 缺省配置的实测差异\n\n| 配置项 | Alpha360 | Alpha158 |\n| :--- | :--- | :--- |\n| 特征构成 | 60 日原始量价按当日收盘 / 成交量归一后展平 | 158 维 K 线形态与滚动算子，表达式层面已去量纲 |\n| 推理处理器（infer） | `ProcessInf → ZScoreNorm → Fillna(0)` | 空列表（树模型直接处理 NaN） |\n| 学习处理器（learn） | `DropnaLabel` + `CSZScoreNorm(label)` | 同左 |\n| 标签 | `Ref($close,-2)/Ref($close,-1)-1` | 同左 |\n| 处理类型 | `PTYPE_A`（追加型：处理结果作为新增列写回，原始列保留） | 同左 |\n\n两个直接后果：\n\n- **标签是相对收益**：`CSZScoreNorm(label)` 对标签做逐期截面 Z-score，模型学到的是横截面上的相对排序；用 Rank IC 评价与它一致，用它预测绝对收益则不一致。\n- **标签是 T+1 收盘到 T+2 收盘**：信号在 T 日收盘后计算、T+1 收盘成交、T+2 收盘评估；回测若在 T 日收盘就成交，既引入前视也高估可交易性（见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)）。\n\n---\n\n## 4. IC / ICIR 的定义与统计口径\n\n逐期信息系数与其稳定性：\n\n$$\\text{IC}_t = \\rho_S\\left(\\mathbf{f}_t,\\ \\mathbf{r}_{t \\to t+k}\\right"
     },
     {
       "id": "ind-formulaic-alpha-mining-gp-rl-pitfalls",
@@ -7883,10 +8114,10 @@
         "cross-market"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。",
       "path": "kb/09-indicators-factors/worldquant-101-alphas.md",
-      "lines": 132,
+      "lines": 133,
       "headings": [
         "1. 算子体系与核心结构族",
         "2. 工程落地与两阶段计算范式",

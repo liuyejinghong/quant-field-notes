@@ -11,7 +11,8 @@ sources:
   - "Robert Carver (2015), Systematic Trading (Buffering & Speed Limit)"
   - "pst-group/pysystemtrade (GPL-3.0)"
   - "Markowitz & van Dijk (2003), Single-Period Mean-Variance Analysis in a Changing World"
-updated: 2026-12-10
+  - "A 股法定费率口径（印花税 2023-08-28 起减半至 0.05% 卖出单边、过户费 0.001% 双边），见 bt-ashare-backtest-fill-realism-and-frictions"
+updated: 2026-12-11
 summary: "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。"
 ---
 
@@ -53,6 +54,12 @@ $$\text{Cost}_{\text{SR}} = \text{Turnover}_{\text{annual}} \times \text{OneWayC
 - 任意子策略或规则变体的年化成本夏普损耗 **不得超过组合预期毛夏普的 1/3**（实践中通常设硬上限 **$\text{Cost}_{\text{SR}} \le 0.13$**，或更严格地 $\le 0.05$）。
 - **为什么不是在回测后硬减手续费再挑参数？** 在优化器里直接用“净夏普”挑参数极易过拟合到偶然少交易几笔的样本噪声；先用 Speed Limit 把高换手快信号直接剔除或降频（如平滑 Forecast），在逻辑上更稳健。
 
+**绝对预算口径（恒等式，heuristic）**：先定年成本预算 $B_{\text{annual}}$（占净值的比例），再除以单次单边成本 $\text{OneWayCost}$（占交易名义的比例），直接得到年换手上限：
+
+$$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWayCost}}$$
+
+它只依赖算术，不确定的只有预算 $B_{\text{annual}}$ 的取值，所以标 heuristic。举例（算术，非实证）：预算 $B_{\text{annual}} = 2\%$ 时，若单边成本只有 A 股法定下限约 2.6 个基点（卖出印花税 0.05% 加过户费 0.001%，买入仅过户费 0.001%，买卖平均），年换手上限约 77 倍；加入佣金与滑点后单边成本到 10 / 20 / 50 个基点，上限降到 20 / 10 / 4 倍。法定费率与生效日期见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)。
+
 ---
 
 ## 3. 工程取舍与适用场景
@@ -79,3 +86,4 @@ $$\text{Cost}_{\text{SR}} = \text{Turnover}_{\text{annual}} \times \text{OneWayC
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](mvo-shrinkage-and-black-litterman.md)
 - [仓位管理](kelly-criterion.md)
+- [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)

@@ -12,7 +12,7 @@ sources:
   - "STHSF/alpha101 (MIT, ★190, 2019-06 停更) — 两阶段截面与时序 Alpha101 工程拆解（src/factor_util.py 算子审计）"
   - "yli188/WorldQuant_alpha101_code (★887, 2019-03 停更) — 最高星 Python 复现，仅作反面教材读码（101Alpha_code_1.py 算子审计）"
   - "Menooker/KunQuant (Apache-2.0) — 向量化 SIMD/GPU 表达式计算引擎"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。"
 ---
 
@@ -94,7 +94,7 @@ def decay_linear_na(df, d):   # 线性衰减，前 d-1 期保持 NaN，绝不 bf
 
 - **多因子去相关**：论文统计 101 个因子的平均两两相关性低于 `0.16`，单因子 Sharpe 普遍不高，必须通过等权、IC 加权或正交化合成为综合 Alpha。
 - **换手惩罚与缓冲带**：直接按每日全截面排序调仓换手过高，实盘常加入目标权重缓冲带（如仅当新旧目标仓位偏离超过 `15%` 时调仓）或对因子做指数平滑（`decay_linear`）。
-- **A 股分板涨跌停**：回测的 `limit_threshold` 不能统一取 `0.095` 一类的单一值——对 ±20% 板块的标的会在未触板时误判为不可成交；应按标的所属板块取阈值，并把连板期间 `ts_argmax` / `delta` 类公式的输出标记为不可交易，而不是从样本中直接删除。
+- **A 股分板涨跌停**：回测的 `limit_threshold` 不能统一取 `0.095` 一类的单一值——对 ±20% 板块的标的会在未触板时误判为不可成交；应按标的所属板块取阈值，并把连板期间 `ts_argmax` / `delta` 类公式的输出标记为不可交易，而不是从样本中直接删除。分板阈值（含北交所 ±30%）、集合竞价不可撤、T+1 与法定费率的完整撮合清单见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)。
 
 ### 跨市场边界：A 股与 24/7 加密
 
@@ -130,3 +130,4 @@ def decay_linear_na(df, d):   # 线性衰减，前 d-1 期保持 NaN，绝不 bf
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [GitHub 量化开源生态全景](../06-research-systems/open-source-quant-projects-landscape.md)
+- [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
