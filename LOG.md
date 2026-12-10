@@ -2,6 +2,8 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-10** `[expand]`：系统补齐事件驱动交易 5 大板块并完成 `zadescoxp/order-flow-mcp` 源码拆解沉淀——新增 `strat-corporate-events-ma-rebalance-spinoff`（并购负偏态/消失的指数效应/分拆强制抛售）、`strat-regulatory-filings-insider-and-buybacks`（SEC Form 4 集群买入/13D/8-K/回购甄别）、`strat-macro-calendar-fomc-cpi-opex`（Pre-FOMC 衰减/CPI-NFP 波动率塌缩/OpEx 钉扎）、`strat-crypto-token-unlocks-delistings-governance`（Keyrock 16,000+ 解锁实证/永续下架/费用开关）、`bt-event-study-methodology-and-pitfalls`（CAR/BHAR/日历时间组合/聚簇检验），同步在 `ind-volume-profile-and-footprint-microstructure` 与 `sys-open-source-quant-projects-landscape` 沉淀 Spot vs Perp CVD、`Price × OI` 四象限、清算热力图固定杠杆误区及 `edgartools` / `FinBERT` / `order-flow-mcp` 生态定位，全库达 **197 张**。
+
 - **2026-12-10** `[expand]`：补齐高频微结构 4 大实战空白并全面升级 GitHub 量化开源全景卡——新增 `exec-markout-and-adverse-selection-audit`（Markout 曲线与逆向选择实证审计）、`strat-cross-venue-lead-lag-arbitrage`（跨市场 Lead-Lag 套利与做市防御）、`ind-multilevel-ofi-hawkes-and-queue-reactive`（多档 OFI / Stoikov 微价格 / Hawkes 自激过程 / Queue-Reactive）、`sys-deep-lob-and-transformer-microstructure`（DeepLOB / TLOB 架构与实盘落地边界），重写升级 `sys-open-source-quant-projects-landscape` 为覆盖数据/因子/三类回测/组合风控/执行/微结构与避坑区的 GitHub 开源量化生态全景指南，全库达 **192 张**。
 
 - **2026-12-10** `[expand]`：新增 `06-research-systems` 专题卡 `sys-one-person-hedge-fund`（一人对冲基金的商业经济学、能力边界、小资金容量甜蜜区与四类载体成本门槛），全库达 **188 张**；同步完成全库 CommonMark 中日韩加粗贴边与 KaTeX 货币符号门禁治理。

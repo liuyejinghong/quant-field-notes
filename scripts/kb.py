@@ -136,7 +136,11 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["nautilus", "hftbacktest", "pysystemtrade", "ml4t", "hummingbot", "freqtrade"],
     ["markout", "adverse-selection", "toxic-flow", "逆向选择", "毒流", "成交后漂移", "asof"],
     ["mlofi", "hawkes", "queue-reactive", "deeplob", "tlob", "多档", "自激过程", "分支比", "队列反应"],
-    ["github", "open-source", "开源", "vectorbt", "quantlib", "riskfolio", "skfolio", "ccxt", "lean", "vnpy", "openbb", "akshare", "abides"],
+    ["github", "open-source", "开源", "vectorbt", "quantlib", "riskfolio", "skfolio", "ccxt", "lean", "vnpy", "openbb", "akshare", "abides", "edgartools", "order-flow-mcp"],
+    ["event-driven", "事件驱动", "merger", "并购", "spin-off", "分拆", "index-rebalancing", "指数调仓", "form-4", "内部人", "buyback", "回购", "13d", "8-k"],
+    ["fomc", "cpi", "nfp", "opex", "iv-crush", "钉扎", "波动率塌缩", "宏观日历", "gamma墙"],
+    ["token-unlock", "cliff-unlock", "代币解锁", "断崖解锁", "delisting", "下架", "fee-switch", "费用开关", "upbit"],
+    ["event-study", "car", "bhar", "事件研究", "聚簇", "日历时间组合", "异常收益"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

@@ -10,6 +10,7 @@ evidence: practitioner
 sources:
   - "Dalton, J. F. et al. (2007), Markets in Profile / Auction Market Theory (AMT)"
   - "flowsurface-rs/flowsurface (GPL-3.0) — Native Crypto Orderflow Footprint & Volume Profile Terminal"
+  - "zadescoxp/order-flow-mcp (Apache-2.0) — Multi-Venue Spot/Perp CVD, OI Regime, Heuristic Absorption/Iceberg & Liquidation Map Code Audit"
   - "TradingView Lower-Timeframe Approximation vs Native Tick Tape Microstructure Notes"
 updated: 2026-12-10
 summary: "按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。"
@@ -56,7 +57,20 @@ Footprint 将单根 K 线内部每个价位拆分为 **主动卖（Bid 成交，
 
 ---
 
-## 3. 失效方式与反面证据
+## 3. 加密衍生品订单流组合特征与清算热力图误区
+
+在跨交易所加密永续实战（如开源多所订单流 MCP 侧车 `zadescoxp/order-flow-mcp` 的确定性规则体系）中，单一价格轴足迹图常需配合四类结构化订单流特征使用，同时必须警惕两类典型启发式陷阱：
+
+1. **现货 vs. 永续 CVD 拆分（Spot vs. Perp CVD）**：将全市场主动净买额按 USD 名义价值拆分为现货主动流与永续主动流。**现货主导上涨**往往代表真实增量买盘，持续性更强；**纯永续加杠杆推动且现货背离**极易在买力衰竭时触发快速多头踩踏。
+2. **`Price × OI` 四象限体制分类**：联合短期价格变化与持仓量（OI）变化，明确区分 `价格↑ + OI↑`（新多建仓）、`价格↑ + OI↓`（空头回补，动能较脆）、`价格↓ + OI↑`（新空加压）、`价格↓ + OI↓`（多头平仓/强平出清）；跨所比较资金费率时须将 1h/4h/8h 周期统一折算至 8h 或年化口径。
+3. **吸收（Absorption）与冰山（Iceberg）的确定性规则与误报坑**：
+   - 吸收可形式化为“固定短窗（如 10s）内单价位吃掉超阈值主动量且占该侧主量 ≥ 50%，但价格穿刺 ≤ 1 tick 且收盘守住”；冰山可形式化为“单价位累计成交 ≥ 初始可见挂单 1.5× 且出现可见量回补”。
+   - **关键陷阱**：在基于 WebSocket L2 快照/增量与独立成交推送的聚合系统里，通道到达时序错位或高频做市商频繁撤挂同一价位，极易触发虚假 `refills` 计数，把普通多做市商补单误判为单一大户冰山。
+4. **公开清算热力图（Liquidation Heatmap）的“固定杠杆假设”陷阱**：交易所从不公开真实持仓的强平价，市面上几乎所有清算热力图均基于“历史 K 线 OI 增量 + Taker 买卖占比猜多空 + **固定假设散户逐仓杠杆分布（如 10x/25x/50x/100x）**”推算而来。全仓保证金（Cross Margin）、机构套保空单与外部保证金补仓均不在模型内——**绝不可将推算热力图当成精确流动性磁铁盲目逆势抄底/摸顶**。
+
+---
+
+## 4. 失效方式与反面证据
 
 1. **价格分桶粒度（Bin Size / Tick Aggregation）高度敏感**：Bin 太细导致分布碎片化、POC 随噪声乱跳；Bin 太粗则掩盖真实 LVN 真空带，跨品种必须按 ATR 或价格百分比动态归一化 Bin 宽度。
 2. **历史静态区间的前视偏差**：图表上用“整日”或“整段波段”画出的 VAH/VAL/POC 视觉支撑极准，但盘中 10:00 并不知道当天收盘前的最终 POC；回测必须只使用**截至 $t$ 时刻的 Developing Profile 或已收盘前一日 Profile**。

@@ -9,8 +9,8 @@ tags: [open-source, github, ecosystem, qlib, lean, nautilus, hftbacktest, vector
 evidence: practitioner
 sources:
   - "GitHub open-source quantitative finance & HFT repository audits (microsoft/qlib, QuantConnect/Lean, nautechsystems/nautilus_trader, nkaz001/hftbacktest, ccxt/ccxt, freqtrade/freqtrade, hummingbot/hummingbot, vnpy/vnpy)"
-  - "Portfolio, econometrics & derivatives standards (lballabio/QuantLib, dcajasn/Riskfolio-Lib, skfolio/skfolio, bashtage/arch, ranaroussi/quantstats)"
-  - "Microstructure & LOB research repos (DaruFinance/crypto-adverse-selection, jpmorganchase/abides-jpmc-public, JJJerome/mbt_gym, zcakhaa/DeepLOB, LeonardoBerti00/TLOB)"
+  - "Portfolio, econometrics, event-driven & derivatives standards (lballabio/QuantLib, dcajasn/Riskfolio-Lib, skfolio/skfolio, bashtage/arch, ranaroussi/quantstats, dgunning/edgartools, ProsusAI/finbert)"
+  - "Microstructure, agent MCP & LOB research repos (DaruFinance/crypto-adverse-selection, zadescoxp/order-flow-mcp, jpmorganchase/abides-jpmc-public, JJJerome/mbt_gym, zcakhaa/DeepLOB, LeonardoBerti00/TLOB)"
 updated: 2026-12-10
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -30,6 +30,8 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`OpenBB-finance/OpenBB`** | Python | 开源多资产投研数据终端与统一 SDK（整合美股、宏观 FRED、SEC、加密等）。 | 适合基本面、宏观与事件研究数据聚合，不适合低延迟逐笔执行。 |
 | **`akfamily/akshare`** | Python | 国内 A 股、期货、期权、宏观与基金最全免费开源数据接口。 | 依赖公开网页接口，生产环境须自建本地 Parquet 落盘与断点校验。 |
 | **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |
+| **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |
+| **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |
 
 ---
 
@@ -88,6 +90,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`JJJerome/mbt_gym`** | 模型化强化学习做市环境 | 基于 Cartea-Jaimungal 等解析微结构模型的 OpenAI Gym，专攻做市与最优执行 RL 研究。 |
 | **`zcakhaa/DeepLOB-...`** / **`LeonardoBerti00/TLOB`** | LOB 深度学习预测 | CNN-LSTM 与时空双注意力 Transformer 两代订单簿预测开源标杆。 |
 | **`nicolezattarin/LOB-feature-analysis`** / **`optimal-exec-hawkes`** | 多档 OFI 与 Hawkes 执行 | Cont-Kukanov-Stoikov 多档 OFI 特征提取与 Hawkes 自激最优执行参考代码。 |
+| **`zadescoxp/order-flow-mcp`** | AI Agent 实时订单流 MCP 侧车 | 零 API Key 聚合 10 所加密盘口/衍生品/Spot-Perp CVD 与 `wait_for` 阻塞告警原语；定位是实盘看盘与 Agent 诊断侧车（其清算热力图为固定杠杆启发式、250ms 跨所 Lead/Lag 偏粗，不可替代 HFT 回测/执行引擎）。 |
 
 ---
 
