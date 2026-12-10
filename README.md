@@ -1,95 +1,109 @@
-# Quant Field Notes · 量化实战知识库
+# Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
-**Structured, on-demand quantitative trading knowledge base for humans and AI agents.**  
-面向人类与 AI Agent 的结构化量化交易知识库：按需检索、零上下文膨胀、双语 BM25 CLI、带证据分级与反面失效记录。
+**不卖课，不吹圣杯，先写清楚怎么会亏钱。**  
+收录 **187 篇**经过去水提纯的量化实战知识卡，覆盖数理基础、指标因子、多资产策略、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
-[在线网页版（Quartz 4 知识图谱）](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录 INDEX.md](INDEX.md) · [Agent 路由地图 llms.txt](llms.txt) · [入库规范 SCHEMA.md](SCHEMA.md) · [外挂技能 skill/SKILL.md](skill/SKILL.md) · [来源登记 sources/README.md](sources/README.md)
+> ### 🔀 两种打开方式，按需直达
+> - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
+> - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
----
-
-## 为什么建这个库 / Why This Exists
-
-1. **拒绝上下文塞爆（Progressive Disclosure）**：把几百篇资料塞进提示词不仅烧 Token，还会拉低安全与准确率。本库采用 **L1 极薄 Skill 触发 → L2 毫秒级 CLI 检索 → L3 只读 1–3 张原子卡** 的按需拿取架构。
-2. **去平台绑定（Agent-Agnostic）**：彻底剔除特定客户端的专有命令、聊天按钮与广告外壳，纯 Markdown + YAML Frontmatter + 零依赖 Python 标准库脚本，任何 Agent（Antigravity / Claude Code / Codex / Cursor）与人类（GitHub / Obsidian）开箱即用。
-3. **反自欺与证据导向（Evidence & Failure First）**：每张策略与方法论卡片都显式标注证据等级（`peer-reviewed` / `empirical` / `practitioner` / `heuristic`）以及**失效方式与反面证据**，同时收录硬核实盘尸检与证伪案例。
+[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [外挂技能定义](skill/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 
-## 9 大量化知识域 / Knowledge Domains
+## 为什么值得给你的 AI Agent 装上这座知识库？
 
-当前收录 **187 张**高密度结构化去重原子知识卡，覆盖量化交易从数理、指标、策略到执行、风控、开源架构与历史尸检的完整链路：
-
-| 域目录 | 领域 | 覆盖内容 |
-| :--- | :--- | :--- |
-| `kb/01-foundations/` | 数理基础与术语（18） | 概率、统计、时间序列、ML 防泄露、期权数学、90+ 术语表、随机微积分/OU 半衰期/协整/Hurst/卡尔曼/GARCH-HAR/EVT-Copula 与 AFML 核心框架 |
-| `kb/02-strategies/` | 策略家族百科（64） | 覆盖股票、多资产、商品、外汇、加密货币、期权波动率与市场微结构（含海龟、Dual Thrust、EWMAC、ORB、Connors RSI2、IBS、卡尔曼/Copula 配对、裂解/压榨价差、网格、期现与跨所资金费、Gamma Scalping、反向期权等） |
-| `kb/03-backtesting-validation/` | 回测验证与反过拟合（14） | 12 大回测陷阱、引擎真实度 6 大失真、6 层反过拟合审计、改前亏损病因体检、WFO/CPCV、蒙特卡洛/置换检验、PIT 复权、实盘回测偏差排查、体制断点与风险调整指标 |
-| `kb/04-execution-microstructure/` | 执行微结构与链上机制（15） | Maker-First 与逆向选择、零费率个人高频做市（Lead-Lag/GLFT/UFR）、CEX 费率与选币、LOB 队列与延迟仿真、Avellaneda-Stoikov/GLFT 做市、TWAP/VWAP/Almgren-Chriss、市场冲击、VPIN、TCA、永续 ADL、Uniswap v3 LVR/JIT、PBS MEV、PIT 链上数据与预测市场 |
-| `kb/05-risk-portfolio/` | 风控与仓位组合（11） | 凯利与仓位管理体系、分层回撤熔断与恢复代价、HRP/NCO、MVO 收缩与 Black-Litterman、Carver 信号缩放与 FDM/IDM、调仓缓冲与限速、VaR/CVaR、危机相关性崩溃、波动率拖累、保证金仓位与止损几何 |
-| `kb/06-research-systems/` | 量化系统与模型架构（18） | 研究栈 vs 执行栈、五层加密架构、10 维选型、Qlib/RD-Agent、NautilusTrader、HftBacktest、PySystemTrade、ML4T、Hummingbot vs Freqtrade、时序存储、低延迟工程基础、另类数据与数据源清单 |
-| `kb/07-postmortems-cases/` | 外部案例与实证尸检（16） | Nefedov (2026)、外汇 7 月尸检、假设证伪日志、Polymarket 135× Bug 尸检 + 12 篇经典历史灾难与学术争论（Knight Capital、LTCM、2007 量化地震、Volmageddon XIV、2010 闪崩、Amaranth、3/12-5/19、FTX、复杂度之美、2009 动量崩盘、2024 日元套息、LUNA/UST） |
-| `kb/08-agent-workflows/` | AI 量化工作流与护栏（10） | 7 步研究流水线、独立挑刺清单、平台无关交易安全护栏、渐进式知识库范式、交易前纪律门禁、数据质量 SOP、信号复盘、实盘变更控制、RAG/LLM 边界与 MLOps 治理 |
-| `kb/09-indicators-factors/` | 技术指标与量化因子库（21） | WorldQuant 101 Alphas、Alpha158/KunQuant、Barra/Toraniko 风格因子、OHLC 波动率估计量、VWAP、CVD、Volume Profile/Footprint、Squeeze、RSI/IBS、MACD/AO、ADX/ER、自适应均线、Ehlers DSP 滤波、核回归与 Lorentzian k-NN、SAR/吊灯、Heikin-Ashi/Renko、一目/唐奇安、SMC/FVG/SMT、市场广度、COT 持仓与指标计算 6 大工程坑 |
+1. **反自欺优先，强制写清失效边界**：AI 写策略最容易顺着你的提示词“编出漂亮回测”。本库每张策略、指标与风控卡片都标明证据等级（学术同行评审 / 实证复盘 / 从业者共识），并强制单列**「失效方式与反面证据」**，帮 Agent 第一时间识别重绘指标、未来函数、幸存者偏差与过拟合幻觉。
+2. **按需精准拿取，绝不塞爆上下文**：不把几十万字硬塞进系统提示词。Agent 收到量化问题时，先用极薄的技能路由触发检索，只加载最匹配的 **1–3 张卡片**（甚至只读指定章节），既省 Token 又显著降低长上下文注意力衰减。
+3. **零平台绑定，双引擎本地检索**：纯 Markdown + 零第三方依赖 Python 标准库，任何支持 Skill 或命令行的 Agent 开箱即用；如果需要更强的中文口语语义召回或原生 MCP，可一键叠加开源本地检索引擎 [`tobi/qmd`](https://github.com/tobi/qmd)。
 
 ---
 
-## 快速使用 / Quick Start
+## 30 秒接入你的 AI Agent
 
-零第三方依赖（仅需 Python 3.10+ 标准库）：
+### 1. 克隆仓库并挂接为 Agent Skill（通用推荐）
 
 ```bash
 git clone https://github.com/liuyejinghong/quant-field-notes.git
 cd quant-field-notes
 
-# 1. 查看领域总览（极薄输出）
+# 注册零依赖命令行检索工具（仅需 Python 3.10+）
+mkdir -p ~/.local/bin
+ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
+
+# 按你使用的 AI 工具挂接 Skill（任选其一或多个）
+ln -sfn "$(pwd)/skill" ~/.gemini/config/skills/quant-field-notes   # Antigravity / Gemini
+ln -sfn "$(pwd)/skill" ~/.claude/skills/quant-field-notes          # Claude Code
+ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes          # Codex / 通用 .agents 生态
+```
+
+挂接完成后，在任意项目里直接对 Agent 说：
+- *“先查一下量化知识库，看看这个指标有没有重绘或过拟合先例”*
+- *“对照知识库里的回测引擎失真和反过拟合清单，帮我审一遍这套策略代码”*
+- *“检索知识库里关于零费率做市、挂单队列和逆向选择的实战经验”*
+
+Agent 会自动调用检索工具精准定位并读取对应卡片，不需要你手动贴文档。
+
+### 2. 升级本地混合语义检索 + MCP（可选，推荐重度用户）
+
+如果你希望支持更自然的中文口语提问（BM25 + 本地向量 + 重排，零云端 API、原生支持 MCP），接入开源项目 [`tobi/qmd`](https://github.com/tobi/qmd)：
+
+```bash
+qmd collection add "$(pwd)/kb" --name quant-field-notes
+qmd embed
+qmd query "做市时一直被大单扫穿怎么降低逆向选择" -c quant-field-notes -n 5
+```
+
+`skill/SKILL.md` 已内置自动检测：本地装了 `qmd` 时优先走语义混合检索，未安装时自动平滑回退到零依赖 `quant-kb`。
+
+### 3. 命令行直接检索（零依赖）
+
+```bash
+# 查看 9 大主题总览（极薄输出）
 python3 scripts/kb.py map
 
-# 2. 中英双语按需检索（内置量化同义词 + 字段加权 BM25）
+# 中英双语检索（内置量化同义词 + 字段加权 BM25）
 python3 scripts/kb.py query "止损 跳空 滑点" --top 5
 python3 scripts/kb.py query "overfitting DSR PBO" --top 5
 python3 scripts/kb.py query "资金费率 基差" --domain 02-strategies --top 5
 
-# 3. 精准读取单卡或指定章节
+# 精准读取单张卡片或指定章节
 python3 scripts/kb.py show bt-engine-realism-pitfalls
 python3 scripts/kb.py show strat-funding-rate-basis --section "失效方式"
 
-# 4. 修改或新增卡片后重建索引并跑严格门禁
+# 新增或修改卡片后重建索引并跑全量质量门禁
 python3 scripts/kb.py build
 python3 scripts/kb.py lint --strict
 ```
 
-### 升级本地混合语义检索（可选接入 [`tobi/qmd`](https://github.com/tobi/qmd)）
+---
 
-```bash
-# 将 kb/ 注册为本地 BM25 + 向量 + 重排混合检索集合（零云端 API、原生支持 MCP）
-qmd collection add "$(pwd)/kb" --name quant-field-notes
-qmd embed
-qmd query "零费率高频做市的逆向选择与容量瓶颈" -c quant-field-notes -n 5
-```
+## 九大知识主题（187 篇）
 
-### 挂载为任意 AI Agent 的外挂经验包
+> 想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
-```bash
-# 安装全局命令（可选）
-mkdir -p ~/.local/bin
-ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
-
-# 挂接为 Agent Skill（按你使用的工具任选其一或多个）
-ln -sfn "$(pwd)/skill" ~/.gemini/config/skills/quant-field-notes
-ln -sfn "$(pwd)/skill" ~/.claude/skills/quant-field-notes
-ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes
-```
-
-之后在任意项目中直接说“看看量化知识库里关于 XX 有什么经验”，Agent 会自动走 `quant-kb query` 精准定位并仅读取最相关的 1–3 张卡片。
+| 主题版块 | 核心内容 | 篇数 | 在线阅读 |
+| :--- | :--- | ---: | :--- |
+| **数理基础与术语** | 概率统计、时间序列、协整/OU/Hurst/卡尔曼/GARCH、期权定价、ML 防泄露与 90+ 术语表 | 18 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/01-foundations/) |
+| **策略家族百科** | 股票、多资产、商品、外汇、加密、期权波动率与盘口微结构 60+ 经典及实战策略拆解 | 64 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/02-strategies/) |
+| **回测验证与反过拟合** | 12 大回测陷阱、撮合引擎 6 大失真、六层反过拟合审计（DSR/PBO/SPA）与亏损病因体检 | 14 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/03-backtesting-validation/) |
+| **执行微结构与盘口** | Maker-First 降费、个人零费率高频做市、A-S/GLFT、LOB 队列仿真、VPIN、TCA 与链上 LVR/MEV | 15 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/04-execution-microstructure/) |
+| **风控与仓位组合** | 凯利公式、波动率拖累、分层回撤熔断、止损几何、HRP/NCO、MVO 收缩与 Black-Litterman | 11 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/05-risk-portfolio/) |
+| **量化系统与架构** | 研究栈与执行栈分层、主流开源回测/实盘框架对比（Qlib/Nautilus/HftBacktest/PySystemTrade） | 18 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
+| **真实暴雷与实证复盘** | Knight Capital、LTCM、Volmageddon XIV、2010 闪崩、加密 3·12/FTX、2024 日元套息与公开实盘尸检 | 16 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |
+| **AI 辅助研究工作流** | 7 步量化研究流水线、独立挑刺审查清单、实盘安全护栏、数据质量 SOP 与变更控制规范 | 10 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/08-agent-workflows/) |
+| **技术指标与因子库** | WQ101/Alpha158、Ehlers 数字滤波、订单流足迹图、VWAP/CVD，以及重绘/过拟合网红指标排雷 | 21 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
 
 ---
 
-## 配套实战工具 / Companion Field Lab Tools
+## 生态与配套项目
 
-本知识库负责**沉淀原理、反面证据与复盘经验**，与 [Field Lab](https://github.com/liuyejinghong/field-lab) 中的可执行审计工具形成闭环：
-
-- [overfit-guard](https://github.com/liuyejinghong/overfit-guard)：6 层回测与试验池过拟合检测器（PSR/DSR、CSCV-PBO、Hansen SPA、参数高原、跨标的零重调测谎）。
-- [trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)：策略改前亏损病因体检（Implementation Shortfall、MAE/MFE 分型、Edge Ratio、插针扫损、游程检验、Purged K-Fold 元标签）。
+| 项目 | 定位 |
+| :--- | :--- |
+| **[quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)**（本仓） | 纯 Markdown 知识底座 + 零依赖 CLI/严格质检门禁 + AI Agent 外挂 Skill |
+| **[quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web)** · [在线访问](https://liuyejinghong.github.io/quant-field-notes-web/) | 面向人类阅读的解耦 Quartz 4 静态站：自动内联概念互链、交互式知识图谱与反向链接 |
+| **[overfit-guard](https://github.com/liuyejinghong/overfit-guard)**（[Field Lab](https://github.com/liuyejinghong/field-lab)） | 配套可执行 6 层反过拟合统计检测器（PSR/DSR、CSCV-PBO、Hansen SPA、参数高原、跨标的零重调） |
+| **[trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)**（[Field Lab](https://github.com/liuyejinghong/field-lab)） | 配套可执行交易亏损病因体检工具（Implementation Shortfall、MAE/MFE、Edge Ratio、插针扫损、Purged K-Fold） |
 
 ---
 
