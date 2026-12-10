@@ -68,6 +68,7 @@ $$\text{Position}_{j,t} = \frac{\text{Capital} \times \sigma_{\text{target}}}{\t
 - **彻底解耦**：信号研发者只需输出期望绝对值为 10 的时间序列，无需关心账户资金量、合约乘数或品种波动率；风控与仓位层统一由 $\sigma_{\text{target}}$、IDM 和手数取整接管。
 - **动态平滑**：对相关性矩阵 $\rho_f, \rho_r$ 采用长窗口（如 1–3 年）低频更新，并对 IDM 设上限（如 2.5），避免短期相关性下降诱导组合在牛市尾部加满杠杆。
 - **适用场景**：多品种期货 CTA、多币种永续合约趋势/套息组合、多子策略信号聚合。
+- **相关性向单位阵收缩的轻量替代**：`tschm/TinyCTA` 不维护手工 IDM 表，而是用 EWMA 估计相关矩阵后按 `shrink` 向单位阵收缩（并对相关 / 波动率窗口施加 `corr ≥ vola` 约束），再把单位范数风险仓位除以 EWMA 波动率得到现金仓位。好处是 IDM 随样本自动更新、不会因手调表而过时；代价是分散化乘数随 `shrink` 增大趋近 1（系统性保守），且不区分同类与跨类品种。它是 IDM 公式 $1/\sqrt{v^\top \rho_r v}$ 的"在线估计"版，与[管理期货 CTA 基金层架构](../02-strategies/multi-asset/managed-futures-cta-architecture.md)的多层缩放思路一致。
 
 ---
 

@@ -1,0 +1,165 @@
+---
+id: exec-polymarket-arbitrage-negrisk-uma
+title: "Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险"
+domain: 04-execution-microstructure
+subdomain: prediction-markets
+kind: strategy
+markets: [prediction-markets, crypto-spot, defi]
+tags: [polymarket, negrisk, kalshi, uma, py-clob-client, arbitrage, oracle-risk, cross-platform]
+evidence: practitioner
+sources:
+  - "Polymarket/py-clob-client (MIT), py_clob_client/order_builder/{builder.py::create_order, get_order_amounts, ROUNDING_CONFIG; helpers.py::round_down/round_up/round_normal} 源码审计（gh api, 2026-12-10）"
+  - "ImMike/polymarket-arbitrage, core/cross_platform_arb.py::{MarketMatcher (L168/L299/L344), CrossPlatformArbitrageEngine.__init__ (L592-609)}、core/risk_manager.py::RiskConfig、config.yaml 源码审计（gh api 读码记录）"
+  - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值未在会话内核对官方文档，按 practitioner 口径）"
+updated: 2026-12-10
+summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
+---
+
+# Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险
+
+> **核心判断**：在 Polymarket 类 CLOB 预测市场里，"看见 $\sum_i P_i \ne 1$" 只是入门——真正决定盈亏的是 **n 条腿能否同时成交、完整组合能否走通赎回路径、订单签到的合约地址是否正确、费用曲线是否按价格建模、两家平台的措辞与预言机会不会给出不同答案**。二元拆分 / 合并与 NegRisk 多结局荷兰账本是结构性最强的套利，但腿深、抢跑与执行失败会把"无风险"变成单边敞口；跨平台（Polymarket vs Kalshi）对冲的最大杀手是语义错配与预言机争议，而不是费率本身。
+
+| 玩法 | 盈利来源 | 核心风险 | 证据口径 |
+|---|---|---|---|
+| 二元拆分 / 合并 | `Yes` + `No` 互补赎回为 1 USDC | 双腿成交时序、链上拆分 / 合并的 gas 与确认延迟 | 代码审计 + 推导 |
+| NegRisk 多结局荷兰账本 | $\sum_i a_i < 1 - c$ 时买齐全部结局赎回 | 腿深不足、抢跑、执行失败留下单腿、赎回依赖"恰好一个胜出" | 代码审计 + 推导 |
+| 跨平台对冲（Polygon/USDC vs CFTC/USD） | 同一事件在两平台的价差 $q_B - q_A$ | 结算源差异、措辞错配、预言机争议、费用曲线建模错误 | practitioner |
+| LLM 语义组合套利 | 跨市场逻辑约束（$A \subset B$、互斥完备等） | 执行失败与抢跑率高、语义判断本身可错 | practitioner，不作独立策略 |
+
+---
+
+## 1. 二元拆分 / 合并与 NegRisk 多结局荷兰账本
+
+### 1.1 二元互补：原子的是支付，不是时间
+
+条件代币（CTF）市场里 1 USDC 可拆分为 1 `Yes` + 1 `No`，1 `Yes` + 1 `No` 可合并赎回 1 USDC，所以 $q_{\text{Yes,ask}} + q_{\text{No,ask}} < 1 - c$ 时同时买入双方再合并即锁定利润。但两腿是**链下 CLOB 订单**，合并是**链上交易**：从第一腿成交到合并确认之间，第二腿价格可以消失。互补套利的真实成本 = 两腿费用 + 合并 gas + 一腿未成交时按市价补齐的滑点。
+
+### 1.2 NegRisk 多结局：$\sum_i P_i = 1$ 的荷兰账本
+
+NegRisk 事件把 $n$ 个互斥结局包在一个 adapter 合约下：买 `No_i` 等价于"其他所有结局都 Yes"，而每个结局各持 1 份则是一张"事件结算必付 1 USDC"的凭证，经 adapter 赎回。无套利边界与可执行条件：
+
+$$\sum_{i=1}^{n} a_i < 1 - \sum_{i=1}^{n} f_i - \varepsilon_{\text{redeem}}, \qquad \sum_{i=1}^{n} b_i > 1 + \sum_{i=1}^{n} f_i + \varepsilon_{\text{mint}}$$
+
+其中 $a_i$ / $b_i$ 为第 $i$ 个结局的卖一 / 买一，$f_i$ 为费用，$\varepsilon$ 为赎回 / 铸造的 gas 与资金锁定摩擦。左边不等式成立时买齐全部结局持有到结算；右边成立时用 1 USDC 铸造整套并分别卖出。
+
+### 1.3 腿深、抢跑与执行失败：从"无风险"到单边敞口
+
+1. **腿深**：冷门结局的卖一只有几美元深度，扫穿后的 VWAP 可使 $\sum_i \text{VWAP}_i \ge 1$。可执行规模由最薄的一腿决定，而不是由纸面边缘决定。
+2. **执行失败**：设各腿独立成交概率为 $\pi_j$，全部成交概率约为 $\prod_j \pi_j$——随 $n$ 指数衰减。缺第 $k$ 腿时手里的 $n-1$ 份组合等价于做空 `Yes_k` 的单边赌注：
+   $$\text{残腿敞口} = \sum_{i \ne k} \text{Yes}_i \;\equiv\; 1 - \text{Yes}_k$$
+3. **抢跑**：$\sum_i P_i$ 对所有观察者可见，竞争者在你第一腿成交后立刻拉高其余腿的报价；先扫最薄的腿、再扫深腿，是把 $\prod_j \pi_j$ 最大化的经验次序（heuristic）。
+4. **赎回前置条件**：adapter 只在结算后恰好一个结局胜出时按 1 USDC 赎回；预言机给出"无胜者"或进入争议流程时，完整组合同样被冻结（见第 4 节）。
+
+工程结论：每次尝试的期望边缘要乘以 $\prod_j \pi_j$，而残腿损失必须有**即时对冲**兜底——缺腿立刻市价补齐，或把已成交的腿卖回，而不是"等等看"。
+
+### 1.4 LLM 语义组合套利：只配当过滤器
+
+跨市场的逻辑约束（$A \subset B \Rightarrow P(A) \le P(B)$、互斥完备、时间一致性）可以由 LLM 大规模扫描，但每个"违例"都需要人工逐字核对措辞，可交易深度极薄，且执行失败率与抢跑率高。从业口径把它当作**候选筛选器**而非独立策略：没有人工确认的措辞等价，不做腿。
+
+---
+
+## 2. `py-clob-client` 代码审计：`neg_risk` 签名域与数量取整
+
+### 2.1 `create_order` 的 `neg_risk` 开关决定签名域
+
+`order_builder/builder.py::create_order` 的调用链：
+
+1. `get_order_amounts(side, size, price, ROUNDING_CONFIG[tick_size])` 先算出 `makerAmount` / `takerAmount`；
+2. 组装 `OrderData(maker=funder, taker, tokenId, makerAmount, takerAmount, side, feeRateBps, nonce, signer, expiration, signatureType)`；
+3. `get_contract_config(chain_id, options.neg_risk)` 取 `exchange` 地址，交给 `UtilsOrderBuilder(exchange, chain_id, signer).build_signed_order(data)` 做 EIP-712 签名。
+
+含义：签名的 verifying contract 是 **exchange 地址**，而 NegRisk 市场的 exchange 是 NegRiskAdapter，不是二元市场的 CTF Exchange。`neg_risk` 标志错 → 签名对错误合约有效 → 撮合合约验签失败拒单；若授权（approve）对象也跟着错位，资金对撮合合约不可见。规则：`neg_risk` 必须来自市场元数据（API 返回的字段），禁止按市场手工硬编码；上线前 dry-run 校验签名域与 approve 对象（本卡未审计 approve 路径）。
+
+### 2.2 `get_order_amounts` 的取整与隐式成本
+
+`ROUNDING_CONFIG` 按 tick 给出（价格位, 数量位, 金额位）：`0.1 → (1, 2, 3)`、`0.01 → (2, 2, 4)`、`0.001 → (3, 2, 5)`、`0.0001 → (4, 2, 6)`。买单分支：
+
+```python
+raw_price    = round_normal(price, cfg.price)          # 价格按 tick 精度四舍五入
+raw_taker    = round_down(size, cfg.size)              # 买方得到的份额：向下取整
+raw_maker    = raw_taker * raw_price                   # 支付的 USDC
+if decimal_places(raw_maker) > cfg.amount:
+    raw_maker = round_up(raw_maker, cfg.amount + 4)    # 先在更细精度上抬一位
+    if decimal_places(raw_maker) > cfg.amount:
+        raw_maker = round_down(raw_maker, cfg.amount)  # 再截到金额位
+maker_amount, taker_amount = to_token_decimals(raw_maker), to_token_decimals(raw_taker)  # 1e6
+```
+
+卖单分支对称。隐式成本：份额向下、支付额按取整后的价格重算，实际成交比例 `makerAmount / takerAmount` 与下单意图有至多一个精度单位的偏差；对 1–2¢ 级别的 $\sum P$ 套利边缘，这个偏差与 tick 取整、费用一起决定"纸面边缘"能否落地。规则：套利边缘用 6 位整数最小单位计算，并把取整方向写进信号过滤条件，而不是用浮点。
+
+---
+
+## 3. 跨平台套利：Polymarket（Polygon / USDC）vs Kalshi（CFTC / USD）
+
+| 维度 | Polymarket | Kalshi |
+|---|---|---|
+| 结算层 | 链上条件代币；撮合在链下 CLOB，结算上链 | CFTC 监管的指定合约市场（DCM），法币 USD |
+| 费用 | 以平台规则为准（本卡不列数值） | 从业口径：按成交额计费、费率约为 $p(1-p)$ 型凹函数，50¢ 附近达峰、两端趋零（practitioner，未核对官方费率表） |
+| 仓位上限 | 以市场规则为准 | 从业口径：单市场仓位上限量级约 \$25k（practitioner，未核对） |
+| 结算源 | UMA Optimistic Oracle | 交易所规则文档指定的结算源 |
+| 资金路径 | USDC（Polygon） | 银行转账 / USD |
+
+套利条件：平台 A 买 `Yes`（$q_A$）、平台 B 买 `No`（价 $1 - q_B$），净边缘为
+
+$$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
+
+其中 $f(\cdot)$ 是**依价格变化的费用函数**而不是常数；两边各按自己的费用曲线计费，才能把机会排序排对。
+
+### 3.1 `ImMike/polymarket-arbitrage` 的费用模型错误（反面教材）
+
+- `CrossPlatformArbitrageEngine.__init__`（L592–595）：`min_edge=0.02`、`polymarket_taker_fee=0.015`、`kalshi_taker_fee=0.01`（注释 "~1% estimate"）、`gas_cost=0.02`/单；净边缘 = 价差 −（`poly_yes_ask × 0.015 + kalshi_yes_bid × 0.01 + gas_cost × 2`），再与 `min_edge` 比较。
+- 两处结构性错误：① Kalshi 费用被建成常数比例，而真实费用在 50¢ 附近达峰、在 5¢ / 95¢ 附近接近零——常数 1% 会在极端价格上**放弃本可执行的套利**、在中间价格上**高估净边缘**；② 对 CLOB 订单计固定 gas，而签名订单由运营方撮合上链、签名者不付 gas（practitioner 口径，本卡未审计结算路径），每单固定 \$0.02 的摩擦同样扭曲排序。
+- 仓位与风控（`RiskConfig` / `config.yaml`）：`max_position_per_market=200`、`max_global_exposure=5000`、`max_daily_loss=500`、`max_drawdown_pct=0.10`、`min_24h_volume=10000`、`default_order_size: 5`（"\$50 budget"）、`mm_enabled: false`（注释 "markets too efficient"）——玩具级仓位，且日损上限等于全局敞口的 10%。
+
+### 3.2 语义错配：`MarketMatcher` 的 0.6 阈值
+
+`MarketMatcher` 默认 `min_similarity=0.5`；"球队 + 日期"精确匹配给 0.95（L299）；"同一人物、不同预测类型"给 0.6 即接受（L344）。两平台对"同一事件"的措辞在触发条件（谁宣布 / 何时生效 / 以何数据为准）上不同，结算就会不一致——`Yes` 在 A 赢、`No` 在 B 输，双腿同丢，损失接近全部本金而不是零。从业做法：除费用外要求价差 ≥ 15¢ 作为措辞风险缓冲，并逐字比对规则文本；这个阈值是经验值，不是实证结论。
+
+---
+
+## 4. UMA Optimistic Oracle 与 DVM 争议风险
+
+流程：提议人提交结果 → 挑战期（liveness）内无异议则生效；被挑战则交 DVM（Data Verification Mechanism）由 UMA 代币持有者投票裁决；争议期间市场不结算、资金锁定。三类风险：
+
+1. **非对称结算分歧**：同一事件在 UMA 投票与受监管交易所结算源下可以有不同答案。跨平台"对冲"在一边被裁决 Yes、另一边为 No 时是本金全损，而不是 0。
+2. **投票人利益冲突**：DVM 投票者可能持有相关仓位，UMA 代币持有者不等于中立裁判；奖励机制能否压过利益冲突取决于争议规模。
+3. **多周资金锁定**：争议期间不能赎回、不能平仓；锁定期的机会成本（无风险利率 + 不能再部署）必须计入套利边缘，用结算时间的分布而不是名义结算日计算资金占用。
+
+工程上把"预言机争议"当作与腿风险同等级的一等风险源：对结算规则含糊（措辞依赖主观判断、无明确数据源）的市场不做"无风险"套利；跨平台对冲两边都要读结算源文本。
+
+---
+
+## 5. 套利落地检查清单
+
+- [ ] `neg_risk` 从市场元数据读取；签名域与 approve 对象同路径核对；
+- [ ] 边缘用 6 位整数单位计算，取整方向计入成本；
+- [ ] $\sum P$ 边缘 > $\sum$ 费用 + 腿深 VWAP + 赎回摩擦 + 锁定机会成本；
+- [ ] 每腿带保护：缺腿立即市价补齐或把已成交腿卖回；
+- [ ] 跨平台：逐字比对规则文本、费率按价格函数计算、仓位上限与地域规则先查官方文档；
+- [ ] 预言机：读结算源文本，含糊市场不做；争议期资金锁定计入年化。
+
+---
+
+## 失效方式与反面证据
+
+1. **腿风险吞掉"无风险"**：NegRisk 套利的 $\sum a_i < 1$ 只是支付等式，不是成交保证；腿深、抢跑与独立成交概率的指数衰减，使大规模套利的实际边缘远低于纸面，残腿敞口等同于方向性赌注。
+2. **语义错配导致双腿同输**：`MarketMatcher` 以 0.6 的相似度接受"同人物不同预测类型"的配对，是跨平台套利最常见的死法；阈值应服务"措辞等价"而不是"主题相似"。
+3. **预言机争议冻结资金**：UMA 争议把"无风险"变成多周锁定的单边持仓；跨平台对冲在非对称裁决下是本金全损。
+4. **费用模型错误**：固定百分比费用 + 对 CLOB 计 gas（`ImMike` 仓库）会把机会排序排错——极端价格上漏掉真机会，中间价格上做出假机会。
+5. **取整隐式成本**：`get_order_amounts` 的向下份额与重算金额使每笔订单有至多一个精度单位的偏差；1–2¢ 级别的边缘会被 tick 与精度一起吃掉。
+6. **资金锁定与提前退出折价**：远期市场锁定全部本金（见[预测市场微结构卡](prediction-markets.md)的贴现公式），争议期再叠加多周不可平仓；纸面年化要按真实占用天数折算。
+7. **平台规则与监管变更**：费率、仓位上限、地域限制与结算源规则可在无通知下变化，套利边界随之漂移；本卡的 Kalshi 费用曲线与 \$25k 上限是从业口径，落地前必须核对官方文档。
+8. **LLM 语义组合不可独立成策略**：语义"违例"的措辞等价需要人工确认，可交易深度薄、执行失败率高，只适合做候选过滤器。
+
+## 关联卡片
+
+- [预测市场微结构与错价套利](prediction-markets.md)
+- [预测市场 CLOB 做市：三资产库存、sqrt 恒定函数阶梯与结算前逆向选择](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
+- [跨市场领先-滞后套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)
+- [Polymarket 实盘解剖：135 倍模拟盘幻觉](../07-postmortems-cases/case-polymarket-autopsy.md)
+- [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [集中流动性 AMM、LVR 与 JIT 流动性博弈](uniswap-v3-lvr-and-jit.md)
+- [链上数据与 PIT 实证边界](onchain-data.md)
+- [凯利公式与仓位管理](../05-risk-portfolio/kelly-criterion.md)
+- [GitHub 量化开源生态全景与选型](../06-research-systems/open-source-quant-projects-landscape.md)
+- [量化数据源、券商 API 与数据卫生清单](../06-research-systems/data-sources-and-brokers.md)

@@ -95,4 +95,4 @@ Hurst, Ooi & Pedersen (2017) 将 TSMOM 回溯检验延伸至 **1880–2016 年�
 
 ## 关联卡片
 
-[EWMAC 趋势预测](ewmac-trend-forecast.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)
+[EWMAC 趋势预测](ewmac-trend-forecast.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [管理期货 CTA 基金层架构（基金层视角）](managed-futures-cta-architecture.md) · [国内期货 CTA 引擎工程（vnpy_ctastrategy）](../../06-research-systems/china-futures-cta-engineering-vnpy.md)

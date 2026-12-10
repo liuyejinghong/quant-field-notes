@@ -36,7 +36,7 @@ $$\text{EV}_{\text{net}} = p \cdot e^{-rT} - q - c$$
 $$\sum_{i=1}^{n} q_{i,\text{ask}} \ge 1 - c_{\text{fee}}, \qquad \sum_{i=1}^{n} q_{i,\text{bid}} \le 1 + c_{\text{fee}}$$
 
 - **站内合并/拆分套利**：在基于条件代币（CTF）的订单簿上，若 $q_{\text{Yes, ask}} + q_{\text{No, ask}} < 1 - c_{\text{total}}$（例如 $\$0.47 + \$0.50 = \$0.97$），同时买入双方并立刻合并赎回 $1$ 美元即可锁定无风险利润；同理当双边卖价之和 $> 1 + c_{\text{total}}$ 时，可抵押铸造整套份额拆分卖出。
-- **跨平台套利**：在平台 A 买 `Yes`（$q_A$）同时在平台 B 买 `No`（$1 - q_B$），当 $q_A + (1 - q_B) < 1 - c_{\text{all}}$ 即形成价差，但必须**逐字核对两家平台的结算数据源与裁决条款**。
+- **跨平台套利**：在平台 A 买 `Yes`（$q_A$）同时在平台 B 买 `No`（$1 - q_B$），当 $q_A + (1 - q_B) < 1 - c_{\text{all}}$ 即形成价差，但必须**逐字核对两家平台的结算数据源与裁决条款**；NegRisk 多结局的 $\sum_i P_i = 1$ 荷兰账本、`py-clob-client` 的 `neg_risk` 签名域、按价格建模的 Kalshi 费用曲线与 UMA 预言机争议流程见 [Polymarket 套利实战卡](polymarket-arbitrage-negrisk-and-oracle-risk.md)。
 
 ### 3. 概率校准（Brier Score）与二元分数凯利
 
@@ -91,4 +91,6 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
 - [限价订单簿队列优先级与微观价格](lob-queue-priority-and-microprice.md)
 - [流动性做市模型：Avellaneda-Stoikov 与 GLFT](avellaneda-stoikov-and-glft-mm.md)
 - [链上数据与 PIT 实证边界](onchain-data.md)
+- [Polymarket 套利实战：NegRisk 多结局、py-clob-client 陷阱与跨平台 / UMA 风险](polymarket-arbitrage-negrisk-and-oracle-risk.md)
+- [预测市场 CLOB 做市：三资产库存、sqrt 恒定函数阶梯与结算前逆向选择](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [Polymarket 实盘解剖案例](../07-postmortems-cases/case-polymarket-autopsy.md)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 199,
+  "card_count": 203,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -10,7 +10,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 69
+      "count": 71
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -20,7 +20,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 16
+      "count": 17
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -30,7 +30,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 21
+      "count": 22
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -2336,6 +2336,43 @@
       "body_excerpt": "# 订单流 / 订单簿失衡（OFI 与 OBI）\n\n> **核心判断**：订单流与订单簿失衡（OFI/OBI）是高频市场中解释力最强、线性关系最稳健的微观结构信号，但它的半衰期以毫秒至数秒计且天然被盘口点差与 Taker 手续费封死；对绝大多数中低频与散户/中小量化团队来说，它不是能覆盖双边成本的独立 Alpha 策略，而是做市防逆向选择与限价执行择时的底层引擎。\n\n| 难度 | 持有周期 | 市场 |\n|---|---|---|\n| 🔴 高级 | 数十毫秒至数秒（执行辅助可延伸至数分钟） | 股指期货、美股现金盘、高流动性加密永续与现货 |\n\n## 核心机制与经济逻辑\n\n在连续限价单簿（CLOB）中，价格跳动（Tick Change）由最优买卖档位排队流动性耗尽触发。衡量盘口供需失衡存在两类经典口径：\n\n- **静态订单簿失衡（OBI，Order Book Imbalance）**：比较当前时刻买一与卖一（或前 $L$ 档）的存量挂单厚度。当买一挂单远厚于卖一时，卖一只需少量主动买单即可击穿，而买一难以向下穿透，因此下一跳上涨概率显著大于下跌概率。\n- **动态订单流失衡（OFI，Order Flow Imbalance）**：Cont, Kukanov & Stoikov (2014) 证明，相比只看成交量，把**限价单新增、撤单与市价吃单**统一折算为最优价位供需净变化的 OFI，与同期中间价变化呈高度稳健的线性关系，其斜率本质上度量了市场的瞬时“深度倒数”（Kyle's Lambda）。\n\n## 精确信号公式与数学定义\n\n1. **静态盘口失衡（OBI）与成交量加权微观价格（Microprice）**：设最优买价/量为 $(P_t^b, q_t^b)$，最优卖价/量为 $(P_t^a, q_t^a)$：\n\n$$\\text{OBI}_t = \\frac{q_t^b - q_t^a}{q_t^b + q_t^a} \\in [-1, +1], \\qquad P_t^{\\text{micro}} = \\frac{q_t^a P_t^b + q_t^b P_t^a}{q_t^b + q_t^a}$$\n\n当 $\\text{OBI}_t \\to +1$ 时，微观价格 $P_t^{\\text{micro}}$ 紧贴卖一价 $P_t^a$，预示价格即将向上跳动。\n\n2. **动态订单流失衡（Cont-Kukanov-Stoikov OFI）**：对第 $n$ 次盘口事件，定义买卖两侧排队有效增量 $e_n$：\n\n$$e_n = \\mathbb{I}_{P_n^b \\ge P_{n-1}^b} q_n^b - \\mathbb{I}_{P_n^b \\le P_{n-1}^b} q_{n-1}^b - \\mathbb{I}_{P_n^a \\le P_{n-1}^a} q_n^a + \\mathbb{I}_{P_n^a \\ge P_{n-1}^a} q_{n-1}^a$$\n\n在时间窗口 $[t-\\Delta t, t]$ 内聚合得到 $\\text{OFI}_t = \\sum_{n \\in [t-\\Delta t, t]} e_n$。Cont et al. (2014) 回归模型给出中间价变动 $\\Delta P_t$ 的线性冲击关系：\n\n$$\\Delta P_t = \\beta_t \\cdot \\frac{\\text{OFI}_t}{D_t} + \\varepsilon_t$$\n\n其中 $D_t$ 为窗口内平均一档深度，$\\beta_t$ 与盘口最小跳价（Tick Size）及深度成反比。Xu et al. (2018) 进一步将其扩展为多档加权 $\\text{MLOFI}_t = \\sum_{l=1}^{L} w_l \\cdot \\text{OFI}_{t}^{(l)}$，以捕获大单隐藏在深层盘口的压力。\n\n## 组合构建、权重与执行规则\n\n| 应用场景 | 信号触发与执行规则 | 延迟与成本门槛 |\n|---|---|---|\n| 智能执行（Maker 择时） | 母单需买入时，若 $\\text{OBI}_t < +0.3$ 挂买一被动等待；若 $\\text{OBI}_t > +0.6$ 且 $\\text{OFI}_t$ 连续正脉冲，立即跨价吃卖一防踏空 | 适合 10–100 ms 级系统，显著降低执行落差（IS） |\n| 做市报价倾斜（Quote Skew） | 按 $r_t = P_t^{\\text{micro}} - \\gamma q \\sigma^2 \\tau$ 动态偏移报价，并在 $\\lvert\\text{OFI}_t\\rvert$ 极端突破阈值时撤除逆向侧挂单 | 核心收益来自避免被知情流“捡尸”（Adverse Selection） |\n| 独立高频方向吃单 | 仅当预测价格变动 $\\lvert\\widehat{\\Delta P}_t\\rvert > \\text{Spread}_t + 2 f_{\\text{taker}}$ 时发 IOC 吃单，持有 $1\\text{–}10$ 秒或至失衡反转平仓 | 要求机房托管（Colocation）与零/负费率 VIP 账户 |\n\n```python\n# Cont-Kukanov-Stoikov 逐事件 OFI 与多档指数衰减 OBI 实时计算\ndef update_ofi(prev_b, prev_qb, prev_a, prev_qa, b, qb, a, qa):\n    delta_bid = (qb if b >= prev_b else 0.0) - (prev_qb if b <= prev_b else 0.0)\n    delta_ask = (qa if a <= prev_a else 0.0) - (prev_qa if a >= prev_a else 0.0)\n    return delta_bid - delta_ask\n\ndef m"
     },
     {
+      "id": "strat-prediction-market-clob-mm",
+      "title": "预测市场 CLOB 做市：Yes / No / 抵押品三资产库存、sqrt 恒定函数阶梯报价与结算前逆向选择",
+      "domain": "02-strategies",
+      "subdomain": "market-microstructure",
+      "kind": "strategy",
+      "markets": [
+        "prediction-markets",
+        "crypto-spot"
+      ],
+      "tags": [
+        "prediction-markets",
+        "market-making",
+        "polymarket",
+        "poly-market-maker",
+        "inventory",
+        "amm",
+        "adverse-selection"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "预测市场做市是 Yes / No / 抵押品三资产库存问题：官方 poly-market-maker 用 sqrt 恒定函数阶梯、15 份最小补单与 CLOB 中价目标，但 AMM 策略按链上余额报价不计在途挂单会重复报价，配置非法时静默不报价，中价追踪在结算前被逆向选择。",
+      "path": "kb/02-strategies/market-microstructure/prediction-market-clob-market-making.md",
+      "lines": 149,
+      "headings": [
+        "1. 三资产库存：与单资产 A-S / GLFT 的本质差异",
+        "2. `poly-market-maker` 代码审计",
+        "2.1 阶梯生成：`AMM.set_price`",
+        "2.2 sqrt 恒定函数曲线：`_buy_size` / `_sell_size` / `phi`",
+        "2.3 同步循环与四个陷阱：`amm_strategy.get_orders`",
+        "3. 结算前逆向选择与二元跳跃风险",
+        "4. 最小可用改造：按净库存与空闲余额记账",
+        "5. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 预测市场 CLOB 做市：Yes / No / 抵押品三资产库存、sqrt 恒定函数阶梯报价与结算前逆向选择\n\n> **核心判断**：预测市场做市不是\"在一个资产上挂双边\"，而是 **Yes、No、USDC 三种库存之间的转换与对冲**——净库存 $q = y - n$ 才是方向性风险，$\\min(y, n)$ 只是以份额形式持有的抵押品，用之前要先付一次链上合并的代价。Polymarket 官方 `poly-market-maker` 给出了一条可读的参考实现（sqrt 恒定函数阶梯 + 15 份最小补单 + CLOB 中价目标），但它的 AMM 策略按链上余额报价、不计在途挂单，bands 配置非法时静默退化，目标价只会追中价——在结算前的二元跳跃里，这三点分别对应重复报价、单边敞口与被信息流扫单。\n\n| 维度 | 结论 |\n|---|---|\n| 参考实现 | `Polymarket/poly-market-maker`（MIT，331★，最后推送 2024-07）：`amm_strategy` 与 `bands_strategy` 共用同一套\"期望订单集 → 差集撤单 / 补单\"同步循环 |\n| 定价 | 目标价 = CLOB 中价（`PriceFeedClob`）；围绕目标价按 `spread` / `delta` / `depth` 生成阶梯，每档数量由 $\\sqrt{p}$ 恒定函数曲线给出 |\n| 规模纪律 | `MIN_TICK = 0.01`、`MIN_SIZE = 15.0`、`MAX_DECIMALS = 2` |\n| 适合 | 理解预测市场做市的库存结构与订单簿同步循环；作为被审计对象 |\n| 不适合 | 结算前高 gamma 阶段裸挂；把链上余额当可用库存的实盘 |\n\n---\n\n## 1. 三资产库存：与单资产 A-S / GLFT 的本质差异\n\nAvellaneda-Stoikov 与 GLFT 的状态是（现金, 单一风险资产）：库存 $q \\in [-Q, Q]$，保留价 $r = s - q\\gamma\\sigma^2\\tau$，报价围绕 $r$ 偏斜。预测市场的状态是 $(c, y, n)$：USDC 抵押品 $c$、`Yes` 份额 $y$、`No` 份额 $n$，结算支付为\n\n$$\\text{Yes 胜}:\\; c + y, \\qquad \\text{No 胜}:\\; c + n \\quad\\Longrightarrow\\quad \\text{仓位} \\equiv \\underbrace{c + \\min(y, n)}_{\\text{无风险}} + \\underbrace{|y - n|}_{\\text{单边敞口，方向由 } \\mathrm{sign}(y-n)}$$\n\n由此得到三条与单资产做市不同的规则：\n\n| 维度 | 单资产 A-S / GLFT | 预测市场三资产做市 |\n|---|---|---|\n| 风险库存 | $q$ 一个量 | $q = y - n$；$\\min(y, n)$ 是待合并的抵押品，不是可用保证金 |\n| 现金 ↔ 资产 | 成交即转换 | 拆分 / 合并是链上交易（gas + 确认延迟）；买 `Yes`@p 与卖 `No`@(1−p) 对库存的作用相同、现金流方向相反 |\n| 价格边界 | 无硬边界 | $[0, 1]$ 硬边界；接近 0 / 1 时 0.01 tick 占价格的比例剧增，报价分辨率不足 |\n| 终态 | 无到期 | 到期跳跃至 0 / 1，扩散假设失效 |\n| 模型假设 | 价格连续、库存惩罚二次 | 价格是终态 0 / 1 的鞅 + 跳跃；库存惩罚应作用于 $\\lvert y-n\\rvert$ 而不是份额数 |\n\n`poly-market-maker` 的 `AMMManager` 正是围绕这条规则构造的：它为 `Token.A`（Yes）与 `Token.B`（No）各建一个 AMM 阶梯，再用 `collateral_allocation` 把抵押品在两侧之间分配，使两侧的（卖出库存 + 买入抵押品）大致对称。\n\n---\n\n## 2. `poly-market-maker` 代码审计\n\n### 2.1 阶梯生成：`AMM.set_price`\n\n以目标价 $p_i$ 为中心：\n\n$$p_u = \\mathrm{round}\\big(\\min(p_i + d,\\, p_{\\max}),\\, 2\\big), \\qquad p_l = \\mathrm{round}\\big(\\max(p_i - d,\\, p_{\\min}),\\, 2\\big)$$\n\n买阶梯从 $p_i - s$ 起每次减 $\\delta$、直到 $< p_l$；卖阶梯从 $p_i + s$ 起每次加 $\\delta$、直到 $> p_u$；每一步都 `round(·, 2)`。构造函数在 `spread >= depth` 时直接抛出 `Depth does not exceed spread`。逐步取整使实际深度与配置相差至多（档数 × 0.005），`depth` 只有几档时不可忽略。\n\n### 2.2 sqrt 恒定函数曲线：`_buy_size` / `_sell_size` / `phi`\n\n给定抵押品 $y$ 与卖出库存 $x$，累计规模曲线为\n\n$$L = \\frac{y}{\\sqrt{p_i} - \\sqrt{p_l}}, \\quad \\text{buy}(p_t) = L\\left(\\frac{1}{\\sqrt{p_t}} - \\frac{1}{\\sqrt{p_i}}\\right); \\qquad L' = \\frac{x}{1/\\sqrt{p_i} - 1/\\sqrt{p_u}}, \\quad \\text{sell}(p_t) = \\frac{L'}{\\sqrt{p_u}} - \\frac{L'}{\\sqrt{p_t}} + x"
+    },
+    {
       "id": "strat-dual-momentum",
       "title": "双动量",
       "domain": "02-strategies",
@@ -2476,6 +2513,46 @@
         "关联卡片"
       ],
       "body_excerpt": "# 宏观日历与期权结构事件：Pre-FOMC 漂移衰减、CPI/NFP 波动率塌缩与 OpEx 钉扎\n\n> **核心判断**：宏观数据发布（FOMC / CPI / NFP）与期权到期日（OpEx）是全市场唯一“提前一年就知道精确到秒”的确定性波动锚点。**单边赌宏观数据方向几乎等同于掷硬币，专业量化在这里赚的不是预测数据本身，而是波动率定价错配（Implied Move vs. Realized Move）、做市商 Gamma 对冲流与风险窗口的仓位/执行保护。**\n\n---\n\n## 1. Pre-FOMC 公告前漂移：经典异象的兴起与发表后衰减\n\n- **学术发现（Lucca & Moench, 2015）**：1994–2011 年间，标普 500 指数全年超额收益中高达约 80% 竟然集中发生在每年仅 8 次的 **FOMC 利率决议公布前 24 小时**（`T-1 14:00 ET -> T 14:00 ET`），而国债和外汇并无类似单边事前漂移。\n- **样本外衰减现实（Ben Dor & Rosa 等后续研究）**：论文广为传播且算法资金涌入后，无条件机械在 FOMC 前 24 小时做多股指的超额收益已大幅收窄甚至在紧缩周期失效。\n- **现代条件过滤**：若仍参与宏观公告日风险溢价（Savor & Wilson, 2013），必须结合**VIX 期限结构是否倒挂、利率预期分歧度与债市波动**（MOVE 指数）做条件筛选，绝不按静态日历无脑满仓。\n\n---\n\n## 2. CPI / NFP 定时引爆事件与 IV Crush（波动率塌缩）\n\n与 FOMC 的事前漂移不同，CPI 与非农（NFP，美东 `08:30` 发布）呈现高度程式化的三段微结构特征：\n1. **发布前（T-1d ~ T-1m）**：市场观望导致成交收缩，但短期限期权的**隐含波动率（IV）被对冲买盘推高**，曲面在事件到期日形成明显的“事件驼峰（Event Variance Kink）”；做市商在发布前数秒主动拉宽盘口或撤单。\n2. **发布瞬间（T ~ T+60s）**：流动性真空叠加算法直连机器读数，产生毫秒至秒级暴力跳空与双向扫损（Whipsaw），常规限价止损在此窗口常承受 **3×–10× 常态滑点**。\n3. **发布后（T+5m ~ 收盘）**：不确定性落地，短期限期权发生剧烈 **IV Crush（隐含波动率塌缩）**。\n\n### 核心定价不等式（Event Straddle 博弈）\n用跨式期权定价反推市场隐含单日波动幅 $\\sigma_{\\text{implied}}$（近似 $\\approx 0.8 \\times \\text{ATM Straddle} / S$）：\n- 买方要赚钱，实际单边跌幅/涨幅必须**远超 $\\sigma_{\\text{implied}}$** 才能抵消 IV 暴跌；\n- 卖方（如铁鹰/跨式卖出或日历价差）在市场过度恐慌、$\\sigma_{\\text{implied}}$ 显著高于历史同类宏观日实现波动时占优，但必须用**封顶价差**（Defined-Risk Spread）锁死黑天鹅跳空尾部。\n\n---\n\n## 3. OpEx 期权到期钉扎（Pinning）与做市商 Gamma 墙\n\nNi-Pearson-Poteshman (2005) 实证证实，期权到期日标的价格显著向大未平仓量（OI）行权价聚拢，其背后是期权做市商的机械 Delta 对冲反馈：\n- **做市商净正 Gamma 体制（Long Gamma / Pinning）**：价格涨时做市商必须卖现货/期货、价格跌时必须买现货/期货——产生**天然均值回归磁吸力**，将价格“钉”在重仓行权价附近，压制日内波动。\n- **做市商净负 Gamma 体制（Short Gamma / Acceleration）**：价格涨时做市商被迫追买、跌时被迫追卖——充当趋势放大器，极易把温和的宏观数据意外放大成单边趋势日。\n- **事件叠加效应**：当 CPI/FOMC 恰好落在大型月度/季度 OpEx（或高占比 0DTE 期权）窗口时，重仓行权价的 Gamma 墙往往先吸收第一波冲击，直到到期后（或墙被击穿后）才释放真实趋势。\n\n---\n\n## 4. 宏观事件执行与风控护栏（即使不做事件策略也必须遵守）\n\n- **高频/做市策略**：必须在 CPI / NFP / FOMC 发布前 `30s–5m` 自动拉宽报价或进入纯平仓降风险态，避免被直连新闻源的毒流瞬间打穿。\n- **中低频趋势/反转策略**：不要把“事件前 10 分钟的盘口扫损”当成有效突破信号，也不应把紧贴现价的窄止损裸露在 `08:30 ET` 数据发布瞬间。\n\n---\n\n## 5. 失效方式与反面证据\n\n- **误用裸卖跨式博弈 IV Crush**：一次超出 3 倍标准差的意外 CPI 或突发紧急降息，就能让无保护期权卖方单日爆仓，吐光全年稳定收益。\n- **加密市场对美股宏观数据的二阶放大**：加密 24/7 无熔断且永续高杠杆聚集，在 CPI/FOMC 发布瞬间往往先双向插针清杠杆、15 分钟后才走出与美债/美元同向的真实方向，直接用美股首秒动量追单极易双面挨耳光。\n- **用散户公开 OI 误算做市商 Gamma 方向**：交易所只公布总未平仓量，不直接公布做市商是多头还是空头（GEX 估算依赖“客户卖 Call、买 Put”等经验假设），遇到机构方向相反的特殊周期时 Gamma 墙估算会完全反转。\n\n---\n\n## 关联卡片\n\n- [期权跨式、宽跨式与波动率风险溢价（VRP）](../options-volatility/options-straddle-and-strangle.md)\n- [Gamma Scalping 动态对冲与实现波动率交易](../options-volatility/gamma-scalping.md)\n- [事件研究方法论与统计防坑"
+    },
+    {
+      "id": "strat-managed-futures-cta-architecture",
+      "title": "管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "concept",
+      "markets": [
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "managed-futures",
+        "cta",
+        "crisis-alpha",
+        "trend-following",
+        "carry",
+        "volatility-targeting",
+        "multi-asset",
+        "cta-replication"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。",
+      "path": "kb/02-strategies/multi-asset/managed-futures-cta-architecture.md",
+      "lines": 165,
+      "headings": [
+        "1. 从单信号到基金层：四个叠加维度",
+        "2. 危机 Alpha 与正偏度",
+        "2.1 机制：持续型危机里的合成跨式",
+        "2.2 证据边界（均来自已入库文献）",
+        "3. Carry + 趋势：多策略互补",
+        "3.1 两种收益结构的镜像",
+        "3.2 互补的条件：崩盘速度要与趋势速度匹配",
+        "4. CTA 指数复制 vs. 真实机构 CTA（practitioner）",
+        "5. 落地清单",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补\n\n> **核心判断**：管理期货（CTA）的交付物不是某条趋势信号，而是 **\"广度 × 速度 × 风险缩放 × 袖套叠加\"四层架构**——同一条 12 个月 TSMOM 放在 50 个低相关期货市场上、按逆波动率缩放到统一风险、再按组合波动率目标加杠杆，才得到机构 CTA 那种\"多数月份小亏、少数危机月大赚\"的正偏度收益；Carry 袖套与趋势袖套在正常期低相关、在套息崩盘期由趋势翻空提供对冲。理解这一层，才能判断 CTA 指数复制到底复制了什么、漏掉了什么。\n\n| 层 | 维度 | 典型做法 | 作用 | 失效点 |\n|---|---|---|---|---|\n| 1 | 广度 | 股指、利率 / 国债、外汇、商品四大板块 30–60 个期货，板块等风险预算 | 低相关市场的分散是危机 Alpha 的来源 | 宏观共振时四大板块同向 |\n| 2 | 速度 | 快（1M）/ 中（3M）/ 慢（12M）集成，如 20 / 30 / 50 | 快信号抓拐点，慢信号压换手 | V 型危机慢信号双向打脸 |\n| 3 | 风险缩放 | 单市场逆波动率 + 组合波动率目标 + 封顶杠杆 | 风险预算稳定、可承诺\"10% 波动\" | 低波期加杠杆后遇闪崩 |\n| 4 | 袖套 | Carry、价值 / 宏观、季节性等按 Carver Forecast 标准化后合成 | 收益来源互补、压低危机相关性 | 套息崩盘与趋势同向的窗口 |\n\n---\n\n## 1. 从单信号到基金层：四个叠加维度\n\n单信号层（[TSMOM](time-series-momentum.md)、[EWMAC](ewmac-trend-forecast.md)）回答\"某个市场该持多还是空\"；基金层回答\"如何把几十个市场的信号合成为一个可控风险的组合\"。核心公式把四层写在一起：\n\n$$r^{\\text{CTA}}_t = \\sigma_{\\text{target}} \\cdot L_t \\cdot \\frac{1}{S_t}\\sum_{s=1}^{S_t}\\frac{1}{K}\\sum_{k=1}^{K}\\omega_k\\,\\mathrm{sign}\\!\\left(r^{s}_{t-L_k:t-1}\\right)\\frac{r^{s}_{t}}{\\hat\\sigma^{s}_{t-1}}, \\qquad L_t = \\min\\!\\left(L_{\\max},\\,\\frac{\\sigma_{\\text{target}}}{\\hat\\sigma^{\\text{port}}_t}\\right)$$\n\n1. **广度**（$S_t$ 个市场）：Moskowitz-Ooi-Pedersen (2012) 的 58 市场版式；板块等风险预算防止\"25 个商品 vs 6 个股指\"把风险倾斜到商品。\n2. **速度集成**（$k = 1..K$，权重 $\\omega_k$）：多回看期 $L_k$ 的信号取平均，把 $\\pm 1$ 的符号阶跃磨成连续仓位；Carver 的 EWMAC 用快慢均线差实现同样的事。\n3. **两层风险缩放**：市场层 $1/\\hat\\sigma^{s}_{t-1}$ 让每个市场贡献相同的风险；组合层 $L_t$ 把实现组合波动对齐到 $\\sigma_{\\text{target}}$，并用 $L_{\\max}$ 封顶。Hurst-Ooi-Pedersen (2017) 的\"趋势跟踪指数\"正是以固定波动率版本发布的。\n4. **袖套叠加**：每个袖套先标准化为均值绝对值 10、封顶 ±20 的 Forecast，再按 FDM / IDM 合成（见 [Carver 预测缩放卡](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)）。袖套权重按\"样本外扩展窗口\"而非全样本优化给出，这是 PySystemTrade 的 Handcrafting 思路。\n\n把四层拆开的意义在于：**每一层都有独立的失效方式**，而且它们的失效并不相关——震荡期伤速度层，宏观共振伤广度层，低波闪崩伤缩放层，套息崩盘伤袖套层。CTA 的稳健来自\"四层不同时失效\"，而不是任何一层单独有效。\n\n```python\nimport numpy as np, pandas as pd\n\ndef cta_portfolio_return(returns: pd.DataFrame, sector: dict, speeds=(21, 63, 252),\n                        speed_w=(0.2, 0.3, 0.5), vol_target=0.10, l_max=4.0):\n    \"\"\"returns: 日超额收益（列=市场）；sector: 市场 -> 板块。四层合成：广度/速度/缩放。\"\"\"\n    vol = returns.ewm(span=60).std() * np.sqrt(252)            # 市场层：事前波动率\n    sig = 0.0\n    for lb, w in zip(speeds, speed_w):                           # 速度层：多回看期符号\n        sig = sig + w * np.sign(returns.rolling(lb).sum())\n    risk_unit = (1.0 / vol.clip(lower=0.02)) * sig               # 逆波动率缩放后的方向仓位\n    # 广度层：板块等风险预算（类内均分），而不是按市场数量平均\n    n_sec = len(set(sector.values()))\n    counts = pd"
     },
     {
       "id": "strat-r-breaker",
@@ -3900,6 +3977,51 @@
       "body_excerpt": "# 加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金\n\n> **核心判断**：把加密永续合约当成“无到期日的普通现货杠杆”是实盘踩雷的主要根源。**标记价格（Mark Price）** 决定你是否爆仓，**阶梯保证金（Tiered MMR）** 限制大仓位实际可用杠杆，而 **ADL（Auto-Deleveraging）** 会在市场最赚钱的极端行情里强行平掉高杠杆盈利单。\n\n---\n\n## 1. 三套价格体系：最新价、指数价与标记价\n\n| 价格类型 | 构成机制 | 决定什么 | 常见误解 |\n| :--- | :--- | :--- | :--- |\n| **最新成交价（Last Price）** | 本交易所永续盘口撮合成交价 | 限价/市价委托成交价格、K 线绘制 | 误以为插针最新价一定会触发强平（实际取决于标记价） |\n| **指数价格（Index Price）** | 多家主流现货交易所实时买一/卖一/成交加权均价（剔除异常偏离所） | 资金费率锚定基准、标记价格核心底座 | 忽略单所现货断线或插针时的权重熔断逻辑 |\n| **标记价格（Mark Price）** | $\\text{Index Price} + \\text{EMA}(\\text{Perp Mid} - \\text{Index})$（或取多源中位数） | **强平触发线、未实现盈亏（UPNL）计算** | 实盘止损若设按 Last Price 触发，可能被单所恶意插针洗出，而强平仍按 Mark 算 |\n\n---\n\n## 2. 阶梯维持保证金率（Tiered MMR）与清算引擎\n\n1. **仓位越大，杠杆天花板越低**：交易所将名义持仓价值划分多个档位（Tier 1 → Tier N）。仓位突破阈值后，维持保证金率（MMR）从 $0.4\\%$ 阶梯攀升至 $2.5\\%$、$5\\%$ 甚至 $10\\%+$，且**额外收取强平清算费**（如 $0.5\\%–1.5\\%$）。\n2. **部分强平优先（Partial Liquidation）**：当保证金率触及强平线时，主流引擎先尝试撤销全部挂单释放占用，并只强平**降档所需的最小仓位**，而非一次性全仓清零；但深度枯竭时仍会直接触发接管。\n\n---\n\n## 3. 保险基金（Insurance Fund）与自动减仓（ADL）\n\n- **穿仓接管链**：当爆仓单无法在破产价（Bankruptcy Price）之上平出，差额亏损由**保险基金**兜底赔付。\n- **ADL 触发机制**：若极端暴跌/暴涨导致某交易对的保险基金余额耗尽（或单笔穿仓超过安全阈值），系统立即启动 **ADL**——按 $\\text{ADL 排名} = \\text{未实现盈利率} \\times \\text{有效杠杆}$ 从高到低排序，**强制以破产价平掉全市场最赚钱、杠杆最高的对手方盈利仓位**。\n- **对套利与对冲盘的致命打击**：期现套利或跨所对冲策略在单边极端暴涨时，空头端处于高浮盈状态，极易被 ADL 强平；一旦单腿被强平而现货/另一腿还在裸奔，瞬间变成巨额单边风险敞口。\n\n---\n\n## 4. 实战风控落地准则\n\n1. **回测必须接入阶梯 MMR 与清算费**：绝不用单一常数 MMR（如 0.5%）测试山寨币或大资金高杠杆策略。\n2. **跨腿对冲必须监控 ADL 指示灯与杠杆率**：保持套利空头腿的保证金充足以压低有效杠杆排名，并配置“单腿被 ADL 后秒级市价平掉另一腿”的紧急熔断守护。\n3. **止损触发源区分**：防单所插针洗盘可将保护性止损触发源设为 `MARK_PRICE`（需警惕极端时刻标记价略滞后于盘口最新价的风险）。\n4. **净资产折算与强平缓冲垫**：多币种全仓模式下，保留至少 30%–50% 的稳定币（USDT/USDC）现金缓冲，防止高波动山寨币抵押率突然打折触发连环强平。\n\n---\n\n## 失效方式与常见陷阱\n\n- **用全仓跨币种保证金却按单币种算爆仓线**：极端行情下山寨币抵押品折算率（Collateral Haircut）被交易所临时下调，导致账户整体保证金率骤降引发连环强平。\n- **忽略资金费率间隔动态切换**：平时 8 小时收一次资金费，极端溢价时交易所会临时切换为 4 小时甚至 1 小时结算一次且放大费率上限。\n- **把“低流动性山寨币开 20× 杠杆”当真实可用杠杆**：名义 Tier 1 允许 20×，但单边深度极薄且稍微加仓即掉入 Tier 3（MMR 飙升至 5%+），实际极易被瞬间强平。\n\n---\n\n## 关联卡片\n\n- [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [CEX 手续费、费率层级与币种选择](cex-fees-and-symbol-selection.md)\n- [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)\n- [MEV、PBS 与 DEX-CEX 套利机制](mev-pbs-and-orderflow-protection.md)"
     },
     {
+      "id": "exec-polymarket-arbitrage-negrisk-uma",
+      "title": "Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险",
+      "domain": "04-execution-microstructure",
+      "subdomain": "prediction-markets",
+      "kind": "strategy",
+      "markets": [
+        "prediction-markets",
+        "crypto-spot",
+        "defi"
+      ],
+      "tags": [
+        "polymarket",
+        "negrisk",
+        "kalshi",
+        "uma",
+        "py-clob-client",
+        "arbitrage",
+        "oracle-risk",
+        "cross-platform"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。",
+      "path": "kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md",
+      "lines": 165,
+      "headings": [
+        "1. 二元拆分 / 合并与 NegRisk 多结局荷兰账本",
+        "1.1 二元互补：原子的是支付，不是时间",
+        "1.2 NegRisk 多结局：$\\sum_i P_i = 1$ 的荷兰账本",
+        "1.3 腿深、抢跑与执行失败：从\"无风险\"到单边敞口",
+        "1.4 LLM 语义组合套利：只配当过滤器",
+        "2. `py-clob-client` 代码审计：`neg_risk` 签名域与数量取整",
+        "2.1 `create_order` 的 `neg_risk` 开关决定签名域",
+        "2.2 `get_order_amounts` 的取整与隐式成本",
+        "3. 跨平台套利：Polymarket（Polygon / USDC）vs Kalshi（CFTC / USD）",
+        "3.1 `ImMike/polymarket-arbitrage` 的费用模型错误（反面教材）",
+        "3.2 语义错配：`MarketMatcher` 的 0.6 阈值",
+        "4. UMA Optimistic Oracle 与 DVM 争议风险",
+        "5. 套利落地检查清单",
+        "失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险\n\n> **核心判断**：在 Polymarket 类 CLOB 预测市场里，\"看见 $\\sum_i P_i \\ne 1$\" 只是入门——真正决定盈亏的是 **n 条腿能否同时成交、完整组合能否走通赎回路径、订单签到的合约地址是否正确、费用曲线是否按价格建模、两家平台的措辞与预言机会不会给出不同答案**。二元拆分 / 合并与 NegRisk 多结局荷兰账本是结构性最强的套利，但腿深、抢跑与执行失败会把\"无风险\"变成单边敞口；跨平台（Polymarket vs Kalshi）对冲的最大杀手是语义错配与预言机争议，而不是费率本身。\n\n| 玩法 | 盈利来源 | 核心风险 | 证据口径 |\n|---|---|---|---|\n| 二元拆分 / 合并 | `Yes` + `No` 互补赎回为 1 USDC | 双腿成交时序、链上拆分 / 合并的 gas 与确认延迟 | 代码审计 + 推导 |\n| NegRisk 多结局荷兰账本 | $\\sum_i a_i < 1 - c$ 时买齐全部结局赎回 | 腿深不足、抢跑、执行失败留下单腿、赎回依赖\"恰好一个胜出\" | 代码审计 + 推导 |\n| 跨平台对冲（Polygon/USDC vs CFTC/USD） | 同一事件在两平台的价差 $q_B - q_A$ | 结算源差异、措辞错配、预言机争议、费用曲线建模错误 | practitioner |\n| LLM 语义组合套利 | 跨市场逻辑约束（$A \\subset B$、互斥完备等） | 执行失败与抢跑率高、语义判断本身可错 | practitioner，不作独立策略 |\n\n---\n\n## 1. 二元拆分 / 合并与 NegRisk 多结局荷兰账本\n\n### 1.1 二元互补：原子的是支付，不是时间\n\n条件代币（CTF）市场里 1 USDC 可拆分为 1 `Yes` + 1 `No`，1 `Yes` + 1 `No` 可合并赎回 1 USDC，所以 $q_{\\text{Yes,ask}} + q_{\\text{No,ask}} < 1 - c$ 时同时买入双方再合并即锁定利润。但两腿是**链下 CLOB 订单**，合并是**链上交易**：从第一腿成交到合并确认之间，第二腿价格可以消失。互补套利的真实成本 = 两腿费用 + 合并 gas + 一腿未成交时按市价补齐的滑点。\n\n### 1.2 NegRisk 多结局：$\\sum_i P_i = 1$ 的荷兰账本\n\nNegRisk 事件把 $n$ 个互斥结局包在一个 adapter 合约下：买 `No_i` 等价于\"其他所有结局都 Yes\"，而每个结局各持 1 份则是一张\"事件结算必付 1 USDC\"的凭证，经 adapter 赎回。无套利边界与可执行条件：\n\n$$\\sum_{i=1}^{n} a_i < 1 - \\sum_{i=1}^{n} f_i - \\varepsilon_{\\text{redeem}}, \\qquad \\sum_{i=1}^{n} b_i > 1 + \\sum_{i=1}^{n} f_i + \\varepsilon_{\\text{mint}}$$\n\n其中 $a_i$ / $b_i$ 为第 $i$ 个结局的卖一 / 买一，$f_i$ 为费用，$\\varepsilon$ 为赎回 / 铸造的 gas 与资金锁定摩擦。左边不等式成立时买齐全部结局持有到结算；右边成立时用 1 USDC 铸造整套并分别卖出。\n\n### 1.3 腿深、抢跑与执行失败：从\"无风险\"到单边敞口\n\n1. **腿深**：冷门结局的卖一只有几美元深度，扫穿后的 VWAP 可使 $\\sum_i \\text{VWAP}_i \\ge 1$。可执行规模由最薄的一腿决定，而不是由纸面边缘决定。\n2. **执行失败**：设各腿独立成交概率为 $\\pi_j$，全部成交概率约为 $\\prod_j \\pi_j$——随 $n$ 指数衰减。缺第 $k$ 腿时手里的 $n-1$ 份组合等价于做空 `Yes_k` 的单边赌注：\n   $$\\text{残腿敞口} = \\sum_{i \\ne k} \\text{Yes}_i \\;\\equiv\\; 1 - \\text{Yes}_k$$\n3. **抢跑**：$\\sum_i P_i$ 对所有观察者可见，竞争者在你第一腿成交后立刻拉高其余腿的报价；先扫最薄的腿、再扫深腿，是把 $\\prod_j \\pi_j$ 最大化的经验次序（heuristic）。\n4. **赎回前置条件**：adapter 只在结算后恰好一个结局胜出时按 1 USDC 赎回；预言机给出\"无胜者\"或进入争议流程时，完整组合同样被冻结（见第 4 节）。\n\n工程结论：每次尝试的期望边缘要乘以 $\\prod_j \\pi_j$，而残腿损失必须有**即时对冲**兜底——缺腿立刻市价补齐，或把已成交的腿卖回，而不是\"等等看\"。\n\n### 1.4 LLM 语义组合套利：只配当过滤器\n\n跨市场的逻辑约束（$A \\subset B \\Rightarrow P(A) \\le P(B)$、互斥完备、时间一致性）可以由 LLM 大规模扫描，但每个\"违例\"都需要人工逐字核对措辞，可交易深度极薄，且执行失败率与抢跑率高。从业口径把它当作**候选筛选器**而非独立策略：没有人工确认的措辞等价，不做腿。\n\n---\n\n## 2. `py-clob-client` 代码审计：`neg_risk` 签名域与数量取整\n\n### 2.1 `create_order` 的 `neg_risk` 开关决定签名域\n\n`order_builder/builder.py::create_order` 的调用链：\n\n1. `get_order_amounts(side, size, price, ROUNDING_CONFIG[ti"
+    },
+    {
       "id": "exec-prediction-markets",
       "title": "预测市场微结构与错价套利",
       "domain": "04-execution-microstructure",
@@ -3923,7 +4045,7 @@
       "updated": "2026-12-10",
       "summary": "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。",
       "path": "kb/04-execution-microstructure/prediction-markets.md",
-      "lines": 94,
+      "lines": 96,
       "headings": [
         "定价数学、套利边界与仓位公式",
         "1. 二元合约期望值与时间贴现",
@@ -3935,7 +4057,7 @@
         "失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# 预测市场微结构与错价套利\n\n> **核心判断**：预测市场合约本质是到期支付 $1$ 美元或 $0$ 美元的 **Arrow–Debreu 二元期权**；量化参与的唯一有效命题，是你的**概率校准或跨合约套利速度**能否稳定覆盖买卖价差、手续费、资金锁定机会成本与结算规则基差。\n\n## 定价数学、套利边界与仓位公式\n\n### 1. 二元合约期望值与时间贴现\n\n设事件真实发生概率为 $p$，当前买入 `Yes` 的市场成交价为 $q \\in (0, 1)$，双边交易费与滑点合计 $c$，距结算剩余时间为 $T$（年），无风险利率为 $r$。扣除资金时间成本后的净期望收益为：\n\n$$\\text{EV}_{\\text{net}} = p \\cdot e^{-rT} - q - c$$\n\n若 $T = 0.5$ 年、$r = 4.5\\%$，即便你确认事件 $100\\%$ 发生（$p=1$），$1$ 美元的公允现值也只有 $\\$0.978$；在 $\\$0.985$ 追买看似「白捡 $1.5\\%$」，实则跑输国债。\n\n### 2. 互补合约套利与多结局荷兰账本（Dutch Book）\n\n对于互斥且完备的 $n$ 个结局合约（二元场景即 `Yes` 与 `No`），无套利恒等式要求买盘/卖盘满足：\n\n$$\\sum_{i=1}^{n} q_{i,\\text{ask}} \\ge 1 - c_{\\text{fee}}, \\qquad \\sum_{i=1}^{n} q_{i,\\text{bid}} \\le 1 + c_{\\text{fee}}$$\n\n- **站内合并/拆分套利**：在基于条件代币（CTF）的订单簿上，若 $q_{\\text{Yes, ask}} + q_{\\text{No, ask}} < 1 - c_{\\text{total}}$（例如 $\\$0.47 + \\$0.50 = \\$0.97$），同时买入双方并立刻合并赎回 $1$ 美元即可锁定无风险利润；同理当双边卖价之和 $> 1 + c_{\\text{total}}$ 时，可抵押铸造整套份额拆分卖出。\n- **跨平台套利**：在平台 A 买 `Yes`（$q_A$）同时在平台 B 买 `No`（$1 - q_B$），当 $q_A + (1 - q_B) < 1 - c_{\\text{all}}$ 即形成价差，但必须**逐字核对两家平台的结算数据源与裁决条款**。\n\n### 3. 概率校准（Brier Score）与二元分数凯利\n\n衡量主观或模型概率预测是否优于市场，必须用严格正常评分规则 **Brier Score** 与市场基准做样本外对比：\n\n$$\\text{BS} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - y_i)^2 \\quad (y_i \\in \\{0, 1\\}), \\qquad f^* = \\frac{p - q}{1 - q}$$\n\n其中 $f^*$ 为买入 `Yes` 时的全凯利仓位比例（对应赔率 $b = (1 - q)/q$）。因事件概率估计误差极大且存在相关性聚集（如同一选举周期的州级合约高度共振），实务严格采用 **$\\frac{1}{8}$ 至 $\\frac{1}{4}$ 凯利**，并将单事件簇总敞口封顶。\n\n## 微结构对比：LMSR 自动做市 vs CLOB 订单簿\n\n| 维度 | LMSR（对数市场评分规则 AMM） | CLOB（中央限价订单簿，如主流加密/合规盘） |\n|---|---|---|\n| **定价函数** | 成本函数 $C(\\mathbf{x}) = b\\ln\\!\\sum_i e^{x_i/b}$，瞬时价 $p_i = \\frac{e^{x_i/b}}{\\sum_j e^{x_j/b}}$ | 撮合买卖限价单；`Yes` 买单 $q$ 镜像等价于 `No` 卖单 $1-q$ |\n| **流动性特征** | 永远有报价；流动性深度由参数 $b$ 决定，做市商最大补贴亏损为 $b\\ln n$ | 热门事件价差可缩至 $0.2\\text{--}1\\text{ ¢}$，冷门事件盘口极薄、滑点剧烈 |\n| **主要套利形态** | 信息更新滞后后的单向扫货、跨合约概率约束违背 | 互补单拆分合并套利、做市商挂单返佣/价差捕获、新闻延迟套利 |\n| **核心执行风险** | 大单价格冲击呈指数级抬升 | 双腿套利**单边成交风险（Legging Risk）** 与抢跑撤单 |\n\n## 实证可捕捉的三类结构性错价\n\n1. **热门–冷门偏差（Favorite–Longshot Bias）**：散户因彩票偏好与概率扭曲，系统性高估极低概率事件（市场价 $2\\text{--}8\\text{ ¢}$ 的冷门实际发生率常低于一半），同时低估高确定性事件（$85\\text{--}95\\text{ ¢}$）；系统性做空长尾「不可能叙事」长期正期望，但须严控黑天鹅尾损与组合相关性。\n2. **多结局组合约束违背**：例如「某候选人胜选」与「某政党胜选」或「年内降息 $\\ge 2$ 次」与「年内降息 $\\ge 3$ 次」之间出现违背概率单调性（$P(A) > P(B)$ 当 $A \\subset B$）的错价。\n3. **非主流盘口的新闻反应滞后**：重大宏观/体育/链上治理事件落地后的 5–120 秒内，尾部关联盘口价格更新显著慢于主盘与衍生品市场。\n\n## 可落地 Python 校准与仓位计算片段\n\n```python\nimport math\n\ndef binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25, rf=0.045, frac=0.25):\n    \"\"\"检查互补套利空间，并计算扣除时间贴现与费用后的二元分数凯利仓位。\"\"\"\n    arb_edge = 1.0 - (q_yes_ask + q_no"
+      "body_excerpt": "# 预测市场微结构与错价套利\n\n> **核心判断**：预测市场合约本质是到期支付 $1$ 美元或 $0$ 美元的 **Arrow–Debreu 二元期权**；量化参与的唯一有效命题，是你的**概率校准或跨合约套利速度**能否稳定覆盖买卖价差、手续费、资金锁定机会成本与结算规则基差。\n\n## 定价数学、套利边界与仓位公式\n\n### 1. 二元合约期望值与时间贴现\n\n设事件真实发生概率为 $p$，当前买入 `Yes` 的市场成交价为 $q \\in (0, 1)$，双边交易费与滑点合计 $c$，距结算剩余时间为 $T$（年），无风险利率为 $r$。扣除资金时间成本后的净期望收益为：\n\n$$\\text{EV}_{\\text{net}} = p \\cdot e^{-rT} - q - c$$\n\n若 $T = 0.5$ 年、$r = 4.5\\%$，即便你确认事件 $100\\%$ 发生（$p=1$），$1$ 美元的公允现值也只有 $\\$0.978$；在 $\\$0.985$ 追买看似「白捡 $1.5\\%$」，实则跑输国债。\n\n### 2. 互补合约套利与多结局荷兰账本（Dutch Book）\n\n对于互斥且完备的 $n$ 个结局合约（二元场景即 `Yes` 与 `No`），无套利恒等式要求买盘/卖盘满足：\n\n$$\\sum_{i=1}^{n} q_{i,\\text{ask}} \\ge 1 - c_{\\text{fee}}, \\qquad \\sum_{i=1}^{n} q_{i,\\text{bid}} \\le 1 + c_{\\text{fee}}$$\n\n- **站内合并/拆分套利**：在基于条件代币（CTF）的订单簿上，若 $q_{\\text{Yes, ask}} + q_{\\text{No, ask}} < 1 - c_{\\text{total}}$（例如 $\\$0.47 + \\$0.50 = \\$0.97$），同时买入双方并立刻合并赎回 $1$ 美元即可锁定无风险利润；同理当双边卖价之和 $> 1 + c_{\\text{total}}$ 时，可抵押铸造整套份额拆分卖出。\n- **跨平台套利**：在平台 A 买 `Yes`（$q_A$）同时在平台 B 买 `No`（$1 - q_B$），当 $q_A + (1 - q_B) < 1 - c_{\\text{all}}$ 即形成价差，但必须**逐字核对两家平台的结算数据源与裁决条款**；NegRisk 多结局的 $\\sum_i P_i = 1$ 荷兰账本、`py-clob-client` 的 `neg_risk` 签名域、按价格建模的 Kalshi 费用曲线与 UMA 预言机争议流程见 [Polymarket 套利实战卡](polymarket-arbitrage-negrisk-and-oracle-risk.md)。\n\n### 3. 概率校准（Brier Score）与二元分数凯利\n\n衡量主观或模型概率预测是否优于市场，必须用严格正常评分规则 **Brier Score** 与市场基准做样本外对比：\n\n$$\\text{BS} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - y_i)^2 \\quad (y_i \\in \\{0, 1\\}), \\qquad f^* = \\frac{p - q}{1 - q}$$\n\n其中 $f^*$ 为买入 `Yes` 时的全凯利仓位比例（对应赔率 $b = (1 - q)/q$）。因事件概率估计误差极大且存在相关性聚集（如同一选举周期的州级合约高度共振），实务严格采用 **$\\frac{1}{8}$ 至 $\\frac{1}{4}$ 凯利**，并将单事件簇总敞口封顶。\n\n## 微结构对比：LMSR 自动做市 vs CLOB 订单簿\n\n| 维度 | LMSR（对数市场评分规则 AMM） | CLOB（中央限价订单簿，如主流加密/合规盘） |\n|---|---|---|\n| **定价函数** | 成本函数 $C(\\mathbf{x}) = b\\ln\\!\\sum_i e^{x_i/b}$，瞬时价 $p_i = \\frac{e^{x_i/b}}{\\sum_j e^{x_j/b}}$ | 撮合买卖限价单；`Yes` 买单 $q$ 镜像等价于 `No` 卖单 $1-q$ |\n| **流动性特征** | 永远有报价；流动性深度由参数 $b$ 决定，做市商最大补贴亏损为 $b\\ln n$ | 热门事件价差可缩至 $0.2\\text{--}1\\text{ ¢}$，冷门事件盘口极薄、滑点剧烈 |\n| **主要套利形态** | 信息更新滞后后的单向扫货、跨合约概率约束违背 | 互补单拆分合并套利、做市商挂单返佣/价差捕获、新闻延迟套利 |\n| **核心执行风险** | 大单价格冲击呈指数级抬升 | 双腿套利**单边成交风险（Legging Risk）** 与抢跑撤单 |\n\n## 实证可捕捉的三类结构性错价\n\n1. **热门–冷门偏差（Favorite–Longshot Bias）**：散户因彩票偏好与概率扭曲，系统性高估极低概率事件（市场价 $2\\text{--}8\\text{ ¢}$ 的冷门实际发生率常低于一半），同时低估高确定性事件（$85\\text{--}95\\text{ ¢}$）；系统性做空长尾「不可能叙事」长期正期望，但须严控黑天鹅尾损与组合相关性。\n2. **多结局组合约束违背**：例如「某候选人胜选」与「某政党胜选」或「年内降息 $\\ge 2$ 次」与「年内降息 $\\ge 3$ 次」之间出现违背概率单调性（$P(A) > P(B)$ 当 $A \\subset B$）的错价。\n3. **非主流盘口的新闻反应滞后**：重大宏观/体育/链上治理事件落地后的 5–120 秒内，尾部关联盘口价格更新显著慢于主盘与衍生品市场。\n\n## 可落地 Python 校准与仓位计算片段\n\n```python\nimport math\n\ndef binary_kel"
     },
     {
       "id": "exec-queue-position-and-latency-modeling",
@@ -4167,7 +4289,7 @@
       "updated": "2026-12-10",
       "summary": "Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。",
       "path": "kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md",
-      "lines": 87,
+      "lines": 88,
       "headings": [
         "1. 信号标准化（Forecast Scaling）与封顶（Capping）",
         "2. 组合加权与预测分散乘数（FDM）",
@@ -4176,7 +4298,7 @@
         "5. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架\n\n> **核心判断**：多策略、多品种组合最容易犯的错误是“信号量纲混杂”与“分散后未同步放大杠杆导致风险利用率过低”；Rob Carver 在 PySystemTrade 中建立的 **Forecast 标准化（均值 10 / 封顶 20）+ FDM/IDM 分散乘数**体系，实现了策略信号与品种仓位的彻底解耦。\n\n---\n\n## 1. 信号标准化（Forecast Scaling）与封顶（Capping）\n\n不同策略输出的原始信号量纲完全不同（如均线差值是价格点数、Carry 是年化基差、RSI 是 0–100）。Carver 规定所有策略输出必须先标准化为 **Forecast**：\n\n1. **均值绝对值标准化**：\n   $$\\text{Forecast}_t = \\text{RawSignal}_t \\times \\text{Scalar}, \\quad \\mathbb{E}[|\\text{Forecast}|] \\approx 10$$\n   - $+10$ 代表“标准强度的做多信号”，$-10$ 代表“标准强度的做空信号”，$0$ 代表空仓。\n   - **重要原则**：`Scalar` 应按策略族跨全品种池（Pooled）或用扩展窗口估计，避免针对单一品种过拟合。\n2. **硬封顶（Capping at $\\pm 20$）**：\n   $$\\text{Forecast}_{\\text{capped}} = \\text{clip}(\\text{Forecast}, -20, +20)$$\n   - 防止极端异常值（如暴涨暴跌时的巨额均线偏离）触发失控的满仓甚至爆仓杠杆。\n\n---\n\n## 2. 组合加权与预测分散乘数（FDM）\n\n假设单品种上运行 $M$ 个交易规则，规则权重为 $w_1, \\dots, w_M$（$\\sum w_i = 1$），相关矩阵为 $\\rho_f$。若直接加权求和，由于信号之间不完全相关，合并信号的绝对均值会小于 10（被“平均掉”了）。\n\n因此需要乘以 **预测分散乘数（Forecast Diversification Multiplier, FDM）**：\n\n$$\\text{FDM} = \\frac{1}{\\sqrt{w^\\top \\rho_f w}} \\ge 1$$\n\n$$\\text{CombinedForecast} = \\text{clip}\\left( \\text{FDM} \\times \\sum_{i=1}^{M} w_i \\cdot \\text{Forecast}_i,\\ -20,\\ +20 \\right)$$\n\n- 若两策略完全不相关（$\\rho=0$）且等权，则 $\\text{FDM} = \\sqrt{2} \\approx 1.414$；\n- 实盘中 Carver 建议将 FDM 封顶在 **2.5** 以内，防止相关性估计偏低导致过度杠杆。\n\n---\n\n## 3. 品种分散乘数（IDM）与最终头寸公式\n\n同理，组合持有 $N$ 个品种，品种权重为 $v_1, \\dots, v_N$（$\\sum v_j = 1$），品种收益相关矩阵为 $\\rho_r$。为使整个组合达到目标年化波动率 $\\sigma_{\\text{target}}$，需引入 **品种分散乘数（Instrument Diversification Multiplier, IDM）**：\n\n$$\\text{IDM} = \\frac{1}{\\sqrt{v^\\top \\rho_r v}} \\ge 1$$\n\n最终单个品种的目标合约手数（Subsystems Position $\\times v_j \\times \\text{IDM}$）为：\n\n$$\\text{Position}_{j,t} = \\frac{\\text{Capital} \\times \\sigma_{\\text{target}}}{\\text{ContractValue}_j \\times \\sigma_{j,t}} \\times \\frac{\\text{CombinedForecast}_{j,t}}{10} \\times v_j \\times \\text{IDM}$$\n\n其中 $\\text{ContractValue}_j = \\text{Price}_j \\times \\text{Multiplier}_j \\times \\text{FX}_j$，$\\sigma_{j,t}$ 为品种近期年化波动率（通常用指数加权移动平均 EWMA 结合长期均值混合估计）。\n\n---\n\n## 4. 工程取舍与适用场景\n\n- **彻底解耦**：信号研发者只需输出期望绝对值为 10 的时间序列，无需关心账户资金量、合约乘数或品种波动率；风控与仓位层统一由 $\\sigma_{\\text{target}}$、IDM 和手数取整接管。\n- **动态平滑**：对相关性矩阵 $\\rho_f, \\rho_r$ 采用长窗口（如 1–3 年）低频更新，并对 IDM 设上限（如 2.5），避免短期相关性下降诱导组合在牛市尾部加满杠杆。\n- **适用场景**：多品种期货 CTA、多币种永续合约趋势/套息组合、多子策略信号聚合。\n\n---\n\n## 5. 失效方式与局限边界\n\n1. **危机时 IDM 反向失效**：IDM 假设历史相关性在未来维持；一旦发生流动性危机导致全市场相关性趋 1（真实 IDM 瞬间跌回 1.0），按历史 IDM=2.5 持仓的组合实际波动率会暴涨至目标的 2.5 倍。\n2. **连续调仓带来高换手**：Forecast 随价格逐日波动，若直接按公式调仓会产生大量零碎手数交易；必须配合**调仓缓冲区（Buffering）** 使用。\n3. **小资金离散化误差**：对于高面值期货合约（如股指期货），小账户无法精确表达 $0.3$ 手或 Forecast 从 10 "
+      "body_excerpt": "# Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架\n\n> **核心判断**：多策略、多品种组合最容易犯的错误是“信号量纲混杂”与“分散后未同步放大杠杆导致风险利用率过低”；Rob Carver 在 PySystemTrade 中建立的 **Forecast 标准化（均值 10 / 封顶 20）+ FDM/IDM 分散乘数**体系，实现了策略信号与品种仓位的彻底解耦。\n\n---\n\n## 1. 信号标准化（Forecast Scaling）与封顶（Capping）\n\n不同策略输出的原始信号量纲完全不同（如均线差值是价格点数、Carry 是年化基差、RSI 是 0–100）。Carver 规定所有策略输出必须先标准化为 **Forecast**：\n\n1. **均值绝对值标准化**：\n   $$\\text{Forecast}_t = \\text{RawSignal}_t \\times \\text{Scalar}, \\quad \\mathbb{E}[|\\text{Forecast}|] \\approx 10$$\n   - $+10$ 代表“标准强度的做多信号”，$-10$ 代表“标准强度的做空信号”，$0$ 代表空仓。\n   - **重要原则**：`Scalar` 应按策略族跨全品种池（Pooled）或用扩展窗口估计，避免针对单一品种过拟合。\n2. **硬封顶（Capping at $\\pm 20$）**：\n   $$\\text{Forecast}_{\\text{capped}} = \\text{clip}(\\text{Forecast}, -20, +20)$$\n   - 防止极端异常值（如暴涨暴跌时的巨额均线偏离）触发失控的满仓甚至爆仓杠杆。\n\n---\n\n## 2. 组合加权与预测分散乘数（FDM）\n\n假设单品种上运行 $M$ 个交易规则，规则权重为 $w_1, \\dots, w_M$（$\\sum w_i = 1$），相关矩阵为 $\\rho_f$。若直接加权求和，由于信号之间不完全相关，合并信号的绝对均值会小于 10（被“平均掉”了）。\n\n因此需要乘以 **预测分散乘数（Forecast Diversification Multiplier, FDM）**：\n\n$$\\text{FDM} = \\frac{1}{\\sqrt{w^\\top \\rho_f w}} \\ge 1$$\n\n$$\\text{CombinedForecast} = \\text{clip}\\left( \\text{FDM} \\times \\sum_{i=1}^{M} w_i \\cdot \\text{Forecast}_i,\\ -20,\\ +20 \\right)$$\n\n- 若两策略完全不相关（$\\rho=0$）且等权，则 $\\text{FDM} = \\sqrt{2} \\approx 1.414$；\n- 实盘中 Carver 建议将 FDM 封顶在 **2.5** 以内，防止相关性估计偏低导致过度杠杆。\n\n---\n\n## 3. 品种分散乘数（IDM）与最终头寸公式\n\n同理，组合持有 $N$ 个品种，品种权重为 $v_1, \\dots, v_N$（$\\sum v_j = 1$），品种收益相关矩阵为 $\\rho_r$。为使整个组合达到目标年化波动率 $\\sigma_{\\text{target}}$，需引入 **品种分散乘数（Instrument Diversification Multiplier, IDM）**：\n\n$$\\text{IDM} = \\frac{1}{\\sqrt{v^\\top \\rho_r v}} \\ge 1$$\n\n最终单个品种的目标合约手数（Subsystems Position $\\times v_j \\times \\text{IDM}$）为：\n\n$$\\text{Position}_{j,t} = \\frac{\\text{Capital} \\times \\sigma_{\\text{target}}}{\\text{ContractValue}_j \\times \\sigma_{j,t}} \\times \\frac{\\text{CombinedForecast}_{j,t}}{10} \\times v_j \\times \\text{IDM}$$\n\n其中 $\\text{ContractValue}_j = \\text{Price}_j \\times \\text{Multiplier}_j \\times \\text{FX}_j$，$\\sigma_{j,t}$ 为品种近期年化波动率（通常用指数加权移动平均 EWMA 结合长期均值混合估计）。\n\n---\n\n## 4. 工程取舍与适用场景\n\n- **彻底解耦**：信号研发者只需输出期望绝对值为 10 的时间序列，无需关心账户资金量、合约乘数或品种波动率；风控与仓位层统一由 $\\sigma_{\\text{target}}$、IDM 和手数取整接管。\n- **动态平滑**：对相关性矩阵 $\\rho_f, \\rho_r$ 采用长窗口（如 1–3 年）低频更新，并对 IDM 设上限（如 2.5），避免短期相关性下降诱导组合在牛市尾部加满杠杆。\n- **适用场景**：多品种期货 CTA、多币种永续合约趋势/套息组合、多子策略信号聚合。\n- **相关性向单位阵收缩的轻量替代**：`tschm/TinyCTA` 不维护手工 IDM 表，而是用 EWMA 估计相关矩阵后按 `shrink` 向单位阵收缩（并对相关 / 波动率窗口施加 `corr ≥ vola` 约束），再把单位范数风险仓位除以 EWMA 波动率得到现金仓位。好处是 IDM 随样本自动更新、不会因手调表而过时；代价是分散化乘数随 `shrink` 增大趋近 1（系统性保守），且不区分同类与跨类品种。它是 IDM 公式 $1/\\sqrt{v^\\top \\rho_r v}$ 的\"在线估计\"版，与[管理期货 CTA 基金层架构](../02"
     },
     {
       "id": "risk-correlation-breakdown-and-diversification",
@@ -4595,6 +4717,42 @@
       "body_excerpt": "# 另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减\n\n> **核心判断**：另类数据（新闻、财报电话会、社交媒体、链上资金流）最大的工程陷阱不是“算力不够”，而是**把“事件发生时间”当成“市场可见时间”**，以及用包含未来历史记忆的预训练大模型（LLM）回测历史情绪得分带来的**隐性前视泄露**。\n\n---\n\n## 1. 主流另类数据源与信号特征图谱\n\n| 数据类别 | 典型代表 | 常见有效信号维度 | 典型 Alpha 半衰期 |\n| :--- | :--- | :--- | :--- |\n| **监管公告与财报文本** | SEC 10-K/8-K、Earnings Call 逐字稿 | 文本相似度变化（如风险章节增删）、管理层语气不确定性、QA 环节回避度 | 数天至数周（PEAD 漂移） |\n| **实时财经新闻与突发快讯** | 彭博/路透/加密快讯流 | 事件冲击分类（并购、监管、黑客、解锁）、突发情绪极性突变 | **数秒至数小时**（极度拥挤） |\n| **社交情绪与注意力** | X/Reddit 讨论量、搜索指数 | 散户情绪极端分歧度、异常讨论量飙升（作为反转或波动率放大因子） | 数小时至数天（高噪音） |\n| **链上与微结构衍生** | 交易所净流入流出、巨鲸钱包、稳定币铸造 | 长期持币者派发、期权偏度与隐含波动率期限结构、资金费率极端拥挤 | 数小时至数周 |\n\n---\n\n## 2. 四大对齐陷阱（Alignment Pitfalls）\n\n1. **发布时间 vs 归属期错位（PIT 污染）**：\n   - 财经网站常把盘后 16:30 发布的财报新闻标注在当日日期上；若回测按当日 16:00 收盘价撮合，就会产生严重前视。必须精确到**秒级发布时间戳 + 网络抓取延迟缓冲**，对齐到下一个可交易 Bar。\n2. **新闻聚合商的回溯修改（Backfill / Restated Sentiment）**：\n   - 部分情绪数据商会在历史某天发生重大事件后，回溯更新相关实体的标签映射或重新跑新版模型，导致历史数据暗含未来信息。\n3. **LLM 预训练时间截断污染（LLM Lookahead）**：\n   - 直接用 2024 年发布的通用大模型给 2021 年的新闻或财报打“未来涨跌预期分”，模型权重里已经记住了某公司后来暴雷或大涨的事实（即使只输入新闻标题，模型对实体名称的隐含先验也已污染）。**对策**：严格限定指令只做纯语言学分类（中性/正面/负面事实抽取），禁止询问价格预测，或使用历史时间点前冻结的小型专用模型（如 FinBERT）。\n4. **链上标签的事后归因偏差（Entity Tagging Bias）**：\n   - 某钱包地址是在 2023 年才被链上分析平台标记为“某破产基金地址”的，若将该标签反推回 2021 年做“聪明钱追踪”回测，属于典型的未来标签泄露。\n\n---\n\n## 3. 工程取舍与 Alpha 衰减治理\n\n- **低成本检验法（增量 IC 检验）**：不要直接把 50 个另类特征塞进黑盒模型，先检验另类特征在**正交化（剥离动量、波动率、市值、行业）** 之后的残差 RankIC 是否显著且稳健。\n- **数据采购 ROI 评估**：商业另类数据往往年费高昂且随购买机构增多而迅速衰减（Alpha Decay）；在签约前必须用历史样本做扣除真实冲击成本与管理费后的**容量与净收益测算**。\n\n---\n\n## 4. 失效方式与局限边界\n\n1. **机器人水军与协同操纵**：社交媒体与链上转账极易被项目方或量化对手方低成本刷量（Sybil Attack），纯计数量化指标在极端行情中会变成反向收割诱饵。\n2. **极短半衰期导致无法容量化**：突发新闻情绪的大部分价格发现往往在 1–30 秒内由做市商与新闻抢单机器完成，中低频策略在信号确认后再入场，往往只接到脉冲尾部的滑点。\n3. **数据源停更与口径突变（Schema Drift）**：另类数据商常因监管合规、爬虫反爬或商业停止运营而突然断供，或悄悄更改情绪评分算法口径；生产依赖外部另类数据时必须内置降级开关（Fallback to Core Alpha）。\n4. **多语言与金融反讽误判**：通用情感词典或轻量模型常将“亏损收窄（Narrowed Loss）”误判为负面，或无法识别财报问答中的委婉负面暗示，需结合领域微调与事件类型标签校验。\n5. **非结构化文本实体消歧失败**：新闻中简称（如同名代币、多义公司简称）映射错误会把无关新闻的利空归因到错误标的，生产管道必须维护带时间戳的精确实体映射表（Entity Resolution）。\n\n---\n\n## 关联卡片\n\n- [ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理](ml4t-end-to-end-pipeline.md)\n- [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [量化模型选型：树模型 vs Transformer vs 线性模型在低信噪比下的表现](transformer-vs-tabular-in-quant.md)"
     },
     {
+      "id": "sys-china-futures-cta-vnpy",
+      "title": "国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界",
+      "domain": "06-research-systems",
+      "subdomain": "execution-frameworks",
+      "kind": "architecture",
+      "markets": [
+        "futures"
+      ],
+      "tags": [
+        "vnpy",
+        "vnpy_ctastrategy",
+        "cta",
+        "ctp",
+        "backtesting",
+        "china-futures",
+        "cta-template",
+        "execution-framework"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（CtaTemplate → BacktestingEngine → CtaEngine + CTP），但其回测统计把线性年化命名为 CAGR、用 240 天年化收益却用 252 天年化下行风险，模板固定手数与 ±5 价格偏移忽略波动率与 pricetick。",
+      "path": "kb/06-research-systems/china-futures-cta-engineering-vnpy.md",
+      "lines": 140,
+      "headings": [
+        "1. 生命周期：CtaTemplate → BacktestingEngine → CtaEngine + CTP",
+        "2. 统计口径陷阱：`backtesting.py::calculate_statistics`",
+        "3. 模板陷阱：`strategies/atr_rsi_strategy.py::AtrRsiStrategy`",
+        "4. 国内期货实盘工程要点（practitioner）",
+        "5. 回测与实盘差异表",
+        "6. 审计范围与修复清单",
+        "失效方式与局限边界",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界\n\n> **核心判断**：`vnpy_ctastrategy` 把国内期货 CTA 的\"同一份策略代码、回测与实盘共用\"做成了事实标准——`CtaTemplate` 回调 → `BacktestingEngine`（BAR / TICK）→ 实盘 `CtaEngine` + CTP 网关，路径清晰、接口稳定。但它的回测统计**系统性偏乐观**：线性年化收益被命名为 `cagr_value`，收益按 `annual_days=240` 年化而下行风险却用 $\\sqrt{252}$，回撤比用总收益而非年化收益；自带策略模板 `fixed_size=1` 与 `close ± 5` 的价格偏移则完全忽略波动率缩放与 `pricetick`。直接拿默认统计口径比较多年样本，等于用一把刻度不对的尺子量策略。\n\n| 维度 | 结论 |\n|---|---|\n| 仓库 | `vnpy/vnpy_ctastrategy`（MIT，234★，最后推送 2026-10）；`CtpGateway` 在独立的 `.vnpy_ctp` 包 |\n| 分层 | `CtaTemplate` 策略基类 → `BacktestingEngine`（BAR / TICK）→ 实盘 `CtaEngine` + CTP 网关 |\n| 统计陷阱 | 线性年化命名为 CAGR；`annual_days=240` 却用 $\\sqrt{252}$ 年化下行风险；回撤比用总收益 |\n| 模板陷阱 | `fixed_size=1` 固定手数；`close ± 5` 价格偏移忽略 `pricetick` |\n| 适合 | 国内期货 CTA 研究原型、CTP 实盘路由、策略生命周期教学 |\n| 不适合 | 直接用默认统计口径做多年样本比较；把模板当生产策略 |\n\n---\n\n## 1. 生命周期：CtaTemplate → BacktestingEngine → CtaEngine + CTP\n\n```text\n                 ┌──────────────────────── CtaTemplate ────────────────────────┐\n                 │ on_init / on_start / on_stop   on_tick / on_bar             │\n                 │ on_order / on_trade            load_bar / load_tick (预热)  │\n                 │ send_order + buy/short/sell/cover 封装   cancel / cancel_all │\n                 │ ArrayManager（K 线序列 → 指标数组）                           │\n                 └───────────────┬───────────────────────────┬────────────────┘\n                                 │                           │\n                BacktestingEngine（研究）                    CtaEngine（实盘）\n   set_parameters(vt_symbol, interval, rate,        把 gateway 的 EVENT_TICK 路由给策略，\n   slippage, size, pricetick, capital, annual_days, 把策略订单送到 gateway，维护\n   mode = BAR / TICK) → load_data → run_backtesting  order/trade/position/account 状态\n   → calculate_result → calculate_statistics                    │\n   → show_chart                                              CtpGateway（.vnpy_ctp）\n                                                            TdApi 报单 / 查询，MdApi 行情\n                                                            EVENT_TICK / ORDER / TRADE /\n                                                            POSITION / ACCOUNT / LOG / CONTRACT\n```\n\n研究路径与实盘路径共享 `CtaTemplate`，这是 vnpy 最大的工程价值：策略作者只实现回调与下单意图，撮合、账户、状态机由引擎接管。代价是**回测撮合与实盘撮合不是同一套代码**——第 5 节把差异列成表。\n\n---\n\n## 2. 统计口径陷阱：`backtesting.py::calculate_statistics`\n\n默认参数：`capital = 1_000_000`、`annual_days = 240`（国内交易日）、`mode = BAR`；`rate / slippage / size / pricetick` 由 `set_parameters` 按合约设置。统计部分的四个事实：\n\n| 位置 | 代码事实 | 问题 | 正确口径 |"
+    },
+    {
       "id": "sys-crypto-factor-layer",
       "title": "面向 CEX 中低频研究的加密因子层设计",
       "domain": "06-research-systems",
@@ -4973,7 +5131,7 @@
       "updated": "2026-12-10",
       "summary": "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。",
       "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
-      "lines": 121,
+      "lines": 130,
       "headings": [
         "1. 行情接入与数据管道层",
         "2. 因子研究、计量统计与衍生品定价层",
@@ -5051,7 +5209,7 @@
       "updated": "2026-12-10",
       "summary": "PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。",
       "path": "kb/06-research-systems/pysystemtrade-architecture.md",
-      "lines": 82,
+      "lines": 84,
       "headings": [
         "1. 核心架构：Pipeline Stage + DataBlob + Cache",
         "工程设计亮点",
@@ -5059,7 +5217,7 @@
         "3. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路\n\n> **核心判断**：PySystemTrade 不是追求纳秒级速度的高频框架，而是“**如何正确地构建一个永不崩溃、低过拟合、可全自动运行的多品种期货 CTA 组合**”的工程教科书；它把信号生成、规则加权、品种配权、缓冲区调仓与实盘执行拆解为彻底正交的管道阶段（Stages）。\n\n---\n\n## 1. 核心架构：Pipeline Stage + DataBlob + Cache\n\nPySystemTrade（`pst-group/pysystemtrade`）的 `System` 对象由一串可插拔的 **Stage** 组成，数据流严格单向传递（DAG），并通过 `system.cache` 自动缓存中间结果避免重复计算：\n\n```text\nsimData (期货历史价格/展期拼接/FX汇率/合约参数)\n   │\n   ▼\n[1. Rules]          各子策略独立输出 Raw Forecast（如 EWMAC、Carry、Breakout）\n   │\n   ▼\n[2. ForecastScale]  跨品种池化缩放（E[|Forecast|]=10）并硬封顶 ±20\n   │\n   ▼\n[3. ForecastCombine]按规则相关性矩阵计算 FDM，加权合并为 CombinedForecast\n   │\n   ▼\n[4. PositionSize]   结合目标年化波动率、品种近期波动率、资本金计算子系统头寸\n   │\n   ▼\n[5. Portfolio]      按品种权重 × IDM 汇总全组合理论最优手数\n   │\n   ▼\n[6. Buffering/Cost] 应用 10% No-Trade Band 与整数手数取整 → 最终目标仓位\n   │\n   ▼\n[7. Production/IB]  每日定时生成差异订单，经 IBKR API 执行、对账与展期管理\n```\n\n### 工程设计亮点\n1. **期货连续合约的“Back-Adjusted + Raw Price”双轨制**：计算收益率与均线信号使用消除跳空的后复权拼接序列（`backadjusted`），而计算当前合约名义价值与波动率比例时严格使用真实未复权价格（`underlying`），彻底避免负价格或百分比波动率失真。\n2. **显式配置驱动（YAML Config + 缺省继承）**：所有品种参数、交易规则、权重与封顶值全部通过声明式 YAML 管理，研究阶段与生产阶段共享同一套 `System` 定义。\n3. **内置反过拟合约束（Handcrafted Weights / Shrinkage）**：支持手动分组配权（Handcrafting）与基于样本外扩展窗口（Expanding Window）的权重/标定估计，严禁在全样本上直接跑无约束优化。\n\n---\n\n## 2. 工程取舍与适用场景\n\n| 维度 | 优势 | 局限与代价 |\n| :--- | :--- | :--- |\n| **策略范式** | 多品种期货 CTA（趋势、Carry、偏度、季节性等中低频策略）的黄金标准 | 纯面向日频/数小时级再平衡，**完全不适合日内高频或毫秒级订单簿策略** |\n| **实盘耦合** | 自带完整的期货展期日历（Roll Calendar）、滑点监控、盈亏归因与 IBKR 接口 | 生产模块深度绑定 Interactive Brokers（IBKR）与 ArcticDB/Parquet，迁移至加密永续需重写数据与执行层 |\n| **研究效率** | `system.cache` + 标准化 Stage 极大简化了消融实验与成本敏感性测试 | 基于 Pandas 逐品种串行/字典循环，品种数扩至数千只股票时内存与速度会遇到瓶颈 |\n\n---\n\n## 3. 失效方式与局限边界\n\n1. **展期日历与流动性切换风险**：期货主力合约切换（Roll）若未及时跟进真实成交量/持仓量迁移，可能出现向已无流动性的近月合约发单或基差跳变错误。\n2. **日频采样忽略日内止损**：标准 PySystemTrade 按日终或固定时段检查信号与波动率；在极端日内崩盘（如商品连续跌停或闪崩）时，依赖次日调仓会承受较大的日内裸露风险（需配合盘中止损或熔断模块）。\n3. **GPL-3.0 开源协议约束**：`pysystemtrade` 采用 GPL-3.0 协议，商业闭源衍生系统需注意传染性条款（但内部自用部署运行不受限制）。\n\n---\n\n## 关联卡片\n\n- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)\n- [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)\n- [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](timeseries-storage-parquet-duckdb-clickhouse.md)"
+      "body_excerpt": "# PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路\n\n> **核心判断**：PySystemTrade 不是追求纳秒级速度的高频框架，而是“**如何正确地构建一个永不崩溃、低过拟合、可全自动运行的多品种期货 CTA 组合**”的工程教科书；它把信号生成、规则加权、品种配权、缓冲区调仓与实盘执行拆解为彻底正交的管道阶段（Stages）。\n\n---\n\n## 1. 核心架构：Pipeline Stage + DataBlob + Cache\n\nPySystemTrade（`pst-group/pysystemtrade`）的 `System` 对象由一串可插拔的 **Stage** 组成，数据流严格单向传递（DAG），并通过 `system.cache` 自动缓存中间结果避免重复计算：\n\n```text\nsimData (期货历史价格/展期拼接/FX汇率/合约参数)\n   │\n   ▼\n[1. Rules]          各子策略独立输出 Raw Forecast（如 EWMAC、Carry、Breakout）\n   │\n   ▼\n[2. ForecastScale]  跨品种池化缩放（E[|Forecast|]=10）并硬封顶 ±20\n   │\n   ▼\n[3. ForecastCombine]按规则相关性矩阵计算 FDM，加权合并为 CombinedForecast\n   │\n   ▼\n[4. PositionSize]   结合目标年化波动率、品种近期波动率、资本金计算子系统头寸\n   │\n   ▼\n[5. Portfolio]      按品种权重 × IDM 汇总全组合理论最优手数\n   │\n   ▼\n[6. Buffering/Cost] 应用 10% No-Trade Band 与整数手数取整 → 最终目标仓位\n   │\n   ▼\n[7. Production/IB]  每日定时生成差异订单，经 IBKR API 执行、对账与展期管理\n```\n\n### 工程设计亮点\n1. **期货连续合约的“Back-Adjusted + Raw Price”双轨制**：计算收益率与均线信号使用消除跳空的后复权拼接序列（`backadjusted`），而计算当前合约名义价值与波动率比例时严格使用真实未复权价格（`underlying`），彻底避免负价格或百分比波动率失真。\n2. **显式配置驱动（YAML Config + 缺省继承）**：所有品种参数、交易规则、权重与封顶值全部通过声明式 YAML 管理，研究阶段与生产阶段共享同一套 `System` 定义。\n3. **内置反过拟合约束（Handcrafted Weights / Shrinkage）**：支持手动分组配权（Handcrafting）与基于样本外扩展窗口（Expanding Window）的权重/标定估计，严禁在全样本上直接跑无约束优化。\n\n---\n\n## 2. 工程取舍与适用场景\n\n| 维度 | 优势 | 局限与代价 |\n| :--- | :--- | :--- |\n| **策略范式** | 多品种期货 CTA（趋势、Carry、偏度、季节性等中低频策略）的黄金标准 | 纯面向日频/数小时级再平衡，**完全不适合日内高频或毫秒级订单簿策略** |\n| **实盘耦合** | 自带完整的期货展期日历（Roll Calendar）、滑点监控、盈亏归因与 IBKR 接口 | 生产模块深度绑定 Interactive Brokers（IBKR）与 ArcticDB/Parquet，迁移至加密永续需重写数据与执行层 |\n| **研究效率** | `system.cache` + 标准化 Stage 极大简化了消融实验与成本敏感性测试 | 基于 Pandas 逐品种串行/字典循环，品种数扩至数千只股票时内存与速度会遇到瓶颈 |\n\n---\n\n## 3. 失效方式与局限边界\n\n1. **展期日历与流动性切换风险**：期货主力合约切换（Roll）若未及时跟进真实成交量/持仓量迁移，可能出现向已无流动性的近月合约发单或基差跳变错误。\n2. **日频采样忽略日内止损**：标准 PySystemTrade 按日终或固定时段检查信号与波动率；在极端日内崩盘（如商品连续跌停或闪崩）时，依赖次日调仓会承受较大的日内裸露风险（需配合盘中止损或熔断模块）。\n3. **GPL-3.0 开源协议约束**：`pysystemtrade` 采用 GPL-3.0 协议，商业闭源衍生系统需注意传染性条款（但内部自用部署运行不受限制）。\n\n---\n\n## 关联卡片\n\n- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)\n- [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)\n- [管理期货 CTA 基金层架构：多资产 × 多速度 × 波动率目标 × Carry 互补](../02-strategies/multi-asset/managed-futures-cta-architecture.md)\n- [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期与统计口径陷阱](china-futures-cta-engineering-vnpy.md)\n- [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](timeseries-storage-parquet-duckdb"
     },
     {
       "id": "sys-qlib-methodology-and-crypto-migration",
