@@ -68,5 +68,5 @@ pct_above_sma50 = (close_panel > close_panel.rolling(50).mean()).mean(axis=1)
 
 - [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](cot-and-sentiment-positioning.md)
 - [趋势过滤资产配置](../02-strategies/multi-asset/trend-filter-asset-allocation.md)
-- [回撤与崩盘管理](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘管理](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [加密截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)

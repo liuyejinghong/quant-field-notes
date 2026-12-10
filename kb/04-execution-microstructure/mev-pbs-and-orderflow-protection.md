@@ -63,6 +63,6 @@ summary: "链上公共内存池的交易排序透明性催生了三明治抢跑�
 ## 关联卡片
 
 - [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](uniswap-v3-lvr-and-jit.md)
-- [DeFi 与自动做市商 AMM 基础](defi-and-amms.md)
+- [DeFi 与自动做市商 AMM 基础](uniswap-v3-lvr-and-jit.md)
 - [链上数据与指标分析](onchain-data.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)

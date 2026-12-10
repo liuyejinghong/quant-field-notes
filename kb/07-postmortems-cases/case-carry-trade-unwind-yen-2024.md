@@ -66,7 +66,7 @@ summary: "2024 年 8 月初日本央行意外加息叠加美国非农走弱，�
 
 ## 关联卡片
 
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：2018 波动率末日 XIV 归零](case-volmageddon-xiv-2018.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [案例尸检：2009 动量崩盘与动态波动率缩放补救](case-momentum-crash-2009.md)

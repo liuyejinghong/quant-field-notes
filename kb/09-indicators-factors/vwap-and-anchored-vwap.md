@@ -69,5 +69,5 @@ vwap_z = (close - r_vwap) / np.sqrt(r_var + 1e-12)
 
 - [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)
-- [最优执行与 VWAP/TWAP 拆单](../02-strategies/market-microstructure/optimal-execution.md)
+- [最优执行与 VWAP/TWAP 拆单](../04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md)
 - [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)

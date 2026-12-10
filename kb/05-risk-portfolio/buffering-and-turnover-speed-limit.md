@@ -78,4 +78,4 @@ $$\text{Cost}_{\text{SR}} = \text{Turnover}_{\text{annual}} \times \text{OneWayC
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](mvo-shrinkage-and-black-litterman.md)
-- [仓位管理](position-sizing.md)
+- [仓位管理](kelly-criterion.md)

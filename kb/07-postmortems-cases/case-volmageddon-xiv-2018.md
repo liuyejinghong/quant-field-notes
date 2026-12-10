@@ -65,6 +65,6 @@ summary: "2018 年 2 月 5 日标普仅跌 4.1%，但 VIX 飙升 115% 触发反�
 ## 关联卡片
 
 - [期权数学与希腊字母](../01-foundations/options-math.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [案例尸检：2024 日元套息平仓冲击](case-carry-trade-unwind-yen-2024.md)

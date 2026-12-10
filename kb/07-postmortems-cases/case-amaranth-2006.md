@@ -65,7 +65,7 @@ Brian Hunter 在 2005 年为基金贡献了超半数利润，导致公司风控�
 
 ## 关联卡片
 
-- [仓位管理与风险平价](../05-risk-portfolio/position-sizing.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)

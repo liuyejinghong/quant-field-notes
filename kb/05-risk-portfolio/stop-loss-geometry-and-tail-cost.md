@@ -62,7 +62,7 @@ summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成�
 
 ## 关联卡片
 
-- [仓位管理](position-sizing.md)
+- [仓位管理](kelly-criterion.md)
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)
-- [回撤与崩盘：回撤数学与恢复代价](drawdowns-and-crashes.md)
+- [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)

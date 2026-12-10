@@ -66,5 +66,5 @@ summary: "2010 年 5 月 6 日，某基金用无价格限制的成交量比例�
 ## 关联卡片
 
 - [Maker 优先、逆向选择与盘口微结构](../04-execution-microstructure/maker-first-and-adverse-selection.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：加密 3/12 与 5/19 连环清算](case-crypto-312-and-519-cascades.md)

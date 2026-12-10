@@ -70,4 +70,4 @@ summary: "2012 年 Knight Capital 因复用废弃功能开关且 8 台路由服�
 
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)

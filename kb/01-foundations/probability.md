@@ -4,75 +4,83 @@ title: "交易者的概率论"
 domain: 01-foundations
 kind: concept
 markets: [multi-asset]
-tags: [foundations, math, probability]
+tags: [foundations, math, probability, bayesian-inference, fat-tails, expected-value, tail-dependence]
 evidence: peer-reviewed
 sources:
-  - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "Taleb, N. N. (2020). Statistical Consequences of Fat Tails. STEM Academic Press."
+  - "Cont, R. (2001). Empirical properties of asset returns: stylized facts and statistical issues. Quantitative Finance."
+  - "Harvey, C. R., & Liu, Y. (2015). Backtesting. Journal of Portfolio Management."
 updated: 2026-12-10
-summary: "交易就是在不确定中反复下注。概率就是描述它的语言。"
+summary: "交易是在厚尾、非遍历且相关系数随时坍缩的环境中反复下注；理解贝叶斯基准率、净期望值、幂律尾指数与危机尾部相关性，才能避免把假阳性当优势、把高斯分布当风控。"
 ---
 
 # 交易者的概率论
 
-交易就是在不确定中反复下注。概率就是描述它的语言。
+> **核心判断**：金融市场既不服从正态分布，也不满足静态独立同分布；交易者真正需要的概率论不是课本里的抛硬币，而是**贝叶斯假阳性过滤、净期望与几何复利的区分、厚尾极值度量以及危机下的相关性突变**。
 
----
+## 核心概率工具与量化公式
 
-## 贝叶斯定理
+### 1. 贝叶斯定理与研究基准率（Base-Rate Fallacy）
 
-**直觉：**当新证据出现时更新你的信念，更新幅度取决于「如果你错了，这个证据会有多令人意外」。
+$$P(H_1 \mid \text{Pass}) = \frac{P(\text{Pass} \mid H_1)\,P(H_1)}{P(\text{Pass} \mid H_1)\,P(H_1) + P(\text{Pass} \mid H_0)\,(1 - P(H_1))}$$
 
-P(A | B) = P(B | A) · P(A) / P(B)
+在量化研究中，绝大多数候选想法没有真实超额收益（先验基准率 $P(H_1)$ 常只有 $2\%\text{--}5\%$）。设检验功效 $P(\text{Pass} \mid H_1) = 0.80$、显著性水平 $\alpha = P(\text{Pass} \mid H_0) = 0.05$，当 $P(H_1) = 0.05$ 时：
 
-**交易者为什么关心：**一个「有效」的回测是证据，但如果你测试的想法中 95% 一文不值，那么通过检验的大多数也仍然一文不值（基准率问题）。贝叶斯也是预测市场交易和数据发布后更新预测的基础。
+$$P(H_1 \mid \text{Pass}) = \frac{0.80 \times 0.05}{0.80 \times 0.05 + 0.05 \times 0.95} = \frac{0.04}{0.0875} \approx 45.7\%$$
 
-**例子：**20 个策略想法中有 1 个真正有优势。你的检验让 80% 的真优势通过，也让 10% 的假优势通过。如果一个策略通过了，它是真的概率是 0.05·0.8 / (0.05·0.8 + 0.95·0.1) ≈ **30%**。大多数「成功」的回测仍然是假阳性。
+即便你的单次回测检验完全合规，**超过一半「通过检验」的策略依然是假阳性**；若基准率降至 $1\%$，后验真优势概率仅剩 $13.9\%$。这正是为什么强经济逻辑先验比暴力挖因子更有价值。
 
----
+### 2. 期望值、盈亏比与非遍历性（算术均值 vs 几何增长）
 
-## 期望值
+单笔交易的净期望值为 $\mathbb{E}[\text{PnL}] = \sum_i p_i x_i - c$（$c$ 为手续费 + 滑点 + 资金费）。但复利账户遵循**乘法遍历性破缺**：单期算术期望为正并不保证长期几何财富增长。按泰勒展开，连续复利增长率近似为：
 
-**直觉：**每次下注的长期平均结果。
+$$g \approx \mu - \frac{1}{2}\sigma^2$$
 
-E[X] = Σ pᵢ · xᵢ
+例如：某高波动赌注 50% 概率 $+50\%$、50% 概率 $-40\%$，算术期望 $\mu = +5\%$ 看似诱人，但几何增长率 $\sqrt{1.5 \times 0.6} - 1 = \sqrt{0.9} - 1 = -5.13\%$，长期重复必归零。**波动率拖累（Volatility Drag）是概率论给杠杆交易者的第一条铁律**。
 
-**交易者为什么关心：**胜率 40% 的交易，如果盈利是亏损的 3 倍，可能非常好；胜率 90% 的交易，如果那 10% 的亏损巨大，可能非常糟。永远要计算**扣除成本后**的期望值。
+### 3. 波动率时间缩放与厚尾幂律
 
-**例子：**40% 的概率赚 300 美元，60% 的概率亏 100 美元，每笔成本 10 美元 → EV = 0.4·300 − 0.6·100 − 10 = **+50 美元**。
+在 i.i.d. 有限方差假设下，标准差按平方根律缩放：$\sigma_{\text{ann}} = \sigma_{\text{daily}}\sqrt{252}$（加密全天候市场为 $\sqrt{365}$）。但实证资产收益普遍具有**厚尾（Leptokurtic）与幂律尾部**：
 
----
+$$P(|r| > x) \sim C \cdot x^{-\alpha}, \qquad \alpha \in [2.5, 4.0]$$
 
-## 方差与波动率
+| 分布模型 | 典型尾部特征 | $5\sigma$ 单日事件频率 | 对交易风控的直接含义 |
+|---|---|---|---|
+| **高斯正态分布** | 峰度 $= 3$，指数级衰减 | 约每 $13{,}900$ 年一次 | 严重低估崩盘（1987 年标普 $-20\%$ 为 $>20\sigma$） |
+| **Student-t ($\nu = 3\text{--}5$)** | 幂律厚尾，峰度极大或无穷 | 约每 $1\text{--}5$ 年一次 | 更贴近股指、商品与加密资产实证分布 |
+| **混合跳跃分布（Jump-Diffusion）** | 常规小波动 + 突发跳空 | 由跳跃强度 $\lambda$ 主导 | 适合期权定价、隔夜风险与强平连锁建模 |
 
-**直觉：**方差衡量结果围绕平均值分散的程度；波动率（σ）是它的平方根，单位与收益相同。
+### 4. 线性相关性与尾部相依（Tail Dependence）
 
-Var(X) = E[(X − μ)²]，σ_年化 ≈ σ_日 · √252
+皮尔逊相关系数 $\rho = \text{Cov}(X, Y)/(\sigma_X \sigma_Y)$ 只刻画均值附近的线性关系。在流动性危机中，原本 $\rho \approx 0.2$ 的不同资产会因共同去杠杆（Margin Call）在左下尾瞬间跳向 $\rho \to 0.8\text{--}0.95$。衡量极端共振必须使用**下尾相依系数**：
 
-**交易者为什么关心：**波动率是默认的风险单位。它决定仓位、夏普比率和期权价格。而且因为 σ 随 √时间 增长，短期结果主要由噪声主导。
+$$\lambda_L = \lim_{u \to 0^+} P\!\left(F_Y(Y) \le u \;\middle|\; F_X(X) \le u\right)$$
 
----
+高斯 Copula 的 $\lambda_L \equiv 0$（假设极端崩盘彼此独立），这是 2008 年次贷危机与多次量化多因子踩踏中风控集体失灵的数学根源；实务应采用 Student-t Copula 或历史压力期条件相关矩阵。
 
-## 分布与厚尾
+## 贝叶斯假发现率快速测算
 
-**直觉：**分布描述每种结果有多大可能。市场收益看起来大致呈钟形，但有**厚尾**：极端日子出现的频率远高于正态分布的预测。
+```python
+def posterior_true_edge(prior_true, power=0.80, alpha=0.05, n_trials=1):
+    """估算在尝试 n_trials 个变体后，通过显著性门槛的策略确实有优势的后验概率。"""
+    effective_alpha = 1.0 - (1.0 - alpha) ** n_trials
+    num = prior_true * power
+    den = num + (1.0 - prior_true) * effective_alpha
+    return num / den
+```
 
-**交易者为什么关心：**在正态分布下，标普 500 单日 −20%（1987 年 10 月）几乎不可能发生。但它确实发生了。假设正态的风险模型会低估崩盘；请使用[预期损失](https://hft.md/formulas/risk/expected-shortfall/)、压力测试和仓位限制。
+## 失效方式与反面证据
 
----
+1. **用高胜率掩盖负偏度尾部破产**：胜率 $92\%$、每次赚 $1\%$、但 $8\%$ 概率亏 $20\%$ 的策略，期望值为 $0.92 - 1.60 = -0.68\%$；在 30 笔样本内极可能「连续赚钱」，使交易者误判真实分布并持续加杠杆，直到一次尾部事件清零。
+2. **用高斯 VaR 做杠杆上限**：在 $\alpha \approx 3$ 的厚尾市场（尤其是加密山寨币与商品期货）用正态 99% VaR 分配保证金，一次 $8\sigma$ 闪崩即可击穿 5 倍于 VaR 的缓冲垫，引发连环强平。
+3. **误把样本内条件概率当成无条件稳态概率**：在牛市样本中统计「回撤 $5\%$ 后反弹概率 $75\%$」，实际暗含了「处于流动性宽松牛市」的条件；一旦宏观体制切换，条件概率坍缩至 $<35\%$。
+4. **忽略样本相关性滥用 $\sqrt{T}$ 缩放**：对具有强正自相关（趋势）或强负自相关（反转）的策略，简单把日夏普乘以 $\sqrt{252}$ 会系统性高估或低估年化波动与年化夏普达 $20\%\text{--}50\%$。
 
-## 相关性
+## 关联卡片
 
-**直觉：**两个东西是否倾向于一起变动？+1 = 同步，0 = 无关，−1 = 相反。
-
-ρ = Cov(X, Y) / (σₓ · σᵧ)
-
-**交易者为什么关心：**分散化只在低相关时有效，而**崩盘时相关性会跳向 1**，恰好是你最需要分散化的时候。配对交易、风险平价和离散度交易都是相关性交易。
-
----
-
-## 练习
-
-- 🎯 真实面试题：[hft.md 题库](https://hft.md/questions/)
-- 🧠 心算训练：[hft.md 心算公式](https://hft.md/formulas/mental-math/)
-
-**下一页：**[📊 统计 →](statistics.md)
+- [交易者的统计学](statistics.md)
+- [极值理论与 Copula](extreme-value-theory-and-copulas.md)
+- [波动率拖累与杠杆衰减](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)
+- [相关性崩溃与分散化失效](../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+- [VaR、CVaR 与压力测试](../05-risk-portfolio/var-cvar-and-stress-testing.md)
+- [凯利公式与仓位管理](../05-risk-portfolio/kelly-criterion.md)

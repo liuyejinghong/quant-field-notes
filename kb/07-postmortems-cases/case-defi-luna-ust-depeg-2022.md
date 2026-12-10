@@ -64,7 +64,7 @@ Terra 链每日铸销额度受协议参数上限（Tobin Tax 与每日铸造池�
 
 ## 关联卡片
 
-- [DeFi、AMM 与链上执行机制](../04-execution-microstructure/defi-and-amms.md)
+- [DeFi、AMM 与链上执行机制](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)
 - [链上数据分析与监控](../04-execution-microstructure/onchain-data.md)
 - [案例尸检：FTX 2022 暴雷（对手方风险）](case-ftx-2022-counterparty-risk.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)

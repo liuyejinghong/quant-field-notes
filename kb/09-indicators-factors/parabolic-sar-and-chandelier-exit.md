@@ -68,4 +68,4 @@ chandelier_long[i] = max(chandelier_long[i - 1], raw_exit[i]) if in_long else ra
 - [ATR 与五种 OHLC 波动率估计量](atr-and-volatility-estimators.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)
 - [回测引擎拟真度陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
-- [止损与仓位管理](../05-risk-portfolio/position-sizing.md)
+- [止损与仓位管理](../05-risk-portfolio/kelly-criterion.md)

@@ -48,10 +48,15 @@ CLAUDE_RESIDUE_PATTERNS = [
     "claude.ai/code",
     "Ask Claude",
     "Open in Claude Code",
+    "让 Claude 来写",
+    "让Claude来写",
     ".claude/commands",
     "quants.md/hooks",
     "quants.md/settings",
     "quants.md/commands",
+    "quants.md/brokers",
+    "hft.md",
+    "仅供学习，不构成投资建议",
     "img.shields.io/badge/Follow-@RitOnchain",
 ]
 
@@ -117,12 +122,16 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["grid", "martingale", "网格", "马丁"],
     ["hrp", "mvo", "black-litterman", "层次风险平价", "均值方差", "协方差"],
     ["lob", "queue", "latency", "hft", "订单簿", "队列", "延迟", "做市", "glft", "avellaneda"],
+    ["zero-fee", "ufr", "lead-lag", "零费率", "免手续费", "未成交率", "公允价", "usdc"],
     ["cointegration", "kalman", "hurst", "ou", "garch", "协整", "卡尔曼", "赫斯特", "半衰期"],
     ["triple-barrier", "meta-labeling", "fracdiff", "cpcv", "三栏位", "元标签", "分数阶差分"],
     ["knight", "ltcm", "volmageddon", "xiv", "ftx", "崩盘", "暴雷", "清算"],
     ["barra", "toraniko", "风格因子", "中性化"],
     ["breadth", "cot", "市场广度", "派发日", "持仓报告"],
     ["smc", "fvg", "ict", "订单块", "流动性扫荡"],
+    ["ehlers", "dsp", "supersmoother", "roofing", "mama", "hilbert", "巴特沃斯", "信号处理", "希尔伯特"],
+    ["nadaraya", "kernel", "lorentzian", "knn", "核回归", "洛伦兹", "近邻", "重绘", "repainting"],
+    ["volume-profile", "poc", "vah", "val", "footprint", "筹码分布", "成交量分布", "足迹图"],
     ["nautilus", "hftbacktest", "pysystemtrade", "ml4t", "hummingbot", "freqtrade"],
 ]
 
@@ -646,6 +655,38 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
         for bad in CLAUDE_RESIDUE_PATTERNS:
             if bad in text:
                 errors.append(f"{rel}: Claude-Code/promo residue detected: '{bad}'")
+
+        # Quality density & table integrity guards
+        summary_txt = str(meta.get("summary", "")).strip()
+        if summary_txt and len(summary_txt) < 20:
+            errors.append(f"{rel}: summary too short ({len(summary_txt)} chars < 20)")
+        body_chars = sum(len(l.strip()) for l in body.splitlines() if l.strip())
+        if meta.get("kind") != "glossary" and body_chars < 750:
+            errors.append(f"{rel}: thin card body ({body_chars} chars < 750)")
+        body_lines_raw = body.splitlines()
+        in_tbl_code = False
+        for li in range(len(body_lines_raw) - 2):
+            if body_lines_raw[li].strip().startswith("```"):
+                in_tbl_code = not in_tbl_code
+                continue
+            if in_tbl_code:
+                continue
+            l0 = body_lines_raw[li].strip()
+            l1 = body_lines_raw[li + 1].strip()
+            if l0.startswith("|") and l0.endswith("|") and re.match(r"^\|[\s:\-|]+\|$", l1):
+                hdr_cols = len(re.sub(r"\\\|", "", l0).split("|")) - 2
+                lj = li + 2
+                while lj < len(body_lines_raw):
+                    row_s = body_lines_raw[lj].strip()
+                    if not (row_s.startswith("|") and row_s.endswith("|")):
+                        break
+                    row_cols = len(re.sub(r"\\\|", "", row_s).split("|")) - 2
+                    if row_cols != hdr_cols:
+                        errors.append(
+                            f"{rel}: broken markdown table column count ({row_cols} != {hdr_cols})"
+                        )
+                        break
+                    lj += 1
 
         line_count = len(text.splitlines())
         if line_count > 380 and meta.get("kind") != "glossary":

@@ -43,6 +43,8 @@ class TestKnowledgeBase(unittest.TestCase):
             ("HRP 层次风险平价", "risk-hierarchical-risk-parity-hrp"),
             ("Knight Capital 事故", "case-knight-capital-2012"),
             ("COT 持仓 拥挤度", "ind-cot-and-sentiment-positioning"),
+            ("Ehlers SuperSmoother 巴特沃斯", "ind-ehlers-dsp-filters-and-cycles"),
+            ("Nadaraya Lorentzian 重绘", "ind-kernel-regression-and-knn-indicators"),
         ]
         for query, expected_id in cases:
             hits = kb.score_cards(self.cards, query)[:3]
@@ -70,6 +72,8 @@ class TestKnowledgeBase(unittest.TestCase):
                 'summary: "Testing negative lint."\n'
                 "---\n\n"
                 "See [broken](./does-not-exist.md) and Ask Claude at https://claude.ai/new\n"
+                "Promo: https://hft.md/questions/ and 让 Claude 来写 ↓\n"
+                "| A | B |\n|---|---|\n| 1 | 2 | 3 |\n"
                 "Leak: /Users/alice/secret\n",
                 encoding="utf-8",
             )
@@ -77,6 +81,8 @@ class TestKnowledgeBase(unittest.TestCase):
             joined = "\n".join(errors)
             self.assertIn("broken relative link", joined)
             self.assertIn("Claude-Code/promo residue", joined)
+            self.assertIn("broken markdown table", joined)
+            self.assertIn("thin card body", joined)
             self.assertIn("privacy/secret guard", joined)
 
     def test_frontmatter_parser_multiline_and_inline(self) -> None:

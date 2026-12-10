@@ -71,6 +71,6 @@ $$\text{CVaR}_\alpha(L) = \mathbb{E}\left[ L \mid L \ge \text{VaR}_\alpha(L) \ri
 ## 关联卡片
 
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)
-- [回撤与崩盘：回撤数学与恢复代价](drawdowns-and-crashes.md)
+- [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)

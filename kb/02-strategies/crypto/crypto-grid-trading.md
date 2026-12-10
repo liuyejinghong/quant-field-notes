@@ -64,7 +64,7 @@ summary: "网格交易本质上是无到期日的被动做市（Short Gamma）�
 
 ## 关联卡片
 
-[做市策略](../market-microstructure/market-making.md) · [波动率风险溢价（VRP）](../options-volatility/volatility-risk-premium.md) · [加密趋势跟踪](crypto-trend-following.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md)
+[做市策略](../../04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md) · [波动率风险溢价（VRP）](../options-volatility/volatility-risk-premium.md) · [加密趋势跟踪](crypto-trend-following.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。切勿在带杠杆的永续合约上运行无硬止损的马丁格尔加倍网格，单边黑天鹅必然导致爆仓。

@@ -41,6 +41,6 @@ summary: "45 天预测市场量化机器人尸检：三类测量 Bug 将模拟�
 ## 关联卡片
 
 - [预测市场量化基础](../04-execution-microstructure/prediction-markets.md)
-- [预测市场定价偏差](../02-strategies/market-microstructure/prediction-market-mispricing.md)
+- [预测市场定价偏差](../04-execution-microstructure/prediction-markets.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [独立挑刺审查清单](../08-agent-workflows/hostile-quant-review-checklist.md)

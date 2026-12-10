@@ -13,11 +13,11 @@
 ## Knowledge Domains
 ### 01-foundations — 数理基础与术语 (Foundations & Glossary) [18]
 - [术语表](kb/01-foundations/glossary.md): 用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。
-- [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md): 机器学习在金融中既强大又危险：市场噪声大，数据有限，未来也不像过去。关键技能不是花哨的模型，而是**验证**。
-- [交易者的期权数学](kb/01-foundations/options-math.md): 期权让你交易波动率，而不只是方向。你只需要几个关键概念，不需要完整的随机微积分。
-- [交易者的概率论](kb/01-foundations/probability.md): 交易就是在不确定中反复下注。概率就是描述它的语言。
-- [交易者的统计学](kb/01-foundations/statistics.md): t 统计量 ≈ 夏普比率 × √(年数)
-- [交易者的时间序列](kb/01-foundations/time-series.md): 价格是时间上的序列，几乎每个量化概念都在讨论今天与昨天的关系。
+- [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md): 金融机器学习的核心瓶颈不是模型表达能力，而是极低信噪比、非平稳性与标签重叠泄露；胜负取决于正则化、Purged/Embargoed 验证与扣费后净夏普，而非训练准确率。
+- [交易者的期权数学](kb/01-foundations/options-math.md): 期权本质是对未来已实现波动率与分布偏度的定价合约；掌握看涨看跌平价、Black-Scholes 希腊字母及 Gamma-Theta 动态对冲盈亏方程，才能把波动率差价转化为稳定策略。
+- [交易者的概率论](kb/01-foundations/probability.md): 交易是在厚尾、非遍历且相关系数随时坍缩的环境中反复下注；理解贝叶斯基准率、净期望值、幂律尾指数与危机尾部相关性，才能避免把假阳性当优势、把高斯分布当风控。
+- [交易者的统计学](kb/01-foundations/statistics.md): 量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。
+- [交易者的时间序列](kb/01-foundations/time-series.md): 金融时间序列的核心事实是价格非平稳、一阶收益近随机游走而二阶波动高度聚集；建模必须在平稳性与记忆保留间权衡，并对自相关尺度、半衰期与体制漂移做显式检验。
 - [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md): 金融特征高度共线会导致严重替代效应，稀释单个特征的树分裂权重；MDA 必须在样本外计算，而聚类特征重要性通过先分组再打乱解决共线性稀释问题。
 - [分数阶差分：在平稳性与历史记忆之间寻找平衡](kb/01-foundations/fractional-differentiation.md): 传统一阶整数差分虽能使价格序列平稳，却彻底抹去了长期支撑阻力与趋势记忆；固定窗口分数阶差分通过寻找最小平稳阶数 d*，同时保留最大历史记忆。
 - [信息驱动 K 线：成交量柱、成交额柱、Tick 不平衡柱 TIB 对比时间柱](kb/01-foundations/information-driven-bars.md): 时间柱按物理时钟等距采样，导致冷清时段过采样而剧烈行情欠采样；成交额柱与信息不平衡柱按市场信息流速率采样，能显著恢复收益正态性与同方差性。
@@ -31,81 +31,76 @@
 - [OU 均值回归过程与半衰期 Half-Life 估计](kb/01-foundations/ornstein-uhlenbeck-half-life.md): Ornstein-Uhlenbeck 过程是连续时间均值回归的标准模型，其离散化对应 AR(1)，半衰期直接决定了配对交易的持仓周期与止损时间窗口。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [69]
+### 02-strategies — 策略家族百科 (Strategy Library) [64]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
-- [商品动量](kb/02-strategies/commodities/commodity-momentum.md): 一直在涨的商品往往还会再涨一段时间。
-- [商品偏度](kb/02-strategies/commodities/commodity-skewness.md): 做空像彩票一样的商品，买入负偏度的商品。
-- [商品套息（期限结构）](kb/02-strategies/commodities/commodity-term-structure.md): 买入现货升水（backwardation）的商品，做空期货升水（contango）的商品。
+- [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
+- [商品偏度因子（负偏度溢价）](kb/02-strategies/commodities/commodity-skewness.md): 在商品期货横截面上按过去 12 个月日收益偏度排序，做多最负偏度商品、做空最正偏度（彩票型）商品；作为与动量和套息低相关的分散化卫星因子有效，但单因子估计噪声极高且易受供给暴涨逼空反噬。
+- [商品套息（期限结构 / Carry）](kb/02-strategies/commodities/commodity-term-structure.md): 根据商品期货期限曲线斜率做多现货升水（Backwardation）品种、做空期货升水（Contango）品种，收割库存短缺驱动的便利收益率与套保压力溢价；需严防季节性曲线失真与深度升水突然反转逼空。
 - [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md): 期货合约有到期日，拼接连续序列时必须区分配对换月规则与 Panama 价差复权/比例复权，否则会引入虚假跳空或负价格失真。
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md): 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。
-- [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密货币的横截面中，小币和近期赢家获得了溢价。
+- [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。
 - [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md): 网格交易本质上是无到期日的被动做市（Short Gamma）：在区间震荡中持续高胜率收割买卖价差，但单边破网时线性或指数级累积逆势库存导致净值非对称崩塌。
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md): 利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。
 - [交易所新币上线高估值衰减与做空结构性风险](kb/02-strategies/crypto/crypto-new-listing-momentum-and-short.md): 低流通高 FDV 新币上线后常因早期空投抛压与持续解锁稀释呈现长期均值衰减，但极低流通盘使其极易成为做市商与大户联合逼空的重灾区。
-- [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md): 比特币和以太坊有趋势时跟上，没有时离场。
-- [资金费率套息 / 期现基差](kb/02-strategies/crypto/funding-rate-basis.md): 持有现货，做空永续合约，赚取资金费率。
-- [货币动量](kb/02-strategies/currencies/currency-momentum.md): 一直在升值的货币往往会继续升值。
-- [货币价值（PPP）](kb/02-strategies/currencies/currency-value.md): 买入相对公允价值便宜的货币，卖出昂贵的货币。
-- [美元套息](kb/02-strategies/currencies/dollar-carry.md): 根据美国利差决定做多还是做空美元。
-- [外汇套息交易](kb/02-strategies/currencies/fx-carry.md): 借入低利率货币，投资高利率货币。
+- [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md): 利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。
+- [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md): 单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。
+- [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md): 基于包含利差的外汇远期超额总收益对货币横截面排序，做多近期强势货币、做空弱势货币；与 FX Carry 相关性低且在避险危机期提供对冲保护，但实证利润高度集中于高摩擦新兴货币且短周期换手昂贵。
+- [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md): 度量各国实际汇率相对购买力平价（PPP）或 5 年实际汇率均值的偏离度，做多深度低估货币、做空高估货币；换手极低且与动量高度负相关，但均值回归半衰期长达 3–5 年，单独持有极易承受漫长逆势回撤。
+- [外汇套息与美元套息（FX Carry & Dollar Carry）](kb/02-strategies/currencies/fx-carry.md): 利用无抛补利率平价（UIP）系统性违背，横截面做多高息货币、做空低息融资货币，并结合 Lustig-Roussanov-Verdelhan 美元套息动态择时美元净敞口；长期稳健但存在日元/瑞郎套息踩踏式负偏崩盘尾部。
 - [伦敦开盘区间突破与跨时区流动性释放](kb/02-strategies/currencies/london-session-breakout.md): 利用亚洲盘低波动窄幅箱体与伦敦开盘（08:00 London）机构订单集中释放的结构断层，捕捉早盘单边突破。
-- [52 周新高动量](kb/02-strategies/equities/52-week-high.md): 接近 52 周高点的股票会继续向上漂移。
-- [应计异象](kb/02-strategies/equities/accrual-anomaly.md): 有现金支撑的利润，胜过由会计应计构成的利润。
-- [资产增长效应](kb/02-strategies/equities/asset-growth.md): 资产负债表扩张过快的公司，后来往往令人失望。
-- [押注低贝塔（BAB）](kb/02-strategies/equities/betting-against-beta.md): 加杠杆做多低贝塔股票，做空高贝塔股票。
+- [52 周新高动量](kb/02-strategies/equities/52-week-high.md): 以当前股价与过去 252 日最高价之比刻画投资者锚定偏差，能在不产生长期均值反转的前提下解释大部分经典动量收益；但与低波动率高度共线性且在熊市反弹期同样面临显著崩盘。
+- [应计异象](kb/02-strategies/equities/accrual-anomaly.md): 高应计利润因持续性低于现金流且常隐含过度扩张或激进会计确认而长期跑输，但美股经典营运资本应计异象在 2000 年代中期后显著衰减，实盘须升级为现金营业利润或广义净经营资产口径。
+- [资产增长效应](kb/02-strategies/equities/asset-growth.md): 总资产同比激进扩张的企业后续长期跑输保守扩张企业，构成 FF5 投资因子 CMA 与 q 因子模型核心，但实盘须区分内生高回报再投资与外延股权融资扩张，并严防小盘集中与行业偏置。
+- [押注低贝塔（BAB）](kb/02-strategies/equities/betting-against-beta.md): 通过杠杆放大低贝塔多头并缩减高贝塔空头构建零贝塔组合，收割市场杠杆约束导致的证券市场线平坦化溢价，但实盘高度依赖估值估计、融券成本与融资流动性。
 - [2 周期 RSI 与趋势过滤超短线均值回归](kb/02-strategies/equities/connors-rsi2-mean-reversion.md): 在 200 日均线确认长期多头趋势的前提下，利用极短周期 RSI(2) 极度超卖（<10）捕捉短期流动性踩踏后的快速反弹。
 - [基于 Copula 尾部相依的非线性统计套利](kb/02-strategies/equities/copula-pairs-trading.md): 通过 Sklar 定理分离边缘分布与联合相依结构，利用条件概率 P(U<=u|V=v) 捕捉非正态、非线性的尾部协同偏离。
-- [横截面动量](kb/02-strategies/equities/cross-sectional-momentum.md): 买入近期赢家，卖出近期输家。
-- [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md): 股票在公布财报的那几周里，收益异常地高。
+- [横截面动量](kb/02-strategies/equities/cross-sectional-momentum.md): 买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。
+- [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md): 股票在预期财报公告前后数日平均录得显著高于非公告期的超额收益，但该策略极度依赖无前视偏差的预期公告日历，且面临极高换手成本、季报日历集中与公告跳空尾险。
 - [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md): 结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的高换手跳空爆发（Episodic Pivot），捕捉机构建仓启动段。
-- [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md): 轮动到正在领涨的板块。
+- [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md): 在行业或细分板块横截面上买强卖弱，可用低成本 ETF 直接捕捉宏观盈利周期轮动；其统计显著性高度依赖最近 1 个月的行业续涨而非 12-1，且窄池集中度与样本外回撤不可低估。
 - [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md): 用单根 K 线收盘价在日内高低点中的相对位置 IBS=(C-L)/(H-L) 度量尾盘失衡，低位买入、高位平仓捕捉隔日反弹。
 - [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md): 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。
-- [低波动异象](kb/02-strategies/equities/low-volatility.md): 平淡安静的股票，收益和疯狂的股票差不多，风险却更低。
+- [低波动异象](kb/02-strategies/equities/low-volatility.md): 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。
 - [开盘区间突破 ORB 与 Noise Area 日内动量](kb/02-strategies/equities/opening-range-breakout.md): 以开盘前 N 分钟高低点或历史分位噪声区（Noise Area）为基准，在量价共振突破时顺势入场并尾盘平仓。
-- [隔夜收益与日内收益](kb/02-strategies/equities/overnight-vs-intraday.md): 股票收益到底来自一天中的哪个时段？
-- [配对交易](kb/02-strategies/equities/pairs-trading.md): 两兄弟走散时，押注它们会重新走到一起。
+- [隔夜收益与日内收益](kb/02-strategies/equities/overnight-vs-intraday.md): 将日收益率拆解为隔夜（收盘至次日开盘）与日内（开盘至收盘）两段，揭示了标普指数长期超额收益几乎全由隔夜贡献与“投资者群体拔河”机制；更适合作为因子诊断与执行择时工具，直接日频往返交易极易被双边集合竞价摩擦击穿。
+- [配对交易](kb/02-strategies/equities/pairs-trading.md): 捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。
 - [抛物线暴涨衰竭做空策略与逼空风控红线](kb/02-strategies/equities/parabolic-short-exhaustion.md): 针对无基本面支撑的小盘妖股多日连续加速抛物线拉升，严禁在正面（Front-Side）逆势摸顶，仅在情绪衰竭反面（Back-Side）确认破位后轻仓做空。
-- [PCA 统计套利](kb/02-strategies/equities/pca-statistical-arbitrage.md): 对冲掉市场的隐藏因子，交易剩下的部分。
-- [Piotroski F 分数](kb/02-strategies/equities/piotroski-f-score.md): 用 9 分会计检查清单，把真正的便宜股和价值陷阱分开。
-- [财报公布后漂移（PEAD）](kb/02-strategies/equities/post-earnings-drift.md): 财报大幅超预期之后，价格会朝同一方向持续漂移数周。
-- [质量 / 毛利率](kb/02-strategies/equities/quality-profitability.md): 盈利强、稳定、财务稳健的公司表现更好。
-- [残差动量](kb/02-strategies/equities/residual-momentum.md): 剔除市场和因子噪声后的动量，崩盘更少。
-- [空头头寸信号](kb/02-strategies/equities/short-interest.md): 被大量做空的股票往往跑输；很少被做空的表现不错。
-- [短期反转](kb/02-strategies/equities/short-term-reversal.md): 上周的输家会反弹，上周的赢家会回吐。
-- [规模（小盘股溢价）](kb/02-strategies/equities/size-small-caps.md): 小公司历史上赚得更多，但有前提条件。
-- [月末效应](kb/02-strategies/equities/turn-of-the-month.md): 股市的大部分收益集中在月末前后。
-- [价值（账面市值比）](kb/02-strategies/equities/value-book-to-market.md): 长期来看，便宜的股票历史上跑赢昂贵的股票。
-- [做市（Avellaneda–Stoikov）](kb/02-strategies/market-microstructure/market-making.md): 双边报价，赚取价差，管理库存。
-- [最优执行（VWAP / 执行落差）](kb/02-strategies/market-microstructure/optimal-execution.md): 如何买入大额仓位而不把价格推向对自己不利的方向。
-- [订单流 / 订单簿失衡](kb/02-strategies/market-microstructure/order-book-imbalance.md): 盘口买方压力更大，往往预示价格上涨。
-- [预测市场错误定价](kb/02-strategies/market-microstructure/prediction-market-mispricing.md): 价格就是概率：当你的概率更准时交易。
-- [双动量](kb/02-strategies/multi-asset/dual-momentum.md): 在美股和全球股票中选更强的，而且它必须跑赢现金。
+- [PCA 统计套利](kb/02-strategies/equities/pca-statistical-arbitrage.md): 用滚动主成分（特征组合）剥离股票截面共同因子后，对数百只股票的特质累计残差拟合 OU 均值回归模型并按 s-score 交易；本质是大规模广义配对套利，成败系于因子维数控制、换手执行与极端去杠杆风控。
+- [Piotroski F 分数](kb/02-strategies/equities/piotroski-f-score.md): 用 9 项二元会计健康检查在低估值价值股中剥离财务恶化的价值陷阱，原始高收益高度集中于低关注度小盘困境股，机构实盘宜将其改造为连续质量评分或排雷过滤层。
+- [财报公布后漂移（PEAD）](kb/02-strategies/equities/post-earnings-drift.md): 盈余超预期后的价格漂移源于投资者对季度盈余自相关的反应不足与有限注意力，但现代美股大盘股漂移已基本在公告当日消化完毕，残余 Alpha 高度集中于中小盘、高交易摩擦与营收/指引复合意外。
+- [质量 / 毛利率](kb/02-strategies/equities/quality-profitability.md): 以总资产标度的毛利率与现金营业利润率捕捉高质量企业的持续超额收益，与价值因子负相关且具备危机防御属性，但须严防指标定义过拟合与估值拥挤。
+- [残差动量](kb/02-strategies/equities/residual-momentum.md): 先对 Fama-French 共同因子回归剥离系统性暴露，再按过去 12-1 个月特质残差的信息比率排序；在保持相近毛收益的同时将风险减半、夏普翻倍并大幅削弱动量崩盘左尾。
+- [空头头寸信号](kb/02-strategies/equities/short-interest.md): 高空头头寸与高融券费率浓缩了知情卖空者的负面私有信息，使高做空股显著跑输而低做空股温和跑赢，但实盘直接跟空极易受 Special 高借券费、召回风险与散户逼空摧毁。
+- [短期反转](kb/02-strategies/equities/short-term-reversal.md): 买近期超跌、卖近期超涨的周度或月度横截面策略，经济本质是向非知情资金流提供流动性赚取隐含价差；毛收益看似惊人，但超高换手、买卖价差反弹幻觉与知情事件逆向选择是主要死因。
+- [规模（小盘股溢价）](kb/02-strategies/equities/size-small-caps.md): 纯市值排序的小盘股溢价在 1981 年公开后已基本消失且高度集中于高成本微盘股与一月效应，唯有剔除垃圾股（控制质量）或叠加流动性筛选，规模因子才重新显现稳健溢价。
+- [月末效应](kb/02-strategies/equities/turn-of-the-month.md): 股市历史超额收益高度集中在每月最后一个交易日至下月前三个交易日（TOTM），源于养老金与薪资固定日程的机械性资金流入；其独立夏普难以支撑高杠杆单跑，主要价值在于机构大额调仓择时与现金闲置增益。
+- [价值（账面市值比）](kb/02-strategies/equities/value-book-to-market.md): 账面市值比捕捉低估值资产的风险与行为溢价，但传统 B/M 因无形资产费用化与价格滞后而弱化，实盘须用 PIT 财报、无形资本调整、行业中性与质量过滤。
+- [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md): 通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。
+- [双动量](kb/02-strategies/multi-asset/dual-momentum.md): 双动量将跨市场相对强弱与绝对超额收益过滤串联，本质是仅含两只风险资产与一只避险债的极简门控轮动；低换手、容量大，但极度依赖少数历史熊市切换且对单一避险债的股债同跌高度脆弱。
 - [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md): 基于前 N 日振幅与开盘价构建上下动态突破阈值，允许不对称系数 $K_1, K_2$ 适配多空结构差异。
 - [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md): 用多组快慢指数均线差除以价格波动率生成连续预测值，经标准乘数缩放到均值 10、封顶 ±20 后加权合成仓位。
-- [万圣节效应（「五月卖出」）](kb/02-strategies/multi-asset/halloween-sell-in-may.md): 股票的大部分收益出现在 11 月到 4 月。
 - [R-Breaker 日内突破与反转策略](kb/02-strategies/multi-asset/r-breaker.md): 基于前一周期高低收计算 6 条关键价格线，将趋势突破（空仓入场）与两步确认反转（持仓遇极端区回落）结合的经典日内策略，但高换手极度依赖低手续费执行。
-- [风险平价](kb/02-strategies/multi-asset/risk-parity.md): 在资产类别之间平衡风险，而不是平衡金额。
-- [时间序列动量（趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md): 每个市场单独看：一直在涨就做多，一直在跌就做空。
-- [趋势过滤资产配置（10 个月均线）](kb/02-strategies/multi-asset/trend-filter-asset-allocation.md): 只在资产价格高于 10 个月均线时持有它。
+- [风险平价（Risk Parity / Equal Risk Contribution）](kb/02-strategies/multi-asset/risk-parity.md): 令股票、名义债券、通胀挂钩债与商品等大类资产对组合总方差的边际风险贡献相等，并辅以适度杠杆锚定目标波动率；本质是对杠杆厌恶溢价与全天候宏观分散化的系统收割，但极度脆弱于高通胀加息引发的股债同跌。
+- [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md): 对股指、债券、外汇与商品数十个独立期货市场按自身过去 1–12 个月超额收益符号做多或做空，并以近期波动率倒数缩放单品种风险；提供极具价值的“危机 Alpha”微笑曲线，但无趋势震荡期可连续多年跑输。
+- [趋势过滤资产配置（10 个月均线）](kb/02-strategies/multi-asset/trend-filter-asset-allocation.md): 以月度 10 个月均线对五大类资产独立实施多头/现金二值择时，核心价值是利用波动率聚集截断漫长熊市回撤而非跑赢牛市；高频震荡与 V 型反转是其结构性成本。
 - [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md): 以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。
-- [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md): 在每个资产类别中结合便宜和趋势；二者相互对冲。
-- [波动率管理组合](kb/02-strategies/multi-asset/volatility-targeting.md): 市场疯狂时少冒险，平静时多冒险。
+- [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md): 在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。
+- [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md): 利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。
 - [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md): 币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现 S/(S) 非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。
-- [离散度交易](kb/02-strategies/options-volatility/dispersion-trading.md): 卖出指数波动率，买入个股波动率：押注相关性。
+- [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md): 卖出宽基指数波动率并按权买入成分股波动率，保持整体 Vega/Delta 近似中性以收割指数隐含相关性持续高于实际相关性的相关性风险溢价；属于多腿高摩擦专业交易台策略，核心风险是危机期相关性趋近 1。
 - [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md): Gamma Scalping 通过对多头期权持续进行 Delta 中性再平衡，把标的日内震荡低买高卖转化为现金流，以覆盖 Theta 租金并赚取 RV 与 IV 之差。
 - [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md): 铁鹰价差通过买入外翼封顶裸卖宽跨式的尾部风险，而日历价差则通过近远月错配直接交易波动率期限结构的斜率回归。
 - [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md): 波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。
 - [跨式 Straddle 与宽跨式 Strangle 波动率交易](kb/02-strategies/options-volatility/options-straddle-and-strangle.md): 跨式与宽跨式通过同时买卖同到期日的 Call 与 Put 纯粹押注波动率高低，盈利取决于已实现波动与隐含波动率的差值。
-- [VIX 期货基差](kb/02-strategies/options-volatility/vix-futures-basis.md): 交易 VIX 期货与现货 VIX 之间的差距。
+- [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md): 交易 VIX 期货期限结构相对现货 VIX 的升贴水基差，升水时做空近月期货并用股指期货对冲股票 Beta 收割正展期收益，倒挂时反手做多；最大致命伤是波动率单日翻倍引发的强平与流动性断层。
 - [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md): VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。
-- [波动率风险溢价（卖出看跌期权）](kb/02-strategies/options-volatility/volatility-risk-premium.md): 期权的定价通常预期了比实际更大的波动；卖方赚取差额。
+- [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md): 利用期权隐含方差系统性高于随后已实现方差的结构性保险溢价，通过现金担保卖出指数看跌期权或 Delta 对冲跨式组合收割 VRP；核心生死线在于严控杠杆与防范崩盘左尾跳跃。
 
 ### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [14]
-- [真正重要的指标](kb/03-backtesting-validation/backtest-metrics.md): `code/` 中的脚本会打印这样一张表（数字仅为示例）：
-- [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 把它复制到你的项目里，在相信结果之前诚实地逐项打勾。
-- [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md): 每一个都曾让某个策略在纸面上光彩夺目、实盘却亏钱。每一个都包括：**是什么**、**如何发现**、**如何修正**。
+- [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md): 单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。
+- [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
+- [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md): 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。
 - [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md): 非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。
 - [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md): 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。
 - [回测引擎真实度 6 大失真陷阱与修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md): 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。
@@ -122,23 +117,21 @@
 - [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](kb/04-execution-microstructure/perp-mechanics-mark-adl-margin.md): 永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md): 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。
 - [Maker-First 被动限价执行与逆向选择控制](kb/04-execution-microstructure/maker-first-and-adverse-selection.md): 对高换手策略而言，将开仓与常规平仓由市价 Taker 切换为受控的 Maker-First 被动挂单，往往比调优信号参数具有更高确定性的零过拟合收益，但保护性止损绝不可改为被动单。
-- [CEX 交易费率优化与交易对选择策略](kb/04-execution-microstructure/cex-fees-and-symbol-selection.md): 高换手加密策略中手续费可吃掉过半毛利；选对计价币对（如低/零 Maker 费率的 USDC 永续）、叠加平台币折扣并配合受控限价单，同时兼顾盘口深度，是最直接的零过拟合增厚。
+- [CEX 交易费率优化与交易对选择策略](kb/04-execution-microstructure/cex-fees-and-symbol-selection.md): 高换手加密策略中手续费与滑点常吃掉过半毛利；选对低费率计价币对（如 USDC 永续）、叠加平台币折扣与 Maker-First 限价执行，并严格权衡盘口深度与逆向选择，是最直接的零过拟合增厚。
 - [高频回测中的概率队列位置与双边延迟建模](kb/04-execution-microstructure/queue-position-and-latency-modeling.md): L2 深度数据不包含逐笔订单编号，无法直接追踪精准排队序号；参考 hftbacktest，必须通过概率队列衰减模型与行情/下单双边延迟分布，才能避免做市与被动单回测的幻影成交。
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](kb/04-execution-microstructure/market-impact-kyle-amihud-sqrt.md): 市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前精确测算策略的真实资金容量天花板。
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](kb/04-execution-microstructure/lob-queue-priority-and-microprice.md): 限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）撮合排队订单；相比简单中间价，按盘口不平衡度加权的 Microprice 能更准确预测短期真实公允价格移动。
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](kb/04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md): 做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。
-- [面向量化的 DeFi 与 AMM](kb/04-execution-microstructure/defi-and-amms.md): Uniswap v2 式的池子持有两种代币，储备分别为 x 和 y，并保持二者乘积不变。价格为 y / x。买入代币 X 会移出 X、加入 Y，于是价格沿曲线移动：大额交易会大幅推动价格（**价格冲击**）。
+- [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](kb/04-execution-microstructure/retail-zero-fee-market-making.md): 零 Maker 费率（如 USDC 永续 0% 挂单或 0/0 链上订单簿）是个人小资金跨过高频做市费率死线的唯一门票；盈利依赖主场 Lead-Lag 公允价与 GLFT 偏斜，但受极低容量、UFR 限频与负偏态黑天鹅硬约束。
 - [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md): 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。
-- [链上数据](kb/04-execution-microstructure/onchain-data.md): 区块链是公开的数据库：每一笔转账、兑换和清算都有记录。这是一个独特的数据源，但网上看到的大多数「链上阿尔法」都是未经检验的故事。像对待其他信号一样对待它：假设 → 诚实的回测。
-- [预测市场](kb/04-execution-microstructure/prediction-markets.md): 我的概率估计是否比市场**校准得更好**，并且差距超过手续费 + 价差？
+- [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md): 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。
+- [预测市场微结构与错价套利](kb/04-execution-microstructure/prediction-markets.md): 预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。
 - [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](kb/04-execution-microstructure/uniswap-v3-lvr-and-jit.md): 集中流动性（Uniswap v3）虽然成倍放大手续费资本效率，但也以同样倍数放大了 LP 被套利者收割的再平衡损失 LVR；被动 LP 必须与单区块精准插入的 JIT 流动性激烈竞争。
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md): 当市场出现大量单边知情交易时，做市商与被动挂单方会持续遭受逆向选择损失；VPIN 在成交量时钟下实时度量买卖不平衡占比，用于提前预警流动性枯竭与闪崩。
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [13]
-- [回撤与崩盘](kb/05-risk-portfolio/drawdowns-and-crashes.md): 所需涨幅 = 1 / (1 − 亏损) − 1。📘 [亏损回本（3D）](https://hft.md/formulas/mental-math/loss-recovery/)
-- [凯利公式](kb/05-risk-portfolio/kelly-criterion.md): f\\* = p − q / b
-- [仓位管理](kb/05-risk-portfolio/position-sizing.md): 仓位 =（权益 × 风险 %）/（入场价 − 止损价）
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [11]
+- [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md): 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。
 - [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md): 止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。
 - [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md): 几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2）；加 L 倍杠杆会使方差放大 L² 倍，导致高波动震荡市下必然出现复利侵蚀。
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md): 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。
@@ -165,9 +158,9 @@
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](kb/06-research-systems/nautilus-trader-architecture.md): NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md): PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。
 - [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md): Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操作系统；迁移到加密市场应借其分层研究链路、Score 评价体系与滚动实验纪律，而绝不照搬其股票默认标签与 Alpha158 配置。
-- [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md): 低信噪比、非平稳且高度表格化的因子排序任务，归纳偏置天然偏向 GBDT（LightGBM/XGBoost）与轻量时序模型；Transformer 参数过重且易拟合过期噪声，不能盲目迷信大模型。
+- [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md): 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。
 - [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md): 中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级 Tick/L2 分析选 ClickHouse 或 QuestDB；千万级窄表版本化存储则由 ArcticDB 胜任。
-- [量化数据源、券商 API 与免费替代清单](kb/06-research-systems/data-sources-and-brokers.md): 汇总美股、宏观、期权、加密货币与链上量化常用数据源、券商/交易所 API 及零成本起步替代方案。
+- [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md): 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。
 - [量化系统 10 维度技术选型指南](kb/06-research-systems/quant-tech-stack-selection.md): 用成熟开源组件搭建量化研究栈，不为基础设施重造轮子：Pandas 研究 + Polars ETL + Parquet/DuckDB 存储 + 薄研究引擎配合专业执行仿真框架做交叉验证。
 
 ### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [16]
@@ -200,13 +193,16 @@
 - [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md): 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [18]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [21]
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md): Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。
 - [WorldQuant 101 公式化 Alpha 体系与衰减规律](kb/09-indicators-factors/worldquant-101-alphas.md): Kakushadze 公开的 101 个实盘公式化短周期 Alpha 集合，以量价截面排序与时序算子组合为核心，但高换手特性使其极度依赖低摩擦执行且已大幅拥挤衰减。
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md): Heikin-Ashi 与 Renko 通过平滑或等幅离散重采样过滤噪声，但在合成 Bar 上直接按合成开盘/收盘价撮合回测会产生严重脱离真实盘口的虚假高夏普幻觉。
+- [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md): 将数字信号处理（巴特沃斯低通、高通去趋势与希尔伯特相位自适应）引入金融序列降噪；核心优势是极低群延迟与抗混叠，核心失效点在于金融周期非平稳漂移。
 - [抛物线转向 SAR、吊灯止损与动态追踪出场](kb/09-indicators-factors/parabolic-sar-and-chandelier-exit.md): 对比加速抛物线追踪止损（Parabolic SAR）与基于最高/最低价锚定的吊灯止损（Chandelier Exit）；两者均用于趋势持仓的动态离场，但 SAR 的时间加速因子在慢牛中易过早洗出。
 - [市场广度指标：腾落线 AD、新高新低比与派发日](kb/09-indicators-factors/market-breadth-and-distribution-days.md): 市场广度通过全市场上涨家数、新高新低比与机构放量派发日计数，捕捉指数被少数权重股掩盖的内部恶化，用于大盘仓位风险开关而非单只标的择时。
+- [核回归（Nadaraya-Watson）与在线 k-NN（Lorentzian）指标的原理与重绘/过拟合陷阱](kb/09-indicators-factors/kernel-regression-and-knn-indicators.md): 拆解图表社区最热门的两类统计/ML 指标：居中核回归本质是未来函数重绘（改为因果即退化为加权均线）；洛伦兹距离 k-NN 对历史窗口与超参高度敏感，极易样本内过拟合。
 - [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](kb/09-indicators-factors/cvd-and-order-flow-delta.md): Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。
+- [成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构](kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md): 按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。
 - [MACD、PPO 与动量震荡指标 Awesome Oscillator](kb/09-indicators-factors/macd-and-awesome-oscillator.md): MACD 本质是双均线差值的二阶导数（动量加速度），PPO 通过百分比化解决跨资产/跨年代不可比问题；单靠金叉死叉在震荡市磨损严重。
 - [经典 RSI、2 周期 Connors RSI 与日内位置指标 IBS](kb/09-indicators-factors/rsi-connors-and-ibs.md): 对比 14 周期经典 RSI、超短周期 RSI(2)/Connors RSI 与无参数 IBS；短周期震荡指标在均值回归中显著优于长周期 RSI(14)，但必须配合大趋势过滤以防接飞刀。
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md): 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。

@@ -5,56 +5,84 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [equities, pairs, trading]
+tags: [equities, pairs, trading, cointegration, stat-arb, mean-reversion]
 evidence: peer-reviewed
 sources:
-  - "Gatev, E., Goetzmann, W. N. & Rouwenhorst, K. G. (2006). *Pairs Trading: Performance of a Relative-Value Arbitrage Rule.* Review of Financial Studies, 19(3)."
+  - "Gatev, E., Goetzmann, W. N. & Rouwenhorst, K. G. (2006). *Pairs Trading: Performance of a Relative-Value Arbitrage Rule.* Review of Financial Studies, 19(3), 797–827."
+  - "Do, B. & Faff, R. (2010). *Does Simple Pairs Trading Still Work?* Financial Analysts Journal, 66(4), 83–95."
+  - "Vidyamurthy, G. (2004). *Pairs Trading: Quantitative Methods and Analysis.* Wiley."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-10
-summary: "两兄弟走散时，押注它们会重新走到一起。"
+summary: "捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。"
 ---
 
 # 配对交易
 
-> **两兄弟走散时，押注它们会重新走到一起。**
+> **核心判断**：配对交易（Pairs Trading）是最具直觉的相对价值统计套利原型，但**朴素距离法与全市场暴力遍历协整已在 2002 年后基本失去独立净收益**；真实机构实盘必须遵循“经济同源约束优先于统计检验、协整/OU 半衰期门槛过滤、动态对冲比率跟踪、强制最大偏离止损”四道防线，否则一次永久基本面分化即可吞噬全年利润。
 
-| 难度 | 持有周期 | 市场 |
-|---|---|---|
-| 🟢 入门 | 几天到几周 | 股票、ETF、加密货币 |
+| 维度 | 机构实务画像 |
+|---|---|
+| 难度与定位 | 🟢 概念入门 / 🔴 实盘风控高阶（相对价值与统计套利核心基元） |
+| 持有周期 | 数日至数周（有效半衰期 $T_{1/2}$ 通常限定在 5–30 个交易日） |
+| 适用标的 | 同行业高相似度个股、同公司双地/AB 股、行业 ETF 与龙头篮子、跨品种商品/加密货币 |
+| 核心风险形态 | 高胜率（60%–75%）+ 负偏度肥尾（小赚多次，一旦协整永久破裂则单笔巨亏） |
 
-## 核心机制
+## 核心机制与经济逻辑
 
-找到两个通常同涨同跌的资产（可口可乐和百事、两家金矿公司、同一公司的两类股份）。跟踪它们之间的价差。当价差异常大时，做空贵的、买入便宜的；价差恢复正常时平仓。
+配对交易利用**一价定律的弱形式（Weak Law of One Price）**：两家受相同共同风险因子驱动（相同行业、客户、原材料成本或同一控制主体）的资产，其对数价格线性组合应围绕均衡水平平稳波动。
 
-## 经济逻辑
+当某一只股票遭遇**非基本面临时资金流冲击**（如单只基金申赎、被动指数调仓、短线流动性缺口）时，两资产价差短暂拉开。套利者做空相对偏贵的一腿、做多相对便宜的一腿，对冲掉绝大部分市场与行业系统性 Beta 风险，通过向市场提供跨标的流动性并在价差收敛时平仓获利。
 
-- 临时资金流把其中一个推离公允价值；押注收敛的套利者因提供流动性而获得回报。
+## 精确信号与统计检验流程
 
-## 精确规则
+### 1. 协整建模与对冲比率估计（优于 Gatev 距离法）
 
-1. 先按经济逻辑选对，其次才是统计。
-2. 在滚动窗口上用 log(A) 对 log(B) 回归，估计对冲比率 β。
-3. 价差 = log(A) − β·log(B)；计算其 z 分数。
-4. |z| > 2 时入场，|z| < 0.5 时出场；如果关系破裂，加止损。
+Gatev et al. (2006) 原文使用 12 个月标准化累计价格平方距离（SSD）配对并强制 1:1 资金配比，但在波动率与 Beta 差异显著的股票间存在系统性残余敞口。机构标准做法采用 **Engle-Granger 两步协整检验**（或 Johansen 检验）：
 
-## 数据需求
+在形成期窗口（如过去 $W = 252$ 个交易日）上，对两资产复权对数价格 $\ln P_{A,t}$ 与 $\ln P_{B,t}$ 做 OLS 回归（或对称的总最小二乘 TLS / 正交回归以消除自变量选择不对称性）：
 
-- 两条腿的日度价格
-- 空头一方的融券可得性
+$$\ln P_{A,t} = \alpha + \beta \ln P_{B,t} + s_t$$
+
+价差残差 $s_t = \ln P_{A,t} - \hat{\alpha} - \hat{\beta} \ln P_{B,t}$ 必须通过两项统计准入门槛：
+1. **平稳性检验**：对 $s_t$ 做增强迪基-福勒检验（ADF Test），要求检验统计量显著拒绝单位根假设（如 $p < 0.05$，注意协整残差须使用 MacKinnon 协整临界值而非标准 ADF 临界值）。
+2. **均值回归半衰期（OU Half-Life）**：拟合离散 Ornstein-Uhlenbeck 回归 $\Delta s_t = \phi s_{t-1} + c + \epsilon_t$（要求 $\hat{\phi} < 0$），计算半衰期：
+   $$T_{1/2} = -\frac{\ln 2}{\ln(1 + \hat{\phi})} \approx -\frac{\ln 2}{\hat{\phi}}$$
+   半衰期过短（$< 2$ 日）易被微观价差噪声与滑点吞噬；过长（$> 40$ 日）则在交易期内难以收敛且资金占用极高。
+
+### 2. 交易触发规则与方法演进对照
+
+将实时价差标准化为滚动（或形成期固定）$z$-score：$z_t = (s_t - \mu_s) / \sigma_s$。
+
+- **开仓**：$z_t > +2.0$ 时做空 $1$ 单位 $A$、做多 $\hat{\beta}$ 单位 $B$；$z_t < -2.0$ 时反向开仓（名义金额按 $1 : |\hat{\beta}|$ 匹配，若需美元中性且 Beta 中性需校验两腿资金比例）。
+- **止盈平仓**：$|z_t| < 0.5$（或回归至 $0$ 均值）平仓。
+- **硬止损与时间止损**：$|z_t| > 3.5$–$4.0$（协整断裂熔断）或持仓超过 $2 \times T_{1/2}$ 仍未收敛即强制离场。
+
+| 配对方法 | 选对与对冲比率 | 优势 | 核心缺陷 |
+|---|---|---|---|
+| **距离法（Gatev 2006）** | 最小化标准化价格平方和，固定 $1:1$ 金额 | 无分布假设、不易过拟合 | 不保证平稳性，对冲比率错配，2002 年后净收益近零 |
+| **静态协整（EG / TLS）** | 滚动 252 日回归 + ADF + 半衰期过滤 | 有严格统计平稳与收敛速度依据 | 滚动窗口突变与长期 $\beta$ 漂移滞后 |
+| **动态卡尔曼滤波** | 状态空间在线递推 $\beta_t$ 与一步预测方差 | 自动追踪缓变基本面，无需硬选窗口 | 过程噪声 $Q$ 过大时易把套利利润吸收进 $\beta_t$ |
+| **Copula 尾部配对** | 拟合边缘分布 + 条件概率 $P(U \le u \mid V=v)$ | 捕捉非对称与非线性尾部依赖 | 参数多、边缘分布误设风险高 |
+
+## 摩擦与容量现实
+
+- **四次单边交易的复合成本**：每一笔完整的配对开平仓涉及两只股票的买与卖共 **4 次单边执行**。若单边全口径成本（价差 + 冲击 + 佣金）为 10 bps，一次完整回合即消耗 **40 bps**；再加上 Do & Faff (2010) 指出的空头融券费率（常规 GC 约 40–60 bps/年，热门硬借股可达 3%–10%/年）与借券召回风险（Short Recall，往往恰好发生在价差极端扩大的最差时刻被迫平空），会直接击穿低波动大盘股对的微薄价差。
+- **非同步触发与跳空滑点**：回测常假设在 $z_t$ 突破 $2.0$ 的当日收盘价瞬间按原价成交，但实盘若等待次日开盘成交（延迟 1 天），Gatev et al. (2006) 与 Do & Faff (2010) 均证实原始毛收益将**立即折损 30%–50%**（因为很大一部分短期反转发生在触发当日收盘到次日开盘的隔夜窗口）。
+- **单对容量极窄**：单只配对受限于流动性较差一腿的日均成交额（ADV），机构必须将数十至上百对低相关配对组合成篮子（或升级为多因子 PCA 统计套利）才能获得可交易容量。
 
 ## 失效方式与反面证据
 
-- 配对可能永久失效（并购、商业模式改变）。一定要设止损。
-- 测试成千上万对然后只留下最好的，纯粹是数据挖掘。
-- 自 1990 年代以来，原始优势已经缩小。
+1. **多重检验灾难（全市场暴力筛对 = 数据挖掘）**：在 500 只股票中两两组合共有 $\binom{500}{2} = 124{,}750$ 对。即使所有价格均为独立随机游走，在 $p < 0.01$ 阈值下也会凭纯运气筛出超过 1,200 对“显著协整”的伪配对——样本内走势极度完美，样本外立刻按随机游走发散。**铁律：必须先按 GICS 四级细分行业或经济同源逻辑缩窄候选池，再用 FDR/多重检验校正筛对。**
+2. **基本面永久分化与“单边发散死循环”（Structural Break）**：配对交易历史上最致命的亏损来自结构性破坏——如并购要约、财务造假、专利获批/失败、监管重罚或技术颠覆（例如传统车企 vs 新能源龙头、爆雷区域银行 vs 稳健银行）。价差从 $2\sigma$ 扩大到 $6\sigma$、$10\sigma$ 且永不回头，若盲目在 $z=3, 4$ 处“逢高加仓摊平”，单笔交易即可击穿整个账户净值。
+3. **2002 年后美股简单配对交易的系统性衰减（Do & Faff, 2010）**：Do & Faff 将 Gatev 等人的样本延伸至 2009 年并计入真实佣金与融券成本后发现，美股简单距离配对交易的年化超额收益自 1990 年代的约 11% 断崖式跌落至 2002–2009 年的不足 1%（扣费后为负），核心原因包括高频统计套利基金普及、十进制化压缩价差，以及市场效率提升使发散后不收敛比例大幅上升。
+4. **“协整止损悖论”与滑点侵蚀**：对均值回归策略加紧止损（如 $z=3.0$）会在正常波动尾端被反复洗出、显著拉低夏普；不加止损又面临协整破裂的无限风险。因此机构必须在**组合层面严格限制单对权重上限**（如单对风险预算 $\le 1\%$–$2\%$），并用基本面新闻/财报暂停机制配合宽止损（$z=4.0$–$4.5$）及时间止损，而非寄望于完美单对止损点。
 
 ## 原始研究与文献
 
-Gatev, E., Goetzmann, W. N. & Rouwenhorst, K. G. (2006). *Pairs Trading: Performance of a Relative-Value Arbitrage Rule.* Review of Financial Studies, 19(3).
+- Gatev, E., Goetzmann, W. N. & Rouwenhorst, K. G. (2006). *Pairs Trading: Performance of a Relative-Value Arbitrage Rule.* Review of Financial Studies, 19(3), 797–827.
+- Do, B. & Faff, R. (2010). *Does Simple Pairs Trading Still Work?* Financial Analysts Journal, 66(4), 83–95.
+- Krauss, C. (2017). *Statistical Arbitrage Pairs Trading Strategies: Review and Literature.* Journal of Economic Surveys, 31(2), 513–545.
 
 ## 关联卡片
 
-[横截面动量](cross-sectional-momentum.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)
-
-> [!CAUTION]
-> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。
+[卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kalman-filter-pairs-trading.md) · [Copula 非线性统计套利](copula-pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [协整检验：Engle-Granger 与 Johansen](../../01-foundations/cointegration-engle-granger-johansen.md) · [Ornstein-Uhlenbeck 过程与均值回归半衰期](../../01-foundations/ornstein-uhlenbeck-half-life.md) · [Hurst 指数与方差比检验](../../01-foundations/hurst-exponent-and-variance-ratio.md) · [止损几何学与尾部成本](../../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md)

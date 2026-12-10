@@ -5,58 +5,81 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [equities, cross, sectional, momentum]
+tags: [equities, cross, sectional, momentum, factor-investing, momentum-crash]
 evidence: peer-reviewed
 sources:
-  - "Jegadeesh, N. & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.* Journal of Finance, 48(1)."
+  - "Jegadeesh, N. & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.* Journal of Finance, 48(1), 65–91."
+  - "Daniel, K. & Moskowitz, T. J. (2016). *Momentum Crashes.* Journal of Financial Economics, 122(2), 221–247."
+  - "Barroso, P. & Santa-Clara, P. (2015). *Momentum Has Its Moments.* Journal of Financial Economics, 116(1), 111–120."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-10
-summary: "买入近期赢家，卖出近期输家。"
+summary: "买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。"
 ---
 
 # 横截面动量
 
-> **买入近期赢家，卖出近期输家。**
+> **核心判断**：横截面动量（12-1 WML）是实证金融学中最顽固的异象之一，但其原生形态本质上携带极度左偏的**时变负贝塔陷阱**——熊市暴跌后空头腿充斥高 Beta 濒危股，一旦大盘强劲反弹将触发单月 -40% 至 -70% 的“动量崩盘”；机构化落地必须配套波动率缩放、行业中性化或转向残差动量。
 
-| 难度 | 持有周期 | 市场 |
-|---|---|---|
-| 🟢 入门 | 每月调仓 | 股票、行业、国家 |
+| 维度 | 机构实务画像 |
+|---|---|
+| 难度与定位 | 🟢 入门原理 / 🔴 机构级风控难度（多因子模型核心 Alpha 腿） |
+| 调仓频率 | 月度调仓为主（配合重叠组合或换手缓冲带，年化双边换手 150%–250%） |
+| 信号标准 | $J=12$ 个月形成期、跳过最近 $1$ 个月（12-1），持有期 $K=1$ 至 $6$ 个月 |
+| 风险特征 | 高负偏度（Skewness $\approx -2$ 至 $-4$）、尖峰肥尾、与价值因子深度负相关 |
 
-## 核心机制
+## 核心机制与经济逻辑
 
-把一组股票按过去一年的涨幅排序，但忽略最近一个月。持有排名靠前的一组，做空排名靠后的一组，每月重复。历史上，赢家往往会在接下来几个月继续赢。
+横截面动量（Cross-Sectional Momentum, WML = Winners Minus Losers）在每一个调仓截面按过去一年的相对表现排序，买赢卖输。其持续存在的经济机制兼具行为偏差与风险结构：
 
-## 经济逻辑
+1. **信息扩散滞后与反应不足（Underreaction）**：分析师盈利预测修正、机构研报覆盖与资金配置调整存在粘性，基本面好转的个股无法一步定价到位，形成持续 3–12 个月的价格漂移（Hong & Stein, 1999）。
+2. **处置效应（Disposition Effect）**：散户倾向于过早卖出浮盈股、死扛浮亏股，在上涨股上制造卖压延缓涨幅、在下跌股上延缓出清，强化中期趋势（Grinblatt & Han, 2005）。
+3. **为什么必须跳过最近 1 个月（12-1）**：最近 1 个月（21 个交易日）的个股收益受做市商存货失衡与微观买卖价差反弹主导，呈显著负自相关（见[短期反转](short-term-reversal.md)）；不跳过近 1 月会严重污染动量信号并拉高无效换手。
 
-- 投资者对缓慢释放的好消息或坏消息反应不足，所以价格是慢慢漂移而不是一步到位。
-- 羊群效应和追涨会在反转之前把漂移推得更远。
-- 跳过最近一个月，是因为极短期的走势往往会反转（见短期反转）。
+## 精确信号与数学定义
 
-## 精确规则
+对股票池中满足流动性与价格过滤（如股价 $> 5$ 美元、非微盘）的股票 $i$，在月末 $t$ 计算过去 12 个月跳过最近 1 个月的累计复权收益率：
 
-1. 选股范围：流动性好的股票（或行业/国家 ETF）。
-2. 信号：从 12 个月前到 1 个月前的收益率（经典的「12-1」）。
-3. 做多前 20%，做空后 20%，等权，每月调仓。
-4. 纯多头版本：只持有前 20%。
+$$M_i(t) = \prod_{\tau = t-11}^{t-1} \left(1 + r_{i,\tau}\right) - 1 = \frac{P_i(t-1)}{P_i(t-12)} - 1$$
 
-## 数据需求
+### 动量崩盘的数学本质与动态波动率管理
 
-- 日度或月度复权价格
-- 历史时点的指数成分股名单（避免幸存者偏差）
+Daniel & Moskowitz (2016) 证明，经过漫长熊市后，过去 12 个月的输家组合（空头腿）自动聚集了高杠杆、高 Beta（$\beta_{\text{loser}} \approx 1.8$–$2.5$）的困境股，而赢家组合（多头腿）聚焦防御性低 Beta 股（$\beta_{\text{winner}} \approx 0.6$–$0.8$）。此时名义美元中性的 WML 组合实际持有**深度负 Beta（$\beta_{\text{WML}} < -1$）**，其收益结构等价于**卖出一份大盘看涨期权**：大盘继续跌时缓慢盈利，大盘一旦触底暴涨则空头腿翻倍飙升。
+
+Barroso & Santa-Clara (2015) 提出**已实现波动率管理动量（Volatility-Managed Momentum）**：利用过去 6 个月（126 个交易日）WML 日收益的已实现方差 $\hat{\sigma}_{\text{WML},t}^2$ 动态缩放组合杠杆：
+
+$$\hat{\sigma}_{\text{WML},t}^2 = \frac{252}{126} \sum_{d=0}^{125} r_{\text{WML}, t-d}^2, \qquad w_t^{\text{VM}} = \min\!\left(L_{\max},\; \frac{\sigma_{\text{target}}}{\hat{\sigma}_{\text{WML},t}}\right) \cdot w_t^{\text{raw}}$$
+
+实证显示（1927–2011 美股），将目标年化波动率设为 $\sigma_{\text{target}} = 12\%$ 可将动量最大回撤从 $-96.7\%$ 压缩至约 $-45\%$，年化夏普比率从约 $0.53$ 跃升至 $0.97$，且大幅消除左偏度。
+
+### 组合构建、中性化与换手控制方案
+
+| 构建维度 | 学术原生版（JT 1993） | 机构实盘标准版 | 工程收益 |
+|---|---|---|---|
+| 选股池与权重 | 全市场等权前/后 10% | 市值前 1000（剔除微盘），信号秩加权或风险平价加权 | 避免微盘股流动性幻觉与单股集中度 |
+| 因子中性化 | 仅美元中性（无 Beta / 行业控制） | 行业中性 + 实时事前 Beta 中性（或直接改用残差动量） | 切断熊市末期高负 Beta 敞口 |
+| 换手控制 | 每月全换（无缓冲带） | 进出缓冲带（如前 15% 买入、跌出前 30% 才卖出）+ $K=3$ 重叠切片 | 换手削减 40%–50%，净 Alpha 不降反升 |
+| 风险缩放 | 固定名义敞口 | 126 日 WML 已实现波动率倒数缩放 + 空头单股上限 1.5% | 压制高波动恐慌期的崩盘敞口 |
+
+## 摩擦与容量现实
+
+- **空头腿主导毛收益也主导成本**：Frazzini, Israel & Moskowitz (2012) 基于万亿美元级真实机构成交数据的研究指出，传统文献（如 Korajczyk & Sadka, 2004）高估了大盘动量的交易成本，纯多头及机构优化执行（低冲击算法 + 换手缓冲）的实际单边冲击成本约 10–20 bps，大盘动量容量可达数百亿美元。但**多空动量的空头腿**高度集中在高特质波动、高融券费率（Specialness 可达 3%–15%/年）且易遭遇逼空召回的困境股上，扣完借券费与冲击后，空头腿净贡献往往缩水过半。
+- **幸存者偏差与退市收益**：回测必须使用 Point-in-Time 成分股并纳入 CRSP 退市收益（Delisting Returns）。缺失退市数据会人为掩盖空头腿的破产归零收益，或低估多头腿尾部风险。
+- **开收盘执行与跳空**：月初集中调仓易受指数基金与同业动量策略的拥挤冲击；机构通常将月度调仓拆分为 3–5 个交易日的 VWAP/TWAP 滑窗执行。
 
 ## 失效方式与反面证据
 
-- **动量崩盘**：市场剧烈反弹之后（2009 年是著名案例），被做空的超跌股可能暴涨。
-- 换手率高，交易成本会吃掉很大一部分毛收益。
-- 小盘、流动性差的股票在纸面上很好看，实际很难交易。
+1. **动量崩盘（Momentum Crashes）**：历史上最惨烈的回撤发生在 **1932 年 7–8 月**（两月回撤 $-91\%$）与 **2009 年 3–5 月**（三个月回撤 $-73\%$），以及 **2020 年 11 月疫苗消息公布日**（单日超 6 倍标准差回撤）。共同触发条件是：前期大盘累计深跌（熊市状态）+ 市场波动率高位 + 政策/宏观突发利好引爆垃圾股与高杠杆股暴力逼空。
+2. **微盘假象与小盘成本吞噬**：等权全市场回测的超高年化收益（12%–15%）高度依赖市值后 3% 的微盘股；一旦限定在美股前 500–1000 流动性大盘股内按市值加权，1999 年之后原生横截面动量的毛夏普大幅回落至 $0.2$–$0.4$，若不控制换手极易被成本吞噬。
+3. **A 股与部分新兴市场的动量失效**：中国 A 股历史上长期呈现“月度与年度弱动量甚至强反转”特征（散户占比高、涨跌停板约束、投机炒作导致过度反应而非反应不足），直接照搬美股 12-1 价格动量在 A 股长期净值为负，必须改用基本面动量（盈利超预期）或剔除特质波动率后的路径平滑动量。
+4. **结构性高频化与信号衰减**：2010 年代以来，简单 12-1 价格动量已被 Smart Beta ETF（如 MTUM）高度商品化，信号拥挤导致常规年份溢价变薄、回撤期踩踏更陡峭。
 
 ## 原始研究与文献
 
-Jegadeesh, N. & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.* Journal of Finance, 48(1).
+- Jegadeesh, N. & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.* Journal of Finance, 48(1), 65–91.
+- Daniel, K. & Moskowitz, T. J. (2016). *Momentum Crashes.* Journal of Financial Economics, 122(2), 221–247.
+- Barroso, P. & Santa-Clara, P. (2015). *Momentum Has Its Moments.* Journal of Financial Economics, 116(1), 111–120.
+- Frazzini, A., Israel, R. & Moskowitz, T. J. (2012). *Trading Costs of Asset Pricing Anomalies.* Fama-Miller Working Paper.
 
 ## 关联卡片
 
-[短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [规模（小盘股溢价）](size-small-caps.md) · [低波动异象](low-volatility.md) · [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [应计异象](accrual-anomaly.md) · [资产增长效应](asset-growth.md) · [52 周新高动量](52-week-high.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [财报公告溢价](earnings-announcement-premium.md) · [残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [月末效应](turn-of-the-month.md) · [隔夜收益与日内收益](overnight-vs-intraday.md) · [配对交易](pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [空头头寸信号](short-interest.md)
-
-> [!CAUTION]
-> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。
+[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)

@@ -48,4 +48,4 @@ summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的
 
 - [平台无关的量化策略 7 步研究流水线](quant-research-pipeline.md)
 - [AI Agent 加密量化技术栈与确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)

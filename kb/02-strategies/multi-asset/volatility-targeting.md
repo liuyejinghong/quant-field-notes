@@ -1,57 +1,99 @@
 ---
 id: strat-volatility-targeting
-title: "波动率管理组合"
+title: "波动率管理组合（Volatility Targeting / Managed Portfolios）"
 domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
 markets: [multi-asset]
-tags: [multi-asset, volatility, targeting]
+tags: [multi-asset, volatility, targeting, volatility-managed, leverage-cap, ewma]
 evidence: peer-reviewed
 sources:
-  - "Moreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4)."
+  - "Moreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4), 1611-1644."
+  - "Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & van Hemert, O. (2018). *The Impact of Volatility Targeting.* Journal of Portfolio Management, 45(1), 14-33."
+  - "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-10
-summary: "市场疯狂时少冒险，平静时多冒险。"
+summary: "利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。"
 ---
 
-# 波动率管理组合
+# 波动率管理组合（Volatility Targeting / Managed Portfolios）
 
-> **市场疯狂时少冒险，平静时多冒险。**
+> **核心判断**：波动率目标化（Volatility Targeting）是现代多资产 CTA、风险平价与因子组合的底层风险引擎——它通过在高波恐慌期机械降仓、在低波平稳期适度加仓，大幅压平组合净值波动并截断持续性熊市左尾；但学术界（Cederburg et al., 2020）已证实，**原始论文的高额 Alpha 高度依赖无限制杠杆与忽略真实融资成本**，施加 $1.5\times$ 杠杆上限与交易摩擦后，它对美股大盘的核心价值在于**改善尾部风险与净值平滑度**，而非凭空变出暴利。
 
 | 难度 | 持有周期 | 市场 |
 |---|---|---|
-| 🟢 入门 | 每日到每月 | 任意 |
+| 🟢 入门 | 每日监测、带缓冲调仓（或周度/月度调仓） | 股票指数、债券、外汇、商品、加密及各类因子组合 |
 
-## 核心机制
+## 核心机制与经济逻辑
 
-波动率会聚集：剧烈的日子后面跟着剧烈的日子。近期波动高时降低敞口、低时提高敞口，让风险大致保持恒定。历史上这提高了股票和因子组合的夏普比率。
+传统金融模型假设预期风险溢价与方差成正比（$\mathbb{E}[r_t] / \sigma_t^2 = \text{const}$），这意味着高波动时期应获得成倍增加的预期收益。但 Moreira & Muir (2017) 与 Harvey et al. (2018) 在近百年股票、信用债与因子数据中发现了截然相反的实证规律：
 
-## 经济逻辑
+- **波动率高度可预测（Volatility Clustering）**：受 GARCH 聚集效应影响，过去 10–20 个交易日的已实现波动率能非常准确地预测下周至下月的波动率（自相关系数常 $> 0.7$）。
+- **风险收益权衡在短期内解体**：在危机恐慌期，市场波动率飙升 $2\times\text{–}4\times$，但未来一个月的预期回报并未同比例上升，反而常因去杠杆抛压而为负或接近零——换言之，**高波动期是单位风险回报（夏普比率）最差的时期**。
+- **杠杆效应与负收益-波动相关性**：在股票、高收益债等风险资产中，大跌直接推升波动率（Leverage Effect），因此按波动率倒数减仓天然起到了“右侧危机减震器”的作用；但在国债、黄金等避险资产上，波动率飙升常伴随避险大涨，波动率目标化反而可能提前砍掉上涨仓位。
 
-- 短期内波动率是可预测的；在紧张的市场中，预期收益的上升速度跟不上波动率。
+## 精确信号公式与数学定义
 
-## 精确规则
+1. **Moreira-Muir 方差倒数缩放 vs 实务波动率倒数缩放**：
+   - Moreira & Muir (2017) 原始论文按**方差倒数**缩放（等价于固定期望收益假设下的均值-方差最优权重）：$w_t^{\text{MM}} = \frac{c}{\hat{\sigma}_{t-1}^2}$。该形式在低波期杠杆波动过于剧烈。
+   - 机构实盘（Harvey et al., 2018）普遍采用**恒定目标波动率缩放**（按标准差倒数缩放），使组合事前年化波动率锚定在常数 $\sigma_{\text{target}}$（例如 $10\%$）：
 
-1. 估计近期波动率（例如 20 天 EWMA）。
-2. 敞口 = 目标波动率 / 估计波动率，设上限（例如最多 1.5 倍）。
-3. 每日或每月调仓；检查成本如何随调仓频率变化。
+$$w_t = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{t-1}},\ w_{\max}\right)$$
 
-## 数据需求
+2. **快慢融合波动率估计量（防止单一窗口滞后或过敏）**：单一 20 日窗口在刚经历暴跌后退仓偏慢，而单一 5 日窗口换手过高；实务常取短窗与长窗指数加权波动率（EWMA）的较大值或加权平均，并至少滞后 1 个交易日以防前视偏差：
 
-- 日度价格
+$$\hat{\sigma}_{t-1}^2 = \max\!\left(\hat{\sigma}_{\text{fast},t-1}^2,\ \hat{\sigma}_{\text{slow},t-1}^2\right), \quad \text{其中 } \hat{\sigma}_{\text{ewma},t}^2 = \lambda \hat{\sigma}_{\text{ewma},t-1}^2 + (1 - \lambda) r_t^2$$
+
+常用衰减系数对应半衰期约 10–15 日（快窗）与 40–60 日（慢窗），确保波动飙升时**快速减仓**、波动回落时**审慎加仓**。
+
+3. **实际杠杆收益核算（必须计入现金收益与杠杆融资利差）**：设无风险利率 $r_{f,t}$，杠杆融资加点 $s_{\text{borrow}}$（如 $50\text{–}150\text{ bps}$）：
+
+$$r_{p,t} = w_{t-1} r_t + \max(1 - w_{t-1}, 0)\, r_{f,t} - \max(w_{t-1} - 1, 0)\,(r_{f,t} + s_{\text{borrow}}) - c_{\text{tc}} |w_{t-1} - w_{t-2}|$$
+
+## 组合构建、权重与执行规则
+
+| 配置参数 | 股票/多资产机构基准 | 关键调优逻辑 |
+|---|---|---|
+| 目标年化波动率 $\sigma_{\text{target}}$ | 股票 $10\%\text{–}15\%$；加密 $25\%\text{–}40\%$ | 与底层资产长期中位数波动率对齐，避免长期卡死在杠杆上限 |
+| 杠杆硬上限 $w_{\max}$ | $1.5\times$（仅现货账户为 $1.0\times$） | 防止极低波平静期（如 2017 年标普年化波动 $7\%$）过度加杠杆至 $2.5\times$ 踩雷 |
+| 调仓死区缓冲（No-Trade Band） | 当 $\lvert w_t^{\text{raw}} - w_{t-1}\rvert < 0.10 \cdot w_{t-1}$（或绝对值 $< 5\%$）时不调仓 | 在几乎不损失夏普的前提下削减 $50\%\text{–}70\%$ 无效日度换手 |
+| 执行工具 | 股指期货（ES/NQ/MES）或低费率 ETF | 期货自带隐含近无风险融资成本且保证金效率远优于券商股票融资 |
+
+```python
+# 快慢融合 EWMA 波动率目标化 + 杠杆封顶 + 10% 相对调仓缓冲
+def vol_target_exposure(rets, prev_w, target_vol=0.12, max_lev=1.5, buffer_rel=0.10, ann=252):
+    # 严禁使用当日收益计算当日开盘/盘前权重，调用方应传入截至 t-1 的收益序列
+    vol_fast = rets.ewm(halflife=10).std().iloc[-1] * (ann ** 0.5)
+    vol_slow = rets.ewm(halflife=40).std().iloc[-1] * (ann ** 0.5)
+    est_vol = max(vol_fast, vol_slow, 0.04)  # 设 4% 波动率下限防除零与极端杠杆
+    raw_w = min(target_vol / est_vol, max_lev)
+    if prev_w > 0 and abs(raw_w - prev_w) / prev_w < buffer_rel:
+        return prev_w
+    return raw_w
+```
+
+## 市场摩擦与数据需求
+
+- **波动率飙升与滑点共振**：波动率管理策略最核心的减仓动作必然发生在市场剧烈下跌、盘口流动性枯竭与点差扩宽的时刻，若按日频收盘无缓冲满额调仓，回测会严重低估危机日的真实冲击成本。
+- **融资利差吃掉低波加仓红利**：若使用普通证券账户融资实现 $w_t > 1$（常见融资利率为基准利率 $+ 1.5\%\text{–}3\%$），在低波年份额外杠杆的融资利息会几乎抵消全部超额回报；必须通过期货合约或机构低息 Prime Brokerage 实现超配敞口。
+- **数据需求**：含股息再投资的全收益日线（Total Return）、历史无风险利率（SOFR / 3M T-Bill）与真实融资利差，进阶可使用日内 5 分钟已实现波动率或 VIX 隐含波动率缩短突变响应滞后。
+
+## 学术与实证表现边界
+
+Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、盈利、投资等）上测得，按月度已实现方差倒数缩放可将市场组合夏普从约 $0.45$ 提升至 $0.60+$，对动量因子（规避动量崩盘）改善尤为惊人。Harvey et al. (2018) 进一步在 1926–2017 年跨资产样本中确认：波动率目标化在**股票与信用债等风险资产**上显著提高夏普并降低最大回撤与负偏度，但在**政府债券、外汇与商品**上几乎不提升夏普比率（仅起到稳定波动水平的作用）。Cederburg et al. (2020) 的严肃反驳指出，计入实时参数估计、$1.5\times$ 杠杆上限与交易成本后，波动率管理在大量样本外股票因子上并未显著跑赢静态买入持有，其真正稳健的优势是**显著压缩极端左尾与避免复利深度回撤**。
 
 ## 失效方式与反面证据
 
-- 在平静市场（低波动、高敞口）中突然崩盘会很伤。
-- 杠杆上限和成本会削弱实际效果。
+1. **低波平静期的突袭式黑天鹅闪崩（1987 年黑色星期一、2018 年 2 月、2020 年 2 月下旬）**：崩盘前夜市场往往极度平静，波动率目标模型已将敞口推升至 $w_{\max}$（如 $1.5\times$）；突发单日 $-8\%$ 至 $-20\%$ 闪崩时，模型以最大杠杆硬接第一波重锤，随后才因波动率飙升被迫在低位砍仓。
+2. **高波见底后的 V 型暴力反弹踏空（2020 年 4 月、2009 年 4 月）**：市场刚经历极端崩盘后，20 日滚动波动率仍停留在 $50\%\text{–}80\%$ 的历史高位，策略被迫将股票仓位压死在 $15\%\text{–}25\%$；若央行紧急救市触发迅速 V 型反弹，组合严重踏空修复行情，拉长回撤修复周期。
+3. **系统性踩踏与顺周期放大效应**：随着数千亿美元养老金、风险平价基金与险资变额年金采用同质化波动率目标规则，市场单日下跌推高已实现波动率后，会触发机械式集中抛售进一步砸盘，形成内生负反馈并抬高实际平仓滑点。
 
 ## 原始研究与文献
 
-Moreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4).
+- Moreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4), 1611-1644.
+- Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & van Hemert, O. (2018). *The Impact of Volatility Targeting.* Journal of Portfolio Management, 45(1), 14-33.
+- Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1), 95-117.
 
 ## 关联卡片
 
-[时间序列动量（趋势跟踪）](time-series-momentum.md) · [趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)
-
-> [!CAUTION]
-> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。
+[时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md)

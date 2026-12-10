@@ -1,48 +1,94 @@
 ---
 id: exec-prediction-markets
-title: "预测市场"
+title: "预测市场微结构与错价套利"
 domain: 04-execution-microstructure
 subdomain: onchain
 kind: concept
-markets: [crypto-spot, crypto-perp, defi]
-tags: [onchain, microstructure, prediction-markets]
-evidence: practitioner
+markets: [crypto-spot, defi, prediction-markets]
+tags: [onchain, microstructure, prediction-markets, binary-options, arbitrage, lmsr, calibration]
+evidence: empirical
 sources:
-  - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "Hanson, R. (2007). Logarithmic Market Scoring Rules for Modular Combinatorial Information Aggregation. Journal of Prediction Markets."
+  - "Snowberg, E., & Wolfers, J. (2010). Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions? Journal of Political Economy."
+  - "Practitioner field notes on CLOB binary event contracts and cross-venue resolution basis"
 updated: 2026-12-10
-summary: "我的概率估计是否比市场**校准得更好**，并且差距超过手续费 + 价差？"
+summary: "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。"
 ---
 
-# 预测市场
+# 预测市场微结构与错价套利
 
-一份「事件发生就支付 1 美元」的合约，价格在 0 到 1 美元之间。它的价格就是群体隐含的概率。Polymarket（基于加密）和 Kalshi（受美国监管）是最大的两个平台。
+> **核心判断**：预测市场合约本质是到期支付 $1$ 美元或 $0$ 美元的 **Arrow–Debreu 二元期权**；量化参与的唯一有效命题，是你的**概率校准或跨合约套利速度**能否稳定覆盖买卖价差、手续费、资金锁定机会成本与结算规则基差。
 
-## 唯一重要的问题
+## 定价数学、套利边界与仓位公式
 
-> 我的概率估计是否比市场**校准得更好**，并且差距超过手续费 + 价差？
+### 1. 二元合约期望值与时间贴现
 
-当你认为概率为 p、以价格 q 买入一份 1 美元合约时，每份的期望值：**EV = p − q**（未计手续费）。
+设事件真实发生概率为 $p$，当前买入 `Yes` 的市场成交价为 $q \in (0, 1)$，双边交易费与滑点合计 $c$，距结算剩余时间为 $T$（年），无风险利率为 $r$。扣除资金时间成本后的净期望收益为：
 
-## 一套有纪律的流程
+$$\text{EV}_{\text{net}} = p \cdot e^{-rT} - q - c$$
 
-1. 在看价格**之前先写下你的概率**（避免锚定）。
-2. 从**基准率**出发（这类事件通常多久发生一次？），再用证据更新。这就是[贝叶斯](../01-foundations/probability.md)。
-3. 只有当 |p − q| 超过成本加安全边际时才交易。
-4. 用**分数凯利**确定仓位：买入「是」时，二元合约的 f\* = (p − q) / (1 − q)。使用其中的四分之一到一半。见[凯利](../05-risk-portfolio/kelly-criterion.md)。
-5. **跟踪校准度**：在你判断为 70% 的所有事件中，是否大约 70% 发生了？没有这个，你就不知道自己是否有能力。
-6. 阅读**结算规则**；很多亏损源于误解了什么才算数。
+若 $T = 0.5$ 年、$r = 4.5\%$，即便你确认事件 $100\%$ 发生（$p=1$），$1$ 美元的公允现值也只有 $\$0.978$；在 $\$0.985$ 追买看似「白捡 $1.5\%$」，实则跑输国债。
 
-## 已知规律
+### 2. 互补合约套利与多结局荷兰账本（Dutch Book）
 
-- **热门–冷门偏差：**在博彩式市场中，冷门往往被高估。
-- 薄弱市场在新闻发布后**更新缓慢**。
-- 同一事件的**跨平台价差**（如果结算规则完全一致，就是纯套利）。
+对于互斥且完备的 $n$ 个结局合约（二元场景即 `Yes` 与 `No`），无套利恒等式要求买盘/卖盘满足：
 
-## Claude Code 工具（quants.md）
+$$\sum_{i=1}^{n} q_{i,\text{ask}} \ge 1 - c_{\text{fee}}, \qquad \sum_{i=1}^{n} q_{i,\text{bid}} \le 1 + c_{\text{fee}}$$
 
-Polymarket 工具 · Kalshi 工具 · kalshi-ai-trading-bot（先衡量优势是否真实）· prediction-market-mcp（多个平台的赔率）· DepthFeed MCP（订单簿深度）
+- **站内合并/拆分套利**：在基于条件代币（CTF）的订单簿上，若 $q_{\text{Yes, ask}} + q_{\text{No, ask}} < 1 - c_{\text{total}}$（例如 $\$0.47 + \$0.50 = \$0.97$），同时买入双方并立刻合并赎回 $1$ 美元即可锁定无风险利润；同理当双边卖价之和 $> 1 + c_{\text{total}}$ 时，可抵押铸造整套份额拆分卖出。
+- **跨平台套利**：在平台 A 买 `Yes`（$q_A$）同时在平台 B 买 `No`（$1 - q_B$），当 $q_A + (1 - q_B) < 1 - c_{\text{all}}$ 即形成价差，但必须**逐字核对两家平台的结算数据源与裁决条款**。
 
-策略页面：[预测市场错误定价](../02-strategies/market-microstructure/prediction-market-mispricing.md)
+### 3. 概率校准（Brier Score）与二元分数凯利
 
-> [!CAUTION]
-> 请确认预测市场在你所在地区是合法的。永远不要利用你无权使用的信息进行交易。
+衡量主观或模型概率预测是否优于市场，必须用严格正常评分规则 **Brier Score** 与市场基准做样本外对比：
+
+$$\text{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - y_i)^2 \quad (y_i \in \{0, 1\}), \qquad f^* = \frac{p - q}{1 - q}$$
+
+其中 $f^*$ 为买入 `Yes` 时的全凯利仓位比例（对应赔率 $b = (1 - q)/q$）。因事件概率估计误差极大且存在相关性聚集（如同一选举周期的州级合约高度共振），实务严格采用 **$\frac{1}{8}$ 至 $\frac{1}{4}$ 凯利**，并将单事件簇总敞口封顶。
+
+## 微结构对比：LMSR 自动做市 vs CLOB 订单簿
+
+| 维度 | LMSR（对数市场评分规则 AMM） | CLOB（中央限价订单簿，如主流加密/合规盘） |
+|---|---|---|
+| **定价函数** | 成本函数 $C(\mathbf{x}) = b\ln\!\sum_i e^{x_i/b}$，瞬时价 $p_i = \frac{e^{x_i/b}}{\sum_j e^{x_j/b}}$ | 撮合买卖限价单；`Yes` 买单 $q$ 镜像等价于 `No` 卖单 $1-q$ |
+| **流动性特征** | 永远有报价；流动性深度由参数 $b$ 决定，做市商最大补贴亏损为 $b\ln n$ | 热门事件价差可缩至 $0.2\text{--}1\text{ ¢}$，冷门事件盘口极薄、滑点剧烈 |
+| **主要套利形态** | 信息更新滞后后的单向扫货、跨合约概率约束违背 | 互补单拆分合并套利、做市商挂单返佣/价差捕获、新闻延迟套利 |
+| **核心执行风险** | 大单价格冲击呈指数级抬升 | 双腿套利**单边成交风险（Legging Risk）**与抢跑撤单 |
+
+## 实证可捕捉的三类结构性错价
+
+1. **热门–冷门偏差（Favorite–Longshot Bias）**：散户因彩票偏好与概率扭曲，系统性高估极低概率事件（市场价 $2\text{--}8\text{ ¢}$ 的冷门实际发生率常低于一半），同时低估高确定性事件（$85\text{--}95\text{ ¢}$）；系统性做空长尾「不可能叙事」长期正期望，但须严控黑天鹅尾损与组合相关性。
+2. **多结局组合约束违背**：例如「某候选人胜选」与「某政党胜选」或「年内降息 $\ge 2$ 次」与「年内降息 $\ge 3$ 次」之间出现违背概率单调性（$P(A) > P(B)$ 当 $A \subset B$）的错价。
+3. **非主流盘口的新闻反应滞后**：重大宏观/体育/链上治理事件落地后的 5–120 秒内，尾部关联盘口价格更新显著慢于主盘与衍生品市场。
+
+## 可落地 Python 校准与仓位计算片段
+
+```python
+import math
+
+def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25, rf=0.045, frac=0.25):
+    """检查互补套利空间，并计算扣除时间贴现与费用后的二元分数凯利仓位。"""
+    arb_edge = 1.0 - (q_yes_ask + q_no_ask) - fee_rt
+    pv_payout = math.exp(-rf * t_years)
+    ev_yes = p_est * pv_payout - q_yes_ask - fee_rt
+    if ev_yes <= 0 or q_yes_ask >= pv_payout:
+        return {"arb_edge": arb_edge, "ev_yes": ev_yes, "kelly_pos": 0.0}
+    full_kelly = ev_yes / (pv_payout - q_yes_ask)
+    return {"arb_edge": arb_edge, "ev_yes": ev_yes, "kelly_pos": min(frac * full_kelly, 0.10)}
+```
+
+## 失效方式与反面证据
+
+1. **结算条款与预言机争议（Resolution Basis Risk）**：跨平台套利最惨烈的死因是**条款细微差异**——例如平台 A 以「官方首次宣称」结算、平台 B 以「正式签署生效」结算，或去中心化乐观预言机（如 UMA 投票）因措辞模糊出现争议裁决，导致双边「无风险对冲」同时归零。
+2. **低流动性造成的「纸面正 EV、实盘负滑点」**：很多冷门市场中价看似偏离公允概率 $8\%$，但卖一到卖三总深度不足 $\$500$，市价扫货把成交均价推高 $6\%$，叠加提现/赎回摩擦后无利可图。
+3. **长锁定期的资金机会成本与提前平仓折价**：距离结算尚有 6–12 个月的远期合约，不仅锁定全部本金（无保证金杠杆，吃掉 $4\%\text{--}5\%$ 无风险利息），而且在到期前若想提前退出，往往要承受宽达 $2\text{--}5\text{ ¢}$ 的买卖价差惩罚。
+4. **相关事件簇的隐藏集中度爆仓**：交易者以为自己分散买了 15 个不同市场的「高概率稳赚单」，实则全挂钩于同一宏观利率决议或同一行业监管走向，一次意外结果导致多张合约同步归零。
+
+## 关联卡片
+
+- [交易者的概率论](../01-foundations/probability.md)
+- [凯利公式与仓位管理](../05-risk-portfolio/kelly-criterion.md)
+- [限价订单簿队列优先级与微观价格](lob-queue-priority-and-microprice.md)
+- [流动性做市模型：Avellaneda-Stoikov 与 GLFT](avellaneda-stoikov-and-glft-mm.md)
+- [链上数据与 PIT 实证边界](onchain-data.md)
+- [Polymarket 实盘解剖案例](../07-postmortems-cases/case-polymarket-autopsy.md)

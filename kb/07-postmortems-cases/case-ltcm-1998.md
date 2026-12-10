@@ -65,7 +65,7 @@ LTCM 几乎全部资产依赖短期回购（Repo）和经纪商信用额度融�
 
 ## 关联卡片
 
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [凯利准则：理论最优与工程半凯利](../05-risk-portfolio/kelly-criterion.md)
 - [案例尸检：2007 年 8 月量化地震](case-quant-quake-2007.md)
 - [案例尸检：Amaranth 2006（天然气价差集中度灾难）](case-amaranth-2006.md)

@@ -22,7 +22,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 
 - **Adverse selection（逆向选择）**：与比你知道得更多的人交易；做市的主要成本。
 - **Alpha（阿尔法）**：无法用市场或已知因子暴露解释的收益，即「技能」部分。
-- **AMM（自动做市商）**：根据公式（例如 x·y = k）报价的智能合约。见 [DeFi 与 AMM](../04-execution-microstructure/defi-and-amms.md)。
+- **AMM（自动做市商）**：根据公式（例如 x·y = k）报价的智能合约。见 [DeFi 与 AMM](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)。
 - **Annualise（年化）**：换算成年度数字：收益 × 252（天），波动率 × √252。加密用 365。
 - **Arbitrage（套利）**：（理想情况下）无风险地从价差中获利。真正的套利很少见，而且转瞬即逝。
 - **ATR（平均真实波幅）**：包含跳空的典型日波幅；用于止损和仓位计算。
@@ -81,9 +81,9 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 ## M–O
 
 - **Market impact（市场冲击）**：你自己的交易对价格的推动。
-- **Market making（做市）**：同时报买价和卖价以赚取价差。见[做市](../02-strategies/market-microstructure/market-making.md)。
+- **Market making（做市）**：同时报买价和卖价以赚取价差。见[做市](../04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md)。
 - **Mean reversion（均值回归）**：某个量回到平均值附近的倾向。
-- **MEV（最大可提取价值）**：通过排序区块链交易获得的利润。见 [DeFi 与 AMM](../04-execution-microstructure/defi-and-amms.md)。
+- **MEV（最大可提取价值）**：通过排序区块链交易获得的利润。见 [DeFi 与 AMM](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)。
 - **Microprice（微观价格）**：按订单簿不平衡调整后的中间价。
 - **Momentum（动量）**：近期赢家继续赢的倾向。见[动量](../02-strategies/equities/cross-sectional-momentum.md)。
 - **Order book（订单簿）**：所有挂着的买卖限价单列表。
@@ -95,7 +95,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **PCA（主成分分析）**：找出解释大部分同向变动的少数因子。
 - **Perpetual swap（永续合约）**：没有到期日的期货合约，通过资金费率维持在现货附近。
 - **Point-in-time data（时点数据）**：每个历史日期当时实际已知的数据。
-- **Position sizing（仓位管理）**：决定交易多少。见[仓位](../05-risk-portfolio/position-sizing.md)。
+- **Position sizing（仓位管理）**：决定交易多少。见[仓位](../05-risk-portfolio/kelly-criterion.md)。
 - **p-value（p 值）**：如果没有真实效应，出现至少如此极端结果的概率。
 - **R-multiple（R 倍数）**：交易盈亏除以承担的风险金额（1R = 初始风险）。
 - **Rebalance（再平衡）**：把权重重新调回目标。

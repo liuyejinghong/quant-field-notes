@@ -20,9 +20,15 @@ summary: "集中流动性（Uniswap v3）虽然成倍放大手续费资本效率
 
 ---
 
-## 1. 集中流动性（Concentrated Liquidity）的双刃剑
+## 1. 从恒定乘积（v2）到集中流动性（v3）
 
-在 Uniswap v3 中，LP 可将资金集中在自定义价格区间 $[P_a, P_b]$：
+传统自动做市商（AMM，如 Uniswap v2）按恒定乘积公式 $x \cdot y = k$ 自动定价，边际价格 $P = y / x$。当价格相对入池时变化倍数为 $r = P_t / P_0$ 时，相对单纯持币（HODL）的**静态无常损失（Impermanent Loss, IL）**为：
+
+$$\text{IL}(r) = \frac{2\sqrt{r}}{1 + r} - 1 \le 0$$
+
+例如价格翻倍（$r=2$）时静态 IL 约 `-5.7%`，涨 4 倍（$r=4$）时达 `-20.0%`。
+
+在 Uniswap v3 集中流动性架构中，LP 将资金集中在自定义价格区间 $[P_a, P_b]$：
 - **资本效率提升**：相同本金在窄区间内的有效深度可达全区间 v2 的数十倍，赚取的交易手续费占比大幅提高。
 - **Gamma 与出界风险**：一旦市场价格跌破 $P_a$ 或涨破 $P_b$，LP 仓位 100% 转化为贬值/踏空一侧的单一资产，完全停止赚取手续费，并承受最大凹性亏损。
 
@@ -68,7 +74,6 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 
 ## 关联卡片
 
-- [DeFi 与自动做市商 AMM 基础](defi-and-amms.md)
 - [MEV、PBS 与 DEX-CEX 套利机制](mev-pbs-and-orderflow-protection.md)
 - [链上数据与指标分析](onchain-data.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)

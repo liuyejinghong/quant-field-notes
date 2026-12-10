@@ -9,12 +9,12 @@ evidence: practitioner
 sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-10
-summary: "每一个都曾让某个策略在纸面上光彩夺目、实盘却亏钱。每一个都包括：**是什么**、**如何发现**、**如何修正**。"
+summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。"
 ---
 
 # 12 个回测陷阱
 
-每一个都曾让某个策略在纸面上光彩夺目、实盘却亏钱。每一个都包括：**是什么**、**如何发现**、**如何修正**。
+> **核心判断**：绝大多数“回测惊艳、实盘翻车”的策略并非市场突然失效，而是踩中了以下 12 类可机械复现的回测工程与统计陷阱；每一项均按**是什么 → 如何发现 → 如何修正**三步排查。
 
 ---
 
@@ -44,7 +44,7 @@ summary: "每一个都曾让某个策略在纸面上光彩夺目、实盘却亏�
 
 **是什么：**假设任何规模都能以报价成交，价格一碰到限价单就成交，或者能随意交易流动性差的股票。
 
-**修正：**把交易规模限制在日成交量的一小部分，对[市场冲击](https://hft.md/formulas/market-making/square-root-impact/)建模，假设只有价格*穿过*限价时限价单才成交。
+**修正：**把交易规模限制在日成交量的一小部分，对[市场冲击](../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)建模，假设只有价格*穿过*限价时限价单才成交。
 
 ## 5. 数据窥探 / p 值操纵
 
@@ -82,7 +82,7 @@ summary: "每一个都曾让某个策略在纸面上光彩夺目、实盘却亏�
 
 **是什么：**只看总收益。一个年化 30% 但回撤 −70% 的策略，你根本拿不住。
 
-**修正：**看[最大回撤](https://hft.md/formulas/risk/max-drawdown/)、最差月份、水下时间和[预期损失](https://hft.md/formulas/risk/expected-shortfall/)。见[指标](backtest-metrics.md)。
+**修正：**看[最大回撤](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)、最差月份、水下时间和[预期损失](../05-risk-portfolio/var-cvar-and-stress-testing.md)。见[指标](backtest-metrics.md)。
 
 ## 11. 隐藏的杠杆和贝塔
 

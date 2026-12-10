@@ -69,5 +69,5 @@ $$\Delta P_{\text{liq}} \approx \frac{E - N \cdot m}{N} = \frac{1}{\text{Effecti
 
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
 - [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学](volatility-drag-and-leverage-decay.md)
-- [仓位管理](position-sizing.md)
+- [仓位管理](kelly-criterion.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)

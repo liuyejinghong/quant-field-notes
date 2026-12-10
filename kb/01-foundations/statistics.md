@@ -4,71 +4,92 @@ title: "交易者的统计学"
 domain: 01-foundations
 kind: concept
 markets: [multi-asset]
-tags: [foundations, math, statistics]
+tags: [foundations, math, statistics, hypothesis-testing, multiple-testing, sharpe-ratio]
 evidence: peer-reviewed
 sources:
-  - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "Lo, A. W. (2002). The Statistics of Sharpe Ratios. Financial Analysts Journal."
+  - "Harvey, C. R., Liu, Y., & Zhu, H. (2016). ... and the Cross-Section of Expected Returns. Review of Financial Studies."
+  - "Bailey, D. H., & López de Prado, M. (2014). The Deflated Sharpe Ratio. Journal of Portfolio Management."
 updated: 2026-12-10
-summary: "t 统计量 ≈ 夏普比率 × √(年数)"
+summary: "量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。"
 ---
 
 # 交易者的统计学
 
-统计学告诉你，你的优势是真的还是运气，以及你需要多少数据才能知道。
+> **核心判断**：在低信噪比金融市场中，统计学决定你发现的是可复现的结构性溢价，还是参数搜索制造的假阳性；未经自相关修正与多重检验惩罚的夏普比率与 $t$ 统计量，几乎必然高估实盘表现。
 
----
+## 核心公式与统计直觉
 
-## 大数定律与中心极限定理
+### 1. 大数定律、中心极限定理与有效样本量
 
-**大数定律：**许多次独立下注的平均值会收敛到期望值。一个好月份几乎说明不了什么；数百笔交易才开始有说服力。
+在独立同分布（i.i.d.）假设下，样本均值 $\bar{r}$ 的标准误按 $\text{SE} = \sigma / \sqrt{n}$ 收敛。但策略收益（尤其持仓跨期或低频平滑估值）常存在阶为 $k$ 的自相关 $\rho_k$，真实方差放大、有效样本量坍缩：
 
-**中心极限定理：**许多随机量的平均值大致服从正态分布，这让我们可以为策略的平均收益构建置信区间。
+$$n_{\text{eff}} \approx \frac{n}{1 + 2\sum_{k=1}^{L}\left(1 - \frac{k}{L+1}\right)\rho_k}$$
 
----
+当策略日收益一阶自相关 $\rho_1 = 0.25$ 时，有效样本量仅剩名义样本的约 $67\%$；忽略自相关会把 $t$ 值虚增约 $22\%$。实务中估算均值或回归系数显著性时，必须使用 **Newey-West (HAC) 异方差自相关稳健标准误**。
 
-## 置信区间与 t 统计量
+### 2. 夏普比率的渐近分布与检验年限
 
-均值的标准误随 √n 缩小：SE = σ / √n。
+对年化夏普比率 $\widehat{\text{SR}}$，在 i.i.d. 正态假设下 $t \approx \widehat{\text{SR}}\cdot\sqrt{Y}$（$Y$ 为样本年数）。但真实收益普遍存在负偏度 $\gamma_3 < 0$ 与超额峰度 $\gamma_4 > 0$（厚尾）。按 Lo (2002) 与 Bailey–López de Prado (2014)，夏普比率估计值的标准误为：
 
-对于以年为单位衡量的策略，有一个好用的规则：
+$$\sigma_{\widehat{\text{SR}}} = \sqrt{\frac{1 - \gamma_3\,\widehat{\text{SR}} + \frac{\gamma_4}{4}\,\widehat{\text{SR}}^2}{n - 1}}$$
 
-> **t 统计量 ≈ 夏普比率 × √(年数)**
+其中 $n$ 为观测期数（非年化 $\widehat{\text{SR}}$）。负偏度（如卖权、套息策略）与厚尾会显著拉大 $\sigma_{\widehat{\text{SR}}}$，使同等样本长度下达到统计显著所需时间更长。
 
-| 年化夏普 | t = 2 所需年数 | 含义 |
-|---|---|---|
-| 2.0 | 1 | 强优势很快就能显现 |
-| 1.0 | 4 | 好策略也需要多年证据 |
-| 0.5 | 16 | 大多数公开发表的因子在这个水平 |
-| 0.3 | 44 | 仅凭数据你可能永远无法证明 |
+| 年化夏普 $\text{SR}$ | 单次检验 $t \ge 2$ 所需年数 | 多重检验 $t \ge 3$ 所需年数 | 常见策略对应的现实分布 |
+|---|---|---|---|
+| **2.5** | 0.64 年 | 1.44 年 | 极少数高频/微结构套利（容量受限） |
+| **1.5** | 1.78 年 | 4.00 年 | 顶级多策略组合或强结构性加密套息 |
+| **1.0** | 4.00 年 | 9.00 年 | 优质中低频趋势/横截面因子实盘上限 |
+| **0.5** | 16.00 年 | 36.00 年 | 绝大多数公开学术单因子扣费后水平 |
+| **0.3** | 44.44 年 | 100.00 年 | 统计上在人类职业生涯内几乎不可证伪 |
 
-所以「证明」一个优势所需的时间大约是 **(2 / 夏普)² 年**。t 统计量为 2 只是最低要求，而在测试了很多想法之后你需要**更高**（见下面的多重检验）。
+### 3. 多重检验与通胀夏普校正
 
----
+若你在零真实优势的策略池中尝试 $N$ 个近似独立的变体，纯凭运气出现的最大夏普比率期望值约为：
 
-## 多重检验（无声的杀手）
+$$\mathbb{E}[\max_{1\le i\le N} \widehat{\text{SR}}_i] \approx \sigma_{\text{SR}}\left[(1 - \gamma)\Phi^{-1}\!\left(1 - \frac{1}{N}\right) + \gamma\,\Phi^{-1}\!\left(1 - \frac{1}{Ne}\right)\right]$$
 
-测试 20 个随机策略，平均会有一个纯凭运气在 5% 水平上「显著」。测试 1,000 种参数组合，最好的那个会看起来很出色。这就是**数据窥探**，也是回测实盘失败的头号原因。
+其中 $\gamma \approx 0.5772$ 为欧拉常数。仅尝试 $N=100$ 组参数，纯噪声的最大 $t$ 值期望即可超过 $2.5$。因此 Harvey–Liu–Zhu (2016) 提出横截面新因子门槛应从 $t > 2.0$ 提高至 **$t > 3.0$**，或直接采用 **Deflated Sharpe Ratio (DSR)** 与 **Benjamini-Hochberg (FDR)** 控制假发现率。
 
-防御方法：
-- 在看结果**之前**决定假设，并写下来。
-- 保留一段从未碰过的**样本外**时期；只看一次。
-- 提高门槛：许多研究者认为新因子需要 t > 3，而不是 t > 2。
-- 记录你尝试过的每一个变体并如实报告。
+### 4. 线性回归与 Alpha/Beta 分解
 
-更多：[回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
+$$r_{p,t} - r_{f,t} = \alpha + \sum_{j=1}^{K}\beta_j F_{j,t} + \varepsilon_t$$
 
----
+- **信息比率（IR）**：$\text{IR} = \alpha / \sigma(\varepsilon)$，衡量扣除已知因子（市场、规模、动量、波动率）后的纯选标/择时能力；
+- **样本外判定标准**：不仅要看 $\hat{\alpha} > 0$ 且 Newey-West $t(\hat{\alpha}) > 2.5$，还要检查残差是否稳定、$\beta$ 是否随体制剧烈漂移。
 
-## 回归
+## 可落地 Python 检验片段
 
-**直觉：**找到最能用 X 解释 Y 的那条直线。在交易中用来估计贝塔、对冲比率、因子暴露和阿尔法。
+```python
+import math
+from scipy.stats import norm
 
-y = α + β·x + ε
+def psr_and_se(returns, sr_benchmark=0.0):
+    """计算考虑偏度与超额峰度的夏普标准误及概率夏普比率 (PSR)。"""
+    n = len(returns)
+    mu = sum(returns) / n
+    var = sum((r - mu) ** 2 for r in returns) / (n - 1)
+    sd = math.sqrt(var)
+    sr = mu / sd
+    skew = sum(((r - mu) / sd) ** 3 for r in returns) / n
+    ex_kurt = sum(((r - mu) / sd) ** 4 for r in returns) / n - 3.0
+    se = math.sqrt((1.0 - skew * sr + 0.25 * (ex_kurt + 3.0 - 1.0) * sr * sr) / (n - 1))
+    psr = norm.cdf((sr - sr_benchmark) / se)
+    return sr, se, psr
+```
 
-- **β（贝塔）：**敏感度。股票对市场的贝塔、配对交易中的对冲比率。
-- **α（阿尔法）：**扣除暴露后剩下的部分。真正的「优势」表现为正的 α 且 t 统计量足够高。
-- **R²：**被解释的方差比例。
+## 失效方式与反面证据
 
----
+1. **忽略试错次数 $N$ 的事后选择偏差**：团队跑了 500 组参数网格，只把最优曲线拿去做单次 $t$ 检验，报告 $p < 0.01$；实际 Family-Wise Error Rate 接近 $1 - 0.99^{500} = 99.3\%$，上线后净值迅速回归零均值。
+2. **用高频率切分虚增样本量**：把 2 年的日频策略改成 5 分钟取样，看似 $n$ 扩大 288 倍，但由于持仓周期未变、收益高度重叠，有效独立观测数并未增加，按 $n$ 算出的 $t$ 值严重失真。
+3. **非平稳体制下的全样本回归**：把 2017–2025 年横跨零利率与高利率的样本混在一起做静态 OLS，得到的 $\hat{\beta}$ 与 $R^2$ 只是不同体制的均值伪影，在体制切换节点（如 2022 加息周期）残差方差暴增，Alpha 瞬间翻负。
+4. **极端异常值主导线性回归**：单个黑天鹅日（如 $-20\%$）可以凭借高杠杆点（High Leverage）把整段 OLS 回归斜率与 $t$ 值完全拉偏，未做 Winsorize、Rank 回归或剔除 Top-K 交易的显著性检验不可轻信。
 
-**下一页：**[⏱️ 时间序列 →](time-series.md)
+## 关联卡片
+
+- [交易者的概率论](probability.md)
+- [交易者的时间序列](time-series.md)
+- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
+- [蒙特卡洛与置换检验](../03-backtesting-validation/monte-carlo-and-permutation-tests.md)
+- [风险调整指标深度解析](../03-backtesting-validation/risk-adjusted-metrics-deep-dive.md)

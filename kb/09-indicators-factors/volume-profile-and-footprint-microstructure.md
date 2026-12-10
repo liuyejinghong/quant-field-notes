@@ -1,0 +1,73 @@
+---
+id: ind-volume-profile-and-footprint-microstructure
+title: "成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构"
+domain: 09-indicators-factors
+subdomain: order-flow
+kind: indicator
+markets: [crypto-perp, futures, equities]
+tags: [volume-profile, poc, value-area, footprint, order-flow, microstructure, liquidity]
+evidence: practitioner
+sources:
+  - "Dalton, J. F. et al. (2007), Markets in Profile / Auction Market Theory (AMT)"
+  - "flowsurface-rs/flowsurface (GPL-3.0) — Native Crypto Orderflow Footprint & Volume Profile Terminal"
+  - "TradingView Lower-Timeframe Approximation vs Native Tick Tape Microstructure Notes"
+updated: 2026-12-10
+summary: "按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。"
+---
+
+# 成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构
+
+> **核心判断**：常规指标都在“时间轴”上压缩信息，而 Volume Profile 与 Footprint 把维度切到“价格轴”上；前者用于定位**流动性阻力/真空区**，后者用于观察**关键价位的瞬时被动吸收与主动冲击**——但必须以真实逐笔成交（Tick Tape）为前提，图表平台用次级 OHLC 凑出来的“近似足迹图”在剧烈波动时误差极大。
+
+---
+
+## 1. Volume Profile 核心结构与量化口径
+
+将指定区间（日内 Session、固定回看窗口或锚定波段起点）内的成交量按价格步长 $\Delta p$（Tick Bin）聚合为直方图 $V(p_k)$：
+
+| 核心价位 | 精确定义 | 拍卖市场理论（AMT）含义 |
+|---|---|---|
+| **POC（控制点）** | $\arg\max_k V(p_k)$，成交量最大的价格分桶 | 区间内多空共识最强、换手最充分的公允价值中心，常对价格产生磁吸或均值回归阻力 |
+| **VA（价值区：VAH / VAL）** | 从 POC 向两侧交替扩展，累计覆盖总成交量 **70%**（约 $\pm 1\sigma$）的价格区间 `[VAL, VAH]` | 主流成交接受区间；有效站稳 VAH 之上或跌破 VAL 之下代表价值区迁移（不平衡趋势） |
+| **HVN（高成交量节点）** | 局部成交量极大值带 | 密集筹码换手区，价格进入后波动率常收敛、走势变粘稠 |
+| **LVN（低成交量节点）** | 局部成交量极小值/真空带 | 价格曾快速单边掠过的流动性稀薄区，再次触及时极易**快速穿越**或引发急剧拒绝 |
+
+### 量化特征构造要点
+
+- 严禁直接拿绝对 POC 价格喂给模型，应构造无量纲特征：
+  - **相对价值区位置**：$z_{\text{VA}, t} = (C_t - \text{POC}_t) / (\text{VAH}_t - \text{VAL}_t + \epsilon)$；
+  - **局部流动性密度比**：当前价位附近 3 个 Bin 的成交量占比与中位 Bin 之比，用于度量是否处于 LVN 真空加速带。
+- 严格区分 **Developing POC（逐 Bar 滚动更新，无未来函数）** 与 **Fixed-Range Static POC（事后回看整段区间，回测中直接使用属于前视泄露）**。
+
+---
+
+## 2. Footprint 足迹图与原生逐笔 vs 次级 K 线近似
+
+Footprint 将单根 K 线内部每个价位拆分为 **主动卖（Bid 成交，Seller-initiated）× 主动买（Ask 成交，Buyer-initiated）**：
+
+- **对角线失衡（Diagonal Imbalance）**：比较价位 $p_k$ 的主动买与价位 $p_{k-1}$ 的主动卖（例如比值 $\ge 300\%$ 且绝对量过阈值），连续 3 档以上称为 **Stacked Imbalance**，代表短时单边扫单冲击。
+- **被动吸收（Absorption）**：价位极值出现巨额单边吃单量，但价格无法继续推进且 K 线收回，反映冰山限价单承接。
+- **尾端衰竭（Unfinished Auction / Exhaustion）**：高/低点极值价位的主动吃单量骤减至接近零，往往意味着顺势追单意愿枯竭。
+
+| 实现路径 | 数据源 | 适用场景与局限 |
+|---|---|---|
+| **原生逐笔终端 / 离线引擎**（如 `flowsurface-rs/flowsurface`、Binance `aggTrades` / CME MBO） | 真实带方向逐笔成交 | 毫秒执行优化（如 Maker-First 追价/撤单决策）、盘口异常复盘、真实吸收验证 |
+| **图表脚本次级估算**（如 TradingView `request.security_lower_tf`） | 1s/1m 次级 OHLC 按涨跌全额归类 | 仅可粗略看宏观量能分布；剧烈扫单插针时同一秒内多空对撞会被全部误判为单边量，**不可用于精细执行建模** |
+
+---
+
+## 3. 失效方式与反面证据
+
+1. **价格分桶粒度（Bin Size / Tick Aggregation）高度敏感**：Bin 太细导致分布碎片化、POC 随噪声乱跳；Bin 太粗则掩盖真实 LVN 真空带，跨品种必须按 ATR 或价格百分比动态归一化 Bin 宽度。
+2. **历史静态区间的前视偏差**：图表上用“整日”或“整段波段”画出的 VAH/VAL/POC 视觉支撑极准，但盘中 10:00 并不知道当天收盘前的最终 POC；回测必须只使用**截至 $t$ 时刻的 Developing Profile 或已收盘前一日 Profile**。
+3. **单一交易所碎片化失真**：在加密市场，币安永续、现货、Coinbase 与衍生品做市商流动性分散，单一合约的 Volume Profile / Footprint 可能遗漏真正的现货筹码支撑或跨所套利对冲量。
+4. **低频趋势信号层增量有限，执行层价值更高**：实证中把 1h/4h 级别的静态量能分布硬塞进中低频趋势策略的开仓过滤，往往与价格均线/布林结构高度共线性；其真正难以替代的高杠杆场景是**秒级执行层的被动挂单/撤单博弈、冲击成本估算与流动性枯竭预警**。
+
+---
+
+## 关联卡片
+
+- [VWAP、Anchored VWAP 与机构成交基准偏离](vwap-and-anchored-vwap.md)
+- [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)
+- [知情交易概率 PIN/VPIN 与订单流毒性预警](../04-execution-microstructure/vpin-and-order-flow-toxicity.md)
+- [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)

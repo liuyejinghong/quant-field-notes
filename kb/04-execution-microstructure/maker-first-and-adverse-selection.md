@@ -52,7 +52,7 @@ summary: "对高换手策略而言，将开仓与常规平仓由市价 Taker 切
 
 ## 关联卡片
 
-- [最优执行](../02-strategies/market-microstructure/optimal-execution.md)
-- [做市策略](../02-strategies/market-microstructure/market-making.md)
+- [最优执行](algorithms-twap-vwap-almgren-chriss.md)
+- [做市策略](avellaneda-stoikov-and-glft-mm.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)

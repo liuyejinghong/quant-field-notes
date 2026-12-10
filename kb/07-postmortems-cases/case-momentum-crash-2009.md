@@ -64,7 +64,7 @@ summary: "2009 年 3–5 月美股危机见底反弹时，传统赢家减输家�
 
 ## 关联卡片
 
-- [仓位管理与风险平价](../05-risk-portfolio/position-sizing.md)
-- [回撤与崩盘数学](../05-risk-portfolio/drawdowns-and-crashes.md)
+- [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)
+- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：2007 年 8 月量化地震](case-quant-quake-2007.md)
 - [案例尸检：2024 日元套息平仓冲击](case-carry-trade-unwind-yen-2024.md)

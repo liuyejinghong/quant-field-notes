@@ -1,58 +1,98 @@
 ---
 id: strat-time-series-momentum
-title: "时间序列动量（趋势跟踪）"
+title: "时间序列动量（TSMOM / 跨资产趋势跟踪）"
 domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
 markets: [multi-asset]
-tags: [multi-asset, time, series, momentum]
+tags: [multi-asset, time, series, momentum, tsmom, cta, trend-following]
 evidence: peer-reviewed
 sources:
-  - "Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2)."
+  - "Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2), 228-250."
+  - "Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017). *A Century of Evidence on Trend-Following Investing.* Journal of Portfolio Management, 44(1), 15-29."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-10
-summary: "每个市场单独看：一直在涨就做多，一直在跌就做空。"
+summary: "对股指、债券、外汇与商品数十个独立期货市场按自身过去 1–12 个月超额收益符号做多或做空，并以近期波动率倒数缩放单品种风险；提供极具价值的“危机 Alpha”微笑曲线，但无趋势震荡期可连续多年跑输。"
 ---
 
-# 时间序列动量（趋势跟踪）
+# 时间序列动量（TSMOM / 跨资产趋势跟踪）
 
-> **每个市场单独看：一直在涨就做多，一直在跌就做空。**
+> **核心判断**：时间序列动量（TSMOM）是管理期货（CTA）行业跨越百年的核心基石——它不同于横截面相对强弱排序，只看每个市场**自身的绝对趋势**，通过数十个低相关期货市场的风险平价分散，构造出近似“合成跨式期权”的微笑收益结构（Crisis Alpha）；但它的单市场胜率往往不足 $45\%$，没有跨资产高度分散与严格换手缓冲的趋势系统会在震荡年被磨穿心理底线。
 
 | 难度 | 持有周期 | 市场 |
 |---|---|---|
-| 🟢 入门 | 每月 | 股票、债券、外汇、商品的期货/ETF |
+| 🟢 入门 | 每月或每周动态调仓（趋势延续时可持有数月） | 跨 4 大类资产（股指、国债利率、外汇、商品）共 30–60 个流动性期货 |
 
-## 核心机制
+## 核心机制与经济逻辑
 
-单独看每个资产。如果过去一年收益为正，就做多；为负就做空。调整每个仓位，使其贡献相近的风险。这是管理期货（CTA）基金的核心做法，历史上在漫长熊市中表现良好。
+Moskowitz, Ooi & Pedersen (2012) 在全球 58 个流动性期货（股指、主权债、外汇、商品）上系统确立了时间序列动量异象：过去 1 至 12 个月收益为正的市场在未来 1 个月继续产生显著正收益，为负的继续产生负收益；且 TSMOM 表现显著强于纯横截面动量，因为当整个资产类别同时进入熊市（如 2008 年股市或 2022 年全球债市）时，TSMOM 可以**同时全面做空**而非被迫做多“跌得较少的输家”。
 
-## 经济逻辑
+- **反应不足与延迟扩散**：基本面冲击（通胀抬头、央行加息周期、经济衰退、能源供给短缺）最初受到投资者锚定心理与机构季度配置流程阻滞而反应不足；随后随着趋势显性化，动量追随、止损盘与强平盘引发反应过度，形成中长期趋势延续。
+- **商业套保压力与危机 Alpha（Crisis Alpha）**：系统性危机爆发往往伴随持续数月的跨资产单边行情（股市跌、债市涨或通胀期债市单边大跌、美元强），趋势跟踪者能够及时翻空受损资产、翻多避险资产，因此其收益与股市大跌呈现显著正凸性（“微笑曲线”）。
 
-- 先反应不足、再反应过度，形成趋势。
-- 央行和套保者行动缓慢，留下持续的走势。
+## 精确信号公式与数学定义
 
-## 精确规则
+1. **Moskowitz-Ooi-Pedersen 经典 TSMOM 组合收益**：对第 $s$ 个期货市场，在 $t-1$ 月末取过去 $k$ 个月（标准取 $k = 12$ 个月，或 $k \in \{1, 3, 12\}$ 等权复合）展期调整后的累积超额收益 $r_{t-k:t-1}^{s}$，以其符号 $\text{sign}(\cdot) \in \{-1, +1\}$ 决定方向，并按事前波动率 $\sigma_{t-1}^{s}$ 倒数缩放至统一目标年化波动（如 $\sigma_{\text{target}} = 40\%$ 单个市场毛敞口，再跨 $S_t$ 个市场求均值）：
 
-1. 信号：12 个月收益的符号（或 1、3、12 个月的组合）。
-2. 仓位：用近期波动率（EWMA）让每个资产目标约 10% 年化波动。
-3. 在 10 个以上分散的资产上取平均，每月（或每周）调仓。
+$$r_{t}^{\text{TSMOM}} = \frac{1}{S_t} \sum_{s=1}^{S_t} \text{sign}\!\left(r_{t-12:t-1}^{s}\right) \cdot \frac{\sigma_{\text{target}}}{\hat{\sigma}_{t-1}^{s}} \cdot r_{t}^{s}$$
 
-## 数据需求
+2. **事前波动率估计量（中心衰减 EWMA）**：Moskowitz et al. (2012) 使用日频指数加权方差（衰减中心约 60 日，即 $\delta = 60/61$）年化得到 $\hat{\sigma}_{t-1}^{s}$：
 
-- 期货或流动性好的 ETF 的日度价格
+$$\left(\hat{\sigma}_{t}^{s}\right)^2 = 261 \sum_{i=0}^{\infty} (1 - \delta)\delta^i \left(r_{t-1-i}^{s} - \bar{r}_{t}^{s}\right)^2$$
+
+3. **实务连续信号改进（平滑翻仓，消除符号阶跃）**：纯 $\text{sign}(\cdot)$ 函数在收益穿过零轴时会触发 $+1 \to -1$ 的 $200\%$ 剧烈翻仓。现代 CTA（如 Carver EWMAC 框架）将信号平滑为多周期波动率调整预测并截断至 $[-1, +1]$，同时乘以**工具分散化乘数（IDM）**使跨资产组合实际波动率重新对齐目标水平（如 $10\%\text{–}12\%$）：
+
+$$w_{s,t} = \text{IDM} \cdot w_s^{\text{risk}} \cdot \frac{\sigma_{\text{target,port}}}{\hat{\sigma}_{s,t}} \cdot \text{clip}\!\left(\frac{1}{K}\sum_{k=1}^{K} c_k \frac{r_{s,t-L_k:t}}{\hat{\sigma}_{s,t}\sqrt{L_k}},\ -1,\ +1\right)$$
+
+## 组合构建、权重与执行规则
+
+| 关键设计项 | 机构 CTA 标准配置 | 核心原因与边界 |
+|---|---|---|
+| 资产大类风险配比 | 股指 $25\%$、利率/国债 $25\%$、外汇 $25\%$、商品 $25\%$（四大板块等风险预算） | 防止仅靠数量占比（如 25 个商品 vs 6 个股指）导致风险严重向商品倾斜 |
+| 速度混合（Speed Blending） | 快（1M）、中（3M）、慢（12M）三档速度混合（如 $20\% / 30\% / 50\%$） | 快信号及时捕获危机拐点、慢信号压低震荡磨损与换手成本 |
+| 换手缓冲（Buffering） | 目标持仓手数相对当前手数偏离超过 $\pm 10\%$ 缓冲区才交易 | 将周频/日频更新的交易成本压低 $40\%\text{–}60\%$ 而不损信号质量 |
+| 组合波动率封顶 | 单市场风险上限 + 跨资产组合事后波动率二次目标化（如目标 $12\%$） | 防止全球宏观共振（所有板块同向相关性飙升）导致组合实际波动冲破 $25\%$ |
+
+```python
+# 跨资产多周期连续 TSMOM 权重构建（板块等风险预算 + 连续信号截断）
+def tsmom_portfolio_weights(cum_excess_df, asset_class_map, target_vol=0.12, idm=2.0):
+    rets = cum_excess_df.pct_change()
+    vol_ann = rets.ewm(span=60).std().iloc[-1] * (252 ** 0.5)
+    # 1M / 3M / 12M 复合波动率调整趋势得分并连续截断至 [-1, +1]
+    raw_sig = sum(
+        np.log(cum_excess_df.iloc[-1] / cum_excess_df.iloc[-1 - lb]) / (vol_ann * (lb / 252) ** 0.5)
+        for lb in (21, 63, 252)
+    ) / 3.0
+    forecast = (raw_sig / 1.5).clip(-1.0, 1.0)
+    # 四大资产类别等风险预算，类内均分
+    cls_counts = pd.Series(asset_class_map).value_counts()
+    n_cls = len(cls_counts)
+    risk_w = pd.Series({a: (1.0 / n_cls) / cls_counts[c] for a, c in asset_class_map.items()})
+    return (idm * risk_w * forecast * (target_vol / vol_ann.clip(lower=0.02))).dropna()
+```
+
+## 市场摩擦与数据需求
+
+- **连续合约展期与空仓利率**：期货回测必须使用无前视偏差的**比例复权/累计超额收益序列**，严禁把未做展期处理的拼接价格当真实收益（在深度贴水或升水商品中会导致信号方向彻底算反）；实际总收益等于期货超额收益加上闲置保证金的短期国债利息。
+- **小资金离散手数难题**：CME 标准期货合约名义价值动辄 $\$100\text{k}\text{–}\$300\text{k}$，资金低于 $\$1\text{M}$ 时无法在 40 个市场上同时实现精细的波动率缩放；中小账户需改用微型期货（MES、MNQ、MGC、MCL 等）或精简至 12–16 个核心跨资产高流动性 ETF（接受做空融券限制或降级为多头+空仓趋势过滤）。
+- **数据需求**：4 大资产类 30–60 个期货品种的逐合约日度 OHLCV、精确展期日历与合约乘数表，以及对应的无风险现金利率序列。
+
+## 学术与实证表现边界
+
+Hurst, Ooi & Pedersen (2017) 将 TSMOM 回溯检验延伸至 **1880–2016 年（137 年跨世纪样本）**，结果令人震撼：在横跨金本位、大萧条、滞胀、互联网泡沫与 2008 金融危机的每一个十年中，跨资产趋势跟踪均录得正超额收益，扣除模拟机构费用后百年净夏普比率约 $0.75\text{–}0.85$，且在美股历史最差的 10 次深熊中绝大多数实现大幅正收益（例如 2008 年与 2022 年股债双杀期，主流 CTA 指数大涨 $+20\%$ 至 $+35\%$）。但样本外现实（SG CTA 指数 2010–2025 年）表明，扣费后公开 CTA 实盘长期夏普更接近 $0.40\text{–}0.60$，且盈利高度集中在少数宏大趋势年份，其余时间以横盘微亏为主。
 
 ## 失效方式与反面证据
 
-- 震荡无趋势的年份很痛苦；趋势跟踪可能连续数年跑输。
-- 期货需要正确的展期调整数据。
+1. **长达数年的无趋势政策干预震荡期（2011–2013 年、2015–2019 年）**：央行强力托底压平波动、宏观缺乏持续单边方向时，价格反复假突破并迅速回归区间，趋势跟踪者不断“追涨杀跌”，曾令全球 CTA 行业经历长达 4–5 年的净值停滞与投资者大规模赎回。
+2. **极速 V 型危机反转与政策突发转向（2020 年 3–4 月、2023 年 3 月硅谷银行事件）**：TSMOM 擅长应对耗时数月展开的慢速危机（2008、2022），但面对短短 2–3 周急跌后立刻被央行暴力拉回的 V 型冲击，慢速信号在底部才翻空并在暴力反弹中遭遇双重打脸；2023 年 3 月美债 2 年期收益率单日暴跌超 $60\text{ bps}$，令全行业重仓做空国债的 CTA 基金单周暴跌 $8\%\text{–}15\%$。
+3. **跨资产宏观共振导致的“假分散”**：当通胀或央行利率政策成为驱动全球一切资产的唯一主因子时，股指、国债、外汇、商品四大板块的趋势信号全部指向同一个底层押注（如全部等价于“押注美联储继续加息”），表面上分散在 50 个品种，实质上变成单一宏观方向的高倍杠杆赌注，一旦 CPI 数据意外降温，全盘 50 个品种在同一分钟内同步暴亏。
 
 ## 原始研究与文献
 
-Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2).
+- Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2), 228-250.
+- Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017). *A Century of Evidence on Trend-Following Investing.* Journal of Portfolio Management, 44(1), 15-29.
+- Carver, R. (2015). *Systematic Trading: A Unique New Method for Designing Trading and Investing Systems.* Harriman House.
 
 ## 关联卡片
 
-[趋势过滤资产配置（10 个月均线）](trend-filter-asset-allocation.md) · [双动量](dual-momentum.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [波动率管理组合](volatility-targeting.md) · [万圣节效应（「五月卖出」）](halloween-sell-in-may.md)
-
-> [!CAUTION]
-> 仅供学习，不构成投资建议。论文和回测中的历史表现不代表未来收益。请先用模拟盘。
+[EWMAC 趋势预测](ewmac-trend-forecast.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)

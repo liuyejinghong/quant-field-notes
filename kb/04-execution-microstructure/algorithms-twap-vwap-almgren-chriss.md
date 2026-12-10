@@ -64,7 +64,6 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 
 ## 关联卡片
 
-- [最优执行](../02-strategies/market-microstructure/optimal-execution.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 与平方根冲击定律](market-impact-kyle-amihud-sqrt.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)

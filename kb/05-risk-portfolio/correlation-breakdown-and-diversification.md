@@ -65,4 +65,4 @@ summary: "常规市场下的分散化在流动性危机中常瞬间失效（相�
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](hierarchical-risk-parity-hrp.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
-- [回撤与崩盘：回撤数学与恢复代价](drawdowns-and-crashes.md)
+- [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)

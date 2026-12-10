@@ -60,5 +60,5 @@ $$\iota \approx \eta \cdot \sigma \cdot \sqrt{\pi} = \eta \cdot \sigma \cdot \sq
 
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
-- [最优执行](../02-strategies/market-microstructure/optimal-execution.md)
+- [最优执行](../04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md)
 - [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)

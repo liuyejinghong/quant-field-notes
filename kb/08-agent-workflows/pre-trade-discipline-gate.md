@@ -65,6 +65,6 @@ $$\text{Position Notional} = \min\left(\frac{\text{Equity} \times \text{RiskBudg
 ## 关联卡片
 
 - [凯利准则：理论最优与工程半凯利](../05-risk-portfolio/kelly-criterion.md)
-- [仓位管理与风险平价](../05-risk-portfolio/position-sizing.md)
+- [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)
 - [AI 交易系统的平台无关安全护栏原则](agent-trading-safety-guardrails.md)
 - [案例尸检：Amaranth 2006（天然气价差集中度灾难）](../07-postmortems-cases/case-amaranth-2006.md)

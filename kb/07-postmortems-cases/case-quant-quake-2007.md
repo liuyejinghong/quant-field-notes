@@ -67,4 +67,4 @@ Khandani & Lo (2007) 的实证复盘显示，行业内大量统计套利与多�
 
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [案例尸检：2009 动量崩盘与动态波动率缩放补救](case-momentum-crash-2009.md)
-- [仓位管理与风险平价](../05-risk-portfolio/position-sizing.md)
+- [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)

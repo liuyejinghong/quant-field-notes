@@ -67,4 +67,3 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
 - [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
-- [做市策略](../02-strategies/market-microstructure/market-making.md)

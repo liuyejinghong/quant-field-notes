@@ -9,6 +9,7 @@ tags: [smc, fvg, order-block, bos, choch, liquidity-sweep, repainting]
 evidence: heuristic
 sources:
   - "joshyattridge/smart-money-concepts (MIT) — FVG、Swing Highs/Lows、BOS/CHoCH 与 Order Block Python 实现"
+  - "cantolab/forever-model (MIT) — 开源 FVG + SMT + OB 复刻实现与作者失效自述"
   - "Inner Circle Trader (ICT) price action taxonomy & quantitative falsification notes"
 updated: 2026-12-10
 summary: "将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏、订单块、流动性扫荡）转化为可回测规则；核心警告在于多数开源波段识别依赖未来 K 线窗口导致严重重绘。"
@@ -30,6 +31,7 @@ summary: "将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏�
 | **Swing High / Low** | $H_t$ 为前后各 $L$ 根 K 线最高点（**注意：含未来 $L$ 根**） | 市场结构锚点与外部流动性集中区 |
 | **BOS / CHoCH** | 顺原趋势突破前 Swing High 为 **BOS**（结构延续）；逆原趋势跌破前 Swing Low 为 **CHoCH**（结构反转） | 区分趋势延续与趋势结构切换 |
 | **Order Block (OB)** | 引发 BOS/CHoCH 强脉冲前的最后一根反向 K 线（如大涨前最后一根阴线）的 `[Low, High]` 区间 | 机构建仓或空头回补遗留的未成交限价单密集区 |
+| **SMT 背离（跨品种背离）** | 高相关资产对（如 ES/NQ、BTC/ETH）相对同一锚点极值出现一破一不破：$(L_t - L_0)(L'_t - L'_0) < 0$ | 企图识别跨相关标的的局部吸筹/派发背离 |
 
 ---
 
@@ -59,6 +61,7 @@ bull_fvg = (low > high.shift(2)) & (close.shift(1) > open.shift(1))
 1. **事后重绘与前视偏差（最大陷阱）**：若直接调用未做因果延迟处理的 SMC 开源库做回测，策略会在波段最高点刚刚形成时就“提前知道”它是未来 50 根的最高点并立刻做空，实盘根本无法复现。
 2. **回补即失效的幸存者幻觉**：盘面上肉眼可见的“精准反弹 Order Block”往往经过了事后筛选——那些被直接一穿而过（Invalidated / Breaker）的失败 OB 不会留在图表的视觉焦点里；实证统计单靠无过滤 OB 接针胜率并无显著优势。
 3. **流动性扫荡（Liquidity Sweep）误判**：扫过前高后迅速收回看似诱多，但在真实突破行情中同样会先刺穿前高；缺乏订单流确认（如 CVD 吸收或成交量萎缩）时难以区分真突破与假扫荡。
+4. **FVG 过高频率与日内 SMT 噪声（来自开源复刻实证）**：任何顺畅的三连 K 线波段几乎都会出现 FVG，模式本身极不稀缺；日内相关性资产（如指数权重股消息、加密单币插针或跨所报价微差）随时制造假 SMT 背离，且多数商业/复刻脚本默认**在图表上直接删除已止损的 OB 与失效 FVG**，仅冻结展示止盈单，制造极具误导性的视觉幸存者偏差。
 
 ---
 
