@@ -105,7 +105,8 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（Cta
 
 ## 6. 审计范围与修复清单
 
-- 审计范围：`backtesting.py` 的统计函数（L410–453、L1250–1272）与 `atr_rsi_strategy.py`；**未审计** `engine.py`（实盘 `CtaEngine`）、`.vnpy_ctp` 网关内部与 `cross_limit_order` 撮合逻辑，相关陈述按 practitioner 口径。
+- 审计范围：`backtesting.py`（L410–453、L1250–1272）、`atr_rsi_strategy.py`、`vnpy/trader/engine.py::OmsEngine`（L375–622）与 `vnpy_ctastrategy/{engine,template}.py`；**未审计** `.vnpy_ctp` 网关内部重连查询、`StopOrder` 本地止损与 `cross_limit_order` 撮合细节。
+- **已验证实盘状态持久化盲区**：`OmsEngine` 的委托 / 成交 / 持仓 / 活动单全为内存字典、无崩溃持久化；`cta_strategy_data.json` 仅在成交回报与优雅 `stop_strategy` 时保存策略声明的 `variables`（内置 ATR-RSI 模板甚至未列入 `pos`），而 `active_orderids` 与 `orderid_strategy_map` 均不落盘——硬重启后在途工作单 `vt_orderid` 彻底失联、`cancel_all` 无法撤旧单，详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。
 - [ ] 外部重算 CAGR、Sortino、回撤比，显式固定年化天数；
 - [ ] 模板仓位换为合约价值 / ATR 的风险单位，偏移换为 `k × pricetick`；
 - [ ] 回测数据用复权连续序列 + 真实换月日历，实盘下单合约与回测主力对齐；
@@ -138,3 +139,5 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（Cta
 - [NautilusTrader 架构评析](nautilus-trader-architecture.md)
 - [GitHub 量化开源生态全景与选型](open-source-quant-projects-landscape.md)
 - [期货与永续合约保证金仓位计算](../05-risk-portfolio/futures-and-margin-sizing.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

@@ -72,6 +72,7 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 4. **两者的共同边界**：均依赖第三方交易所 WebSocket 稳定性与本地状态持久化的完整性；生产部署必须自建外部进程守护、API 权重监控、心跳检测与独立断网全撤单保护（Dead Man's Switch）。
 5. **版本与生态迁移成本**：Freqtrade 绑定 GPL-3.0 协议且偏重单账户多币种轮动，难以直接扩展为跨所多账户统一保证金组合引擎；Hummingbot 从 V1 脚本向 V2 Controller 迁移后架构更清晰，但自定义复杂期权/组合保证金风控仍需二次开发。
 6. **网格 / DCA 类策略的共同负偏态**：两边的执行器都只是“挂单机器”，Hummingbot 等差逐层独立止盈与 Freqtrade 回调式加仓都不会替你算“全部层级成交后的名义 / 余额”；上线前先定敞口硬上限、再加仓倍数 < 2、摊低阶段就有总敞口止损，见[马丁格尔 / DCA / 反马丁仓位卡](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)与[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。
+7. **实盘对账与丢单恢复的源码级差异**：Hummingbot `ClientOrderTracker` 默认 `lost_order_count_limit=3` 且无独立 `LOST` 状态（置 `FAILED` + `_lost_orders`），Hyperliquid 永续连接器（Issue #8576，open）把瞬时 HTTP 5xx/429 一并送入 `process_order_not_found`，导致活单被判死后网格重复下单；Freqtrade `stoploss_on_exchange` 具备撤单重建、资金不足收编未知单（`SOLD_ON_EXCHANGE`）与 `InvalidOrder → emergency_exit` 三分支，但底层 SQLite WAL 未强制外键约束，详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。
 
 ---
 
@@ -84,3 +85,5 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [马丁格尔、定投 DCA 与反马丁加仓](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)
 - [Passivbot 架构审计](passivbot-architecture.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

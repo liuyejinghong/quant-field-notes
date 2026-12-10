@@ -72,3 +72,5 @@ summary: "中高频实盘系统的核心竞争力在确定性与异常恢复能�
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

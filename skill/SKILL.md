@@ -41,7 +41,8 @@ description: On-demand quantitative trading knowledge base (strategies, backtest
      # $KB_CLI map   # 仅在需要看全库 9 大领域分布时运行
      ```
 2. **只打开最相关的 1–3 张卡片**：
-   - 使用 `read_file` 读取命中结果的 `Path`，或运行 `$KB_CLI show <card-id> --section "<章节名>"` 仅抽取目标小节。
+   - 使用 `read_file` 读取命中结果的 `Path`，或运行 `$KB_CLI show <card-id> --section "<章节名>"` 仅抽取目标小节；
+   - **高频架构路由快捷方式**：若用户要求“从零搭建交易系统 / 技术选型不重造轮子 / 设计实盘 OMS、对账与崩溃恢复”，优先读取 `sys-zero-to-one-trading-system-blueprint`、`sys-live-oms-reconciliation-and-recovery` 与 `wf-agent-trading-safety-guardrails`。
 3. **基于卡片给出指引并标注出处**：
    - 明确引用命中的卡片标题、核心结论与**失效方式/反面证据**；
    - 若命中卡片关联了可执行工具（如 `overfit-guard`、`trade-autopsy`），提示用户可直接运行对应体检工具。

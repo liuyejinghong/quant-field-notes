@@ -46,3 +46,4 @@ summary: "接行情、写规则、跑回测、连交易所只是程序化交易�
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [面向 CEX 中低频研究的加密因子层](crypto-factor-layer.md)
 - [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

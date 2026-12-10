@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 206,
+  "card_count": 208,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -30,7 +30,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 23
+      "count": 25
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -4780,7 +4780,7 @@
       "updated": "2026-12-10",
       "summary": "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（CtaTemplate → BacktestingEngine → CtaEngine + CTP），但其回测统计把线性年化命名为 CAGR、用 240 天年化收益却用 252 天年化下行风险，模板固定手数与 ±5 价格偏移忽略波动率与 pricetick。",
       "path": "kb/06-research-systems/china-futures-cta-engineering-vnpy.md",
-      "lines": 140,
+      "lines": 143,
       "headings": [
         "1. 生命周期：CtaTemplate → BacktestingEngine → CtaEngine + CTP",
         "2. 统计口径陷阱：`backtesting.py::calculate_statistics`",
@@ -4848,13 +4848,13 @@
       "updated": "2026-12-10",
       "summary": "从数据准备、研究验证、研究自动化、组合与风险、执行与运营五层划分加密量化系统边界，避免把研究探索、回测验证和实盘资金控制揉成一团。",
       "path": "kb/06-research-systems/crypto-quant-five-layer-architecture.md",
-      "lines": 47,
+      "lines": 49,
       "headings": [
         "五层职责与边界",
         "演进顺序建议",
         "关联卡片"
       ],
-      "body_excerpt": "# 加密量化系统五层架构总图\n\n> **核心判断**：一套能长期演进的加密量化系统，必须在架构上把“**发现和验证 Alpha**”与“**确定性管钱执行**”彻底解耦。任何把研究脚本、组合风控和实盘发单写在一起的单体架构，都会在二次迭代时陷入难以归因的泥潭。\n\n---\n\n## 五层职责与边界\n\n| 层级 | 核心职责 | 关键产物 | 严禁越界 |\n| :---: | :--- | :--- | :--- |\n| **L1 数据与特征层** | 原始行情、8h 资金费、持仓量、交易对元数据清洗对齐，Point-in-time Parquet 落盘 | 干净时序数据集 + 因子特征表 | 不含任何未来函数或临时手工修补 |\n| **L2 研究与验证层** | 因子 IC/Rank IC 诊断、策略回测、滚动前推、6 层反过拟合与跨币种零重调审计 | 标准化实验报告 + 证伪封箱记录 | 不直接碰实盘 API 密钥 |\n| **L3 研究自动化层（可选）** | AI Agent 辅助提假设、写实验、汇总消融与排查归因（如 RD-Agent 范式） | 候选假设、对比报告与缺陷线索 | **绝不直接绕过人工与门禁改线上参数** |\n| **L4 组合与风险层** | 多策略权重分配、波动率目标动态杠杆、相关性/尾部回撤约束与资金容量控制 | 目标仓位与风控预算 | 不依赖单一策略局部视角决定账户总风险 |\n| **L5 执行与运营层** | 确定性下单引擎、Maker-First 拆单、保护止损、交易所实态对账、告警与灰度发版 | 订单状态机与只追加审计日志 | 不由非确定性 LLM 直接决定下单动作 |\n\n---\n\n## 演进顺序建议\n\n1. **先打通 L1 + L2 + L5 最小闭环**：保证数据干净、回测诚实、实盘确定性可控；\n2. **再补强 L4 组合与风控层**：用波动率目标与低相关多策略压降尾部回撤、扩大容量；\n3. **最后引入 L3 研究自动化层**：只有在 L2 验证门禁已经机械化（如 `overfit-guard` / `trade-autopsy`）之后，AI 自动研究才不会沦为“高速制造过拟合噪声的工厂”。\n\n---\n\n## 关联卡片\n\n- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)"
+      "body_excerpt": "# 加密量化系统五层架构总图\n\n> **核心判断**：一套能长期演进的加密量化系统，必须在架构上把“**发现和验证 Alpha**”与“**确定性管钱执行**”彻底解耦。任何把研究脚本、组合风控和实盘发单写在一起的单体架构，都会在二次迭代时陷入难以归因的泥潭。\n\n---\n\n## 五层职责与边界\n\n| 层级 | 核心职责 | 关键产物 | 严禁越界 |\n| :---: | :--- | :--- | :--- |\n| **L1 数据与特征层** | 原始行情、8h 资金费、持仓量、交易对元数据清洗对齐，Point-in-time Parquet 落盘 | 干净时序数据集 + 因子特征表 | 不含任何未来函数或临时手工修补 |\n| **L2 研究与验证层** | 因子 IC/Rank IC 诊断、策略回测、滚动前推、6 层反过拟合与跨币种零重调审计 | 标准化实验报告 + 证伪封箱记录 | 不直接碰实盘 API 密钥 |\n| **L3 研究自动化层（可选）** | AI Agent 辅助提假设、写实验、汇总消融与排查归因（如 RD-Agent 范式） | 候选假设、对比报告与缺陷线索 | **绝不直接绕过人工与门禁改线上参数** |\n| **L4 组合与风险层** | 多策略权重分配、波动率目标动态杠杆、相关性/尾部回撤约束与资金容量控制 | 目标仓位与风控预算 | 不依赖单一策略局部视角决定账户总风险 |\n| **L5 执行与运营层** | 确定性下单引擎、Maker-First 拆单、保护止损、交易所实态对账、告警与灰度发版 | 订单状态机与只追加审计日志 | 不由非确定性 LLM 直接决定下单动作 |\n\n---\n\n## 演进顺序建议\n\n1. **先打通 L1 + L2 + L5 最小闭环**：保证数据干净、回测诚实、实盘确定性可控；\n2. **再补强 L4 组合与风控层**：用波动率目标与低相关多策略压降尾部回撤、扩大容量；\n3. **最后引入 L3 研究自动化层**：只有在 L2 验证门禁已经机械化（如 `overfit-guard` / `trade-autopsy`）之后，AI 自动研究才不会沦为“高速制造过拟合噪声的工厂”。\n\n---\n\n## 关联卡片\n\n- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)\n- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)\n- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)"
     },
     {
       "id": "sys-data-sources-and-brokers",
@@ -4986,7 +4986,7 @@
       "updated": "2026-12-10",
       "summary": "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 围绕挂单生命周期与做市/套利控制器构建；网格/DCA 层面前者是策略回调槽位加仓，后者只有等差分层与逐层独立止盈。",
       "path": "kb/06-research-systems/hummingbot-and-freqtrade-comparison.md",
-      "lines": 86,
+      "lines": 89,
       "headings": [
         "1. 核心架构与范式对比",
         "2. 工程取舍与选型决策树",
@@ -5040,6 +5040,44 @@
       "body_excerpt": "# LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦\n\n> **核心判断**：QuantConnect/Lean 的真正价值不在\"回测 20+ 券商、7 大资产\"的 README 数字，而在于 **Algorithm Framework 把研究信号（Insight）、组合权重、下单执行与风控拆成五个可替换阶段**，让同一份 Alpha 代码可以在不同执行模型下复用。但它是\"**框架规范、撮合朴素、部署沉重**\"的典型：回测成交完全由各资产 `FillModel` + `FeeModel` 决定，默认偏乐观；执行模型只有 Immediate / VWAP / StandardDeviation / Spread 四种，没有 TWAP / POV / 冲击成本；实盘券商连接器与历史数据都不在主仓库，裸机自托管需要 .NET 10 SDK 与 `Launcher/config.json` 手工接线。\n\n---\n\n## 1. 两套并存的编程范式\n\n| 范式 | 入口 | 特征 | 适用场景 |\n| :--- | :--- | :--- | :--- |\n| **经典单体 `QCAlgorithm`** | 继承 `QCAlgorithm`，直接在 `OnData` 里 `SetHoldings` / `MarketOrder` | `QCAlgorithm.cs` 单文件约 189KB，数据、下单、风控、日志全部揉在一起；上手最快 | 单标的择时、快速原型、教学 |\n| **五阶段 Algorithm Framework** | `SetUniverseSelection / SetAlpha / SetPortfolioConstruction / SetExecution / SetRiskManagement` 五个注入点（`QCAlgorithm.Framework.cs:271-365`） | 各阶段只通过 `Insight` 流与目标仓位通信，可独立替换与单元测试 | 多标的截面、多 Alpha 叠加、需要换执行模型做对照的研究 |\n\n两套范式并非互斥：Framework 模式下 `QCAlgorithm` 仍可直接下单，`OnInsightsGenerated` 只是把 `Insight → PCM → Execution → Risk` 的流程标准化，并没有禁止绕过。团队必须自己约定\"信号只走 Alpha、下单只走 ExecutionModel\"，否则回测里会出现模型层目标仓位与手写单并存的隐性双账本，而 Risk 模型只裁剪前者。\n\nFramework 模式的工程收益主要在 **可测试性**：每个阶段的输入输出都是明确的数据结构，可以脱离引擎单独做单元测试与快照对比；单体范式下所有逻辑都藏在 `OnData` 的副作用里，只能靠整段回测回归。\n\n---\n\n## 2. 五阶段框架：接线方式与内置覆盖\n\n| 阶段 | 职责 | 主仓库内置实现 | 覆盖缺口 |\n| :--- | :--- | :--- | :--- |\n| **1. Universe Selection** | 决定每个再平衡日的候选池 | `Algorithm.Framework/Selection` 23 个文件：Coarse / Fine 两级筛选、QC500、ETF 成分、期货 / 期权链 | A 股 / 国内期货成分需自写；动态成分的退市处理依赖数据层而非框架 |\n| **2. Alpha / Insight** | 产出带方向、置信度、预测期的 `Insight` | `Algorithm.Framework/Alphas` 内置若干经典模板（具体列表随版本演进） | 自定义 ML 模型需自行封装 `AlphaModel` 并管理 `Insight` 过期 |\n| **3. Portfolio Construction** | 把 `Insight` 聚合为各标的目标权重 / 名义金额 | `Algorithm.Framework/Portfolio`：`BlackLittermanPortfolioModel`、`MeanVariancePortfolioModel`、`MaximumSharpePortfolioModel` | 均值方差类模型对协方差估计敏感，默认无收缩 |\n| **4. Execution** | 把目标仓位拆成订单序列 | `Algorithm.Framework/Execution` 仅 `ImmediateExecutionModel`、`VolumeWeightedAveragePriceExecutionModel`、`StandardDeviationExecutionModel`、`SpreadExecutionModel` | **无 TWAP / POV / 市场冲击模型**，大单拆分与追单需自写 `ExecutionModel` |\n| **5. Risk Management** | 在目标仓位落地前做风控裁剪 | `Algorithm.Framework/Risk` 内置 5 类基础风控模板 | 组合层尾部风险、流动性约束需自写 `RiskManagementModel` |\n\n`Insight` 流水线的关键约束是 **时间语义**：Alpha 在 bar 收盘产出 `Insight`，PCM 在同一时间片聚合，Execution 在下一时间片下单，Risk 在下单前裁剪。研究者若在 `AlphaModel.Update` 里读取当根 bar 的收盘价，又让 `ImmediateExecutionModel` 以同一根 bar 的市价成交，就构成经典的同 bar 前视——这与向量化回测里\"信号 bar 与成交 bar 不 shift\"是同一类错误，可对照 [VectorBT 模拟内核假设卡](../03-backtesting"
     },
     {
+      "id": "sys-live-oms-reconciliation-and-recovery",
+      "title": "实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵",
+      "domain": "06-research-systems",
+      "subdomain": "execution-frameworks",
+      "kind": "architecture",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot",
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "oms",
+        "reconciliation",
+        "client-order-id",
+        "inflight-check",
+        "stoploss-on-exchange",
+        "position-break",
+        "recovery",
+        "execution-framework"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。",
+      "path": "kb/06-research-systems/live-oms-reconciliation-and-recovery.md",
+      "lines": 149,
+      "headings": [
+        "1. 未知回执分类与幂等查单矩阵",
+        "2. 启动对账与周期对账机制对比",
+        "3. 保护单（止损 / 止盈）绑定与孤儿清扫",
+        "4. 状态持久化分级与硬重启损失矩阵",
+        "5. 外部手工单与仓位断层（Position Break）处置",
+        "6. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵\n\n> **核心判断**：本地订单与持仓状态只是交易所真相的缓存。实盘 OMS 的可靠性不取决于下单多快，而取决于三件事是否机械化：**启动对账门禁**（差异未解除就不启动）、**周期性 inflight / open / position 检查**、**未知回执按计数阈值升级的幂等查单**。对账不是\"每日终了报表\"，而是运行时持续运转的状态修正回路；五个生产级开源仓库（NautilusTrader、PySystemTrade、Freqtrade、Hummingbot、vnpy）的源码给出了同一结论的不同实现，也各自暴露了不同的失效边界。\n\n| 维度 | 结论 |\n|---|---|\n| 未知回执 | 超时 / 5xx / 429 / 断线都不等于确认失败；只能用原 `client_order_id` 查单，达到计数阈值才升级为本地判定（Hummingbot 3 次、Nautilus 5 次 × 5000ms、Freqtrade 5 天） |\n| 启动与周期 | 启动对账是门禁（Nautilus 报告不匹配则 actor 与策略不启动；Freqtrade 启动逐单重查）；周期检查是护栏（Nautilus 默认只开 inflight 检查，open / position 周期检查需显式配置间隔） |\n| 保护单 | Freqtrade 止损单三分支：全部被撤则重建、trailing 撤旧换新、`InvalidOrder` 则紧急退出；Nautilus 用 `generate_missing_orders` 合成市价单对齐差异 |\n| 持久化 | 内存 dict（vnpy）→ 声明变量 JSON（vnpy_ctastrategy）→ 跟踪快照（Hummingbot）→ SQLite WAL（Freqtrade）→ 数据库化订单栈（PySystemTrade）；每一级\"硬崩溃后丢什么\"都不同 |\n| 仓位断层 | PySystemTrade 内部 break 只告警、外部 break 锁品种；Nautilus 把外部单归 `EXTERNAL` 策略，NETTING 账户多策略认领会分裂所有权 |\n| 适合 | 自研或二次开发实盘 OMS 的工程师；评估开源框架实盘成熟度的小团队 |\n| 不适合 | 把对账当日终报表；把\"请求超时\"直接当\"下单失败\"换 ID 重发的团队 |\n\n---\n\n## 1. 未知回执分类与幂等查单矩阵\n\n\"请求超时\"与\"确认不存在\"是两种完全不同的事实。前者只说明客户端没收到回执，后者才是交易所给出的负向答案——而即便是后者，成熟框架也不会立即采信，而是计数达到阈值后才做本地判定。\n\n| 回执类型 | 能断定什么 | 不能断定什么 | 正确动作 | 源码依据 |\n|---|---|---|---|---|\n| 请求超时 / WebSocket 断线 | 客户端在期限内没拿到回执 | 交易所是否收到、是否已成交 | 冻结同 ID 的重发，用原 `client_order_id` 查询；状态机不允许回退 | Nautilus `check_inflight_orders`：以单调时钟计，提交后超过 `inflight_check_threshold_ms=5000` 即向交易所发查单请求；幂等 ID 原则见[中高频工程基础卡](low-latency-cpp-rust-quant-basics.md)第 4 节 |\n| HTTP 5xx / 429 / 连接错误（查单失败） | 这一轮没查到 | 订单状态，尤其不能推出\"订单不存在\" | 跳过本轮、退避后重查；不计入 not-found 计数 | Freqtrade `manage_open_orders`：`ExchangeError` → 记录日志后 `continue`；`startup_update_open_orders`：`ExchangeError` 仅告警，等下一次处理 |\n| 交易所明确返回 NOT_FOUND | 交易所当前查不到这个 ID | 订单一定没被接受（可能是索引延迟、超出回看窗或 ID 映射丢失） | 计数超阈值后才本地判定，并保留\"仍可能成交\"的旁路记录 | Hummingbot `process_order_not_found`：计数 `> lost_order_count_limit=3` 且订单非终态 → 置 `FAILED` 并移入 `_lost_orders`；Nautilus 周期检查：`PARTIALLY_FILLED` 遇 Not found → `CANCELED`（已成交保留），`PENDING_UPDATE` / `PENDING_CANCEL` 遇 Not found → 保持未决 |\n| 重试上限耗尽 | 自动恢复预算用完 | 交易所侧结果 | 按预设策略本地收口，并给合成事件打上对账标记 | Nautilus `retry_count >= inflight_check_retries=5` 后进入 `exhaust_submission`；默认 `RetainUnresolved` 保留未确认提交、停止自动逐单恢复查询；`ResolveLocally` 下 `Submitted → Rejected(INFLIGHT_TIMEOUT)`、`PendingCancel → Canceled`；所有合成事件 `reconciliation=true` |\n| 订单超过本地时限 | 本地等不下去了 | 是否已部分成交 | 先查单再撤，撤单确认前不改仓位 | Freqtrade 启动对账：`InvalidOrderException` 且订单日期早于 5 天 → 本地按 `TIMEOUT` 撤销；不足 5 天只告警 |\n\n三条可直接落地的规则：\n\n1. **类型隔离**：查单失败（网络层）与订单不存在（语义"
+    },
+    {
       "id": "sys-low-latency-cpp-rust-quant-basics",
       "title": "中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机",
       "domain": "06-research-systems",
@@ -5064,7 +5102,7 @@
       "updated": "2026-12-10",
       "summary": "中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。",
       "path": "kb/06-research-systems/low-latency-cpp-rust-quant-basics.md",
-      "lines": 74,
+      "lines": 76,
       "headings": [
         "1. 内存与并发核心原语：零拷贝与无锁队列",
         "2. 时钟同步与双时钟校验",
@@ -5073,7 +5111,7 @@
         "5. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# 中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机\n\n> **核心判断**：在实盘交易中，“平均延迟 50 微秒但偶尔 GC 卡顿 200 毫秒或断线重连后重复下单”的系统，远不如“稳定 2 毫秒且状态机绝对幂等”的系统安全；中高频工程的核心不是炫技，而是**消除不可预测的长尾抖动（Tail Latency）与状态分裂**。\n\n---\n\n## 1. 内存与并发核心原语：零拷贝与无锁队列\n\n1. **无锁单生产者单消费者环形队列（SPSC Lock-Free Ring Buffer）**：\n   - 网络 I/O 线程（读网卡/WebSocket）与策略撮合线程之间**严禁使用互斥锁（Mutex）**，避免操作系统线程切换与锁竞争引发数毫秒级毛刺。\n   - 采用固定大小的连续数组 + 缓存行对齐（`alignas(64)` 防止 False Sharing 伪共享），通过原子变量 `head`/`tail` 传递消息。\n2. **零拷贝（Zero-Copy）与对象池**：\n   - 避免在热路径（Hot Path）上动态堆分配（`malloc`/`new`）或反复解析 JSON 树；对固定结构二进制协议（FIX/SBE/ITCH）直接指针强转或使用预分配 Arena/对象池；在 Python 侧则通过 Arrow/NumPy 内存视图与 Rust 核心共享缓冲区。\n\n---\n\n## 2. 时钟同步与双时钟校验\n\n- **墙上时钟（Wall Clock）vs 单调时钟（Monotonic Clock）**：\n  - 计算经过时间（如超时撤单、延迟统计）**必须使用单调时钟**（`CLOCK_MONOTONIC` / `Instant::now()`），绝不能用系统时间（NTP 校时回拨会导致耗时变负数或定时器假死）。\n- **交易所时钟偏移监测**：通过 Chrony（NTP）或 PTP 保持服务器与交易所机房时钟同步；实时监测 `local_recv_ts - exchange_event_ts`，一旦差值突增超过阈值（如网络拥塞或行情源卡顿），立即触发策略降级或暂停开仓（Stale Quote Guard）。\n\n---\n\n## 3. WebSocket 断线重连与订单簿状态机一致性\n\n加密与现代电子交易所的实盘事故 70% 发生在断线重连瞬间：\n\n1. **增量订单簿（Order Book Diff）断层修复**：\n   - 断线期间丢失哪怕一条增量推送，本地订单簿就会出现永久性交叉盘口（Crossed Book）。\n   - **标准流程**：WS 重连后先缓存增量事件队列 → 拉取 REST 全量快照（`lastUpdateId`）→ 丢弃 `u <= lastUpdateId` 的旧增量 → 按序列号连续性检查（`U <= lastUpdateId + 1 <= u`）逐条回放追平。\n2. **心跳保活与主动切换**：同时维护应用层 Ping/Pong 与“静默超时（Silent Timeout，如 5 秒无任何消息即主动重连）”，防止半开连接（Half-Open TCP）假死。\n\n---\n\n## 4. 幂等订单状态机（Idempotent Order State Machine）\n\n网络超时时，“请求已发到交易所但回执丢失”是常态：\n\n- **强制使用客户端唯一订单号（`client_order_id`）**：由本地持久化前缀 + 单调递增序列号生成；超时重试或崩溃重启后，**只能用原 `client_order_id` 查询真实状态**，严禁换新 ID 重发同一笔订单（否则必然导致双倍成交）。\n- **有限状态机约束**：订单仅允许合法单向迁移（`PENDING_NEW → NEW → PARTIALLY_FILLED → FILLED / CANCELED / REJECTED`）；乱序到达的 WS 回报（如 `FILLED` 先于 `ACK` 到达）必须按状态优先级合并，不得回退状态。\n\n---\n\n## 5. 失效方式与局限边界\n\n1. **过度优化热路径却忽视冷路径监控**：把 100% 精力花在省 5 微秒反序列化上，却没做本地内存队列积压告警（Backpressure），行情暴涨时队列溢出直接丢包导致仓位失步。\n2. **核间隔离与电源管理遗漏**：在 Linux 部署低延迟节点若未关闭 CPU 节能变频（C-states）或未做 `isolcpus` 绑核，内核调度抖动仍会击穿用户态无锁优化。\n\n---\n\n## 关联卡片\n\n- [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)\n- [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)\n- [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)"
+      "body_excerpt": "# 中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机\n\n> **核心判断**：在实盘交易中，“平均延迟 50 微秒但偶尔 GC 卡顿 200 毫秒或断线重连后重复下单”的系统，远不如“稳定 2 毫秒且状态机绝对幂等”的系统安全；中高频工程的核心不是炫技，而是**消除不可预测的长尾抖动（Tail Latency）与状态分裂**。\n\n---\n\n## 1. 内存与并发核心原语：零拷贝与无锁队列\n\n1. **无锁单生产者单消费者环形队列（SPSC Lock-Free Ring Buffer）**：\n   - 网络 I/O 线程（读网卡/WebSocket）与策略撮合线程之间**严禁使用互斥锁（Mutex）**，避免操作系统线程切换与锁竞争引发数毫秒级毛刺。\n   - 采用固定大小的连续数组 + 缓存行对齐（`alignas(64)` 防止 False Sharing 伪共享），通过原子变量 `head`/`tail` 传递消息。\n2. **零拷贝（Zero-Copy）与对象池**：\n   - 避免在热路径（Hot Path）上动态堆分配（`malloc`/`new`）或反复解析 JSON 树；对固定结构二进制协议（FIX/SBE/ITCH）直接指针强转或使用预分配 Arena/对象池；在 Python 侧则通过 Arrow/NumPy 内存视图与 Rust 核心共享缓冲区。\n\n---\n\n## 2. 时钟同步与双时钟校验\n\n- **墙上时钟（Wall Clock）vs 单调时钟（Monotonic Clock）**：\n  - 计算经过时间（如超时撤单、延迟统计）**必须使用单调时钟**（`CLOCK_MONOTONIC` / `Instant::now()`），绝不能用系统时间（NTP 校时回拨会导致耗时变负数或定时器假死）。\n- **交易所时钟偏移监测**：通过 Chrony（NTP）或 PTP 保持服务器与交易所机房时钟同步；实时监测 `local_recv_ts - exchange_event_ts`，一旦差值突增超过阈值（如网络拥塞或行情源卡顿），立即触发策略降级或暂停开仓（Stale Quote Guard）。\n\n---\n\n## 3. WebSocket 断线重连与订单簿状态机一致性\n\n加密与现代电子交易所的实盘事故 70% 发生在断线重连瞬间：\n\n1. **增量订单簿（Order Book Diff）断层修复**：\n   - 断线期间丢失哪怕一条增量推送，本地订单簿就会出现永久性交叉盘口（Crossed Book）。\n   - **标准流程**：WS 重连后先缓存增量事件队列 → 拉取 REST 全量快照（`lastUpdateId`）→ 丢弃 `u <= lastUpdateId` 的旧增量 → 按序列号连续性检查（`U <= lastUpdateId + 1 <= u`）逐条回放追平。\n2. **心跳保活与主动切换**：同时维护应用层 Ping/Pong 与“静默超时（Silent Timeout，如 5 秒无任何消息即主动重连）”，防止半开连接（Half-Open TCP）假死。\n\n---\n\n## 4. 幂等订单状态机（Idempotent Order State Machine）\n\n网络超时时，“请求已发到交易所但回执丢失”是常态：\n\n- **强制使用客户端唯一订单号（`client_order_id`）**：由本地持久化前缀 + 单调递增序列号生成；超时重试或崩溃重启后，**只能用原 `client_order_id` 查询真实状态**，严禁换新 ID 重发同一笔订单（否则必然导致双倍成交）。\n- **有限状态机约束**：订单仅允许合法单向迁移（`PENDING_NEW → NEW → PARTIALLY_FILLED → FILLED / CANCELED / REJECTED`）；乱序到达的 WS 回报（如 `FILLED` 先于 `ACK` 到达）必须按状态优先级合并，不得回退状态。\n\n---\n\n## 5. 失效方式与局限边界\n\n1. **过度优化热路径却忽视冷路径监控**：把 100% 精力花在省 5 微秒反序列化上，却没做本地内存队列积压告警（Backpressure），行情暴涨时队列溢出直接丢包导致仓位失步。\n2. **核间隔离与电源管理遗漏**：在 Linux 部署低延迟节点若未关闭 CPU 节能变频（C-states）或未做 `isolcpus` 绑核，内核调度抖动仍会击穿用户态无锁优化。\n\n---\n\n## 关联卡片\n\n- [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)\n- [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)\n- [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)\n- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)"
     },
     {
       "id": "sys-ml4t-end-to-end-pipeline",
@@ -5134,14 +5172,14 @@
       "updated": "2026-12-10",
       "summary": "NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。",
       "path": "kb/06-research-systems/nautilus-trader-architecture.md",
-      "lines": 77,
+      "lines": 80,
       "headings": [
         "1. 核心分层架构与消息总线",
         "2. 工程取舍与适用场景",
         "3. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计\n\n> **核心判断**：绝大多数开源量化框架的致命伤是“研究用向量化 Python、实盘用另一套重写脚本”，导致回测与实盘语义漂移；NautilusTrader 通过 **Rust 确定性事件核心 + 统一 Actor/Strategy 抽象 + 适配器解耦**，在保持 Python 策略开发效率的同时，提供了工业级的高保真回测与实盘同构能力。\n\n---\n\n## 1. 核心分层架构与消息总线\n\nNautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱动架构：\n\n```text\n+-------------------------------------------------------------------+\n|  Python / Rust 策略层 (Strategy / Actor / ExecAlgorithm)          |\n+-------------------------------------------------------------------+\n          |  统一生命周期 & 信号接口 (on_bar / on_quote_tick / submit_order)\n+-------------------------------------------------------------------+\n|  核心确定性引擎 (Rust + Cython/PyO3)                              |\n|  - MessageBus (Pub/Sub + Req/Resp)   - Cache (内存态行情/订单簿)  |\n|  - RiskEngine (前置风控/限频/敞口)   - ExecutionEngine (订单状态机)|\n|  - Portfolio (实时净值/保证金/PnL)   - Clock (TestClock / LiveClock)|\n+-------------------------------------------------------------------+\n          |  标准化 DataClient / ExecutionClient 适配器接口\n+--------------------------+----------------------------------------+\n|  BacktestEngine          |  LiveTradingNode (Asyncio / Tokio)     |\n|  - SimulatedExchange     |  - Binance / Bybit / IBKR / Databento  |\n|  - L1/L2/L3 撮合仿真     |  - 实盘 WebSocket + REST + 状态对账    |\n+--------------------------+----------------------------------------+\n```\n\n1. **回测实盘同构（Backtest-Live Parity）**：同一份 `Strategy` 代码不经修改即可在 `BacktestNode`（使用 `TestClock` 与 `SimulatedExchange`）和 `TradingNode`（使用 `LiveClock` 与真实交易所适配器）运行。\n2. **纳秒级精确时钟与顺序一致性**：所有行情、成交、定时器事件均携带纳秒时间戳 `ts_event` 与 `ts_init`，`BacktestEngine` 按全局事件时间严格归并排序，天然杜绝未来函数。\n3. **内置订单状态机与前置风控（RiskEngine）**：所有下单、撤单、改单请求必须穿过 `RiskEngine`（校验最大单笔名义金额、持仓上限、下单速率限流），并由 `ExecutionEngine` 维护不可绕过的本地订单状态机。\n\n---\n\n## 2. 工程取舍与适用场景\n\n| 维度 | NautilusTrader 优势 | 工程代价与取舍 |\n| :--- | :--- | :--- |\n| **性能与延迟** | Rust 核心 + 零拷贝 Arrow/Parquet 历史数据回放，L2 逐笔回测比纯 Python 快 1–2 个数量级 | Python 策略回调层仍有 GIL 与 PyO3/Cython 跨边界开销，极端纳秒级抢单需直接用纯 Rust 编写策略 |\n| **多资产与多账户** | 原生支持现货、永续、期货、期权、外汇及跨交易所套利，内置保证金与多币种结算 | 学习曲线陡峭，Actor/Cache/Adapter 概念远重于 Freqtrade 或 Backtrader |\n| **数据生态** | 原生支持 ParquetDataCatalog 流式按需加载，不把 TB 级 Tick 全量塞入内存 | 需自行完成历史数据清洗与 Nautilus Catalog 格式转换（Databento/Tardis 除外） |\n\n**最适用场景**：多品种中高频 CTA、跨所套利、订单簿微结构策略、需要严格回测实盘一致性的个人专业工作室与中小私募。\n\n---\n\n## 3. 失效方式与局限边界\n\n1. **撮合假设与真实排队延迟**：虽然 `SimulatedExchange` 支持 L2/L3 订单簿撮合与可配置延迟模型，但默认 L1/K 线模式仍无法精确还原真实微观队列位置（Queue Position），超低延迟做市研究应配合专门的队列仿真器（如 HftBacktest）。\n2. **适配器成熟度差异**：主流加密所（Binance、Bybit、OKX）与 IBKR/"
+      "body_excerpt": "# NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计\n\n> **核心判断**：绝大多数开源量化框架的致命伤是“研究用向量化 Python、实盘用另一套重写脚本”，导致回测与实盘语义漂移；NautilusTrader 通过 **Rust 确定性事件核心 + 统一 Actor/Strategy 抽象 + 适配器解耦**，在保持 Python 策略开发效率的同时，提供了工业级的高保真回测与实盘同构能力。\n\n---\n\n## 1. 核心分层架构与消息总线\n\nNautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱动架构：\n\n```text\n+-------------------------------------------------------------------+\n|  Python / Rust 策略层 (Strategy / Actor / ExecAlgorithm)          |\n+-------------------------------------------------------------------+\n          |  统一生命周期 & 信号接口 (on_bar / on_quote_tick / submit_order)\n+-------------------------------------------------------------------+\n|  核心确定性引擎 (Rust + Cython/PyO3)                              |\n|  - MessageBus (Pub/Sub + Req/Resp)   - Cache (内存态行情/订单簿)  |\n|  - RiskEngine (前置风控/限频/敞口)   - ExecutionEngine (订单状态机)|\n|  - Portfolio (实时净值/保证金/PnL)   - Clock (TestClock / LiveClock)|\n+-------------------------------------------------------------------+\n          |  标准化 DataClient / ExecutionClient 适配器接口\n+--------------------------+----------------------------------------+\n|  BacktestEngine          |  LiveTradingNode (Asyncio / Tokio)     |\n|  - SimulatedExchange     |  - Binance / Bybit / IBKR / Databento  |\n|  - L1/L2/L3 撮合仿真     |  - 实盘 WebSocket + REST + 状态对账    |\n+--------------------------+----------------------------------------+\n```\n\n1. **回测实盘同构（Backtest-Live Parity）**：同一份 `Strategy` 代码不经修改即可在 `BacktestNode`（使用 `TestClock` 与 `SimulatedExchange`）和 `TradingNode`（使用 `LiveClock` 与真实交易所适配器）运行。\n2. **纳秒级精确时钟与顺序一致性**：所有行情、成交、定时器事件均携带纳秒时间戳 `ts_event` 与 `ts_init`，`BacktestEngine` 按全局事件时间严格归并排序，天然杜绝未来函数。\n3. **内置订单状态机与前置风控（RiskEngine）**：所有下单、撤单、改单请求必须穿过 `RiskEngine`（校验最大单笔名义金额、持仓上限、下单速率限流），并由 `ExecutionEngine` 维护不可绕过的本地订单状态机。\n4. **实盘对账与在途订单检查（Rust 核心已取代旧 Python `live/execution_engine.py`）**：`LiveExecutionEngineConfig` 默认启用 `reconciliation=true`、`reconciliation_startup_delay_secs=10.0`、`inflight_check_threshold_ms=5000` × `inflight_check_retries=5`、`position_check_retries=3`、`generate_missing_orders=true`；open 与 position 周期检查互斥串行、对账合成事件统一标记 `reconciliation=true`，但 `live.md` 明示未确认发单的 submission recovery **不跨进程重启**，详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。\n\n---\n\n## 2. 工程取舍与适用场景\n\n| 维度 | NautilusTrader 优势 | 工程代价与取舍 |\n| :--- | :--- | :--- |\n| **性能与延迟** | Rust 核心 + 零拷贝 Arrow/Parquet 历史数据回放，L2 逐笔回测比纯 Python 快 1–2 个数量级 | Python 策略回调层仍有 GIL 与 PyO3/Cython 跨边界开销，极端纳秒级抢单需直接用纯 Rust 编写策略 |\n| **多资产与多账户** | 原生支持现货、永续、期货、期权、外汇及跨交易所套利，内置保证金与多币种结算 | 学习曲线陡"
     },
     {
       "id": "sys-one-person-hedge-fund",
@@ -5213,7 +5251,7 @@
       "updated": "2026-12-10",
       "summary": "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。",
       "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
-      "lines": 140,
+      "lines": 144,
       "headings": [
         "1. 行情接入与数据管道层",
         "2. 因子研究、计量统计与衍生品定价层",
@@ -5223,8 +5261,8 @@
         "6. 高频微结构实证、仿真与 LOB 深度学习专项",
         "7. 高星避坑区与“最小可用组合栈”推荐",
         "谨慎对待的高星类型（研究可看，切勿直接上实盘）",
-        "按场景的最小可用开源组合栈",
         "最高星 Alpha101 复现的算子语义陷阱",
+        "按场景的最小可用开源组合栈",
         "关联卡片"
       ],
       "body_excerpt": "# GitHub 量化交易高含金量开源生态全景与选型指南\n\n> **核心判断**：GitHub 量化项目极度两极分化——真正能打的开源轮子都集中在**数据管道、计量统计、高保真回测、组合优化与稳定执行底座**；而标榜“开箱即赚、多 Agent 讨论炒股、AI 自动印钞”的高星项目大多只有演示价值。**选型第一铁律：把“研究栈”与“执行栈”解耦，绝不为了图省事把所有环节绑死在单一重型框架里。**\n\n---\n\n## 1. 行情接入与数据管道层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`ccxt/ccxt`** | TS/Py/PHP | 加密交易所统一 REST/WS 接口事实标准，覆盖 100+ CEX/DEX，封装鉴权、限流与精度规整。 | 适合中低频实盘与采集；高频毫秒级场景应直连交易所原生二进制/WS 协议。 |\n| **`tardis-dev/tardis-python`** | Python/Node | 加密高频逐笔增量订单簿（L2/L3）与成交带回放标准客户端。 | 商业数据源（每月首日提供免费样本），微结构研究几乎绕不开。 |\n| **`OpenBB-finance/OpenBB`** | Python | 开源多资产投研数据终端与统一 SDK（整合美股、宏观 FRED、SEC、加密等）。 | 适合基本面、宏观与事件研究数据聚合，不适合低延迟逐笔执行。 |\n| **`akfamily/akshare`** | Python | 国内 A 股、期货、期权、宏观与基金最全免费开源数据接口。 | 依赖公开网页接口，生产环境须自建本地 Parquet 落盘与断点校验。 |\n| **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |\n| **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |\n| **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |\n\n---\n\n## 2. 因子研究、计量统计与衍生品定价层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`microsoft/qlib`** | Python/C++ | AI 导向横截面因子研究与滚动验证标杆（支持 Alpha158/360、树/深度模型、组合回测与 `RD-Agent`）。 | 强在股票/多标的截面研究与实验管理，**不是实盘执行引擎**。 |\n| **`lballabio/QuantLib`** | C++/Python | 金融工程与衍生品定价界开源绝对标准（期权 Greeks、波动率曲面、利率期限结构、蒙特卡洛）。 | 期权/固收量化核心底座，API 偏重但数值精度经数十年机构验证。 |\n| **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |\n| **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |\n| **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |\n| **`ICT-FinD-Lab/alphagen`** | Python | RL 公式化 Alpha 协同挖掘（策略网络逐 token 生成表达式，以“加入因子池后的集成 IC”为奖励），1.3k★。 | **未声明许可证（`license=null`），只可读码参考，不可再分发或商用**；奖励仅训练窗 IC、无换手项，搜索空间无截面 `rank` / 行业中性化，`eval_cnt` 无门禁，见[公式化因子挖掘陷阱卡](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)。 |\n| **`trevorstephens/gplearn`** | Python | 遗传规划符号回归通用基线（1.9k★），可作公式化因子 GP 挖掘的方法学起点。 | 面向表格特征，无时序 / 截面算子与成本模型；适应度只在训练窗计算，评估树数 = 种群 × 代数须全部计入试验池；仅作方法参照。 |\n\n---\n\n## 3. 回测引擎三范式（按频率选，切忌混用）\n\n| 范式与项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界与避坑 |\n| :--- | :---: | :--- | :--- |\n| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 |"
@@ -5292,7 +5330,7 @@
       "updated": "2026-12-10",
       "summary": "PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。",
       "path": "kb/06-research-systems/pysystemtrade-architecture.md",
-      "lines": 84,
+      "lines": 86,
       "headings": [
         "1. 核心架构：Pipeline Stage + DataBlob + Cache",
         "工程设计亮点",
@@ -5300,7 +5338,7 @@
         "3. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路\n\n> **核心判断**：PySystemTrade 不是追求纳秒级速度的高频框架，而是“**如何正确地构建一个永不崩溃、低过拟合、可全自动运行的多品种期货 CTA 组合**”的工程教科书；它把信号生成、规则加权、品种配权、缓冲区调仓与实盘执行拆解为彻底正交的管道阶段（Stages）。\n\n---\n\n## 1. 核心架构：Pipeline Stage + DataBlob + Cache\n\nPySystemTrade（`pst-group/pysystemtrade`）的 `System` 对象由一串可插拔的 **Stage** 组成，数据流严格单向传递（DAG），并通过 `system.cache` 自动缓存中间结果避免重复计算：\n\n```text\nsimData (期货历史价格/展期拼接/FX汇率/合约参数)\n   │\n   ▼\n[1. Rules]          各子策略独立输出 Raw Forecast（如 EWMAC、Carry、Breakout）\n   │\n   ▼\n[2. ForecastScale]  跨品种池化缩放（E[|Forecast|]=10）并硬封顶 ±20\n   │\n   ▼\n[3. ForecastCombine]按规则相关性矩阵计算 FDM，加权合并为 CombinedForecast\n   │\n   ▼\n[4. PositionSize]   结合目标年化波动率、品种近期波动率、资本金计算子系统头寸\n   │\n   ▼\n[5. Portfolio]      按品种权重 × IDM 汇总全组合理论最优手数\n   │\n   ▼\n[6. Buffering/Cost] 应用 10% No-Trade Band 与整数手数取整 → 最终目标仓位\n   │\n   ▼\n[7. Production/IB]  每日定时生成差异订单，经 IBKR API 执行、对账与展期管理\n```\n\n### 工程设计亮点\n1. **期货连续合约的“Back-Adjusted + Raw Price”双轨制**：计算收益率与均线信号使用消除跳空的后复权拼接序列（`backadjusted`），而计算当前合约名义价值与波动率比例时严格使用真实未复权价格（`underlying`），彻底避免负价格或百分比波动率失真。\n2. **显式配置驱动（YAML Config + 缺省继承）**：所有品种参数、交易规则、权重与封顶值全部通过声明式 YAML 管理，研究阶段与生产阶段共享同一套 `System` 定义。\n3. **内置反过拟合约束（Handcrafted Weights / Shrinkage）**：支持手动分组配权（Handcrafting）与基于样本外扩展窗口（Expanding Window）的权重/标定估计，严禁在全样本上直接跑无约束优化。\n\n---\n\n## 2. 工程取舍与适用场景\n\n| 维度 | 优势 | 局限与代价 |\n| :--- | :--- | :--- |\n| **策略范式** | 多品种期货 CTA（趋势、Carry、偏度、季节性等中低频策略）的黄金标准 | 纯面向日频/数小时级再平衡，**完全不适合日内高频或毫秒级订单簿策略** |\n| **实盘耦合** | 自带完整的期货展期日历（Roll Calendar）、滑点监控、盈亏归因与 IBKR 接口 | 生产模块深度绑定 Interactive Brokers（IBKR）与 ArcticDB/Parquet，迁移至加密永续需重写数据与执行层 |\n| **研究效率** | `system.cache` + 标准化 Stage 极大简化了消融实验与成本敏感性测试 | 基于 Pandas 逐品种串行/字典循环，品种数扩至数千只股票时内存与速度会遇到瓶颈 |\n\n---\n\n## 3. 失效方式与局限边界\n\n1. **展期日历与流动性切换风险**：期货主力合约切换（Roll）若未及时跟进真实成交量/持仓量迁移，可能出现向已无流动性的近月合约发单或基差跳变错误。\n2. **日频采样忽略日内止损**：标准 PySystemTrade 按日终或固定时段检查信号与波动率；在极端日内崩盘（如商品连续跌停或闪崩）时，依赖次日调仓会承受较大的日内裸露风险（需配合盘中止损或熔断模块）。\n3. **GPL-3.0 开源协议约束**：`pysystemtrade` 采用 GPL-3.0 协议，商业闭源衍生系统需注意传染性条款（但内部自用部署运行不受限制）。\n\n---\n\n## 关联卡片\n\n- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)\n- [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)\n- [管理期货 CTA 基金层架构：多资产 × 多速度 × 波动率目标 × Carry 互补](../02-strategies/multi-asset/managed-futures-cta-architecture.md)\n- [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期与统计口径陷阱](china-futures-cta-engineering-vnpy.md)\n- [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](timeseries-storage-parquet-duckdb"
+      "body_excerpt": "# PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路\n\n> **核心判断**：PySystemTrade 不是追求纳秒级速度的高频框架，而是“**如何正确地构建一个永不崩溃、低过拟合、可全自动运行的多品种期货 CTA 组合**”的工程教科书；它把信号生成、规则加权、品种配权、缓冲区调仓与实盘执行拆解为彻底正交的管道阶段（Stages）。\n\n---\n\n## 1. 核心架构：Pipeline Stage + DataBlob + Cache\n\nPySystemTrade（`pst-group/pysystemtrade`）的 `System` 对象由一串可插拔的 **Stage** 组成，数据流严格单向传递（DAG），并通过 `system.cache` 自动缓存中间结果避免重复计算：\n\n```text\nsimData (期货历史价格/展期拼接/FX汇率/合约参数)\n   │\n   ▼\n[1. Rules]          各子策略独立输出 Raw Forecast（如 EWMAC、Carry、Breakout）\n   │\n   ▼\n[2. ForecastScale]  跨品种池化缩放（E[|Forecast|]=10）并硬封顶 ±20\n   │\n   ▼\n[3. ForecastCombine]按规则相关性矩阵计算 FDM，加权合并为 CombinedForecast\n   │\n   ▼\n[4. PositionSize]   结合目标年化波动率、品种近期波动率、资本金计算子系统头寸\n   │\n   ▼\n[5. Portfolio]      按品种权重 × IDM 汇总全组合理论最优手数\n   │\n   ▼\n[6. Buffering/Cost] 应用 10% No-Trade Band 与整数手数取整 → 最终目标仓位\n   │\n   ▼\n[7. Production/IB]  每日定时生成差异订单，经 IBKR API 执行、对账与展期管理\n```\n\n### 工程设计亮点\n1. **期货连续合约的“Back-Adjusted + Raw Price”双轨制**：计算收益率与均线信号使用消除跳空的后复权拼接序列（`backadjusted`），而计算当前合约名义价值与波动率比例时严格使用真实未复权价格（`underlying`），彻底避免负价格或百分比波动率失真。\n2. **显式配置驱动（YAML Config + 缺省继承）**：所有品种参数、交易规则、权重与封顶值全部通过声明式 YAML 管理，研究阶段与生产阶段共享同一套 `System` 定义。\n3. **内置反过拟合约束（Handcrafted Weights / Shrinkage）**：支持手动分组配权（Handcrafting）与基于样本外扩展窗口（Expanding Window）的权重/标定估计，严禁在全样本上直接跑无约束优化。\n4. **三层订单栈与外部仓位断层锁定（Stage 7 实盘核心）**：`instrument_orders → contract_orders → broker_orders` 三层栈本身只是薄容器，真实流转由 `stack_handler/` 驱动；定时循环首项即 `check_external_position_break`——内部断层（策略 vs 合约）仅 CRITICAL 告警，**外部断层（券商 vs 本地 DB）直接调用 `add_lock_for_instrument` 锁定品种**（静默停止生成新合约单直至断层解除或由 `balance_trade` 补录，另留绕过全部检查的 `panic_order`），详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。\n\n---\n\n## 2. 工程取舍与适用场景\n\n| 维度 | 优势 | 局限与代价 |\n| :--- | :--- | :--- |\n| **策略范式** | 多品种期货 CTA（趋势、Carry、偏度、季节性等中低频策略）的黄金标准 | 纯面向日频/数小时级再平衡，**完全不适合日内高频或毫秒级订单簿策略** |\n| **实盘耦合** | 自带完整的期货展期日历（Roll Calendar）、滑点监控、盈亏归因与 IBKR 接口 | 生产模块深度绑定 Interactive Brokers（IBKR）与 ArcticDB/Parquet，迁移至加密永续需重写数据与执行层 |\n| **研究效率** | `system.cache` + 标准化 Stage 极大简化了消融实验与成本敏感性测试 | 基于 Pandas 逐品种串行/字典循环，品种数扩至数千只股票时内存与速度会遇到瓶颈 |\n\n---\n\n## 3. 失效方式与局限边界\n\n1. **展期日历与流动性切换风险**：期货主力合约切换（Roll）若未及时跟进真实成交量/持仓量迁移，可能出现向已无流动性的近月合约发单或基差跳变错误。\n2. **日频采样忽略日内止损**：标准 PySystemTrade 按日终或固定时段检查信号与波动率；在极端日内崩盘（如商品连续跌停或闪崩）时，依赖次日调仓会承受较大的日内裸露风险（需配合盘中止损或熔断模块）。\n3. **GPL-3.0 开源协议约束**：`pysystemtrade` 采用 GPL-3.0 协议，商业闭源衍生系统需注意传染性条款（但内部自用部署运行不受限制）。\n\n---\n\n## 关联卡片\n\n- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)\n- [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turn"
     },
     {
       "id": "sys-qlib-methodology-and-crypto-migration",
@@ -5358,13 +5396,13 @@
       "updated": "2026-12-10",
       "summary": "接行情、写规则、跑回测、连交易所只是程序化交易栈；真正的量化研究栈必须一等公民地支持特征工程、因子评分诊断、横截面排序、组合优化与实验管理。",
       "path": "kb/06-research-systems/quant-research-stack-overview.md",
-      "lines": 48,
+      "lines": 49,
       "headings": [
         "1. 两类系统栈的核心分野",
         "2. 完整量化研究系统的核心分层",
         "关联卡片"
       ],
-      "body_excerpt": "# 程序化交易栈 vs 真正的量化研究栈\n\n> **核心判断**：**程序化交易栈**解决的是“怎么把规则自动跑起来”，而**量化研究栈**解决的是“这个信号到底有没有稳定可迁移的预测结构”。把两者混为一谈，是绝大多数个人/小团队量化项目长期在调参里打转的根因。\n\n---\n\n## 1. 两类系统栈的核心分野\n\n| 维度 | 程序化交易栈（Execution Stack） | 量化研究栈（Quant Research Stack） |\n| :--- | :--- | :--- |\n| **核心问题** | 怎么接行情、发订单、管仓位、做风控？ | 怎么发现、检验、组合有预测力的信号？ |\n| **典型模块** | Feed Adapter、事件驱动回测、OMS/EMS、滑点/费用模型、监控对账 | DataHandler、特征/因子工厂、IC/Rank IC 诊断、横截面排序、组合优化、滚动实验管理 |\n| **代表范式** | 各类交易机器人、纯事件回测框架 | Qlib、Alphalens、Quantopian Pipeline、LEAN 的 Alpha/Portfolio/Risk/Execution 四层分离 |\n| **主要盲区** | 容易把偶然过拟合的规则直接推上实盘 | 若无诚实执行层验证，高 IC 因子在真实摩擦下可能无法变现 |\n\n---\n\n## 2. 完整量化研究系统的核心分层\n\n1. **数据与特征准备层**：Point-in-time 清洗、复权与缺失值处理、严格零前视标签构造、横截面标准化（rank / z-score）。数据对齐一旦出错，下游全部研究作废。\n2. **因子挖掘与 Alpha 生成层**：从价格、波动、流动性、衍生品结构或基本面中提炼候选特征，统一输出可比较的预测分值。\n3. **因子诊断与验证层**：用 IC / Rank IC、分层单调性（quantile spread）、换手率、衰减曲线与多重检验（DSR/PBO/SPA）淘汰伪因子。\n4. **组合构建与风险控制层**：将预期收益与风险模型（协方差、波动率目标、相关性、敞口上限）转化为受约束的目标权重，而不是孤立看单策略。\n5. **诚实执行与实盘闭环层**：将目标权重交给确定性执行引擎，记录实盘与回测的执行缺口（Implementation Shortfall）并回灌研究。\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [面向 CEX 中低频研究的加密因子层](crypto-factor-layer.md)\n- [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)"
+      "body_excerpt": "# 程序化交易栈 vs 真正的量化研究栈\n\n> **核心判断**：**程序化交易栈**解决的是“怎么把规则自动跑起来”，而**量化研究栈**解决的是“这个信号到底有没有稳定可迁移的预测结构”。把两者混为一谈，是绝大多数个人/小团队量化项目长期在调参里打转的根因。\n\n---\n\n## 1. 两类系统栈的核心分野\n\n| 维度 | 程序化交易栈（Execution Stack） | 量化研究栈（Quant Research Stack） |\n| :--- | :--- | :--- |\n| **核心问题** | 怎么接行情、发订单、管仓位、做风控？ | 怎么发现、检验、组合有预测力的信号？ |\n| **典型模块** | Feed Adapter、事件驱动回测、OMS/EMS、滑点/费用模型、监控对账 | DataHandler、特征/因子工厂、IC/Rank IC 诊断、横截面排序、组合优化、滚动实验管理 |\n| **代表范式** | 各类交易机器人、纯事件回测框架 | Qlib、Alphalens、Quantopian Pipeline、LEAN 的 Alpha/Portfolio/Risk/Execution 四层分离 |\n| **主要盲区** | 容易把偶然过拟合的规则直接推上实盘 | 若无诚实执行层验证，高 IC 因子在真实摩擦下可能无法变现 |\n\n---\n\n## 2. 完整量化研究系统的核心分层\n\n1. **数据与特征准备层**：Point-in-time 清洗、复权与缺失值处理、严格零前视标签构造、横截面标准化（rank / z-score）。数据对齐一旦出错，下游全部研究作废。\n2. **因子挖掘与 Alpha 生成层**：从价格、波动、流动性、衍生品结构或基本面中提炼候选特征，统一输出可比较的预测分值。\n3. **因子诊断与验证层**：用 IC / Rank IC、分层单调性（quantile spread）、换手率、衰减曲线与多重检验（DSR/PBO/SPA）淘汰伪因子。\n4. **组合构建与风险控制层**：将预期收益与风险模型（协方差、波动率目标、相关性、敞口上限）转化为受约束的目标权重，而不是孤立看单策略。\n5. **诚实执行与实盘闭环层**：将目标权重交给确定性执行引擎，记录实盘与回测的执行缺口（Implementation Shortfall）并回灌研究。\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)\n- [面向 CEX 中低频研究的加密因子层](crypto-factor-layer.md)\n- [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)\n- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)"
     },
     {
       "id": "sys-quant-tech-stack-selection",
@@ -5393,13 +5431,13 @@
       "updated": "2026-12-10",
       "summary": "用成熟开源组件搭建量化研究栈，不为基础设施重造轮子：Pandas 研究 + Polars ETL + Parquet/DuckDB 存储 + 薄研究引擎配合专业执行仿真框架做交叉验证。",
       "path": "kb/06-research-systems/quant-tech-stack-selection.md",
-      "lines": 55,
+      "lines": 56,
       "headings": [
         "1. 回测与研究引擎横向对比",
         "2. 其余关键维度推荐组合",
         "关联卡片"
       ],
-      "body_excerpt": "# 量化系统 10 维度技术选型指南\n\n> **核心判断**：单人或小团队做量化，最致命的时间浪费是“花 80% 精力重造通用基础设施”。原则是**核心研究层保持极薄可控，重型执行仿真、资金费建模与前视检测交给成熟开源框架交叉校验**。\n\n---\n\n## 1. 回测与研究引擎横向对比\n\n| 框架 | 加密永续支持 | Funding 建模 | 多资产/组合 | 前视防护 | 推荐定位 |\n| :--- | :---: | :---: | :---: | :---: | :--- |\n| **Freqtrade** | ✅ 原生 | ✅ 原生 | 部分 | ✅ 强 | 执行真实度验证 / dry-run / live bridge |\n| **Nautilus Trader** | ✅ 原生 | 需扩展 | ✅ 强 | ✅ 强 | 后期高保真事件驱动升级（Rust 核心 + Python API） |\n| **QuantConnect LEAN** | ✅ 原生 | ✅ 原生 | ✅ 强 | ✅ 强 | 全栈最完整，但单人维护偏重 |\n| **VectorBT (OSS)** | 部分 | ❌ | ✅ 强 | 手动 | 高速向量化初筛与参数高原扫描 |\n| **Backtrader / Zipline** | ❌ | ❌ | 股票为主 | 弱/部分 | 偏传统美股/旧生态，不适合加密永续 |\n\n**为什么不要强行用交易 Bot 框架当因子研究核心**：Bot 框架的心智模型是“单交易对回调发单”，而因子研究需要“横截面排序 → IC 诊断 → 组合权重 → 滚动前推”。最佳实践是**薄自研研究层 + 成熟执行框架交叉校验**（同一组信号在两边跑，净值差超阈值即报警查 Bug）。\n\n---\n\n## 2. 其余关键维度推荐组合\n\n| 维度 | 推荐默认方案 | 取舍理由 |\n| :--- | :--- | :--- |\n| **数据处理** | **Pandas（研究默认）+ Polars（重型 ETL）** | Alphalens / QuantStats / scikit-learn 均原生吃 Pandas，研究层省去反复转换；大文件清洗交 Polars。 |\n| **历史数据存储** | **Parquet + DuckDB** | 零运维单文件列存，DuckDB 直接 SQL 聚合数百万根 K 线，初期无需重型时序数据库。 |\n| **因子诊断** | **Alphalens / 自建轻量 IC 管线** | 独立交叉核验 IC / Rank IC、分层收益与换手。 |\n| **组合优化** | 初期规则化分配（等权/反波动率/风险平价），有稳健 Alpha 后再上 **CVXPY** | 避免在弱信号上做病态协方差矩阵求逆。 |\n| **参数与实验管理** | **Optuna + 结构化实验台账（JSONL/YAML）** | 记录全量试验池 $N_{\\text{total}}$ 以支撑后续 DSR/PBO 审计。 |\n| **交易所接入** | 单所主力先用官方 SDK，多所再引入 **CCXT** | 官方 SDK 对永续合约特殊订单类型（Post-Only/Reduce-Only/条件单）语义更精准。 |\n| **监控与部署** | **Docker Compose + 结构化日志 + 轻量指标告警** | 个人 VPS 够稳够简，避免过早引入 Kubernetes / Kafka。 |\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)"
+      "body_excerpt": "# 量化系统 10 维度技术选型指南\n\n> **核心判断**：单人或小团队做量化，最致命的时间浪费是“花 80% 精力重造通用基础设施”。原则是**核心研究层保持极薄可控，重型执行仿真、资金费建模与前视检测交给成熟开源框架交叉校验**。\n\n---\n\n## 1. 回测与研究引擎横向对比\n\n| 框架 | 加密永续支持 | Funding 建模 | 多资产/组合 | 前视防护 | 推荐定位 |\n| :--- | :---: | :---: | :---: | :---: | :--- |\n| **Freqtrade** | ✅ 原生 | ✅ 原生 | 部分 | ✅ 强 | 执行真实度验证 / dry-run / live bridge |\n| **Nautilus Trader** | ✅ 原生 | 需扩展 | ✅ 强 | ✅ 强 | 后期高保真事件驱动升级（Rust 核心 + Python API） |\n| **QuantConnect LEAN** | ✅ 原生 | ✅ 原生 | ✅ 强 | ✅ 强 | 全栈最完整，但单人维护偏重 |\n| **VectorBT (OSS)** | 部分 | ❌ | ✅ 强 | 手动 | 高速向量化初筛与参数高原扫描 |\n| **Backtrader / Zipline** | ❌ | ❌ | 股票为主 | 弱/部分 | 偏传统美股/旧生态，不适合加密永续 |\n\n**为什么不要强行用交易 Bot 框架当因子研究核心**：Bot 框架的心智模型是“单交易对回调发单”，而因子研究需要“横截面排序 → IC 诊断 → 组合权重 → 滚动前推”。最佳实践是**薄自研研究层 + 成熟执行框架交叉校验**（同一组信号在两边跑，净值差超阈值即报警查 Bug）。\n\n---\n\n## 2. 其余关键维度推荐组合\n\n| 维度 | 推荐默认方案 | 取舍理由 |\n| :--- | :--- | :--- |\n| **数据处理** | **Pandas（研究默认）+ Polars（重型 ETL）** | Alphalens / QuantStats / scikit-learn 均原生吃 Pandas，研究层省去反复转换；大文件清洗交 Polars。 |\n| **历史数据存储** | **Parquet + DuckDB** | 零运维单文件列存，DuckDB 直接 SQL 聚合数百万根 K 线，初期无需重型时序数据库。 |\n| **因子诊断** | **Alphalens / 自建轻量 IC 管线** | 独立交叉核验 IC / Rank IC、分层收益与换手。 |\n| **组合优化** | 初期规则化分配（等权/反波动率/风险平价），有稳健 Alpha 后再上 **CVXPY** | 避免在弱信号上做病态协方差矩阵求逆。 |\n| **参数与实验管理** | **Optuna + 结构化实验台账（JSONL/YAML）** | 记录全量试验池 $N_{\\text{total}}$ 以支撑后续 DSR/PBO 审计。 |\n| **交易所接入** | 单所主力先用官方 SDK，多所再引入 **CCXT** | 官方 SDK 对永续合约特殊订单类型（Post-Only/Reduce-Only/条件单）语义更精准。 |\n| **监控与部署** | **Docker Compose + 结构化日志 + 轻量指标告警** | 个人 VPS 够稳够简，避免过早引入 Kubernetes / Kafka。 |\n\n---\n\n## 关联卡片\n\n- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)\n- [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)\n- [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)\n- [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)\n- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)"
     },
     {
       "id": "sys-rd-agent-and-research-automation",
@@ -5506,6 +5544,44 @@
         "关联卡片"
       ],
       "body_excerpt": "# 为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型\n\n> **核心判断**：不是 Transformer 架构不够强，而是中低频金融收益预测本质上是**极低信噪比的表格学习 + 横截面排序 + 持续体制漂移**问题，而非 NLP 式的稳态长序列建模；在此类任务上，LightGBM / CatBoost / 轻量 GRU 击败重型 Transformer 是常态而非反常。\n\n## 数学本质：有效样本量、信噪比与过拟合边界\n\n### 1. 有效样本量坍缩与参数容量过载\n\n假设横截面包含 $M$ 个资产、$T$ 个时间截面，名义样本行数高达 $M \\times T$。但同一截面内资产受共同市场/风格因子驱动（平均横截面相关性 $\\bar{\\rho} \\approx 0.3\\text{--}0.6$），且多期标签存在时间重叠，真实独立**有效样本量**远低于名义行数：\n\n$$n_{\\text{eff}} \\approx \\frac{M \\cdot T}{\\big(1 + (M - 1)\\bar{\\rho}\\big)\\cdot \\tau_{\\text{autocorr}}}$$\n\n例如 $M = 100$ 个加密币种、$T = 1{,}000$ 天看似有 $100{,}000$ 行数据，若 $\\bar{\\rho} = 0.5$、标签持仓 3 天，有效独立样本仅约 $n_{\\text{eff}} \\approx 660$。当真实预测信噪比 $\\text{SNR} = R^2_{\\text{true}} \\in [0.003, 0.015]$ 时，样本外预期解释度受参数自由度 $p$ 惩罚：\n\n$$\\mathbb{E}[R^2_{\\text{OOS}}] \\approx R^2_{\\text{true}} - c \\cdot \\frac{p}{n_{\\text{eff}}}$$\n\n拥有数十万至数百万参数的多层自注意力网络，只要 $p / n_{\\text{eff}}$ 失控，样本外误差立刻碾压微弱的 $R^2_{\\text{true}}$。\n\n### 2. 训练损失与净夏普目标错位\n\n按带成本修正的基本定律，策略扣费净夏普近似为：\n\n$$\\text{SR}_{\\text{net}} \\approx \\text{IC} \\cdot \\sqrt{\\text{BR}} - \\frac{2 \\cdot \\text{TO}_{\\text{ann}} \\cdot c_{\\text{eff}}}{\\sigma_{\\text{ann}}}$$\n\n深度网络若用逐日 MSE 或无换手惩罚的 Rank Loss 训练，容易输出高频剧烈抖动的预测值——表面 Rank IC 提升 $0.005$，却把换手率 $\\text{TO}_{\\text{ann}}$ 拉高 $2\\text{--}3$ 倍，扣费后净夏普反而大幅落后于输出更平滑、稀疏的浅层树模型或岭回归。\n\n## 六大结构性原因\n\n1. **信噪比极低，高容量模型优先记住噪声**：金融预测噪声占比超 $98\\%$，全局自注意力极易记住样本期内偶然的极端行情或标签毛刺，形成样本内惊艳、样本外坍塌。\n2. **因子预测本质是表格任务（Tabular ML）**：在 Alpha158/Alpha360 等横截面因子排序任务中，树模型通过轴对齐切分天然处理异质特征尺度、非单调阈值、缺失值与重尾异常值，无需繁琐归一化。\n3. **非平稳性与体制切换**：自然语言语法千年稳态，金融市场的风格拥挤度与流动性结构每隔 2–4 个季度就发生漂移；Transformer 在长窗口（如 256–512 步）上学到的复杂长程注意力权重极易过期。\n4. **有效样本量严重不足**：表面百万行面板数据在横截面共线性与时间自相关下，实际独立自由度往往不足千级，喂不饱高参数深层注意力架构。\n5. **训练目标与实盘复利脱节**：纯预测精度（MSE/IC）忽视换手摩擦、流动性冲击与组合风控约束。\n6. **金融局部结构归纳偏置**：绝大多数有效量价结构集中在局部短中期（近 3–20 根 K 线）与稀疏交互，局部卷积（TCN）、轻量循环网络（GRU）与浅层 GBDT 更贴合问题先验。\n\n## 量化模型选型对照表\n\n| 模型家族 | 核心归纳偏置 | 最低有效样本需求 | 抗体制漂移与可解释性 | 典型实盘最佳适用场景 |\n|---|---|---|---|---|\n| **Ridge / ElasticNet** | 全局线性 + 强收缩 | 低（数百独立截面） | **极高**；系数稳定、极难过拟合 | 低频宏观/多资产配置、弱信号因子合成基线 |\n| **LightGBM / CatBoost** | 轴对齐非线性切分 | 中（数千有效样本） | **高**（控深 `max_depth=3..5`） | 日/小时频横截面多因子排序（如股票/加密面板） |\n| **轻量 GRU / TCN** | 局部递推/卷积时序 | 中高 | 中；需配合滚动重训与 Dropout | 原始量价 K 线端到端短期趋势与波动特征提取 |\n| **Transformer / PatchTST** | 全局成对自注意力 | **极高**（百万级高频/多模态） | 低（需强正则与低秩/通道独立约束） | **高频 L2/L3 盘口序列、跨资产多源新闻/财报多模态融合** |\n\n## 实战模型迭代纪律\n\n- **基线顺序不可跳过**：先跑通零 ML 规则或 Ridge 线性基线 → 浅层强正则 GBDT（LightGBM/CatBoost）→ 轻量 GRU/TCN；每升一档复杂度，必须在严格 Purged/Embargoed CV 与**扣费净夏普**上显著超越前档；\n- **把 $80\\%$ 算力花在特征、标签与执行真实度上**：改进样本权重、标签周期、行业/波动中性化与 Maker-First 成本控制，回报远高于替换骨干"
+    },
+    {
+      "id": "sys-zero-to-one-trading-system-blueprint",
+      "title": "零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁",
+      "domain": "06-research-systems",
+      "subdomain": "architecture",
+      "kind": "architecture",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot",
+        "equities",
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "blueprint",
+        "build-vs-buy",
+        "glue-layer",
+        "oms",
+        "tech-stack",
+        "architecture",
+        "roadmap",
+        "reuse"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "从零搭交易系统而不重造轮子，关键是把范围严格三分：交易所适配器、指标内核、统计检验、队列仿真一律复用；PIT 数据、逐笔历史、低抖动 VPS 值得买；只有目标仓位到订单意图的翻译、幂等查单、对账循环、保护单绑定、硬风控网关与审计台账必须自己写。",
+      "path": "kb/06-research-systems/zero-to-one-trading-system-blueprint.md",
+      "lines": 127,
+      "headings": [
+        "1. Reuse / Buy / Own 三分红线表",
+        "2. 四赛道最小不重造轮子装配表",
+        "3. 资金规模 × 频率默认栈与升级决策树",
+        "4. 四阶段渐进交付路线与准出硬门禁",
+        "5. 失效方式与架构反模式",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁\n\n> **核心判断**：从零搭一套交易系统，失败的典型方式不是\"写得不够多\"，而是把工程精力花在了错的地方——自己写交易所连接器、自己写 GARCH、自己写期权定价，却在最该自己写的确定性胶水层上偷懒。正确的范围划分只有三桶：**Reuse（绝不从零重写）**、**Buy（值得花钱省去隐性陷阱）**、**Own（必须自己掌控的确定性胶水层）**。胶水层之所以必须自写，不是因为它难，而是因为它承载的是\"你的仓位与交易所真相是否一致\"这一无法外包的责任。\n\n| 分桶 | 一句话边界 | 典型误判 |\n|---|---|---|\n| Reuse | 协议、算子、检验、仿真：正确性可由社区验证 | 以为自己写的 Binance WebSocket 重连比经过数千次生产事故的连接器更稳 |\n| Buy | 数据质量与基础设施：隐性陷阱远贵于订阅费 | 用免费拼接数据做多年回测，退市与修订前视把 Alpha 伪造出来 |\n| Own | 订单意图、幂等查单、对账循环、保护单、硬风控、审计台账 | 把对账写成日终报表，或把 OMS 塞进策略 `on_bar` 回调 |\n\n---\n\n## 1. Reuse / Buy / Own 三分红线表\n\n| 分桶 | 模块 | 为什么 | 边界与反模式 |\n|---|---|---|---|\n| **Reuse** | 交易所协议适配器与 SDK：`ccxt`、官方 SDK、NautilusTrader 适配器、vnpy CTP 网关 | 鉴权、限流、精度规整、断线重连是数千次生产事故磨出来的 | 高频毫秒级场景才需要直连原生二进制协议；其余一律复用，见[开源生态全景](open-source-quant-projects-landscape.md) |\n| **Reuse** | 指标 C / SIMD 内核：TA-Lib、KunQuant 类算子库 | 指标正确性可独立验证，自写只会在浮点抵消与窗口对齐上犯错 | 默认指标信号几乎无超额收益，复用的是算子不是策略 |\n| **Reuse** | 统计与计量检验：`arch`（GARCH / 块自助法）、`alphalens-reloaded`、六层反过拟合审计 | 显著性检验与多重检验惩罚必须用经同行评审的实现 | 工具自身不防多重检验，仍需记录全量试验池 $N_{\\text{total}}$ |\n| **Reuse** | 组合优化求解器：`Riskfolio-Lib`、`skfolio`、`PyPortfolioOpt` | 协方差求逆与约束求解是数值分析问题 | 弱信号上不要做病态协方差优化，先用规则化权重 |\n| **Reuse** | L2 / L3 队列位置仿真器：`hftbacktest` | 概率队列位置与双边延迟模型无法手写复现 | 只做中低频 K 线策略时不需要，但做市必须用，见[HftBacktest 架构卡](hftbacktest-architecture.md) |\n| **Buy** | PIT 基本面与退市数据：Polygon / Massive / Databento 一类含退市标的的源 | 幸存者偏差与历史修订前视是免费数据的默认缺陷 | 买数据不等于免审计，仍要过[数据质量 SOP](../08-agent-workflows/data-quality-audit-sop.md) |\n| **Buy** | L2 / L3 历史逐笔：Tardis / Databento | 自建长期录盘的时间成本远高于订阅费 | 只在策略频率真的需要逐笔时才买 |\n| **Buy** | 可靠低抖动 VPS（靠近交易所机房） | 尾延迟与断网是实盘事故的常见根因 | 单机 VPS + Docker Compose 够用，不要过早上 Kubernetes / Kafka |\n| **Own** | 目标仓位 → 订单意图翻译器 | 目标仓位到\"发几张单、什么价、什么量\"的翻译决定了回测与实盘的语义一致性 | 严禁让策略回调直接拼交易所 API 参数 |\n| **Own** | 幂等 `client_order_id` + 未知回执查单循环 | 超时 / 5xx / 429 与确认 NOT_FOUND 必须分类计数，只能用原 ID 查单 | 换 ID 重发等于双倍成交，见[中高频工程基础卡](low-latency-cpp-rust-quant-basics.md) |\n| **Own** | 交易所真相对账循环 | 启动门禁 + 周期检查 + 在途订单 ID 的持久化映射 | 框架各有默认值，但\"重启后丢什么\"由你的持久化决定，见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md) |\n| **Own** | 保护单绑定 | 有仓位 ⇔ 存在有效保护单，是每次对账都要重算的不变量 | 不要默认开仓时挂的止损单一直存在 |\n| **Own** | 与策略无关的硬风控网关与 kill switch | 单笔名义上限、日内亏损熔断、停新单 + 撤全市场挂单 | 护栏必须写在订单网关层，不能靠提示词或调用方自觉，见[安全护栏卡](../08-agent-workflows/agent-trading-safety-guardrails.md) |\n| **Own** | 只追加审计日志与实验台账（$N_{\\text{total}}$） | 每笔订单意图、交易所原始回执、每个参数试验都要可回溯 | 没有 $N_{\\text{total}}$ 就没有 DSR / PBO 审计 |\n\nOwn 这一桶的共同特征是：它们都是**确定性的、与策略无关的、出错后直接等于资金损失**的逻辑。它们的规模不大，但必须是你能逐行读懂、能单测、能在故障时解释每一条状态迁移的代码。\n\n"
     },
     {
       "id": "case-amaranth-2006",

@@ -53,6 +53,7 @@ simData (期货历史价格/展期拼接/FX汇率/合约参数)
 1. **期货连续合约的“Back-Adjusted + Raw Price”双轨制**：计算收益率与均线信号使用消除跳空的后复权拼接序列（`backadjusted`），而计算当前合约名义价值与波动率比例时严格使用真实未复权价格（`underlying`），彻底避免负价格或百分比波动率失真。
 2. **显式配置驱动（YAML Config + 缺省继承）**：所有品种参数、交易规则、权重与封顶值全部通过声明式 YAML 管理，研究阶段与生产阶段共享同一套 `System` 定义。
 3. **内置反过拟合约束（Handcrafted Weights / Shrinkage）**：支持手动分组配权（Handcrafting）与基于样本外扩展窗口（Expanding Window）的权重/标定估计，严禁在全样本上直接跑无约束优化。
+4. **三层订单栈与外部仓位断层锁定（Stage 7 实盘核心）**：`instrument_orders → contract_orders → broker_orders` 三层栈本身只是薄容器，真实流转由 `stack_handler/` 驱动；定时循环首项即 `check_external_position_break`——内部断层（策略 vs 合约）仅 CRITICAL 告警，**外部断层（券商 vs 本地 DB）直接调用 `add_lock_for_instrument` 锁定品种**（静默停止生成新合约单直至断层解除或由 `balance_trade` 补录，另留绕过全部检查的 `panic_order`），详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。
 
 ---
 
@@ -82,3 +83,4 @@ simData (期货历史价格/展期拼接/FX汇率/合约参数)
 - [管理期货 CTA 基金层架构：多资产 × 多速度 × 波动率目标 × Carry 互补](../02-strategies/multi-asset/managed-futures-cta-architecture.md)
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期与统计口径陷阱](china-futures-cta-engineering-vnpy.md)
 - [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](timeseries-storage-parquet-duckdb-clickhouse.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)

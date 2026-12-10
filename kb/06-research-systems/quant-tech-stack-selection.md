@@ -53,3 +53,4 @@ summary: "用成熟开源组件搭建量化研究栈，不为基础设施重造�
 - [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)
 - [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

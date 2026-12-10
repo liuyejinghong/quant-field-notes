@@ -114,13 +114,15 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - **预测市场"跨平台套利 bot"（如 `ImMike/polymarket-arbitrage`，321★）**：费用模型用固定百分比（`polymarket_taker_fee=0.015`、`kalshi_taker_fee=0.01`）加每单固定 gas，与 Kalshi 在 50¢ 附近达峰的费用曲线、CLOB 签名者不付 gas 的现实都不符；`MarketMatcher` 以 0.6 相似度接受"同人物不同预测类型"的配对，会让对冲双腿同输。默认 `default_order_size: 5`（"\$50 budget"）、`mm_enabled: false`，只能当反面教材读，见 [Polymarket 套利实战卡](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)。
 - **镜像分发的 A 股"内置完整复权因子"行情库（`hello245m/free-stockdb`，3.3k★，MIT）**：开源部分只是 LevelDB KV 服务的 C++ HTTP 壳——`cpp/src/server.cpp` 单线程 `recv` 8KB 缓冲、无鉴权、响应固定带 `Access-Control-Allow-Origin: *`、`cmd=set` 可直接写库；Python 查询引擎是闭源 `stockdb.pyd`，镜像地址 `sync_url.txt` 只有注释示例，上游行情商、退市 / 幸存者处理与复权因子生成均不在仓库，README 的"清洗 / 退市 / 复权"无对应代码可审。`pybao/stock_sdk.py::_apply_fq_in_memory` 以最新因子为基准做前复权且不调成交量，每次除权后整段历史被改写。只能当"不可审计的 A 股快照"看待，陷阱拆解见[时点数据与复权卡](../03-backtesting-validation/point-in-time-and-corporate-actions.md)。
 
-### 按场景的最小可用开源组合栈
-
 ### 最高星 Alpha101 复现的算子语义陷阱
 - **`yli188/WorldQuant_alpha101_code`（887★，2019-03 停更）与 `STHSF/alpha101`（190★，MIT）**：前者按单只股票 Series 构造 `Alphas`，`rank` 退化为时序百分位秩（注释掉的 `axis=1` 才是面板版）、`scale` 用全样本绝对值和归一（前视泄露）、`decay_linear` 先 `ffill` 再 `bfill` 以未来值填早期 NaN、`ts_rank` 返回 `[1, window]` 而非 `[0, 1]`、`indneutralize` 无定义，且 `alpha001` 就地别名修改 `self.close`，使 #2–#101 全部读到被篡改的收盘价；后者 `rank(axis=1)` 正确，但 `scale` 的 `sum()` 默认 `axis=0` 沿时间轴泄露、同样 `bfill`。逐算子审计表与 pandas 参考实现见 [WorldQuant 101 卡](../09-indicators-factors/worldquant-101-alphas.md)。
+
+### 按场景的最小可用开源组合栈
 1. **个人中低频多策略研究栈（推荐起步）**：`DuckDB + Parquet`（存储）→ `arch / alphalens-reloaded / vectorbt`（初筛）→ `Riskfolio-Lib / skfolio`（组合权重）→ `NautilusTrader` 或自研极简事件内核（高保真验真与实盘）。
 2. **多标的股票/加密截面 ML 栈**：`Qlib`（因子与滚动模型实验）→ `skfolio`（风险约束优化）→ `LEAN` / `vn.py` / `NautilusTrader`（实盘路由）。
 3. **高频盘口微结构与做市栈**：`Tardis / Databento`（逐笔数据）→ `hftbacktest`（队列与双延迟仿真）→ `ClickHouse / QuestDB`（Markout 归因）→ `Rust`（`hftbacktest` live / `barter-rs` / 原生 SBE+WS 执行）。
+
+> 完整的 Reuse / Buy / Own 三分红线、四赛道装配表与四阶段渐进交付门禁见[零到一交易系统装配蓝图](zero-to-one-trading-system-blueprint.md)。
 
 ---
 
@@ -138,3 +140,5 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期与统计口径陷阱](china-futures-cta-engineering-vnpy.md)
 - [Polymarket 套利实战：NegRisk、py-clob-client 与跨平台 / UMA 风险](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)
 - [预测市场 CLOB 做市：三资产库存与 sqrt 恒定函数阶梯](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)

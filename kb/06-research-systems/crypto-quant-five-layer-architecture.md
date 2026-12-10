@@ -45,3 +45,5 @@ summary: "从数据准备、研究验证、研究自动化、组合与风险、�
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)
 - [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)

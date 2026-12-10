@@ -46,6 +46,7 @@ NautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱�
 1. **回测实盘同构（Backtest-Live Parity）**：同一份 `Strategy` 代码不经修改即可在 `BacktestNode`（使用 `TestClock` 与 `SimulatedExchange`）和 `TradingNode`（使用 `LiveClock` 与真实交易所适配器）运行。
 2. **纳秒级精确时钟与顺序一致性**：所有行情、成交、定时器事件均携带纳秒时间戳 `ts_event` 与 `ts_init`，`BacktestEngine` 按全局事件时间严格归并排序，天然杜绝未来函数。
 3. **内置订单状态机与前置风控（RiskEngine）**：所有下单、撤单、改单请求必须穿过 `RiskEngine`（校验最大单笔名义金额、持仓上限、下单速率限流），并由 `ExecutionEngine` 维护不可绕过的本地订单状态机。
+4. **实盘对账与在途订单检查（Rust 核心已取代旧 Python `live/execution_engine.py`）**：`LiveExecutionEngineConfig` 默认启用 `reconciliation=true`、`reconciliation_startup_delay_secs=10.0`、`inflight_check_threshold_ms=5000` × `inflight_check_retries=5`、`position_check_retries=3`、`generate_missing_orders=true`；open 与 position 周期检查互斥串行、对账合成事件统一标记 `reconciliation=true`，但 `live.md` 明示未确认发单的 submission recovery **不跨进程重启**，详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。
 
 ---
 
@@ -75,3 +76,5 @@ NautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱�
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](low-latency-cpp-rust-quant-basics.md)
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)
+- [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
