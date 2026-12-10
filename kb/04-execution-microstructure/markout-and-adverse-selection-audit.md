@@ -34,6 +34,8 @@ $$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}
 
 其中 $\text{AS}(\Delta t) = s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text{mid}}(t_0 + \Delta t)}{P_{\text{mid}}(t_0)}$ 度量成交后价格朝不利方向继续穿行的幅度。
 
+> **与已实现价差的代数等价**：站在被动流动性提供方视角（$s = -D_t$，$D_t$ 为主动方方向），金额口径的做市方 Markout 严格等于半个已实现价差：$\frac{1}{2}\text{RS}(\Delta) = (-D_t)(M_{t+\Delta} - P_{\text{fill}}) = \text{Markout}_{\text{maker}}(\Delta)$（$M$ 即上式的 $P_{\text{mid}}$）；因此 Rule 605 披露的 Realized Spread 与自建 Markout 审计可互相校验，推导见 [TCA 卡](slippage-decomposition-tca.md)。
+
 ---
 
 ## 2. 四种典型 Markout 曲线形态与诊断含义
@@ -85,3 +87,4 @@ $$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [跨市场领先-滞后（Lead-Lag）套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [滑点分解与交易成本分析（TCA）](slippage-decomposition-tca.md)
+- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)

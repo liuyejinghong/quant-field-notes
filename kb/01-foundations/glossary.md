@@ -51,6 +51,7 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **Diversification（分散化）**：组合不完全相关的押注以降低风险。
 - **Drawdown（回撤）**：从前一高点下跌的幅度。
 - **Edge（优势）**：扣除成本后可重复的正期望值。
+- **Effective Spread（有效价差）**：成交价与成交瞬间中间价之差的两倍（带主动买卖方向符号）；为负说明价格改善越过了中价。见[美股订单路由与 PFOF](../04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md)与[TCA 拆解](../04-execution-microstructure/slippage-decomposition-tca.md)。
 - **Expectancy（期望收益）**：每笔交易的平均盈利 = 胜率 × 平均盈利 − 败率 × 平均亏损。
 - **Expected shortfall（期望损失，CVaR）**：最差 x% 情形下的平均损失。
 - **Expected value（期望值）**：长期平均结果。
@@ -99,10 +100,12 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **Paper trading（模拟交易）**：在实时数据上用模拟资金交易。
 - **PCA（主成分分析）**：找出解释大部分同向变动的少数因子。
 - **Perpetual swap（永续合约）**：没有到期日的期货合约，通过资金费率维持在现货附近。
+- **PFOF（订单流付费，Payment for Order Flow）**：券商把客户订单路由给批发商并收取费用的安排；零佣金不等于零成本，关键看价格改善档位。见[美股订单路由与 PFOF](../04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md)。
 - **Point-in-time data（时点数据）**：每个历史日期当时实际已知的数据。
 - **Position sizing（仓位管理）**：决定交易多少。见[仓位](../05-risk-portfolio/kelly-criterion.md)。
 - **p-value（p 值）**：如果没有真实效应，出现至少如此极端结果的概率。
 - **R-multiple（R 倍数）**：交易盈亏除以承担的风险金额（1R = 初始风险）。
+- **Realized Spread（已实现价差）**：有效价差扣除成交后价格冲击后的剩余部分，即流动性提供方的净毛利；金额上等于做市方 Markout 的两倍。见[TCA 拆解](../04-execution-microstructure/slippage-decomposition-tca.md)。
 - **Rebalance（再平衡）**：把权重重新调回目标。
 - **Rebalancing premium（再平衡溢价 / 波动率收割）**：常数权重组合的几何增长比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)；是波动率拖累恒等式的对偶面，对照基准不是最佳资产。见[波动率拖累与再平衡溢价](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)。
 - **Regime（市场状态）**：行为稳定的市场环境（例如低利率、高通胀）。
@@ -134,4 +137,5 @@ summary: "用平实的语言下定义。词条保留英文原名，方便你在�
 - **Volatility targeting（波动率目标）**：调整敞口以保持风险恒定。见[波动率目标](../02-strategies/multi-asset/volatility-targeting.md)。
 - **VWAP（成交量加权平均价）**：既是基准，也是一种执行算法。
 - **Walk-forward（滚动前推）**：反复用过去的数据优化，并在下一个未见过的时段测试。
+- **Wholesaler / Internalization（批发商 / 内部化）**：场外做市商用自有账户接下券商路由的零售单，并在 NBBO 内侧以次美分成交。见[美股订单路由与 PFOF](../04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md)。
 - **Z-score（Z 分数）**：一个值偏离均值多少个标准差。

@@ -5,11 +5,13 @@ domain: 04-execution-microstructure
 subdomain: tca
 kind: checklist
 markets: [equities, futures, crypto-perp, crypto-spot]
-tags: [tca, slippage, implementation-shortfall, adverse-selection, execution, fees]
+tags: [tca, slippage, implementation-shortfall, adverse-selection, execution, fees, effective-spread, realized-spread, rule-605, price-improvement]
 evidence: empirical
 sources:
   - "André F. Perold (1988), The Implementation Shortfall, Journal of Portfolio Management"
   - "Empirical execution TCA decomposition practices"
+  - "Roger D. Huang & Hans R. Stoll (1997), The Components of the Bid-Ask Spread: A General Approach, Review of Financial Studies"
+  - "SEC Rule 605 (2024 Amendments, Regulation NMS)"
 updated: 2026-12-10
 summary: "把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。"
 ---
@@ -34,7 +36,30 @@ $$\text{Markout}(\Delta t) = \text{Side} \cdot \frac{P_{\text{mid}}(t_{\text{fil
 
 ---
 
-## 2. 实盘 TCA 例行检查清单
+## 2. 价差三段恒等式、E/Q 比率与 Rule 605 口径
+
+价差不是一个数字，而是由三个价格锚点（成交瞬间中间价 $M_t$、成交价 $P_{\text{fill}}$、成交后 $\Delta$ 时刻中间价 $M_{t+\Delta}$）串成的一条链：报价价差（QS）→ 有效价差（ES）→ 已实现价差（RS）。记主动方方向 $D_t \in \{+1, -1\}$（主动买 $+1$、主动卖 $-1$），**有符号** 有效价差满足 Huang & Stoll (1997) 与 SEC Rule 605 共用的精确加法恒等式：
+
+$$
+\text{ES}_t = 2 D_t (P_{\text{fill}} - M_t) = \underbrace{2 D_t (P_{\text{fill}} - M_{t+\Delta})}_{\text{Realized Spread（流动性提供方净毛利）}} + \underbrace{2 D_t (M_{t+\Delta} - M_t)}_{\text{Price Impact（逆向选择 / 信息冲击）}}
+$$
+
+- **绝对值口径的坑**：科普图常用 $2\lvert P_{\text{fill}} - M_t \rvert$ 计算有效价差，但当限价单或价格改善成交落在中间价优势侧（如买单成交价低于 $M_t$）时，真实成本为负（净收益），绝对值却把它错记成正滑点——批发商内部化的价格改善与暗池中价成交会被全部“反向计费”。
+- **与 Markout 的精确等价**：从被动流动性提供方视角（$s = -D_t$），半个已实现价差严格等于做市方 Markout（金额口径）：$\frac{1}{2}\text{RS}(\Delta) = (-D_t)(M_{t+\Delta} - P_{\text{fill}}) = \text{Markout}_{\text{maker}}(\Delta)$；除以 $P_{\text{fill}}$ 即得 [Markout 审计卡](markout-and-adverse-selection-audit.md)中的 bps 口径。
+- **E/Q 比率判读**（$\text{E/Q} = \text{ES} / \text{QS}$，Rule 605 的标准化指标）：
+
+| E/Q 比率 | 物理含义 | 执行诊断 |
+| :--- | :--- | :--- |
+| $< 0$ | 有效价差为负：成交价优于成交瞬间中间价，价格改善越过中价 | 零售单被批发商深度内部化；对吃单方是净收益而非成本 |
+| $0 \sim 1$ | 成交落在中价与最优报价之间，成本低于报价价差 | 有价格改善但未越过中价；越接近 0 越靠近中价成交 |
+| $= 1$ | 有效价差等于报价价差 | 在最优报价上直接成交，无价格改善；公开交易所市价单的常态 |
+| $> 1$ | 有效价差大于报价价差，成交劣于基准报价 | 报价陈旧、延迟滑点、隐含费用或报价外成交，须追查路由与费用 |
+
+- **SEC Rule 605（2024 修订）口径**：场所月报将 Realized Spread 的观测窗从旧版单一 5 分钟扩展为 `50ms / 1s / 15s / 1m / 5m` 五档，并正式引入 E/Q 比率作为行业标准——短窗（`50ms / 1s`）度量流动性提供方的即时毛利，长窗（`1m / 5m`）分离信息冲击，两者之差即价格冲击的衰减曲线。
+
+---
+
+## 3. 实盘 TCA 例行检查清单
 
 - [ ] **基准价记录（Decision Price Capture）**：策略发出意图时必须把当前盘口 BBO/Mid-Price 写入订单日志，严禁事后用成交价反推。
 - [ ] **按订单类型分桶统计**：严禁把**常规开平仓**、**止盈**与**保护性止损（`STOP_MARKET`）** 混在一起算平均滑点；必须分桶输出各自的平均 IS（bps）与 P95 尾部滑点。
@@ -43,7 +68,7 @@ $$\text{Markout}(\Delta t) = \text{Side} \cdot \frac{P_{\text{mid}}(t_{\text{fil
 
 ---
 
-## 3. 诊断结果对应的调优动作
+## 4. 诊断结果对应的调优动作
 
 | TCA 异常表现 | 根因定位 | 对应优化动作 |
 | :--- | :--- | :--- |
@@ -54,7 +79,7 @@ $$\text{Markout}(\Delta t) = \text{Side} \cdot \frac{P_{\text{mid}}(t_{\text{fil
 
 ---
 
-## 4. 失效方式与常见陷阱
+## 5. 失效方式与常见陷阱
 
 - **用当日 VWAP 作唯一基准却忽视信号衰减**：对于短周期动量策略，信号发出后价格本来就会朝目标方向移动；若等半天再按低价成交，看似跑赢 VWAP，实则只抓住了最弱的反转失败单。
 - **只看平均滑点不看 P95/P99 极端滑点**：策略 99% 的交易滑点只有 1 bp，但 1% 的极端止损滑点高达 150 bps，足以抹平全年微利。
@@ -66,6 +91,8 @@ $$\text{Markout}(\Delta t) = \text{Side} \cdot \frac{P_{\text{mid}}(t_{\text{fil
 ## 关联卡片
 
 - [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [Markout 曲线与逆向选择实证审计](markout-and-adverse-selection-audit.md)
+- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [交易亏钱法医级诊断手册](../03-backtesting-validation/trade-loss-forensics.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)

@@ -189,6 +189,8 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["occ", "exercise-by-exception", "pin-risk", "early-assignment", "ex-dividend", "soq", "am-settlement", "box-spread", "期权行权", "提前指派", "钉扎风险", "箱式价差"],
     ["covered-call", "cash-secured-put", "wheel-strategy", "collar", "pmcc", "0dte", "bxm", "备兑看涨", "现金担保看跌", "车轮策略", "领口保护"],
     ["eip-2612", "permit-phishing", "erc20-approval", "stablecoin-depeg", "sequencer-downtime", "escape-hatch", "honeypot", "授权钓鱼", "稳定币脱锚", "排序器停机", "跨链桥", "蜜罐代币"],
+    ["effective-spread", "realized-spread", "quoted-spread", "eq-ratio", "rule-605", "price-improvement", "有效价差", "已实现价差", "报价价差", "价格改善"],
+    ["pfof", "wholesaler", "internalization", "make-take", "rule-606", "rule-612", "sub-penny", "bjzz", "订单流付费", "批发商", "内部化", "次美分"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)
@@ -807,7 +809,7 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
 
     # 2. Validate relative markdown links across all .md files
     for md_path in sorted(root.rglob("*.md")):
-        if ".git" in md_path.parts:
+        if ".git" in md_path.parts or ".local-private" in md_path.parts:
             continue
         rel = md_path.relative_to(root).as_posix()
         text = md_path.read_text(encoding="utf-8")
@@ -837,7 +839,12 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
     compiled_priv = [re.compile(p) for p in PRIVACY_PATTERNS]
     skip_files = {"scripts/kb.py", "tests/test_kb.py", "index.json"}
     for fpath in sorted(root.rglob("*")):
-        if not fpath.is_file() or ".git" in fpath.parts or "__pycache__" in fpath.parts:
+        if (
+            not fpath.is_file()
+            or ".git" in fpath.parts
+            or "__pycache__" in fpath.parts
+            or ".local-private" in fpath.parts
+        ):
             continue
         rel = fpath.relative_to(root).as_posix()
         if rel in skip_files:

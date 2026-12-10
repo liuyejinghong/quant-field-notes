@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 224,
+  "card_count": 225,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -20,7 +20,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 22
+      "count": 23
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -227,7 +227,7 @@
       "updated": "2026-12-10",
       "summary": "用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。",
       "path": "kb/01-foundations/glossary.md",
-      "lines": 137,
+      "lines": 141,
       "headings": [
         "A–C",
         "D–G",
@@ -237,7 +237,7 @@
         "S–T",
         "U–Z"
       ],
-      "body_excerpt": "# 术语表\n\n用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。\n\n**跳转**：[A–C](#ac) · [D–G](#dg) · [H–L](#hl) · [M–O](#mo) · [P–R](#pr) · [S–T](#st) · [U–Z](#uz)\n\n## A–C\n\n- **Adverse selection（逆向选择）**：与比你知道得更多的人交易；做市的主要成本。\n- **Alpha（阿尔法）**：无法用市场或已知因子暴露解释的收益，即「技能」部分。\n- **AMM（自动做市商）**：根据公式（例如 x·y = k）报价的智能合约。见 [DeFi 与 AMM](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)。\n- **Annualise（年化）**：换算成年度数字：收益 × 252（天），波动率 × √252。加密用 365。\n- **Anti-Martingale / Pyramiding（反马丁 / 金字塔加仓）**：只在浮盈时加仓、亏损即停，单笔风险恒定；正偏、低胜率，是凯利“按余额比例下注”的离散化。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。\n- **Arbitrage（套利）**：（理想情况下）无风险地从价差中获利。真正的套利很少见，而且转瞬即逝。\n- **ATR（平均真实波幅）**：包含跳空的典型日波幅；用于止损和仓位计算。\n- **Backtest（回测）**：在历史数据上模拟一个策略。见回测。\n- **Backwardation（现货升水 / 逆价差）**：期货比现货便宜 / 远月合约比近月便宜。见[商品展期收益](../02-strategies/commodities/commodity-term-structure.md)。\n- **Basis（基差）**：期货/永续合约与现货之间的价差。\n- **Basis point（基点，bp）**：0.01%。10 个基点 = 0.1%。\n- **Bayes' theorem（贝叶斯定理）**：如何根据证据更新信念。\n- **Beta（贝塔）**：资产随市场变动的程度。\n- **Bid / ask（买价 / 卖价）**：买方愿付的最高价 / 卖方愿接受的最低价。\n- **Black–Scholes**：经典的期权定价模型。\n- **Calmar ratio（卡玛比率）**：年化收益 ÷ 最大回撤幅度。\n- **Carry（持有收益）**：价格不变时你能赚到的收益（利差、展期收益、资金费率）。见[外汇套息](../02-strategies/currencies/fx-carry.md)。\n- **Cointegration（协整）**：两个价格可以各自漂移，但长期绑在一起；[配对交易](../02-strategies/equities/pairs-trading.md)的基础。\n- **Contango（期货升水 / 正价差）**：期货高于现货 / 远月高于近月；对展期的多头不利。\n- **Correlation（相关性）**：−1 到 +1 的同向变动度量。\n- **Cross-sectional（横截面）**：在同一时刻比较许多资产（排序并挑选）。与时间序列相对。\n- **CTA**：商品交易顾问，通常是趋势跟踪的期货基金。\n\n## D–G\n\n- **Data snooping（数据窥探）**：在同一份数据上测试太多想法而「找到」规律。见[陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)。\n- **DCA（Dollar-Cost Averaging，定投 / 分批建仓）**：按日历等额买入（时间维）或按亏损幅度加仓（价格维“摊平”）；前者只降方差不造 Alpha，后者本质是次几何马丁格尔。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。\n- **Delta**：标的每变动 1 美元时期权价格的变化。\n- **Diversification（分散化）**：组合不完全相关的押注以降低风险。\n- **Drawdown（回撤）**：从前一高点下跌的幅度。\n- **Edge（优势）**：扣除成本后可重复的正期望值。\n- **Expectancy（期望收益）**：每笔交易的平均盈利 = 胜率 × 平均盈利 − 败率 × 平均亏损。\n- **Expected shortfall（期望损失，CVaR）**：最差 x% 情形下的平均损失。\n- **Expected value（期望值）**：长期平均结果。\n- **EWMA（指数加权移动平均）**：近期数据权重更大。\n- **Factor（因子）**：驱动许多资产收益的共同因素（市场、价值、动量、规模……）。\n- **Fat tails（肥尾）**：极端波动比正态分布预测的更常发生。\n- **Funding rate（资金费率）**：永续合约多空之间的定期支付。见[资金费率基差](../02-strategies/crypto/funding-rate-basis.md)。\n- **Gambler's ruin（赌徒破产）**：有限资金下连续下注最终亏光的概率；加倍下注不改变期望，只把破产概率压到“很小但非零”。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。\n- **Gamma**：delta 变化的速度。\n- **GARCH**：波动率取决于近期冲击和过去波动率的模型。\n- **Gri"
+      "body_excerpt": "# 术语表\n\n用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。\n\n**跳转**：[A–C](#ac) · [D–G](#dg) · [H–L](#hl) · [M–O](#mo) · [P–R](#pr) · [S–T](#st) · [U–Z](#uz)\n\n## A–C\n\n- **Adverse selection（逆向选择）**：与比你知道得更多的人交易；做市的主要成本。\n- **Alpha（阿尔法）**：无法用市场或已知因子暴露解释的收益，即「技能」部分。\n- **AMM（自动做市商）**：根据公式（例如 x·y = k）报价的智能合约。见 [DeFi 与 AMM](../04-execution-microstructure/uniswap-v3-lvr-and-jit.md)。\n- **Annualise（年化）**：换算成年度数字：收益 × 252（天），波动率 × √252。加密用 365。\n- **Anti-Martingale / Pyramiding（反马丁 / 金字塔加仓）**：只在浮盈时加仓、亏损即停，单笔风险恒定；正偏、低胜率，是凯利“按余额比例下注”的离散化。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。\n- **Arbitrage（套利）**：（理想情况下）无风险地从价差中获利。真正的套利很少见，而且转瞬即逝。\n- **ATR（平均真实波幅）**：包含跳空的典型日波幅；用于止损和仓位计算。\n- **Backtest（回测）**：在历史数据上模拟一个策略。见回测。\n- **Backwardation（现货升水 / 逆价差）**：期货比现货便宜 / 远月合约比近月便宜。见[商品展期收益](../02-strategies/commodities/commodity-term-structure.md)。\n- **Basis（基差）**：期货/永续合约与现货之间的价差。\n- **Basis point（基点，bp）**：0.01%。10 个基点 = 0.1%。\n- **Bayes' theorem（贝叶斯定理）**：如何根据证据更新信念。\n- **Beta（贝塔）**：资产随市场变动的程度。\n- **Bid / ask（买价 / 卖价）**：买方愿付的最高价 / 卖方愿接受的最低价。\n- **Black–Scholes**：经典的期权定价模型。\n- **Calmar ratio（卡玛比率）**：年化收益 ÷ 最大回撤幅度。\n- **Carry（持有收益）**：价格不变时你能赚到的收益（利差、展期收益、资金费率）。见[外汇套息](../02-strategies/currencies/fx-carry.md)。\n- **Cointegration（协整）**：两个价格可以各自漂移，但长期绑在一起；[配对交易](../02-strategies/equities/pairs-trading.md)的基础。\n- **Contango（期货升水 / 正价差）**：期货高于现货 / 远月高于近月；对展期的多头不利。\n- **Correlation（相关性）**：−1 到 +1 的同向变动度量。\n- **Cross-sectional（横截面）**：在同一时刻比较许多资产（排序并挑选）。与时间序列相对。\n- **CTA**：商品交易顾问，通常是趋势跟踪的期货基金。\n\n## D–G\n\n- **Data snooping（数据窥探）**：在同一份数据上测试太多想法而「找到」规律。见[陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)。\n- **DCA（Dollar-Cost Averaging，定投 / 分批建仓）**：按日历等额买入（时间维）或按亏损幅度加仓（价格维“摊平”）；前者只降方差不造 Alpha，后者本质是次几何马丁格尔。见[马丁格尔 / DCA / 反马丁](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。\n- **Delta**：标的每变动 1 美元时期权价格的变化。\n- **Diversification（分散化）**：组合不完全相关的押注以降低风险。\n- **Drawdown（回撤）**：从前一高点下跌的幅度。\n- **Edge（优势）**：扣除成本后可重复的正期望值。\n- **Effective Spread（有效价差）**：成交价与成交瞬间中间价之差的两倍（带主动买卖方向符号）；为负说明价格改善越过了中价。见[美股订单路由与 PFOF](../04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md)与[TCA 拆解](../04-execution-microstructure/slippage-decomposition-tca.md)。\n- **Expectancy（期望收益）**：每笔交易的平均盈利 = 胜率 × 平均盈利 − 败率 × 平均亏损。\n- **Expected shortfall（期望损失，CVaR）**：最差 x% 情形下的平均损失。\n- **Expected value（期望值）**：长期平均结果。\n- **EWMA（指数加权移动平均）**：近期数据权重更大。\n- **Factor（因子）**：驱动许多资产收益的共同因素（市场、价值、动量、规模……）。\n- **Fat tails（肥尾）**：极端波动比正态分布预测的更常发生。\n- **Funding rate（资金费率）**：永续合约多空之间的定期支付。见[资金费率基差](../02-strategies/crypto/"
     },
     {
       "id": "found-hurst-exponent-and-variance-ratio",
@@ -4137,7 +4137,7 @@
       "updated": "2026-12-10",
       "summary": "限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）撮合排队订单；相比简单中间价，按盘口不平衡度加权的 Microprice 能更准确预测短期真实公允价格移动。",
       "path": "kb/04-execution-microstructure/lob-queue-priority-and-microprice.md",
-      "lines": 70,
+      "lines": 71,
       "headings": [
         "1. 限价订单簿（LOB）撮合队列的两大规则",
         "2. 从 Mid-Price 到 Microprice",
@@ -4145,7 +4145,7 @@
         "失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 限价订单簿 LOB 机制、队列优先规则与微价格 Microprice\n\n> **核心判断**：在高频与做市尺度上，中间价（Mid-Price）是个充满噪声的离散跳变值。理解交易所撮合队列的**优先级规则**与基于盘口不平衡度的 **Microprice**，是判断被动限价单能否先于逆向选择成交的底层前提。\n\n---\n\n## 1. 限价订单簿（LOB）撮合队列的两大规则\n\n| 撮合规则 | 优先级排序逻辑 | 代表市场 | 对做市与挂单的实战含义 |\n| :--- | :--- | :--- | :--- |\n| **Price-Time (FIFO)** | 价格最优者优先；同价位按**挂单时间戳**先后排队 | 绝大多数股票、加密 CEX、股指期货 | **速度决定一切**：改小订单数量通常保住队列位置，加量或改价则立刻丧失队头位置，被踢到队尾 |\n| **Pro-Rata（按比例分配）** | 价格最优者优先；同价位按**挂单量占比**同时分配成交额 | 短期利率期货（SOFR/Euribor）、部分期权交易所 | **诱发“虚增挂单量”（Over-Sizing）**：做市商故意挂出远超目标仓位的巨单抢占更高成交比例，一旦成交超额再立刻撤单 |\n\n- **混合机制（FIFO + Top Order / LMM）**：部分期货市场把第一笔单或指定做市商（Lead Market Maker）置顶，剩余部分再按 Pro-Rata 分配。\n\n---\n\n## 2. 从 Mid-Price 到 Microprice\n\n- **简单中间价（Mid-Price）的缺陷**：$P_{\\text{mid}} = \\frac{P_a + P_b}{2}$ 完全忽略了买一量 $Q_b$ 与卖一量 $Q_a$ 的严重不对称。当买一挂了 500 手而卖一只有 1 手时，下一跳极可能向上吃掉卖一。\n- **加权中间价（Weighted Mid / OBI 近似）**：\n  $$P_{\\text{wmid}} = \\frac{Q_a P_b + Q_b P_a}{Q_a + Q_b} = P_{\\text{mid}} + \\frac{S}{2} \\cdot \\underbrace{\\frac{Q_b - Q_a}{Q_b + Q_a}}_{\\text{OBI}}$$\n  其中 $S = P_a - P_b$ 为买卖价差，当 $Q_b \\gg Q_a$ 时价格向卖一 $P_a$ 靠拢。\n- **Stoikov Microprice（2018）的改进**：简单加权中间价在最小变动价位（Tick Size）较大或存在高撤单噪声时仍不是鞅（Martingale）。Stoikov 将 **价差 $S$** 与 **盘口不平衡度 $I = \\frac{Q_b}{Q_b + Q_a}$** 联合建模为离散状态马尔可夫链，定义 Microprice 为未来中间价的条件期望极限：\n  $$P_{\\text{micro}} = P_{\\text{mid}} + g(I, S)$$\n  其中调整项 $g(I, S)$ 由历史数据标定状态转移矩阵求得，天然具备**无偏鞅性质**且在 Tick 跳变前提前给出连续方向信号。\n\n---\n\n## 3. 实战落地要点\n\n1. **避免无谓重置队列**：在 FIFO 市场做市时，若仅需微调挂单数量，使用 `Amend/Modify` 减量接口而非 `Cancel + New`，以保留宝贵的队头优先权。\n2. **用 Microprice 替代 Mid-Price 作基准**：计算盘口公允价、库存估值与逆向选择保护（Skew / Cancel 阈值）时，优先采用校准后的 Microprice。\n3. **警惕盘口欺诈（Spoofing）干扰**：大单虚挂会短暂扭曲瞬时 OBI，实战需结合过去数秒的挂单存活率或成交流（Trade Imbalance）对原始 $Q_b, Q_a$ 做衰减加权。\n4. **Tick Size 与相对价差分层**：在 Tick Size 较大（Large-Tick，买卖价差长期锁定 1 Tick）的品种上，队列位置价值极高且 OBI 预测力强；在 Small-Tick 品种上，价格跳变频繁，重挂逻辑应更侧重快速跟随而非死守队头。\n\n---\n\n## 失效方式与常见陷阱\n\n- **在 Pro-Rata 市场沿用 FIFO 挂单逻辑**：只挂自己想成交的小单，结果在巨量虚单挤压下几乎永远拿不到成交额。\n- **在极薄盘口直接用原始 $Q_b/Q_a$ 算 Microprice**：山寨币或盘前时段一档只有零星散单，一笔普通撤单就会让加权价剧烈抖动，引发做市商自我踩踏。\n- **忽视隐藏单（Iceberg Orders）对可见深度的干扰**：盘口一档只显示 10 手，实际背后藏着 500 手冰山买单，导致纯靠可见深度算出的 OBI 严重失真。\n- **跨交易所混用队列位置直觉**：部分场外或混合撮合场所支持内部撮合优先（Internalization），盘口可见深度并不代表真实成交先后顺序。\n\n---\n\n## 关联卡片\n\n- [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)\n- [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)\n- [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)\n- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)"
+      "body_excerpt": "# 限价订单簿 LOB 机制、队列优先规则与微价格 Microprice\n\n> **核心判断**：在高频与做市尺度上，中间价（Mid-Price）是个充满噪声的离散跳变值。理解交易所撮合队列的**优先级规则**与基于盘口不平衡度的 **Microprice**，是判断被动限价单能否先于逆向选择成交的底层前提。\n\n---\n\n## 1. 限价订单簿（LOB）撮合队列的两大规则\n\n| 撮合规则 | 优先级排序逻辑 | 代表市场 | 对做市与挂单的实战含义 |\n| :--- | :--- | :--- | :--- |\n| **Price-Time (FIFO)** | 价格最优者优先；同价位按**挂单时间戳**先后排队 | 绝大多数股票、加密 CEX、股指期货 | **速度决定一切**：改小订单数量通常保住队列位置，加量或改价则立刻丧失队头位置，被踢到队尾 |\n| **Pro-Rata（按比例分配）** | 价格最优者优先；同价位按**挂单量占比**同时分配成交额 | 短期利率期货（SOFR/Euribor）、部分期权交易所 | **诱发“虚增挂单量”（Over-Sizing）**：做市商故意挂出远超目标仓位的巨单抢占更高成交比例，一旦成交超额再立刻撤单 |\n\n- **混合机制（FIFO + Top Order / LMM）**：部分期货市场把第一笔单或指定做市商（Lead Market Maker）置顶，剩余部分再按 Pro-Rata 分配。\n\n---\n\n## 2. 从 Mid-Price 到 Microprice\n\n- **简单中间价（Mid-Price）的缺陷**：$P_{\\text{mid}} = \\frac{P_a + P_b}{2}$ 完全忽略了买一量 $Q_b$ 与卖一量 $Q_a$ 的严重不对称。当买一挂了 500 手而卖一只有 1 手时，下一跳极可能向上吃掉卖一。\n- **加权中间价（Weighted Mid / OBI 近似）**：\n  $$P_{\\text{wmid}} = \\frac{Q_a P_b + Q_b P_a}{Q_a + Q_b} = P_{\\text{mid}} + \\frac{S}{2} \\cdot \\underbrace{\\frac{Q_b - Q_a}{Q_b + Q_a}}_{\\text{OBI}}$$\n  其中 $S = P_a - P_b$ 为买卖价差，当 $Q_b \\gg Q_a$ 时价格向卖一 $P_a$ 靠拢。\n- **Stoikov Microprice（2018）的改进**：简单加权中间价在最小变动价位（Tick Size）较大或存在高撤单噪声时仍不是鞅（Martingale）。Stoikov 将 **价差 $S$** 与 **盘口不平衡度 $I = \\frac{Q_b}{Q_b + Q_a}$** 联合建模为离散状态马尔可夫链，定义 Microprice 为未来中间价的条件期望极限：\n  $$P_{\\text{micro}} = P_{\\text{mid}} + g(I, S)$$\n  其中调整项 $g(I, S)$ 由历史数据标定状态转移矩阵求得，天然具备**无偏鞅性质**且在 Tick 跳变前提前给出连续方向信号。\n\n---\n\n## 3. 实战落地要点\n\n1. **避免无谓重置队列**：在 FIFO 市场做市时，若仅需微调挂单数量，使用 `Amend/Modify` 减量接口而非 `Cancel + New`，以保留宝贵的队头优先权。\n2. **用 Microprice 替代 Mid-Price 作基准**：计算盘口公允价、库存估值与逆向选择保护（Skew / Cancel 阈值）时，优先采用校准后的 Microprice。\n3. **警惕盘口欺诈（Spoofing）干扰**：大单虚挂会短暂扭曲瞬时 OBI，实战需结合过去数秒的挂单存活率或成交流（Trade Imbalance）对原始 $Q_b, Q_a$ 做衰减加权。\n4. **Tick Size 与相对价差分层**：在 Tick Size 较大（Large-Tick，买卖价差长期锁定 1 Tick）的品种上，队列位置价值极高且 OBI 预测力强；在 Small-Tick 品种上，价格跳变频繁，重挂逻辑应更侧重快速跟随而非死守队头。\n\n---\n\n## 失效方式与常见陷阱\n\n- **在 Pro-Rata 市场沿用 FIFO 挂单逻辑**：只挂自己想成交的小单，结果在巨量虚单挤压下几乎永远拿不到成交额。\n- **在极薄盘口直接用原始 $Q_b/Q_a$ 算 Microprice**：山寨币或盘前时段一档只有零星散单，一笔普通撤单就会让加权价剧烈抖动，引发做市商自我踩踏。\n- **忽视隐藏单（Iceberg Orders）对可见深度的干扰**：盘口一档只显示 10 手，实际背后藏着 500 手冰山买单，导致纯靠可见深度算出的 OBI 严重失真。\n- **跨交易所混用队列位置直觉**：部分场外或混合撮合场所支持内部撮合优先（Internalization），盘口可见深度并不代表真实成交先后顺序。\n\n---\n\n## 关联卡片\n\n- [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)\n- [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)\n- [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)\n- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)\n- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routin"
     },
     {
       "id": "exec-maker-first-and-adverse-selection",
@@ -4171,14 +4171,14 @@
       "updated": "2026-12-10",
       "summary": "对高换手策略而言，将开仓与常规平仓由市价 Taker 切换为受控的 Maker-First 被动挂单，往往比调优信号参数具有更高确定性的零过拟合收益，但保护性止损绝不可改为被动单。",
       "path": "kb/04-execution-microstructure/maker-first-and-adverse-selection.md",
-      "lines": 58,
+      "lines": 59,
       "headings": [
         "1. 适用边界：哪些单能做 Maker，哪些绝对不能",
         "2. 核心设计参数与权衡",
         "3. 逆向选择陷阱与离线评估方法",
         "关联卡片"
       ],
-      "body_excerpt": "# Maker-First 被动限价执行与逆向选择控制\n\n> **核心判断**：执行降摩擦是少数**几乎没有过拟合风险**的确定性 Alpha 来源。对于中高换手策略，单边省下 3–5 bps 的手续费与滑点，经过复利累积足以让夏普与净值跃升一个量级；但必须精确控制逆向选择与漏单风险。\n\n---\n\n## 1. 适用边界：哪些单能做 Maker，哪些绝对不能\n\n| 订单类型 | 是否适合 Maker-First | 物理原因 |\n| :--- | :---: | :--- |\n| **常规开仓单 / 计划调仓单** | ✅ 强烈推荐 | 信号产生后有数秒至数十秒的价格缓冲窗口，可挂 BBO（买一/卖一）Post-Only 被动成交，超时再回退市价。 |\n| **目标价分批止盈单** | ✅ 强烈推荐 | 提前挂在目标位等待行情触及，天然是流动性提供方，零滑点且享 Maker 费率（部分交易对甚至 0 费率或返佣）。 |\n| **定时/规则主动平仓** | ⚠️ 谨慎受控 | 可设较短超时与严格追价上限（`max_chase_bps`）；若单边急跌/急涨导致频繁追丢，反而不如直接市价。 |\n| **保护性硬止损（`STOP_MARKET`）** | ❌ **严禁改被动单** | 止损的唯一目标是截断尾部破产风险。极端单边瀑布行情中被动限价单极易完全踏空不成交，酿成爆仓事故。 |\n\n---\n\n## 2. 核心设计参数与权衡\n\n1. **挂单模式（Post-Only / GTX）**：确保绝不意外跨盘口吃单付 Taker 费；若因盘口瞬移被拒，立即按最新 BBO 重挂。\n2. **重挂间隔（Reprice Interval）**：过短触发交易所频控与排队位置反复重置；过长在行情启动时容易漏单。常见实战区间为 `2s–5s`。\n3. **最大追价上限（Max Chase Cap）**：防止行情快速单边脱离时一路追高吃尽不利滑点；但上限设得过紧（如在反手平仓腿仅设 2–3 bps）会导致高频超时回退 Taker，反而放大滑点。\n4. **总超时回退（Timeout Fallback）**：例如 `15s–30s` 未完全成交则撤单并以市价补齐剩余仓位，保证状态机与策略信号不错拍。\n\n---\n\n## 3. 逆向选择陷阱与离线评估方法\n\n- **什么是逆向选择（Adverse Selection）**：被动挂单更容易在“行情马上要对你不利”时被知情交易者扫单成交，而在“行情马上要大涨大赚”时飞走踏空——表面省了手续费，实则丢掉了最肥的盈利单。\n- **离线微结构回放必须遵守两条底线**：\n  1. **Strict-Through（严格穿透）保守口径**：只有逐笔成交价真正穿过你的挂单价才算成交，绝不能按“盘口触碰即 100% 成交（Touch）”乐观估测。\n  2. **按盈利分桶核查成交率**：重点检查大赢单（如收益 $\\ge 3\\%$ 的主升浪单）的 Maker 成交率与净节省 bps，确认没有因为省几 bps 手续费而把大趋势单踏空。\n  3. **队列深度压测**：模拟不同订单体量（如 1× / 5× / 10× 名义规模）在盘口排队时的成交衰减。\n\n---\n\n## 关联卡片\n\n- [最优执行](algorithms-twap-vwap-almgren-chriss.md)\n- [做市策略](avellaneda-stoikov-and-glft-mm.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)"
+      "body_excerpt": "# Maker-First 被动限价执行与逆向选择控制\n\n> **核心判断**：执行降摩擦是少数**几乎没有过拟合风险**的确定性 Alpha 来源。对于中高换手策略，单边省下 3–5 bps 的手续费与滑点，经过复利累积足以让夏普与净值跃升一个量级；但必须精确控制逆向选择与漏单风险。\n\n---\n\n## 1. 适用边界：哪些单能做 Maker，哪些绝对不能\n\n| 订单类型 | 是否适合 Maker-First | 物理原因 |\n| :--- | :---: | :--- |\n| **常规开仓单 / 计划调仓单** | ✅ 强烈推荐 | 信号产生后有数秒至数十秒的价格缓冲窗口，可挂 BBO（买一/卖一）Post-Only 被动成交，超时再回退市价。 |\n| **目标价分批止盈单** | ✅ 强烈推荐 | 提前挂在目标位等待行情触及，天然是流动性提供方，零滑点且享 Maker 费率（部分交易对甚至 0 费率或返佣）。 |\n| **定时/规则主动平仓** | ⚠️ 谨慎受控 | 可设较短超时与严格追价上限（`max_chase_bps`）；若单边急跌/急涨导致频繁追丢，反而不如直接市价。 |\n| **保护性硬止损（`STOP_MARKET`）** | ❌ **严禁改被动单** | 止损的唯一目标是截断尾部破产风险。极端单边瀑布行情中被动限价单极易完全踏空不成交，酿成爆仓事故。 |\n\n---\n\n## 2. 核心设计参数与权衡\n\n1. **挂单模式（Post-Only / GTX）**：确保绝不意外跨盘口吃单付 Taker 费；若因盘口瞬移被拒，立即按最新 BBO 重挂。\n2. **重挂间隔（Reprice Interval）**：过短触发交易所频控与排队位置反复重置；过长在行情启动时容易漏单。常见实战区间为 `2s–5s`。\n3. **最大追价上限（Max Chase Cap）**：防止行情快速单边脱离时一路追高吃尽不利滑点；但上限设得过紧（如在反手平仓腿仅设 2–3 bps）会导致高频超时回退 Taker，反而放大滑点。\n4. **总超时回退（Timeout Fallback）**：例如 `15s–30s` 未完全成交则撤单并以市价补齐剩余仓位，保证状态机与策略信号不错拍。\n\n---\n\n## 3. 逆向选择陷阱与离线评估方法\n\n- **什么是逆向选择（Adverse Selection）**：被动挂单更容易在“行情马上要对你不利”时被知情交易者扫单成交，而在“行情马上要大涨大赚”时飞走踏空——表面省了手续费，实则丢掉了最肥的盈利单。\n- **离线微结构回放必须遵守两条底线**：\n  1. **Strict-Through（严格穿透）保守口径**：只有逐笔成交价真正穿过你的挂单价才算成交，绝不能按“盘口触碰即 100% 成交（Touch）”乐观估测。\n  2. **按盈利分桶核查成交率**：重点检查大赢单（如收益 $\\ge 3\\%$ 的主升浪单）的 Maker 成交率与净节省 bps，确认没有因为省几 bps 手续费而把大趋势单踏空。\n  3. **队列深度压测**：模拟不同订单体量（如 1× / 5× / 10× 名义规模）在盘口排队时的成交衰减。\n\n---\n\n## 关联卡片\n\n- [最优执行](algorithms-twap-vwap-almgren-chriss.md)\n- [做市策略](avellaneda-stoikov-and-glft-mm.md)\n- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)"
     },
     {
       "id": "exec-market-impact-kyle-amihud-sqrt",
@@ -4240,7 +4240,7 @@
       "updated": "2026-12-10",
       "summary": "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。",
       "path": "kb/04-execution-microstructure/markout-and-adverse-selection-audit.md",
-      "lines": 87,
+      "lines": 90,
       "headings": [
         "1. 精确定义与盈亏分解方程",
         "2. 四种典型 Markout 曲线形态与诊断含义",
@@ -4249,7 +4249,7 @@
         "5. 失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断\n\n> **核心判断**：专业高频做市与执行团队判断策略生死的头号指标不是胜率、也不是净值曲线，而是 **多时间窗口 Markout 曲线**。实证研究表明，在主流加密永续盘口裸挂买一/卖一（Quoting the Touch），成交后 10 秒的净 Markout 普遍为负（`-0.4 ~ -1.0 bps`）——**半价差天然会被逆向选择吃光，被动限价单离开返佣或短窗防毒流信号几乎必然失血**。\n\n---\n\n## 1. 精确定义与盈亏分解方程\n\n当一笔买单或卖单在时刻 $t_0$ 以成交价 $P_{\\text{fill}}$ 成交后，追踪未来多个离散时间窗口 $\\Delta t \\in \\{100\\text{ms}, 500\\text{ms}, 1\\text{s}, 5\\text{s}, 10\\text{s}, 60\\text{s}\\}$ 的中间价 $P_{\\text{mid}}(t_0 + \\Delta t)$，定义方向对齐的 **Markout（成交后漂移）** 为：\n\n$$\\text{MO}(\\Delta t) = s \\cdot \\frac{P_{\\text{mid}}(t_0 + \\Delta t) - P_{\\text{fill}}}{P_{\\text{fill}}}, \\qquad s = \\begin{cases} +1 & \\text{买入成交} \\\\ -1 & \\text{卖出成交} \\end{cases}$$\n\n由此可将单笔被动成交的净收益严格拆解为三项：\n\n$$\\text{PnL}_{\\text{net}}(\\Delta t) = \\underbrace{\\frac{1}{2}\\text{Spread}_{t_0}}_{\\text{名义半价差捕获}} + \\underbrace{r_{\\text{maker}}}_{\\text{Maker 返佣 / 负费率}} - \\underbrace{\\text{AS}(\\Delta t)}_{\\text{逆向选择漂移}}$$\n\n其中 $\\text{AS}(\\Delta t) = s \\cdot \\frac{P_{\\text{mid}}(t_0) - P_{\\text{mid}}(t_0 + \\Delta t)}{P_{\\text{mid}}(t_0)}$ 度量成交后价格朝不利方向继续穿行的幅度。\n\n---\n\n## 2. 四种典型 Markout 曲线形态与诊断含义\n\n把所有成交按 $\\Delta t$ 求成交额加权均值，画出的曲线会直接暴露策略的真实病因：\n\n| 曲线形态 | `0 -> 1s` 表现 | `1s -> 60s` 表现 | 真实病因与处方 |\n| :--- | :--- | :--- | :--- |\n| **健康做市曲线** | 略低于半价差（轻度逆向） | 快速走平并稳定在 `+0.3 ~ +1.0 bps` 之上 | 吃到了噪音流价差，仅需控库存与防尾部脉冲。 |\n| **毒流收割曲线（悬崖下跌）** | 100ms–1s 内断崖跌破 0 | 持续走低且不反弹 | **被延迟套利/知情流反复打穿旧报价**；必须接入主场 Lead-Lag 公允价、降延迟或撤离该标的。 |\n| **队列末位陷阱曲线** | 成交瞬间即亏，1–5s 持续下探 | 小幅均值回归但仍为负 | 排在队列后段，只在盘口被彻底砸穿时才轮到成交；应改写报价逻辑或优先抢新档位队头。 |\n| **中低频 Alpha 有效曲线** | 初始因 Taker 吃单为负 | 10s–60s 以上稳步爬升翻正 | 具备真实方向 Alpha，但当前执行偏急；可引入 Maker 贴盘或拆单降低初始冲击。 |\n\n---\n\n## 3. 加密永续的硬核实证发现\n\n对 Binance、Bybit、Hyperliquid 永续逐笔盘口与成交带的大规模复现研究（如开源基准 `DaruFinance/crypto-adverse-selection` 与牛津 Man Institute 永续做市实证）揭示了两条反直觉规律：\n\n1. **裸挂买一/卖一的净 Markout 为负**：在不含返佣的情况下，静态贴盘口（BBO）被动成交在 10 秒窗口内的净 Markout 跨交易所普遍落在 **`-0.4 bps` 至 `-1.0 bps`** 区间。也就是说，表面上每笔赚了半个价差，实际上全被知情扫单方的后续顺势漂移吞没。\n2. **成交概率与成交后收益严格负相关**：离盘口越近、越容易成交的挂单（尤其是排在厚队列末尾的被动单），成交后的逆向漂移越惨烈；挂在偏离盘口 1–2 档的保守单 Markout 显著改善，但成交率骤降且容易漏掉反弹行情。\n\n---\n\n## 4. 工程落地：构建生产级 Markout 审计管道\n\n1. **必须用原生主动成交标志，禁用启发式猜方向**：\n   - 在加密与衍生品交易所中，务必记录交易所原生推送的 `is_buyer_maker` / 主动方字段；使用 Lee-Ready 或 Tick Rule 推断方向在高频波动期会产生 10%–25% 的符号误判，足以扭曲整条 Markout 曲线。\n2. **用 `ASOF JOIN` 批量对齐多窗口中间价**：\n   - 在 ClickHouse、QuestDB 或 DuckDB 中，用成交时间戳加上偏移量（如 `ts + INTERVAL 1 SECOND`）与 `mid_price` 流做向前 `ASOF JOIN`，避免 Python 循环逐笔查找导致千万级成交回溯卡死。\n3. **按条件切片归因，而不是只看全局均值**：\n   - 至少按**品种、挂单档位、排队耗时、挂单侧（开仓 vs 去库存平仓）、盘口毒性分位（VPIN / OBI 高低）与交易所主盘冲量**六个维度切片。往往 80% 的负 Markout 集中在 10% 的高毒性"
+      "body_excerpt": "# Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断\n\n> **核心判断**：专业高频做市与执行团队判断策略生死的头号指标不是胜率、也不是净值曲线，而是 **多时间窗口 Markout 曲线**。实证研究表明，在主流加密永续盘口裸挂买一/卖一（Quoting the Touch），成交后 10 秒的净 Markout 普遍为负（`-0.4 ~ -1.0 bps`）——**半价差天然会被逆向选择吃光，被动限价单离开返佣或短窗防毒流信号几乎必然失血**。\n\n---\n\n## 1. 精确定义与盈亏分解方程\n\n当一笔买单或卖单在时刻 $t_0$ 以成交价 $P_{\\text{fill}}$ 成交后，追踪未来多个离散时间窗口 $\\Delta t \\in \\{100\\text{ms}, 500\\text{ms}, 1\\text{s}, 5\\text{s}, 10\\text{s}, 60\\text{s}\\}$ 的中间价 $P_{\\text{mid}}(t_0 + \\Delta t)$，定义方向对齐的 **Markout（成交后漂移）** 为：\n\n$$\\text{MO}(\\Delta t) = s \\cdot \\frac{P_{\\text{mid}}(t_0 + \\Delta t) - P_{\\text{fill}}}{P_{\\text{fill}}}, \\qquad s = \\begin{cases} +1 & \\text{买入成交} \\\\ -1 & \\text{卖出成交} \\end{cases}$$\n\n由此可将单笔被动成交的净收益严格拆解为三项：\n\n$$\\text{PnL}_{\\text{net}}(\\Delta t) = \\underbrace{\\frac{1}{2}\\text{Spread}_{t_0}}_{\\text{名义半价差捕获}} + \\underbrace{r_{\\text{maker}}}_{\\text{Maker 返佣 / 负费率}} - \\underbrace{\\text{AS}(\\Delta t)}_{\\text{逆向选择漂移}}$$\n\n其中 $\\text{AS}(\\Delta t) = s \\cdot \\frac{P_{\\text{mid}}(t_0) - P_{\\text{mid}}(t_0 + \\Delta t)}{P_{\\text{mid}}(t_0)}$ 度量成交后价格朝不利方向继续穿行的幅度。\n\n> **与已实现价差的代数等价**：站在被动流动性提供方视角（$s = -D_t$，$D_t$ 为主动方方向），金额口径的做市方 Markout 严格等于半个已实现价差：$\\frac{1}{2}\\text{RS}(\\Delta) = (-D_t)(M_{t+\\Delta} - P_{\\text{fill}}) = \\text{Markout}_{\\text{maker}}(\\Delta)$（$M$ 即上式的 $P_{\\text{mid}}$）；因此 Rule 605 披露的 Realized Spread 与自建 Markout 审计可互相校验，推导见 [TCA 卡](slippage-decomposition-tca.md)。\n\n---\n\n## 2. 四种典型 Markout 曲线形态与诊断含义\n\n把所有成交按 $\\Delta t$ 求成交额加权均值，画出的曲线会直接暴露策略的真实病因：\n\n| 曲线形态 | `0 -> 1s` 表现 | `1s -> 60s` 表现 | 真实病因与处方 |\n| :--- | :--- | :--- | :--- |\n| **健康做市曲线** | 略低于半价差（轻度逆向） | 快速走平并稳定在 `+0.3 ~ +1.0 bps` 之上 | 吃到了噪音流价差，仅需控库存与防尾部脉冲。 |\n| **毒流收割曲线（悬崖下跌）** | 100ms–1s 内断崖跌破 0 | 持续走低且不反弹 | **被延迟套利/知情流反复打穿旧报价**；必须接入主场 Lead-Lag 公允价、降延迟或撤离该标的。 |\n| **队列末位陷阱曲线** | 成交瞬间即亏，1–5s 持续下探 | 小幅均值回归但仍为负 | 排在队列后段，只在盘口被彻底砸穿时才轮到成交；应改写报价逻辑或优先抢新档位队头。 |\n| **中低频 Alpha 有效曲线** | 初始因 Taker 吃单为负 | 10s–60s 以上稳步爬升翻正 | 具备真实方向 Alpha，但当前执行偏急；可引入 Maker 贴盘或拆单降低初始冲击。 |\n\n---\n\n## 3. 加密永续的硬核实证发现\n\n对 Binance、Bybit、Hyperliquid 永续逐笔盘口与成交带的大规模复现研究（如开源基准 `DaruFinance/crypto-adverse-selection` 与牛津 Man Institute 永续做市实证）揭示了两条反直觉规律：\n\n1. **裸挂买一/卖一的净 Markout 为负**：在不含返佣的情况下，静态贴盘口（BBO）被动成交在 10 秒窗口内的净 Markout 跨交易所普遍落在 **`-0.4 bps` 至 `-1.0 bps`** 区间。也就是说，表面上每笔赚了半个价差，实际上全被知情扫单方的后续顺势漂移吞没。\n2. **成交概率与成交后收益严格负相关**：离盘口越近、越容易成交的挂单（尤其是排在厚队列末尾的被动单），成交后的逆向漂移越惨烈；挂在偏离盘口 1–2 档的保守单 Markout 显著改善，但成交率骤降且容易漏掉反弹行情。\n\n---\n\n## 4. 工程落地：构建生产级 Markout 审计管道\n\n1. **必须用原生主动成交标志，禁用启发式猜方向**：\n   - 在加密与衍生品交易所中，务必记录交易所原生推送的 `is_buyer_maker` / 主动方字段；使用 Lee-Ready 或 Tick Rule 推断方向在高频波动期会产生 10%–25% 的符号误判，足"
     },
     {
       "id": "exec-metaorder-propagator-latent-liquidity-impact-decay",
@@ -4630,21 +4630,26 @@
         "implementation-shortfall",
         "adverse-selection",
         "execution",
-        "fees"
+        "fees",
+        "effective-spread",
+        "realized-spread",
+        "rule-605",
+        "price-improvement"
       ],
       "evidence": "empirical",
       "updated": "2026-12-10",
       "summary": "把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。",
       "path": "kb/04-execution-microstructure/slippage-decomposition-tca.md",
-      "lines": 71,
+      "lines": 98,
       "headings": [
         "1. 实施缺口（Implementation Shortfall, IS）四项拆解",
-        "2. 实盘 TCA 例行检查清单",
-        "3. 诊断结果对应的调优动作",
-        "4. 失效方式与常见陷阱",
+        "2. 价差三段恒等式、E/Q 比率与 Rule 605 口径",
+        "3. 实盘 TCA 例行检查清单",
+        "4. 诊断结果对应的调优动作",
+        "5. 失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解\n\n> **核心判断**：如果不知道滑点到底亏在**等太久错过价格（延迟/机会成本）**，还是亏在**一笔吃穿盘口（冲击）**，抑或是亏在**限价单专在不利时刻成交（逆向选择）**，任何执行优化都是盲人摸象。TCA（Transaction Cost Analysis）就是执行层的法医验尸报告。\n\n---\n\n## 1. 实施缺口（Implementation Shortfall, IS）四项拆解\n\n以策略产生信号的瞬间中间价 $P_{\\text{decision}}$（到达价 Arrival Price）为基准，假设买入方向（卖出方向符号取反），总执行成本拆解为：\n\n$$\\text{IS}_{\\text{total}} = \\underbrace{\\text{Fees}}_{\\text{显性费率}} + \\underbrace{(P_{\\text{submit}} - P_{\\text{decision}})}_{\\text{1. 信号与路由延迟}} + \\underbrace{(P_{\\text{fill}} - P_{\\text{submit}})}_{\\text{2. 盘口价差与即时冲击}} + \\underbrace{\\text{Opportunity Cost}}_{\\text{3. 漏单/撤单机会成本}}$$\n\n对已成交的被动 Maker 单，还需额外监控 **4. 成交后标价漂移（Post-Fill Markout / 逆向选择）**：\n\n$$\\text{Markout}(\\Delta t) = \\text{Side} \\cdot \\frac{P_{\\text{mid}}(t_{\\text{fill}} + \\Delta t) - P_{\\text{fill}}}{P_{\\text{fill}}}, \\qquad \\Delta t \\in \\{1\\text{s}, 5\\text{s}, 30\\text{s}, 5\\text{m}\\}$$\n\n- 若 Maker 单成交后 5 秒/30 秒平均 Markout 显著为负（比如 `-4 bps`），说明省下了 `2 bps` 手续费却被毒流反向扫了 `4 bps`，净执行反而亏 `2 bps`。\n\n---\n\n## 2. 实盘 TCA 例行检查清单\n\n- [ ] **基准价记录（Decision Price Capture）**：策略发出意图时必须把当前盘口 BBO/Mid-Price 写入订单日志，严禁事后用成交价反推。\n- [ ] **按订单类型分桶统计**：严禁把**常规开平仓**、**止盈**与**保护性止损（`STOP_MARKET`）** 混在一起算平均滑点；必须分桶输出各自的平均 IS（bps）与 P95 尾部滑点。\n- [ ] **Maker 实现率与追价惩罚审计**：统计被动挂单在超时未成交后被迫市价追单的比例；若超时追单占比过高且追单滑点巨大，说明超时阈值或挂单档位设置失当。\n- [ ] **分时段与分币种热力图**：检查异常滑点是否集中于特定整点（如美股开盘、整点资金费率切换）或深度最薄的尾部小币种。\n\n---\n\n## 3. 诊断结果对应的调优动作\n\n| TCA 异常表现 | 根因定位 | 对应优化动作 |\n| :--- | :--- | :--- |\n| $P_{\\text{submit}} - P_{\\text{decision}}$ 偏大 | 行情/算力/网络延迟过高 | 精简信号前置计算、缩短通信链路或改用同机房部署 |\n| $P_{\\text{fill}} - P_{\\text{submit}}$ 偏大 | 单笔吃穿多档盘口 | 拆小单量、接入 TWAP/POV 或改用受控 Maker-First |\n| Maker Markout 长期显著为负 | 挂单被知情毒流反复收割 | 缩短重挂间隔、叠加 Microprice/VPIN 保护或主动撤单 |\n| 机会成本（未成交踏空）极大 | 限价单挂得太深或追价上限过窄 | 放宽 `max_chase_bps`、缩短超时时间或改贴盘口一档挂单 |\n\n---\n\n## 4. 失效方式与常见陷阱\n\n- **用当日 VWAP 作唯一基准却忽视信号衰减**：对于短周期动量策略，信号发出后价格本来就会朝目标方向移动；若等半天再按低价成交，看似跑赢 VWAP，实则只抓住了最弱的反转失败单。\n- **只看平均滑点不看 P95/P99 极端滑点**：策略 99% 的交易滑点只有 1 bp，但 1% 的极端止损滑点高达 150 bps，足以抹平全年微利。\n- **未区分资金规模变化对滑点的非线性影响**：把小资金时期的 TCA 均值线性外推到大资金阶段，忽略了市场冲击随体量平方根扩大的事实。\n- **漏记撤单未成交的机会成本**：只统计已成交订单的费用与价差，把没成交导致踏空大行情的那部分损失完全排除在 TCA 之外，导致被动挂单看似永远优于市价单。\n\n---\n\n## 关联卡片\n\n- [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)\n- [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)\n- [交易亏钱法医级诊断手册](../03-backtesting-validation/trade-loss-forensics.md)\n- [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)"
+      "body_excerpt": "# 交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解\n\n> **核心判断**：如果不知道滑点到底亏在**等太久错过价格（延迟/机会成本）**，还是亏在**一笔吃穿盘口（冲击）**，抑或是亏在**限价单专在不利时刻成交（逆向选择）**，任何执行优化都是盲人摸象。TCA（Transaction Cost Analysis）就是执行层的法医验尸报告。\n\n---\n\n## 1. 实施缺口（Implementation Shortfall, IS）四项拆解\n\n以策略产生信号的瞬间中间价 $P_{\\text{decision}}$（到达价 Arrival Price）为基准，假设买入方向（卖出方向符号取反），总执行成本拆解为：\n\n$$\\text{IS}_{\\text{total}} = \\underbrace{\\text{Fees}}_{\\text{显性费率}} + \\underbrace{(P_{\\text{submit}} - P_{\\text{decision}})}_{\\text{1. 信号与路由延迟}} + \\underbrace{(P_{\\text{fill}} - P_{\\text{submit}})}_{\\text{2. 盘口价差与即时冲击}} + \\underbrace{\\text{Opportunity Cost}}_{\\text{3. 漏单/撤单机会成本}}$$\n\n对已成交的被动 Maker 单，还需额外监控 **4. 成交后标价漂移（Post-Fill Markout / 逆向选择）**：\n\n$$\\text{Markout}(\\Delta t) = \\text{Side} \\cdot \\frac{P_{\\text{mid}}(t_{\\text{fill}} + \\Delta t) - P_{\\text{fill}}}{P_{\\text{fill}}}, \\qquad \\Delta t \\in \\{1\\text{s}, 5\\text{s}, 30\\text{s}, 5\\text{m}\\}$$\n\n- 若 Maker 单成交后 5 秒/30 秒平均 Markout 显著为负（比如 `-4 bps`），说明省下了 `2 bps` 手续费却被毒流反向扫了 `4 bps`，净执行反而亏 `2 bps`。\n\n---\n\n## 2. 价差三段恒等式、E/Q 比率与 Rule 605 口径\n\n价差不是一个数字，而是由三个价格锚点（成交瞬间中间价 $M_t$、成交价 $P_{\\text{fill}}$、成交后 $\\Delta$ 时刻中间价 $M_{t+\\Delta}$）串成的一条链：报价价差（QS）→ 有效价差（ES）→ 已实现价差（RS）。记主动方方向 $D_t \\in \\{+1, -1\\}$（主动买 $+1$、主动卖 $-1$），**有符号** 有效价差满足 Huang & Stoll (1997) 与 SEC Rule 605 共用的精确加法恒等式：\n\n$$\n\\text{ES}_t = 2 D_t (P_{\\text{fill}} - M_t) = \\underbrace{2 D_t (P_{\\text{fill}} - M_{t+\\Delta})}_{\\text{Realized Spread（流动性提供方净毛利）}} + \\underbrace{2 D_t (M_{t+\\Delta} - M_t)}_{\\text{Price Impact（逆向选择 / 信息冲击）}}\n$$\n\n- **绝对值口径的坑**：科普图常用 $2\\lvert P_{\\text{fill}} - M_t \\rvert$ 计算有效价差，但当限价单或价格改善成交落在中间价优势侧（如买单成交价低于 $M_t$）时，真实成本为负（净收益），绝对值却把它错记成正滑点——批发商内部化的价格改善与暗池中价成交会被全部“反向计费”。\n- **与 Markout 的精确等价**：从被动流动性提供方视角（$s = -D_t$），半个已实现价差严格等于做市方 Markout（金额口径）：$\\frac{1}{2}\\text{RS}(\\Delta) = (-D_t)(M_{t+\\Delta} - P_{\\text{fill}}) = \\text{Markout}_{\\text{maker}}(\\Delta)$；除以 $P_{\\text{fill}}$ 即得 [Markout 审计卡](markout-and-adverse-selection-audit.md)中的 bps 口径。\n- **E/Q 比率判读**（$\\text{E/Q} = \\text{ES} / \\text{QS}$，Rule 605 的标准化指标）：\n\n| E/Q 比率 | 物理含义 | 执行诊断 |\n| :--- | :--- | :--- |\n| $< 0$ | 有效价差为负：成交价优于成交瞬间中间价，价格改善越过中价 | 零售单被批发商深度内部化；对吃单方是净收益而非成本 |\n| $0 \\sim 1$ | 成交落在中价与最优报价之间，成本低于报价价差 | 有价格改善但未越过中价；越接近 0 越靠近中价成交 |\n| $= 1$ | 有效价差等于报价价差 | 在最优报价上直接成交，无价格改善；公开交易所市价单的常态 |\n| $> 1$ | 有效价差大于报价价差，成交劣于基准报价 | 报价陈旧、延迟滑点、隐含费用或报价外成交，须追查路由与费用 |\n\n- **SEC Rule 605（2024 修订）口径**：场所月报将 Realized Spread 的观测窗从旧版单一 5 分钟扩展为 `50ms / 1s / 15s / 1m / 5m` 五档，并正式引入 E/Q 比率作为行业标准——短窗（`50ms / 1s`）度量流动性提供方的即时毛利，长窗（`1m / 5m`）分离信息冲击，两者之差即价格冲击的衰减曲线。\n\n---\n\n## 3. 实盘 TCA 例行检查清单\n\n- [ ] *"
     },
     {
       "id": "exec-uniswap-v3-lvr-and-jit",
@@ -4704,7 +4709,7 @@
       "updated": "2026-12-10",
       "summary": "梳理美股实盘最常触发限仓、强平与税务亏损的五大基础制度：T+1 结算与现金账户 GFV、2026 年 FINRA Rule 4210 废除 25,000 美元 PDT 门槛后的实时保证金制、Reg T 与组合保证金差异、MWCB/LULD 熔断规则以及 61 天洗售与小盘股增发稀释陷阱。",
       "path": "kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md",
-      "lines": 87,
+      "lines": 88,
       "headings": [
         "1. T+1 结算与现金账户违规（Good Faith Violation）",
         "2. FINRA Rule 4210 变革：从 \\$25,000 PDT 门槛到实时盘中保证金",
@@ -4715,6 +4720,44 @@
         "关联卡片"
       ],
       "body_excerpt": "# 美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱\n\n> **核心判断**：很多在回测里夏普漂亮的策略，一上美股实盘就撞墙——原因往往不是信号失效，而是触发了**账户结算违规（GFV）、熔断停牌（LULD）、组合保证金集中度冲击、61 天洗售税负**，或在小盘股做多时踩中静默增发（ATM Offering）。懂制度是写美股交易系统的零号前置条件。\n\n---\n\n## 1. T+1 结算与现金账户违规（Good Faith Violation）\n\n自 **2024 年 5 月 28 日** 起，SEC 将美股、ETF 及大部分经纪商证券的标准交割周期由 T+2 缩短为 **T+1**（成交日加 1 个工作日完成资金与证券交割）。\n\n- **现金账户（Cash Account）无融券权限且受交割约束**：\n  - **Good Faith Violation（GFV，诚信违规）**：在现金账户中，用“卖出 A 股票后尚未结算的在途资金”买入 B 股票，并在 A 的资金正式 T+1 结算之前又把 B 卖出。\n  - **惩罚后果**：12 个月内累计触发 3 次 GFV，账户通常会被券商强制限制 **90 天仅允许使用已结算现金（Settled Cash）买入**，彻底打断高频/日内轮动策略的资金周转率。\n- **工程对策**：日内高换手美股策略必须使用**保证金账户（Margin Account）**；若只能在现金账户运行，回测与实盘 OMS 必须把可用资金严格分为 `settled_cash` 与 `unsettled_cash` 两本账。\n\n---\n\n## 2. FINRA Rule 4210 变革：从 \\$25,000 PDT 门槛到实时盘中保证金\n\n| 维度 | 旧版 PDT 规则（2001–2026） | 新版 Rule 4210（SR-FINRA-2025-017，2026-06-04 生效） |\n| :--- | :--- | :--- |\n| **核心限制逻辑** | 滚动 5 个交易日内执行 $\\ge 4$ 次日内交易即触发 Pattern Day Trader 标记 | **废除机械日内次数计数与 \\$25,000 统一净值门槛** |\n| **风控抓手** | 强制要求账户净值 `≥ $25,000`，否则冻结日内交易 90 天 | 转为**实时盘中保证金（Intraday Margin）标准**：按账户当前实时权益与实际持仓波动/敞口动态核定购买力 |\n| **实盘过渡注意** | — | SEC 给予券商至 **2027 年 10 月 20 日** 的分批迁移过渡期；**上线前务必核查所用券商是否已完成新规切换**，切勿假设所有券商已同步放开 |\n\n---\n\n## 3. Reg T 保证金 vs 组合保证金（Portfolio Margin）\n\n- **Reg T 保证金（标准保证金账户）**：按静态百分比计提（股票初始保证金通常 50%，即 2:1 隔夜杠杆；对冲组合仍按固定规则锁死大量资金）。\n- **组合保证金（Portfolio Margin，基于 TIMS 情景压力测试）**：对净值达标账户（多数券商要求 `≥ $100,000–$125,000`），按标的在预设跌幅/涨幅情景（如股指 $-8\\%/+6\\%$、个股 $\\pm 15\\%$）下的最大组合净亏计提保证金，使 Delta 中性/跨式/配对组合的资金利用率提升数倍。\n- **致命暗坑——集中度冲击（Concentration Shock）**：若组合保证金账户把大部分资金押注在单一高波动股票上，券商风控会触发集中度惩罚，瞬间把压力测试区间从 $\\pm 15\\%$ 扩大到 $\\pm 30\\%\\text{–}100\\%$，引发毫无预警的日内强平（House Call）。\n\n---\n\n## 4. 全市场熔断（MWCB）与个股涨跌停保护（LULD）\n\n量化程序必须区分两套完全独立的停牌机制，避免把停牌期间的静默无成交误判成“行情断线”或“市价止损已触发”：\n\n| 机制 | 触发基准 | 阈值与停牌规则 | 对自动化交易的致命影响 |\n| :--- | :--- | :--- | :--- |\n| **全市场熔断（MWCB）** | 标普 500 指数（SPX）较前收盘跌幅 | **Level 1（`-7%`）** 与 **Level 2（`-13%`）**：15:25 ET 前触发 **15 分钟**全美股与期权休市（15:25 ET 及之后不触发）；**Level 3（`-20%`）**：全天任意时段触发**当日直接休市** | 恢复撮合瞬间的开盘竞价价差极大，市价止损单会遭遇灾难性滑点 |\n| **个股涨跌停（LULD）** | 个股前 5 分钟均价动态价格带 | **Tier 1**（标普 500 / 罗素 1000 / 指定 ETP）：常规时段 **5%**（开收盘 15 分钟加倍至 10%）；**Tier 2**（其他股价 `> $3` 股票）：常规 **10%**（开收盘 20%）。价格触碰边界且 **15 秒** 内未能回到带内即触发 **5 分钟个股临停** | 暴涨暴跌小盘股常在一天内连续触发数次 LULD 临停，每次复牌均可能跳空 15%–40% 穿破止损价 |\n\n---\n\n## 5. 洗售税负（Wash Sale）与小盘股增发稀释\n\n1. **IRS 洗售规则（IRC Section 1091）**：\n   - **61 天窗口**（亏损卖出日**前 30 天 + 当日 + 后 30 天**）：若在该窗口内买回“实质相同（Substantially Identical）”证券（**包含同标的看涨期权或深实值看跌期权，且跨普通账户与 IRA 账户合并计算**），当笔亏损在当年报税时**不允许抵扣盈利**，而是递延计入新仓位的成本基数。\n   - **高频/高换手灾难场景**："
+    },
+    {
+      "id": "exec-us-equity-order-routing-pfof-and-internalization",
+      "title": "美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计",
+      "domain": "04-execution-microstructure",
+      "subdomain": "order-routing",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "order-routing",
+        "pfof",
+        "wholesaler",
+        "internalization",
+        "make-take",
+        "rule-605",
+        "rule-606",
+        "effective-spread",
+        "price-improvement",
+        "sub-penny",
+        "bjzz"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-10",
+      "summary": "零佣金不等于零成本：零售单被批发商以次美分内部化通常可获 NBBO 内侧价格改善（E/Q < 1），但跨券商来回执行损耗仍相差近 6.5 倍，叠加 Make-Take 返佣路由冲突与 BJZZ 方向误判，必须用 Rule 605/606 实测审计。",
+      "path": "kb/04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md",
+      "lines": 131,
+      "headings": [
+        "1. 美股双轨结构：Lit Exchange 与 Wholesaler 内部化（Reg NMS Rule 612）",
+        "2. 低毒性分割与 PFOF 经济学（双向实证平衡）",
+        "3. 限价单的隐性杀手：Make-Take 返佣路由冲突",
+        "4. 场外次美分 TRF 数据的衍生因子与致命误判（BJZZ vs 报价中价修正）",
+        "5. 实盘券商选择与 Rule 605 / Rule 606 审计清单",
+        "6. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计\n\n> **核心判断**：**零佣金 ≠ 零成本**。美股执行质量的核心决定因素是订单流毒性分割、批发商梯队报价、Make-Take 返佣路由冲突与 Rule 605/606 实测审计，而非单一的“有无 PFOF”标签。85,000 笔零佣金同步实盘实验显示，不同券商的平均来回执行成本跨度接近 6.5 倍，差异来源是批发商给各券商的价格改善档位，而不是“是否收 PFOF”。\n\n---\n\n## 1. 美股双轨结构：Lit Exchange 与 Wholesaler 内部化（Reg NMS Rule 612）\n\n美股零售订单有两条互斥的撮合轨道：**公开交易所（Lit Exchange）** 必须公开报价并受 NBBO 的 Order Protection 约束；**场外批发商（Wholesaler / Internalizer）** 不公开报价，以自有账户作为对手方接下券商路由过来的零售单，成交经 TRF（Trade Reporting Facility）报送。两条轨道被 **Rule 612（Sub-Penny Rule）** 的不对称约束分开：该规则约束的是“报价”而非“成交”，因此股价 $\\ge 1$ 美元时交易所不得以次美分报价（最小报价增量 `$0.01`），批发商却可以在 NBBO 内侧以次美分（如 `$0.001`）成交，向散户让渡 **价格改善（Price Improvement）**。\n\n| 维度 | 公开交易所（Lit Exchange） | 场外批发商（Wholesaler / Internalization） |\n| :--- | :--- | :--- |\n| 报价义务 | 公开报价，受 Rule 612 最小增量 `$0.01` 约束 | 不公开报价，以自有账户为对手方 |\n| 成交价位 | 美分网格上的 NBBO 或更优 | NBBO 内侧任意次美分价位（价格改善） |\n| 成交回报 | 交易所逐笔成交 | 经 TRF 报送，TAQ 中记为场外成交 |\n| 收费结构 | Maker-Taker / Taker-Maker 接入费与返佣 | 以 PFOF 向券商付费购买订单流，或与券商约定其他结算安排 |\n| NBBO 保护 | Rule 611 禁止以劣于 NBBO 的价格自动成交 | 同样不得劣于 NBBO，但可在价差内部自由定价 |\n\n对主动买单，记 NBBO 卖价为 $A_t$、中间价为 $M_t$，批发商以 $P_{\\text{fill}} \\le A_t$ 成交，则价格改善与有符号有效价差严格满足：\n\n$$\n\\text{PI}_t = A_t - P_{\\text{fill}} \\ge 0, \\qquad \\text{ES}_t = 2(P_{\\text{fill}} - M_t) = \\text{QS}_t - 2\\,\\text{PI}_t\n$$\n\n当价格改善超过半个报价价差（$\\text{PI}_t > \\tfrac{1}{2}\\text{QS}_t$）时有效价差才会转为负值；对绝大多数市价单而言，价格改善仍在半价差以内（$0 < \\text{E/Q} < 1$），只是缩小了净点差成本而非免费倒贴。\n\n---\n\n## 2. 低毒性分割与 PFOF 经济学（双向实证平衡）\n\nPFOF（Payment for Order Flow，订单流付费）能持续存在的前提，是批发商从零售流赚到的毛价差大于其承担的逆向选择与流量成本。沿用 §1 符号，零利润近似下主动买单的单边金额分解为：\n\n$$\n\\underbrace{\\tfrac{1}{2}\\text{QS}_t - \\text{PI}_t}_{\\text{批发商相对中价捕获的毛价差}} = \\underbrace{(M_{t+\\Delta} - M_t)}_{\\text{Price Impact（逆向选择）}} + \\underbrace{\\text{PFOF}_t + \\text{Cost}_t + \\text{Profit}_t}_{\\text{付给券商与自留}}\n$$\n\n零售流的 **价格冲击（Price Impact）** 项越小，右边留给 PFOF 与价格改善的空间就越大——这是低毒性分割的经济基础，但让渡多少取决于竞争与合同，而非必然。\n\n- **正面机理与竞争约束**：Dyhrberg, Shkilko & Werner (2025, *JFE* 168, 104051) 指出零售流知情含量低，其价格冲击显著低于发往公开交易所的流；在券商“批发商轮盘（Wholesaler Wheels）”的监控竞争下，批发商确实把部分低毒性红利以次美分价格改善让渡给散户。Ernst、Spatt & Sun 对“强制逐笔拍卖”提案的理论分析同时警示：粗暴拆散批发商的捆绑定价，可能削弱对小盘低流动性股票的交叉补贴。\n- **隐藏成本鸿沟（零佣金实盘实验）**：Schwarz, Barber, Huang, Jorion & Odean (2025, *JF* 80(5)) 在 5 家券商的 6 个账户提交 **85,000 笔**同步实盘市价单，全部零佣金，不同券商的平均来回执行收益却落在 `-7 bps` 至 `-46 bps`（即单次来回净执行损耗 `7 bps` 至 `46 bps`，相差近 6.5 倍）。关键发现：差异主要来自**批发商对不同券商系统性给出不同档位的价格改善**，而非单纯是否收取 PFOF。\n- **毒性分割的推论**：低毒性零售流被批发商截走后，留在公开交易所的残余流价格冲击更高——在同一标的的公开盘口做被动提供方（做市、Maker-First）面对的是被逆向选择加权过的流，不能用“零售单很干净”的直觉为交易所挂单辩护。\n\n---\n\n## 3. 限价单的隐性杀手：Make-Take 返"
     },
     {
       "id": "exec-vpin-and-order-flow-toxicity",

@@ -82,6 +82,7 @@ summary: "梳理美股实盘最常触发限仓、强平与税务亏损的五大�
 
 - [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk 与 AM/PM 结算](options-exercise-assignment-pin-risk-and-settlement.md)
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](closing-auction-nasdaq-cross-imbalance.md)
+- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线](../07-postmortems-cases/case-basket-options-tax-leverage-2014.md)
 - [期货与保证金仓位管理](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [公司事件驱动：并购套利、指数调仓与分拆](../02-strategies/equities/corporate-events-ma-rebalance-spinoff.md)
