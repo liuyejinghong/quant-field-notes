@@ -22,7 +22,7 @@ summary: "集中流动性（Uniswap v3）虽然成倍放大手续费资本效率
 
 ## 1. 从恒定乘积（v2）到集中流动性（v3）
 
-传统自动做市商（AMM，如 Uniswap v2）按恒定乘积公式 $x \cdot y = k$ 自动定价，边际价格 $P = y / x$。当价格相对入池时变化倍数为 $r = P_t / P_0$ 时，相对单纯持币（HODL）的**静态无常损失（Impermanent Loss, IL）**为：
+传统自动做市商（AMM，如 Uniswap v2）按恒定乘积公式 $x \cdot y = k$ 自动定价，边际价格 $P = y / x$。当价格相对入池时变化倍数为 $r = P_t / P_0$ 时，相对单纯持币（HODL）的**静态无常损失（Impermanent Loss, IL）** 为：
 
 $$\text{IL}(r) = \frac{2\sqrt{r}}{1 + r} - 1 \le 0$$
 

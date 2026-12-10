@@ -34,7 +34,7 @@ summary: "高空头头寸与高融券费率浓缩了知情卖空者的负面私�
 
 ## 精确财务定义与公式
 
-实盘评估空头信号必须同时追踪**存量占比（SIR）**、**回补拥挤度（DTC）**与**证券借贷市场价格（Fee & Utilization）**：
+实盘评估空头信号必须同时追踪**存量占比（SIR）**、**回补拥挤度（DTC）** 与**证券借贷市场价格（Fee & Utilization）**：
 
 $$\text{SIR}_{i,t} = \frac{\text{ShortShares}_{i,t}}{\text{FloatShares}_{i,t}}, \qquad \text{DTC}_{i,t} = \frac{\text{ShortShares}_{i,t}}{\text{ADV}_{i,20}}$$
 

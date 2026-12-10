@@ -17,7 +17,7 @@ summary: "MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf
 
 # 均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型
 
-> **核心判断**：未经正则化的均值方差优化（MVO）在样本外几乎必然跑输等权（$1/N$），因为它本质上是一个**“误差最大化器（Error Maximizer）”**；工程上必须通过**协方差收缩（Shrinkage）**稳定分母，并用 **Black-Litterman（BL）** 将先验均衡与观点不确定性纳入分子。
+> **核心判断**：未经正则化的均值方差优化（MVO）在样本外几乎必然跑输等权（$1/N$），因为它本质上是一个“**误差最大化器（Error Maximizer）**”；工程上必须通过**协方差收缩（Shrinkage）** 稳定分母，并用 **Black-Litterman（BL）** 将先验均衡与观点不确定性纳入分子。
 
 ---
 

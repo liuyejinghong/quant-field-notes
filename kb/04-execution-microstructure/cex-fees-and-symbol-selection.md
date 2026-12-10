@@ -20,7 +20,7 @@ summary: "高换手加密策略中手续费与滑点常吃掉过半毛利；选�
 
 ## 有效交易成本与策略盈亏平衡公式
 
-设策略单边换手比例中 Maker 成交占比为 $\alpha \in [0, 1]$，双边年化换手率为 $\text{TO}_{\text{ann}}$，单边 Maker/Taker 费率分别为 $f_m, f_t$，Taker 跨价差与市场冲击成本为 $s_{\text{imp}}$，被动挂单因只在不利用走势时成交所承受的**逆向选择成本（Adverse Selection）**为 $\delta_{\text{AS}}$，则单边有效综合成本为：
+设策略单边换手比例中 Maker 成交占比为 $\alpha \in [0, 1]$，双边年化换手率为 $\text{TO}_{\text{ann}}$，单边 Maker/Taker 费率分别为 $f_m, f_t$，Taker 跨价差与市场冲击成本为 $s_{\text{imp}}$，被动挂单因只在不利用走势时成交所承受的**逆向选择成本（Adverse Selection）** 为 $\delta_{\text{AS}}$，则单边有效综合成本为：
 
 $$c_{\text{eff}} = \alpha\,(f_m + \delta_{\text{AS}}) + (1 - \alpha)\,(f_t + s_{\text{imp}})$$
 

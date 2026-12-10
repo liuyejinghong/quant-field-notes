@@ -44,7 +44,7 @@ $$\text{VR}(q) = \frac{\mathrm{Var}(x_t - x_{t-q})}{q \cdot \mathrm{Var}(x_t - x
 其中 $\rho_k$ 为 $k$ 阶自相关系数：
 - 随机游走原假设下 $\text{VR}(q) = 1$；
 - $\text{VR}(q) < 1$ 表示存在负自相关（均值回归）；$\text{VR}(q) > 1$ 表示存在正自相关（趋势动量）。
-- Lo & MacKinlay 推导了**异方差稳健（Heteroskedasticity-robust）**统计量 $Z^*(q) \sim \mathcal{N}(0, 1)$，专门防止波动率聚集导致的伪显著。
+- Lo & MacKinlay 推导了**异方差稳健（Heteroskedasticity-robust）** 统计量 $Z^*(q) \sim \mathcal{N}(0, 1)$，专门防止波动率聚集导致的伪显著。
 
 ## 实战应用
 

@@ -42,7 +42,7 @@ $$\Delta y_t = \alpha + \delta t + \gamma y_{t-1} + \sum_{i=1}^{p} \phi_i \Delta
 
 $$\Delta \mathbf{Y}_t = \mathbf{\Pi}\mathbf{Y}_{t-1} + \sum_{i=1}^{p-1}\mathbf{\Gamma}_i\Delta \mathbf{Y}_{t-i} + \boldsymbol{\varepsilon}_t, \qquad \mathbf{\Pi} = \boldsymbol{\alpha}\boldsymbol{\beta}^\top$$
 
-其中矩阵 $\mathbf{\Pi}$ 的秩 $r = \text{rank}(\mathbf{\Pi})$ 即为独立协整关系的个数（$0 \le r < N$），$\boldsymbol{\beta}$ 的各列即为协整向量（多资产篮子对冲权重）。通过**迹统计量（Trace Test）**与**最大特征值统计量（Max-Eigenvalue Test）**逐级检验 $H_0: r \le r_0$。
+其中矩阵 $\mathbf{\Pi}$ 的秩 $r = \text{rank}(\mathbf{\Pi})$ 即为独立协整关系的个数（$0 \le r < N$），$\boldsymbol{\beta}$ 的各列即为协整向量（多资产篮子对冲权重）。通过**迹统计量（Trace Test）** 与**最大特征值统计量（Max-Eigenvalue Test）** 逐级检验 $H_0: r \le r_0$。
 
 ## 实战应用
 

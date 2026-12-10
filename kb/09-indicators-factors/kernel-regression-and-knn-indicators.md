@@ -17,7 +17,7 @@ summary: "拆解图表社区最热门的两类统计/ML 指标：居中核回归
 
 # 核回归（Nadaraya-Watson）与在线 k-NN（Lorentzian）指标的原理与重绘/过拟合陷阱
 
-> **核心判断**：社区高赞“AI/统计神指标”之所以在历史图表上神乎其技，核心原因往往只有两个：**非因果双向平滑（重绘）**或**高自由度超参在固定图表窗口上的隐性过拟合**；剔除这两层滤镜后，其真实样本外边际普遍退化至普通加权均线或轻量基线水平。
+> **核心判断**：社区高赞“AI/统计神指标”之所以在历史图表上神乎其技，核心原因往往只有两个：**非因果双向平滑（重绘）** 或**高自由度超参在固定图表窗口上的隐性过拟合**；剔除这两层滤镜后，其真实样本外边际普遍退化至普通加权均线或轻量基线水平。
 
 ---
 
@@ -54,7 +54,7 @@ def causal_nadaraya_watson(price: np.ndarray, bandwidth: float = 8.0, window: in
 
 ## 2. 在线 k-NN 与洛伦兹距离（Lorentzian Classification）
 
-以高赞开源脚本 `Lorentzian Classification` 为代表，其核心思路是将多维标准化指标向量 $\mathbf{x}_t = (\text{RSI}, \text{WT}, \text{CCI}, \text{ADX}, \dots)$ 与历史样本做近似 $k$-近邻匹配，以历史未来 $H$ 根（默认 $H=4$）涨跌标签的投票和作为方向预测，并改用**洛伦兹距离（Lorentzian Distance）**替代欧氏距离：
+以高赞开源脚本 `Lorentzian Classification` 为代表，其核心思路是将多维标准化指标向量 $\mathbf{x}_t = (\text{RSI}, \text{WT}, \text{CCI}, \text{ADX}, \dots)$ 与历史样本做近似 $k$-近邻匹配，以历史未来 $H$ 根（默认 $H=4$）涨跌标签的投票和作为方向预测，并改用**洛伦兹距离（Lorentzian Distance）** 替代欧氏距离：
 
 $$d_L(\mathbf{x}_t, \mathbf{x}_i) = \sum_{m=1}^{d} \ln\!\left(1 + \left|x_{t,m} - x_{i,m}\right|\right)$$
 

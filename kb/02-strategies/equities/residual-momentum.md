@@ -40,7 +40,7 @@ $$R_{i,t-12:t-1} = \underbrace{\sum_{k} \beta_{i,k} F_{k,t-12:t-1}}_{\text{动�
 
 $$r_{i,\tau} - r_{f,\tau} = \alpha_i + \beta_{i,\text{MKT}} \text{MKT}_\tau + \beta_{i,\text{SMB}} \text{SMB}_\tau + \beta_{i,\text{HML}} \text{HML}_\tau + \varepsilon_{i,\tau}$$
 
-提取最近 12 个月跳过最近 1 个月（即 $\tau \in [t-12, t-2]$，共 11 个月）的回归残差 $\hat{\varepsilon}_{i,\tau}$，定义**残差动量得分（Residual Momentum Score）**为残差累计值与其波动率之比：
+提取最近 12 个月跳过最近 1 个月（即 $\tau \in [t-12, t-2]$，共 11 个月）的回归残差 $\hat{\varepsilon}_{i,\tau}$，定义**残差动量得分（Residual Momentum Score）** 为残差累计值与其波动率之比：
 
 $$\text{ResMom}_i(t) = \frac{\sum_{\tau=t-12}^{t-2} \hat{\varepsilon}_{i,\tau}}{\sqrt{\frac{1}{10} \sum_{\tau=t-12}^{t-2} \left(\hat{\varepsilon}_{i,\tau} - \bar{\hat{\varepsilon}}_i\right)^2}}$$
 

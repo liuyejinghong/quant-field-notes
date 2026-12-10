@@ -40,7 +40,7 @@ $$r_{t}^{\text{TSMOM}} = \frac{1}{S_t} \sum_{s=1}^{S_t} \text{sign}\!\left(r_{t-
 
 $$\left(\hat{\sigma}_{t}^{s}\right)^2 = 261 \sum_{i=0}^{\infty} (1 - \delta)\delta^i \left(r_{t-1-i}^{s} - \bar{r}_{t}^{s}\right)^2$$
 
-3. **实务连续信号改进（平滑翻仓，消除符号阶跃）**：纯 $\text{sign}(\cdot)$ 函数在收益穿过零轴时会触发 $+1 \to -1$ 的 $200\%$ 剧烈翻仓。现代 CTA（如 Carver EWMAC 框架）将信号平滑为多周期波动率调整预测并截断至 $[-1, +1]$，同时乘以**工具分散化乘数（IDM）**使跨资产组合实际波动率重新对齐目标水平（如 $10\%\text{–}12\%$）：
+3. **实务连续信号改进（平滑翻仓，消除符号阶跃）**：纯 $\text{sign}(\cdot)$ 函数在收益穿过零轴时会触发 $+1 \to -1$ 的 $200\%$ 剧烈翻仓。现代 CTA（如 Carver EWMAC 框架）将信号平滑为多周期波动率调整预测并截断至 $[-1, +1]$，同时乘以**工具分散化乘数（IDM）** 使跨资产组合实际波动率重新对齐目标水平（如 $10\%\text{–}12\%$）：
 
 $$w_{s,t} = \text{IDM} \cdot w_s^{\text{risk}} \cdot \frac{\sigma_{\text{target,port}}}{\hat{\sigma}_{s,t}} \cdot \text{clip}\!\left(\frac{1}{K}\sum_{k=1}^{K} c_k \frac{r_{s,t-L_k:t}}{\hat{\sigma}_{s,t}\sqrt{L_k}},\ -1,\ +1\right)$$
 

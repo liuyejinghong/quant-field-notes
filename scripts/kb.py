@@ -7,6 +7,7 @@ import json
 import math
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -687,6 +688,56 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
                         )
                         break
                     lj += 1
+
+        # CommonMark CJK emphasis flanking & unescaped currency-$ KaTeX collision guards
+        in_md_code = False
+        in_md_math = False
+        for li, raw_line in enumerate(body_lines_raw, 1):
+            st = raw_line.strip()
+            if st.startswith("```"):
+                in_md_code = not in_md_code
+                continue
+            if in_md_code:
+                continue
+            if st.startswith("$$"):
+                if st == "$$" or st.count("$$") == 1:
+                    in_md_math = not in_md_math
+                continue
+            if in_md_math:
+                continue
+            for m in re.finditer(r"\*\*([^\n*]+?)\*\*", raw_line):
+                if raw_line[: m.start()].count("`") % 2 == 1:
+                    continue
+                inner = m.group(1)
+                if not inner or inner[0].isspace() or inner[-1].isspace():
+                    continue
+                before = raw_line[m.start() - 1] if m.start() > 0 else " "
+                after = raw_line[m.end()] if m.end() < len(raw_line) else " "
+                b_cat = unicodedata.category(before)
+                a_cat = unicodedata.category(after)
+                s_cat = unicodedata.category(inner[0])
+                e_cat = unicodedata.category(inner[-1])
+                if e_cat.startswith(("P", "S")) and (not after.isspace() and not a_cat.startswith(("P", "S"))):
+                    errors.append(
+                        f"{rel}: CommonMark right-flanking bold bug on body line {li}: **{inner}**{after}"
+                    )
+                if s_cat.startswith(("P", "S")) and (not before.isspace() and not b_cat.startswith(("P", "S"))):
+                    errors.append(
+                        f"{rel}: CommonMark left-flanking bold bug on body line {li}: {before}**{inner}**"
+                    )
+
+        body_no_blocks = re.sub(r"```.*?```", "", body, flags=re.S)
+        body_no_blocks = re.sub(r"\$\$.*?\$\$", "", body_no_blocks, flags=re.S)
+        for para in re.split(r"\n\s*\n", body_no_blocks):
+            clean_p = re.sub(r"`[^`]*`", "CODE", para)
+            dollars = [m.start() for m in re.finditer(r"(?<!\\)\$", clean_p)]
+            for idx in range(0, len(dollars) - 1, 2):
+                inner_d = clean_p[dollars[idx] + 1 : dollars[idx + 1]]
+                if (re.search(r"[\u4e00-\u9fff]", inner_d) and "\\text{" not in inner_d) or "\n" in inner_d:
+                    errors.append(
+                        f"{rel}: unescaped currency '$' collides with KaTeX math: {inner_d[:50]!r}"
+                    )
+                    break
 
         line_count = len(text.splitlines())
         if line_count > 380 and meta.get("kind") != "glossary":

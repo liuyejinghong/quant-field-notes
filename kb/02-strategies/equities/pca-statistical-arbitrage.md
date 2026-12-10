@@ -41,7 +41,7 @@ Avellaneda & Lee (2010) 提出**统计因子残差均值回归框架**：利用�
 
 $$\mathbf{C} \mathbf{v}^{(j)} = \lambda_j \mathbf{v}^{(j)}, \qquad \lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_N \ge 0$$
 
-保留前 $K$ 个主成分（Avellaneda & Lee 建议取固定 $K=15$，或取累计解释方差达 55%，机构更常用 **Marchenko-Pastur 随机矩阵理论（RMT）**仅保留大于噪声上界 $\lambda_+ = (1 + \sqrt{N/T})^2$ 的显著特征值）。第 $j$ 个特征组合权重按个股波动率倒数归一化，并生成因子日收益 $F_{j,t}$：
+保留前 $K$ 个主成分（Avellaneda & Lee 建议取固定 $K=15$，或取累计解释方差达 55%，机构更常用 **Marchenko-Pastur 随机矩阵理论（RMT）** 仅保留大于噪声上界 $\lambda_+ = (1 + \sqrt{N/T})^2$ 的显著特征值）。第 $j$ 个特征组合权重按个股波动率倒数归一化，并生成因子日收益 $F_{j,t}$：
 
 $$Q_i^{(j)} = \frac{v_i^{(j)}}{\bar{\sigma}_i}, \qquad F_{j,t} = \sum_{i=1}^{N} Q_i^{(j)} R_{i,t}, \qquad j = 1, \dots, K$$
 

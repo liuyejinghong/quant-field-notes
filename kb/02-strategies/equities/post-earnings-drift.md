@@ -48,7 +48,7 @@ $$\text{SUE}_{i,q}^{\text{AF}} = \frac{\text{EPS}_{i,q}^{\text{Actual}} - \text{
 
 $$\text{EAR}_{i,q} = \prod_{\tau \in \{-1, 0, +1\}}\bigl(1 + r_{i,t_q+\tau}\bigr) - \prod_{\tau \in \{-1, 0, +1\}}\bigl(1 + r_{m,t_q+\tau}\bigr)$$
 
-在机构现代版本中，常将 EPS 意外与**标准化营收意外（SURGE）**及**公告日异常成交量（$\text{Vol}_{t_q} / \text{ADV}_{20}$）**组合，以剔除靠回购或一次性税项“凑出来”的虚假 EPS 超预期：
+在机构现代版本中，常将 EPS 意外与**标准化营收意外（SURGE）** 及**公告日异常成交量（$\text{Vol}_{t_q} / \text{ADV}_{20}$）** 组合，以剔除靠回购或一次性税项“凑出来”的虚假 EPS 超预期：
 
 $$\text{Score}_{i,q}^{\text{PEAD}} = 0.4\,z\bigl(\text{SUE}_{i,q}^{\text{AF}}\bigr) + 0.3\,z\bigl(\text{SURGE}_{i,q}\bigr) + 0.3\,z\bigl(\text{EAR}_{i,q}\bigr)$$
 
@@ -62,7 +62,7 @@ $$\text{Score}_{i,q}^{\text{PEAD}} = 0.4\,z\bigl(\text{SUE}_{i,q}^{\text{AF}}\bi
 ## PIT 滞后处理、中性化与组合构造
 
 1. **精确时间戳对齐（BMO vs AMC，最易泄露的 PIT 环节）**：
-   - 财报发布分为**盘前（BMO, Before Market Open）**、**盘中（Intraday）**与**盘后（AMC, After Market Close）**三类。若某公司于 $t$ 日盘后 16:05 ET 发布财报，市场对该信息的首次正常交易日反应发生在 **$t+1$ 日**！若回测误将 $t$ 日收盘价当作入场价，就会把公告瞬间 $\pm 10\%$ 的跳空收益偷算进 PEAD，导致回测完全失真。
+   - 财报发布分为**盘前（BMO, Before Market Open）**、**盘中（Intraday）** 与**盘后（AMC, After Market Close）** 三类。若某公司于 $t$ 日盘后 16:05 ET 发布财报，市场对该信息的首次正常交易日反应发生在 **$t+1$ 日**！若回测误将 $t$ 日收盘价当作入场价，就会把公告瞬间 $\pm 10\%$ 的跳空收益偷算进 PEAD，导致回测完全失真。
    - **安全执行规则**：BMO 公告定义事件日 $t_0 = t$，最早入场为 $t$ 日收盘（或 $t+1$ 日开盘）；AMC 公告定义有效事件日 $t_0 = t+1$，最早入场为 $t+1$ 日收盘（或 $t+2$ 日开盘）；缺失精确时间戳的历史记录一律强制保守延后至 `rdq + 2` 个交易日入场。
 2. **IBES 未调整原始预期库（防拆股四舍五入陷阱）**：
    - Payne & Thomas（2003）指出，使用 IBES 拆股调整后保留两位小数的 `EPS` 数据计算意外，会因多次拆股把 $0.03$ 的真实意外四舍五入为 $0.00$，彻底破坏排序准确性。必须使用 **IBES Unadjusted（未复权原始值）** 配对同口径的实际 EPS，并仅纳入公告前 90 天内更新过的有效分析师预测。
