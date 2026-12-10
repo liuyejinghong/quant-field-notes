@@ -83,6 +83,7 @@ def bsm_call_greeks(S, K, T, r, sigma):
 ## 关联卡片
 
 - [随机微积分核心：伊藤引理与 GBM](stochastic-calculus-ito-gbm.md)
+- [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](stochastic-volatility-heston-sabr-and-quantlib.md)
 - [波动率风险溢价（VRP）](../02-strategies/options-volatility/volatility-risk-premium.md)
 - [Gamma Scalping 动态对冲](../02-strategies/options-volatility/gamma-scalping.md)
 - [期权偏度与尾部对冲](../02-strategies/options-volatility/options-skew-and-tail-hedging.md)

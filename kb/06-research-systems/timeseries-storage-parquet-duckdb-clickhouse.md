@@ -8,7 +8,8 @@ markets: [multi-asset, equities, futures, crypto-perp]
 tags: [parquet, duckdb, clickhouse, arcticdb, questdb, timeseries, storage]
 evidence: practitioner
 sources:
-  - "Man Group ArcticDB Architecture & Benchmarks"
+  - "man-group/ArcticDB (BSL 1.1 → Apache-2.0 after 2y, 2.9k★) source audit: LICENSE.txt, cpp/arcticdb/version/version_map.hpp, version/snapshot.hpp, column_store/block.hpp, python/arcticdb/options.py"
+  - "optiver/timestamp9 (C PostgreSQL int64 nanosecond extension) source audit"
   - "pst-group/pysystemtrade (GPL-3.0)"
   - "0voice/Awesome-QuantDev-Learn"
 updated: 2026-12-10
@@ -26,7 +27,7 @@ summary: "中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级
 | 方案 | 底层存储形态 | 核心优势 | 致命短板 / 适用边界 |
 | :--- | :--- | :--- | :--- |
 | **Parquet + DuckDB / Polars** | 本地/S3 列式文件 + 嵌入式 OLAP 引擎 | **零服务端运维**、极高压缩比、SQL/Arrow 零拷贝直接喂给 Python/Rust | 无原生并发写入锁、不适合高频实时流式增量追加（Append） |
-| **ArcticDB (Man Group)** | C++ 引擎 + S3/LMDB 对象存储 | 原生为 **DataFrame 版本化与 PIT 快照**设计，支持亿行级快速切片与时间旅行 | 偏 Pandas/DataFrame 生态，跨语言 SQL 生态与实时流聚合弱于 ClickHouse |
+| **ArcticDB (Man Group)** | C++ 核心 + 7 种后端（S3 / LMDB / Mongo / Azure / File / Memory / Coalesced） | 原生为 **DataFrame 版本化与 PIT 快照**设计，支持亿行级快速切片、时间旅行与 `PANDAS`/`PYARROW`/`POLARS` 零拷贝输出 | **许可证红线：BSL 1.1 禁止用于对外“Database Service”**（每版发布 2 年后转 Apache-2.0）；跨语言 SQL 与流式聚合弱于 ClickHouse |
 | **ClickHouse** | 分布式列式 OLAP 数据库（MergeTree） | **百亿行级聚合查询极快**（分钟/Tick 统计、因子计算）、高压缩、SQL 完备 | 内存与磁盘 IO 消耗大，不适合高频单点 Update/Delete，运维复杂度中等 |
 | **QuestDB** | 专门针对金融时序优化的列式库（内存映射 + SIMD） | **极高写入吞吐（百万行/秒）**、原生 `ASOF JOIN`（行情与成交对齐神器）、支持 ILP 协议 | 复杂多表关联与分布式生态不如 ClickHouse 成熟 |
 
@@ -38,8 +39,9 @@ summary: "中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级
    - **首选：分区 Parquet（按 `symbol/date` 或 `year/month` 分区）+ DuckDB + Polars**。
    - 无需启动任何数据库守护进程，单机 NVMe SSD 上 DuckDB 扫描上亿行 K 线仅需数百毫秒，且天然兼容对象存储（S3/R2）。
 2. **多研究员协同 / 需严格 Point-in-Time 数据版本回溯（$500\text{ GB} \sim 10\text{ TB}$）**：
-   - **首选：ArcticDB**（亦为 PySystemTrade 默认生产后端之一）。
+   - **首选：ArcticDB**（Man Group 开源，亦为 PySystemTrade 默认生产后端之一）。
    - 每次写入新批次特征或修正历史复权因子自动生成不可变版本（Snapshot），保证去年跑的回测今天能 100% 复现完全相同的输入矩阵。
+   - **源码审计细节（`man-group/ArcticDB`）**：默认切分参数为 `rows_per_segment=100_000`、`columns_per_segment=127`（`python/arcticdb/options.py`，开启 `dynamic_schema=True` 时退化为单列切片）；版本管理由 `version_map.hpp` 的 `VersionMapImpl` 与 tombstone 机制维护（调用 `remove_and_rewrite_version_keys` 清理旧键时源码明确警告版本号与时间戳可能偏离预期）；原生支持 `OutputFormat.{PANDAS, PYARROW, POLARS}`。**商业选型务必核查 `LICENSE.txt`**：其为 BSL 1.1 协议，内部自研投研免费，但 Additional Use Grant 明确禁止拿它搭建面向第三方的托管“Database Service”（每版发布满 2 年后转为 Apache-2.0）。
 3. **高频做市 / 全市场 L2/L3 逐笔录盘与实时大盘监控（$1\text{ TB} \sim 50\text{ TB+}$）**：
    - **实时写入 + 行情对齐首选 QuestDB**（利用原生 `ASOF JOIN` 毫秒级对齐盘口快照与成交）；
    - **历史全市场多维统计分析首选 ClickHouse**（按 `symbol, toYYYYMM(ts)` 分区与排序键设计）。
@@ -49,7 +51,7 @@ summary: "中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级
 ## 3. 工程避坑准则
 
 1. **严禁“百万小文件灾难”**：切勿按“每品种每天一个 10KB Parquet”存储，元数据读取会拖垮文件系统；单 Parquet 文件目标大小应控制在 **64MB–512MB**（或按月/年合并 Compaction）。
-2. **时区与精度统一**：全库统一使用 **UTC 纳秒或微秒级整数时间戳（`int64`）**，严禁混用本地时区字符串或浮点数时间戳。
+2. **时区与精度统一**：全库统一使用 **UTC 纳秒或微秒级整数时间戳（`int64`）**，严禁混用本地时区字符串或浮点数时间戳（若底层使用 PostgreSQL 存高频时序，可参考 Optiver 开源的 `optiver/timestamp9` C 扩展，用 `int64` 原生存储 Unix Epoch 纳秒时间戳以绕开 Postgres 默认微秒 `timestamptz` 截断）。
 3. **价格与数量精度**：存储原始撮合数据时使用 `Decimal` 或定点数整数，避免 `float32` 导致长序列累加或微结构价差计算出现精度漂移。
 
 ---

@@ -174,6 +174,13 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["favorite-longshot", "longshot", "flb", "optimism-tax", "maker-taker-gap", "wealth-transfer", "热门冷门偏差", "冷门偏差", "乐观税", "做市者吃单者"],
     ["failure-library", "kill-test", "failure-taxonomy", "jsonl-regression", "失败案例库", "失败机制", "杀伤测试", "反向信号测试"],
     ["opensourceap", "crosssection", "open-source-asset-pricing", "signaldoc", "openassetpricing", "开源资产定价", "因子复现基准", "异象复现"],
+    ["rmt", "random-matrix", "marchenko-pastur", "rie", "rotational-invariant", "covariance-cleaning", "随机矩阵", "协方差去噪", "旋转不变估计量"],
+    ["metaorder", "propagator", "llob", "latent-liquidity", "impact-decay", "ancerno", "母单", "传播子", "潜在流动性", "冲击衰减"],
+    ["closing-auction", "closing-cross", "noii", "far_price", "near_price", "moc", "loc", "收盘集合竞价", "收盘竞价", "集合竞价失衡"],
+    ["pod-shop", "multi-manager", "center-book", "internal-crossing", "pass-through", "single-book", "多经理", "中央账本", "内部撮合", "单一大模型池"],
+    ["basket-options", "reg-t", "senate-psi", "renaissance", "rentech", "medallion", "一篮子期权", "篮子期权", "税务套利"],
+    ["heston", "sabr", "shifted-sabr", "little-heston-trap", "quantlib", "lazyobject", "pricingengine", "随机波动率", "波动率微笑", "分支割线"],
+    ["arcticdb", "bsl", "gs-quant", "timestamp9", "jane-street", "aqr", "cfm", "optiver", "man-institute", "机构研究"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

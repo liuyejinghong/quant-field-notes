@@ -11,6 +11,7 @@ sources:
   - "O'Neil, W. J. (1988), How to Make Money in Stocks (Distribution Days & FTD)"
   - "McClellan, S. & M. (1969), Patterns for Profit (McClellan Oscillator)"
   - "tradermonty/claude-trading-skills (MIT) — Market breadth & institutional distribution tracking patterns"
+  - "aaajiao/RSI--Breadth-Multi-Factor-Indicator (MIT, Pine Script v6) source audit"
 updated: 2026-12-10
 summary: "市场广度通过全市场上涨家数、新高新低比与机构放量派发日计数，捕捉指数被少数权重股掩盖的内部恶化，用于大盘仓位风险开关而非单只标的择时。"
 ---
@@ -57,6 +58,7 @@ pct_above_sma50 = (close_panel > close_panel.rolling(50).mean()).mean(axis=1)
 - **派发日规则的量化脆弱性**：`跌幅 >= 0.2%` 与 `25 日滚动窗口` 属于经验阈值，在高频程序化做市与期权到期日（OPEX）主导的现代成交量结构下，单日放量往往源于衍生品对冲而非机构主动派发。
 - **新股/退市股与指数样本偏差**：计算全市场 AD Line 若未清洗优先股、封闭式基金或权证，会被利率敏感型品种污染股票广度信号（建议限定为普通股或核心指数成分股）。
 - **加密长尾山寨币流动性稀释**：若把数千个低流动性新币全部纳入广度等权统计，新币上线初期的普跌会系统性拉低整体广度读数，掩盖主流币真实强度。
+- **社区多因子广度抄底评分脚本审计反例（`aaajiao/RSI--Breadth-Multi-Factor-Indicator`，MIT，Pine v6）**：该类工具将波动率自适应 RSI、市场广度（`MMFI/MMTH`）、涨跌成交量（`USI:UVOL/DVOL/ADD`）、指数回撤阶梯加分（`>5%/10%/20%`）与 `SPY/QQQ/IWM` 三指数共振合成为不对称打分表（`maxBuyScore=8 / maxSellScore=9`）。其工程层面的 `f_secDaily`（用 `close[1] + lookahead_on` 取上一确认日线）、`varip` 告警去重状态机及 Python 单测值得参考；但实读源码可见两处致命量化短板：① 全部权重、分级（A/B/C）与冷却倍率均为经验硬编码，缺乏公开样本外收益与过拟合检验；② 默认推荐开启的日内 `useLiveData` 分支经 `f_secDailyLive` 调用 `request.security(_sym, "D", [close[1], close], ..., barmerge.lookahead_on)`，会在历史日内 K 线上把**当日最终收盘广度回填到盘中每根 K 线**（典型未来函数泄漏），严禁直接以图表历史标记评估胜率。
 
 ### 工程构造清单
 - 股票池需先按日均成交额（ADV）与普通股类型过滤，剔除停牌与退市僵尸标的；
@@ -70,3 +72,4 @@ pct_above_sma50 = (close_panel > close_panel.rolling(50).mean()).mean(axis=1)
 - [趋势过滤资产配置](../02-strategies/multi-asset/trend-filter-asset-allocation.md)
 - [回撤与崩盘管理](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [加密截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)
+- [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](technical-indicator-computation-pitfalls.md)

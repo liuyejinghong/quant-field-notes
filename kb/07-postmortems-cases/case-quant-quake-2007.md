@@ -67,4 +67,6 @@ Khandani & Lo (2007) 的实证复盘显示，行业内大量统计套利与多�
 
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [案例尸检：2009 动量崩盘与动态波动率缩放补救](case-momentum-crash-2009.md)
+- [案例尸检：2014 一篮子期权杠杆与税务监管红线（美国参议院 PSI 调查报告）](case-basket-options-tax-leverage-2014.md)
+- [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](../06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md)
 - [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)

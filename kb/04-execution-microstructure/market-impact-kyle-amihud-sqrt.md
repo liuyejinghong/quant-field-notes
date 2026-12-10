@@ -11,6 +11,7 @@ sources:
   - "Albert S. Kyle (1985), Continuous Auctions and Insider Trading, Econometrica"
   - "Yakov Amihud (2002), Illiquidity and Stock Returns, Journal of Financial Markets"
   - "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices"
+  - "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498"
 updated: 2026-12-10
 summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前精确测算策略的真实资金容量天花板。"
 ---
@@ -42,6 +43,13 @@ $$\text{Impact}(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
   1. 冲击对单量呈凹函数（$\sqrt{Q/V}$），意味着把 10% ADV 的单子再放大 4 倍到 40% ADV，单笔相对冲击只翻 2 倍，但总金额损失翻 8 倍；
   2. 在相同换手率下，当资产波动率 $\sigma$ 翻倍或成交量 $V$ 腰斩时，冲击成本会同步暴涨，直接挤压高换手策略的容量极限。
 
+### 机构实盘大样本实证：为什么学术估算常比一线机构高出一个数量级
+
+Frazzini, Israel & Moskowitz (2018, AQR, *Trading Costs*) 基于横跨 19 年、21 个发达股票市场、约 10,000 只股票、总成交额高达 **\$1.7 万亿美元** 的机构真实成交账本，得出三项修正传统认知的实证结论：
+1. **实盘成本远低于传统学术模型估算**：通过耐心拆单、避免追价并主动做流动性提供者（被动挂单而非扫单），顶级机构真实实现的市场冲击往往不到早期学术文献（如基于日内价差与全额吃单假设）估算值的 **十分之一**。
+2. **执行方式决定因子容量天花板**：像规模、价值、动量等经典异象（见其 2012 前作）的真实容量不是静态常数，而是**信号半衰期 × 执行耐心**的函数——信号衰减慢的策略可以花数日被动吸收对手盘，容量较激进 Taker 执行高出数倍。
+3. **动态衰减与母单动力学**：平方根公式只刻画执行结束瞬间的峰值冲击；关于潜在订单簿（LLOB）推导、永久信息冲击与瞬态机械冲击的分离，以及 ANcerno 超过 800 万笔机构母单跨日慢衰减实证，详见 [母单冲击动力学](metaorder-propagator-latent-liquidity-impact-decay.md)。
+
 ---
 
 ## 3. 策略资金容量（Capacity）测算落地法
@@ -64,6 +72,7 @@ $$\text{Impact}(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
 
 ## 关联卡片
 
+- [母单冲击动力学：传播子模型、潜在订单簿（LLOB）与大样本慢衰减实证](metaorder-propagator-latent-liquidity-impact-decay.md)
 - [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)

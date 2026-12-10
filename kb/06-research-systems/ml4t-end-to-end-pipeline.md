@@ -10,6 +10,7 @@ evidence: practitioner
 sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning"
+  - "Jane Street Tech Blog: Real World Machine Learning & Flex Model (Event-Driven Feature Engineering); Kaggle Real-Time Market Data Forecasting"
 updated: 2026-12-10
 summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄漏特征/标签管道、Purged K-Fold 交叉验证与信号到组合优化的四层架构，核心在防过拟合与可复现治理。"
 ---
@@ -63,7 +64,8 @@ summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄
 
 1. **先建强线性基线（Ridge/ElasticNet）与 GBDT 基准**：任何复杂深度学习模型（LSTM/Transformer）必须在相同 PIT 数据、相同摩擦成本与相同 Purged CV 下稳定战胜 LightGBM，才允许进入候选池。
 2. **因果与可解释性审查（SHAP + 因子消融）**：定期检查树模型 Top 特征的 SHAP 归因是否符合金融经济学直觉；若模型高度依赖某个不可解释的日历伪相关（如周几效应或单一数据商编号），立即剔除。
-3. **特征注册表与版本冻结（Feature Store）**：训练与实盘推理必须调用**同一套特征计算代码**（或从同一 Feature Store 读取），严禁“离线用 Pandas 算全表、线上用 SQL 近似重写”。
+3. **特征注册表与版本冻结（Feature Store）**：训练与实盘推理必须调用**同一套特征计算代码**（或从同一 Feature Store 读取），严禁“离线用 Pandas 算全表、线上用 SQL 近似重写”。一线做市机构（如 Jane Street *Flex Model* 架构）进一步采用**事件驱动声明式特征引擎**，在历史逐笔回放与微秒级实时流上执行同一份特征计算图。
+4. **用硬经济边界替代无约束黑盒拟合（Jane Street *Real World ML* 原则）**：面对金融数据的极低信噪比、肥尾与剧烈非平稳（如 Jane Street 实盘与 Kaggle *Real-Time Market Data Forecasting* 所展示的 Regime 漂移），应优先把 ETF 申赎套利边界、交割与结算约束等硬市场规则编码进模型结构或目标函数，而非指望无约束深度网络在有限样本里自行“学出”无套利边界。
 
 ---
 
@@ -81,3 +83,4 @@ summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄
 - [量化模型选型：树模型 vs Transformer vs 线性模型在低信噪比下的表现](transformer-vs-tabular-in-quant.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](../05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
 - [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](alternative-data-and-nlp-sentiment.md)
+- [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)

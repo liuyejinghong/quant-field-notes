@@ -14,6 +14,7 @@ sources:
   - "Prediction-market & CTA component repos (Polymarket/py-clob-client, Polymarket/poly-market-maker, ImMike/polymarket-arbitrage, vnpy/vnpy_ctastrategy, tschm/TinyCTA)"
   - "QuantConnect/Lean, polakowo/vectorbt, hello245m/free-stockdb, FinRL-Trading source audits (see sources/README.md)"
   - "Formulaic alpha mining & Alpha101 replication audits (ICT-FinD-Lab/alphagen, trevorstephens/gplearn, yli188/WorldQuant_alpha101_code, STHSF/alpha101)"
+  - "Institutional open-source infrastructure audits (man-group/ArcticDB, goldmansachs/gs-quant, optiver/timestamp9, lballabio/QuantLib)"
 updated: 2026-12-10
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -43,7 +44,9 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |
 | :--- | :---: | :--- | :--- |
 | **`microsoft/qlib`** | Python/C++ | AI 导向横截面因子研究与滚动验证标杆（支持 Alpha158/360、树/深度模型、组合回测与 `RD-Agent`）。 | 强在股票/多标的截面研究与实验管理，**不是实盘执行引擎**。 |
-| **`lballabio/QuantLib`** | C++/Python | 金融工程与衍生品定价界开源绝对标准（期权 Greeks、波动率曲面、利率期限结构、蒙特卡洛）。 | 期权/固收量化核心底座，API 偏重但数值精度经数十年机构验证。 |
+| **`lballabio/QuantLib`** | C++/Python | 维护 26 年（★7.9k，Modified BSD 3-Clause）的金融工程与衍生品定价绝对标准；核心为 `Instrument`/`PricingEngine` 解耦、`LazyObject` 惰性缓存、无割线 `AnalyticHestonEngine` 与 Shifted SABR。 | 纯估值/曲线/Greeks 底座，**不含回测撮合与实盘 OMS**；Python SWIG 高频循环须复用合约句柄更新 `Quote`，见[随机波动率与 QuantLib 架构卡](../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)。 |
+| **`goldmansachs/gs-quant`** | Python | 高盛开源衍生品与跨资产风险 SDK（★14.7k，Apache-2.0），包含类型化回测/风险请求接口（`PnlExplain`/`EquityMarketModel`）以及官方 `mcp/` 与 `skills/` 范例。 | **薄客户端，本地无撮合与市场冲击引擎**：`Backtest` 经 `GsBacktestApi` 远程在 GS 后端执行且强制依赖机构 `GsSession` 凭据，切勿与 LEAN/Nautilus 等本地开源回测引擎混为一谈。 |
+| **`optiver/timestamp9`** | C | Optiver 开源的 PostgreSQL 纳秒级 `int64` 时间戳扩展（★129），用于绕开 Postgres 默认微秒精度限制。 | 轻量基础设施插件，无交易逻辑；可作高频时序落库的时间戳精度参考，见[量化时序存储选型卡](timeseries-storage-parquet-duckdb-clickhouse.md)。 |
 | **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |
 | **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |
 | **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |
@@ -142,3 +145,5 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [预测市场 CLOB 做市：三资产库存与 sqrt 恒定函数阶梯](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
+- [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)

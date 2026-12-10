@@ -28,7 +28,7 @@ summary: "系统梳理技术指标与量化因子从回测到实盘最常见的 
 - **修复**：实盘流式拉取的最小预热窗口不得低于 `5 × 最大周期`（例如用 `EMA(50)` 至少预热 `250` 根 K 线）；回测与实盘强制使用完全一致的初始化口径与预热裁剪规则。
 
 ### 坑 2：隐性重绘与未来窗口（Repainting）
-- **现象**：调用 ZigZag、双侧 `swing_highs_lows(L=50)`、居中核回归（Nadaraya-Watson 默认模式）、未做收盘确认的跨周期合并（如把 4h 未走完的 EMA 提前广播到 1h K 线）、Pine Script `request.security(..., [high, low], lookahead=barmerge.lookahead_on)` 中混入**未偏移的当前大周期极值**（历史图在整点开盘即提前偷看整个大周期的最终高低点）、或 `Ichimoku Chikou` 误用 `shift(-26)`。
+- **现象**：调用 ZigZag、双侧 `swing_highs_lows(L=50)`、居中核回归（Nadaraya-Watson 默认模式）、未做收盘确认的跨周期合并（如把 4h 未走完的 EMA 提前广播到 1h K 线）、Pine Script `request.security(..., [high, low], lookahead=barmerge.lookahead_on)` 中混入**未偏移的当前大周期极值或当日实时广度**（如 `request.security(_sym, "D", [close[1], close], ..., lookahead_on)` 的第二项在历史日内 K 线上直接将当日最终收盘值回填至开盘时段，见 `aaajiao/RSI--Breadth-Multi-Factor-Indicator` 审计）、或 `Ichimoku Chikou` 误用 `shift(-26)`。
 - **修复**：对任意指标做**逐 Bar 截断一致性测试（Prefix Invariance Test）**：只喂入 `[0..t]` 数据算出的 `indicator[t]`，必须与喂入全量 `[0..T]` 数据算出的 `indicator[t]` 比特级（或浮点容差内）完全相等；多周期请求强制只引用已收盘偏移值 `[1]`（或关闭 `lookahead` 并在收盘后采样）。
 
 ### 坑 3：伪多因子与高度多重共线性（Indicator Soup）

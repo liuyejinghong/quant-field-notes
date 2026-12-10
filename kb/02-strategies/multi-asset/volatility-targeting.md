@@ -9,7 +9,8 @@ tags: [multi-asset, volatility, targeting, volatility-managed, leverage-cap, ewm
 evidence: peer-reviewed
 sources:
   - "Moreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4), 1611-1644."
-  - "Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & van Hemert, O. (2018). *The Impact of Volatility Targeting.* Journal of Portfolio Management, 45(1), 14-33."
+  - "Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & van Hemert, O. (2018). *The Impact of Volatility Targeting.* Journal of Portfolio Management, 45(1), 14-33 (Man Institute)."
+  - "Harvey, C. R., Hoyle, E., Rattray, S., Sargaison, M., Taylor, D. & van Hemert, O. (2019). *The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?* Journal of Portfolio Management / SSRN 3383173 (Man Institute)."
   - "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-10
@@ -80,7 +81,7 @@ def vol_target_exposure(rets, prev_w, target_vol=0.12, max_lev=1.5, buffer_rel=0
 
 ## 学术与实证表现边界
 
-Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、盈利、投资等）上测得，按月度已实现方差倒数缩放可将市场组合夏普从约 $0.45$ 提升至 $0.60+$，对动量因子（规避动量崩盘）改善尤为惊人。Harvey et al. (2018) 进一步在 1926–2017 年跨资产样本中确认：波动率目标化在**股票与信用债等风险资产**上显著提高夏普并降低最大回撤与负偏度，但在**政府债券、外汇与商品**上几乎不提升夏普比率（仅起到稳定波动水平的作用）。Cederburg et al. (2020) 的严肃反驳指出，计入实时参数估计、$1.5\times$ 杠杆上限与交易成本后，波动率管理在大量样本外股票因子上并未显著跑赢静态买入持有，其真正稳健的优势是**显著压缩极端左尾与避免复利深度回撤**。
+Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、盈利、投资等）上测得，按月度已实现方差倒数缩放可将市场组合夏普从约 $0.45$ 提升至 $0.60+$，对动量因子（规避动量崩盘）改善尤为惊人。Man Institute 的 Harvey et al. (2018) 进一步在 1926–2017 年跨资产样本中确认：波动率目标化在**股票与信用债等风险资产**上显著提高夏普并降低最大回撤与负偏度，但在**政府债券、外汇与商品**上几乎不提升夏普比率（仅起到稳定波动与削减极端左尾的作用）；其续作 *The Best of Strategies for the Worst of Times*（Harvey et al., 2019）将波动率目标化置于完整的危机对冲工具箱（看跌期权、信用做空、长期国债、动态趋势跟踪）中横向对比，结论是：单纯波动率缩放成本极低且无持续期权权利金失血，但对**持续性熊市**最有效，对突袭式闪崩仍需搭配动态趋势或尾部保护。Cederburg et al. (2020) 的严肃反驳指出，计入实时参数估计、$1.5\times$ 杠杆上限与交易成本后，波动率管理在大量样本外股票因子上并未显著跑赢静态买入持有，其真正稳健的优势是**显著压缩极端左尾与避免复利深度回撤**。
 
 ## 失效方式与反面证据
 
@@ -92,6 +93,7 @@ Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、
 
 - Moreira, A. & Muir, T. (2017). *Volatility-Managed Portfolios.* Journal of Finance, 72(4), 1611-1644.
 - Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & van Hemert, O. (2018). *The Impact of Volatility Targeting.* Journal of Portfolio Management, 45(1), 14-33.
+- Harvey, C. R., Hoyle, E., Rattray, S., Sargaison, M., Taylor, D. & van Hemert, O. (2019). *The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?* SSRN 3383173.
 - Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1), 95-117.
 
 ## 关联卡片

@@ -77,6 +77,7 @@ BL 模型不直接预测绝对收益 $\mu$，而是从**市场均衡先验**出�
 ## 关联卡片
 
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](hierarchical-risk-parity-hrp.md)
+- [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
 - [仓位管理](kelly-criterion.md)

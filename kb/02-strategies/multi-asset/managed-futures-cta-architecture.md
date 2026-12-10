@@ -12,6 +12,7 @@ sources:
   - "Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017). *A Century of Evidence on Trend-Following Investing.* Journal of Portfolio Management, 44(1), 15-29."
   - "Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. & Vrugt, E. B. (2018). *Carry.* Journal of Financial Economics, 127(2), 197-225."
   - "Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1)."
+  - "Garg, A., Goulding, C. L., Harvey, C. R. & Mazzoleni, M. G. (2019). *Momentum Turning Points.* SSRN 3489539."
   - "Robert Carver (2015), Systematic Trading；pst-group/pysystemtrade (GPL-3.0) 架构评析"
 updated: 2026-12-10
 summary: "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。"
@@ -37,7 +38,7 @@ summary: "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资�
 $$r^{\text{CTA}}_t = \sigma_{\text{target}} \cdot L_t \cdot \frac{1}{S_t}\sum_{s=1}^{S_t}\frac{1}{K}\sum_{k=1}^{K}\omega_k\,\mathrm{sign}\!\left(r^{s}_{t-L_k:t-1}\right)\frac{r^{s}_{t}}{\hat\sigma^{s}_{t-1}}, \qquad L_t = \min\!\left(L_{\max},\,\frac{\sigma_{\text{target}}}{\hat\sigma^{\text{port}}_t}\right)$$
 
 1. **广度**（$S_t$ 个市场）：Moskowitz-Ooi-Pedersen (2012) 的 58 市场版式；板块等风险预算防止"25 个商品 vs 6 个股指"把风险倾斜到商品。
-2. **速度集成**（$k = 1..K$，权重 $\omega_k$）：多回看期 $L_k$ 的信号取平均，把 $\pm 1$ 的符号阶跃磨成连续仓位；Carver 的 EWMAC 用快慢均线差实现同样的事。
+2. **速度集成**（$k = 1..K$，权重 $\omega_k$）：多回看期 $L_k$ 的信号取平均，把 $\pm 1$ 的符号阶跃磨成连续仓位；Carver 的 EWMAC 用快慢均线差实现同样的事。Garg, Goulding, Harvey & Mazzoleni (2019, *Momentum Turning Points*, SSRN 3489539) 将市场状态按**慢趋势与快趋势是否同向**划分为牛市、熊市、回调与反弹四象限——在快慢信号分歧的“动量拐点”阶段，纯慢速趋势最容易遭遇剧烈回吐，动态组合快慢速度（或在中高速段降权慢信号）是机构 CTA 控制拐点回撤的核心抓手。
 3. **两层风险缩放**：市场层 $1/\hat\sigma^{s}_{t-1}$ 让每个市场贡献相同的风险；组合层 $L_t$ 把实现组合波动对齐到 $\sigma_{\text{target}}$，并用 $L_{\max}$ 封顶。Hurst-Ooi-Pedersen (2017) 的"趋势跟踪指数"正是以固定波动率版本发布的。
 4. **袖套叠加**：每个袖套先标准化为均值绝对值 10、封顶 ±20 的 Forecast，再按 FDM / IDM 合成（见 [Carver 预测缩放卡](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)）。袖套权重按"样本外扩展窗口"而非全样本优化给出，这是 PySystemTrade 的 Handcrafting 思路。
 
