@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **203** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **205** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -16,10 +16,10 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 18 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 71 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 15 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 16 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 17 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 12 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 22 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 23 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 16 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 22 |
@@ -136,6 +136,7 @@ python3 scripts/kb.py map
 | [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md) | `data-hygiene` | `pitfall` | `empirical` | 非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。 |
 | [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) | `engine-design` | `architecture` | `practitioner` | 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。 |
 | [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md) | `engine-realism` | `pitfall` | `empirical` | 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。 |
+| [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md) | `engine-realism` | `pitfall` | `practitioner` | VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。 |
 | [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md) | `forensics` | `checklist` | `peer-reviewed` | 实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。 |
 | [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md) | `metrics` | `concept` | `peer-reviewed` | 夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。 |
 | [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md) | `overfitting` | `checklist` | `peer-reviewed` | 单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。 |
@@ -201,6 +202,7 @@ python3 scripts/kb.py map
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
 | [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md) | `execution-frameworks` | `architecture` | `practitioner` | vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（CtaTemplate → BacktestingEngine → CtaEngine + CTP），但其回测统计把线性年化命名为 CAGR、用 240 天年化收益却用 252 天年化下行风险，模板固定手数与 ±5 价格偏移忽略波动率与 pricetick。 |
+| [LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦](kb/06-research-systems/lean-engine-architecture.md) | `execution-frameworks` | `architecture` | `practitioner` | LEAN 用 Universe→Alpha→PortfolioConstruction→Execution→RiskManagement 五阶段把信号、权重、下单与风控解耦，但撮合保真度只等于各资产 FillModel+FeeModel 的组合，且实盘连接器与数据都不在主仓库，自托管成本远高于 README 宣称。 |
 | [Passivbot 架构审计：Rust 核心 DCA 机器人、动态间距、unstuck 认亏与回测真实度边界](kb/06-research-systems/passivbot-architecture.md) | `execution-frameworks` | `architecture` | `practitioner` | Passivbot 是 Rust 核心的多币种 DCA/马丁类机器人标杆：钱包敞口硬上限、次几何加仓、动态间距与 unstuck 认亏构成能活下来的风控骨架，但其 K 线穿价成交、同根先止盈后入场与净值下限强平三项假设使回测系统性偏乐观。 |
 | [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md) | `factors` | `architecture` | `practitioner` | 加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。 |
 | [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](kb/06-research-systems/hftbacktest-architecture.md) | `frameworks` | `architecture` | `practitioner` | HftBacktest 专为高频做市与挂单策略设计，通过精确建模双向网络延迟与多种盘口队列位置模型，揭穿传统 K 线回测中“挂单必成交”的幻觉。 |

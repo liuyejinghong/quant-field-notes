@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 203,
+  "card_count": 205,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -15,7 +15,7 @@
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
       "en": "Backtesting & Validation",
-      "count": 15
+      "count": 16
     },
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
@@ -30,7 +30,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 22
+      "count": 23
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -3270,7 +3270,7 @@
       "updated": "2026-12-10",
       "summary": "实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。",
       "path": "kb/03-backtesting-validation/live-backtest-discrepancy-debugging.md",
-      "lines": 75,
+      "lines": 77,
       "headings": [
         "1. 第一层：时钟与行情数据同源排查",
         "2. 第二层：信号与策略状态机对齐（零摩擦基线）",
@@ -3280,7 +3280,7 @@
         "失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 实盘与回测偏差的系统排查手册\n\n> **核心判断**：实盘跑输回测时，绝不能凭直觉“调大一点滑点”了事。必须拿**同一段实盘时间窗的历史行情**重跑回测，按**数据同源 → 信号一致 → 订单与拒单 → 成交价差（Implementation Shortfall）** 四层漏斗做逐笔对齐，定位每一 bps 偏差的精确归因。\n\n---\n\n## 1. 第一层：时钟与行情数据同源排查\n\n- [ ] **K 线合成边界对齐**：实盘 WebSocket 推送的最后一根未收盘 K 线（`is_closed = false`）是否误触发了信号？回测 K 线时间戳是柱起点（`open_time`）还是柱终点（`close_time`）？\n- [ ] **历史数据与实时流口径一致**：REST 补拉的历史 K 线是否经过交易所清洗/重写，而实盘接到的实时 Tick 存在乱序、丢包或未合并的碎单？\n- [ ] **资金费率与复权因子快照**：永续合约实盘按整点资金费率与标记价格结算，回测是否使用了近似常数或对齐错位？\n\n---\n\n## 2. 第二层：信号与策略状态机对齐（零摩擦基线）\n\n- [ ] **把实盘录制的原始行情回灌回测引擎**：比较同一毫秒/同一根 K 线下的特征值与信号值（如指标小数点后 6 位是否完全一致）。\n- [ ] **初始化预热长度（Warmup）一致**：实盘重启后拉取的冷启动历史长度（如 200 根 vs 1,000 根 K 线）对 EMA、递归波动率或状态机的影响是否已收敛？\n- [ ] **仓位与挂单在途状态（In-Flight Orders）**：实盘存在部分成交（Partial Fill）、撤单未确认（Pending Cancel）或交易所拒单，回测是否假设所有撤改单瞬间生效？\n\n---\n\n## 3. 第三层：撮合与队列位置失真排查（参考 `hftbacktest`）\n\n| 现象 | 最可能的回测失真源 | 排查与修复动作 |\n| :--- | :--- | :--- |\n| 实盘限价单大量踏空 | 回测使用“触碰即成交”或过于乐观的队列位置 | 改为严格穿透或接入概率队列衰减模型，核对擦边未成交率 |\n| 实盘止损成交价明显更差 | 止损触发延迟 + 市价单吃穿多档深度 | 检查 `STOP_MARKET` 是否误用 Maker 费率，加入跳空穿价与盘口深度冲击 |\n| 实盘频繁出现意外 Taker 费 | Post-Only 被拒后回退逻辑或追价触发跨盘口 | 对账每笔成交的 `is_maker` 标志位，检查盘口瞬移时的 `order_latency` |\n| 实盘与回测方向一致但晚 1–2 档 | 忽略行情到达延迟（Feed Latency）与下单往返延迟（Order Latency） | 在回测注入实测 P50/P95 双边网络延迟分布 |\n\n---\n\n## 4. 第四层：执行成本与风控拦截归因\n\n- [ ] **最小下单精度与名义门槛（Lot Size / Min Notional）**：实盘因精度截断或低于最小名义金额被拒单，回测是否允许任意小数成交？\n- [ ] **账户级并发与风控占额**：多策略共享保证金时，实盘因余额被其他挂单占用导致拒单，回测单策略独立账本未体现该约束。\n- [ ] **API 限频与撤单队列拥堵**：剧烈行情下交易所 API 限频（Rate Limit）或撮合队列拥堵导致部分撤改单排队数秒，引发额外超时或重挂失败。\n\n## 5. 标准对账交付物\n\n1. **逐笔匹配表**：记录每一笔信号的 `signal_ts`、回测预期成交价、实盘实际成交价及单笔偏差（bps）。\n2. **偏差归因瀑布图**：按“数据时钟 → 信号逻辑 → 队列/延迟 → 费率/精度”四层累计贡献度，定位首要失真源。\n\n---\n\n## 失效方式与常见陷阱\n\n- **只对比总收益率而忽略交易明细对齐**：两套系统可能恰好在不同日子各赚各的、总收益接近，但实际上信号逻辑已经完全错位。\n- **拿聚合后的 1m K 线去排查毫秒级执行偏差**：高频或突破追单策略的滑点发生在秒级盘口真空中，必须录制 L2 订单簿与逐笔成交流才能定位。\n\n---\n\n## 关联卡片\n\n- [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)\n- [交易亏钱法医级诊断手册](trade-loss-forensics.md)\n- [交易成本分析 TCA 四项拆解](../04-execution-microstructure/slippage-decomposition-tca.md)\n- [高频回测中的概率队列位置与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md)"
+      "body_excerpt": "# 实盘与回测偏差的系统排查手册\n\n> **核心判断**：实盘跑输回测时，绝不能凭直觉“调大一点滑点”了事。必须拿**同一段实盘时间窗的历史行情**重跑回测，按**数据同源 → 信号一致 → 订单与拒单 → 成交价差（Implementation Shortfall）** 四层漏斗做逐笔对齐，定位每一 bps 偏差的精确归因。\n\n---\n\n## 1. 第一层：时钟与行情数据同源排查\n\n- [ ] **K 线合成边界对齐**：实盘 WebSocket 推送的最后一根未收盘 K 线（`is_closed = false`）是否误触发了信号？回测 K 线时间戳是柱起点（`open_time`）还是柱终点（`close_time`）？\n- [ ] **历史数据与实时流口径一致**：REST 补拉的历史 K 线是否经过交易所清洗/重写，而实盘接到的实时 Tick 存在乱序、丢包或未合并的碎单？\n- [ ] **资金费率与复权因子快照**：永续合约实盘按整点资金费率与标记价格结算，回测是否使用了近似常数或对齐错位？\n\n---\n\n## 2. 第二层：信号与策略状态机对齐（零摩擦基线）\n\n- [ ] **把实盘录制的原始行情回灌回测引擎**：比较同一毫秒/同一根 K 线下的特征值与信号值（如指标小数点后 6 位是否完全一致）。\n- [ ] **初始化预热长度（Warmup）一致**：实盘重启后拉取的冷启动历史长度（如 200 根 vs 1,000 根 K 线）对 EMA、递归波动率或状态机的影响是否已收敛？\n- [ ] **仓位与挂单在途状态（In-Flight Orders）**：实盘存在部分成交（Partial Fill）、撤单未确认（Pending Cancel）或交易所拒单，回测是否假设所有撤改单瞬间生效？\n\n---\n\n## 3. 第三层：撮合与队列位置失真排查（参考 `hftbacktest`）\n\n| 现象 | 最可能的回测失真源 | 排查与修复动作 |\n| :--- | :--- | :--- |\n| 实盘限价单大量踏空 | 回测使用“触碰即成交”或过于乐观的队列位置 | 改为严格穿透或接入概率队列衰减模型，核对擦边未成交率 |\n| 实盘止损成交价明显更差 | 止损触发延迟 + 市价单吃穿多档深度 | 检查 `STOP_MARKET` 是否误用 Maker 费率，加入跳空穿价与盘口深度冲击 |\n| 实盘频繁出现意外 Taker 费 | Post-Only 被拒后回退逻辑或追价触发跨盘口 | 对账每笔成交的 `is_maker` 标志位，检查盘口瞬移时的 `order_latency` |\n| 实盘与回测方向一致但晚 1–2 档 | 忽略行情到达延迟（Feed Latency）与下单往返延迟（Order Latency） | 在回测注入实测 P50/P95 双边网络延迟分布 |\n\n---\n\n## 4. 第四层：执行成本与风控拦截归因\n\n- [ ] **最小下单精度与名义门槛（Lot Size / Min Notional）**：实盘因精度截断或低于最小名义金额被拒单，回测是否允许任意小数成交？\n- [ ] **账户级并发与风控占额**：多策略共享保证金时，实盘因余额被其他挂单占用导致拒单，回测单策略独立账本未体现该约束。\n- [ ] **API 限频与撤单队列拥堵**：剧烈行情下交易所 API 限频（Rate Limit）或撮合队列拥堵导致部分撤改单排队数秒，引发额外超时或重挂失败。\n\n## 5. 标准对账交付物\n\n1. **逐笔匹配表**：记录每一笔信号的 `signal_ts`、回测预期成交价、实盘实际成交价及单笔偏差（bps）。\n2. **偏差归因瀑布图**：按“数据时钟 → 信号逻辑 → 队列/延迟 → 费率/精度”四层累计贡献度，定位首要失真源。\n\n---\n\n## 失效方式与常见陷阱\n\n- **只对比总收益率而忽略交易明细对齐**：两套系统可能恰好在不同日子各赚各的、总收益接近，但实际上信号逻辑已经完全错位。\n- **拿聚合后的 1m K 线去排查毫秒级执行偏差**：高频或突破追单策略的滑点发生在秒级盘口真空中，必须录制 L2 订单簿与逐笔成交流才能定位。\n- **回测每日 rebalance 而实盘按周、卖单未成交先定买单**：`FinRL-Trading`（FinRL-X）的 `backtest_engine.py` 把权重 `reindex(price_index).ffill()` 后用 `bt.algos.RunOnDate(*全部交易日)` + `WeighTarget` + `Rebalance`，`rebalance_freq` 在 `bt` 层失效，每日按当根收盘回到目标且信号 bar 与成交 bar 无 shift；实盘 `alpaca_manager.py::execute_portfolio_rebalance` 按周运行，且市价卖单批量发出后**不等待成交**即重读 `buying_power` 并按其 98% 下买单，卖单未成交时系统性买入不足。排查时先对齐再平衡日历，再逐笔核对卖出 fill 时间戳与买入下单时间戳的先后。\n\n---\n\n## 关联卡片\n\n- [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)\n- [交易亏钱法医级诊断手册](trade-loss-forensics.md)\n- [交易成本分析 TCA 四项拆解](../04-execution-microstructure/slippage-decomposition-tca.md)\n- [高频回测中的概率队列位置与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md)"
     },
     {
       "id": "bt-monte-carlo-and-permutation-tests",
@@ -3376,7 +3376,7 @@
       "updated": "2026-12-10",
       "summary": "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。",
       "path": "kb/03-backtesting-validation/point-in-time-and-corporate-actions.md",
-      "lines": 74,
+      "lines": 76,
       "headings": [
         "1. 时点数据（Point-in-Time, PIT）与财报重述陷阱",
         "2. 拆股、分红复权的正确姿势",
@@ -3385,7 +3385,7 @@
         "失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 时点数据 PIT、拆股分红复权与退市偏差\n\n> **核心判断**：在股票与多币种横截面策略中，**数据卫生比模型复杂度重要十倍**。用事后重述的财报、未计入退市清零的成分股列表，以及混用复权价与原始价下单，都会在不写任何复杂公式的情况下制造出年化 30%+ 的幻影 Alpha。\n\n---\n\n## 1. 时点数据（Point-in-Time, PIT）与财报重述陷阱\n\n- **什么是 PIT**：每一条基本面记录必须携带两个时间戳——**报告期截止日（Fiscal Period End）** 与**实际公告发布日（Filing / Knowledge Date）**。回测在日期 $t$ 只能读取 `knowledge_date <= t` 的最新记录。\n- **常见泄漏源**：\n  1. **发布滞后（Reporting Lag）缺失**：Q4 财报虽然周期截止 12 月 31 日，但实际要到次年 2–3 月才披露。直接按财报期对齐等于提前 60 天偷看业绩。\n  2. **财报重述（Restatement）**：普通行情终端往往只保留经过审计修正后的最终版本；PIT 数据库保留每次修正的快照历史，确保回测看到的是当时市场真正看到的数字。\n  3. **指数成分股回溯（Index Membership Lookahead）**：用“今天”的标普 500 或沪深 300 名单去回测 10 年前，天然剔除了所有后来破产或被踢出的失败公司（幸存者偏差）。\n\n---\n\n## 2. 拆股、分红复权的正确姿势\n\n| 复权方式 | 计算逻辑 | 适用场景 | 致命误区 |\n| :--- | :--- | :--- | :--- |\n| **向后复权（Backward-Adjusted）** | 保持最新价格不变，把历史价格按分红/拆股比例缩放 | 计算历史收益率、技术指标（MA/RSI）与因子连续性 | 历史价格被压缩变形，**不可**直接用于真实下单股数或低价股过滤（如“剔除 5 美元以下股票”） |\n| **向前复权（Forward-Adjusted）** | 保持历史上市首日价格不变，往后乘以复权因子 | 几乎不用于横截面多因子研究 | 最新价格偏离当前真实盘口报价 |\n| **双轨分离（Unadjusted + Total Return Factor）** | **研究端推荐**：成交与价格门槛用未复权真实价，收益计算用 Total Return | 机构级股票回测标准架构 | 必须在引擎中显式区分 `signal_price` 与 `execution_price` |\n\n- **分红再投资（Dividend Reinvestment）**：做空高股息股票时，分红除权日空头必须**支付**现金股利，若引擎忽略分红现金流，做空策略会凭空多赚股息跌幅。\n\n---\n\n## 3. 退市偏差（Delisting Bias）与下架币种处理\n\n1. **美股退市清零风险**：公司因破产或私有化退市时，最后一个交易日之后价格序列直接中断。若回测在最后一个有效报价日自动平仓，会漏掉退市清算导致的 $-30\\%$ 至 $-100\\%$ 尾盘暴跌（CRSP 研究表明缺失退市收益可高估小盘价值策略年化 2%–4%）。\n2. **加密市场下架币种**：CEX 归零或下架山寨币常在最后几小时流动性枯竭、盘口点差扩至 10% 以上。全市场横截面回测必须保留已下架交易对历史，并在下架前强制按极高滑点或归零惩罚结算。\n\n---\n\n## 4. 实战检查清单\n\n- [ ] 基本面与链上指标全部绑定 `available_at`（发布时间戳），严禁按 `period_end` 对齐。\n- [ ] 股票/指数宇宙使用动态历史成分股快照（`constituents_as_of(date)`），包含所有已退市标的。\n- [ ] 价格过滤条件（如最小股价、最小市值）使用**未复权历史真实价格**；收益率、技术指标与回撤计算使用含股息总收益复权序列。\n- [ ] 退市事件设定显式兜底清算规则（如美股 OTC 折价惩罚或归零处理）。\n\n---\n\n## 失效方式与常见陷阱\n\n- **用复权价做“低于 \\$1 美元退市过滤”**：10 年前经过多次拆股或分红的优质股在向后复权图上显示只有 \\$0.40，导致被错误过滤掉，严重扭曲小盘股回测样本。\n- **跨数据源拼接时区错位**：美股盘后发布的 10-K 财报被记在当天日期，导致当天收盘调仓模型偷看了盘后才发布的盈利数据。\n\n---\n\n## 关联卡片\n\n- [12 个回测陷阱](twelve-backtest-pitfalls.md)\n- [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)\n- [回测发车前检查清单](preflight-checklist.md)\n- [实盘与回测偏差的系统排查手册](live-backtest-discrepancy-debugging.md)"
+      "body_excerpt": "# 时点数据 PIT、拆股分红复权与退市偏差\n\n> **核心判断**：在股票与多币种横截面策略中，**数据卫生比模型复杂度重要十倍**。用事后重述的财报、未计入退市清零的成分股列表，以及混用复权价与原始价下单，都会在不写任何复杂公式的情况下制造出年化 30%+ 的幻影 Alpha。\n\n---\n\n## 1. 时点数据（Point-in-Time, PIT）与财报重述陷阱\n\n- **什么是 PIT**：每一条基本面记录必须携带两个时间戳——**报告期截止日（Fiscal Period End）** 与**实际公告发布日（Filing / Knowledge Date）**。回测在日期 $t$ 只能读取 `knowledge_date <= t` 的最新记录。\n- **常见泄漏源**：\n  1. **发布滞后（Reporting Lag）缺失**：Q4 财报虽然周期截止 12 月 31 日，但实际要到次年 2–3 月才披露。直接按财报期对齐等于提前 60 天偷看业绩。\n  2. **财报重述（Restatement）**：普通行情终端往往只保留经过审计修正后的最终版本；PIT 数据库保留每次修正的快照历史，确保回测看到的是当时市场真正看到的数字。\n  3. **指数成分股回溯（Index Membership Lookahead）**：用“今天”的标普 500 或沪深 300 名单去回测 10 年前，天然剔除了所有后来破产或被踢出的失败公司（幸存者偏差）。\n\n---\n\n## 2. 拆股、分红复权的正确姿势\n\n| 复权方式 | 计算逻辑 | 适用场景 | 致命误区 |\n| :--- | :--- | :--- | :--- |\n| **向后复权（Backward-Adjusted）** | 保持最新价格不变，把历史价格按分红/拆股比例缩放 | 计算历史收益率、技术指标（MA/RSI）与因子连续性 | 历史价格被压缩变形，**不可**直接用于真实下单股数或低价股过滤（如“剔除 5 美元以下股票”） |\n| **向前复权（Forward-Adjusted）** | 保持历史上市首日价格不变，往后乘以复权因子 | 几乎不用于横截面多因子研究 | 最新价格偏离当前真实盘口报价 |\n| **双轨分离（Unadjusted + Total Return Factor）** | **研究端推荐**：成交与价格门槛用未复权真实价，收益计算用 Total Return | 机构级股票回测标准架构 | 必须在引擎中显式区分 `signal_price` 与 `execution_price` |\n\n- **分红再投资（Dividend Reinvestment）**：做空高股息股票时，分红除权日空头必须**支付**现金股利，若引擎忽略分红现金流，做空策略会凭空多赚股息跌幅。\n- **动态前复权会改写整段历史**：以\"最新复权因子 ÷ 当前因子\"为比例、保持最新价不变的前复权，每次除权后全历史价格都会被重算；若特征与标签落库时未冻结快照，同一训练样本在不同日期取值漂移，这是典型的 PIT 违规。具体反例：`hello245m/free-stockdb` 的 `pybao/stock_sdk.py::_apply_fq_in_memory` 按 `ratio = f_latest / f_current` 缩放 `open / high / low / close / pre_close`，**成交量与成交额不随送转调整**，缺因子代码静默返回不复权价——量价因子在除权日前后会凭空出现假跳变。\n\n---\n\n## 3. 退市偏差（Delisting Bias）与下架币种处理\n\n1. **美股退市清零风险**：公司因破产或私有化退市时，最后一个交易日之后价格序列直接中断。若回测在最后一个有效报价日自动平仓，会漏掉退市清算导致的 $-30\\%$ 至 $-100\\%$ 尾盘暴跌（CRSP 研究表明缺失退市收益可高估小盘价值策略年化 2%–4%）。\n2. **加密市场下架币种**：CEX 归零或下架山寨币常在最后几小时流动性枯竭、盘口点差扩至 10% 以上。全市场横截面回测必须保留已下架交易对历史，并在下架前强制按极高滑点或归零惩罚结算。\n\n---\n\n## 4. 实战检查清单\n\n- [ ] 基本面与链上指标全部绑定 `available_at`（发布时间戳），严禁按 `period_end` 对齐。\n- [ ] 股票/指数宇宙使用动态历史成分股快照（`constituents_as_of(date)`），包含所有已退市标的。\n- [ ] 价格过滤条件（如最小股价、最小市值）使用**未复权历史真实价格**；收益率、技术指标与回撤计算使用含股息总收益复权序列。\n- [ ] 退市事件设定显式兜底清算规则（如美股 OTC 折价惩罚或归零处理）。\n\n---\n\n## 失效方式与常见陷阱\n\n- **用复权价做“低于 \\$1 美元退市过滤”**：10 年前经过多次拆股或分红的优质股在向后复权图上显示只有 \\$0.40，导致被错误过滤掉，严重扭曲小盘股回测样本。\n- **跨数据源拼接时区错位**：美股盘后发布的 10-K 财报被记在当天日期，导致当天收盘调仓模型偷看了盘后才发布的盈利数据。\n\n---\n\n## 关联卡片\n\n- [12 个回测陷阱](twelve-backtest-pitfalls.md)\n- [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)\n- [回测发车前检查清单](preflight-checklist.md)\n- [实盘与回测偏差的系统排查手册](live-backtest-discrepancy-debugging.md)"
     },
     {
       "id": "bt-preflight-checklist",
@@ -3596,6 +3596,47 @@
         "最快的合理性检验"
       ],
       "body_excerpt": "# 12 个回测陷阱\n\n> **核心判断**：绝大多数“回测惊艳、实盘翻车”的策略并非市场突然失效，而是踩中了以下 12 类可机械复现的回测工程与统计陷阱；每一项均按**是什么 → 如何发现 → 如何修正**三步排查。\n\n---\n\n## 1. 未来函数（前视偏差）\n\n**是什么**：使用了当时还无法获得的信息：用今天的收盘价在今天收盘时交易、用全样本平均值来标准化信号、在财报公布前就使用了财报数据。\n\n**如何发现**：资金曲线平滑得可疑；加上一天的延迟后表现崩塌。\n\n**修正**：信号滞后一根K线（`weights.shift(1)`），所有统计量都用滚动/扩展窗口计算，基本面数据按其发布延迟滞后。\n\n## 2. 幸存者偏差\n\n**是什么**：只在*今天*还存在的资产上测试。你悄悄丢掉了每一家破产或退市的公司，以及每一个归零的币。\n\n**如何发现**：你的范围是「当前的标普 500 成分股」或「今天前 100 的币」。\n\n**修正**：使用历史时点的成分股名单和包含已消亡资产的数据。如果做不到，至少要知道你的结果偏乐观，以及大约偏多少。\n\n## 3. 忽略交易成本\n\n**是什么**：假设你能以收盘价免费交易。\n\n**修正**：每笔交易都收取佣金 + 一半买卖价差 + 滑点；空头加上融券费，杠杆/永续合约加上资金成本。然后把成本估计**翻倍**，看看优势是否还在。高换手策略（[反转](../02-strategies/equities/short-term-reversal.md)）的生死就在这里。\n\n## 4. 不现实的成交与容量\n\n**是什么**：假设任何规模都能以报价成交，价格一碰到限价单就成交，或者能随意交易流动性差的股票。\n\n**修正**：把交易规模限制在日成交量的一小部分，对[市场冲击](../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)建模，假设只有价格*穿过*限价时限价单才成交。\n\n## 5. 数据窥探 / p 值操纵\n\n**是什么**：尝试了很多变体（回看期、阈值、选股范围），只报告最好的那个。只要尝试足够多次，噪声总会产生一个赢家。\n\n**如何发现**：策略的参数奇怪地具体（37 天回看期、RSI 23）。\n\n**修正**：先写下假设，记录尝试过的每一个变体，要求 t > 3 而不是 t > 2，优先使用整数/默认参数。见[多重检验](../01-foundations/statistics.md)。\n\n## 6. 过拟合\n\n**是什么**：一个灵活到学会了你特定样本中噪声的模型。是数据窥探的近亲。\n\n**修正**：更少的参数、正则化、滚动前推测试，并检查相邻参数值的表现（稳健的优势形成平台，而不是尖峰）。\n\n## 7. 没有样本外检验\n\n**是什么**：在同一份数据上调参和评估。\n\n**修正**：分成训练 → 验证 → **从未碰过的样本外**。样本外只看一次，绝不根据样本外结果回头改参数。\n\n## 8. 样本过短或只有一种市场体制\n\n**是什么**：五年牛市只能告诉你策略在牛市里表现如何。\n\n**修正**：至少包含一次崩盘和一段横盘；检查分时段统计；记住 t ≈ 夏普 × √年数。\n\n## 9. 坏数据\n\n**是什么**：未复权的拆股、缺失的交易日、陈旧价格、错误的跳价、资产之间的时区错位。\n\n**修正**：把原始数据画出来；检查第二天就反转的 30% 以上跳变；对齐时间戳；计算收益时使用复权价格。\n\n## 10. 忽视风险\n\n**是什么**：只看总收益。一个年化 30% 但回撤 −70% 的策略，你根本拿不住。\n\n**修正**：看[最大回撤](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)、最差月份、水下时间和[预期损失](../05-risk-portfolio/var-cvar-and-stress-testing.md)。见[指标](backtest-metrics.md)。\n\n## 11. 隐藏的杠杆和贝塔\n\n**是什么**：一个「市场中性」策略其实偷偷做多市场，或者一个看起来很棒的策略只是 2 倍杠杆的指数暴露。\n\n**修正**：把策略收益对市场和常见因子回归；报告[阿尔法和贝塔](../01-foundations/statistics.md)。\n\n## 12. 假设过去会重演\n\n**是什么**：优势在公开发表后会衰减、变得拥挤，或在市场结构变化时消失。\n\n**修正**：为优势*为什么*存在、对手方*是谁*准备一个经济逻辑；在实盘前设定熔断规则；预期实盘表现低于回测。\n\n---\n\n## 最快的合理性检验\n\n在**随机数据**上运行你的策略。本仓库的每个脚本都支持 `--synthetic`。如果它在噪声上表现惊艳，你的回测有 bug（通常是第 1 条）。"
+    },
+    {
+      "id": "bt-vectorbt-simulation-assumptions",
+      "title": "VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码",
+      "domain": "03-backtesting-validation",
+      "subdomain": "engine-realism",
+      "kind": "pitfall",
+      "markets": [
+        "equities",
+        "crypto-spot",
+        "crypto-perp",
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "vectorbt",
+        "vectorized",
+        "simulation-assumptions",
+        "fill-realism",
+        "lookahead",
+        "cash-sharing",
+        "commons-clause",
+        "backtesting"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。",
+      "path": "kb/03-backtesting-validation/vectorbt-simulation-assumptions.md",
+      "lines": 143,
+      "headings": [
+        "1. 许可边界：Apache-2.0 + Commons Clause v1.0",
+        "2. 撮合内核默认假设（`nb.py::simulate_from_orders_nb` 实读）",
+        "3. `from_orders` / `from_signals` 关键参数默认值（签名实读）",
+        "4. 拒单码语义：`PartialFill` 是拒单，不是部分成交",
+        "5. `from_signals` 的止损优先级与信号时点",
+        "6. 诊断信号：在已有结果里发现这些假设",
+        "7. 把 VectorBT 安全地用作快速筛选层的检查清单",
+        "失效方式与常见陷阱",
+        "关联卡片"
+      ],
+      "body_excerpt": "# VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码\n\n> **核心判断**：VectorBT 的速度来自\"**把订单当成每根 bar 最多一拍的数组，而不是挂单队列**\"。`simulate_from_orders_nb` 默认用当根收盘价成交、同 bar 内卖出所得在同一个 `for` 循环里立刻被后续买单复用、`PartialFill` 是拒单码而不是部分成交、全程没有成交量与排队约束——这四条假设使它成为极佳的**参数高原快速排雷层**，却也是把普通策略秒变圣杯的放大器。此外其许可为 **Apache-2.0 + Commons Clause v1.0**，内部自用可以，收费产品或托管服务不合规；限价单、杠杆、合约乘数与并行化都是 PRO 版功能。\n\n---\n\n## 1. 许可边界：Apache-2.0 + Commons Clause v1.0\n\n| 维度 | 事实 | 对使用者的含义 |\n| :--- | :--- | :--- |\n| **许可证** | `LICENSE.md` 为 Apache-2.0 附加 Commons Clause v1.0，禁止 \"Sell the Software\"；GitHub API 因附加条款显示 `NOASSERTION` | 内部研究、开源策略、非收费工具没问题；把 vectorbt 打进收费 SaaS / 托管回测服务 / 付费信号产品需另行取得授权 |\n| **OSS 与 PRO 的切分** | `README.md:63-68, 211-215` 自述为 VectorBT PRO 的 community edition；**限价单、杠杆、合约乘数、并行化、组合优化归 PRO** | 开源版只有市价语义，表达不了挂单排队、保证金借贷与期货乘数；需要这些就只能换引擎或付费 |\n| **维护状态** | v1.2.2（2026-11-28）仍在发布，仓库创建于 2017-11 | 不是弃坑项目，但 API 与 PRO 持续分化，升级需锁版本 |\n\n---\n\n## 2. 撮合内核默认假设（`nb.py::simulate_from_orders_nb` 实读）\n\n```text\nfor group in groups:                      # cash_sharing 的分组\n    cash_now = free_cash_now = init_cash[group]\n    for i in range(n_bars):               # 逐 bar\n        解析 order price:  +inf → close[i]   -inf → close[i-1]   (i==0 且 -inf → NaN)\n        解析 val price:    +inf → 订单价     -inf → close[i-1]   (ffill_val_price 沿用上一有效值)\n        if cash_sharing and auto_call_seq:  # 按订单价值动态排序，卖出优先\n            insert_argsort_nb(approx_order_value_nb(...), call_seq[i, ...])\n        for k in range(group_len):        # 逐标的（按 call_seq 重排后的顺序）\n            order → process_order_nb → execute_order_nb → 新 cash / position / free_cash 立即回写\n```\n\n| 假设 | 源码事实 | 对回测结论的影响 |\n| :--- | :--- | :--- |\n| **默认成交价 = 当根收盘** | `price=np.inf` 时 `_price = close[i]`（注释 \"upper bound is close\"）；`price=-np.inf` 时取 `close[i-1]`（\"lower bound is prev close\"）；首根 bar 无前收盘则置 `NaN`，订单以 `Ignored / PriceNaN` 落地 | 信号在 bar 收盘计算、又按同一收盘价成交，等于假设自己能在收盘瞬间以收盘价足额成交；对日内反转、动量类信号系统性乐观，必须显式 `shift(1)` 信号或把 `price` 设为下一根开盘 |\n| **估值价与成交价分离** | `val_price=+inf` 取订单价，`-inf` 取前收盘，`ffill_val_price=True` 时沿用上一有效估值 | 仓位市值按\"订单价\"估值会让同 bar 买卖的 PnL 看起来像零摩擦；核对 `value` 曲线时须确认估值价来源 |\n| **同 bar 现金复用** | `cash_now` / `free_cash_now` 是 group 级标量，每笔 `process_order_nb` 返回后立即回写，下一个 `k` 直接读到新值 | 同一根 bar 内卖 A 的钱立刻能买 B，隐含\"同步撮合、零结算延迟\"；实盘 T+1 / 资金在途会让等权再平衡的买入端系统性不足 |\n| **`call_seq='auto'` 卖出优先** | `auto_call_seq=True` 时按 `approx_order_value_nb` 估算订单价值并 `insert_argsort_nb` 排序，注释 \"selling comes first to release funds early\"；要求 `call_seq` 初值为 `CallSeqType.Default` | 排序后 `size_type=Percent` 的订单相互依赖，前一笔成交改变现金"
     },
     {
       "id": "bt-walk-forward-and-cpcv",
@@ -4840,7 +4881,7 @@
       "updated": "2026-12-10",
       "summary": "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。",
       "path": "kb/06-research-systems/data-sources-and-brokers.md",
-      "lines": 77,
+      "lines": 79,
       "headings": [
         "1. 按资产类别的核心数据源地图",
         "股票、基本面与学术因子基准",
@@ -4850,7 +4891,7 @@
         "4. 失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 量化数据源、交易所 API 与数据卫生核查清单\n\n> **核心判断**：免费数据足以完成 80% 的策略原型证伪，但**免费数据的最大成本不是钱，而是隐蔽的幸存者偏差与历史修订前视**；未过数据卫生核查就跑回测，所有结论都不可信。\n\n---\n\n## 1. 按资产类别的核心数据源地图\n\n### 股票、基本面与学术因子基准\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **Yahoo Finance (`yfinance`)** | 免费 | 日线复权 OHLCV、ETF 历史 | **仅含当前存续代码（严重幸存者偏差）**；非官方接口偶发缺口与复权跳变 |\n| **SEC EDGAR (`edgartools`)** | 免费 | 美股 10-K/10-Q/8-K/13F 官方原始申报 | 需按 **Filing Date（公告日）** 而非 Fiscal Period End 对齐，否则引入 30–90 天前视 |\n| **Polygon / Massive / Databento** | 免费层 / 按量付费 | 美股/期货/期权 1m、逐笔成交与盘口快照（含退市标的） | 历史 Tick/L2 体积大，需用 Parquet + DuckDB 分区存储 |\n| **Ken French / AQR / Open Asset Pricing** | 免费 | 1926 年起学术因子与 200+ 复现股票因子收益 | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准 |\n| **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |\n\n### 加密货币与衍生品\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比 | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异 |\n| **CCXT（100+ 交易所统一接口）** | 开源免费 | 实时/历史 K 线、盘口、资金费率与下单执行 | 各交易所 REST 历史深度有限、时间戳单位与 `isBuyerMaker` 语义存在差异 |\n| **DefiLlama / CoinGecko / 链上 RPC** | 免费层 / 付费 | TVL、稳定币净流入、DEX 池子与协议收入 | 链上钱包标签常为事后标注；需警惕非交易性内部转账污染 |\n\n---\n\n## 2. 券商与交易所执行 API 选型清单\n\n| 平台类别 | 代表平台 | 沙盒 / 测试网 | 实盘接入必查项 |\n|---|---|---|---|\n| **美股 / 多资产券商** | Interactive Brokers (IBKR)、Alpaca、tastytrade | 均提供 Paper/Sandbox | 确认 API 限频、融资融券利率（Short Borrow Fee）、盘前盘后委托类型支持 |\n| **加密中心化交易所** | Binance、OKX、Bybit、Kraken、Coinbase | 均提供 Testnet（但流动性失真） | API 密钥必须**禁用提现 + 绑定 IP 白名单**；核对 `GTX/Post-Only`、`reduceOnly` 与 `MARK_PRICE` 条件单语义 |\n| **链上永续 / 预测市场** | Hyperliquid、dYdX、Polymarket、Kalshi | Testnet / 小额实测 | 关注签名私钥隔离、Nonce 冲突、链上确认延迟与预言机结算争议 |\n\n---\n\n## 3. 入库与回测前数据卫生核查（Data Hygiene Checklist）\n\n1. **复权与退市（PIT Universe）**：股票确认已按拆股/分红复权，且要么纳入退市标的，要么显式声明并量化幸存者偏差上限。\n2. **时间戳锚定**：统一转换为 UTC 并以 **Bar Close Timestamp（可交易时刻）** 作为索引，禁止 Open/Close 混拼。\n3. **缺口与脏点扫描**：检查 `high < low`、零成交量长平线、异常单根 >50% 脏刺、以及休市/交易所维护窗口断档。\n4. **基本面/宏观发布滞后**：财报、COT、宏观 CPI/非农数据一律以**真实可获取时间戳**入表，不按统计归属期对齐。\n5. **沙盒与实盘一致性**：交易所 Testnet 盘口深度通常严重失真，测试网只用于验证**状态机、鉴权与异常恢复**，绝不可用于评估滑点或策略收益。\n\n---\n\n## 4. 失效方式与常见陷阱\n\n- **免费源“静默回填/覆盖”**：部分免费 API 会在事后静默修正历史 K 线或退市剔除标的，导致同一脚本隔月重跑结果漂移；生产研究必须将拉取的原始语料按版本号本地冻结（如不可变 Parquet 快照）。\n- **把 API 限流当成偶发网络错**：实盘高并发轮询触发 HTTP 418/429 封禁会导致整点漏单或保护单漏挂，必须优先采用 WebSocket 推送 + 共享权重预算控制。\n\n---\n\n## 关联卡片\n\n- [时序数据存储：Parquet、DuckDB 与 ClickHouse 选型](timeseries-storage-parquet-duckdb-clickhouse.md)\n- [时点数据（PIT）、复权与公司行动处理](../03-backtesting-validation/point-in-time-and-c"
+      "body_excerpt": "# 量化数据源、交易所 API 与数据卫生核查清单\n\n> **核心判断**：免费数据足以完成 80% 的策略原型证伪，但**免费数据的最大成本不是钱，而是隐蔽的幸存者偏差与历史修订前视**；未过数据卫生核查就跑回测，所有结论都不可信。\n\n---\n\n## 1. 按资产类别的核心数据源地图\n\n### 股票、基本面与学术因子基准\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **Yahoo Finance (`yfinance`)** | 免费 | 日线复权 OHLCV、ETF 历史 | **仅含当前存续代码（严重幸存者偏差）**；非官方接口偶发缺口与复权跳变 |\n| **SEC EDGAR (`edgartools`)** | 免费 | 美股 10-K/10-Q/8-K/13F 官方原始申报 | 需按 **Filing Date（公告日）** 而非 Fiscal Period End 对齐，否则引入 30–90 天前视 |\n| **Polygon / Massive / Databento** | 免费层 / 按量付费 | 美股/期货/期权 1m、逐笔成交与盘口快照（含退市标的） | 历史 Tick/L2 体积大，需用 Parquet + DuckDB 分区存储 |\n| **Ken French / AQR / Open Asset Pricing** | 免费 | 1926 年起学术因子与 200+ 复现股票因子收益 | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准 |\n| **`hello245m/free-stockdb`（A 股快照镜像）** | 免费（MIT 壳） | A 股日线 / 分钟线与复权因子的本地 LevelDB 快照，经 `manifest.txt` 增量同步 | **上游行情商未披露**（仓库 `sync_url.txt` 只有注释示例），Python 查询引擎闭源 `stockdb.pyd`；退市 / 幸存者处理与复权因子生成均不在仓库，**不可审计**；本地 HTTP 服务无鉴权、`CORS *` 且 `cmd=set` 可写库 |\n| **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |\n\n### 加密货币与衍生品\n\n| 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |\n|---|---|---|---|\n| **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比 | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异 |\n| **CCXT（100+ 交易所统一接口）** | 开源免费 | 实时/历史 K 线、盘口、资金费率与下单执行 | 各交易所 REST 历史深度有限、时间戳单位与 `isBuyerMaker` 语义存在差异 |\n| **DefiLlama / CoinGecko / 链上 RPC** | 免费层 / 付费 | TVL、稳定币净流入、DEX 池子与协议收入 | 链上钱包标签常为事后标注；需警惕非交易性内部转账污染 |\n\n---\n\n## 2. 券商与交易所执行 API 选型清单\n\n| 平台类别 | 代表平台 | 沙盒 / 测试网 | 实盘接入必查项 |\n|---|---|---|---|\n| **美股 / 多资产券商** | Interactive Brokers (IBKR)、Alpaca、tastytrade | 均提供 Paper/Sandbox | 确认 API 限频、融资融券利率（Short Borrow Fee）、盘前盘后委托类型支持 |\n| **加密中心化交易所** | Binance、OKX、Bybit、Kraken、Coinbase | 均提供 Testnet（但流动性失真） | API 密钥必须**禁用提现 + 绑定 IP 白名单**；核对 `GTX/Post-Only`、`reduceOnly` 与 `MARK_PRICE` 条件单语义 |\n| **链上永续 / 预测市场** | Hyperliquid、dYdX、Polymarket、Kalshi | Testnet / 小额实测 | 关注签名私钥隔离、Nonce 冲突、链上确认延迟与预言机结算争议 |\n\n---\n\n## 3. 入库与回测前数据卫生核查（Data Hygiene Checklist）\n\n1. **复权与退市（PIT Universe）**：股票确认已按拆股/分红复权，且要么纳入退市标的，要么显式声明并量化幸存者偏差上限。\n2. **时间戳锚定**：统一转换为 UTC 并以 **Bar Close Timestamp（可交易时刻）** 作为索引，禁止 Open/Close 混拼。\n3. **缺口与脏点扫描**：检查 `high < low`、零成交量长平线、异常单根 >50% 脏刺、以及休市/交易所维护窗口断档。\n4. **基本面/宏观发布滞后**：财报、COT、宏观 CPI/非农数据一律以**真实可获取时间戳**入表，不按统计归属期对齐。\n5. **沙盒与实盘一致性**：交易所 Testnet 盘口深度通常严重失真，测试网只用于验证**状态机、鉴权与异常恢复**，绝不可用于评估滑点或策略收益。\n\n---\n\n## 4. 失效方式与常见陷阱\n\n- **免费源“静默回填/覆盖”**：部分免费 API 会在事后静默修正历史 K 线或退市剔除标的，导致同一脚本隔月重跑结果漂移；生产研究必须将拉取的原始语料按版本号本地冻结（如不可变 Parquet 快照）。\n- **把 API 限流当成偶发网络错**："
     },
     {
       "id": "sys-deep-lob-and-transformer-microstructure",
@@ -4956,6 +4997,47 @@
         "关联卡片"
       ],
       "body_excerpt": "# 加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利\n\n> **核心判断**：Freqtrade 与 Hummingbot 虽同为加密量化最流行的两大开源执行框架，但底层心智模型完全不同——**Freqtrade 是“以 K 线和持仓槽位为中心的趋势/波段机器人”，Hummingbot 是“以盘口挂单生命周期和库存管理为中心的做市/套利框架”**；强行用错底座会导致灾难性的工程摩擦。\n\n---\n\n## 1. 核心架构与范式对比\n\n| 对比维度 | Freqtrade | Hummingbot (V2 Controllers) |\n| :--- | :--- | :--- |\n| **核心驱动模型** | **K 线周期驱动**（1m/5m/1h Bar 闭合触发 `populate_indicators` + 买卖信号） | **事件与高频轮询/WebSocket 驱动**（盘口深度、成交与挂单状态变化触发撤改单） |\n| **底层交易所封装** | 基于 **CCXT** 统一 REST/WS 接口（快速支持数十家 CEX） | 自研 **Connector** 架构（同时支持 CEX 永续/现货与 Gateway 链上 DEX/AMM） |\n| **内置策略原语** | 向量化指标、多时间框架、FreqAI（LightGBM/PyTorch 滚动重训）、止盈止损槽位 | 纯做市（Pure MM）、网格、Avellaneda-Stoikov、跨所套利、资金费率套利、DEX-CEX 套利 |\n| **回测引擎形态** | 内置高效向量化/逐 Bar 回测 + Hyperopt 参数搜索 + 干跑（Dry-Run） | 内置 **Backtesting Engine**（V2 支持历史 K 线+交易仿真，但对真实 L2 队列仿真仍弱于 HftBacktest） |\n| **多策略与仓位模型** | 以“Trade Slot（最大同时持仓币种数 `max_open_trades`）”隔离资金 | 以 **Executor + Controller** 管理并发挂单、双边库存（Inventory）与跨所净敞口 |\n| **开源协议** | **GPL-3.0** | **Apache-2.0**（商业闭源集成更友好） |\n\n---\n\n## 2. 工程取舍与选型决策树\n\n1. **做中低频方向性 CTA / 多币种轮动 / 轻度机器学习信号（5m–4h 级别）→ 选 Freqtrade**：\n   - 开箱即用的历史数据下载、FreqAI 滚动训练框架、Telegram 交互监控与完善的 Docker 部署。\n   - 适合快速验证多币种趋势/反转信号在真实手续费与持仓并发约束下的净收益。\n   - **注意点**：避开内置 `Hyperopt` 盲目搜参过拟合，回测务必开启 `lookahead-analysis` 与 `recursive-analysis` 检查前视偏差。\n2. **做被动挂单做市（Maker Rebate）、跨所/期现/DEX-CEX 套利、多腿对冲 → 选 Hummingbot**：\n   - 原生理解“同时挂多档限价单、库存偏斜调整报价、一腿成交另一腿市价对冲（Taker Hedge）”等微结构逻辑。\n   - 支持直接通过 Gateway 对接链上流动性池与永续 DEX，适合做混合 CeDeFi 套利验证。\n   - **注意点**：Hummingbot V2 引入了 Quants Lab 研究工作流，但极高频抢单（毫秒级以下）仍因 Python 异步循环开销受限，应迁移至 NautilusTrader 或 Rust 自研引擎。\n\n---\n\n## 3. 网格 / DCA 执行器的代码级事实\n\n### Hummingbot（V2 Executors，已读 `grid_executor.py` / `dca_executor.py` / `grid_strike.py` / `dman_v3.py`）\n\n- **GridExecutor 只支持等差分层**：`_generate_grid_levels` 用 `Distributions.linear` 生成层级，`n_levels = min(按最小下单额可拆层数, 按最小步长可拆层数)`，每层等报价量，`step = grid_range / (n_levels − 1)`；`get_take_profit_price = 层价 × (1 + take_profit)`，**每层独立止盈、无聚合**，库存风险是所有未止盈层之和。\n- **全局出口只有 `limit_price` / 整体止损**：`control_triple_barrier` 顺序为止损 → `limit_price` → 到期 → 追踪止盈 → 网格完成（中间价超出 `end_price`）；`limit_price_condition` 触发后整体 `STOP_LOSS`（或 `keep_position`）。\n- **`coerce_tp_to_step` 默认 `False`**：默认 `take_profit = 0.001`（0.1%）可能小于步长或往返费用，止盈不强制对齐步长，需用户自行开启；`grid_strike` 控制器默认 `leverage = 20`、HEDGE、`max_open_orders = 2`，费率是否覆盖须按交易所实际档位核对。\n- **DCAExecutor 的止损门控陷阱**：`DCAMode.MAKER` 下 `control_stop_loss` 要求 `all_open_orders_executed and net_pnl_pct <= −stop_loss`——**摊低阶段（全部层级成交前）止损不生效**，只剩 `time_limit` 或控制器提前停止；TAKER "
+    },
+    {
+      "id": "sys-lean-engine-architecture",
+      "title": "LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦",
+      "domain": "06-research-systems",
+      "subdomain": "execution-frameworks",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "futures",
+        "options",
+        "fx",
+        "crypto-spot",
+        "multi-asset"
+      ],
+      "tags": [
+        "lean",
+        "quantconnect",
+        "algorithm-framework",
+        "insight",
+        "execution-model",
+        "fill-model",
+        "backtesting",
+        "architecture"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-10",
+      "summary": "LEAN 用 Universe→Alpha→PortfolioConstruction→Execution→RiskManagement 五阶段把信号、权重、下单与风控解耦，但撮合保真度只等于各资产 FillModel+FeeModel 的组合，且实盘连接器与数据都不在主仓库，自托管成本远高于 README 宣称。",
+      "path": "kb/06-research-systems/lean-engine-architecture.md",
+      "lines": 131,
+      "headings": [
+        "1. 两套并存的编程范式",
+        "2. 五阶段框架：接线方式与内置覆盖",
+        "3. 执行与撮合分层：ExecutionModel → Brokerage.Scan → FillModel / FeeModel",
+        "4. 与 NautilusTrader / vnpy / PySystemTrade 的对位",
+        "5. 自托管与部署摩擦",
+        "6. 何时该选 Lean、何时不该",
+        "失效方式与局限边界",
+        "关联卡片"
+      ],
+      "body_excerpt": "# LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦\n\n> **核心判断**：QuantConnect/Lean 的真正价值不在\"回测 20+ 券商、7 大资产\"的 README 数字，而在于 **Algorithm Framework 把研究信号（Insight）、组合权重、下单执行与风控拆成五个可替换阶段**，让同一份 Alpha 代码可以在不同执行模型下复用。但它是\"**框架规范、撮合朴素、部署沉重**\"的典型：回测成交完全由各资产 `FillModel` + `FeeModel` 决定，默认偏乐观；执行模型只有 Immediate / VWAP / StandardDeviation / Spread 四种，没有 TWAP / POV / 冲击成本；实盘券商连接器与历史数据都不在主仓库，裸机自托管需要 .NET 10 SDK 与 `Launcher/config.json` 手工接线。\n\n---\n\n## 1. 两套并存的编程范式\n\n| 范式 | 入口 | 特征 | 适用场景 |\n| :--- | :--- | :--- | :--- |\n| **经典单体 `QCAlgorithm`** | 继承 `QCAlgorithm`，直接在 `OnData` 里 `SetHoldings` / `MarketOrder` | `QCAlgorithm.cs` 单文件约 189KB，数据、下单、风控、日志全部揉在一起；上手最快 | 单标的择时、快速原型、教学 |\n| **五阶段 Algorithm Framework** | `SetUniverseSelection / SetAlpha / SetPortfolioConstruction / SetExecution / SetRiskManagement` 五个注入点（`QCAlgorithm.Framework.cs:271-365`） | 各阶段只通过 `Insight` 流与目标仓位通信，可独立替换与单元测试 | 多标的截面、多 Alpha 叠加、需要换执行模型做对照的研究 |\n\n两套范式并非互斥：Framework 模式下 `QCAlgorithm` 仍可直接下单，`OnInsightsGenerated` 只是把 `Insight → PCM → Execution → Risk` 的流程标准化，并没有禁止绕过。团队必须自己约定\"信号只走 Alpha、下单只走 ExecutionModel\"，否则回测里会出现模型层目标仓位与手写单并存的隐性双账本，而 Risk 模型只裁剪前者。\n\nFramework 模式的工程收益主要在 **可测试性**：每个阶段的输入输出都是明确的数据结构，可以脱离引擎单独做单元测试与快照对比；单体范式下所有逻辑都藏在 `OnData` 的副作用里，只能靠整段回测回归。\n\n---\n\n## 2. 五阶段框架：接线方式与内置覆盖\n\n| 阶段 | 职责 | 主仓库内置实现 | 覆盖缺口 |\n| :--- | :--- | :--- | :--- |\n| **1. Universe Selection** | 决定每个再平衡日的候选池 | `Algorithm.Framework/Selection` 23 个文件：Coarse / Fine 两级筛选、QC500、ETF 成分、期货 / 期权链 | A 股 / 国内期货成分需自写；动态成分的退市处理依赖数据层而非框架 |\n| **2. Alpha / Insight** | 产出带方向、置信度、预测期的 `Insight` | `Algorithm.Framework/Alphas` 内置若干经典模型（本轮未逐一清点） | 自定义 ML 模型需自行封装 `AlphaModel` 并管理 `Insight` 过期 |\n| **3. Portfolio Construction** | 把 `Insight` 聚合为各标的目标权重 / 名义金额 | `Algorithm.Framework/Portfolio`：`BlackLittermanPortfolioModel`、`MeanVariancePortfolioModel`、`MaximumSharpePortfolioModel` | 均值方差类模型对协方差估计敏感，默认无收缩 |\n| **4. Execution** | 把目标仓位拆成订单序列 | `Algorithm.Framework/Execution` 仅 `ImmediateExecutionModel`、`VolumeWeightedAveragePriceExecutionModel`、`StandardDeviationExecutionModel`、`SpreadExecutionModel` | **无 TWAP / POV / 市场冲击模型**，大单拆分与追单需自写 `ExecutionModel` |\n| **5. Risk Management** | 在目标仓位落地前做风控裁剪 | `Algorithm.Framework/Risk` 5 种内置模型（本轮未逐一清点名称） | 组合层尾部风险、流动性约束需自写 `RiskManagementModel` |\n\n`Insight` 流水线的关键约束是 **时间语义**：Alpha 在 bar 收盘产出 `Insight`，PCM 在同一时间片聚合，Execution 在下一时间片下单，Risk 在下单前裁剪。研究者若在 `AlphaModel.Update` 里读取当根 bar 的收盘价，又让 `ImmediateExecutionModel` 以同一根 bar 的市价成交，就构成经典的同 bar 前视——这与向量化回测里\"信号 bar 与成交 bar 不 shift\"是同一类错误，可对照 [VectorBT 模拟内核假设卡](../03-backtes"
     },
     {
       "id": "sys-low-latency-cpp-rust-quant-basics",
@@ -5131,7 +5213,7 @@
       "updated": "2026-12-10",
       "summary": "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。",
       "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
-      "lines": 130,
+      "lines": 134,
       "headings": [
         "1. 行情接入与数据管道层",
         "2. 因子研究、计量统计与衍生品定价层",
@@ -5144,7 +5226,7 @@
         "按场景的最小可用开源组合栈",
         "关联卡片"
       ],
-      "body_excerpt": "# GitHub 量化交易高含金量开源生态全景与选型指南\n\n> **核心判断**：GitHub 量化项目极度两极分化——真正能打的开源轮子都集中在**数据管道、计量统计、高保真回测、组合优化与稳定执行底座**；而标榜“开箱即赚、多 Agent 讨论炒股、AI 自动印钞”的高星项目大多只有演示价值。**选型第一铁律：把“研究栈”与“执行栈”解耦，绝不为了图省事把所有环节绑死在单一重型框架里。**\n\n---\n\n## 1. 行情接入与数据管道层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`ccxt/ccxt`** | TS/Py/PHP | 加密交易所统一 REST/WS 接口事实标准，覆盖 100+ CEX/DEX，封装鉴权、限流与精度规整。 | 适合中低频实盘与采集；高频毫秒级场景应直连交易所原生二进制/WS 协议。 |\n| **`tardis-dev/tardis-python`** | Python/Node | 加密高频逐笔增量订单簿（L2/L3）与成交带回放标准客户端。 | 商业数据源（每月首日提供免费样本），微结构研究几乎绕不开。 |\n| **`OpenBB-finance/OpenBB`** | Python | 开源多资产投研数据终端与统一 SDK（整合美股、宏观 FRED、SEC、加密等）。 | 适合基本面、宏观与事件研究数据聚合，不适合低延迟逐笔执行。 |\n| **`akfamily/akshare`** | Python | 国内 A 股、期货、期权、宏观与基金最全免费开源数据接口。 | 依赖公开网页接口，生产环境须自建本地 Parquet 落盘与断点校验。 |\n| **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |\n| **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |\n| **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |\n\n---\n\n## 2. 因子研究、计量统计与衍生品定价层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`microsoft/qlib`** | Python/C++ | AI 导向横截面因子研究与滚动验证标杆（支持 Alpha158/360、树/深度模型、组合回测与 `RD-Agent`）。 | 强在股票/多标的截面研究与实验管理，**不是实盘执行引擎**。 |\n| **`lballabio/QuantLib`** | C++/Python | 金融工程与衍生品定价界开源绝对标准（期权 Greeks、波动率曲面、利率期限结构、蒙特卡洛）。 | 期权/固收量化核心底座，API 偏重但数值精度经数十年机构验证。 |\n| **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |\n| **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |\n| **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |\n\n---\n\n## 3. 回测引擎三范式（按频率选，切忌混用）\n\n| 范式与项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界与避坑 |\n| :--- | :---: | :--- | :--- |\n| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 | 适合**快速排雷与参数高原检验**；易掩盖路径依赖与盘口撮合细节，严禁单凭它上实盘。 |\n| **高保真多资产：`nautechsystems/nautilus_trader`** | Rust + Python | 现代事件驱动天花板：Rust 纳秒级核心 + Python 策略层，原生支持 L2/L3 盘口与回测/实盘完全同构。 | 架构最现代，学习曲线中等偏陡；中小团队从验证升生产的最佳长期底座之一。 |\n| **全栈企业级：`QuantConnect/Lean`** | C# + Python | 覆盖 7 大资产、20+ 券商，Alpha/组合/风控/执行分层极其规范。 | 生态极全但本地部署维护偏重，单人纯加密团队往往显得过重。 |\n| **国内期货/全市场：`vnpy/vnpy`（VeighNa）** | Python/C++ | 国内 CTP 期货、期权与多市场事件驱动实盘框架事实标准。 | 国内实盘接口生态无敌；偏执行框架而非现代截面 ML 投"
+      "body_excerpt": "# GitHub 量化交易高含金量开源生态全景与选型指南\n\n> **核心判断**：GitHub 量化项目极度两极分化——真正能打的开源轮子都集中在**数据管道、计量统计、高保真回测、组合优化与稳定执行底座**；而标榜“开箱即赚、多 Agent 讨论炒股、AI 自动印钞”的高星项目大多只有演示价值。**选型第一铁律：把“研究栈”与“执行栈”解耦，绝不为了图省事把所有环节绑死在单一重型框架里。**\n\n---\n\n## 1. 行情接入与数据管道层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`ccxt/ccxt`** | TS/Py/PHP | 加密交易所统一 REST/WS 接口事实标准，覆盖 100+ CEX/DEX，封装鉴权、限流与精度规整。 | 适合中低频实盘与采集；高频毫秒级场景应直连交易所原生二进制/WS 协议。 |\n| **`tardis-dev/tardis-python`** | Python/Node | 加密高频逐笔增量订单簿（L2/L3）与成交带回放标准客户端。 | 商业数据源（每月首日提供免费样本），微结构研究几乎绕不开。 |\n| **`OpenBB-finance/OpenBB`** | Python | 开源多资产投研数据终端与统一 SDK（整合美股、宏观 FRED、SEC、加密等）。 | 适合基本面、宏观与事件研究数据聚合，不适合低延迟逐笔执行。 |\n| **`akfamily/akshare`** | Python | 国内 A 股、期货、期权、宏观与基金最全免费开源数据接口。 | 依赖公开网页接口，生产环境须自建本地 Parquet 落盘与断点校验。 |\n| **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |\n| **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |\n| **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |\n\n---\n\n## 2. 因子研究、计量统计与衍生品定价层\n\n| 项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界 |\n| :--- | :---: | :--- | :--- |\n| **`microsoft/qlib`** | Python/C++ | AI 导向横截面因子研究与滚动验证标杆（支持 Alpha158/360、树/深度模型、组合回测与 `RD-Agent`）。 | 强在股票/多标的截面研究与实验管理，**不是实盘执行引擎**。 |\n| **`lballabio/QuantLib`** | C++/Python | 金融工程与衍生品定价界开源绝对标准（期权 Greeks、波动率曲面、利率期限结构、蒙特卡洛）。 | 期权/固收量化核心底座，API 偏重但数值精度经数十年机构验证。 |\n| **`bashtage/arch`** | Python | 金融计量时间序列标准库（GARCH 族、HAR-RV、单位根、协整与块自助法 Bootstrap）。 | 波动率预测与统计显著性检验必备，比手写公式可靠得多。 |\n| **`stefan-jansen/alphalens-reloaded`** | Python | 截面因子体检工具（IC/RankIC、分组单调性、换手率与事件衰减曲线）。 | 因子进入回测前的第一道筛子；须注意自身不防多重检验过拟合。 |\n| **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |\n\n---\n\n## 3. 回测引擎三范式（按频率选，切忌混用）\n\n| 范式与项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界与避坑 |\n| :--- | :---: | :--- | :--- |\n| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 | 适合**快速排雷与参数高原检验**；默认当根收盘成交、同 bar 卖出款即时被买单复用、`PartialFill` 是拒单而非成交，易掩盖路径依赖与盘口撮合细节，严禁单凭它上实盘。许可为 Apache-2.0 + Commons Clause（禁止转售 / 托管服务），限价单 / 杠杆 / 合约乘数 / 并行化归 PRO，见[VectorBT 模拟假设卡](../03-backtesting-validation/vectorbt-simulation-assumptions.md)。 |\n| **高保真多资产：`nautechsystems/nautilus_trader`** | Rust + Python | 现代事件驱动天花板：Rust 纳秒级核心 + Python 策略层，原生支持 L2/L3 盘口与回测/实盘完全同构。 | 架构最现代，学习曲线中等偏陡；中小团队从验证升生产的最佳长期底座之一。 |\n| **全栈企业级：`QuantConnect/Le"
     },
     {
       "id": "sys-passivbot-architecture",
@@ -6022,13 +6104,13 @@
       "updated": "2026-12-10",
       "summary": "把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。",
       "path": "kb/08-agent-workflows/agent-trading-safety-guardrails.md",
-      "lines": 51,
+      "lines": 53,
       "headings": [
         "7 条不可妥协的安全原则",
         "工具风险分级标签规范",
         "关联卡片"
       ],
-      "body_excerpt": "# AI 交易系统的平台无关安全护栏原则\n\n> **核心判断**：把权限交给 AI Agent 之前，永远假设提示词可能被误解或忽略。凡是涉及真实资金的边界——单笔限额、日内熔断、实盘开关、密钥防泄露——**必须由确定性代码在工具/网关层硬拦截，绝不能只靠 Prompt 口头约束**。\n\n---\n\n## 7 条不可妥协的安全原则\n\n1. **只读先行（Read-Only First）**：研究阶段只给行情、账本查询、只读分析工具；在策略未通过完整离线与模拟盘验收前，不挂载任何可下单工具。\n2. **默认模拟盘（Paper by Default）**：实盘下单必须同时满足“显式环境变量开关 + 人工明确范围授权”双条件，默认状态永远 fail-closed 拒绝真实下单。\n3. **硬限制写进代码，不写进提示词**：\n   - 单笔名义金额上限（Max Order Notional）；\n   - 日内累计亏损熔断（Daily Loss Kill Switch）；\n   - 交易时段/白名单标的检查；\n   - 未知回执（timeout / 5xx）严禁换 ID 盲目重试，必须先查交易所原订单状态再按实时事实恢复。\n4. **每次外部写操作先确认**：在系统未经过长期稳定验证前，任何发单、改单、撤单、改权限或发版操作必须有明确授权边界。\n5. **全量只追加审计日志（Append-Only Audit Log）**：记录每一笔发出的订单意图、参数、交易所原始回执与异常堆栈，不可篡改、不可静默吞错。\n6. **零密钥入代码或对话**：API Key/Secret 严格从环境变量或受控密钥管理读取，并在提交门禁中运行静态密钥扫描。\n7. **子账户与最小权限隔离**：实盘必须使用独立子账户、小额初始资金，API Key **严禁开启提现权限**并绑定出口 IP 白名单。\n\n---\n\n## 工具风险分级标签规范\n\n在为 Agent 配置任何外部交易插件、MCP 或脚本时，先按资金风险贴清三级标签：\n- **🟢 Read-Only（只读）**：仅获取行情、财报、链上数据或只读持仓快照。\n- **🟡 Paper-First（仅模拟）**：支持模拟盘发单与组合仿真，无法触达真实资金。\n- **🔴 Can Trade Live（可实盘）**：具备真实下单/改仓能力——挂载前必须先通过上述全部 7 条硬护栏测试。\n\n---\n\n## 关联卡片\n\n- [平台无关的量化策略 7 步研究流水线](quant-research-pipeline.md)\n- [AI Agent 加密量化技术栈与确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)\n- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)"
+      "body_excerpt": "# AI 交易系统的平台无关安全护栏原则\n\n> **核心判断**：把权限交给 AI Agent 之前，永远假设提示词可能被误解或忽略。凡是涉及真实资金的边界——单笔限额、日内熔断、实盘开关、密钥防泄露——**必须由确定性代码在工具/网关层硬拦截，绝不能只靠 Prompt 口头约束**。\n\n---\n\n## 7 条不可妥协的安全原则\n\n1. **只读先行（Read-Only First）**：研究阶段只给行情、账本查询、只读分析工具；在策略未通过完整离线与模拟盘验收前，不挂载任何可下单工具。\n2. **默认模拟盘（Paper by Default）**：实盘下单必须同时满足“显式环境变量开关 + 人工明确范围授权”双条件，默认状态永远 fail-closed 拒绝真实下单。\n3. **硬限制写进代码，不写进提示词**：\n   - 单笔名义金额上限（Max Order Notional）；\n   - 日内累计亏损熔断（Daily Loss Kill Switch）；\n   - 交易时段/白名单标的检查；\n   - 未知回执（timeout / 5xx）严禁换 ID 盲目重试，必须先查交易所原订单状态再按实时事实恢复。\n   - **开源反面案例**（`FinRL-Trading`，现名 FinRL-X）：`alpaca_manager.py::execute_portfolio_rebalance` 在最新价与持仓均价都取不到时回退占位价 `price = 100.0`，再按 `shares = value / price` 下市价单——占位价直接决定股数，500 美元的标的会被买成 5 倍目标额；同时主 rebalance 路径直接调用该函数，只有 `execute_strategy` 路径经过 `_apply_risk_checks`，README 宣称的 pre-trade 风控在主路径被绕过，且低于 100 美元的买单被静默丢弃。教训：护栏必须在订单网关层拦截“非法 / 占位价格”与“未过风控的下单调用”，而不是靠调用方自觉。\n4. **每次外部写操作先确认**：在系统未经过长期稳定验证前，任何发单、改单、撤单、改权限或发版操作必须有明确授权边界。\n5. **全量只追加审计日志（Append-Only Audit Log）**：记录每一笔发出的订单意图、参数、交易所原始回执与异常堆栈，不可篡改、不可静默吞错。\n6. **零密钥入代码或对话**：API Key/Secret 严格从环境变量或受控密钥管理读取，并在提交门禁中运行静态密钥扫描。\n7. **子账户与最小权限隔离**：实盘必须使用独立子账户、小额初始资金，API Key **严禁开启提现权限**并绑定出口 IP 白名单。\n\n---\n\n## 工具风险分级标签规范\n\n在为 Agent 配置任何外部交易插件、MCP 或脚本时，先按资金风险贴清三级标签：\n- **🟢 Read-Only（只读）**：仅获取行情、财报、链上数据或只读持仓快照。\n- **🟡 Paper-First（仅模拟）**：支持模拟盘发单与组合仿真，无法触达真实资金。\n- **🔴 Can Trade Live（可实盘）**：具备真实下单/改仓能力——挂载前必须先通过上述全部 7 条硬护栏测试。\n\n---\n\n## 关联卡片\n\n- [平台无关的量化策略 7 步研究流水线](quant-research-pipeline.md)\n- [AI Agent 加密量化技术栈与确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)\n- [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)"
     },
     {
       "id": "wf-data-quality-audit-sop",

@@ -12,6 +12,7 @@ sources:
   - "Portfolio, econometrics, event-driven & derivatives standards (lballabio/QuantLib, dcajasn/Riskfolio-Lib, skfolio/skfolio, bashtage/arch, ranaroussi/quantstats, dgunning/edgartools, ProsusAI/finbert)"
   - "Microstructure, agent MCP & LOB research repos (DaruFinance/crypto-adverse-selection, zadescoxp/order-flow-mcp, jpmorganchase/abides-jpmc-public, JJJerome/mbt_gym, zcakhaa/DeepLOB, LeonardoBerti00/TLOB)"
   - "Prediction-market & CTA component repos (Polymarket/py-clob-client, Polymarket/poly-market-maker, ImMike/polymarket-arbitrage, vnpy/vnpy_ctastrategy, tschm/TinyCTA)"
+  - "QuantConnect/Lean, polakowo/vectorbt, hello245m/free-stockdb, FinRL-Trading source audits (see sources/README.md)"
 updated: 2026-12-10
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -52,9 +53,9 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 
 | 范式与项目（GitHub） | 语言 | 核心定位与真实价值 | 适用边界与避坑 |
 | :--- | :---: | :--- | :--- |
-| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 | 适合**快速排雷与参数高原检验**；易掩盖路径依赖与盘口撮合细节，严禁单凭它上实盘。 |
+| **向量化初筛：`polakowo/vectorbt`** | Python/Numba | 把多标的与参数网格映射为多维数组，秒级扫描数万组参数与灵敏度热力图。 | 适合**快速排雷与参数高原检验**；默认当根收盘成交、同 bar 卖出款即时被买单复用、`PartialFill` 是拒单而非成交，易掩盖路径依赖与盘口撮合细节，严禁单凭它上实盘。许可为 Apache-2.0 + Commons Clause（禁止转售 / 托管服务），限价单 / 杠杆 / 合约乘数 / 并行化归 PRO，见[VectorBT 模拟假设卡](../03-backtesting-validation/vectorbt-simulation-assumptions.md)。 |
 | **高保真多资产：`nautechsystems/nautilus_trader`** | Rust + Python | 现代事件驱动天花板：Rust 纳秒级核心 + Python 策略层，原生支持 L2/L3 盘口与回测/实盘完全同构。 | 架构最现代，学习曲线中等偏陡；中小团队从验证升生产的最佳长期底座之一。 |
-| **全栈企业级：`QuantConnect/Lean`** | C# + Python | 覆盖 7 大资产、20+ 券商，Alpha/组合/风控/执行分层极其规范。 | 生态极全但本地部署维护偏重，单人纯加密团队往往显得过重。 |
+| **全栈企业级：`QuantConnect/Lean`** | C# + Python | 覆盖 7 大资产、20+ 券商，Universe → Alpha → PortfolioConstruction → Execution → RiskManagement 五阶段框架极其规范。 | 生态极全但撮合朴素（仅 Immediate / VWAP / StandardDeviation / Spread 四种执行模型，无 TWAP / POV / 冲击成本），实盘连接器与数据不在主仓库、本地部署维护偏重，单人纯加密团队往往显得过重，见[LEAN 引擎架构卡](lean-engine-architecture.md)。 |
 | **国内期货/全市场：`vnpy/vnpy`（VeighNa）** | Python/C++ | 国内 CTP 期货、期权与多市场事件驱动实盘框架事实标准。 | 国内实盘接口生态无敌；偏执行框架而非现代截面 ML 投研栈。 |
 | **国内期货 CTA 子引擎：`vnpy/vnpy_ctastrategy`** | Python | `CtaTemplate → BacktestingEngine → CtaEngine + CTP` 的策略生命周期范本，回测 / 实盘共用一份回调代码。 | 统计口径陷阱：线性年化命名为 `cagr_value`、`annual_days=240` 却用 `√252` 年化下行风险；模板 `fixed_size=1` 与 `close ± 5` 忽略波动率与 `pricetick`，见[国内期货 CTA 引擎卡](china-futures-cta-engineering-vnpy.md)。 |
 | **高频逐笔做市：`nkaz001/hftbacktest`** | Rust + Python | 开源界高频做市回测标杆：完整 L2/L3 重建、概率队列位置、行情/报单双边延迟仿真，自带 GLFT/OBI 教程。 | 只要做挂单做市或秒级策略，必须用它或同类队列引擎验真。 |
@@ -104,10 +105,11 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 
 ### 谨慎对待的高星类型（研究可看，切勿直接上实盘）
 - **多 LLM Agent 角色扮演交易框架**（如各类 `TradingAgents`）：让“基本面/技术面/风控 Agent 开会投票买卖”适合生成投研简报，但**多 Agent 辩论不会凭空创造正期望 Alpha**，且普遍缺乏严谨复权、滑点与成本约束。
-- **端到端强化学习炒股框架**（如 `FinRL`）：极佳的 RL 学术实验床，但金融时间序列极度非平稳，端到端策略在样本外极易因奖励塑形漏洞与摩擦失真崩溃。
+- **端到端强化学习炒股框架**（如 `FinRL`，现 `AI4Finance-Foundation/FinRL-Trading` 已更名 FinRL-X，4.0k★）：极佳的 RL 学术实验床，但金融时间序列极度非平稳，端到端策略在样本外极易因奖励塑形漏洞与摩擦失真崩溃。源码现状：仅接 Alpaca 单券商、全为市价单、`src/` 无 `tests/` 也无 CI；`alpaca_manager.py::execute_portfolio_rebalance` 取不到报价时回退 `price = 100.0` 定股数，主 rebalance 路径绕过 `_apply_risk_checks`；`backtest_engine.py` 用 `ffill()` + `RunOnDate` 把全部交易日当再平衡日，与实盘按周 rebalance 错配。只可当 RL 教学与反例读码，见[实盘与回测偏差排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)与[AI 交易安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)。
 - **内置“高夏普策略”的营销仓库**：凡是 README 首屏贴 500% 年化曲线且不写手续费、滑点与样本外区间者，默认先按过拟合或未来函数排雷。
 - **交易所网格 / 马丁 DCA 机器人（含已停更的 FTX 网格仓与二元期权倍投 bot）**：这类仓库的"必胜"来自 K 线穿价即成交、同根先止盈后入场的回测幻觉与有限样本下的高胜率，而不是正期望；只有带敷口硬上限、加仓倍数 < 2、摊低阶段就止损的实现才值得读码，见[Passivbot 架构审计](passivbot-architecture.md)与[马丁格尔 / DCA / 反马丁仓位卡](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 - **预测市场"跨平台套利 bot"（如 `ImMike/polymarket-arbitrage`，321★）**：费用模型用固定百分比（`polymarket_taker_fee=0.015`、`kalshi_taker_fee=0.01`）加每单固定 gas，与 Kalshi 在 50¢ 附近达峰的费用曲线、CLOB 签名者不付 gas 的现实都不符；`MarketMatcher` 以 0.6 相似度接受"同人物不同预测类型"的配对，会让对冲双腿同输。默认 `default_order_size: 5`（"\$50 budget"）、`mm_enabled: false`，只能当反面教材读，见 [Polymarket 套利实战卡](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)。
+- **镜像分发的 A 股"内置完整复权因子"行情库（`hello245m/free-stockdb`，3.3k★，MIT）**：开源部分只是 LevelDB KV 服务的 C++ HTTP 壳——`cpp/src/server.cpp` 单线程 `recv` 8KB 缓冲、无鉴权、响应固定带 `Access-Control-Allow-Origin: *`、`cmd=set` 可直接写库；Python 查询引擎是闭源 `stockdb.pyd`，镜像地址 `sync_url.txt` 只有注释示例，上游行情商、退市 / 幸存者处理与复权因子生成均不在仓库，README 的"清洗 / 退市 / 复权"无对应代码可审。`pybao/stock_sdk.py::_apply_fq_in_memory` 以最新因子为基准做前复权且不调成交量，每次除权后整段历史被改写。只能当"不可审计的 A 股快照"看待，陷阱拆解见[时点数据与复权卡](../03-backtesting-validation/point-in-time-and-corporate-actions.md)。
 
 ### 按场景的最小可用开源组合栈
 1. **个人中低频多策略研究栈（推荐起步）**：`DuckDB + Parquet`（存储）→ `arch / alphalens-reloaded / vectorbt`（初筛）→ `Riskfolio-Lib / skfolio`（组合权重）→ `NautilusTrader` 或自研极简事件内核（高保真验真与实盘）。
@@ -122,6 +124,8 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [Passivbot 架构审计：Rust 核心 DCA 机器人与回测真实度边界](passivbot-architecture.md)
 - [NautilusTrader 架构评析：Rust 核心 + Python 接口的高保真事件驱动底座](nautilus-trader-architecture.md)
+- [LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦](lean-engine-architecture.md)
+- [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](../03-backtesting-validation/vectorbt-simulation-assumptions.md)
 - [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](one-person-hedge-fund-economics-and-architecture.md)
 - [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)

@@ -148,6 +148,9 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["fomc", "cpi", "nfp", "opex", "iv-crush", "钉扎", "波动率塌缩", "宏观日历", "gamma墙"],
     ["token-unlock", "cliff-unlock", "代币解锁", "断崖解锁", "delisting", "下架", "fee-switch", "费用开关", "upbit"],
     ["event-study", "car", "bhar", "事件研究", "聚簇", "日历时间组合", "异常收益"],
+    ["lean", "quantconnect", "qcalgorithm", "insight", "algorithm-framework", "fill-model", "execution-model", "portfolio-construction", "五阶段框架", "执行模型", "撮合模型"],
+    ["vectorbt", "vectorbt-pro", "commons-clause", "commons_clause", "cash-sharing", "cash_sharing", "call-seq", "call_seq", "partial-fill", "partialfill", "收盘撮合", "现金复用", "拒单码"],
+    ["free-stockdb", "stockdb", "finrl-x", "finrl-trading", "finrl", "alpaca", "占位价", "镜像分发", "复权因子库"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

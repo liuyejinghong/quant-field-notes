@@ -10,6 +10,7 @@ evidence: practitioner
 sources:
   - "nkaz001/hftbacktest (MIT)"
   - "Empirical live-to-backtest shadow reconciliation field notes"
+  - "AI4Finance-Foundation/FinRL-Trading (Apache-2.0; `src/backtest/backtest_engine.py`、`src/trading/alpaca_manager.py` 源码审计)"
 updated: 2026-12-10
 summary: "实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。"
 ---
@@ -64,6 +65,7 @@ summary: "实盘与回测不一致时，应按时间对齐、数据同源、订�
 
 - **只对比总收益率而忽略交易明细对齐**：两套系统可能恰好在不同日子各赚各的、总收益接近，但实际上信号逻辑已经完全错位。
 - **拿聚合后的 1m K 线去排查毫秒级执行偏差**：高频或突破追单策略的滑点发生在秒级盘口真空中，必须录制 L2 订单簿与逐笔成交流才能定位。
+- **回测每日 rebalance 而实盘按周、卖单未成交先定买单**：`FinRL-Trading`（FinRL-X）的 `backtest_engine.py` 把权重 `reindex(price_index).ffill()` 后用 `bt.algos.RunOnDate(*全部交易日)` + `WeighTarget` + `Rebalance`，`rebalance_freq` 在 `bt` 层失效，每日按当根收盘回到目标且信号 bar 与成交 bar 无 shift；实盘 `alpaca_manager.py::execute_portfolio_rebalance` 按周运行，且市价卖单批量发出后**不等待成交**即重读 `buying_power` 并按其 98% 下买单，卖单未成交时系统性买入不足。排查时先对齐再平衡日历，再逐笔核对卖出 fill 时间戳与买入下单时间戳的先后。
 
 ---
 

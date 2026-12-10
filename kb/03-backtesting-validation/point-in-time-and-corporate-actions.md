@@ -11,6 +11,7 @@ sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Shumway (1997), The Delisting Bias in CRSP Data, Journal of Finance"
   - "tradermonty/claude-trading-skills (MIT)"
+  - "hello245m/free-stockdb (MIT; `pybao/stock_sdk.py::_apply_fq_in_memory` 源码审计)"
 updated: 2026-12-10
 summary: "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。"
 ---
@@ -40,6 +41,7 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
 | **双轨分离（Unadjusted + Total Return Factor）** | **研究端推荐**：成交与价格门槛用未复权真实价，收益计算用 Total Return | 机构级股票回测标准架构 | 必须在引擎中显式区分 `signal_price` 与 `execution_price` |
 
 - **分红再投资（Dividend Reinvestment）**：做空高股息股票时，分红除权日空头必须**支付**现金股利，若引擎忽略分红现金流，做空策略会凭空多赚股息跌幅。
+- **动态前复权会改写整段历史**：以"最新复权因子 ÷ 当前因子"为比例、保持最新价不变的前复权，每次除权后全历史价格都会被重算；若特征与标签落库时未冻结快照，同一训练样本在不同日期取值漂移，这是典型的 PIT 违规。具体反例：`hello245m/free-stockdb` 的 `pybao/stock_sdk.py::_apply_fq_in_memory` 按 `ratio = f_latest / f_current` 缩放 `open / high / low / close / pre_close`，**成交量与成交额不随送转调整**，缺因子代码静默返回不复权价——量价因子在除权日前后会凭空出现假跳变。
 
 ---
 

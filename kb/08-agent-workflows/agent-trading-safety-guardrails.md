@@ -9,6 +9,7 @@ tags: [guardrails, safety, risk, kill-switch, api-security, paper-trading, audit
 evidence: practitioner
 sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "AI4Finance-Foundation/FinRL-Trading (Apache-2.0; `src/trading/alpaca_manager.py`、`src/trading/trade_executor.py` 源码审计，仅作反面案例)"
 updated: 2026-12-10
 summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。"
 ---
@@ -28,6 +29,7 @@ summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的
    - 日内累计亏损熔断（Daily Loss Kill Switch）；
    - 交易时段/白名单标的检查；
    - 未知回执（timeout / 5xx）严禁换 ID 盲目重试，必须先查交易所原订单状态再按实时事实恢复。
+   - **开源反面案例**（`FinRL-Trading`，现名 FinRL-X）：`alpaca_manager.py::execute_portfolio_rebalance` 在最新价与持仓均价都取不到时回退占位价 `price = 100.0`，再按 `shares = value / price` 下市价单——占位价直接决定股数，500 美元的标的会被买成 5 倍目标额；同时主 rebalance 路径直接调用该函数，只有 `execute_strategy` 路径经过 `_apply_risk_checks`，README 宣称的 pre-trade 风控在主路径被绕过，且低于 100 美元的买单被静默丢弃。教训：护栏必须在订单网关层拦截“非法 / 占位价格”与“未过风控的下单调用”，而不是靠调用方自觉。
 4. **每次外部写操作先确认**：在系统未经过长期稳定验证前，任何发单、改单、撤单、改权限或发版操作必须有明确授权边界。
 5. **全量只追加审计日志（Append-Only Audit Log）**：记录每一笔发出的订单意图、参数、交易所原始回执与异常堆栈，不可篡改、不可静默吞错。
 6. **零密钥入代码或对话**：API Key/Secret 严格从环境变量或受控密钥管理读取，并在提交门禁中运行静态密钥扫描。
