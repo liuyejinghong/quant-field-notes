@@ -176,6 +176,8 @@ Lempérière et al. (2014) 用 $n=5$ 月的 EMA 偏离信号在 1960–2013 年�
 
 ## 关联卡片
 
+- [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md)
+- [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md)
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](trend-following-convexity-variance-and-signal-saturation.md)
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)

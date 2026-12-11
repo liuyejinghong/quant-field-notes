@@ -12,7 +12,7 @@ sources:
   - "Erb, C. B. & Harvey, C. R. (2006). *The Strategic and Tactical Value of Commodity Futures.* Financial Analysts Journal, 62(2), 69-97."
   - "Gorton, G., Hayashi, F. & Rouwenhorst, K. G. (2013). *The Fundamentals of Commodity Futures Returns.* Review of Finance, 17(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "根据商品期货期限曲线斜率做多现货升水（Backwardation）品种、做空期货升水（Contango）品种，收割库存短缺驱动的便利收益率与套保压力溢价；需严防季节性曲线失真与深度升水突然反转逼空。"
 ---
 
@@ -92,4 +92,4 @@ Erb & Harvey (2006) 测得 1982–2004 年商品期限结构多空组合年化�
 
 ## 关联卡片
 
-[商品动量](commodity-momentum.md) · [商品基差动量](commodity-basis-momentum.md) · [期货展期与连续合约构建](futures-roll-and-continuous-contracts.md) · [Amaranth 2006 天然气价差崩盘复盘](../../07-postmortems-cases/case-amaranth-2006.md)
+[跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md) · [商品动量](commodity-momentum.md) · [商品基差动量](commodity-basis-momentum.md) · [期货展期与连续合约构建](futures-roll-and-continuous-contracts.md) · [Amaranth 2006 天然气价差崩盘复盘](../../07-postmortems-cases/case-amaranth-2006.md)

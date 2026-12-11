@@ -11,7 +11,7 @@ sources:
   - "Longin & Solnik (2001), Extreme Correlation of International Equity Markets"
   - "Ang & Bekaert (2002), International Asset Allocation with Regime Shifts"
   - "pst-group/pysystemtrade (GPL-3.0)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。"
 ---
 
@@ -62,6 +62,9 @@ summary: "常规市场下的分散化在流动性危机中常瞬间失效（相�
 
 ## 关联卡片
 
+- [风险平价（ERC 与股债相关性宏观结构）](../02-strategies/multi-asset/risk-parity.md)
+- [跨资产套息与全球套息因子](../02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md)
+- [系统宏观与宏观动量](../02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md)
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](hierarchical-risk-parity-hrp.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)

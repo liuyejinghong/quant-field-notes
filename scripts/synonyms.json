@@ -1420,5 +1420,28 @@
     "发散型策略",
     "收敛型策略",
     "纯价格趋势"
+  ],
+  [
+    "cross-asset-carry",
+    "global-carry",
+    "gcar",
+    "roll-down",
+    "roll-yield",
+    "跨资产套息",
+    "全球套息因子",
+    "滚降收益"
+  ],
+  [
+    "macro-momentum",
+    "systematic-macro",
+    "global-macro",
+    "all-weather",
+    "stock-bond-correlation",
+    "inflation-regime",
+    "宏观动量",
+    "系统宏观",
+    "全天候",
+    "股债相关性",
+    "通胀冲击"
   ]
 ]

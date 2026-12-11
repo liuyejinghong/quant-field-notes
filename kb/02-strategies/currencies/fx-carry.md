@@ -102,4 +102,4 @@ Lustig, Roussanov & Verdelhan (2011) 对 1983–2009 年 35 种货币检验显�
 
 ## 关联卡片
 
-[FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [2024 日元套息交易踩踏复盘](../../07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md) · [外汇实盘与回测复盘案例](../../07-postmortems-cases/case-forex-postmortem.md)
+[跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](../multi-asset/systematic-global-macro-and-macro-momentum.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [2024 日元套息交易踩踏复盘](../../07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md) · [外汇实盘与回测复盘案例](../../07-postmortems-cases/case-forex-postmortem.md)
