@@ -10,7 +10,11 @@ evidence: empirical
 sources:
   - "Lowenstein, R. (2000): When Genius Failed: The Rise and Fall of Long-Term Capital Management"
   - "BIS / President's Working Group on Financial Markets (1999): Hedge Funds, Leverage, and the Lessons of Long-Term Capital Management"
-updated: 2026-12-10
+  - "Mitchell, M., Pedersen, L. H., & Pulvino, T. (2007): Slow Moving Capital, American Economic Review"
+  - "Mitchell, M. & Pulvino, T. (2012): Arbitrage Crashes and the Speed of Capital, Journal of Financial Economics"
+  - "Barth, D. & Kahn, R. J. (2021): Hedge Funds and the Treasury Cash-Futures Disconnect, OFR Working Paper 21-01"
+  - "Barth, D. & Kahn, R. J. (2025): Hedge funds and the Treasury cash-futures basis trade, Journal of Monetary Economics, 155, 103823"
+updated: 2026-12-11
 summary: "1998 年 LTCM 以 25:1 以上高杠杆运行全球固定收益收敛套利，在俄罗斯违约引发的流动性踩踏中遭遇跨策略相关性趋 1，4 个月亏损 46 亿美元并触发系统性救助。"
 ---
 
@@ -63,9 +67,30 @@ LTCM 几乎全部资产依赖短期回购（Repo）和经纪商信用额度融�
 
 ---
 
+## 4. 跨代际对照：慢速资本与杠杆收敛套利的三次重演
+
+把 1998 年的 LTCM 放进更长的时间轴，它就不是一次孤立的模型事故，而是一个族的重演：**杠杆化的收敛套利，在融资端受冲击时以同一方式失效**。三次事件的标的、抵押品与监管背景各不相同，但“初始冲击—谁被迫卖出—价格为何不回到无套利”这三段完全同构。
+
+| 对照维度 | 1998 LTCM：新老券与互换利差 | 2005/2008 可转债套利 | 2020 国债现券-期货基差 |
+| :--- | :--- | :--- | :--- |
+| 结构与融资链 | 多流动性差的非活跃券、空活跃券，叠加欧洲互换利差；短期回购与主经纪商信用额度 | 多可转债、空标的股票；债券抵押融资与股票借券两条融资腿 | 多可交割现券、空期货；回购滚动融资，haircut 常见约 3% |
+| 杠杆 | 25:1 至 30:1，表外衍生品名义本金超 1.25 万亿 | 由 haircut 与再抵押额度决定上限；大基金依赖主动短仓与借券规模经济 | 全样本对冲基金（HF）平均金融杠杆 1.95，规模居前的基差交易者中位杠杆 17.6 |
+| 初始冲击 | 1998 年 8 月俄罗斯违约，避险资金疯抢美债，利差反向扩大 | 2005 年春季赎回潮与信用冲击；2008 年雷曼危机后主经纪商提高 haircut、收缩再抵押额度 | 2020 年 3 月全球避险，回购市场失灵叠加期货追保 |
+| 谁在卖 | 被迫平仓的自身：8 月单月亏损 18.5 亿美元，净值下跌触发追保，9 月杠杆被动升至 100:1 以上 | 需要降杠杆的中介机构，在流动性最差的时点卖出流动性最差的券 | 2Y/5Y/10Y 空头期货合计从 \$659B 降至 \$554B（减少 \$105B），大基差交易者现券多头从 \$756B 降至 \$652B（减少 \$104B） |
+| 为何价格不回到无套利 | 同行自营盘持有高度雷同的头寸，无人具备承接能力；资金与保证金都来不及到场 | 慢速资本：价差扩大后新资金需经募集、尽调、配置、建仓流程才能进场，延迟以季度计 | 回购失灵使融资不可得，同时期货端要求追保；两条腿同时收缩 |
+| 结局与政策反应 | 纽约联储牵头 14 家投行注资 36.25 亿美元接管 | 未获得系统性救助，以行业去杠杆与结构收缩完成出清 | 美联储无限量回购、国债购买与补充杠杆率（SLR）豁免很可能阻止了流动性螺旋 |
+
+三次重演的共同结论有两条。第一条：**失效的开关在融资端**，不在定价端。三次事件里，模型对最终收敛方向的判断都没有错，错的是“收敛之前还能活多久”。第二条：**慢速资本决定了恢复速度**。Mitchell, Pedersen & Pulvino (2007) 与 Mitchell & Pulvino (2012) 的证据表明，套利崩溃后的价差恢复高度受制于资本到达速度而不仅仅取决于偏离幅度——这也是为什么相同的错误会在不同年代、不同资产上重复：只要套利需要稀缺的资产负债表，融资冲击就会周期性地把价差拉过保证金边界。
+
+差异同样重要，且都在政策与结构层面：1998 年的结局是私人部门协同注资，2008 年的可转债套利在无系统性救助的条件下以行业去杠杆完成出清，2020 年的国债基差则是央行直接以无限量流动性介入——同一个机制，三种不同的“最后贷款人”安排。对策略层面的含义是一致的：不要用“历史上都能收敛”来定价融资风险，而应用“下一轮融资冲击何时到来”来定价杠杆上限。
+
+---
+
 ## 关联卡片
 
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [凯利准则：理论最优与工程半凯利](../05-risk-portfolio/kelly-criterion.md)
 - [案例尸检：2007 年 8 月量化地震](case-quant-quake-2007.md)
 - [案例尸检：Amaranth 2006（天然气价差集中度灾难）](case-amaranth-2006.md)
+- [国债现券-期货基差与资金套利](../02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
+- [可转债套利与慢速资本](../02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)

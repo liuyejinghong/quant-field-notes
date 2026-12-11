@@ -82,4 +82,4 @@ $$\text{Utilization}_{i,t} = \frac{\text{SharesOnLoan}_{i,t}}{\text{LendableInve
 
 ## 关联卡片
 
-[抛物线暴涨衰竭做空](parabolic-short-exhaustion.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [市场冲击：Kyle、Amihud 与平方根法则](../../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md) · [止损几何与尾部成本](../../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+[抛物线暴涨衰竭做空](parabolic-short-exhaustion.md) · [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) · [财报公布后漂移（PEAD）](post-earnings-drift.md) · [市场冲击：Kyle、Amihud 与平方根法则](../../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md) · [止损几何与尾部成本](../../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)

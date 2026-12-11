@@ -11,6 +11,7 @@ sources:
   - "Lustig, H., Roussanov, N. & Verdelhan, A. (2011). *Common Risk Factors in Currency Markets.* Review of Financial Studies, 24(11), 3731-3777."
   - "Lustig, H., Roussanov, N. & Verdelhan, A. (2014). *Countercyclical Currency Risk Premia.* Journal of Financial Economics, 111(3), 527-553."
   - "Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1)."
+  - "Du, W., Tepper, A. & Verdelhan, A. (2018). *Deviations from Covered Interest Rate Parity.* Journal of Finance, 73(3), 915-957."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
 updated: 2026-12-11
 summary: "利用无抛补利率平价（UIP）系统性违背，横截面做多高息货币、做空低息融资货币，并结合 Lustig-Roussanov-Verdelhan 美元套息动态择时美元净敞口；长期稳健但存在日元/瑞郎套息踩踏式负偏崩盘尾部。"
@@ -51,6 +52,22 @@ $$rx_{i,t+1} = f_{i,t} - s_{i,t+1} = \underbrace{(f_{i,t} - s_{i,t})}_{\text{确
 $$w_{\text{basket},t}^{\text{DollarCarry}} = \begin{cases} +1/N \text{（做多外币篮子、做空美元）}, & \overline{\text{fd}}_t > 0 \\ -1/N \text{（做空外币篮子、做多美元）}, & \overline{\text{fd}}_t < 0 \end{cases}$$
 
 实盘常将横截面套息（占 $60\%\text{–}70\%$ 风险预算）与美元套息（占 $30\%\text{–}40\%$）合并，并按 20–60 日波动率倒数缩放单币仓位。
+
+## CIP 偏离：交叉货币基差与 SLR 季末楔子
+
+上一节的 $\text{fd}_{i,t} \approx r_{i,t} - r_{\text{USD},t}$ 是抛补利率平价成立时的等式。把它改写成可观测的恒等式，就得到一条既可交易、也可当作融资约束读数的偏离项。沿用卡内同一套**外币/美元**（每 1 美元兑多少外币）标价，同期限零息美元与外币利率记 $y^{\text{USD}}$、$y^{f}$，年化交叉货币基差为
+
+$$x_{t,t+n} \equiv y^{\text{USD}}_{t,t+n} - \left(y^{f}_{t,t+n} - \frac{1}{n}(f_{t,t+n} - s_t)\right) = y^{\text{USD}}_{t,t+n} - y^{f}_{t,t+n} + \frac{1}{n}(f_{t,t+n} - s_t)$$
+
+其中 $s_t = \ln S_t$、$f_{t,t+n} = \ln F_{t,t+n}$，$n$ 为期限（年；3 个月取 $n = 0.25$）。当 $x = 0$ 时 $\frac{1}{n}(f - s) = y^{f} - y^{\text{USD}}$，与卡内 1 个月未年化远期贴水 $\text{fd}_{i,t} = f_{i,t} - s_{i,t} = n\,(y^{f} - y^{\text{USD}} + x)$ 同号，仅相差年化因子 $1/n$——本节沿用同一标价约定，并将抛补利率平价残差显式记为 $x$。
+
+**符号读法**：$x < 0$ 表示合成美元融资成本 $y^{f} - \frac{1}{n}(f - s) = y^{\text{USD}} - x$ 高于直接借美元，即美元稀缺溢价；$x > 0$ 表示美元相对充裕、外币稀缺。
+
+**数值自检**（$S = 150$、$y^{\text{USD}} = 5\%$、$y^{\text{JPY}} = 0\%$、$x = -30$bp）：$n = 1$ 时 $\frac{1}{n}(f - s) = x - y^{\text{USD}} + y^{f} = -5.3\%$，故 $F = 150 e^{-0.053} = 142.2570$，合成美元成本为 $0 + 5.3\% = 5.30\% = y^{\text{USD}} - x$；$n = 0.25$ 时 $F = 150 e^{-0.053 \times 0.25} = 148.0256$。年化基差不变，但按期限 $n$ 折算后的远期贴水幅度缩小为原来的 $n$ 倍；换算成年化基差时必须乘以 $1/n$，否则会把 30bp 的年化基差误读成 7.5bp。
+
+**与卡内信号的方向联动**：当 $x < 0$ 时，$\frac{1}{n}(f - s) = (y^{f} - y^{\text{USD}}) + x < y^{f} - y^{\text{USD}}$，即通过远期做多外币/做空美元获得的隐含套息被压低——参与者承担了 $-x > 0$ 的美元稀缺成本；反过来，向 FX 互换出借美元（做多美元、做空外币）则额外获得 $-x > 0$ 的基差收益。因此，在实盘构建套息信号时必须直接用可交易的远期贴水 $\text{fd}_{i,t} = f_{i,t} - s_{i,t}$ 而非现金名义利差 $r_i - r_{\text{USD}}$：后者忽略了负基差楔子 $x < 0$，会系统性高估做空美元的套息收益；而直接取远期报价的 $\overline{\text{fd}}_t$ 已自动将融资约束计入美元套息权重 $w^{\text{DollarCarry}}$ 的方向判断。
+
+**为何偏离能持续**：Du, Tepper & Verdelhan (2018) 的证据表明，全球金融危机之后 CIP 偏离成为持续性现象，日元与欧元对美元的基差长期为负；在跨季末的短期限合约（如 1 周、1 个月、3 个月）上，全球系统重要性银行（G-SIB，Global Systemically Important Bank）受监管报表日杠杆率约束（如补充杠杆率 SLR）收缩美元融出以压缩表内敞口，使季末年化基差放大到几十至上百 bp，而中长期限亦存在持续的结构性偏离。读法与国债现券-期货基差一致：约束不在价格上，而在谁的资产负债表还装得下承接这笔敞口。
 
 ## 组合构建、权重与执行规则
 
@@ -99,7 +116,8 @@ Lustig, Roussanov & Verdelhan (2011) 对 1983–2009 年 35 种货币检验显�
 - Lustig, H., Roussanov, N. & Verdelhan, A. (2011). *Common Risk Factors in Currency Markets.* Review of Financial Studies, 24(11), 3731-3777.
 - Lustig, H., Roussanov, N. & Verdelhan, A. (2014). *Countercyclical Currency Risk Premia.* Journal of Financial Economics, 111(3), 527-553.
 - Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1), 313-348.
+- Du, W., Tepper, A. & Verdelhan, A. (2018). *Deviations from Covered Interest Rate Parity.* Journal of Finance, 73(3), 915-957.
 
 ## 关联卡片
 
-[跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](../multi-asset/systematic-global-macro-and-macro-momentum.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [2024 日元套息交易踩踏复盘](../../07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md) · [外汇实盘与回测复盘案例](../../07-postmortems-cases/case-forex-postmortem.md)
+[跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](../multi-asset/systematic-global-macro-and-macro-momentum.md) · [国债现券-期货基差与资金套利](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [2024 日元套息交易踩踏复盘](../../07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md) · [外汇实盘与回测复盘案例](../../07-postmortems-cases/case-forex-postmortem.md)

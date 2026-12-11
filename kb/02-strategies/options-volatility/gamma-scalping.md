@@ -67,4 +67,4 @@ $$\mathrm{d}\Pi \approx \frac{1}{2}\Gamma\,S^2\left(\sigma_{\text{RV}}^2 - \sigm
 
 ## 关联卡片
 
-- [跨式与宽跨式交易](options-straddle-and-strangle.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md) · [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md) · [交易者的期权数学](../../01-foundations/options-math.md)
+- [跨式与宽跨式交易](options-straddle-and-strangle.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) · [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md) · [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md) · [交易者的期权数学](../../01-foundations/options-math.md)

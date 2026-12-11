@@ -92,4 +92,5 @@ $$r_{i,t}^{\text{resid}} = r_{i,t}^{\text{eq}} - \hat{\alpha}_i - \hat{\beta}_{i
 - [期权到现货的信息扩散：平价偏离、波动率偏斜与 O/S 成交量比](../options-volatility/option-to-stock-information-diffusion.md)
 - [残差动量（Residual Momentum）](../equities/residual-momentum.md)
 - [跨交易所 Lead-Lag 延迟套利](../market-microstructure/cross-venue-lead-lag-arbitrage.md)
+- [可转债套利与慢速资本](convertible-bond-arbitrage-and-slow-moving-capital.md)
 - [危机中的相关性趋 1 陷阱与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)

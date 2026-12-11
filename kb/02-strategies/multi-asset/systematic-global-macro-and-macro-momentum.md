@@ -191,4 +191,4 @@ Brooks (2017) 的样本为 1970-01 至 2016-12，全部为**假设性、未扣�
 
 ## 关联卡片
 
-[时间序列动量（TSMOM）](time-series-momentum.md) · [管理期货 CTA 基金层架构](managed-futures-cta-architecture.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [宏观日历与期权结构事件](macro-calendar-fomc-cpi-opex.md) · [波动率管理组合](volatility-targeting.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+[时间序列动量（TSMOM）](time-series-momentum.md) · [管理期货 CTA 基金层架构](managed-futures-cta-architecture.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [国债现券-期货基差与资金套利](treasury-cash-futures-basis-and-fi-arbitrage.md) · [外汇套息与美元套息](../currencies/fx-carry.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [宏观日历与期权结构事件](macro-calendar-fomc-cpi-opex.md) · [波动率管理组合](volatility-targeting.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)

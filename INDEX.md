@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **261** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **263** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 21 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 93 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 95 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 30 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 17 |
@@ -119,6 +119,7 @@ python3 scripts/kb.py map
 | [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md) | `market-microstructure` | `strategy` | `peer-reviewed` | 通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。 |
 | [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md) | `market-microstructure` | `strategy` | `empirical` | 系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。 |
 | [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](kb/02-strategies/market-microstructure/prediction-market-clob-market-making.md) | `market-microstructure` | `strategy` | `practitioner` | 预测市场做市是 Yes / No / USDC 三资产有界价格库存问题：官方规则含 p(1-p) 分类费率、双边奖励评分与动态 tick；硬套 A-S 在边界失效，源码审计揭示官方 poly-market-maker 重复报价、bs-p 填充项分母写错 k 且无跳跃项、poly-maker 奖励带夹紧价差压制毒性防守。 |
+| [可转债套利与慢速资本（TF 分解、Delta 中性 Carry 与套利崩溃）](kb/02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) | `multi-asset` | `strategy` | `peer-reviewed` | 可转债套利的多头是含信用风险的混合证券、空头是股票与借券：TF 分解把债底按 r+s 贴现、转股价值按 r 贴现，收益来自票息加返息减融资与借券费的正负 carry、Gamma 凸性与便宜度收敛；致命处在融资 haircut 骤升时慢速资本来不及进场，价差可持续数月。 |
 | [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md) | `multi-asset` | `strategy` | `peer-reviewed` | 同一企业的股票、公司债与 CDS 是同一资产的不同索取权，却由高度割裂的交易群体定价；股票特质动量向高收益/投资级公司债缓慢溢出，而银行贷后知情流推动 CDS 利差在重大信用恶化前显著领先股票下跌。 |
 | [跨资产套息与全球套息因子（Cross-Asset Carry / GCAR）](kb/02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md) | `multi-asset` | `strategy` | `peer-reviewed` | 用“价格不变时还能拿到多少收益”这一无模型定义统一股票、债券、商品、外汇、信用与期权的 carry，做多高套息、做空负套息并按波动率加权合成全球套息因子；单资产夏普约 0.5–0.9，组合层越过 1.0，代价是危机中的跨资产同步回撤。 |
 | [CTA 流派分岔：纯价格趋势 vs 多策略另类市场，与最大夏普/最大危机凸性的取舍](kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) | `multi-asset` | `concept` | `practitioner` | CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。 |
@@ -131,6 +132,7 @@ python3 scripts/kb.py map
 | [风险平价（Risk Parity / Equal Risk Contribution）](kb/02-strategies/multi-asset/risk-parity.md) | `multi-asset` | `strategy` | `peer-reviewed` | 令股票、名义债券、通胀挂钩债与商品等大类资产对组合总方差的边际风险贡献相等，并辅以适度杠杆锚定目标波动率；本质是对杠杆厌恶溢价与全天候宏观分散化的系统收割，但极度脆弱于高通胀加息引发的股债同跌。 |
 | [系统宏观与宏观动量（Systematic Global Macro / Macro Momentum）](kb/02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md) | `multi-asset` | `strategy` | `empirical` | 用商业周期（增长与通胀）、国际贸易、货币政策与风险情绪四个宏观主题替代价格趋势，在四类资产上同时建多空与方向性组合；与趋势跟踪相关性约 0.4、与分散风格溢价约 0.2，尾部互补，但全部业绩为假设性毛收益且事后偏差显著。 |
 | [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md) | `multi-asset` | `strategy` | `peer-reviewed` | 对股指、债券、外汇与商品数十个独立期货市场按自身过去 1–12 个月超额收益符号做多或做空，并以近期波动率倒数缩放单品种风险；提供极具价值的“危机 Alpha”微笑曲线，但无趋势震荡期可连续多年跑输。 |
+| [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](kb/02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) | `multi-asset` | `strategy` | `peer-reviewed` | 现券-期货基差把交付期权价格、回购融资成本与 CTD 选择压缩进净基差与 IRR 两个数字；裸基差收益 100 天常不足 50bp，必须靠 17 倍级金融杠杆放大，代价是回购展期风险叠加期货追加保证金的流动性螺旋。 |
 | [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md) | `multi-asset` | `concept` | `peer-reviewed` | 趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。 |
 | [趋势过滤资产配置（10 个月均线）](kb/02-strategies/multi-asset/trend-filter-asset-allocation.md) | `multi-asset` | `strategy` | `peer-reviewed` | 以月度 10 个月均线对五大类资产独立实施多头/现金二值择时，核心价值是利用波动率聚集截断漫长熊市回撤而非跑赢牛市；高频震荡与 V 型反转是其结构性成本。 |
 | [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) | `multi-asset` | `strategy` | `practitioner` | 以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。 |

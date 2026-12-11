@@ -98,3 +98,4 @@ def bsm_call_greeks(S, K, T, r, sigma):
 - [期权行权、指派、Pin Risk 与箱式融资边界](../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [CBOE 无模型 VIX 计算](../02-strategies/options-volatility/vix-model-free-calculation.md)
 - [动态对冲的影子希腊字母与 RV 估计器](../02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md)
+- [可转债套利与慢速资本](../02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)

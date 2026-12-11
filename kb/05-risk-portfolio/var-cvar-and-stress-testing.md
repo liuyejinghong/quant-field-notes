@@ -76,3 +76,5 @@ $$\text{CVaR}_\alpha(L) = \mathbb{E}\left[ L \mid L \ge \text{VaR}_\alpha(L) \ri
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
 - [分位数回归与 CAViaR：Pinball 损失、动态 VaR 与 (VaR, ES) 联合评分](../01-foundations/quantile-regression-caviar-and-tail-modeling.md)
+- [国债现券-期货基差与资金套利](../02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
+- [案例尸检：LTCM 1998（高杠杆收敛套利）](../07-postmortems-cases/case-ltcm-1998.md)

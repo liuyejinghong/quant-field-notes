@@ -1481,5 +1481,50 @@
     "雪球敲入",
     "特别开盘报价",
     "尾盘动量"
+  ],
+  [
+    "treasury-basis",
+    "cash-futures-basis",
+    "cheapest-to-deliver",
+    "ctd",
+    "implied-repo",
+    "conversion-factor",
+    "delivery-option",
+    "special-repo",
+    "国债基差",
+    "现券期货基差",
+    "最便宜可交割券",
+    "隐含回购利率",
+    "转换因子",
+    "交付期权",
+    "特券回购"
+  ],
+  [
+    "convertible-arbitrage",
+    "convertible-bond",
+    "bond-floor",
+    "conversion-premium",
+    "tsiveriotis-fernandes",
+    "slow-moving-capital",
+    "arbitrage-crash",
+    "可转债套利",
+    "转债套利",
+    "债底",
+    "转股溢价",
+    "慢速资本",
+    "套利崩溃"
+  ],
+  [
+    "cross-currency-basis",
+    "cip-deviation",
+    "cip",
+    "交叉货币基差",
+    "抛补利率平价"
+  ],
+  [
+    "tips-treasury",
+    "inflation-swap",
+    "通胀保值债",
+    "通胀互换"
   ]
 ]
