@@ -218,6 +218,12 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["qtmath", "quant-trading-math", "51bodila", "qtmath-check", "qtmath-mcp"],
     ["gann", "gann-swing", "swing-chart", "hilo-activator", "江恩", "江恩摆动图", "三日图", "摆动图"],
     ["vwap-bands", "vwap-circularity", "balance-day", "initiative-day", "vwap标准差", "均衡日", "失衡趋势日"],
+    ["latency-arbitrage", "latency-race", "latency-cliff", "sniping", "stale-quote", "colocation", "延迟套利", "抢跑", "速度竞赛", "陈旧报价", "托管机房", "延迟悬崖"],
+    ["frequent-batch-auction", "batch-auction", "fba", "uniform-price", "discrete-batch", "批次拍卖", "批次撮合", "统一清算价", "离散批次"],
+    ["speed-bump", "d-limit", "crumbling-quote", "iex", "速度缓冲", "报价崩解信号", "盘绕光纤", "反延迟套利设计"],
+    ["spsc", "ring-buffer", "false-sharing", "hot-path", "无锁环形队列", "伪共享", "热路径"],
+    ["sbe", "simple-binary-encoding", "null-value", "flyweight", "哨兵值", "零拷贝编解码"],
+    ["hft-firm", "market-maker-economics", "spread-capture", "latency-rank", "hft收入结构", "做市商经济学", "价差捕获", "延迟排名"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

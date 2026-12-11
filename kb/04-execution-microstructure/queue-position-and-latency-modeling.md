@@ -82,3 +82,5 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
+- [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与市场设计响应谱](latency-arbitrage-races-and-market-design.md)
+- [HFT 公司经济学与速度层级：速度层级如何解释跨公司业绩分散](hft-firm-economics-and-speed-hierarchy.md)

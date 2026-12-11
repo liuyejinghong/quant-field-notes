@@ -112,3 +112,5 @@ $$\Delta P_{i,t} = \underbrace{\mu_i\,\Delta t}_{\text{系统性漂移（不可�
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [做市商借币期权条款与低流通控盘足迹](mm-token-loan-call-option-and-operator-terms.md)
 - [量化策略与回测的独立挑刺审查清单（Skeptic Review）](../08-agent-workflows/hostile-quant-review-checklist.md)
+- [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖与赢家通吃的延迟排名](hft-firm-economics-and-speed-hierarchy.md)
+- [延迟套利竞赛与市场设计：CLOB 结构性租金与市场设计响应谱](latency-arbitrage-races-and-market-design.md)

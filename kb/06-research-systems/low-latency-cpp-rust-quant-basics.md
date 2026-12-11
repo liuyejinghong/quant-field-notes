@@ -9,9 +9,12 @@ tags: [low-latency, zero-copy, lock-free, websocket, state-machine, cpp, rust]
 evidence: practitioner
 sources:
   - "0voice/Awesome-QuantDev-Learn"
+  - "Carl Cook (Optiver), CppCon 2017 — low-latency C++ engineering discipline (hot/cold path split, cache locality, branch hints, zero allocation, kernel bypass)"
+  - "rigtorp/SPSCQueue (MIT) — include/rigtorp/SPSCQueue.h, src/SPSCQueueExampleHugepages.cpp"
+  - "real-logic/simple-binary-encoding (Apache-2.0) — sbe-tool CppGenerator.java, sbe-samples example-schema.xml"
   - "nautechsystems/nautilus_trader (LGPL-3.0)"
   - "nkaz001/hftbacktest (MIT)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。"
 ---
 
@@ -59,7 +62,54 @@ summary: "中高频实盘系统的核心竞争力在确定性与异常恢复能�
 
 ---
 
-## 5. 失效方式与局限边界
+## 5. 热路径 / 冷路径工程纪律（Optiver, CppCon 2017）
+
+Optiver 工程师 Carl Cook 在 CppCon 2017 的低延迟 C++ 演讲，把「微秒级系统」的工程纪律压成几条可直接拿去对照代码审查的原则：
+
+| 原则 | 具体做法 | 常见误用 |
+| :--- | :--- | :--- |
+| **热路径 / 冷路径分离** | 热路径只做「读缓冲 → 更新状态 → 发单」，日志、指标上报、配置解析、异常分支全部下移到冷路径 | 热路径里随手 `log.info` 或构造字符串；一次磁盘 I/O 就吃掉几十微秒预算 |
+| **按访问频次排布字段** | 撮合、风控要看的关键字段落在同一缓存行，冷字段分离到另一结构 | 把整笔订单的全部字段裹进一个巨大结构体，一次访问连带多条缓存行与虚假依赖 |
+| **分支提示与去分支化** | 对回绕、队空/队满等极端分支用 `[[likely]]` / `[[unlikely]]` 标注 | 无脑展开循环、到处加 `if`，反而把分支预测器和指令缓存弄脏 |
+| **热路径零堆分配** | 预分配缓冲、对象池、`std::construct_at` 在已有内存上原地构造 | 热路径出现 `new` 或 `std::vector::push_back` 扩容；一次扩容即一次不可预测毛刺 |
+| **无锁通信** | 线程间只经由 SPSC 队列与原子索引传索引/指针 | 用 `std::mutex` + 条件变量拼一个「队列」，锁竞争一出就是微秒级尾部 |
+| **绕过内核** | 内核旁路网卡、`SO_BUSY_POLL`、`isolcpus` 绑核与关 C-states | 以为「语言换得快一点」就能省掉这些；语言不是延迟的主要来源 |
+
+这两条是本节最容易被忽视的：**热路径的可预测性来自「没有意外分支、没有分配、没有锁、没有系统调用」**，而任何一项都会在行情暴涨时以长尾形式出现。一整套优化如果在压力下出现 200 毫秒停顿，实际表现不如一个朴素但确定的实现。
+
+---
+
+## 6. 可核验的低延迟源码审计：SPSC 环与 SBE 编解码
+
+### 6.1 `rigtorp/SPSCQueue`（MIT，无锁单生产单消费环形队列）
+
+`include/rigtorp/SPSCQueue.h`（382 行）是一份极短的参考实现，几乎每个取舍都能对应回 §5 的原则：
+
+| 设计点 | 源码事实 | 工程含义 |
+| :--- | :--- | :--- |
+| 固定容量 + 1 个 slack slot | 容量固定，多分配一个元素槽位 | 用「留一格」把队满/队空两种状态区分开，省掉额外计数器与相应的一致性流量 |
+| `kFalseSharingRange` | x86 取 `64` 字节，ARM64 与 PPC64 取 `128` 字节 | 伪共享边界是架构相关的，按 `64` 字节硬编码在 ARM 上仍会伪共享 |
+| `kPadding` | 按上述范围补齐结构体 | 防「越界伪共享」——相邻对象跨缓存行的干扰不止同行内 |
+| 缓存对方索引 | 生产者私有 `readIdxCache`、消费者私有 `writeIdxCache` | 源码注释记录的显式取舍：省掉一次跨核读取约 `~2ns` 往返，代价是峰值吞吐下降约 `4%`——用吞吐换延迟 |
+| 回绕/队满分支标注 | 用 `[[unlikely]]` 标注极端分支 | 让主路径的指令缓存与分支预测保持干净 |
+| 原地构造 | 用 `std::construct_at` 在槽位上构造 | 热路径零堆分配，槽位内存复用而非反复 new/delete |
+| 大页示例 | `src/SPSCQueueExampleHugepages.cpp` 用 `MAP_HUGETLB` 并对齐到 2MB | 减少 TLB miss，让环形缓冲长期驻留大页 |
+
+仓库 README 另自述 `219.3 Mops/s` 吞吐与单次往返 `86–91 ns` 量级。这些数字**为作者自述、未经独立复现**，跳机器、跳编译器、跳编译选项都不可直接引用；可迁移的是上表的**设计取舍**，不是绝对值。
+
+### 6.2 `real-logic/simple-binary-encoding`（Apache-2.0，SBE 编解码器）
+
+SBE 是交易所二进制协议的事实标准，其 C++ 代码生成器（`sbe-tool` 的 `CppGenerator.java`，配 `sbe-samples` 的 `example-schema.xml`）暴露了三个必须在实盘里逐条检查的机制：
+
+1. **flyweight 绑定而非拷贝**：生成的 `wrap(char* buffer, std::size_t offset, std::uint16_t actingVersion, std::size_t bufferLength)` 把对象直接「贴」在调用方的外部缓冲区上，读字段就是按 schema 偏移做类型读取，全程零拷贝、零分配。
+2. **越界检查可被编译掉**：所有边界判断走 `SBE_BOUNDS_CHECK_EXPECT` 宏，定义 `SBE_NO_BOUNDS_CHECK` 后**整段检查在编译期消失**。这是用「确定性 + 零分支」换「内存安全」的显式开关：线上热路径关掉它，就必须保证缓冲区长度与 schema 版本已由上游严格校验。
+3. **变长字段用 `reinterpret_cast` 成 `std::span`**：长度前缀 + 直接强转，避免逐字节拷贝；代价是生命周期责任全交给调用方——span 指向的缓冲区一旦被复用或释放，读到的就是另一个包的内容。
+
+**最贵的坑是 `NULL_VALUE` 哨兵**。SBE 协议默认用无符号整型的最大值（`UINT*_MAX`）与有符号整型的最小值（如 `int64` 默认 `INT64_MIN ≈ -9.22e18`）表示 optional 字段缺失，且各交易所还可在 XML schema 中覆写 `nullValue`（例如部分期货行情将 `int64` 价格的缺失哨兵覆写为 `INT64_MAX`）。若消费端忘了判 `value != NULL_VALUE`，一个缺失字段会变成极端大数或极端负数直接进入定价与风控计算。致命之处在于它不崩溃：当按比例缩放后恰好落在「看起来像真的」区间时，表现为荒谬却静默的成交价。防御只有一条——**每个 optional 字段在进入业务逻辑前统一过一层显式缺失检查**，并在单元测试里用「全字段缺失」的包覆盖。
+
+---
+
+## 7. 失效方式与局限边界
 
 1. **过度优化热路径却忽视冷路径监控**：把 100% 精力花在省 5 微秒反序列化上，却没做本地内存队列积压告警（Backpressure），行情暴涨时队列溢出直接丢包导致仓位失步。
 2. **核间隔离与电源管理遗漏**：在 Linux 部署低延迟节点若未关闭 CPU 节能变频（C-states）或未做 `isolcpus` 绑核，内核调度抖动仍会击穿用户态无锁优化。
@@ -74,3 +124,4 @@ summary: "中高频实盘系统的核心竞争力在确定性与异常恢复能�
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
+- [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖与赢家通吃的延迟排名](../04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)

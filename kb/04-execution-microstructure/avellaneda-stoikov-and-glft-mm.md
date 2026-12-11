@@ -10,8 +10,9 @@ evidence: peer-reviewed
 sources:
   - "Marco Avellaneda & Sasha Stoikov (2008), High-frequency trading in a limit order book, Quantitative Finance"
   - "Olivier Guéant, Charles-Albert Lehalle & Joaquin Fernandez-Tapia (2013), Dealing with the Inventory Risk, SIAM J. Finan. Math."
+  - "Álvaro Cartea, Sebastian Jaimungal & José Penalva (2015), Algorithmic and High-Frequency Trading, Cambridge University Press, Ch. 10 (Short-Term Alpha & Running Inventory Penalty)"
   - "nkaz001/hftbacktest (MIT)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。"
 ---
 
@@ -45,7 +46,37 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 
 ---
 
-## 3. 实战落地与价格保护增强
+## 3. Cartea–Jaimungal–Penalva (2015)：短时 alpha 与运行库存惩罚
+
+前两节都隐含「中间价无漂移」。Cartea, Jaimungal & Penalva 的 *Algorithmic and High-Frequency Trading*（Cambridge University Press）第 10 章把**方向性预测显式写进做市目标**，从而把「库存偏斜」与「alpha 偏斜」拆成两个独立可调的项。为避免与 alpha 符号 $\alpha_t$ 冲突，终端清算惩罚系数记作 $a_{\text{term}}$。
+
+**状态方程与成交强度**：短期 alpha $\alpha_t$ 服从均值回复过程（$\zeta > 0$，而非永久漂移），中间价漂移等于常数 $\nu$ 加上当前 alpha：
+
+$$dS_t = (\nu + \alpha_t)\,dt + \sigma\,dW_t, \qquad d\alpha_t = -\zeta\,\alpha_t\,dt + \eta\,dB_t$$
+
+成交强度沿用指数形式 $\lambda^{a,b}(\delta) = A e^{-k\delta}$（深度越远越难成交），有限时域目标函数为（积分哑变量记作 $u$ 以区别于中间价状态 $s$）：
+
+$$H(t, x, q, s, \alpha) = \sup_{\delta^b, \delta^a} \mathbb{E}_{t,x,q,s,\alpha}\!\left[X_T + Q_T S_T - a_{\text{term}} Q_T^2 - \int_t^T \phi Q_u^2\,du\right]$$
+
+- $\phi \ge 0$ 是**运行库存惩罚**（running inventory penalty）：只要持仓非零，每一秒都在扣分，迫使策略把库存持续往零推，而不是拖到 $T$ 才清算；
+- $a_{\text{term}} \ge 0$ 是**终端清算惩罚**：到期未平库存按二次成本结算；
+- 两者都能替代硬性风险限额，同时保持 HJB 方程可解、报价仍为深度的解析或半解析解。
+
+**最优报价的三部分分解**：按标准报价深度定义 $\delta^b = S_t - P^b$（买价低于中间价的距离）与 $\delta^a = P^a - S_t$（卖价高于中间价的距离），最优买/卖深度 $\delta^{b,a}_*$ 可读成三项之和（上符号对应买单 $b$，下符号对应卖单 $a$）：
+
+$$\delta^{b,a}_* \;\approx\; \underbrace{\frac{1}{k}}_{\text{base liquidity}} \;\pm\; \underbrace{\bigl(\text{skew driven by } \phi \text{ and } q\bigr)}_{\text{inventory}} \;\mp\; \underbrace{\bigl(\text{shift driven by } \alpha_t\bigr)}_{\text{directional}}$$
+
+- **基础项 $1/k$**：$k$ 是订单簿弹性（成交强度对挂单深度的敏感度），$1/k$ 是「离开盘口多远仍可能被吃」的自然尺度，与库存无关；
+- **库存项（$\pm$）**：与 §1 的保留价格同源——$q > 0$ 时整体下移，买单挂远（$\delta^b$ 增大、`+`）、卖单挂近（$\delta^a$ 缩小、`-`）；$\phi$ 越大偏移越强；
+- **方向项（$\mp$）**：$\alpha_t > 0$（预期上行）时**双边报价同时上移**——买单贴得更近（$\delta^b$ 缩小、`-`），抢在漂移发生前建仓；卖单挂得更远（$\delta^a$ 增大、`+`），避免刚卖出就被上行打穿。$\alpha_t < 0$ 时镜像。这就是「alpha 平移保留价格」的准确含义：它不是只挪一边，而是整体位移加不对称收放。
+
+**最实用的一条判据**：由于 $\alpha_t$ 是漂移速率（价格/时间），而逆向选择与手续费是单次成交的价格量纲，方向项只有在**信号衰减/预期持仓窗口内的累计预期漂移**（量级与 $|\alpha_t|/\zeta$ 成正比）超过该侧的**逆向选择补偿 + 手续费**时才值得贴盘。若累计预期漂移小于这项补偿，把报价朝 alpha 方向平移只是把钱从「价差口袋」挪进「逆向选择口袋」——账面成交更频繁，净损益不变甚至更差。
+
+> 口径说明：$\alpha_t$ 项的系数依赖 $\phi$、$a_{\text{term}}$ 与成交强度参数的联立解，本卡只给符号方向与三部分结构，不给具体闭式系数。实盘实现应对自身参数数值求解 HJB 或做网格验证，不要照搬书中某个参数点的数值。
+
+---
+
+## 4. 实战落地与价格保护增强
 
 - **用短期公允价替代原始 $s$**：将公式中的 $s$ 替换为 Microprice 或融入短期 Alpha 预测值 $\hat{\mu}$，避免在明显的单边毒流下傻傻挂在反向一侧。
 - **波动率与到达率在线标定**：$\sigma$ 用最近数分钟已实现波动率（或 Parkinson/Garman-Klass 估计）；$A, k$ 需按近期逐笔成交深度统计定期重标定。
@@ -72,3 +103,5 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](trader-taxonomy-zero-sum-and-dealer-spread-economics.md)
+- [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与市场设计响应谱](latency-arbitrage-races-and-market-design.md)
+- [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](hft-firm-economics-and-speed-hierarchy.md)

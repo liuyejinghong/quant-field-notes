@@ -1,7 +1,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
 **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**  
-由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **249 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **251 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -188,7 +188,7 @@ python3 scripts/kb.py lint --strict
 
 ---
 
-## 九大知识主题（249 篇）
+## 九大知识主题（251 篇）
 
 > 想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
@@ -197,7 +197,7 @@ python3 scripts/kb.py lint --strict
 | **数理基础与术语** | 概率统计、时间序列、VAR/BVAR 与 Granger 因果、分位数回归与 CAViaR、协整/OU/Hurst/卡尔曼/GARCH、期权定价与 Heston/SABR/QuantLib、ML 防泄露与 90+ 术语表 | 21 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/01-foundations/) |
 | **策略家族百科** | 股票（含信息扩散/动量溢出、Lazy Prices、DAT 币股与 A 股量化图谱）、多资产（含 CTA 架构与股债跨资产传导）、商品、外汇、加密（含新闻延迟交易、美股/RWA 永续套利与 Perp DEX 积分磨损）、期权（含备兑/车轮与期权→现货传导）、盘口微结构（含 ETF 申赎套利）与预测市场 84 篇策略拆解 | 84 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/02-strategies/) |
 | **回测验证与反过拟合** | 12 大回测陷阱、事件研究（CAR/BHAR/聚簇检验）、VectorBT / TradingView Pine Script 撮合与重绘陷阱、A 股回测撮合真实度（T+1/分板涨跌停/费率）、六层反过拟合审计与亏损病因体检、回测路径函数型回归（FoSR / SoFR） | 19 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/03-backtesting-validation/) |
-| **执行微结构与盘口** | 交易者三分法与零和对手方经济学（Harris）、Maker-First 降费、Markout 审计、永续资金费/标记价/ADL 引擎、做市商借币期权条款、Vol/OI-PoR 与对手方冻结审计、CFM 母单传播子与衰减、NASDAQ 收盘竞价、美股 T+1/PDT/LULD/Rule 605/PFOF、Polymarket 套利、零费率做市、A-S/GLFT 与链上安全/LVR/MEV、A 股程序化交易报告 | 28 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/04-execution-microstructure/) |
+| **执行微结构与盘口** | 交易者三分法与零和对手方经济学（Harris）、Maker-First 降费、Markout 审计、延迟套利竞赛（CLOB 租金、批次拍卖 / Speed Bump / D-Limit）与 HFT 公司收入三分法、永续资金费/标记价/ADL 引擎、做市商借币期权条款、Vol/OI-PoR 与对手方冻结审计、CFM 母单传播子与衰减、NASDAQ 收盘竞价、美股 T+1/PDT/LULD/Rule 605/PFOF、Polymarket 套利、零费率做市、A-S/GLFT 与链上安全/LVR/MEV、A 股程序化交易报告 | 30 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/04-execution-microstructure/) |
 | **风控与仓位组合** | 凯利公式、波动率拖累与再平衡溢价、主动管理基本定律（IC/TC/有效宽度）、马丁格尔 / DCA / 反马丁与浮盈滚仓、盈利提现与场外隔离、资金体量杠杆阶梯与跟单逆向选择、回撤熔断、止损几何、HRP/NCO、MVO 收缩与 CFM 随机矩阵 RMT/RIE 协方差去噪 | 16 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/05-risk-portfolio/) |
 | **量化系统与架构** | 零到一系统蓝图、实盘 OMS 对账恢复、Pod Shop vs Single Book 机构架构、GitHub 开源全景、国内期货 CTA 与 QMT/miniQMT 券商终端、Passivbot/Nautilus/HftBacktest/LEAN 与一人对冲基金 | 27 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
 | **真实暴雷与实证复盘** | Knight Capital、LTCM、Volmageddon XIV、2010 闪崩、2014 一篮子期权监管复盘、加密 3·12/FTX、2024 日元套息、2025 JELLY 预言机与 10·11 USDe 级联、公开实盘亏损复盘与 A 股异象复现审计 | 19 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |

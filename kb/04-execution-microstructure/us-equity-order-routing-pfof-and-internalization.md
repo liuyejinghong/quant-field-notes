@@ -7,7 +7,7 @@ kind: concept
 markets: [equities]
 tags: [order-routing, pfof, wholesaler, internalization, make-take, rule-605, rule-606, effective-spread, price-improvement, sub-penny, bjzz]
 evidence: peer-reviewed
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "零佣金不等于零成本：零售单被批发商以次美分内部化通常可获 NBBO 内侧价格改善（E/Q < 1），但跨券商来回执行损耗仍相差近 6.5 倍，叠加 Make-Take 返佣路由冲突与 BJZZ 方向误判，必须用 Rule 605/606 实测审计。"
 sources:
   - "Schwarz, C., Barber, B. M., Huang, X., Jorion, P., & Odean, T. (2025). The 'Actual Retail Price' of Equity Trades. Journal of Finance, 80(5)."
@@ -16,6 +16,7 @@ sources:
   - "Boehmer, E., Jones, C. M., Zhang, X., & Zhang, X. (2021). Tracking Retail Investor Activity. Journal of Finance, 76(5), 2249-2305."
   - "Barber, B. M., Huang, X., Jorion, P., Odean, T., & Schwarz, C. (2024). A (Sub)penny for Your Thoughts: Tracking Retail Investor Activity in TAQ. Journal of Finance."
   - "SEC Rule 605 (2024 Amendments, Regulation NMS) & SEC Rule 606 / Rule 612 (Sub-Penny Rule)"
+  - "SEC Order Approving the IEX D-Limit Order Type (2020) & Citadel Securities LLC v. SEC, U.S. Court of Appeals for the D.C. Circuit (July 2022)"
 ---
 
 # 美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计
@@ -110,6 +111,15 @@ $$
 - [ ] **零售流因子前置检验**：以报价中价法重判买卖方向并报告识别覆盖率，严禁直接采用原始 BJZZ 次美分口径的失衡信号。
 - [ ] **跨券商对照**：用同一组同步订单在多家券商同时下市价单，按 Schwarz et al. (2025) 的设计比较各自的来回执行成本，而不是比较佣金表。
 
+### 场所级反延迟套利设计：IEX `350µs` Speed Bump 与 D-Limit
+
+美股唯一大规模落地的「场所内反延迟套利」设计来自 IEX，机制由两块拼成：
+
+- **`350µs` 速度缓冲（speed bump）的非对称生效点**：外部成员发往 IEX 的入单与撤单统一经过约 `350µs` 盘绕光纤（coiled fiber），而 IEX 内部撮合/重定价引擎直连外部交易所行情、**不经此缓冲**。单纯对称延迟所有订单无法阻止抢跑；正是这一「外部入单过缓冲、内部重定价直连外盘」的不对称窗口，让 IEX 能在抢跑单抵达前完成挂钩单与 D-Limit 的自动改价。
+- **Crumbling Quote Signal（CQS）+ D-Limit**：CQS 预测某个报价是否处于「即将失效」状态（大概率在极短时间内被信息性成交打穿），信号触发时 D-Limit 订单自动按新的保护价重新定价，而不是按已陈旧的限价被动成交。D-Limit 于 2020 年获 SEC 批准，并在 *Citadel Securities LLC v. SEC*（D.C. Cir.，2022 年 7 月）判决中获得维持——这一监管确定性是它区别于绝大多数市场设计提案的关键。
+- **边界必须写明**：speed bump 只保护**经过本场所撮合**的那部分订单。若某标的的绝大部分主动流仍在其他连续场所，本场所的做市报价依旧会被跨场所抢跑打穿，因此「上了 speed bump 就安全」是错的。它能降低被抢跑的频率，但不消除跨场所延迟套利——租金定义与设计对比见 [延迟套利竞赛与市场设计](latency-arbitrage-races-and-market-design.md)。
+- **对做市商的实际含义**：在本场所挂单相当于获得一层「不会被跨场所抢跑」的局部保险，但也意味着放弃其他场所的价格发现与流量；这也是 Rule 605 统计必须按场所分桶、不能汇总成一个数的原因。
+
 ---
 
 ## 6. 失效方式与反面证据
@@ -129,3 +139,5 @@ $$
 - [美股账户、结算、保证金与熔断制度实务](us-equities-account-margin-settlement-and-luld-rules.md)
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](latency-arbitrage-races-and-market-design.md)
+- [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](hft-firm-economics-and-speed-hierarchy.md)
