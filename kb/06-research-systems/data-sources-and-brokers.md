@@ -13,6 +13,7 @@ sources:
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, cleaned and restructured)"
   - "hello245m/free-stockdb (MIT; `cpp/src/server.cpp`、`cpp/src/updater.cpp`、`sync_url.txt` 源码审计)"
   - "迅投 xtquant.xtdata / xttrader 公开 SDK 签名与 vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：get_market_data(fill_data, dividend_type)、get_financial_data(report_type)、xt_gateway.py、xt_datafeed.py"
+  - "theBigGavin/marketingdashboard (MIT) 源码审计：`server/mcp-server.cjs`（免费爬虫型行情大屏 MCP 的静默口径降级与过期缓存反例）"
 updated: 2026-12-11
 summary: "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。"
 ---
@@ -72,6 +73,7 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 
 - **免费源“静默回填/覆盖”**：部分免费 API 会在事后静默修正历史 K 线或退市剔除标的，导致同一脚本隔月重跑结果漂移；生产研究必须将拉取的原始语料按版本号本地冻结（如不可变 Parquet 快照）。
 - **把 API 限流当成偶发网络错**：实盘高并发轮询触发 HTTP 418/429 封禁会导致整点漏单或保护单漏挂，必须优先采用 WebSocket 推送 + 共享权重预算控制。
+- **免费爬虫型行情大屏 MCP 的静默降级与过期缓存陷阱**：面向人工看盘的开源行情大屏常通过抓取门户公开接口并包一层 MCP 供 AI Agent 调用（源码审计例：`theBigGavin/marketingdashboard` `server/mcp-server.cjs`），为保证大屏“不报错”，其在 `get_money_flow` 东财主源失败时会静默回退至新浪涨跌幅榜 `handleRank("changepercent")`（字段语义从主力资金流被悄然偷换成涨跌幅），且上游退避期默认向调用方返回内存中的过期缓存（stale data）而非抛出异常。这类“优雅降级”对 TV 看板友好，但接入自动化投研或交易决策会静默污染因子与信号；生产级 Agent 数据源必须 **fail-closed + 带数据新鲜度时间戳与源字段契约校验**。
 
 ---
 

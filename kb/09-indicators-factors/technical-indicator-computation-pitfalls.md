@@ -11,7 +11,7 @@ sources:
   - "TA-Lib Unstable Period Documentation & Wilder Smoothing Divergence Studies"
   - "wukan1986/ta_cn (MIT) — TA-Lib 与传统行情软件指标口径差异对照"
   - "López de Prado, M. (2018), Advances in Financial Machine Learning"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。"
 ---
 
@@ -73,3 +73,4 @@ def assert_no_repainting(compute_fn, df, check_idx: int, tol: float = 1e-9):
 - [回测引擎拟真度陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [Ehlers 数字信号处理（DSP）滤波与周期指标](ehlers-dsp-filters-and-cycles.md)
 - [核回归、Nadaraya-Watson 与 KNN 指标重绘陷阱](kernel-regression-and-knn-indicators.md)
+- [TradingView Pine Script 回测真实度陷阱与重绘矩阵](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)

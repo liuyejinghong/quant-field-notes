@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **242** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **245** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -14,9 +14,9 @@ python3 scripts/kb.py map
 
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
-| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 19 |
+| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 21 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 83 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 18 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 27 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 15 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 27 |
@@ -44,9 +44,11 @@ python3 scripts/kb.py map
 | [卡尔曼滤波与状态空间模型在动态参数估计中的应用](kb/01-foundations/kalman-filter-state-space.md) | `filtering` | `concept` | `peer-reviewed` | 卡尔曼滤波将时变对冲比率或潜变量建模为不可观测状态，通过预测—更新两步递推实现无回望窗口、无未来函数的在线最优线性估计。 |
 | [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md) | `stochastic` | `concept` | `peer-reviewed` | 伊藤引理因布朗运动的非零二次变差产生额外的二阶凸性项，这既是几何布朗运动对数收益产生波动率拖拽的根源，也是期权 Gamma 定价的数学基石。 |
 | [极值理论 EVT、肥尾分布与 Copula 尾部相依](kb/01-foundations/extreme-value-theory-and-copulas.md) | `tail-risk` | `concept` | `peer-reviewed` | 金融资产崩盘由极值而非均值主导；极值理论通过 POT/GPD 直接建模尾部形状参数，而 Copula 揭示为何平时不相关的资产会在危机时同时暴跌。 |
+| [分位数回归与 CAViaR：Pinball 损失、动态 VaR、分位交叉修正与 (VaR, ES) 联合评分](kb/01-foundations/quantile-regression-caviar-and-tail-modeling.md) | `tail-risk` | `concept` | `peer-reviewed` | OLS 只看条件均值且对单调变换不等变；分位数回归用 Pinball 损失直接估计任意条件分位（含尾部），对数收益分位可无损映射回价格，但极端分位样本稀疏，须交给 EVT 或共形校正。 |
 | [协整检验：ADF、Engle-Granger 两步法与 Johansen 检验](kb/01-foundations/cointegration-engle-granger-johansen.md) | `time-series` | `concept` | `peer-reviewed` | 相关性只度量短期收益同步，而协整检验寻找非平稳价格序列的平稳线性组合；Engle-Granger 适用于双资产，Johansen 解决多资产协整秩与对称性问题。 |
 | [赫斯特指数、方差比检验与趋势/均值回归体制判别](kb/01-foundations/hurst-exponent-and-variance-ratio.md) | `time-series` | `concept` | `peer-reviewed` | 赫斯特指数 H 与 Lo-MacKinlay 方差比检验通过刻画多尺度方差随时间跨度的标度律，量化区分随机游走、持续性趋势与均值回归体制。 |
 | [OU 均值回归过程与半衰期 Half-Life 估计](kb/01-foundations/ornstein-uhlenbeck-half-life.md) | `time-series` | `concept` | `peer-reviewed` | Ornstein-Uhlenbeck 过程是连续时间均值回归的标准模型，其离散化对应 AR(1)，半衰期直接决定了配对交易的持仓周期与止损时间窗口。 |
+| [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md) | `time-series` | `concept` | `peer-reviewed` | VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。 |
 | [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md) | `volatility` | `concept` | `peer-reviewed` | 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。 |
 
 <a id="02-strategies"></a>
@@ -150,6 +152,7 @@ python3 scripts/kb.py map
 | [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) | `engine-design` | `architecture` | `practitioner` | 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。 |
 | [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](kb/03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md) | `engine-realism` | `pitfall` | `practitioner` | A 股回测失真来自在填充 K 线、涨跌停封板与价格笼子外成交，以及当日买入当日卖出、按报告期使用财报和超低佣金零滑点；修复顺序是可交易性掩码 → 时点对齐 → T+1 状态机与费率，最后才是信号。 |
 | [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md) | `engine-realism` | `pitfall` | `empirical` | 回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。 |
+| [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](kb/03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md) | `engine-realism` | `pitfall` | `empirical` | Strategy Tester 的漂亮曲线常由撮合器默认假设制造：4 tick 合成路径裁定同根止盈止损先后、不偏移的高周期请求搭配 lookahead_on 把未来收盘注入历史、Heikin-Ashi 合成价成交、成交后重算偷看收盘；迁移前须逐项核销。 |
 | [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md) | `engine-realism` | `pitfall` | `practitioner` | VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。 |
 | [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md) | `forensics` | `checklist` | `peer-reviewed` | 实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。 |
 | [回测路径的函数型数据分析：FoSR / SoFR 回归、参考相对曲线与开源实现对照](kb/03-backtesting-validation/functional-data-analysis-backtest-paths.md) | `metrics` | `concept` | `empirical` | 夏普 / CAGR / MaxDD 把整条回测压成一个数，丢掉优势何时出现、何时反转、如何随基准状态变化；对窗口化净值曲线做 FoSR / SoFR 函数回归可量化策略对参考路径的条件反应度——只是方法学演示，不是 alpha 证明。 |

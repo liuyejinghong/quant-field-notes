@@ -11,7 +11,7 @@ sources:
   - "Artzner, Delbaen, Eber & Heath (1999), Coherent Measures of Risk"
   - "Rockafellar & Uryasev (2000), Optimization of Conditional Value-at-Risk"
   - "Basel III Fundamental Review of the Trading Book (FRTB)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。"
 ---
 
@@ -41,6 +41,7 @@ $$\text{CVaR}_\alpha(L) = \mathbb{E}\left[ L \mid L \ge \text{VaR}_\alpha(L) \ri
 
 - **满足一致性风险度量（Coherent Risk Measure）四公理**：单调性、平移不变性、正齐次性、**次可加性**（分散化必降风险）。
 - **凸优化友好（Rockafellar-Uryasev 定理）**：可通过引入辅助变量 $\zeta$ 将最小化 CVaR 转化为标准线性规划（LP），直接嵌入组合权重优化器。
+- **动态无分布建模与联合评分**：若不愿假设正态/厚尾参数分布，可用分位数回归与 CAViaR 直接递归追踪时变 $\text{VaR}_t$；同时需注意 Fissler & Ziegel (2016) 证明 ES **单独不可引出**（无唯一严格一致评分函数），对 ES 的模型比较与回测必须采用 (VaR, ES) 联合评分损失（如 FZ0），详参 [分位数回归与 CAViaR](../01-foundations/quantile-regression-caviar-and-tail-modeling.md)。
 - **监管与行业转向**：Basel III 交易账簿基本审查（FRTB）已正式用 97.5% ES 取代 99% VaR 作为市场风险资本计量核心。
 
 ---
@@ -74,3 +75,4 @@ $$\text{CVaR}_\alpha(L) = \mathbb{E}\left[ L \mid L \ge \text{VaR}_\alpha(L) \ri
 - [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
+- [分位数回归与 CAViaR：Pinball 损失、动态 VaR 与 (VaR, ES) 联合评分](../01-foundations/quantile-regression-caviar-and-tail-modeling.md)

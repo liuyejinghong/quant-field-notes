@@ -204,6 +204,9 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["points-farming", "wear-rate", "rfq-mm", "olp", "sybil", "积分挖矿", "磨损率", "亏损返还", "国库做市", "反女巫"],
     ["vol-por", "oi-por", "clawback", "dat", "mnav", "btc-yield", "profit-withdrawal", "leverage-ladder", "copy-trading", "unimmr", "币股", "盈利提现", "场外隔离", "浮盈滚仓", "跟单逆向选择", "刷量审计"],
     ["fosr", "sofr", "fofr", "fda", "functional-data-analysis", "functional-regression", "pffr", "pfr", "refund", "scikit-fda", "skfda", "backtest-path", "函数型数据", "函数型回归", "路径评估", "回测路径"],
+    ["quantile-regression", "caviar", "pinball-loss", "check-loss", "conformal", "cqr", "elicitability", "fz0", "vulnerable-growth", "quantile-factor", "分位数回归", "分位交叉", "单调重排", "共形预测", "联合可引出"],
+    ["var", "svar", "bvar", "favar", "granger", "toda-yamamoto", "minnesota-prior", "irf", "fevd", "information-share", "hasbrouck", "向量自回归", "格兰杰因果", "脉冲响应", "方差分解", "信息份额", "明尼苏达先验"],
+    ["tradingview", "pine-script", "pinescript", "broker-emulator", "bar-magnifier", "pinets", "request.security", "lookahead_on", "fill_orders_on_standard_ohlc", "calc_on_order_fills", "重绘矩阵", "策略测试器"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

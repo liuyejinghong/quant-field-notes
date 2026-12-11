@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "card_count": 242,
+  "card_count": 245,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
       "en": "Foundations & Glossary",
-      "count": 19
+      "count": 21
     },
     "02-strategies": {
       "zh": "策略家族百科",
@@ -15,7 +15,7 @@
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
       "en": "Backtesting & Validation",
-      "count": 18
+      "count": 19
     },
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
@@ -67,7 +67,7 @@
         "stat-arb"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "相关性只度量短期收益同步，而协整检验寻找非平稳价格序列的平稳线性组合；Engle-Granger 适用于双资产，Johansen 解决多资产协整秩与对称性问题。",
       "path": "kb/01-foundations/cointegration-engle-granger-johansen.md",
       "lines": 71,
@@ -470,6 +470,47 @@
       "body_excerpt": "# 交易者的概率论\n\n> **核心判断**：金融市场既不服从正态分布，也不满足静态独立同分布；交易者真正需要的概率论不是课本里的抛硬币，而是**贝叶斯假阳性过滤、净期望与几何复利的区分、厚尾极值度量以及危机下的相关性突变**。\n\n## 核心概率工具与量化公式\n\n### 1. 贝叶斯定理与研究基准率（Base-Rate Fallacy）\n\n$$P(H_1 \\mid \\text{Pass}) = \\frac{P(\\text{Pass} \\mid H_1)\\,P(H_1)}{P(\\text{Pass} \\mid H_1)\\,P(H_1) + P(\\text{Pass} \\mid H_0)\\,(1 - P(H_1))}$$\n\n在量化研究中，绝大多数候选想法没有真实超额收益（先验基准率 $P(H_1)$ 常只有 $2\\%\\text{--}5\\%$）。设检验功效 $P(\\text{Pass} \\mid H_1) = 0.80$、显著性水平 $\\alpha = P(\\text{Pass} \\mid H_0) = 0.05$，当 $P(H_1) = 0.05$ 时：\n\n$$P(H_1 \\mid \\text{Pass}) = \\frac{0.80 \\times 0.05}{0.80 \\times 0.05 + 0.05 \\times 0.95} = \\frac{0.04}{0.0875} \\approx 45.7\\%$$\n\n即便你的单次回测检验完全合规，**超过一半「通过检验」的策略依然是假阳性**；若基准率降至 $1\\%$，后验真优势概率仅剩 $13.9\\%$。这正是为什么强经济逻辑先验比暴力挖因子更有价值。\n\n### 2. 期望值、盈亏比与非遍历性（算术均值 vs 几何增长）\n\n单笔交易的净期望值为 $\\mathbb{E}[\\text{PnL}] = \\sum_i p_i x_i - c$（$c$ 为手续费 + 滑点 + 资金费）。但复利账户遵循**乘法遍历性破缺**：单期算术期望为正并不保证长期几何财富增长。按泰勒展开，连续复利增长率近似为：\n\n$$g \\approx \\mu - \\frac{1}{2}\\sigma^2$$\n\n例如：某高波动赌注 50% 概率 $+50\\%$、50% 概率 $-40\\%$，算术期望 $\\mu = +5\\%$ 看似诱人，但几何增长率 $\\sqrt{1.5 \\times 0.6} - 1 = \\sqrt{0.9} - 1 = -5.13\\%$，长期重复必归零。**波动率拖累（Volatility Drag）是概率论给杠杆交易者的第一条铁律**。\n\n### 3. 波动率时间缩放与厚尾幂律\n\n在 i.i.d. 有限方差假设下，标准差按平方根律缩放：$\\sigma_{\\text{ann}} = \\sigma_{\\text{daily}}\\sqrt{252}$（加密全天候市场为 $\\sqrt{365}$）。但实证资产收益普遍具有**厚尾（Leptokurtic）与幂律尾部**：\n\n$$P(|r| > x) \\sim C \\cdot x^{-\\alpha}, \\qquad \\alpha \\in [2.5, 4.0]$$\n\n| 分布模型 | 典型尾部特征 | $5\\sigma$ 单日事件频率 | 对交易风控的直接含义 |\n|---|---|---|---|\n| **高斯正态分布** | 峰度 $= 3$，指数级衰减 | 约每 $13{,}900$ 年一次 | 严重低估崩盘（1987 年标普 $-20\\%$ 为 $>20\\sigma$） |\n| **Student-t ($\\nu = 3\\text{--}5$)** | 幂律厚尾，峰度极大或无穷 | 约每 $1\\text{--}5$ 年一次 | 更贴近股指、商品与加密资产实证分布 |\n| **混合跳跃分布（Jump-Diffusion）** | 常规小波动 + 突发跳空 | 由跳跃强度 $\\lambda$ 主导 | 适合期权定价、隔夜风险与强平连锁建模 |\n\n### 4. 线性相关性与尾部相依（Tail Dependence）\n\n皮尔逊相关系数 $\\rho = \\text{Cov}(X, Y)/(\\sigma_X \\sigma_Y)$ 只刻画均值附近的线性关系。在流动性危机中，原本 $\\rho \\approx 0.2$ 的不同资产会因共同去杠杆（Margin Call）在左下尾瞬间跳向 $\\rho \\to 0.8\\text{--}0.95$。衡量极端共振必须使用**下尾相依系数**：\n\n$$\\lambda_L = \\lim_{u \\to 0^+} P\\!\\left(F_Y(Y) \\le u \\;\\middle|\\; F_X(X) \\le u\\right)$$\n\n高斯 Copula 的 $\\lambda_L \\equiv 0$（假设极端崩盘彼此独立），这是 2008 年次贷危机与多次量化多因子踩踏中风控集体失灵的数学根源；实务应采用 Student-t Copula 或历史压力期条件相关矩阵。\n\n## 贝叶斯假发现率快速测算\n\n```python\ndef posterior_true_edge(prior_true, power=0.80, alpha=0.05, n_trials=1):\n    \"\"\"估算在尝试 n_trials 个变体后，通过显著性门槛的策略确实有优势的后验概率。\"\"\"\n    effective_alpha = 1.0 - (1.0 - alpha) ** n_trials\n    num = prior_true * power\n    den = num + (1.0 - prior_true) * effective_alpha\n    return num / den\n```\n\n## 失效方式与反面证据\n\n1. **用高胜率掩盖负偏度尾部破产**：胜率 $92\\%$、每次赚 $1\\%$、但 $8\\%$ 概率亏 $20\\%$ 的"
     },
     {
+      "id": "found-quantile-regression-caviar-and-tail-modeling",
+      "title": "分位数回归与 CAViaR：Pinball 损失、动态 VaR、分位交叉修正与 (VaR, ES) 联合评分",
+      "domain": "01-foundations",
+      "subdomain": "tail-risk",
+      "kind": "concept",
+      "markets": [
+        "multi-asset",
+        "equities",
+        "futures",
+        "crypto-perp"
+      ],
+      "tags": [
+        "quantile-regression",
+        "caviar",
+        "pinball-loss",
+        "var",
+        "expected-shortfall",
+        "conformal",
+        "elicitability",
+        "tail-risk"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-11",
+      "summary": "OLS 只看条件均值且对单调变换不等变；分位数回归用 Pinball 损失直接估计任意条件分位（含尾部），对数收益分位可无损映射回价格，但极端分位样本稀疏，须交给 EVT 或共形校正。",
+      "path": "kb/01-foundations/quantile-regression-caviar-and-tail-modeling.md",
+      "lines": 163,
+      "headings": [
+        "1. Pinball 损失：把“求一个条件分位”变成线性规划",
+        "2. CAViaR：不做分布假设的动态尾部分位",
+        "3. 宏观与横截面：分位模型揭示的“脆弱增长”与尾部因子",
+        "4. 分位数机器学习、分位交叉修正、共形区间与联合评分",
+        "4.1 分位数 GBDT",
+        "4.2 分位交叉与单调重排",
+        "4.3 共形化分位数回归（CQR）",
+        "4.4 (VaR, ES) 联合可引出性与 FZ0 损失",
+        "5. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 分位数回归与 CAViaR：Pinball 损失、动态 VaR、分位交叉修正与 (VaR, ES) 联合评分\n\n> **核心判断**：均值回归回答“平均会怎样”，分位数回归回答“最坏的 1%、5% 会怎样”。它用线性的 Pinball 损失把任意条件分位变成线性规划问题，天然适合对数收益到价格的映射、对响应端离群值稳健；但极端分位的数据稀疏性决定了它只负责 0.01–0.2 的“可控尾部”，再往外必须交给 EVT；而尾部预测的评分必须用 (VaR, ES) 联合损失，单看一个 ES 数字在统计上没有唯一正确解。\n\n---\n\n## 1. Pinball 损失：把“求一个条件分位”变成线性规划\n\nKoenker & Bassett (1978) 的核心一步，是把第 $\\tau$ 个条件分位定义为 Check（Pinball）损失的最小化子。记残差 $u = y - \\mathbf{x}^\\top\\boldsymbol\\beta$：\n\n$$\n\\rho_\\tau(u) = u\\,\\bigl(\\tau - \\mathbf{1}\\{u < 0\\}\\bigr) = \\begin{cases}\\tau\\,\\lvert u\\rvert, & u \\ge 0,\\\\ (1-\\tau)\\,\\lvert u\\rvert, & u < 0,\\end{cases}\n$$\n\n$$\n\\hat{\\boldsymbol\\beta}(\\tau) = \\arg\\min_{\\boldsymbol\\beta}\\ \\sum_{i=1}^{n}\\rho_\\tau\\bigl(y_i - \\mathbf{x}_i^\\top\\boldsymbol\\beta\\bigr)\n$$\n\n- **不对称惩罚**：残差为正（预测偏低）每单位罚 $\\tau$，残差为负（预测偏高）每单位罚 $1-\\tau$。$\\tau = 0.95$ 时每单位代价之比是 19:1，最优解自然被“顶”到条件分布的 95% 位置；$\\tau = 0.5$ 退化为最小绝对偏差（LAD，即条件中位数回归）。\n- **线性规划等价形式**：令 $y_i - \\mathbf{x}_i^\\top\\boldsymbol\\beta = u_i - v_i$，$u_i, v_i \\ge 0$，问题变为带 $2n + p$ 个决策变量的标准 LP，Interior Point / Simplex 均可解：\n\n$$\n\\min_{\\boldsymbol\\beta,\\,\\mathbf{u},\\,\\mathbf{v}}\\ \\ \\tau\\,\\mathbf{1}^\\top\\mathbf{u} + (1-\\tau)\\,\\mathbf{1}^\\top\\mathbf{v}\n\\qquad\\text{s.t.}\\qquad \\mathbf{y} = \\mathbf{X}\\boldsymbol\\beta + \\mathbf{u} - \\mathbf{v},\\quad \\mathbf{u},\\,\\mathbf{v} \\ge \\mathbf{0}\n$$\n\n- **一阶条件与样本分位的回归版**：\n\n$$\n\\sum_{i=1}^{n}\\mathbf{x}_i\\Bigl(\\tau - \\mathbf{1}\\bigl\\{y_i < \\mathbf{x}_i^\\top\\hat{\\boldsymbol\\beta}(\\tau)\\bigr\\}\\Bigr) = \\mathbf{0}\n$$\n\n  含截距时恰有约 $\\lfloor n\\tau\\rfloor$ 个观测落在拟合面之下；解是 $L_1$ 型的，至多 $p$ 个观测恰好压在拟合面上，目标函数不可微但凸，对响应方向的离群值具有有界影响。梯度提升框架（LightGBM / XGBoost）的 `objective=\"quantile\"` 正是把同一损失塞进树模型：次梯度恒为 $\\tau - \\mathbf{1}\\{u<0\\}$，只在符号上变化。\n\n**等变性（Equivariance）** 是分位回归相对 OLS 最大的结构性优势。对单调递增函数 $h$ 有 $Q_\\tau(h(Y)\\mid X) = h\\bigl(Q_\\tau(Y\\mid X)\\bigr)$；对递减函数则翻到 $1-\\tau$ 分位；另有尺度与平移等变 $Q_\\tau(aY + \\mathbf{x}^\\top\\boldsymbol\\gamma\\mid X) = a\\,Q_\\tau(Y\\mid X) + \\mathbf{x}^\\top\\boldsymbol\\gamma$（$a > 0$）。直接后果：对数收益的 $\\tau$ 分位 $q_\\tau$ 可以**精确**映射为价格分位 $P_{t+h}^{(\\tau)} = P_t\\,e^{q_\\tau}$，而 OLS 均值不满足 $\\mathbb{E}[e^{r}] = e^{\\mathbb{E}[r]}$（Jensen 偏差约 $\\tfrac{1}{2}\\sigma^2$ 量级，高波动标的上不可忽略）。\n\n**渐近分布与尾部稀疏**：\n\n$$\n\\sqrt{n}\\,\\bigl(\\hat{\\boldsymbol\\beta}(\\tau) - \\boldsymbol\\beta(\\tau)\\bigr)\\ \\xrightarrow{\\ d\\ }\\ \\mathcal{N}\\!\\left(\\mathbf{0},\\ \\tau(1-\\tau)\\,\\mathbf{H}(\\tau)^{-1}\\mathbf{D}_0\\mathbf{H}(\\tau)^{-1}\\right)\n$$\n\n其中 $\\mathbf{D}_0 = \\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{i=1}^{n}\\mathbf{x}_i\\mathbf{x}_i^\\top$，$\\mathbf{H}(\\tau) = \\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{i=1}^{n} f_{Y_i\\mid \\math"
+    },
+    {
       "id": "found-sample-weights-and-uniqueness",
       "title": "重叠标签并发度、样本唯一性与序列自助抽样",
       "domain": "01-foundations",
@@ -622,10 +663,10 @@
         "volatility-clustering"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "金融时间序列的核心事实是价格非平稳、一阶收益近随机游走而二阶波动高度聚集；建模必须在平稳性与记忆保留间权衡，并对自相关尺度、半衰期与体制漂移做显式检验。",
       "path": "kb/01-foundations/time-series.md",
-      "lines": 84,
+      "lines": 87,
       "headings": [
         "核心数学定义与实证特征",
         "1. 简单收益与对数收益的适用边界",
@@ -636,7 +677,7 @@
         "失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# 交易者的时间序列\n\n> **核心判断**：金融价格本身高度非平稳，但暴力一阶差分会抹去全部长期均衡记忆；量化时间序列建模的本质，是在识别收益的微弱自相关结构、捕捉强聚集的波动率二阶矩以及防范结构性断点之间建立严谨边界。\n\n## 核心数学定义与实证特征\n\n### 1. 简单收益与对数收益的适用边界\n\n设复权价格序列为 $P_t$，则简单收益率 $R_t$ 与对数收益率 $r_t$ 定义为：\n\n$$R_t = \\frac{P_t - P_{t-1}}{P_{t-1}}, \\qquad r_t = \\ln\\!\\left(\\frac{P_t}{P_{t-1}}\\right) = \\ln(1 + R_t)$$\n\n- **跨资产可加性用简单收益**：组合收益 $R_{p,t} = \\sum_i w_{i,t-1} R_{i,t}$，对数收益不满足横向线性加权；\n- **跨时间可加性用对数收益**：多期累计对数收益 $r_{t:t+h} = \\sum_{j=1}^h r_{t+j}$，且连续时间随机微积分天然在对数空间展开；\n- **误差界**：当 $|R_t| < 2\\%$ 时 $|R_t - r_t| < 2\\text{ bps}$；但在加密或小盘股单日 $\\pm 30\\%$ 波动下，$\\ln(1.30)=26.2\\%$ 与 $30\\%$ 偏差高达 $380\\text{ bps}$，绝不可混用。\n\n### 2. 随机游走、自相关与方差比\n\n若对数价格服从带漂移随机游走 $p_t = \\mu + p_{t-1} + \\varepsilon_t$，则各阶自相关 $\\rho(k) = \\text{Corr}(r_t, r_{t-k}) = 0$，且 $q$ 期收益方差严格等于单期方差的 $q$ 倍。定义 Lo–MacKinlay 方差比：\n\n$$\\text{VR}(q) = \\frac{\\text{Var}(r_t^{(q)})}{q\\cdot \\text{Var}(r_t)} = 1 + 2\\sum_{k=1}^{q-1}\\left(1 - \\frac{k}{q}\\right)\\rho(k)$$\n\n- $\\text{VR}(q) > 1$（正自相关）：呈现**趋势延续/动量**特征（典型于 1–12 个月期货与加密主趋势）；\n- $\\text{VR}(q) < 1$（负自相关）：呈现**均值回归/反转**特征（典型于短周期超卖、微结构价差弹跳或协整配对）。\n\n### 3. 均值回归半衰期与分数阶差分\n\n对一阶自回归价差 $s_t - \\mu = \\phi(s_{t-1} - \\mu) + \\varepsilon_t$（$0 < \\phi < 1$），偏离衰减一半所需**半衰期**为：\n\n$$t_{1/2} = \\frac{-\\ln 2}{\\ln \\phi} \\approx \\frac{\\ln 2}{1 - \\phi}$$\n\n实务经验：若 $t_{1/2} < 1$ 根 K 线，回归速度太快无法捕捉；若 $t_{1/2} > 60\\text{--}90$ 交易日（或超过回测窗口 $1/5$），资金占用过久且基本面协整极易断裂。对价格序列若既想通过 ADF 平稳性检验又想保留趋势记忆，可采用最小阶数 $d^* \\in (0, 1)$（常见 $d^* \\in [0.3, 0.5]$）的**分数阶差分** $(1-B)^d P_t$。\n\n### 4. 波动率聚集（二阶矩长记忆）\n\n虽然收益率本身近乎白噪声（$|\\rho_1(r)| < 0.05$），但绝对收益 $|r_t|$ 与平方收益 $r_t^2$ 在数十个滞后期仍保持显著正自相关：\n\n$$\\text{EWMA:}\\quad \\sigma_t^2 = \\lambda \\sigma_{t-1}^2 + (1 - \\lambda) r_{t-1}^2 \\quad(\\text{日线经典 }\\lambda = 0.94)$$\n\n$$\\text{GARCH(1,1):}\\quad \\sigma_t^2 = \\omega + \\alpha r_{t-1}^2 + \\beta \\sigma_{t-1}^2, \\qquad \\alpha + \\beta \\in [0.92, 0.99]$$\n\n这是波动率目标仓位、动态止损与期权波动率交易比方向预测稳健得多的根本原因。\n\n## 时间序列核心检验工具速查\n\n| 检验/方法 | 原假设 $H_0$ | 核心用途与判定阈值 | 常见误用 |\n|---|---|---|---|\n| **ADF 检验** | 存在单位根（非平稳） | $p < 0.05$ 拒绝非平稳；检验价差均值回归 | 把低检验功效当成「确认平稳」 |\n| **KPSS 检验** | 序列平稳 | 与 ADF 联合交叉验证，防止单检验误判 | 忽略滞后阶数对检验结果的敏感性 |\n| **Ljung-Box $Q(m)$** | 前 $m$ 阶自相关全为 0 | 检验残差白噪声或 ARCH 效应（作用于 $r_t^2$） | 在厚尾序列上直接套用高斯渐近临界值 |\n| **方差比 / Hurst $H$** | 纯随机游走 ($H=0.5$) | 区分趋势 ($H>0.55$) 与回归 ($H<0.45$) | 在短窗口 ($n<200$) 估计 $H$ 误差极大 |\n| **Engle-Granger / Johansen** | 无协整关系 | 构造多资产平稳价差用于统计套利 | 全样本估 $\\beta$ 引入前视偏差 |\n\n## 失效方式与反面证据\n\n1. **伪回归（Spurious Regression）**：两个完全独立的随机游走序列直接做 OLS 回归，在 $n=500$ 时仍可能给出 $R^2 > 0.7$、$|t| > 10$ 的假显著结果（Granger–Newbold 现象），必须在差分或确认协整后再建模。\n2. **微结构噪声制造虚假负自相关**：高频或低"
+      "body_excerpt": "# 交易者的时间序列\n\n> **核心判断**：金融价格本身高度非平稳，但暴力一阶差分会抹去全部长期均衡记忆；量化时间序列建模的本质，是在识别收益的微弱自相关结构、捕捉强聚集的波动率二阶矩以及防范结构性断点之间建立严谨边界。\n\n## 核心数学定义与实证特征\n\n### 1. 简单收益与对数收益的适用边界\n\n设复权价格序列为 $P_t$，则简单收益率 $R_t$ 与对数收益率 $r_t$ 定义为：\n\n$$R_t = \\frac{P_t - P_{t-1}}{P_{t-1}}, \\qquad r_t = \\ln\\!\\left(\\frac{P_t}{P_{t-1}}\\right) = \\ln(1 + R_t)$$\n\n- **跨资产可加性用简单收益**：组合收益 $R_{p,t} = \\sum_i w_{i,t-1} R_{i,t}$，对数收益不满足横向线性加权；\n- **跨时间可加性用对数收益**：多期累计对数收益 $r_{t:t+h} = \\sum_{j=1}^h r_{t+j}$，且连续时间随机微积分天然在对数空间展开；\n- **误差界**：当 $|R_t| < 2\\%$ 时 $|R_t - r_t| < 2\\text{ bps}$；但在加密或小盘股单日 $\\pm 30\\%$ 波动下，$\\ln(1.30)=26.2\\%$ 与 $30\\%$ 偏差高达 $380\\text{ bps}$，绝不可混用。\n\n### 2. 随机游走、自相关与方差比\n\n若对数价格服从带漂移随机游走 $p_t = \\mu + p_{t-1} + \\varepsilon_t$，则各阶自相关 $\\rho(k) = \\text{Corr}(r_t, r_{t-k}) = 0$，且 $q$ 期收益方差严格等于单期方差的 $q$ 倍。定义 Lo–MacKinlay 方差比：\n\n$$\\text{VR}(q) = \\frac{\\text{Var}(r_t^{(q)})}{q\\cdot \\text{Var}(r_t)} = 1 + 2\\sum_{k=1}^{q-1}\\left(1 - \\frac{k}{q}\\right)\\rho(k)$$\n\n- $\\text{VR}(q) > 1$（正自相关）：呈现**趋势延续/动量**特征（典型于 1–12 个月期货与加密主趋势）；\n- $\\text{VR}(q) < 1$（负自相关）：呈现**均值回归/反转**特征（典型于短周期超卖、微结构价差弹跳或协整配对）。\n\n### 3. 均值回归半衰期与分数阶差分\n\n对一阶自回归价差 $s_t - \\mu = \\phi(s_{t-1} - \\mu) + \\varepsilon_t$（$0 < \\phi < 1$），偏离衰减一半所需**半衰期**为：\n\n$$t_{1/2} = \\frac{-\\ln 2}{\\ln \\phi} \\approx \\frac{\\ln 2}{1 - \\phi}$$\n\n实务经验：若 $t_{1/2} < 1$ 根 K 线，回归速度太快无法捕捉；若 $t_{1/2} > 60\\text{--}90$ 交易日（或超过回测窗口 $1/5$），资金占用过久且基本面协整极易断裂。对价格序列若既想通过 ADF 平稳性检验又想保留趋势记忆，可采用最小阶数 $d^* \\in (0, 1)$（常见 $d^* \\in [0.3, 0.5]$）的**分数阶差分** $(1-B)^d P_t$。\n\n### 4. 波动率聚集（二阶矩长记忆）\n\n虽然收益率本身近乎白噪声（$|\\rho_1(r)| < 0.05$），但绝对收益 $|r_t|$ 与平方收益 $r_t^2$ 在数十个滞后期仍保持显著正自相关：\n\n$$\\text{EWMA:}\\quad \\sigma_t^2 = \\lambda \\sigma_{t-1}^2 + (1 - \\lambda) r_{t-1}^2 \\quad(\\text{日线经典 }\\lambda = 0.94)$$\n\n$$\\text{GARCH(1,1):}\\quad \\sigma_t^2 = \\omega + \\alpha r_{t-1}^2 + \\beta \\sigma_{t-1}^2, \\qquad \\alpha + \\beta \\in [0.92, 0.99]$$\n\n这是波动率目标仓位、动态止损与期权波动率交易比方向预测稳健得多的根本原因。\n\n## 时间序列核心检验工具速查\n\n| 检验/方法 | 原假设 $H_0$ | 核心用途与判定阈值 | 常见误用 |\n|---|---|---|---|\n| **ADF 检验** | 存在单位根（非平稳） | $p < 0.05$ 拒绝非平稳；检验价差均值回归 | 把低检验功效当成「确认平稳」 |\n| **KPSS 检验** | 序列平稳 | 与 ADF 联合交叉验证，防止单检验误判 | 忽略滞后阶数对检验结果的敏感性 |\n| **Ljung-Box $Q(m)$** | 前 $m$ 阶自相关全为 0 | 检验残差白噪声或 ARCH 效应（作用于 $r_t^2$） | 在厚尾序列上直接套用高斯渐近临界值 |\n| **方差比 / Hurst $H$** | 纯随机游走 ($H=0.5$) | 区分趋势 ($H>0.55$) 与回归 ($H<0.45$) | 在短窗口 ($n<200$) 估计 $H$ 误差极大 |\n| **Engle-Granger / Johansen** | 无协整关系 | 构造多资产平稳价差用于统计套利 | 全样本估 $\\beta$ 引入前视偏差 |\n| **VAR / Granger / Toda–Yamamoto** | 滞后交叉系数全为 0 | 检验多变量预测先后、脉冲响应与跨所价格发现 | $k^2 p$ 维数爆炸不加 BVAR 收缩；把预测先后当结构因果 |\n\n## 失效方式与反面证据\n\n1. **伪回归（Spurious Regression）**：两个完全独立的随机游走序列直接做 OLS "
     },
     {
       "id": "found-triple-barrier-and-meta-labeling",
@@ -668,6 +709,45 @@
         "关联卡片"
       ],
       "body_excerpt": "# 三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架\n\n> **核心判断**：传统的「固定未来 $h$ 期收益率正负」标签完全无视路径风险（先爆仓再涨回来也被标成正样本）；Triple-Barrier 让标签对齐真实风控规则，而 Meta-Labeling 让机器学习专注回答「这个交易信号有多大概率赚钱（从而决定下多少仓位）」。\n\n## 核心公式与直觉\n\n### 1. 三栏位标签法（Triple-Barrier Method）\n\n对每个事件触发时刻 $t_0$，在价格-时间平面设置三条边界（触碰任意一条即停止并生成标签）：\n\n1. **上轨（止盈 Profit-Taking）**：价格涨幅达到 $+u \\cdot \\sigma_{t_0}$（$\\sigma_{t_0}$ 为入场时动态估计的波动率，如 EWMA 或 ATR），标为 $y = +1$。\n2. **下轨（止损 Stop-Loss）**：价格跌幅达到 $-l \\cdot \\sigma_{t_0}$，标为 $y = -1$。\n3. **垂直轨（最大持仓期 Vertical Barrier）**：到达最大时间 $t_0 + h$ 仍未触碰上下轨，按到期收益符号或设为 $y = 0$（取决于任务设定）。\n\n**核心优势**：\n- **路径依赖对齐**：严格模拟真实交易中的止盈止损与时间止损，防止标签与实盘执行脱节。\n- **动态波动率缩放**：高波动期栏位自动放宽、低波动期自动收窄，使不同市场体制下的标签分布保持可比性。\n\n### 2. 元标签（Meta-Labeling）两阶段架构\n\n直接让 ML 模型同时学「做多还是做空」和「什么时候过滤」往往过拟合严重。Meta-Labeling 将其拆解：\n\n- **第一阶段（主模型 Primary Model）**：可以是高召回率（High Recall）的传统量化规则（如均线交叉、布林突破、基本面因子），只负责给出方向 $\\text{side}_t \\in \\{-1, +1\\}$。\n- **第二阶段（元模型 Meta Model）**：以主模型触发的信号为样本，预测该笔交易**在三栏位规则下是否盈利**（二分类 $y_{\\text{meta}} \\in \\{0, 1\\}$）。\n  - 元模型输出概率 $\\hat{p}_t = \\mathbb{P}(y_{\\text{meta}} = 1 \\mid \\mathbf{X}_t)$。\n  - 若 $\\hat{p}_t < 0.5$ 则**过滤放弃（Bet Size = 0）**；若 $\\hat{p}_t \\ge 0.5$，则按概率置信度映射仓位大小（如 $m_t = 2\\hat{p}_t - 1$ 或离散化阶梯）。\n\n## 实战应用\n\n1. **高召回率主策略 + ML 假信号过滤器**：\n   - 保留原有经过逻辑验证的趋势或均值回归主策略（方向可解释），仅用元模型学习「哪些市场环境、波动率结构或微结构特征下该信号大概率假突破」，显著提升 F1 分数与夏普比率。\n2. **不对称止盈止损与概率校准**：\n   - 若设置止盈 $2\\sigma$、止损 $1\\sigma$，盈亏比约为 $2:1$，此时元模型即使只有 $40\\%$ 胜率也期望为正，概率阈值应相应调整为盈亏平衡胜率 $p^* = \\frac{l}{u + l}$ 而非死板取 $0.5$。\n3. **配合样本唯一性权重使用**：\n   - 由于三栏位标签的持有期 $[t_0, t_1]$ 彼此重叠，训练元模型时必须结合 [样本唯一性权重](sample-weights-and-uniqueness.md) 与净化交叉验证（Purged K-Fold）。\n4. **Meta-Labeling 仓位映射（Bet Sizing）常用策略**：\n   - **离散阶梯映射**：$\\hat{p}_t < 0.50 \\to 0\\%$；$0.50 \\le \\hat{p}_t < 0.65 \\to 50\\%$；$\\hat{p}_t \\ge 0.65 \\to 100\\%$。\n   - **连续正态分位映射（AFML Ch. 10）**：令 $z_t = \\frac{\\hat{p}_t - 1/2}{\\sqrt{\\hat{p}_t(1 - \\hat{p}_t)}}$，通过标准正态分布 CDF 映射仓位 $m_t = \\text{side}_t \\cdot (2\\Phi(z_t) - 1)$，再按固定步长（如 `step_size=0.1`）离散化以降低频繁微调仓位的换手磨损。\n\n## 失效方式与常见误区\n\n- **垂直栏位直接取收益符号却忽略交易成本**：微小的正收益 $+0.02\\%$ 被标为 $+1$，扣掉双边滑点和手续费后实盘其实是亏损；应将成本门槛纳入标签判定（如仅当净收益 $> \\text{cost}$ 才标为 $+1$）。\n- **用未来波动率 $\\sigma$ 设置上下轨**：如果用包含未来数据的窗口或未滞后的当日收盘波动率定栏位，会引入隐蔽前视偏差。\n- **忽略主模型与元模型的样本外同步切分**：若主模型参数已经在全样本上调优过，再在同一个训练集上做 Meta-Labeling，元模型只会拟合主模型的样本内残差噪音。\n- **正负样本极度不平衡却未做类别校准**：当主模型本身胜率很低或极高时，直接用默认阈值 0.50 切分元模型概率会导致全部过滤或全部放行，必须结合验证集校准概率曲线（Platt / Isotonic）与盈亏比阈值。\n- **K 线高低点穿透判定粗糙**：仅用收盘价判断是否触及上下轨会遗漏盘中扫损，回测标签生成应基于真实 High/Low 路径（并留意同根 K 线先触止损还是先触止盈的保守假设）。\n\n## 关联卡片\n\n- [样本唯一性与序列自助抽样](sample-weights-and-uniqueness.md)\n- [分数阶差分](fractiona"
+    },
+    {
+      "id": "found-vector-autoregression-granger-and-bvar",
+      "title": "VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现",
+      "domain": "01-foundations",
+      "subdomain": "time-series",
+      "kind": "concept",
+      "markets": [
+        "multi-asset",
+        "equities",
+        "futures",
+        "fx",
+        "crypto-perp"
+      ],
+      "tags": [
+        "var",
+        "bvar",
+        "granger-causality",
+        "impulse-response",
+        "fevd",
+        "minnesota-prior",
+        "price-discovery",
+        "toda-yamamoto"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-11",
+      "summary": "VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。",
+      "path": "kb/01-foundations/vector-autoregression-granger-and-bvar.md",
+      "lines": 160,
+      "headings": [
+        "1. 简约式 VAR(p) 与伴随矩阵稳定性",
+        "2. Granger 因果与 Toda–Yamamoto 滞后增广检验",
+        "3. SVAR、Cholesky 正交化、脉冲响应与方差分解",
+        "4. 贝叶斯 VAR 与 Minnesota 先验",
+        "5. 微结构与跨市场应用：Hasbrouck 的信息含量与信息份额",
+        "6. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现\n\n> **核心判断**：VAR 是多变量时间序列的“通用容器”：不预设谁是因、谁是果，所有变量互为滞后。代价是均值参数量 $k^2 p + k$ 随维度平方爆炸；收益是可以直接读出预测先行关系（Granger 因果）、动态传播（脉冲响应）与价格发现贡献（信息份额）。但它给出的是预测结构而非经济结构——要变成“因果”，必须额外施加识别假设（如 Cholesky 排序），而结论对这些假设的敏感程度往往大于对数据本身的敏感程度。\n\n---\n\n## 1. 简约式 VAR(p) 与伴随矩阵稳定性\n\nSims (1980) 的简约式 VAR 把 $k$ 个变量对彼此的 $p$ 阶滞后一起回归：\n\n$$\n\\mathbf{y}_t = \\mathbf{c} + \\sum_{l=1}^{p}\\mathbf{A}_l\\,\\mathbf{y}_{t-l} + \\boldsymbol\\varepsilon_t,\n\\qquad \\mathbb{E}[\\boldsymbol\\varepsilon_t] = \\mathbf{0},\\quad\n\\mathbb{E}[\\boldsymbol\\varepsilon_t\\boldsymbol\\varepsilon_t^\\top] = \\boldsymbol\\Sigma_\\varepsilon,\\quad \\mathbf{y}_t \\in \\mathbb{R}^k\n$$\n\n- **估计**：逐方程 OLS 等价于高斯极大似然（同 $p$ 阶滞后、同回归元），同期相关全部被吸收进 $\\boldsymbol\\Sigma_\\varepsilon$，所以简约式本身不识别任何同期因果。\n- **伴随形式与稳定性**：令 $\\mathbf{Y}_t = (\\mathbf{y}_t^\\top,\\dots,\\mathbf{y}_{t-p+1}^\\top)^\\top$，则 $\\mathbf{Y}_t = \\boldsymbol\\mu + \\mathbf{A}\\mathbf{Y}_{t-1} + \\mathbf{U}_t$，$kp\\times kp$ 伴随矩阵 $\\mathbf{A}$ 的首块行是 $(\\mathbf{A}_1,\\dots,\\mathbf{A}_p)$、下方是单位块。协方差平稳 $\\iff$ $\\mathbf{A}$ 的全部特征值落在单位圆内（谱半径 $\\rho(\\mathbf{A}) < 1$），等价于 $\\det(\\mathbf{I}_k - \\mathbf{A}_1 z - \\cdots - \\mathbf{A}_p z^p) = 0$ 的根全在单位圆外。\n- **MA(∞) 表示**：$\\mathbf{y}_t = \\boldsymbol\\mu^* + \\sum_{j\\ge 0}\\Phi_j\\boldsymbol\\varepsilon_{t-j}$，$\\Phi_0 = \\mathbf{I}_k$，$\\Phi_j = \\sum_{l=1}^{\\min(j,p)}\\mathbf{A}_l\\Phi_{j-l}$——这是后面 IRF / FEVD 的全部原料。\n- **维度诅咒**：均值参数 $k^2 p + k$，再加 $\\tfrac{k(k+1)}{2}$ 个协方差参数。$k = 20$、$p = 5$ 时仅均值参数就有 **2,020** 个（协方差再 +210）；2 年日线（约 500 个观测）平均每个观测要估 4 个以上参数，OLS 方差爆炸，样本外预测往往还不如单变量 AR——这正是 Litterman 转向 BVAR 的动因。\n- **滞后阶选择**：以 $\\ln\\lvert\\hat{\\boldsymbol\\Sigma}\\rvert$ 为拟合项，$\\text{AIC} = \\ln\\lvert\\hat{\\boldsymbol\\Sigma}\\rvert + \\tfrac{2}{T}n_{par}$，$\\text{BIC} = \\ln\\lvert\\hat{\\boldsymbol\\Sigma}\\rvert + \\tfrac{\\ln T}{T}n_{par}$，$\\text{HQIC} = \\ln\\lvert\\hat{\\boldsymbol\\Sigma}\\rvert + \\tfrac{2\\ln\\ln T}{T}n_{par}$（$n_{par} = k^2 p + k$）。BIC 一致但偏欠拟合，AIC 偏过度；金融月度 / 日线样本短，BIC 更稳妥，再用残差 Ljung–Box 确认没有残留序列相关。\n\n---\n\n## 2. Granger 因果与 Toda–Yamamoto 滞后增广检验\n\n**定义**：$x$ Granger-cause $y$，当且仅当在 $y$ 方程里加入 $x$ 的 1 至 $p$ 阶滞后能显著降低 $y$ 的预测误差，即 $\\mathbf{A}_l$ 的 $(y, x)$ 元不全为 0。检验用只选这些系数的 Wald 或 F 统计量：\n\n$$\nW = T\\,\\bigl(\\mathbf{R}\\hat{\\boldsymbol\\beta}_{y}\\bigr)^\\top\\bigl[\\mathbf{R}\\hat{\\mathbf{V}}\\mathbf{R}^\\top\\bigr]^{-1}\\bigl(\\mathbf{R}\\hat{\\boldsymbol\\beta}_{y}\\bigr)\\ \\sim\\ \\chi^2_{p}\n$$\n\n其中 $\\mathbf{R}$ 挑出 $y$ 方程中 $x$ 的滞后系数，$\\hat{\\mathbf{V}}/T$ 是 $\\hat{\\boldsymbol\\beta}_y$ 的协方差估计（残差异方差或自相关时必须换成 HAC / Newey–West 版本），否则厚尾金融数据下的 $p$ 值严重失真"
     },
     {
       "id": "strat-commodity-basis-momentum",
@@ -3663,10 +3743,10 @@
         "dca"
       ],
       "evidence": "empirical",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。",
       "path": "kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md",
-      "lines": 86,
+      "lines": 87,
       "headings": [
         "1. 止损跳空穿价幻影成交（Gap-Through Phantom Fill）",
         "2. 保护止损与限价止盈的费率极性倒置",
@@ -4134,6 +4214,46 @@
         "可执行配套工具与关联卡片"
       ],
       "body_excerpt": "# 改策略前的交易亏损病因体检框架（Trade Autopsy）\n\n> **核心判断**：动任何一行策略规则之前，先做量化尸检。把“执行滑点/漏单问题”、“入场没优势问题”、“止损过紧被插针扫损问题”和“持仓过山车回吐问题”彻底拆开，避免用错药把原本赚钱的右尾砍死。\n\n---\n\n## 七大诊断模块（先定病因，再谈改动）\n\n| 模块 | 回答的核心问题 | 关键指标与方法 |\n| :--- | :--- | :--- |\n| **M0 执行缺口与实盘对账** | 亏在策略本身，还是亏在实盘与回测的偏差？ | 1-to-1 匹配实盘与基准回测成交（Perold Implementation Shortfall），拆出等权收益 vs 名义加权收益（Sizing Drag）、费率/资金费占比与漏单机会成本。 |\n| **M1 MAE / MFE 亏损分型** | 亏单是“一进就错”还是“先赚后吐”？ | 用盘中最大不利偏移（MAE）与最大有利偏移（MFE）把亏损分为 4 类：死水单、瞬间打脸单、先盈后亏过山车单、深套反弹单。 |\n| **M2 入场优势比（Edge Ratio）** | 入场信号本身到底有没有正向预测力？ | 计算入场后 $N$ 根 K 线内平均 MFE / 平均 MAE（按波动率 ATR 归一化）；若各窗口均 $\\le 1.0$，说明入场本身无边际，改出场救不了。 |\n| **M3 盘中插针与平仓后追踪** | 止损是不是经常被瞬间插针扫掉后行情立刻反转？ | 追踪触发止损后 1h/4h/24h 的价格回归比例，以及若改用收盘确认在真破位时会多亏多少（切忌只看“躲过假破位”，忘了“真破位放大亏损”）。 |\n| **M4 连亏聚簇检验** | 连续亏损是正常随机波动，还是特定市场体制下的聚集失效？ | 对按时间排序的盈亏序列做 Wald-Wolfowitz 游程检验，判断亏损是否显著聚簇。 |\n| **M5 反手双杀矩阵** | 策略是不是在震荡市被反复多空打脸？ | 统计平仓后立即反手开仓的连续双亏频率与损耗占比，区分是全部规则问题还是少数规则在特定状态下的反手问题。 |\n| **M6 因果元标签特征初筛** | 有没有严格零前视的盘前特征能预测哪些单子该缩仓？ | 在 Purged K-Fold 交叉验证下评估盘前特征对盈亏的区分度（AUC + Hanley-McNeil 置信区间）；AUC 接近 0.50 时立刻放弃，绝不强行拟合。 |\n\n---\n\n## 常见误诊与反直觉教训\n\n1. **把“高胜率 + 少数大亏”误当成止损太宽**：收紧硬止损往往会在插针中提前扫掉大量本该翻盈的大趋势单，实证中常常导致长期复利暴跌。\n2. **只看亏损单的盘后反弹**：统计止损后价格收回比例时，必须同时计算“真破位继续单边暴跌”时的额外损失，二者期望相加才是净效应。\n3. **先治执行摩擦，再动信号逻辑**：若 M0 暴露执行滑点与 Taker 费吃掉了大半毛利，优化挂单执行（如 Maker-First）的确定性回报通常远高于改信号参数。\n\n---\n\n## 可执行配套工具与关联卡片\n\n- **可执行开源工具**：[trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)（纯 Python 标准库 CLI 与 Agent Skill，直接输出结构化 JSON 与诊断报告）。\n- 关联卡片：[6 层反过拟合统计审计框架](overfitting-six-layer-audit.md) · [回测引擎真实度 6 大失真陷阱](backtest-engine-realism-pitfalls.md) · [外汇自动化系统 7 个月实盘尸检](../07-postmortems-cases/case-forex-postmortem.md) · [信号事后复盘与交易日志纪律](../08-agent-workflows/signal-postmortem-and-journal.md)"
+    },
+    {
+      "id": "bt-tradingview-pinescript-backtest-and-repaint-pitfalls",
+      "title": "TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉",
+      "domain": "03-backtesting-validation",
+      "subdomain": "engine-realism",
+      "kind": "pitfall",
+      "markets": [
+        "multi-asset",
+        "equities",
+        "futures",
+        "crypto-spot",
+        "crypto-perp",
+        "fx"
+      ],
+      "tags": [
+        "tradingview",
+        "pine-script",
+        "repainting",
+        "broker-emulator",
+        "bar-magnifier",
+        "lookahead",
+        "strategy-tester",
+        "fill-realism"
+      ],
+      "evidence": "empirical",
+      "updated": "2026-12-11",
+      "summary": "Strategy Tester 的漂亮曲线常由撮合器默认假设制造：4 tick 合成路径裁定同根止盈止损先后、不偏移的高周期请求搭配 lookahead_on 把未来收盘注入历史、Heikin-Ashi 合成价成交、成交后重算偷看收盘；迁移前须逐项核销。",
+      "path": "kb/03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md",
+      "lines": 130,
+      "headings": [
+        "1. Broker Emulator 的 4-Tick 合成路径与 Bar Magnifier",
+        "2. `request.security()` 的 lookahead × 偏移四象限重绘矩阵",
+        "3. 非标准图表的合成价成交幻觉",
+        "4. 重算时机与执行时序：三个开关制造的历史 / 实时分叉",
+        "5. 社区策略的实证基线与外部转译器（PineTS）审计",
+        "6. 迁移 / 上线前的 6 条生产门禁",
+        "关联卡片"
+      ],
+      "body_excerpt": "# TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉\n\n> **核心判断**：Strategy Tester 的漂亮曲线常常是撮合器默认假设的产物，而不是策略的产物。没有小周期数据时，Broker Emulator 用“开盘离谁近”的四 tick 合成路径裁定同根止盈止损的先后；不偏移的高周期请求搭配 `lookahead_on` 会把尚未收盘的高周期收盘价注入该周期第一根 K 线；在 Heikin-Ashi / Renko 图上默认按合成价成交；`calc_on_order_fills` 会在盘中重算时偷看当根最终高低收。这些偏差的方向几乎都对策略有利，把曲线迁到 Python / Rust 之前必须逐项核销。\n\n---\n\n## 1. Broker Emulator 的 4-Tick 合成路径与 Bar Magnifier\n\n- **默认行为**：历史 K 线上策略只在收盘执行一次，市价单最早在下一 tick（即下一根开盘）成交；模拟器只拿得到图表 OHLC，于是给每根历史 K 线合成 4 个 tick：\n  - 若 $|O - H| < |O - L|$（开盘离最高更近），路径为 O → H → L → C；\n  - 否则路径为 O → L → H → C。\n- **后果**：同一根 K 线同时触及止盈与止损时，先后顺序完全由这条合成路径裁定。真实走出了“先探低再冲高”的 K 线若被合成成“先高后低”，限价止盈被记为先成交、止损从未触发——每一次双触事件都被系统性记成对策略最有利的分支，窄止盈止损、网格与剥头皮类策略最受伤。\n- **Bar Magnifier**：v6 文档已把它并入 “Bar detalization / High historical detail”，对应 `use_bar_magnifier = true`。开启后模拟器从合适的小周期 K 线取 OHLC 作为更密的 tick 序列；需要 Premium / Ultimate 订阅；任一小周期最多请求 200,000 根 K 线，覆盖不到的早期 K 线自动回落到四 tick 启发式——同一段回测前后两段撮合精度不同，而报告不会提示；`1S` / `1T` 周期不受影响。\n- **修复**：对同根双触敏感的策略必须开 High detail 重跑并与默认结果对比，差异大说明结论依赖路径假设而非信号；再补一次“最坏路径”重放（所有双触 K 线一律按先止损处理）作为绩效下界。\n\n---\n\n## 2. `request.security()` 的 lookahead × 偏移四象限重绘矩阵\n\n`request.security()` 在历史 K 线上只返回已确认的高周期（HTF）值，在实时 K 线上返回发展中的 HTF 值；脚本重启后原实时 K 线变成历史 K 线，只保留已确认值——凡是实时阶段波动过的值都会被改写，这就是重绘。`lookahead` 决定历史 K 线上能否取到“时间上还在未来”的 HTF 值；偏移 `expr[1]` 决定取的是不是已确认的上一根 HTF 值。两者交叉得到四个象限：\n\n| 写法 | `lookahead_on` | `lookahead_off`（默认） |\n|---|---|---|\n| `expr[0]`（不偏移） | 历史 K：**未来函数**——HTF 收盘 / 极值出现在该周期第一根低周期 K 线上，回测曲线“先知先觉”；实时：未确认值，刷新后改写 | 历史 K：新值在 HTF 周期末尾才出现，无泄漏；实时：返回发展中 HTF 值，刷新后改写——回测干净、告警闪现即逝 |\n| `expr[1]`（偏移至少 1） | 历史 K：周期第一根 K 线即拿到上一已确认 HTF 值；实时：同一已确认值 → 不重绘、无泄漏，官方唯一推荐写法 | 历史 K：比 `lookahead_on` 再晚近一个 HTF 周期才更新；实时：立即拿到上一已确认值 → 历史与实时行为不一致 |\n\n- **法证样本一（`[Repaint]`）**：`Alorse/pinescript-strategies` 里作者自己标了 `[Repaint]` 的 v5 脚本，用 `ticker.heikinashi(...)` 取 180 分钟 Heikin Ashi 收盘，偏移参数默认 `mshift = 0`，并显式写 `lookahead = barmerge.lookahead_on`——典型的“不偏移 + lookahead_on”：在低周期图上，每根 180 分钟 K 线的最终收盘被提前注入该周期的第一根 K 线；再叠加 Heikin Ashi 合成价（第 3 节），是双重幻觉。\n- **法证样本二（`[FAKE]`）**：同仓库的 v4 脚本 `Heikin Ashi Strategy V2 [FAKE].pine` 采用同一结构（EMA 时间框架 180 分钟、偏移 0、`lookahead_on`）。还要注意 Pine v1 / v2 的 `security()` 根本没有 `lookahead` 参数，其行为等同于 `lookahead_on`——迁移老脚本时默认就是未来函数。\n- 这两个样本在仓库的 PineTS 回测里分别因运行时错误与 v4 不支持而**未能回测**，所以它们的美丽数字只存在于 TradingView 截图里。\n- **诊断方法**：让脚本在实时行情上跑一段时间后刷新重载，对比刷新前后同一批 K 线的信号标记；任何消失或平移的标记都是重绘。多元素请求用元组或自定义类型字段，不要在一个 `request.security()` 里混入不偏移的元素。\n\n官方推荐的 Pine v5 / v6 非重绘写法（偏移与 `lookahead_on` 必须成对出现，缺一即失效）：\n\n``"
     },
     {
       "id": "bt-twelve-backtest-pitfalls",
@@ -5708,10 +5828,10 @@
         "coherent-risk"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。",
       "path": "kb/05-risk-portfolio/var-cvar-and-stress-testing.md",
-      "lines": 76,
+      "lines": 78,
       "headings": [
         "1. VaR 的三大致命缺陷",
         "2. CVaR / Expected Shortfall（期望损失）",
@@ -5720,7 +5840,7 @@
         "4. 失效方式与局限边界",
         "关联卡片"
       ],
-      "body_excerpt": "# VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架\n\n> **核心判断**：VaR 只告诉你“正常情况下最多亏多少”，却刻意忽略了“一旦击穿阈值会亏多惨”；在厚尾、期权或高杠杆策略中，用 VaR 管风控甚至会**鼓励交易员把风险藏在 99% 分位数之外的尾部**，必须用一致性风险度量 **CVaR（Expected Shortfall）** 与**极端情景压力测试**补齐。\n\n---\n\n## 1. VaR 的三大致命缺陷\n\n给定置信水平 $\\alpha \\in (0, 1)$（如 99%），日度风险价值 $\\text{VaR}_\\alpha$ 定义为损失分布 $L$ 的 $\\alpha$ 分位数：\n\n$$\\text{VaR}_\\alpha(L) = \\inf \\{ x \\in \\mathbb{R} : P(L > x) \\le 1 - \\alpha \\}$$\n\n1. **违背次可加性（Non-Subadditivity）**：对于厚尾或离散违约资产，可能出现 $\\text{VaR}_\\alpha(A + B) > \\text{VaR}_\\alpha(A) + \\text{VaR}_\\alpha(B)$，即合并两个组合反而显示“风险更大”，违背分散化基本公理。\n2. **尾部形状盲视**：两个策略的 99% 日 VaR 都是 $-2\\%$，但 A 策略在剩余 1% 极端日平均亏 $-2.5\\%$，B 策略（如裸卖深度虚值期权）平均亏 $-45\\%$，VaR 对此完全无感。\n3. **非凸性**：无法直接作为线性/凸规划的目标或约束进行组合优化。\n\n---\n\n## 2. CVaR / Expected Shortfall（期望损失）\n\n条件风险价值（CVaR，又称 Expected Shortfall, ES）衡量在损失超过 $\\text{VaR}_\\alpha$ 的条件下的**平均尾部损失**：\n\n$$\\text{CVaR}_\\alpha(L) = \\mathbb{E}\\left[ L \\mid L \\ge \\text{VaR}_\\alpha(L) \\right] = \\frac{1}{1-\\alpha} \\int_\\alpha^1 \\text{VaR}_u(L)\\, du$$\n\n- **满足一致性风险度量（Coherent Risk Measure）四公理**：单调性、平移不变性、正齐次性、**次可加性**（分散化必降风险）。\n- **凸优化友好（Rockafellar-Uryasev 定理）**：可通过引入辅助变量 $\\zeta$ 将最小化 CVaR 转化为标准线性规划（LP），直接嵌入组合权重优化器。\n- **监管与行业转向**：Basel III 交易账簿基本审查（FRTB）已正式用 97.5% ES 取代 99% VaR 作为市场风险资本计量核心。\n\n---\n\n## 3. 历史模拟、参数法与压力测试框架\n\n| 维度 | 参数法（正态假设） | 历史模拟法（Historical） | 压力测试（Stress Testing） |\n| :--- | :--- | :--- | :--- |\n| **核心假设** | 收益服从正态分布 | 未来极端分布重复历史样本 | 主动构造跨制度、非线性极端冲击 |\n| **厚尾与偏度捕捉** | 极差（严重低估尾部） | 依赖样本窗口是否包含危机 | 极强（显式注入黑天鹅情景） |\n| **适用范围** | 日常线性资产粗略估算 | 常规风控监控 | 保证金安全垫、极端流动性枯竭测试 |\n\n### 实盘压力测试必测三类情景\n1. **历史危机重演（Historical Replay）**：2008 雷曼、2020.03 全球流动性踩踏、2022 LUNA/FTX、2024.08 日元套息平仓冲击。\n2. **结构性假设情景（Hypothetical Shocks）**：全资产相关性瞬间升至 $0.9$、隐含/实现波动率翻倍、交易所盘口深度萎缩 80% + 滑点放大 5 倍。\n3. **反向压力测试（Reverse Stress Test）**：倒推“什么程度的连续跳空或相关性崩塌会导致账户触发强平或净值跌破 30%”。\n\n---\n\n## 4. 失效方式与局限边界\n\n1. **后验样本不足（Data Sparsity）**：99% 或 99.5% CVaR 仅由过去一年中最差的 1–2 个交易日决定，样本极度稀疏，估计方差极大（需用 Cornish-Fisher 展开、极值理论 EVT 或更长危机样本缓解）。\n2. **波动率聚集滞后**：平静期滚动 250 日历史 CVaR 会不断缩小，诱导组合在低波顶部加杠杆；一旦危机爆发，滚动窗口反应过慢。\n3. **流动性与强平反馈未建模**：静态 CVaR 假设头寸可以按收盘价无冲击平仓，忽略了全市场同时去杠杆时的踩踏滑点与交易所 ADL/强平机制。\n\n---\n\n## 关联卡片\n\n- [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)\n- [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)\n- [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)\n- [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)"
+      "body_excerpt": "# VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架\n\n> **核心判断**：VaR 只告诉你“正常情况下最多亏多少”，却刻意忽略了“一旦击穿阈值会亏多惨”；在厚尾、期权或高杠杆策略中，用 VaR 管风控甚至会**鼓励交易员把风险藏在 99% 分位数之外的尾部**，必须用一致性风险度量 **CVaR（Expected Shortfall）** 与**极端情景压力测试**补齐。\n\n---\n\n## 1. VaR 的三大致命缺陷\n\n给定置信水平 $\\alpha \\in (0, 1)$（如 99%），日度风险价值 $\\text{VaR}_\\alpha$ 定义为损失分布 $L$ 的 $\\alpha$ 分位数：\n\n$$\\text{VaR}_\\alpha(L) = \\inf \\{ x \\in \\mathbb{R} : P(L > x) \\le 1 - \\alpha \\}$$\n\n1. **违背次可加性（Non-Subadditivity）**：对于厚尾或离散违约资产，可能出现 $\\text{VaR}_\\alpha(A + B) > \\text{VaR}_\\alpha(A) + \\text{VaR}_\\alpha(B)$，即合并两个组合反而显示“风险更大”，违背分散化基本公理。\n2. **尾部形状盲视**：两个策略的 99% 日 VaR 都是 $-2\\%$，但 A 策略在剩余 1% 极端日平均亏 $-2.5\\%$，B 策略（如裸卖深度虚值期权）平均亏 $-45\\%$，VaR 对此完全无感。\n3. **非凸性**：无法直接作为线性/凸规划的目标或约束进行组合优化。\n\n---\n\n## 2. CVaR / Expected Shortfall（期望损失）\n\n条件风险价值（CVaR，又称 Expected Shortfall, ES）衡量在损失超过 $\\text{VaR}_\\alpha$ 的条件下的**平均尾部损失**：\n\n$$\\text{CVaR}_\\alpha(L) = \\mathbb{E}\\left[ L \\mid L \\ge \\text{VaR}_\\alpha(L) \\right] = \\frac{1}{1-\\alpha} \\int_\\alpha^1 \\text{VaR}_u(L)\\, du$$\n\n- **满足一致性风险度量（Coherent Risk Measure）四公理**：单调性、平移不变性、正齐次性、**次可加性**（分散化必降风险）。\n- **凸优化友好（Rockafellar-Uryasev 定理）**：可通过引入辅助变量 $\\zeta$ 将最小化 CVaR 转化为标准线性规划（LP），直接嵌入组合权重优化器。\n- **动态无分布建模与联合评分**：若不愿假设正态/厚尾参数分布，可用分位数回归与 CAViaR 直接递归追踪时变 $\\text{VaR}_t$；同时需注意 Fissler & Ziegel (2016) 证明 ES **单独不可引出**（无唯一严格一致评分函数），对 ES 的模型比较与回测必须采用 (VaR, ES) 联合评分损失（如 FZ0），详参 [分位数回归与 CAViaR](../01-foundations/quantile-regression-caviar-and-tail-modeling.md)。\n- **监管与行业转向**：Basel III 交易账簿基本审查（FRTB）已正式用 97.5% ES 取代 99% VaR 作为市场风险资本计量核心。\n\n---\n\n## 3. 历史模拟、参数法与压力测试框架\n\n| 维度 | 参数法（正态假设） | 历史模拟法（Historical） | 压力测试（Stress Testing） |\n| :--- | :--- | :--- | :--- |\n| **核心假设** | 收益服从正态分布 | 未来极端分布重复历史样本 | 主动构造跨制度、非线性极端冲击 |\n| **厚尾与偏度捕捉** | 极差（严重低估尾部） | 依赖样本窗口是否包含危机 | 极强（显式注入黑天鹅情景） |\n| **适用范围** | 日常线性资产粗略估算 | 常规风控监控 | 保证金安全垫、极端流动性枯竭测试 |\n\n### 实盘压力测试必测三类情景\n1. **历史危机重演（Historical Replay）**：2008 雷曼、2020.03 全球流动性踩踏、2022 LUNA/FTX、2024.08 日元套息平仓冲击。\n2. **结构性假设情景（Hypothetical Shocks）**：全资产相关性瞬间升至 $0.9$、隐含/实现波动率翻倍、交易所盘口深度萎缩 80% + 滑点放大 5 倍。\n3. **反向压力测试（Reverse Stress Test）**：倒推“什么程度的连续跳空或相关性崩塌会导致账户触发强平或净值跌破 30%”。\n\n---\n\n## 4. 失效方式与局限边界\n\n1. **后验样本不足（Data Sparsity）**：99% 或 99.5% CVaR 仅由过去一年中最差的 1–2 个交易日决定，样本极度稀疏，估计方差极大（需用 Cornish-Fisher 展开、极值理论 EVT 或更长危机样本缓解）。\n2. **波动率聚集滞后**：平静期滚动 250 日历史 CVaR 会不断缩小，诱导组合在低波顶部加杠杆；一旦危机爆发，滚动窗口反应过慢。\n3. **流动性与强平反馈未建模**：静态 CVaR 假设头寸可以按收盘价无冲击平仓，忽略了全市场同时去杠杆时的踩踏滑点与交易所 ADL/强平机制。\n\n---\n\n## 关联卡片\n\n- [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)\n- [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)\n- [分层回撤熔断机制 vs 净值曲线择"
     },
     {
       "id": "risk-volatility-drag-and-leverage-decay",
@@ -5952,7 +6072,7 @@
       "updated": "2026-12-11",
       "summary": "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。",
       "path": "kb/06-research-systems/data-sources-and-brokers.md",
-      "lines": 85,
+      "lines": 87,
       "headings": [
         "1. 按资产类别的核心数据源地图",
         "股票、基本面与学术因子基准",
@@ -8451,10 +8571,10 @@
         "floating-point"
       ],
       "evidence": "empirical",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。",
       "path": "kb/09-indicators-factors/technical-indicator-computation-pitfalls.md",
-      "lines": 75,
+      "lines": 76,
       "headings": [
         "1. 六大工程坑清单与修复规范",
         "坑 1：TA-Lib 递归预热期（Unstable Period）漂移",

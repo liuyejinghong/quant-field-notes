@@ -12,7 +12,7 @@ sources:
   - "SoYuCry/awesome-quant-interview (MIT)"
   - "Engle, R. F. & Granger, C. W. J. (1987). Co-integration and Error Correction."
   - "Johansen, S. (1988). Statistical Analysis of Cointegration Vectors."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "相关性只度量短期收益同步，而协整检验寻找非平稳价格序列的平稳线性组合；Engle-Granger 适用于双资产，Johansen 解决多资产协整秩与对称性问题。"
 ---
 
@@ -68,4 +68,4 @@ $$\Delta \mathbf{Y}_t = \mathbf{\Pi}\mathbf{Y}_{t-1} + \sum_{i=1}^{p-1}\mathbf{\
 
 ## 关联卡片
 
-- [OU 均值回归与半衰期](ornstein-uhlenbeck-half-life.md) · [卡尔曼滤波与状态空间](kalman-filter-state-space.md) · [赫斯特指数与方差比检验](hurst-exponent-and-variance-ratio.md) · [时间序列基础](time-series.md)
+- [OU 均值回归与半衰期](ornstein-uhlenbeck-half-life.md) · [卡尔曼滤波与状态空间](kalman-filter-state-space.md) · [赫斯特指数与方差比检验](hurst-exponent-and-variance-ratio.md) · [时间序列基础](time-series.md) · [VAR / BVAR 与 Granger 因果](vector-autoregression-granger-and-bvar.md)

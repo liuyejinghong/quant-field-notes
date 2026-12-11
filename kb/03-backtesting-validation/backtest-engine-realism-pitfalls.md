@@ -11,7 +11,7 @@ sources:
   - "Sergey Nefedov (2026), How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies, SSRN 7350238"
   - "Empirical backtest-engine ablation methodology (desensitized practitioner field notes)"
   - "enarjord/passivbot (Unlicense), passivbot-rust/src/{limit_fills.rs, backtest.rs} 源码审计（K 线撮合、同根顺序与净值下限强平的具体实现）"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。"
 ---
 
@@ -84,3 +84,4 @@ summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳�
 - [Maker-First 被动执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)
 - [Passivbot 架构审计](../06-research-systems/passivbot-architecture.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
+- [TradingView Pine Script 回测真实度陷阱与重绘矩阵](tradingview-pinescript-backtest-and-repaint-pitfalls.md)

@@ -10,7 +10,7 @@ sources:
   - "Tsay, R. S. (2010). Analysis of Financial Time Series (3rd ed.). Wiley."
   - "Cont, R. (2001). Empirical properties of asset returns: stylized facts and statistical issues. Quantitative Finance."
   - "López de Prado, M. (2018). Advances in Financial Machine Learning. Wiley."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "金融时间序列的核心事实是价格非平稳、一阶收益近随机游走而二阶波动高度聚集；建模必须在平稳性与记忆保留间权衡，并对自相关尺度、半衰期与体制漂移做显式检验。"
 ---
 
@@ -66,6 +66,7 @@ $$\text{GARCH(1,1):}\quad \sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_
 | **Ljung-Box $Q(m)$** | 前 $m$ 阶自相关全为 0 | 检验残差白噪声或 ARCH 效应（作用于 $r_t^2$） | 在厚尾序列上直接套用高斯渐近临界值 |
 | **方差比 / Hurst $H$** | 纯随机游走 ($H=0.5$) | 区分趋势 ($H>0.55$) 与回归 ($H<0.45$) | 在短窗口 ($n<200$) 估计 $H$ 误差极大 |
 | **Engle-Granger / Johansen** | 无协整关系 | 构造多资产平稳价差用于统计套利 | 全样本估 $\beta$ 引入前视偏差 |
+| **VAR / Granger / Toda–Yamamoto** | 滞后交叉系数全为 0 | 检验多变量预测先后、脉冲响应与跨所价格发现 | $k^2 p$ 维数爆炸不加 BVAR 收缩；把预测先后当结构因果 |
 
 ## 失效方式与反面证据
 
@@ -81,4 +82,6 @@ $$\text{GARCH(1,1):}\quad \sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_
 - [分数阶差分](fractional-differentiation.md)
 - [协整检验：Engle-Granger 与 Johansen](cointegration-engle-granger-johansen.md)
 - [赫斯特指数与方差比检验](hurst-exponent-and-variance-ratio.md)
+- [VAR / BVAR 与 Granger 因果：伴随矩阵、Minnesota 先验与价格发现](vector-autoregression-granger-and-bvar.md)
+- [分位数回归与 CAViaR：Pinball 损失、动态 VaR 与 (VaR, ES) 联合评分](quantile-regression-caviar-and-tail-modeling.md)
 - [体制识别与结构性断点](../03-backtesting-validation/regime-detection-and-structural-breaks.md)
