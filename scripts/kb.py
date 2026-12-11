@@ -715,7 +715,9 @@ def _check_changed_card_strict(rel: str, meta: dict[str, Any], body: str, errors
 
     h2_sections = _extract_h2_sections(body)
     h2_titles = [t for t, _ in h2_sections]
-    if not any(any(kw in t for kw in FAILURE_H2_KEYWORDS) for t in h2_titles):
+    if meta.get("kind") != "case-study" and not any(
+        any(kw in t for kw in FAILURE_H2_KEYWORDS) for t in h2_titles
+    ):
         errors.append(f"{rel}: missing failure-mode/boundary H2 section (e.g. '失效方式与反面证据')")
 
     rel_sec = [lines for t, lines in h2_sections if "关联卡片" in t]
@@ -1002,13 +1004,33 @@ def cmd_gate(*, no_build: bool = False, changed: bool = False, root: Path = REPO
 
 
 _CITATION_RE = re.compile(
-    r"\b(?:[A-Z][A-Za-z'\-]+(?:\s+et\s+al\.|\s*(?:&|and)\s*[A-Z][A-Za-z'\-]+)?\s*(?:\((?:18|19|20)\d{2}\)|(?:18|19|20)\d{2}\b)|"
-    r"(?:QJE|JFE|RFS|JFQA|JFM|JBF|JPM|FAJ|JOIM|Econometrica|AER|NBER|SSRN\s*\d+|arXiv:\d+\.\d+|Form\s+S-1|Rule\s+\d+[a-z0-9\-]*))"
+    r"(?:[A-Z][A-Za-zÀ-ÿ'\-]+(?:\s+et\s+al\.|\s*(?:&|and|与)\s*[A-Z][A-Za-zÀ-ÿ'\-]+)?\s*(?:[\(（](?:18|19|20)\d{2}(?:[，,\s;；][^\)）]{0,24})?[\)）]?|(?:18|19|20)\d{2}\b)|"
+    r"\b(?:QJE|JFE|RFS|JFQA|JFM|JBF|JPM|FAJ|JOIM|Econometrica|AER|NBER|SSRN\s*\d+|arXiv:\d+\.\d+|Form\s+S-1|Rule\s+\d+[a-z0-9\-]*|"
+    r"Journal of Finance|Review of Financial Studies|Journal of Financial Economics|Journal of Financial Markets|Foundations and Trends in Optimization)\b)"
 )
 _FORMULA_RE = re.compile(r"(\\pm|\\mp|\\le|\\ge|\\approx|\$\$|\b(?:Sharpe|CAGR|ROC|IR|ICIR)\b)")
 _NUMERIC_UNIT_RE = re.compile(
     r"(?:(?:\\\$|\$)\d[\d,\.]*(?:[MBK]\b)?|\b\d[\d,\.]*\s*(?:%|bps|µs|us|ms|ns|亿|万|×)|\b\d[\d,\.]*[MB]\b)"
 )
+
+
+def _fold_ascii(text: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+
+
+def _citation_in_anchors(cite: str, anchor_lines: list[str]) -> bool:
+    if not anchor_lines:
+        return True
+    cfold = _fold_ascii(cite)
+    if any(cfold in line for line in anchor_lines):
+        return True
+    year_m = re.search(r"\b((?:18|19|20)\d{2})\b", cfold)
+    names = [w for w in re.findall(r"[a-z]{3,}", cfold) if w not in {"and", "the", "for", "with", "from", "journal", "review", "financial", "studies", "finance", "economics", "markets", "foundations", "trends", "optimization"}]
+    if year_m and names:
+        yr = year_m.group(1)
+        return any(yr in line and all(n in line for n in names[:2]) for line in anchor_lines)
+    return False
 
 
 def _frontmatter_end_line(text: str) -> int:
@@ -1075,7 +1097,7 @@ def cmd_claims(
         print("No target kb/**/*.md files found.")
         return 0
 
-    anchor_text = ""
+    anchor_lines: list[str] = []
     if anchors_path:
         ap = Path(anchors_path)
         if not ap.is_absolute():
@@ -1083,7 +1105,7 @@ def cmd_claims(
         if not ap.exists():
             print(f"ERROR: anchors file not found: {ap}", file=sys.stderr)
             return 1
-        anchor_text = ap.read_text(encoding="utf-8").lower()
+        anchor_lines = [_fold_ascii(ln) for ln in ap.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
     print(f"# Stage 3 Claims & Math Audit Worksheet ({len(targets)} file(s))\n")
     for rel in targets:
@@ -1115,8 +1137,7 @@ def cmd_claims(
             if cites:
                 flags = []
                 for c in dict.fromkeys(cites):
-                    clow = c.lower()
-                    in_anchor = (not anchor_text) or (clow in anchor_text)
+                    in_anchor = _citation_in_anchors(c, anchor_lines)
                     flags.append(c if in_anchor else f"{c} [CHECK-ANCHOR]")
                 cite_hits.append(f"  - L{lno}: {', '.join(flags)}")
             nums = _NUMERIC_UNIT_RE.findall(s)

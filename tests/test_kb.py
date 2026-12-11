@@ -170,11 +170,15 @@ class TestKnowledgeBase(unittest.TestCase):
                 "updated: 2026-12-11\n"
                 'summary: "Demo card for claims anchor check."\n'
                 "---\n\n"
-                "Verified Menkveld (2013) and freelanced Freelanced (2018) with $\\delta \\pm q$.\n",
+                "Verified Menkveld (2013), Gârleanu 与 Pedersen（2013，*Journal of Finance*）, and freelanced Freelanced (2018) with $\\delta \\pm q$.\n",
                 encoding="utf-8",
             )
             anchors = tmp / "anchors.md"
-            anchors.write_text("Verified anchor: Menkveld (2013)\n", encoding="utf-8")
+            anchors.write_text(
+                "Verified anchor: Menkveld (2013)\n"
+                "Garleanu, N. & Pedersen, L. H. (2013), Journal of Finance 68(6)\n",
+                encoding="utf-8",
+            )
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 rc = kb.cmd_claims(
@@ -186,6 +190,8 @@ class TestKnowledgeBase(unittest.TestCase):
             out = buf.getvalue()
             self.assertIn("Menkveld (2013)", out)
             self.assertNotIn("Menkveld (2013) [CHECK-ANCHOR]", out)
+            self.assertIn("Journal of Finance", out)
+            self.assertNotIn("Journal of Finance [CHECK-ANCHOR]", out)
             self.assertIn("Freelanced (2018) [CHECK-ANCHOR]", out)
             # Missing anchor file must fail non-zero
             err_buf = io.StringIO()
