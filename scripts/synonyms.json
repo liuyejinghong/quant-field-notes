@@ -1347,5 +1347,36 @@
     "做市商经济学",
     "价差捕获",
     "延迟排名"
+  ],
+  [
+    "multi-period-optimization",
+    "mpo",
+    "spo",
+    "mpc",
+    "aim-portfolio",
+    "cvxportfolio",
+    "多期优化",
+    "多期组合优化",
+    "目标组合",
+    "部分调仓"
+  ],
+  [
+    "trade-netting",
+    "netting",
+    "交易净额化",
+    "净额化",
+    "交易抵消"
+  ],
+  [
+    "equity-market-neutral",
+    "emn",
+    "idiosyncratic-volatility",
+    "factor-neutralization",
+    "paleologo",
+    "股票市场中性",
+    "特质波动率",
+    "特质风险",
+    "逆方差定仓",
+    "逆波动率定仓"
   ]
 ]

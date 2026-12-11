@@ -5,11 +5,12 @@ domain: 06-research-systems
 subdomain: ecosystem
 kind: architecture
 markets: [equities, crypto-spot, crypto-perp, futures, options, multi-asset]
-tags: [open-source, github, ecosystem, qlib, lean, nautilus, hftbacktest, vectorbt, riskfolio, ccxt, vnpy, vnpy_xt]
+tags: [open-source, github, ecosystem, qlib, lean, nautilus, hftbacktest, vectorbt, riskfolio, ccxt, vnpy, vnpy-xt]
 evidence: practitioner
 sources:
   - "GitHub open-source quantitative finance & HFT repository audits (microsoft/qlib, QuantConnect/Lean, nautechsystems/nautilus_trader, nkaz001/hftbacktest, ccxt/ccxt, freqtrade/freqtrade, hummingbot/hummingbot, vnpy/vnpy)"
   - "Portfolio, econometrics, event-driven & derivatives standards (lballabio/QuantLib, dcajasn/Riskfolio-Lib, skfolio/skfolio, bashtage/arch, ranaroussi/quantstats, dgunning/edgartools, ProsusAI/finbert)"
+  - "cvxgrp/cvxportfolio (GPL-3.0) 源码审计：cvxportfolio/{costs,policies,risks,simulator}.py（斯坦福凸优化 SPO/MPO-MPC 组合库）"
   - "Microstructure, agent MCP & LOB research repos (DaruFinance/crypto-adverse-selection, zadescoxp/order-flow-mcp, jpmorganchase/abides-jpmc-public, JJJerome/mbt_gym, zcakhaa/DeepLOB, LeonardoBerti00/TLOB)"
   - "Prediction-market & CTA component repos (Polymarket/py-clob-client, Polymarket/poly-market-maker, ImMike/polymarket-arbitrage, vnpy/vnpy_ctastrategy, tschm/TinyCTA)"
   - "QuantConnect/Lean, polakowo/vectorbt, hello245m/free-stockdb, FinRL-Trading source audits (see sources/README.md)"
@@ -78,6 +79,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`dcajasn/Riskfolio-Lib`** | Python | 覆盖面最广的现代组合优化库（MVO、CVaR、HRP、HERC、NCO、Black-Litterman 与因子风险预算）。 | 底层依赖 `cvxpy`，适合多策略/多资产配置与风险平价研究。 |
 | **`skfolio/skfolio`** | Python | `scikit-learn` 风格组合优化库，原生支持与交叉验证、Walk-Forward 管线无缝拼接。 | 极适合防泄露的滚动组合权重回测与超参评估。 |
 | **`robertmartin8/PyPortfolioOpt`** | Python | 轻量易用的经典组合优化与协方差收缩（Ledoit-Wolf）库。 | 教学与快速原型顺手，高级约束与尾部风险优化弱于 `Riskfolio-Lib`。 |
+| **`cvxgrp/cvxportfolio`** | Python | 斯坦福凸优化组合库（GPL-3.0），把单期 SPO 与多期 MPC 统一成同一个凸问题：alpha 减因子/协方差风险、减交易成本（半价差 + 3/2 次幂冲击 + 按股佣金）、再减融券持有成本，并支持 `terminal_constraint`。 | 少见且完整开源的多期成本模型实现，但默认参数偏乐观：`a=0`（无半价差）、`short_fees=5`（年化 5%，自陈偏乐观）、`FactorNeutral` 作用于总权重而非主动权重、`optimize_hyperparameters(objective='sharpe_ratio')` 是样本内搜索。详见[多期组合优化卡](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)。 |
 | **`ranaroussi/quantstats`** | Python | 一行生成机构级收益/回撤/波动/滚动夏普 HTML 诊断报表（Tearsheet）。 | 快速复盘神器；注意部分年化口径须与加密 365 天日历核对一致。 |
 | **`tschm/TinyCTA`** | Python（Polars） | ~620 行的"只输出仓位"助手：Polars EWMA 波动率调整收益并 `clip` 截断、EWMA 相关矩阵按 `shrink` 向单位阵收缩、单位范数风险仓位再除以 EWMA 波动率得现金仓位。 | 无 P&L、执行、展期与成本模型，18★；价值在于把"相关性收缩替代手调 IDM 表"写成最小可读实现，见 [Carver FDM/IDM 卡](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)。 |
 
@@ -111,7 +113,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 
 ---
 
-## 7. 高星避坑区与“最小可用组合栈”推荐
+## 7. 高星避坑区（典型陷阱）与“最小可用组合栈”推荐
 
 ### 谨慎对待的高星类型（研究可看，切勿直接上实盘）
 - **券商终端文档的镜像仓库与无许可证的复现库**：`chengjon/miniqmt`（许可证栏为空）是把迅投 `xtdata` / `xttrader` 厂商文档整包拷贝再加兼容性规格表的镜像，没有独立实现；`fanyufan/xtquant` 的 LICENSE 写 MIT，README 却声明版权归迅投，许可自相矛盾，不是官方仓库。两者只能当作查阅接口签名的线索，不能作为引用或再分发的来源；接口语义以官方文档和 `vnpy/vnpy_xt` 这类许可证明确的实现为准，见[QMT / miniQMT 券商终端卡](qmt-xtquant-broker-terminal-quant-platform.md)。
@@ -136,6 +138,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 
 ## 关联卡片
 
+- [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)
 - [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [Passivbot 架构审计：Rust 核心 DCA 机器人与回测真实度边界](passivbot-architecture.md)

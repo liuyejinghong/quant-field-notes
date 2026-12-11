@@ -37,7 +37,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [84]
+### 02-strategies — 策略家族百科 (Strategy Library) [85]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
@@ -78,6 +78,7 @@
 - [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md): 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。
 - [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md): 即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。
 - [低波动异象](kb/02-strategies/equities/low-volatility.md): 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。
+- [股票市场中性（EMN）：因子中性化与特质波动率定仓](kb/02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md): EMN 只承担特质风险：用协方差因子分解 V = XFX' + D 剥离因子暴露，把 alpha 按 IC 与特质波动率标定，再按逆特质波动率定仓；组合端因子约束与信号端残差化不等价，空头券源与借券费决定真实容量。
 - [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](kb/02-strategies/equities/opening-range-breakout.md): 以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。
 - [隔夜收益、隔夜漂移消失实证与日内突破时段互补](kb/02-strategies/equities/overnight-vs-intraday.md): 将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。
 - [配对交易](kb/02-strategies/equities/pairs-trading.md): 捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。
@@ -176,7 +177,7 @@
 - [Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险](kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md): Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [16]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [17]
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md): 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md): 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md): 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。
@@ -187,6 +188,7 @@
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md): HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md): MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。
 - [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md): 信息比率由预测精度（IC）、约束传递系数（TC）与独立下注宽度（√BR）共同决定；但现实中标的横截面相关性、信号自相关、IC 时变策略风险与交易成本会迅速击穿理论上的 √N 放大幻觉。
+- [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md): 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md): 净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md): Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md): 杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。

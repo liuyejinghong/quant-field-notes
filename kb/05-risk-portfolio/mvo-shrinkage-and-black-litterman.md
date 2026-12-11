@@ -11,7 +11,9 @@ sources:
   - "Olivier Ledoit & Michael Wolf (2004), A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices"
   - "Fischer Black & Robert Litterman (1992), Global Portfolio Optimization"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
-updated: 2026-12-10
+  - "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization"
+  - "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/risks.py 源码审计（FactorModelCovariance：低秩因子 + 对角残差）"
+updated: 2026-12-11
 summary: "MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。"
 ---
 
@@ -68,14 +70,17 @@ BL 模型不直接预测绝对收益 $\mu$，而是从**市场均衡先验**出�
 
 ## 5. 失效方式与局限边界
 
-1. **静态单期假设**：MVO 与 BL 均未显式建模多期调仓成本、冲击成本与路径约束，直接按每期最优权重调仓仍会产生过高换手。
-2. **观点与先验冲突时的隐含杠杆**：若模型给出的 $Q$ 偏离 $\Pi$ 过大且 $\Omega$ 设置过小（过度自信），BL 仍会输出极端的偏离权重，必须在优化器中加入权重上下限（Box Constraints）与换手率约束。
-3. **结构性机制切换**：Ledoit-Wolf 基于历史样本窗口的统计收缩无法预判突发危机（如相关性从 0.2 跃升至 0.9），极端尾部仍需与压力测试和回撤熔断配合。
+1. **静态单期假设**：MVO 与 BL 均未显式建模多期调仓成本、冲击成本与路径约束，直接按每期最优权重调仓仍会产生过高换手。补救方式不是事后给权重加惩罚，而是把成本作为凸项写进目标、并用有限视野 MPC 只执行第一步，见[多期组合优化与交易成本](multi-period-portfolio-optimization-and-transaction-costs.md)。
+2. **协方差还能再降维**：把 $\hat\Sigma$ 换成低秩加对角的因子结构 $\hat\Sigma=B\Sigma_f B^{\top}+\operatorname{diag}(d)$（此处 $B$ 为因子载荷矩阵，区别于 §2 的收缩目标阵 $F$），只要 $\Sigma_f$ 与 $d$ 非负即自动半正定，参数量从 $N(N+1)/2$ 降到 $O(NK)$；开源实现的 `FactorModelCovariance` 正是这一形式：自动拟合先对历史协方差做特征分解并按 $\sqrt{\lambda_k}$ 缩放特征向量，取前 `num_factors` 个缩放主成分构成因子载荷（故内部 $\Sigma_f$ 取单位阵即可精确还原前 $K$ 阶主成分方差）、残差主成分各行平方和装进对角 $d$。代价是因子数本身成了超参，且残差正交性只在拟合窗口内成立。因子结构下的组合构建与中性化配套见[EMN 因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)。
+3. **观点与先验冲突时的隐含杠杆**：若模型给出的 $Q$ 偏离 $\Pi$ 过大且 $\Omega$ 设置过小（过度自信），BL 仍会输出极端的偏离权重，必须在优化器中加入权重上下限（Box Constraints）与换手率约束。
+4. **结构性机制切换**：Ledoit-Wolf 基于历史样本窗口的统计收缩无法预判突发危机（如相关性从 0.2 跃升至 0.9），极端尾部仍需与压力测试和回撤熔断配合。
 
 ---
 
 ## 关联卡片
 
+- [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](multi-period-portfolio-optimization-and-transaction-costs.md)
+- [EMN 因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](hierarchical-risk-parity-hrp.md)
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)

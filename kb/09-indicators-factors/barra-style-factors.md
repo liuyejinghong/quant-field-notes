@@ -71,6 +71,7 @@ $$\sum_{k=1}^{K} w_k^{\text{cap}} f_{k,t}^{\text{ind}} = 0$$
 
 ## 关联卡片
 
+- [股票市场中性（EMN）：因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)
 - [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
 - [残差动量](../02-strategies/equities/residual-momentum.md)

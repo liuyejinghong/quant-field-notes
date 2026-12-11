@@ -107,6 +107,8 @@ $$\text{IR}_{\text{period}} \approx \frac{\overline{\text{IC}}}{\text{std}(\text
 
 ## 关联卡片
 
+- [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](multi-period-portfolio-optimization-and-transaction-costs.md)
+- [股票市场中性（EMN）：因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)
 - [Carver 预测缩放与分散化乘数（IDM）](carver-forecast-scaling-and-idm.md)
 - [相关性崩溃与分散化在危机中的失灵](correlation-breakdown-and-diversification.md)
 - [缓冲区（Buffering）与换手率限速控制](buffering-and-turnover-speed-limit.md)

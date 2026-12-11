@@ -13,6 +13,8 @@ sources:
   - "Yakov Amihud (2002), Illiquidity and Stock Returns, Journal of Financial Markets"
   - "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices"
   - "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498"
+  - "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization"
+  - "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）"
 updated: 2026-12-11
 summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前精确测算策略的真实资金容量天花板。"
 ---
@@ -37,7 +39,7 @@ summary: "市场冲击非线性增长且存在跨市场普适的平方根定律�
 
 ## 2. 跨市场普适的平方根冲击定律（Square-Root Law）
 
-在股票、期货、外汇与加密货币等几乎所有电子订单簿市场中，一个母单（Meta-Order）总成交额为 $Q$、日均成交量为 $V$、日波动率为 $\sigma$ 时，其平均价格冲击 $\Delta P / P$ 惊人地遵循凹函数平方根律：
+在股票、期货、外汇与加密货币等几乎所有电子订单簿市场中，一个母单（Meta-Order）总成交额为 $Q$、日均成交额为 $V$（与 $Q$ 同口径，或同为股数/手数）、日波动率为 $\sigma$ 时，其平均价格冲击 $\Delta P / P$ 惊人地遵循凹函数平方根律：
 
 $$\text{Impact}(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
 
@@ -55,7 +57,26 @@ Frazzini, Israel & Moskowitz (2018, AQR, *Trading Costs*) 基于横跨 19 年、
 
 ---
 
-## 3. 策略资金容量（Capacity）测算落地法
+## 3. 从参与率冲击到优化器里的 3/2 次幂成本
+
+执行侧惯用参与率口径：母单美元金额为 $x$、区间市场成交额为 $V$，则
+
+$$\frac{\Delta P}{P}\approx Y\,\sigma\sqrt{\frac{\lvert x\rvert}{V}}$$
+
+把相对冲击乘回交易金额，得到**总成本**的美元形式（也就是冲击让你多付的真金白银）：
+
+$$\text{Cost}_{\text{impact}}(x)=\lvert x\rvert\cdot\frac{\Delta P}{P}=Y\,\sigma\,\frac{\lvert x\rvert^{3/2}}{\sqrt{V}}$$
+
+一次乘法就把“价格冲击（凹，$\sqrt{\cdot}$）”变成“成本（凸，$3/2$ 次幂）”——这正是它能直接进凸优化目标的原因：$\lvert x\rvert^{3/2}$ 是凸函数，而 $\sqrt{\lvert x\rvert}$ 是凹函数，把凹函数放进最小化目标会直接破坏凸性。
+
+- **量纲自检**：$\lvert x\rvert^{3/2}$ 除以 $V^{1/2}$ 的单位是 $\text{美元}^{3/2}/\text{美元}^{1/2}=\text{美元}$，乘无量纲的 $Y\sigma$ 仍是美元。
+- **数值自检**（取 $Y=1$、$\sigma=2\%$）：$x/V=1\%$ 时 $\Delta P/P=0.02\times 0.1=20$ bp；把 $x/V$ 放大 4 倍到 $4\%$，冲击只翻倍到 40 bp，但总成本变成 8 倍——这就是“冲击凹、成本凸”的同一句话。
+
+开源实现 `cvxgrp/cvxportfolio` 的 `TransactionCost` 用的就是这一项（默认 `exponent=1.5`，$b$ 对应上式里的 $Y$），并按 $b\sigma\left(PV/\hat V\right)^{1/2}\lvert z\rvert^{3/2}$ 换算到权重空间。放进目标函数后，冲击成本与 alpha 就在同一个问题里权衡，见[多期组合优化与交易成本](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)。
+
+---
+
+## 4. 策略资金容量（Capacity）测算落地法
 
 1. **回测引擎注入冲击函数**：对每笔交易按 $\text{Cost}_{\text{impact}} = \eta \cdot \sigma_{\text{daily}} \cdot \sqrt{\frac{Q_{\text{trade}}}{\text{ADV}}}$ 扣减收益（或叠加盘口深度吃单模拟）。
 2. **绘制 AUM–Sharpe 衰减曲线**：将起始资金从 $1\times \to 5\times \to 20\times \to 100\times$ 阶梯放大重跑回测，找到税费+冲击后夏普跌破及格线（如 `SR < 1.0`）的临界 AUM，**取其 30%–50% 作为实盘安全部署上限**。
@@ -75,6 +96,7 @@ Frazzini, Israel & Moskowitz (2018, AQR, *Trading Costs*) 基于横跨 19 年、
 
 ## 关联卡片
 
+- [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)
 - [母单冲击动力学：传播子模型、潜在订单簿（LLOB）与大样本慢衰减实证](metaorder-propagator-latent-liquidity-impact-decay.md)
 - [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)

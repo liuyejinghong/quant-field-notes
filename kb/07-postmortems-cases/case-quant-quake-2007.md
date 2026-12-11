@@ -65,6 +65,7 @@ Khandani & Lo (2007) 的实证复盘显示，行业内大量统计套利与多�
 
 ## 关联卡片
 
+- [股票市场中性（EMN）：因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [案例尸检：2009 动量崩盘与动态波动率缩放补救](case-momentum-crash-2009.md)
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线（美国参议院 PSI 调查报告）](case-basket-options-tax-leverage-2014.md)

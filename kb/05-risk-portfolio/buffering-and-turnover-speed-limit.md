@@ -11,6 +11,7 @@ sources:
   - "Robert Carver (2015), Systematic Trading (Buffering & Speed Limit)"
   - "pst-group/pysystemtrade (GPL-3.0)"
   - "Markowitz & van Dijk (2003), Single-Period Mean-Variance Analysis in a Changing World"
+  - "Gârleanu, N. & Pedersen, L. H. (2013), Dynamic Trading with Predictable Returns and Transaction Costs, Journal of Finance 68(6), 2309–2340"
   - "A 股法定费率口径（印花税 2023-08-28 起减半至 0.05% 卖出单边、过户费 0.001% 双边），见 bt-ashare-backtest-fill-realism-and-frictions"
 updated: 2026-12-11
 summary: "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。"
@@ -36,7 +37,17 @@ $$
 
 ### 关键细节：拉回边界，而非拉回中心
 - **错误做法**：超出缓冲区后直接交易到 $P_t^*$。这会在下一次微小反向波动时再次触发换手。
-- **正确做法（Carver / Garleanu-Pedersen 最优控制）**：只交易到**最近的缓冲区边界**（$P_t^* \pm B_t$），最大化降低交易次数与成交量。
+- **正确做法（Carver 经验规则 / 比例成本 $L_1$ 最优控制）**：只交易到**最近的缓冲区边界**（$P_t^* \pm B_t$），最大化降低交易次数与成交量。
+
+### 形式化对照：比例成本（不动区间）vs Gârleanu–Pedersen（平滑部分调仓）
+
+“该不动就不动”与“每期只补一部分缺口”对应**两种不同的成本几何**，工程上常被混为一谈，其实边界非常清楚：
+
+1. **比例线性成本（$p=1$，$a\lvert x\rvert$，如半价差与双边比例佣金）**：函数虽凸但在原点存在不可微折点，最优策略**内生存在不动区间（no-trade band）**，且仓位越界后只需拉回最近边界——这才是缓冲区规则的严格数学基础；
+2. **二次/严格凸成本（$p>1$ 且 $a=0$，如 Gârleanu & Pedersen 2013，*Journal of Finance* 68(6), 2309–2340 的二次交易成本对应线性市场冲击，或 $3/2$ 次幂冲击成本）**：原点边际成本为零，最优策略**没有不动区间**，而是每期按恒定比例平滑向 **aim portfolio 部分调仓**（aim 是当期与未来各期期望 Markowitz 组合的加权平均，衰减慢的 alpha 权重更高）。在此类成本下叠加固定阈值缓冲区属于用少量追踪误差换取更少下单次数的工程折中；
+3. **非凸摩擦（固定最低佣金、按笔收费、整手约束）**：直接破坏凸性（$p=0$ 示性函数或整数约束，并非 $p=1$），解析凸控制失效，工程上通常退回缓冲区/限速规则或混合整数规划。
+
+推导、量纲与源码实现见[多期组合优化与交易成本](multi-period-portfolio-optimization-and-transaction-costs.md)。
 
 ### 缓冲区宽度的设定方式
 1. **按组合标准仓位比例**（PySystemTrade 常用）：取平均绝对仓位（Position at Forecast=10）的 **10%** 作为半宽 $B_t = 0.10 \times |P_{\text{avg}}|$。
@@ -84,6 +95,7 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 
 ## 关联卡片
 
+- [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](multi-period-portfolio-optimization-and-transaction-costs.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](mvo-shrinkage-and-black-litterman.md)
