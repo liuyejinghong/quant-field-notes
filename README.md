@@ -7,7 +7,7 @@
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
 > - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
-[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [查库 Skill](skill/SKILL.md) · [扫库 Skill](skills/kb-scan/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
+[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [Ask Ethan 入口](skills/ask-ethan/SKILL.md) · [扫库 Skill](skills/kb-scan/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 
@@ -22,13 +22,13 @@
 ## 30 秒接入你的 AI Agent
 
 > **最省事方式（让 Agent 自己装）**：如果你不想手敲命令，直接把下面这句话发给你的 Claude Code / Cursor / Antigravity / Codex：
-> *“请帮我把 `https://github.com/liuyejinghong/quant-field-notes.git` 克隆到本地，按它的 README 为当前 AI 工具创建目录并软链 `quant-field-notes`（以及可选的 `kb-scan`）Skill，然后跑一次 `python3 scripts/kb.py map` 验证安装成功。”*
+> *“请帮我把 `https://github.com/liuyejinghong/quant-field-notes.git` 克隆到本地，按它的 README 为当前 AI 工具创建目录并软链 `ask-ethan`（以及可选的 `kb-scan`）Skill，然后跑一次 `python3 scripts/kb.py map` 验证安装成功。”*
 
-仓库提供两个可独立挂接的 Skill：
+仓库提供两个可独立挂接的 Skill（统一位于 `skills/`）：
 
 | Skill | 路径 | 定位 |
 | :--- | :--- | :--- |
-| **`quant-field-notes`**（必装） | `skill/` | 日常按需查经验（1 次检索 + 只读 1–3 张卡）与单篇资料编译入库 |
+| **`ask-ethan`**（必装） | `skills/ask-ethan/` | 统一品牌入口：说 `ask Ethan` / `查经验库` 或敲 `/ask-ethan` 即可按需查卡、单篇入库，并按场景路由至 `kb-scan` / `overfit-guard` / `trade-autopsy` |
 | **`kb-scan`**（可选） | `skills/kb-scan/` | 领域全景扫描、GitHub 开源源码实读审计、三分流提案与批量入库 |
 
 ### 1. 克隆仓库并挂接为 Agent Skill（macOS / Linux）
@@ -41,17 +41,17 @@ cd quant-field-notes
 mkdir -p ~/.local/bin
 ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
 
-# ② 按你使用的 AI 工具挂接查库 Skill（任选其一或多个，先建目录防报错）
+# ② 按你使用的 AI 工具挂接主入口 Skill：ask-ethan（任选其一或多个，先建目录防报错）
 # Antigravity / Gemini
-mkdir -p ~/.gemini/config/skills && ln -sfn "$(pwd)/skill" ~/.gemini/config/skills/quant-field-notes
+mkdir -p ~/.gemini/config/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.gemini/config/skills/ask-ethan
 # Claude Code
-mkdir -p ~/.claude/skills && ln -sfn "$(pwd)/skill" ~/.claude/skills/quant-field-notes
+mkdir -p ~/.claude/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.claude/skills/ask-ethan
 # Cursor
-mkdir -p ~/.cursor/skills && ln -sfn "$(pwd)/skill" ~/.cursor/skills/quant-field-notes
+mkdir -p ~/.cursor/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.cursor/skills/ask-ethan
 # Codex / 通用 .agents 生态
-mkdir -p ~/.agents/skills && ln -sfn "$(pwd)/skill" ~/.agents/skills/quant-field-notes
+mkdir -p ~/.agents/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.agents/skills/ask-ethan
 
-# ③（可选）挂接批量扫库与开源源码审计入库 Skill（kb-scan）
+# ③（可选）挂接批量扫库与开源源码审计入库 Skill：kb-scan
 ln -sfn "$(pwd)/skills/kb-scan" ~/.gemini/config/skills/kb-scan    # Antigravity / Gemini
 ln -sfn "$(pwd)/skills/kb-scan" ~/.claude/skills/kb-scan           # Claude Code
 ln -sfn "$(pwd)/skills/kb-scan" ~/.cursor/skills/kb-scan           # Cursor
@@ -63,21 +63,23 @@ ln -sfn "$(pwd)/skills/kb-scan" ~/.agents/skills/kb-scan           # Codex / 通
 <details>
 <summary>Windows（PowerShell）或不支持 Skill 的 AI 工具怎么接入？</summary>
 
-- **Windows（PowerShell）**：可直接将 `skill/` 复制到对应工具的全局 skills 目录（如 `%USERPROFILE%\.claude\skills\quant-field-notes`、`%USERPROFILE%\.cursor\skills\quant-field-notes`），或在管理员/开发者模式下使用 `New-Item -ItemType SymbolicLink -Path <目标路径> -Target <仓库内 skill 路径>` 建立软链；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
-- **不支持 Skill 的工具**：将仓库根目录的 [llms.txt](llms.txt) 或 [skill/SKILL.md](skill/SKILL.md) 加入你的项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
+- **Windows（PowerShell）**：可直接将 `skills/ask-ethan/`（以及可选的 `skills/kb-scan/`）复制到对应工具的全局 skills 目录（如 `%USERPROFILE%\.claude\skills\ask-ethan`、`%USERPROFILE%\.cursor\skills\ask-ethan`），或在管理员/开发者模式下使用 `New-Item -ItemType SymbolicLink -Path <目标路径> -Target <仓库内对应 skill 路径>` 建立软链；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
+- **不支持 Skill 的工具**：将仓库根目录的 [llms.txt](llms.txt) 或 [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md) 加入你的项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
 
 </details>
 
-**10 秒验证是否生效 & 日常更新**：
+**10 秒验证是否生效 & 日常用法**：
 1. 终端运行 `python3 scripts/kb.py map`，能看到 9 大领域与卡片统计即说明底座就绪；
-2. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接发一句测试：
-   - *“先查一下量化知识库，看看止损跳空和滑点回测有哪些坑”*
-   - *“对照知识库里的反过拟合清单，帮我审一遍这套策略代码”*
-   - *“检索知识库里关于零费率做市、挂单队列和逆向选择的实战经验”*
+2. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接敲 `/ask-ethan` 或用自然语言说：
+   - *“ask Ethan，止损跳空和滑点回测有哪些常见坑？”*
+   - *“问一下 Ethan，帮我对照反过拟合清单审一遍这套策略代码”*
+   - *“查一下经验库，看看零费率做市、挂单队列和逆向选择的实战边界”*
    - *“用 kb-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”*（挂接 `kb-scan` 后可用）
    - *“用 kb-scan 审计这个 GitHub 量化仓库的源码，把核心机制和失效边界沉淀进知识库”*（挂接 `kb-scan` 后可用）
    若看到 Agent 实际调用了 `quant-kb` / `kb.py`（或 `qmd`）并引用具体卡片标题与失效边界，就说明挂接成功。
-3. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片。
+3. **让量化项目默认自动触发（推荐）**：在你的量化项目 `AGENTS.md` 或 `CLAUDE.md` 中加一行规则，之后连 `ask Ethan` 都不用每次手动说：
+   > 涉及策略设计、指标排查、回测审计或实盘风控前，先调用 `ask-ethan` Skill 检索对应经验卡。
+4. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片。
 
 ### 2. 升级本地混合语义检索 + 中文 0.6B 嵌入模型（可选，推荐重度用户）
 
@@ -107,7 +109,7 @@ qmd query "做市时一直被大单扫穿怎么降低逆向选择" -c quant-fiel
 ```
 
 - **模型体积与速度预期**：首次执行 `qmd embed` / `qmd query` 会从 Hugging Face 自动缓存本地 GGUF 模型到 `~/.cache/qmd/models/`（`Qwen3-Embedding-0.6B-Q8_0` 约 610 MB、`qwen3-reranker-0.6b-q8_0` 约 640 MB、`qmd-query-expansion-1.7B-q4_k_m` 约 1.1 GB，合计约 2.4 GB，全程离线零 API 费）。纯 CPU / 低配机器可用 `qmd query --no-rerank` 跳过重排，或用 `qmd search` 走毫秒级纯 BM25。
-- **自动检测与 MCP**：`skill/SKILL.md` 已内置自动检测，本地装了 `qmd` 时优先走混合检索，未安装时无缝回退到 `quant-kb`；如需以 MCP 方式接入 IDE/Agent，直接配置启动命令 `qmd mcp`（stdio）即可。
+- **自动检测与 MCP**：`skills/ask-ethan/SKILL.md` 已内置自动检测，本地装了 `qmd` 时优先走混合检索，未安装时无缝回退到 `quant-kb`；如需以 MCP 方式接入 IDE/Agent，直接配置启动命令 `qmd mcp`（stdio）即可。
 - **换模型注意**：如先前已用默认 `embeddinggemma-300M` 建过索引，切换到 `Qwen3-Embedding-0.6B` 后**必须执行 `qmd embed -f`**（不同模型家族的向量不兼容）。
 
 ### 3. 命令行直接检索（零依赖）
@@ -164,5 +166,5 @@ python3 scripts/kb.py lint --strict
 ## 协议与致谢 / License & Attribution
 
 - **代码（`scripts/`、`tests/`、`.github/`）**：[MIT License](LICENSE)。
-- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skill/`、`skills/`）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skills/`）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - **上游致谢**：本库在严格遵守原始开源协议前提下，去壳改编并综合提炼自 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（CC BY 4.0）、[tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（MIT）、[stefan-jansen/machine-learning-for-trading](https://github.com/stefan-jansen/machine-learning-for-trading)（MIT）、[nkaz001/hftbacktest](https://github.com/nkaz001/hftbacktest)（MIT）、[je-suis-tm/quant-trading](https://github.com/je-suis-tm/quant-trading)（Apache-2.0）、[rolling-panda-san/notebooks](https://github.com/rolling-panda-san/notebooks)（MIT）、[pst-group/pysystemtrade](https://github.com/pst-group/pysystemtrade)（GPL-3.0）等开源社区资产；完整来源与协议清单见 [sources/README.md](sources/README.md)。
