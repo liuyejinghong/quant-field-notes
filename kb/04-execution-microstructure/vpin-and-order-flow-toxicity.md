@@ -67,3 +67,4 @@ summary: "当市场出现大量单边知情交易时，做市商与被动挂单�
 - [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
+- [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](../02-strategies/crypto/crypto-news-trading-latency-and-mm-defense.md)

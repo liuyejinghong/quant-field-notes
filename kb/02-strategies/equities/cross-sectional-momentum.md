@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [equities, cross, sectional, momentum, factor-investing, momentum-crash]
+tags: [equities, cross-sectional, momentum, factor-investing, momentum-crash]
 evidence: peer-reviewed
 sources:
   - "Jegadeesh, N. & Titman, S. (1993). *Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.* Journal of Finance, 48(1), 65–91."

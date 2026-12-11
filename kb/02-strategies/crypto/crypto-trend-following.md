@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: crypto
 kind: strategy
 markets: [crypto-spot, crypto-perp]
-tags: [crypto, trend, following, tsmom, volatility-targeting, perpetuals]
+tags: [crypto, trend-following, tsmom, volatility-targeting, perpetuals]
 evidence: peer-reviewed
 sources:
   - "Liu, Y. & Tsyvinski, A. (2021). *Risks and Returns of Cryptocurrency.* Review of Financial Studies, 34(6), 2689-2727."

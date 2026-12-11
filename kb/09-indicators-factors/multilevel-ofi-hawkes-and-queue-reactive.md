@@ -5,7 +5,7 @@ domain: 09-indicators-factors
 subdomain: microstructure
 kind: indicator
 markets: [equities, futures, crypto-perp, crypto-spot]
-tags: [mlofi, ofi, microprice, hawkes-process, queue-reactive, order-book, microstructure]
+tags: [mlofi, ofi, microprice, hawkes-process, queue-reactive, orderbook, microstructure]
 evidence: peer-reviewed
 sources:
   - "Xu, K., Gould, M. D., & Howison, S. D. (2019), Multi-Level Order-Flow Imbalance in a Limit Order Book, Market Microstructure and Liquidity"

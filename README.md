@@ -93,7 +93,7 @@ mkdir -p ~/.agents/skills && for s in ask-ethan ethan-scan ethan-audit ethan-dia
   }
   ```
   如把 Skill 复制到了其他位置，请同时设置环境变量 `$env:QUANT_KB_ROOT = "<你的 quant-field-notes 仓库绝对路径>"`；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
-- **不支持 Skill 的工具**：仅将 [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md)（或 [llms.txt](llms.txt) 顶部 Entry Points 前 16 行，**不要**整篇粘贴 270 行目录）加入项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
+- **不支持 Skill 的工具**：仅将 [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md)（或 [llms.txt](llms.txt) 顶部 Entry Points 前 16 行，**不要**整篇粘贴约 300 行目录）加入项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
 
 </details>
 

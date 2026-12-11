@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
 markets: [multi-asset]
-tags: [multi-asset, value, and, momentum, everywhere, cross-asset, factor-investing]
+tags: [multi-asset, value-and-momentum, cross-asset, factor-investing]
 evidence: peer-reviewed
 sources:
   - "Asness, C. S., Moskowitz, T. J. & Pedersen, L. H. (2013). *Value and Momentum Everywhere.* Journal of Finance, 68(3), 929–985."

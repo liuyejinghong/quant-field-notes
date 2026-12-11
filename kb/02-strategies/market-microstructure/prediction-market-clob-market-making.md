@@ -13,7 +13,7 @@ sources:
   - "warproxxx/poly-maker (MIT, 1549★), src/polymaker/strategy/{quoting.py, estimators.py} 源码审计"
   - "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/{fees,place-orders,market-making}, programs/{maker-rebates,liquidity-rewards}, market-data/{market-details,realtime-data}"
 updated: 2026-12-10
-summary: "预测市场做市是 Yes / No / USDC 三资产有界价格库存问题：官方规则含 p(1-p) 分类费率、双边奖励评分与动态 tick；硬套 A-S 在边界失效，源码审计揭示官方 poly-market-maker 重复报价、bs-p 填充项分母写错 k 且无跳跃项、poly-maker 奖励带夹紧价差压制毒性防守。"
+summary: "预测市场做市是 Yes/No/USDC 三资产有界区间库存问题：规则含 p(1-p) 分类费率与奖励评分；A-S 在边界失效，源码审计揭示 poly-market-maker 重复报价、bs-p 填充项分母错写 k、poly-maker 奖励带压制毒性防守。"
 ---
 
 # 预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计

@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: storage
 kind: architecture
 markets: [multi-asset, equities, futures, crypto-perp]
-tags: [parquet, duckdb, clickhouse, arcticdb, questdb, timeseries, storage]
+tags: [parquet, duckdb, clickhouse, arcticdb, questdb, time-series, storage]
 evidence: practitioner
 sources:
   - "man-group/ArcticDB (BSL 1.1 → Apache-2.0 after 2y, 2.9k★) source audit: LICENSE.txt, cpp/arcticdb/version/version_map.hpp, version/snapshot.hpp, column_store/block.hpp, python/arcticdb/options.py"

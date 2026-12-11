@@ -16,7 +16,7 @@ sources:
   - "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization"
   - "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）"
 updated: 2026-12-11
-summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前精确测算策略的真实资金容量天花板。"
+summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前定量估算策略的真实资金容量天花板。"
 ---
 
 # 市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律

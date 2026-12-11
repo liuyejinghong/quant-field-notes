@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: data
 kind: architecture
 markets: [equities, crypto-spot, crypto-perp, macro]
-tags: [alternative-data, nlp, sentiment, llm, on-chain, point-in-time, financial-text, mnpi, sec-enforcement]
+tags: [alternative-data, nlp, sentiment, llm, onchain, point-in-time, financial-text, mnpi, sec-enforcement]
 evidence: peer-reviewed
 sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"

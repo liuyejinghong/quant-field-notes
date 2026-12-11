@@ -5,13 +5,13 @@ domain: 06-research-systems
 subdomain: execution-frameworks
 kind: architecture
 markets: [futures]
-tags: [vnpy, vnpy_ctastrategy, cta, ctp, backtesting, china-futures, cta-template, execution-framework]
+tags: [vnpy, vnpy-ctastrategy, cta, ctp, backtesting, china-futures, cta-template, execution-framework]
 evidence: practitioner
 sources:
   - "vnpy/vnpy_ctastrategy (MIT), vnpy_ctastrategy/backtesting.py::{BacktestingEngine.__init__, calculate_statistics L410-453, L1250-1272}、vnpy_ctastrategy/strategies/atr_rsi_strategy.py::AtrRsiStrategy 源码审计（gh api, 2026-12-10）"
   - "Practitioner field notes on China futures production engineering（主力换月、夜盘、涨跌停、CTP 流控；本卡未核对交易所规则原文，按 practitioner 口径）"
 updated: 2026-12-11
-summary: "vnpy_ctastrategy 是国内期货 CTA 的事实标准开源引擎（CtaTemplate → BacktestingEngine → CtaEngine + CTP），但其回测统计把线性年化命名为 CAGR、用 240 天年化收益却用 252 天年化下行风险，模板固定手数与 ±5 价格偏移忽略波动率与 pricetick。"
+summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate→BacktestingEngine→CTP），但其回测将线性年化命名为 CAGR、240 天年化收益却用 252 天算下行风险，且模板手数与 ±5 偏移忽略波动率与 pricetick。"
 ---
 
 # 国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界

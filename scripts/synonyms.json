@@ -9,8 +9,7 @@
     "drawdown",
     "mdd",
     "回撤",
-    "最大回撤",
-    "崩盘"
+    "最大回撤"
   ],
   [
     "slippage",
@@ -19,8 +18,7 @@
     "滑点",
     "摩擦",
     "交易成本",
-    "手续费",
-    "费率"
+    "手续费"
   ],
   [
     "lookahead",
@@ -130,9 +128,7 @@
     "orderbook",
     "obi",
     "微结构",
-    "盘口",
-    "订单簿",
-    "逆向选择"
+    "盘口"
   ],
   [
     "amm",
@@ -162,8 +158,7 @@
     "optimistic-oracle",
     "预言机",
     "多结局",
-    "荷兰账本",
-    "跨平台套利"
+    "荷兰账本"
   ],
   [
     "managed-futures",
@@ -184,16 +179,13 @@
     "国内期货",
     "ctp",
     "夜盘",
-    "涨跌停",
     "流控"
   ],
   [
     "pairs",
-    "cointegration",
     "stat-arb",
     "配对",
     "配对交易",
-    "协整",
     "统计套利"
   ],
   [
@@ -217,7 +209,6 @@
     "qlib",
     "rd-agent",
     "rdagent",
-    "因子",
     "因子层"
   ],
   [
@@ -289,22 +280,20 @@
     "日内"
   ],
   [
-    "indicator",
-    "指标",
-    "技术指标",
-    "alpha158"
+    "alpha158",
+    "alpha360",
+    "expression-engine",
+    "表达式引擎"
   ],
   [
     "alpha101",
     "worldquant",
     "公式因子",
-    "公式化因子",
     "formulaic-alpha"
   ],
   [
     "vwap",
     "cvd",
-    "delta",
     "主动买卖",
     "量价"
   ],
@@ -322,9 +311,7 @@
   [
     "turtle",
     "海龟",
-    "dual-thrust",
-    "orb",
-    "开盘突破"
+    "dual-thrust"
   ],
   [
     "grid",
@@ -453,8 +440,7 @@
   [
     "barra",
     "toraniko",
-    "风格因子",
-    "中性化"
+    "风格因子"
   ],
   [
     "breadth",
@@ -534,34 +520,23 @@
     "github",
     "open-source",
     "开源",
-    "vectorbt",
-    "quantlib",
-    "riskfolio",
-    "skfolio",
-    "ccxt",
-    "lean",
-    "vnpy",
-    "openbb",
-    "akshare",
-    "abides",
-    "edgartools",
-    "order-flow-mcp"
+    "开源量化"
   ],
   [
-    "event-driven",
-    "事件驱动",
-    "merger",
-    "并购",
+    "merger-arbitrage",
     "spin-off",
-    "分拆",
     "index-rebalancing",
-    "指数调仓",
+    "并购套利",
+    "分拆",
+    "指数调仓"
+  ],
+  [
     "form-4",
-    "内部人",
     "buyback",
-    "回购",
     "13d",
-    "8-k"
+    "8-k",
+    "内部人交易",
+    "股票回购"
   ],
   [
     "fomc",
@@ -598,26 +573,18 @@
     "lean",
     "quantconnect",
     "qcalgorithm",
-    "insight",
     "algorithm-framework",
     "fill-model",
     "execution-model",
-    "portfolio-construction",
     "五阶段框架",
-    "执行模型",
     "撮合模型"
   ],
   [
     "vectorbt",
     "vectorbt-pro",
     "commons-clause",
-    "commons_clause",
     "cash-sharing",
-    "cash_sharing",
-    "call-seq",
-    "call_seq",
     "partial-fill",
-    "partialfill",
     "收盘撮合",
     "现金复用",
     "拒单码"
@@ -726,8 +693,7 @@
     "jsonl-regression",
     "失败案例库",
     "失败机制",
-    "杀伤测试",
-    "反向信号测试"
+    "杀伤测试"
   ],
   [
     "opensourceap",
@@ -824,11 +790,9 @@
   [
     "information-diffusion",
     "momentum-spillover",
-    "economic-links",
     "supply-chain",
     "customer-momentum",
     "shared-analyst",
-    "complicated-firms",
     "信息扩散",
     "动量溢出",
     "供应链动量",
@@ -871,7 +835,6 @@
   [
     "t-plus-1",
     "pdt",
-    "pattern-day-trader",
     "finra-4210",
     "gfv",
     "luld",
@@ -879,20 +842,17 @@
     "wash-sale",
     "美股结算",
     "洗售",
-    "美股熔断",
-    "组合保证金"
+    "美股熔断"
   ],
   [
     "occ",
     "exercise-by-exception",
     "pin-risk",
     "early-assignment",
-    "ex-dividend",
     "soq",
     "am-settlement",
     "box-spread",
     "期权行权",
-    "提前指派",
     "钉扎风险",
     "箱式价差"
   ],
@@ -903,7 +863,6 @@
     "collar",
     "pmcc",
     "0dte",
-    "bxm",
     "备兑看涨",
     "现金担保看跌",
     "车轮策略",
@@ -912,14 +871,12 @@
   [
     "eip-2612",
     "permit-phishing",
-    "erc20-approval",
     "stablecoin-depeg",
     "sequencer-downtime",
     "escape-hatch",
     "honeypot",
     "授权钓鱼",
     "稳定币脱锚",
-    "排序器停机",
     "跨链桥",
     "蜜罐代币"
   ],
@@ -943,11 +900,9 @@
     "rule-606",
     "rule-612",
     "sub-penny",
-    "bjzz",
     "订单流付费",
     "批发商",
-    "内部化",
-    "次美分"
+    "内部化"
   ],
   [
     "qmt",
@@ -966,20 +921,16 @@
     "程序化交易",
     "程序化交易报告",
     "高频认定",
-    "高频交易",
     "hft-threshold",
-    "报告制度",
     "异常交易行为",
     "瞬时撤单",
     "流量费",
-    "撤单费",
     "csrc",
     "证监会"
   ],
   [
     "bse",
     "北交所",
-    "北京证券交易所",
     "价格笼子",
     "price-cage",
     "涨跌停",
@@ -987,25 +938,26 @@
     "印花税",
     "stamp-duty",
     "过户费",
-    "集合竞价",
     "a-share-rules"
   ],
   [
     "dma",
     "多空收益互换",
-    "贴水",
-    "negative-basis",
-    "backwardation",
     "雪球",
     "snowball",
     "微盘",
-    "micro-cap",
+    "microcap",
     "指数增强",
     "index-enhancement",
-    "market-neutral",
-    "市场中性",
-    "中性产品",
     "china-quant"
+  ],
+  [
+    "backwardation",
+    "contango",
+    "term-structure",
+    "期限结构",
+    "升贴水",
+    "展期收益"
   ],
   [
     "factor-preprocessing",
@@ -1013,17 +965,11 @@
     "再标准化",
     "restandardization",
     "robust-zscore",
-    "robustzscorenorm",
     "去极值",
     "winsorize",
     "中性化",
     "icir",
-    "ic_ir",
-    "rank-ic",
-    "rankic",
-    "因子合成",
-    "factor-composite",
-    "fillna"
+    "因子合成"
   ],
   [
     "ch-3",
@@ -1031,14 +977,10 @@
     "ch-4",
     "ch4",
     "china-three-factor",
-    "china-four-factor",
     "q-factor",
-    "qfactor",
     "壳价值",
-    "异象复现",
     "anomaly-replication",
-    "china-anomalies",
-    "size-and-value-china"
+    "china-anomalies"
   ],
   [
     "news-trading",
@@ -1095,73 +1037,68 @@
     "vol-por",
     "oi-por",
     "clawback",
+    "刷量审计",
+    "储备证明"
+  ],
+  [
     "dat",
     "mnav",
     "btc-yield",
+    "币股"
+  ],
+  [
     "profit-withdrawal",
     "leverage-ladder",
     "copy-trading",
     "unimmr",
-    "币股",
     "盈利提现",
     "场外隔离",
     "浮盈滚仓",
-    "跟单逆向选择",
-    "刷量审计"
+    "跟单逆向选择"
   ],
   [
     "fosr",
-    "sofr",
     "fofr",
     "fda",
     "functional-data-analysis",
-    "functional-regression",
     "pffr",
-    "pfr",
     "refund",
     "scikit-fda",
-    "skfda",
-    "backtest-path",
     "函数型数据",
     "函数型回归",
-    "路径评估",
     "回测路径"
   ],
   [
     "quantile-regression",
     "caviar",
     "pinball-loss",
-    "check-loss",
     "conformal",
     "cqr",
     "elicitability",
     "fz0",
-    "vulnerable-growth",
-    "quantile-factor",
     "分位数回归",
-    "分位交叉",
-    "单调重排",
     "共形预测",
     "联合可引出"
   ],
   [
-    "var",
     "svar",
     "bvar",
     "favar",
     "granger",
     "toda-yamamoto",
     "minnesota-prior",
-    "irf",
-    "fevd",
-    "information-share",
-    "hasbrouck",
     "向量自回归",
     "格兰杰因果",
     "脉冲响应",
-    "方差分解",
-    "信息份额",
-    "明尼苏达先验"
+    "方差分解"
+  ],
+  [
+    "var-cvar",
+    "value-at-risk",
+    "cvar",
+    "expected-shortfall",
+    "在险价值",
+    "条件在险价值"
   ],
   [
     "tradingview",
@@ -1172,8 +1109,6 @@
     "pinets",
     "request.security",
     "lookahead_on",
-    "fill_orders_on_standard_ohlc",
-    "calc_on_order_fills",
     "重绘矩阵",
     "策略测试器"
   ],
@@ -1183,15 +1118,10 @@
     "creation-redemption",
     "iopv",
     "inav",
-    "custom-basket",
     "rule-6c-11",
-    "nav-discount",
-    "liquidity-mismatch",
     "etf套利",
     "申购赎回",
     "授权参与人",
-    "折溢价",
-    "现金替代",
     "qdii溢价"
   ],
   [
@@ -1204,7 +1134,6 @@
     "传递系数",
     "有效宽度",
     "下注宽度",
-    "大数定律",
     "亏损日概率"
   ],
   [
@@ -1235,13 +1164,11 @@
     "futile-trader",
     "profit-motivated",
     "zero-sum",
-    "counterparty-economics",
     "交易者三分法",
     "功利型交易者",
     "徒劳型交易者",
     "逐利型交易者",
-    "零和对手方",
-    "谁会亏钱"
+    "零和对手方"
   ],
   [
     "order-anticipator",
@@ -1294,10 +1221,8 @@
     "stale-quote",
     "colocation",
     "延迟套利",
-    "抢跑",
     "速度竞赛",
     "陈旧报价",
-    "托管机房",
     "延迟悬崖"
   ],
   [
@@ -1437,7 +1362,6 @@
     "global-macro",
     "all-weather",
     "stock-bond-correlation",
-    "inflation-regime",
     "宏观动量",
     "系统宏观",
     "全天候",
@@ -1454,9 +1378,7 @@
     "sticky-strike",
     "sticky-delta",
     "影子希腊字母",
-    "最小方差delta",
-    "二阶希腊字母",
-    "离散对冲误差"
+    "二阶希腊字母"
   ],
   [
     "forward-volatility",
@@ -1468,7 +1390,6 @@
     "远期波动率",
     "远期方差",
     "方差时间",
-    "事件波动率",
     "波动率之波动率"
   ],
   [
@@ -1476,7 +1397,6 @@
     "gamma-imbalance",
     "vega-flip",
     "autocallable",
-    "soq",
     "做市商gamma",
     "雪球敲入",
     "特别开盘报价",
@@ -1488,15 +1408,10 @@
     "cheapest-to-deliver",
     "ctd",
     "implied-repo",
-    "conversion-factor",
-    "delivery-option",
     "special-repo",
     "国债基差",
-    "现券期货基差",
     "最便宜可交割券",
     "隐含回购利率",
-    "转换因子",
-    "交付期权",
     "特券回购"
   ],
   [
@@ -1506,13 +1421,10 @@
     "conversion-premium",
     "tsiveriotis-fernandes",
     "slow-moving-capital",
-    "arbitrage-crash",
     "可转债套利",
-    "转债套利",
     "债底",
     "转股溢价",
-    "慢速资本",
-    "套利崩溃"
+    "慢速资本"
   ],
   [
     "cross-currency-basis",
@@ -1555,8 +1467,7 @@
     "因果推断",
     "因果因子投资",
     "混淆偏差",
-    "碰撞偏差",
-    "后门调整"
+    "碰撞偏差"
   ],
   [
     "dml",

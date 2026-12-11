@@ -5,7 +5,7 @@ domain: 05-risk-portfolio
 subdomain: portfolio-construction
 kind: concept
 markets: [equities, futures, multi-asset]
-tags: [multi-period-optimization, model-predictive-control, transaction-costs, aim-portfolio, trade-netting, turnover, cvxportfolio]
+tags: [multi-period-optimization, model-predictive-control, transaction-cost, aim-portfolio, trade-netting, turnover, cvxportfolio]
 evidence: peer-reviewed
 sources:
   - "Gârleanu, N. & Pedersen, L. H. (2013), Dynamic Trading with Predictable Returns and Transaction Costs, Journal of Finance 68(6), 2309–2340"

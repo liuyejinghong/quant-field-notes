@@ -6,7 +6,7 @@ subdomain: metrics
 kind: concept
 markets: [equities, futures, crypto-perp, multi-asset]
 tags: [sharpe, sortino, calmar, omega, ulcer-index, expectancy, tail-ratio, metrics]
-evidence: peer-reviewed
+evidence: empirical
 sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "Bailey & López de Prado (2012), The Sharpe Ratio Efficient Frontier"

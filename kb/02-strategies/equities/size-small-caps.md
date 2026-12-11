@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [equities, size, small, caps, smb, microcap, liquidity, quality-junk]
+tags: [equities, size, small-caps, smb, microcap, liquidity, quality-junk]
 evidence: peer-reviewed
 sources:
   - "Banz, R. W. (1981). *The Relationship Between Return and Market Value of Common Stocks.* Journal of Financial Economics, 9(1)."

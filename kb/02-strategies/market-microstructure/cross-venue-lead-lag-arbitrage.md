@@ -74,3 +74,4 @@ summary: "同一资产在不同交易所存在毫秒至秒级价格发现滞后�
 - [CEX 费率结构与选币筛选](../../04-execution-microstructure/cex-fees-and-symbol-selection.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](../../04-execution-microstructure/latency-arbitrage-races-and-market-design.md)
 - [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](../../04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)
+- [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](../crypto/crypto-news-trading-latency-and-mm-defense.md)

@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [machine-learning, cross-section, asset-pricing, ipca, sdf, gan, out-of-sample-r2, limits-to-arbitrage, microcaps]
+tags: [machine-learning, cross-section, asset-pricing, ipca, sdf, gan, out-of-sample-r2, limits-to-arbitrage, microcap]
 evidence: peer-reviewed
 sources:
   - "Gu, S., Kelly, B., & Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. The Review of Financial Studies, 33(5), 2223–2273."

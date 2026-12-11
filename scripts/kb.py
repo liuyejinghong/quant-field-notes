@@ -218,29 +218,35 @@ def tokenize(text: str, *, include_cjk_unigrams: bool = True) -> list[str]:
 
 
 def expand_query_tokens(query: str) -> tuple[list[str], set[str]]:
-    """Return primary tokens and expanded synonym tokens with ASCII token-boundary safety."""
+    """Return primary tokens and expanded synonym tokens with ASCII boundary & CJK longest-match safety."""
     primary = tokenize(query, include_cjk_unigrams=True)
     primary_set = set(primary)
     expanded: set[str] = set()
     low_q = query.lower()
 
-    for key, grp in _SYN_LOOKUP.items():
-        matched = False
+    matched_ascii: list[str] = []
+    matched_cjk: list[str] = []
+    for key in _SYN_LOOKUP:
         if _is_ascii(key):
-            if key in primary_set:
-                matched = True
-            elif ("-" in key or " " in key or "_" in key or "." in key) and re.search(
-                rf"(?<![a-z0-9]){re.escape(key)}(?![a-z0-9])", low_q
+            if key in primary_set or (
+                ("-" in key or " " in key or "_" in key or "." in key)
+                and re.search(rf"(?<![a-z0-9]){re.escape(key)}(?![a-z0-9])", low_q)
             ):
-                matched = True
+                matched_ascii.append(key)
         else:
             if (len(key) >= 2 and key in low_q) or key in primary_set:
-                matched = True
-        if matched:
-            for term in grp:
-                expanded.update(tokenize(term, include_cjk_unigrams=False))
-                if len(term) == 1:
-                    expanded.add(term)
+                matched_cjk.append(key)
+
+    # Longest-match suppression for CJK keys: if a longer matched CJK key strictly contains a shorter one,
+    # suppress the shorter key to prevent substring pollution (e.g. '收盘集合竞价' suppresses '集合竞价').
+    suppressed_cjk = {
+        short for short in matched_cjk if any(short != long_k and short in long_k for long_k in matched_cjk)
+    }
+    for key in matched_ascii + [k for k in matched_cjk if k not in suppressed_cjk]:
+        for term in _SYN_LOOKUP[key]:
+            expanded.update(tokenize(term, include_cjk_unigrams=False))
+            if len(term) == 1:
+                expanded.add(term)
     expanded -= primary_set
     return primary, expanded
 
@@ -948,6 +954,36 @@ def run_lint(
                         errors.append(
                             f"README.md: card count mismatch ({m.group(1)} != actual {card_count})"
                         )
+            actual_domains = Counter(
+                p.relative_to(kb_dir).parts[0] for p in kb_dir.rglob("*.md")
+            )
+            for m in re.finditer(
+                r"\|\s*(\d+)\s*\|\s*\[[^\]]+\]\([^)]+/(\d{2}-[a-z-]+)/\)\s*\|", rtxt
+            ):
+                listed, dom = int(m.group(1)), m.group(2)
+                actual = actual_domains.get(dom, 0)
+                if listed != actual:
+                    errors.append(
+                        f"README.md: domain '{dom}' count mismatch ({listed} != actual {actual})"
+                    )
+
+        syn_fp = root / "scripts" / "synonyms.json"
+        if syn_fp.exists():
+            syn_groups = load_synonym_groups(syn_fp)
+            seen_terms: dict[str, int] = {}
+            for gidx, grp in enumerate(syn_groups):
+                if not (2 <= len(grp) <= 10):
+                    errors.append(
+                        f"scripts/synonyms.json: group {gidx} has {len(grp)} terms (must be 2-10)"
+                    )
+                for term in grp:
+                    tlow = term.lower()
+                    if tlow in seen_terms:
+                        errors.append(
+                            f"scripts/synonyms.json: overlapping term '{term}' in groups {seen_terms[tlow]} and {gidx}"
+                        )
+                    else:
+                        seen_terms[tlow] = gidx
 
     return errors, warnings
 
@@ -1008,10 +1044,180 @@ _CITATION_RE = re.compile(
     r"\b(?:QJE|JFE|RFS|JFQA|JFM|JBF|JPM|FAJ|JOIM|Econometrica|AER|NBER|SSRN\s*\d+|arXiv:\d+\.\d+|Form\s+S-1|Rule\s+\d+[a-z0-9\-]*|"
     r"Journal of Finance|Review of Financial Studies|Journal of Financial Economics|Journal of Financial Markets|Foundations and Trends in Optimization)\b)"
 )
-_FORMULA_RE = re.compile(r"(\\pm|\\mp|\\le|\\ge|\\approx|\$\$|\b(?:Sharpe|CAGR|ROC|IR|ICIR)\b)")
+_FORMULA_RE = re.compile(r"(\\pm|\\mp|\\le|\\ge|\\approx|\\frac|\\sum|\\times|\$\$|\b(?:Sharpe|CAGR|ROC|IR|ICIR)\b)")
 _NUMERIC_UNIT_RE = re.compile(
-    r"(?:(?:\\\$|\$)\d[\d,\.]*(?:[MBK]\b)?|\b\d[\d,\.]*\s*(?:%|bps|µs|us|ms|ns|亿|万|×)|\b\d[\d,\.]*[MB]\b)"
+    r"(?:\\\$\d[\d,\.]*(?:[MBK]\b)?|(?<![A-Za-z0-9])\d[\d,\.]*\+?\s*(?:%|bps|µs|us|ms|ns|亿|万|万美元|亿美元|×|倍|笔|条|根|个|份|页|台|小时)|\b\d[\d,\.]*[MB]\b)"
 )
+_STOPWORD_TAGS = {"of", "the", "and", "to", "for", "in", "on", "with", "at", "by", "from"}
+
+
+def run_doctor(root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Stateless, read-only structural health MRI across the entire knowledge base."""
+    kb_dir = root / "kb"
+    cards = sorted(kb_dir.rglob("*.md")) if kb_dir.exists() else []
+    errors: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+
+    all_rels: set[str] = set()
+    inbound: dict[str, set[str]] = defaultdict(set)
+    outbound: dict[str, set[str]] = defaultdict(set)
+    tag_files: dict[str, list[str]] = defaultdict(list)
+    domain_counts: Counter[str] = Counter()
+    all_bodies_low: list[str] = []
+
+    for path in cards:
+        rel = path.relative_to(root).as_posix()
+        all_rels.add(rel)
+        text = path.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(text)
+        all_bodies_low.append(text.lower())
+
+        dom = path.relative_to(kb_dir).parts[0]
+        domain_counts[dom] += 1
+
+        summary_txt = str(meta.get("summary", "")).strip()
+        if len(summary_txt) > 150:
+            errors.append({"code": "summary_too_long", "path": rel, "detail": f"{len(summary_txt)} chars > 150"})
+
+        sources = meta.get("sources")
+        if not isinstance(sources, list) or not [s for s in sources if isinstance(s, str) and s.strip()]:
+            errors.append({"code": "missing_sources", "path": rel, "detail": "missing or empty frontmatter sources"})
+
+        tags = meta.get("tags") or []
+        if isinstance(tags, list):
+            for t in tags:
+                if isinstance(t, str):
+                    tag_files[t].append(rel)
+                    if not KEBAB_RE.match(t):
+                        errors.append({"code": "non_kebab_tag", "path": rel, "detail": f"tag '{t}'"})
+                    if t in _STOPWORD_TAGS:
+                        errors.append({"code": "shattered_tag", "path": rel, "detail": f"stopword tag '{t}'"})
+
+        kind = str(meta.get("kind", ""))
+        if kind not in {"glossary", "case-study", "pitfall"}:
+            h2_titles = [t for t, _ in _extract_h2_sections(body)]
+            if not any(any(kw in t for kw in FAILURE_H2_KEYWORDS) for t in h2_titles):
+                warnings.append({"code": "missing_failure_h2", "path": rel, "detail": f"kind={kind}"})
+
+        for raw_target in MD_LINK_RE.findall(re.sub(r"`[^`]*`", "", body)):
+            target = raw_target.strip().split()[0]
+            if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            clean = target.split("#", 1)[0]
+            if not clean.endswith(".md"):
+                continue
+            resolved = (path.parent / clean).resolve()
+            try:
+                trel = resolved.relative_to(root.resolve()).as_posix()
+            except ValueError:
+                continue
+            if resolved.exists() and trel.startswith("kb/"):
+                outbound[rel].add(trel)
+                inbound[trel].add(rel)
+
+    orphans = sorted(r for r in all_rels if not inbound[r])
+    for r in orphans:
+        errors.append({"code": "orphan_card", "path": r, "detail": "0 inbound internal .md links"})
+
+    norm_tags: dict[str, list[str]] = defaultdict(list)
+    for t in tag_files:
+        norm_tags[re.sub(r"[-_]", "", t.lower()).rstrip("s")].append(t)
+    for norm, members in sorted(norm_tags.items()):
+        if len(members) > 1:
+            warnings.append({
+                "code": "near_duplicate_tags",
+                "path": "kb/",
+                "detail": f"{norm}: {sorted(members)}",
+            })
+
+    syn_fp = root / "scripts" / "synonyms.json"
+    syn_groups = load_synonym_groups(syn_fp)
+    seen_terms: dict[str, int] = {}
+    cjk_keys: list[tuple[str, int]] = []
+    for gidx, grp in enumerate(syn_groups):
+        if not (2 <= len(grp) <= 10):
+            errors.append({
+                "code": "synonym_group_size",
+                "path": "scripts/synonyms.json",
+                "detail": f"group {gidx} has {len(grp)} terms (must be 2-10)",
+            })
+        for term in grp:
+            tlow = term.lower()
+            if tlow in seen_terms:
+                errors.append({
+                    "code": "synonym_overlap",
+                    "path": "scripts/synonyms.json",
+                    "detail": f"'{term}' in groups {seen_terms[tlow]} and {gidx}",
+                })
+            else:
+                seen_terms[tlow] = gidx
+            if not _is_ascii(tlow) and len(tlow) >= 2:
+                cjk_keys.append((tlow, gidx))
+
+    for k1, g1 in cjk_keys:
+        for k2, g2 in cjk_keys:
+            if g1 != g2 and k1 != k2 and k1 in k2:
+                warnings.append({
+                    "code": "synonym_cjk_substring",
+                    "path": "scripts/synonyms.json",
+                    "detail": f"'{k1}' (g{g1}) is substring of '{k2}' (g{g2})",
+                })
+
+    readme_fp = root / "README.md"
+    if readme_fp.exists():
+        rtxt = readme_fp.read_text(encoding="utf-8")
+        for m in re.finditer(r"\|\s*(\d+)\s*\|\s*\[[^\]]+\]\([^)]+/(\d{2}-[a-z-]+)/\)\s*\|", rtxt):
+            listed, dom = int(m.group(1)), m.group(2)
+            actual = domain_counts.get(dom, 0)
+            if listed != actual:
+                errors.append({
+                    "code": "readme_domain_count",
+                    "path": "README.md",
+                    "detail": f"{dom}: listed {listed} != actual {actual}",
+                })
+
+    link_edges = sum(len(v) for v in outbound.values())
+    return {
+        "schema_version": 1,
+        "stats": {
+            "card_count": len(cards),
+            "internal_link_edges": link_edges,
+            "orphan_count": len(orphans),
+            "unique_tags": len(tag_files),
+            "synonym_groups": len(syn_groups),
+            "synonym_terms": sum(len(g) for g in syn_groups),
+            "domain_counts": dict(sorted(domain_counts.items())),
+        },
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def cmd_doctor(*, strict: bool = False, as_json: bool = False, root: Path = REPO_ROOT) -> int:
+    report = run_doctor(root)
+    if as_json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        st = report["stats"]
+        print(
+            f"# KB Doctor (schema v{report['schema_version']}): "
+            f"{st['card_count']} cards | {st['internal_link_edges']} links | "
+            f"{st['orphan_count']} orphans | {st['synonym_groups']} syn groups ({st['synonym_terms']} terms)"
+        )
+        for e in report["errors"]:
+            print(f"ERROR [{e['code']}] {e['path']}: {e['detail']}", file=sys.stderr)
+        for w in report["warnings"]:
+            print(f"WARN  [{w['code']}] {w['path']}: {w['detail']}")
+        if not report["errors"] and (not strict or not report["warnings"]):
+            print(f"Doctor PASSED: 0 errors, {len(report['warnings'])} warning(s).")
+        else:
+            print(
+                f"Doctor FAILED: {len(report['errors'])} error(s), {len(report['warnings'])} warning(s).",
+                file=sys.stderr,
+            )
+    if report["errors"] or (strict and report["warnings"]):
+        return 1
+    return 0
 
 
 def _fold_ascii(text: str) -> str:
@@ -1146,13 +1352,13 @@ def cmd_claims(
 
         print(f"## {rel} (`{meta.get('id', '?')}`, `{meta.get('evidence', '?')}`)")
         print(f"- **Check 0 (Math / Sign / Ratio lines: {len(math_hits)})**")
-        for h in math_hits[:20]:
+        for h in math_hits:
             print(h)
         print(f"- **Citations ({len(cite_hits)} lines)**")
-        for h in cite_hits[:20]:
+        for h in cite_hits:
             print(h)
         print(f"- **Numeric Claims ({len(num_hits)} lines)**")
-        for h in num_hits[:20]:
+        for h in num_hits:
             print(h)
         print()
     return 0
@@ -1197,6 +1403,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_c.add_argument("--files", nargs="+", help="Explicit relative kb/**/*.md paths to inspect")
     p_c.add_argument("--anchors", help="Optional Stage 1 proposal / anchor file to cross-check citations against")
 
+    p_d = sub.add_parser("doctor", help="Run stateless full-KB structural health MRI (orphans, synonyms, tags, summaries, README)")
+    p_d.add_argument("--strict", action="store_true", help="Fail non-zero on warnings as well as errors")
+    p_d.add_argument("--json", action="store_true", help="Output machine-readable JSON (pinned schema_version)")
+
     return p
 
 
@@ -1216,6 +1426,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_gate(no_build=args.no_build, changed=args.changed)
     if args.cmd == "claims":
         return cmd_claims(changed=args.changed, files=args.files, anchors_path=args.anchors)
+    if args.cmd == "doctor":
+        return cmd_doctor(strict=args.strict, as_json=args.json)
     return 1
 
 

@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: execution-frameworks
 kind: architecture
 markets: [equities]
-tags: [qmt, miniqmt, xtquant, xtdata, xttrader, vnpy_xt, broker-terminal, a-share, execution, order-management]
+tags: [qmt, miniqmt, xtquant, xtdata, xttrader, vnpy-xt, broker-terminal, a-share, execution, order-management]
 evidence: practitioner
 sources:
   - "QMT / miniQMT (XtMiniQmt.exe) + xtquant 官方架构：xtquant.xtdata（行情与财务数据，免交易登录）与 xtquant.xttrader（交易）双模块及公开接口面（迅投官方文档 dict.thinktrader.net；接口签名以官方文档为准）"

@@ -121,3 +121,4 @@ $$\text{Vol/PoR} = \frac{\text{30 天总成交量} / 30}{\text{核心储备}}, \
 - [链上数据与 PIT 实证边界](onchain-data.md)
 - [盈利提现纪律与场外本金隔离](../05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md)
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](../05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md)
+- [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](../02-strategies/crypto/crypto-perp-dex-mechanism-arb-and-points-ev.md)

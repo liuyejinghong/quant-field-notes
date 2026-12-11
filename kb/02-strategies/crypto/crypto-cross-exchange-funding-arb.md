@@ -75,7 +75,7 @@ He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetua
 
 ## 关联卡片
 
-[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [2025 双尸检：JELLY 与 10·11 抵押品级联](../../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
+[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](crypto-perp-dex-mechanism-arb-and-points-ev.md) · [2025 双尸检：JELLY 与 10·11 抵押品级联](../../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。跨所套利的最大风险不是方向看错，而是极端行情下保证金无法实时跨所划转导致的单腿爆仓。

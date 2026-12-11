@@ -5,7 +5,7 @@ domain: 05-risk-portfolio
 subdomain: sizing
 kind: concept
 markets: [futures, crypto-perp]
-tags: [margin, leverage, futures, perpetual, liquidation, sizing]
+tags: [margin, leverage, futures, perpetuals, liquidation, sizing]
 evidence: practitioner
 sources:
   - "Robert Carver (2019), Leveraged Trading"

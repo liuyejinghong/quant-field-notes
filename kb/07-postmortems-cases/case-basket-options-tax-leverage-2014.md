@@ -11,7 +11,7 @@ sources:
   - "US Senate Permanent Subcommittee on Investigations (July 2014), Abuse of Structured Financial Products: Misusing Basket Options to Avoid Taxes and Leverage Limits (93-page bipartisan report)"
   - "IRS Notice 2015-73 (Basket Option Contracts as Listed Transactions) & September 2021 Renaissance Technologies IRS Settlement"
 updated: 2026-12-10
-summary: "2014 年美国参议院常设调查小组委员会（PSI）93 页报告是目前唯一一手披露 Renaissance Technologies（Medallion 基金）高频运作机制的官方文件；剖析其借助银行一篮子期权绕开 Reg T 杠杆限制与短期资本利得税的结构设计、控制权实质认定，以及最终触发 70 亿美元税务和解的监管红线。"
+summary: "2014 年美国参议院 PSI 93 页报告一手披露 RenTech（Medallion）借一篮子期权绕开 Reg T 杠杆限制与短期资本利得税的结构、控制权实质认定及最终触发 70 亿美元 IRS 和解的监管红线。"
 ---
 
 # 案例尸检：2014 一篮子期权杠杆与税务监管红线（美国参议院 PSI 调查报告）

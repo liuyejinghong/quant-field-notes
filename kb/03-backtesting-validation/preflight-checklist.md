@@ -4,7 +4,7 @@ title: "回测上线前检查清单"
 domain: 03-backtesting-validation
 kind: checklist
 markets: [multi-asset]
-tags: [backtesting, validation, preflight-checklist, execution-realism, overfitting, risk-controls]
+tags: [backtesting, validation, preflight-checklist, execution-realism, overfitting, risk-control]
 evidence: practitioner
 sources:
   - "López de Prado, M. (2018). Advances in Financial Machine Learning. Wiley."

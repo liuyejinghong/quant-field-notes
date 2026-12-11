@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [equities, value, book, to, market, hml, intangibles, pit]
+tags: [equities, value, book-to-market, hml, intangibles, pit]
 evidence: peer-reviewed
 sources:
   - "Fama, E. F. & French, K. R. (1992). *The Cross-Section of Expected Stock Returns.* Journal of Finance, 47(2)."

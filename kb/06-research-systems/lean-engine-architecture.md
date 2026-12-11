@@ -11,7 +11,7 @@ sources:
   - "QuantConnect/Lean (Apache-2.0, C#/Python, 22.9k★; `gh api` 源码审计 2026-12-10)"
   - "QuantConnect/Lean `Algorithm/QCAlgorithm.Framework.cs:271-365`、`Algorithm/Execution/ImmediateExecutionModel.cs:45-63`、`Brokerages/Backtesting/BacktestingBrokerage.cs::Scan`、`Algorithm.Framework/{Selection,Alphas,Portfolio,Execution,Risk}`、`readme.md:125-170`"
 updated: 2026-12-10
-summary: "LEAN 用 Universe→Alpha→PortfolioConstruction→Execution→RiskManagement 五阶段把信号、权重、下单与风控解耦，但撮合保真度只等于各资产 FillModel+FeeModel 的组合，且实盘连接器与数据都不在主仓库，自托管成本远高于 README 宣称。"
+summary: "LEAN 五阶段框架把信号、权重、下单与风控解耦，但撮合保真度受限于各资产 FillModel+FeeModel，且实盘连接器与历史数据不在主仓库，自托管维护成本显著高于 README 宣称。"
 ---
 
 # LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦

@@ -11,7 +11,7 @@ sources:
   - "Carver, R. (2015). *Systematic Trading: A unique new method for designing trading and investing systems.* Harriman House."
   - "pst-group/pysystemtrade: systems/provided/rules/ewmac.py (GPL-3.0)"
 updated: 2026-12-11
-summary: "用多组快慢指数均线差除以价格波动率生成连续预测值，经标准乘数缩放到均值 10、封顶 ±20 后加权合成仓位。"
+summary: "用多组快慢指数均线差除以价格波动率生成连续预测值，经标准乘数缩放到绝对值均值 10、封顶 ±20 后加权合成仓位。"
 ---
 
 # Rob Carver EWMAC 多速度均线差趋势预测

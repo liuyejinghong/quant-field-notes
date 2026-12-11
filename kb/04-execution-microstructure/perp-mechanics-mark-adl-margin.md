@@ -5,8 +5,8 @@ domain: 04-execution-microstructure
 subdomain: crypto-perp
 kind: concept
 markets: [crypto-perp]
-tags: [perpetual, mark-price, adl, insurance-fund, margin-tier, liquidation]
-evidence: empirical
+tags: [perpetuals, mark-price, adl, insurance-fund, margin-tier, liquidation]
+evidence: practitioner
 sources:
   - "Major crypto derivatives exchange specifications (desensitized engineering synthesis)"
   - "Empirical liquidation & ADL mechanics documentation"
@@ -40,7 +40,7 @@ summary: "永续合约的强平与未实现盈亏不按最新成交价而是按�
 ## 3. 保险基金（Insurance Fund）与自动减仓（ADL）
 
 - **穿仓接管链**：当爆仓单无法在破产价（Bankruptcy Price）之上平出，差额亏损由**保险基金**兜底赔付。
-- **ADL 触发机制**：若极端暴跌/暴涨导致某交易对的保险基金余额耗尽（或单笔穿仓超过安全阈值），系统立即启动 **ADL**——按 $\text{ADL 排名} = \text{未实现盈利率} \times \text{有效杠杆}$ 从高到低排序，**强制以破产价平掉全市场最赚钱、杠杆最高的对手方盈利仓位**。
+- **ADL 触发机制**：当极端暴跌/暴涨导致某交易对保险基金跌破交易所设定的回撤/安全阈值（多数主流所已不再等到完全归零才触发），系统即启动 **ADL**——按官方分段队列从高到低排序（以 Binance 规范为例：盈利仓位 $\text{PNL\%} \ge 0$ 时为 $\text{PNL\%} \times \text{有效杠杆}$，亏损仓位 $\text{PNL\%} < 0$ 时为 $\text{PNL\%} / \text{有效杠杆}$，详公式与跨所差异见 [永续合约引擎黑盒](perp-funding-mark-algorithm-design-and-adl.md)），**强制以破产价平掉排名最前的对手方仓位**。
 - **对套利与对冲盘的致命打击**：期现套利或跨所对冲策略在单边极端暴涨时，空头端处于高浮盈状态，极易被 ADL 强平；一旦单腿被强平而现货/另一腿还在裸奔，瞬间变成巨额单边风险敞口。
 
 ---
@@ -64,6 +64,7 @@ summary: "永续合约的强平与未实现盈亏不按最新成交价而是按�
 
 ## 关联卡片
 
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
 - [永续合约无套利定价与 RMA 收敛收益](../02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md)
 - [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [CEX 手续费、费率层级与币种选择](cex-fees-and-symbol-selection.md)

@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: concept
 markets: [equities, futures]
-tags: [china-quant, index-enhancement, market-neutral, basis-discount, dma, micro-cap, snowball, cta, execution-algos, liquidity-crisis]
+tags: [china-quant, index-enhancement, market-neutral, basis-discount, dma, microcap, snowball, cta, execution-algo, liquidity-crisis]
 evidence: empirical
 sources:
   - "中国证监会 2024-02-28 关于 DMA（多空收益互换）的官方问答：春节后证券公司与私募基金主动压降 DMA 杠杆与规模、DMA 日均成交约占全市场 3%、加强场外衍生品与杠杆资金监管"

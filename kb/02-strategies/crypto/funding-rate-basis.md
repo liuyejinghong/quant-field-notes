@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: crypto
 kind: strategy
 markets: [crypto-spot, crypto-perp]
-tags: [crypto, funding, rate, basis, cash-and-carry, perpetuals, arbitrage]
+tags: [crypto, funding-rate, basis, cash-and-carry, perpetuals, arbitrage]
 evidence: empirical
 sources:
   - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022; rev. 2026-09-17). *Fundamentals of Perpetual Futures.* Working paper (arXiv:2212.06888)."

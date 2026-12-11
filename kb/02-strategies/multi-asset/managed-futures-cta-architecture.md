@@ -39,7 +39,7 @@ summary: "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资�
 
 单信号层（[TSMOM](time-series-momentum.md)、[EWMAC](ewmac-trend-forecast.md)）回答"某个市场该持多还是空"；基金层回答"如何把几十个市场的信号合成为一个可控风险的组合"。核心公式把四层写在一起：
 
-$$r^{\text{CTA}}_t = \sigma_{\text{target}} \cdot L_t \cdot \frac{1}{S_t}\sum_{s=1}^{S_t}\frac{1}{K}\sum_{k=1}^{K}\omega_k\,\mathrm{sign}\!\left(r^{s}_{t-L_k:t-1}\right)\frac{r^{s}_{t}}{\hat\sigma^{s}_{t-1}}, \qquad L_t = \min\!\left(L_{\max},\,\frac{\sigma_{\text{target}}}{\hat\sigma^{\text{port}}_t}\right)$$
+$$r^{\text{CTA}}_t = L_t \cdot \frac{1}{S_t}\sum_{s=1}^{S_t}\frac{1}{K}\sum_{k=1}^{K}\omega_k\,\mathrm{sign}\!\left(r^{s}_{t-L_k:t-1}\right)\frac{r^{s}_{t}}{\hat\sigma^{s}_{t-1}}, \qquad L_t = \min\!\left(L_{\max},\,\frac{\sigma_{\text{target}}}{\hat\sigma^{\text{port}}_{t-1}}\right)$$
 
 1. **广度**（$S_t$ 个市场）：Moskowitz-Ooi-Pedersen (2012) 的 58 市场版式；板块等风险预算防止"25 个商品 vs 6 个股指"把风险倾斜到商品。
 2. **速度集成**（$k = 1..K$，权重 $\omega_k$）：多回看期 $L_k$ 的信号取平均，把 $\pm 1$ 的符号阶跃磨成连续仓位；Carver 的 EWMAC 用快慢均线差实现同样的事。Garg, Goulding, Harvey & Mazzoleni (2019, *Momentum Turning Points*, SSRN 3489539) 将市场状态按**慢趋势与快趋势是否同向**划分为牛市、熊市、回调与反弹四象限——在快慢信号分歧的“动量拐点”阶段，纯慢速趋势最容易遭遇剧烈回吐，动态组合快慢速度（或在中高速段降权慢信号）是机构 CTA 控制拐点回撤的核心抓手。

@@ -20,7 +20,7 @@ class TestKnowledgeBase(unittest.TestCase):
         cls.cards = kb.collect_cards(REPO_ROOT)
 
     def test_minimum_card_count_and_unique_ids(self) -> None:
-        self.assertGreaterEqual(len(self.cards), 185)
+        self.assertGreaterEqual(len(self.cards), 260)
         ids = [c["id"] for c in self.cards]
         self.assertEqual(len(ids), len(set(ids)))
 
@@ -46,6 +46,9 @@ class TestKnowledgeBase(unittest.TestCase):
             ("COT 持仓 拥挤度", "ind-cot-and-sentiment-positioning"),
             ("Ehlers SuperSmoother 巴特沃斯", "ind-ehlers-dsp-filters-and-cycles"),
             ("Nadaraya Lorentzian 重绘", "ind-kernel-regression-and-knn-indicators"),
+            ("VaR CVaR", "risk-var-cvar-and-stress-testing"),
+            ("收盘集合竞价", "exec-closing-auction-nasdaq-cross-imbalance"),
+            ("backwardation", "strat-commodity-term-structure"),
         ]
         for query, expected_id in cases:
             hits = kb.score_cards(self.cards, query)[:3]
@@ -55,6 +58,25 @@ class TestKnowledgeBase(unittest.TestCase):
                 hit_ids,
                 f"Query '{query}' expected '{expected_id}' in top 3, got {hit_ids}",
             )
+
+    def test_synonym_pollution_regressions_and_longest_match(self) -> None:
+        # VaR CVaR must rank VaR/CVaR #1 and must NOT pull vector-autoregression into top 3
+        var_top3 = [c["id"] for _, c in kb.score_cards(self.cards, "VaR CVaR")[:3]]
+        self.assertEqual(var_top3[0], "risk-var-cvar-and-stress-testing")
+        self.assertNotIn("found-vector-autoregression-granger-and-bvar", var_top3)
+        # 收盘集合竞价 must rank NASDAQ Closing Cross #1
+        close_top3 = [c["id"] for _, c in kb.score_cards(self.cards, "收盘集合竞价")[:3]]
+        self.assertEqual(close_top3[0], "exec-closing-auction-nasdaq-cross-imbalance")
+        # backwardation must rank commodity term structure #1
+        back_top3 = [c["id"] for _, c in kb.score_cards(self.cards, "backwardation")[:3]]
+        self.assertEqual(back_top3[0], "strat-commodity-term-structure")
+
+    def test_doctor_schema_and_clean_repo(self) -> None:
+        report = kb.run_doctor(REPO_ROOT)
+        self.assertEqual(report["schema_version"], 1)
+        self.assertEqual(report["errors"], [], f"Doctor errors: {report['errors']}")
+        self.assertEqual(report["stats"]["orphan_count"], 0)
+        self.assertGreaterEqual(report["stats"]["card_count"], 260)
 
     def test_lint_catches_negative_samples(self) -> None:
         with tempfile.TemporaryDirectory() as td:

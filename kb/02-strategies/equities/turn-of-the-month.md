@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [equities, turn, of, the, month, calendar-anomaly, cash-flows, seasonality]
+tags: [equities, turn-of-the-month, calendar-anomaly, cash-flow, seasonality]
 evidence: peer-reviewed
 sources:
   - "Ariel, R. A. (1987). *A Monthly Effect in Stock Returns.* Journal of Financial Economics, 18(1), 161–174."
