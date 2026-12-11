@@ -1,6 +1,6 @@
-# SCHEMA — 知识卡格式、证据分级与维护协议
+# SCHEMA — 知识卡格式、证据分级与排版权威规范
 
-本文件定义 `quant-field-notes` 的卡片结构、证据等级与入库/巡检门禁，确保知识库在长期迭代后依然保持**人类易扫读、Agent 低开销精准命中、零私有信息泄露**。
+本文件是 `quant-field-notes` 的**唯一权威规范（Single Source of Truth）**，定义卡片结构、证据分级、排版卫生、引文溯源与机械门禁，所有 Skill（`ask-ethan`、`ethan-scan` 及本地编排脚本）均直接引用本文件，不再各自维护副本。
 
 ---
 
@@ -8,18 +8,18 @@
 
 ```yaml
 ---
-id: domain-short-slug           # 全局唯一英文 kebab-case ID
-title: "卡片中文标题"             # 简明清晰，不加无意义前缀
+id: domain-short-slug             # 全局唯一全小写 kebab-case ID
+title: "卡片中文标题"               # 简明清晰，不加无意义前缀
 domain: 03-backtesting-validation # 必须与 kb/ 下的一级目录名完全一致
-subdomain: engine-realism       # 可选，二级主题标签
-kind: pitfall                   # strategy | concept | pitfall | case-study | architecture | checklist | glossary | tooling | indicator
-markets: [crypto-perp, equities]# 可选，适用市场列表
-tags: [backtesting, slippage]   # 英文小写检索关键词（3-8 个）
-evidence: empirical             # peer-reviewed | empirical | practitioner | heuristic
-sources:
-  - "Author (Year), Title / URL"
-updated: 2026-12-10             # YYYY-MM-DD
-summary: "一句话核心判断（直接渲染进 INDEX.md 与 llms.txt，控制在 120 字内）。"
+subdomain: engine-realism         # 可选，二级主题标签
+kind: pitfall                     # strategy | concept | pitfall | case-study | architecture | checklist | glossary | tooling | indicator
+markets: [crypto-perp, equities]  # 可选，适用市场列表
+tags: [backtesting, slippage]     # 3–12 个全小写 kebab-case 英文检索词
+evidence: empirical               # peer-reviewed | empirical | practitioner | heuristic
+sources:                          # 新增/修改卡片强制非空，逐条列明一手来源
+  - "Author (Year), Title, Journal/URL"
+updated: 2026-12-11               # YYYY-MM-DD
+summary: "一句话核心判断（直接渲染进 INDEX.md 与 llms.txt，推荐 ≤120 字，上限 150 字）。"
 ---
 ```
 
@@ -29,31 +29,35 @@ summary: "一句话核心判断（直接渲染进 INDEX.md 与 llms.txt，控制
 
 | 等级 | 含义 | 典型来源 |
 | :--- | :--- | :--- |
-| `peer-reviewed` | 经同行评审学术期刊或广泛复现的经典数理/金融定理 | RFS / JFE / JPM / QF 论文、经典概率统计定理 |
+| `peer-reviewed` | 经同行评审学术期刊或广泛复现的经典数理/金融定理 | RFS / JFE / JF / QJE / JPM / QF 论文、经典数理定理 |
 | `empirical` | 基于公开真实数据、实盘账本或可复现消融实验的定量发现 | 公开实盘尸检、定量消融研究、带真实数据的开源复盘 |
-| `practitioner` | 从业者工程共识、架构最佳实践与系统检查清单 | 成熟开源框架架构经验、风控与执行护栏规范 |
+| `practitioner` | 从业者工程共识、架构最佳实践与系统检查清单 | 成熟开源框架源码审计、风控与执行护栏规范 |
 | `heuristic` | 经验法则或初步假设，尚未经过严格样本外检验 | 早期市场观察、待证伪思路 |
 
 ---
 
-## 3. 正文写作约定
+## 3. 正文结构、排版卫生与溯源纪律
 
-1. **判断先行**：标题下方立即用 `> **核心判断**：...` 给出最关键的结论。
-2. **篇幅克制**：单张卡片控制在 **80–300 行**（`glossary.md` 除外）；超过 380 行会触发 `lint` 告警，应拆分为多张原子卡。
-3. **必须写清失效方式**：任何策略、因子或工程方案，必须显式列出适用边界与失效条件，杜绝只吹收益不谈死因。
-4. **纯标准相对链接**：站内互链统一用相对 Markdown 路径 `[标题](../dir/file.md)`，不使用 Obsidian 专属 `[[wikilink]]`，保证 GitHub、Obsidian 与所有 Agent 均能原生解析。
-5. **脱敏与隐私红线**：所有来自实盘或私有研究的经验，必须抽象为通用机制与规律；严禁写入私钥、Token、本机绝对路径、实盘实例名、私有策略参数或账户明细。
+1. **判断先行**：标题下方紧跟 `> **核心判断**：...` 给出最关键结论。
+2. **篇幅与信息密度**：以**字符密度与完整性**为先，非术语卡正文不少于 `750` 字符；推荐控制在 **80–300 行**，超过 **380 行**触发 `lint --strict` 告警（应拆分为多张原子卡）；不要为凑短行数删减关键反例或失效边界。
+3. **强制失效边界**：除 `glossary` 外，必须包含实质性的 H2 章节（标题含 `失效` / `陷阱` / `局限` / `边界` / `反面` / `风险`），严禁只吹收益不谈死因。
+4. **纯标准相对链接**：站内互链放在 `## 关联卡片` 并统一使用相对 Markdown 路径 `[标题](../dir/file.md)`，禁用 Obsidian `[[wikilink]]`。
+5. **脱敏与隐私红线**：抽象为通用机制与规律；严禁写入私钥、Token、本机绝对路径（含 macOS/Linux/Windows 用户目录路径）、私有项目/实例名、私有策略参数或会话过程残留语（如“本会话”“本次审计”）。
+6. **CommonMark 粗体与 KaTeX `$` 卫生（机械门禁强制检查）**：
+   - 将 `：` 与 `“...”` 放在粗体之外：写 `**术语**：解释`、`“**概念**”`，不写 `**术语：**解释` 或 `**“概念”**`；
+   - 粗体以 `）` 结尾且紧跟中文或字母时，在 `**` 后加空格（`**术语（Abbr）** 用于`）或把括号放在粗体外（`**术语**（Abbr）用于`）；
+   - 正文美元金额转义为 `\$`（如 `\$75M`、`\$500–\$1,000`）；行内代码反引号内写裸 `$`（`` `$100` ``）；严禁在行内 `$ ... $` 数学公式或反引号内混入 `\$`；
+   - 数学公式一律使用标准 LaTeX 命令（如 `$\nu$`），禁止混入裸 Unicode 希腊字母。
+7. **引文锚点纪律（防记忆外推）**：正文中出现的每一位作者、年份、期刊卷期页码、实证数字与开源源码断言，**必须有对应的 `sources` 登记与本轮一手工具输出支撑**；无法核实的数字、市场归属或闭式系数一律省略或留给待核清单，宁可少写也绝不凭记忆顺手补全。
 
 ---
 
-## 4. 入库与巡检流程
+## 4. 入库与统一门禁流程
 
 1. 选用 `templates/` 中对应模板在 `kb/<domain>/` 新建或更新卡片；
-2. 在 [sources/README.md](sources/README.md) 补充来源登记，在 [LOG.md](LOG.md) 追加一行变更记录；
-3. 运行构建与严格门禁：
+2. 同步更新 [sources/README.md](sources/README.md)、[LOG.md](LOG.md)（按卡片 ID + 一行索引精炼记录，避免复抄正文公式造成双处维护）与 [README.md](README.md) 篇数，并按需在 [scripts/synonyms.json](scripts/synonyms.json) 增补高信号双语别名；
+3. 运行全仓统一门禁（构建 + 严格检查 + 改动卡结构校验 + 全部 3 套单元测试）：
    ```bash
-   python3 scripts/kb.py build
-   python3 scripts/kb.py lint --strict
-   python3 -m unittest discover -s tests -v
+   python3 scripts/kb.py gate --changed
    ```
-4. `lint --strict` 必须 0 error 才允许提交推送。
+4. 全部退出码 `0`（0 errors、0 warnings、全部测试通过）并通过独立只读审查后，才允许提交推送。

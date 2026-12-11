@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""quant-field-notes: zero-dependency CLI for building, querying, and linting the quant KB."""
+"""quant-field-notes: zero-dependency CLI for building, querying, linting, gating, and auditing the quant KB."""
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
+import subprocess
 import sys
 import unicodedata
 from collections import Counter, defaultdict
@@ -17,6 +19,7 @@ KB_DIR = REPO_ROOT / "kb"
 INDEX_JSON = REPO_ROOT / "index.json"
 INDEX_MD = REPO_ROOT / "INDEX.md"
 LLMS_TXT = REPO_ROOT / "llms.txt"
+SYNONYMS_JSON = Path(__file__).with_name("synonyms.json")
 
 DOMAIN_META: dict[str, tuple[str, str]] = {
     "01-foundations": ("数理基础与术语", "Foundations & Glossary"),
@@ -43,6 +46,9 @@ ALLOWED_KINDS = {
     "indicator",
 }
 ALLOWED_EVIDENCE = {"peer-reviewed", "empirical", "practitioner", "heuristic"}
+KEBAB_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FAILURE_H2_KEYWORDS = ("失效", "陷阱", "局限", "边界", "反面", "风险", "误区", "脆弱")
 
 CLAUDE_RESIDUE_PATTERNS = [
     "claude.ai/new",
@@ -72,20 +78,12 @@ SESSION_RESIDUE_PATTERNS = [
     "本次审计",
 ]
 
+# Public generic path & secret patterns only. Personal/private instance patterns
+# live in gitignored `.local-private/privacy_patterns.txt` and are merged at runtime.
 PRIVACY_PATTERNS = [
     r"/Users/",
-    r"\bproduction-01\b",
-    r"\bproduction-02\b",
-    r"\bedison-01\b",
-    r"\bdual-01\b",
-    r"\bhub-01\b",
-    r"\bmix-v3\.5\b",
-    r"\bsoxl_trend_v1\b",
-    r"quantport\.cloud",
-    r"\bAItrading\b",
-    r"\bQuantPort\b",
-    r"\bKronos\b",
-    r"\bnoesis-agent\b",
+    r"/home/[A-Za-z0-9._-]+/",
+    r"C:\\Users\\",
     r"\bghp_[A-Za-z0-9]{20,}\b",
     r"\bgho_[A-Za-z0-9]{20,}\b",
     r"\bsk-[A-Za-z0-9]{20,}\b",
@@ -93,138 +91,26 @@ PRIVACY_PATTERNS = [
     r"BEGIN [A-Z ]*PRIVATE KEY",
 ]
 
-SYNONYM_GROUPS: list[list[str]] = [
-    ["sharpe", "sr", "夏普", "夏普比率"],
-    ["drawdown", "mdd", "回撤", "最大回撤", "崩盘"],
-    ["slippage", "friction", "cost", "滑点", "摩擦", "交易成本", "手续费", "费率"],
-    ["lookahead", "leakage", "未来函数", "前视", "前视偏差", "数据泄露"],
-    ["overfitting", "overfit", "过拟合", "数据窥探", "多重检验"],
-    ["dsr", "psr", "pbo", "spa", "cscv", "deflated", "通缩夏普", "过拟合概率"],
-    ["kelly", "凯利", "凯利公式", "半凯利"],
-    ["funding", "basis", "carry", "资金费率", "资金费", "基差", "套息"],
-    ["maker", "taker", "limit", "挂单", "吃单", "限价单", "被动成交"],
-    ["momentum", "trend", "动量", "趋势", "趋势跟踪"],
-    ["reversal", "mean-reversion", "反转", "均值回归", "回归"],
-    ["stop", "stoploss", "止损", "硬止损", "保护止损"],
-    ["gap", "gap-through", "跳空", "穿价", "隔夜跳空"],
-    ["capacity", "impact", "容量", "市场冲击", "冲击成本"],
-    ["survivorship", "幸存者", "幸存者偏差"],
-    ["walk-forward", "walkforward", "滚动前推", "样本外", "留出"],
-    ["volatility", "vol", "atr", "波动率", "波动率目标"],
-    ["microstructure", "orderbook", "obi", "微结构", "盘口", "订单簿", "逆向选择"],
-    ["amm", "defi", "mev", "onchain", "链上", "无常损失", "流动性"],
-    ["prediction", "polymarket", "py-clob-client", "poly-market-maker", "clob", "预测市场", "预测市场做市"],
-    ["negrisk", "neg-risk", "negriskadapter", "kalshi", "uma", "dvm", "optimistic-oracle", "预言机", "多结局", "荷兰账本", "跨平台套利"],
-    ["managed-futures", "managed-futures-cta", "crisis-alpha", "cta", "cta-replication", "管理期货", "危机", "carry-trend", "carry-plus-trend"],
-    ["vnpy_ctastrategy", "ctastrategy", "ctatemplate", "tinycta", "国内期货", "ctp", "夜盘", "涨跌停", "流控"],
-    ["pairs", "cointegration", "stat-arb", "配对", "配对交易", "协整", "统计套利"],
-    ["options", "gamma", "vrp", "vix", "期权", "隐含波动率", "波动率溢价", "离散度"],
-    ["skew", "skewness", "偏度", "厚尾", "尾部"],
-    ["qlib", "rd-agent", "rdagent", "因子", "因子层"],
-    ["transformer", "gbdt", "lightgbm", "树模型", "机器学习"],
-    ["guardrail", "guardrails", "kill-switch", "护栏", "风控", "熔断", "安全"],
-    ["postmortem", "autopsy", "falsification", "复盘", "尸检", "证伪", "亏损"],
-    ["wiki", "knowledge", "progressive", "disclosure", "知识库", "上下文", "渐进式披露"],
-    ["position", "sizing", "仓位", "仓位管理", "杠杆"],
-    ["portfolio", "parity", "组合", "风险平价", "分散", "相关性"],
-    ["ablation", "消融", "消融阶梯"],
-    ["mae", "mfe", "edge-ratio", "插针", "扫损", "游程"],
-    ["r-breaker", "rbreaker", "突破", "日内"],
-    ["indicator", "指标", "技术指标", "alpha158"],
-    ["alpha101", "worldquant", "公式因子", "公式化因子", "formulaic-alpha"],
-    ["vwap", "cvd", "delta", "主动买卖", "量价"],
-    ["rsi", "macd", "adx", "supertrend", "donchian", "bollinger", "布林", "唐奇安", "均线"],
-    ["turtle", "海龟", "dual-thrust", "orb", "开盘突破"],
-    ["grid", "grid-trading", "martingale", "网格", "马丁", "马丁格尔", "passivbot"],
-    ["dca", "dollar-cost-averaging", "dollar-cost", "定投", "分批建仓", "摊平", "摊低成本", "补仓"],
-    ["anti-martingale", "pyramiding", "pyramid", "反马丁", "金字塔加仓", "加仓"],
-    ["rebalancing-premium", "volatility-harvesting", "rebalancing", "再平衡", "再平衡溢价", "波动率收割", "diversification-return", "shannon"],
-    ["gambler", "ruin", "gambler-ruin", "赌徒破产", "破产"],
-    ["hrp", "mvo", "black-litterman", "层次风险平价", "均值方差", "协方差"],
-    ["lob", "queue", "latency", "hft", "订单簿", "队列", "延迟", "做市", "glft", "avellaneda"],
-    ["zero-fee", "ufr", "lead-lag", "零费率", "免手续费", "未成交率", "公允价", "usdc"],
-    ["cointegration", "kalman", "hurst", "ou", "garch", "协整", "卡尔曼", "赫斯特", "半衰期"],
-    ["triple-barrier", "meta-labeling", "fracdiff", "cpcv", "三栏位", "元标签", "分数阶差分"],
-    ["knight", "ltcm", "volmageddon", "xiv", "ftx", "崩盘", "暴雷", "清算"],
-    ["barra", "toraniko", "风格因子", "中性化"],
-    ["breadth", "cot", "市场广度", "派发日", "持仓报告"],
-    ["smc", "fvg", "ict", "订单块", "流动性扫荡"],
-    ["ehlers", "dsp", "supersmoother", "roofing", "mama", "hilbert", "巴特沃斯", "信号处理", "希尔伯特"],
-    ["nadaraya", "kernel", "lorentzian", "knn", "核回归", "洛伦兹", "近邻", "重绘", "repainting"],
-    ["volume-profile", "poc", "vah", "val", "footprint", "筹码分布", "成交量分布", "足迹图"],
-    ["nautilus", "hftbacktest", "pysystemtrade", "ml4t", "hummingbot", "freqtrade"],
-    ["markout", "adverse-selection", "toxic-flow", "逆向选择", "毒流", "成交后漂移", "asof"],
-    ["mlofi", "hawkes", "queue-reactive", "deeplob", "tlob", "多档", "自激过程", "分支比", "队列反应"],
-    ["github", "open-source", "开源", "vectorbt", "quantlib", "riskfolio", "skfolio", "ccxt", "lean", "vnpy", "openbb", "akshare", "abides", "edgartools", "order-flow-mcp"],
-    ["event-driven", "事件驱动", "merger", "并购", "spin-off", "分拆", "index-rebalancing", "指数调仓", "form-4", "内部人", "buyback", "回购", "13d", "8-k"],
-    ["fomc", "cpi", "nfp", "opex", "iv-crush", "钉扎", "波动率塌缩", "宏观日历", "gamma墙"],
-    ["token-unlock", "cliff-unlock", "代币解锁", "断崖解锁", "delisting", "下架", "fee-switch", "费用开关", "upbit"],
-    ["event-study", "car", "bhar", "事件研究", "聚簇", "日历时间组合", "异常收益"],
-    ["lean", "quantconnect", "qcalgorithm", "insight", "algorithm-framework", "fill-model", "execution-model", "portfolio-construction", "五阶段框架", "执行模型", "撮合模型"],
-    ["vectorbt", "vectorbt-pro", "commons-clause", "commons_clause", "cash-sharing", "cash_sharing", "call-seq", "call_seq", "partial-fill", "partialfill", "收盘撮合", "现金复用", "拒单码"],
-    ["free-stockdb", "stockdb", "finrl-x", "finrl-trading", "finrl", "alpaca", "占位价", "镜像分发", "复权因子库"],
-    ["alphagen", "gplearn", "formulaic", "符号回归", "公式化因子", "因子挖掘", "gtja-191", "遗传规划"],
-    ["noise-area", "concretum", "concretum-bands", "beat-the-market", "噪声区", "噪声边界", "动态噪声带"],
-    ["imom", "intraday-momentum", "日内动量", "首半小时", "尾半小时"],
-    ["orb", "opening-range", "stocks-in-play", "rvol", "开盘区间", "开盘突破"],
-    ["overnight-drift", "disappearing-overnight-drift", "nightshares", "nspy", "niwm", "隔夜漂移", "隔夜收益", "欧洲开盘"],
-    ["fill-conditioned", "fail-to-fill", "order-failure", "slippage-vs-return", "exploratory-trading", "成交条件化", "成交失败", "吃单延迟"],
-    ["liquidity-rewards", "maker-rebates", "taker-rebates", "rewards-min-size", "rewards-max-spread", "流动性奖励", "做市返佣", "奖励评分"],
-    ["logit-space", "avellaneda-logit", "bs-p", "logit-jump-diffusion", "poly-maker", "logit空间", "有界价格做市", "binary-market-making"],
-    ["favorite-longshot", "longshot", "flb", "optimism-tax", "maker-taker-gap", "wealth-transfer", "热门冷门偏差", "冷门偏差", "乐观税", "做市者吃单者"],
-    ["failure-library", "kill-test", "failure-taxonomy", "jsonl-regression", "失败案例库", "失败机制", "杀伤测试", "反向信号测试"],
-    ["opensourceap", "crosssection", "open-source-asset-pricing", "signaldoc", "openassetpricing", "开源资产定价", "因子复现基准", "异象复现"],
-    ["rmt", "random-matrix", "marchenko-pastur", "rie", "rotational-invariant", "covariance-cleaning", "随机矩阵", "协方差去噪", "旋转不变估计量"],
-    ["metaorder", "propagator", "llob", "latent-liquidity", "impact-decay", "ancerno", "母单", "传播子", "潜在流动性", "冲击衰减"],
-    ["closing-auction", "closing-cross", "noii", "far_price", "near_price", "moc", "loc", "收盘集合竞价", "收盘竞价", "集合竞价失衡"],
-    ["pod-shop", "multi-manager", "center-book", "internal-crossing", "pass-through", "single-book", "多经理", "中央账本", "内部撮合", "单一大模型池"],
-    ["basket-options", "reg-t", "senate-psi", "renaissance", "rentech", "medallion", "一篮子期权", "篮子期权", "税务套利"],
-    ["heston", "sabr", "shifted-sabr", "little-heston-trap", "quantlib", "lazyobject", "pricingengine", "随机波动率", "波动率微笑", "分支割线"],
-    ["arcticdb", "bsl", "gs-quant", "timestamp9", "jane-street", "aqr", "cfm", "optiver", "man-institute", "机构研究"],
-    ["information-diffusion", "momentum-spillover", "economic-links", "supply-chain", "customer-momentum", "shared-analyst", "complicated-firms", "信息扩散", "动量溢出", "供应链动量", "共享分析师"],
-    ["lazy-prices", "limited-attention", "distraction", "friday-earnings", "text-similarity", "懒惰价格", "有限注意力", "财报文本变动", "分心日", "周五财报"],
-    ["option-to-stock", "iv-spread", "volatility-spread", "volatility-smirk", "os-ratio", "put-call-parity", "期权到现货", "平价偏离", "波动率偏斜", "期权成交量比"],
-    ["credit-to-equity", "equity-to-bond", "cds", "merton-model", "cross-asset-spillover", "股债溢出", "信用债动量", "资本结构传导"],
-    ["t-plus-1", "pdt", "pattern-day-trader", "finra-4210", "gfv", "luld", "mwcb", "wash-sale", "美股结算", "洗售", "美股熔断", "组合保证金"],
-    ["occ", "exercise-by-exception", "pin-risk", "early-assignment", "ex-dividend", "soq", "am-settlement", "box-spread", "期权行权", "提前指派", "钉扎风险", "箱式价差"],
-    ["covered-call", "cash-secured-put", "wheel-strategy", "collar", "pmcc", "0dte", "bxm", "备兑看涨", "现金担保看跌", "车轮策略", "领口保护"],
-    ["eip-2612", "permit-phishing", "erc20-approval", "stablecoin-depeg", "sequencer-downtime", "escape-hatch", "honeypot", "授权钓鱼", "稳定币脱锚", "排序器停机", "跨链桥", "蜜罐代币"],
-    ["effective-spread", "realized-spread", "quoted-spread", "eq-ratio", "rule-605", "price-improvement", "有效价差", "已实现价差", "报价价差", "价格改善"],
-    ["pfof", "wholesaler", "internalization", "make-take", "rule-606", "rule-612", "sub-penny", "bjzz", "订单流付费", "批发商", "内部化", "次美分"],
-    ["qmt", "miniqmt", "xtquant", "xtdata", "xttrader", "vnpy_xt", "迅投", "券商终端", "broker-terminal", "ptrade"],
-    ["program-trading", "程序化交易", "程序化交易报告", "高频认定", "高频交易", "hft-threshold", "报告制度", "异常交易行为", "瞬时撤单", "流量费", "撤单费", "csrc", "证监会"],
-    ["bse", "北交所", "北京证券交易所", "价格笼子", "price-cage", "涨跌停", "price-limit", "印花税", "stamp-duty", "过户费", "集合竞价", "a-share-rules"],
-    ["dma", "多空收益互换", "贴水", "negative-basis", "backwardation", "雪球", "snowball", "微盘", "micro-cap", "指数增强", "index-enhancement", "market-neutral", "市场中性", "中性产品", "china-quant"],
-    ["factor-preprocessing", "因子预处理", "再标准化", "restandardization", "robust-zscore", "robustzscorenorm", "去极值", "winsorize", "中性化", "icir", "ic_ir", "rank-ic", "rankic", "因子合成", "factor-composite", "fillna"],
-    ["ch-3", "ch3", "ch-4", "ch4", "china-three-factor", "china-four-factor", "q-factor", "qfactor", "壳价值", "异象复现", "anomaly-replication", "china-anomalies", "size-and-value-china"],
-    ["news-trading", "formula-news", "bwenews", "新闻交易", "快讯交易", "假新闻反手", "做市商反制"],
-    ["imn", "impact-margin-notional", "adl-ranking", "liquidation-waterfall", "冲击保证金", "资金费率算法", "清算瀑布", "adl排名"],
-    ["token-loan", "call-option-mm", "operator-footprint", "借币期权", "做市协议", "控盘足迹", "扒庄", "盘前点火"],
-    ["rwa-perp", "stock-perp", "weekend-oracle", "orderbook-ewma", "股票永续", "周末预言机", "美股永续", "adr溢价"],
-    ["points-farming", "wear-rate", "rfq-mm", "olp", "sybil", "积分挖矿", "磨损率", "亏损返还", "国库做市", "反女巫"],
-    ["vol-por", "oi-por", "clawback", "dat", "mnav", "btc-yield", "profit-withdrawal", "leverage-ladder", "copy-trading", "unimmr", "币股", "盈利提现", "场外隔离", "浮盈滚仓", "跟单逆向选择", "刷量审计"],
-    ["fosr", "sofr", "fofr", "fda", "functional-data-analysis", "functional-regression", "pffr", "pfr", "refund", "scikit-fda", "skfda", "backtest-path", "函数型数据", "函数型回归", "路径评估", "回测路径"],
-    ["quantile-regression", "caviar", "pinball-loss", "check-loss", "conformal", "cqr", "elicitability", "fz0", "vulnerable-growth", "quantile-factor", "分位数回归", "分位交叉", "单调重排", "共形预测", "联合可引出"],
-    ["var", "svar", "bvar", "favar", "granger", "toda-yamamoto", "minnesota-prior", "irf", "fevd", "information-share", "hasbrouck", "向量自回归", "格兰杰因果", "脉冲响应", "方差分解", "信息份额", "明尼苏达先验"],
-    ["tradingview", "pine-script", "pinescript", "broker-emulator", "bar-magnifier", "pinets", "request.security", "lookahead_on", "fill_orders_on_standard_ohlc", "calc_on_order_fills", "重绘矩阵", "策略测试器"],
-    ["etf-arbitrage", "authorized-participant", "creation-redemption", "iopv", "inav", "custom-basket", "rule-6c-11", "nav-discount", "liquidity-mismatch", "etf套利", "申购赎回", "授权参与人", "折溢价", "现金替代", "qdii溢价"],
-    ["fundamental-law", "grinold", "transfer-coefficient", "effective-breadth", "strategy-risk", "主动管理基本定律", "传递系数", "有效宽度", "下注宽度", "大数定律", "亏损日概率"],
-    ["flip-test", "signal-inversion", "random-entry", "pre-registration", "反向信号测试", "随机入场", "研究预注册"],
-    ["overnight-financing", "overnight-swap", "隔夜融资", "过夜费", "过夜利息"],
-    ["glosten-milgrom", "sequential-trade", "格罗斯滕-米尔格罗姆", "序贯交易模型"],
-    ["trader-taxonomy", "utilitarian-trader", "futile-trader", "profit-motivated", "zero-sum", "counterparty-economics", "交易者三分法", "功利型交易者", "徒劳型交易者", "逐利型交易者", "零和对手方", "谁会亏钱"],
-    ["order-anticipator", "quote-matching", "penny-jumping", "stop-hunting", "订单预测者", "贴单抢档", "扫止损", "清算狩猎", "逼空控盘"],
-    ["bluffer", "spoofing", "虚张声势", "幌骗"],
-    ["qtmath", "quant-trading-math", "51bodila", "qtmath-check", "qtmath-mcp"],
-    ["gann", "gann-swing", "swing-chart", "hilo-activator", "江恩", "江恩摆动图", "三日图", "摆动图"],
-    ["vwap-bands", "vwap-circularity", "balance-day", "initiative-day", "vwap标准差", "均衡日", "失衡趋势日"],
-    ["latency-arbitrage", "latency-race", "latency-cliff", "sniping", "stale-quote", "colocation", "延迟套利", "抢跑", "速度竞赛", "陈旧报价", "托管机房", "延迟悬崖"],
-    ["frequent-batch-auction", "batch-auction", "fba", "uniform-price", "discrete-batch", "批次拍卖", "批次撮合", "统一清算价", "离散批次"],
-    ["speed-bump", "d-limit", "crumbling-quote", "iex", "速度缓冲", "报价崩解信号", "盘绕光纤", "反延迟套利设计"],
-    ["spsc", "ring-buffer", "false-sharing", "hot-path", "无锁环形队列", "伪共享", "热路径"],
-    ["sbe", "simple-binary-encoding", "null-value", "flyweight", "哨兵值", "零拷贝编解码"],
-    ["hft-firm", "market-maker-economics", "spread-capture", "latency-rank", "hft收入结构", "做市商经济学", "价差捕获", "延迟排名"],
-]
+
+def load_privacy_patterns(root: Path = REPO_ROOT) -> list[str]:
+    patterns = list(PRIVACY_PATTERNS)
+    local_file = root / ".local-private" / "privacy_patterns.txt"
+    if local_file.exists():
+        for line in local_file.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s and not s.startswith("#"):
+                patterns.append(s)
+    return patterns
+
+
+def load_synonym_groups(path: Path = SYNONYMS_JSON) -> list[list[str]]:
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return [list(grp) for grp in data if isinstance(grp, list)]
+
+
+SYNONYM_GROUPS: list[list[str]] = load_synonym_groups()
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)
 for _grp in SYNONYM_GROUPS:
@@ -235,6 +121,10 @@ for _grp in SYNONYM_GROUPS:
 ASCII_TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9_+-]*")
 CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
 MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
+
+
+def _is_ascii(text: str) -> bool:
+    return all(ord(ch) < 128 for ch in text)
 
 
 def _strip_quotes(val: str) -> str:
@@ -328,20 +218,46 @@ def tokenize(text: str, *, include_cjk_unigrams: bool = True) -> list[str]:
 
 
 def expand_query_tokens(query: str) -> tuple[list[str], set[str]]:
-    """Return primary tokens and expanded synonym tokens."""
+    """Return primary tokens and expanded synonym tokens with ASCII token-boundary safety."""
     primary = tokenize(query, include_cjk_unigrams=True)
+    primary_set = set(primary)
     expanded: set[str] = set()
     low_q = query.lower()
 
-    # Check direct hits in synonym table (including multi-char CJK terms in raw query)
     for key, grp in _SYN_LOOKUP.items():
-        if key in low_q or key in primary:
+        matched = False
+        if _is_ascii(key):
+            if key in primary_set:
+                matched = True
+            elif ("-" in key or " " in key or "_" in key or "." in key) and re.search(
+                rf"(?<![a-z0-9]){re.escape(key)}(?![a-z0-9])", low_q
+            ):
+                matched = True
+        else:
+            if (len(key) >= 2 and key in low_q) or key in primary_set:
+                matched = True
+        if matched:
             for term in grp:
                 expanded.update(tokenize(term, include_cjk_unigrams=False))
                 if len(term) == 1:
                     expanded.add(term)
-    expanded -= set(primary)
+    expanded -= primary_set
     return primary, expanded
+
+
+def compute_kb_fingerprint(root: Path = REPO_ROOT) -> str:
+    """Deterministic content fingerprint over all kb/**/*.md files."""
+    kb_dir = root / "kb"
+    h = hashlib.sha256()
+    if not kb_dir.exists():
+        return h.hexdigest()[:16]
+    for path in sorted(kb_dir.rglob("*.md")):
+        rel = path.relative_to(root).as_posix()
+        h.update(rel.encode("utf-8"))
+        h.update(b"\0")
+        h.update(path.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()[:16]
 
 
 def collect_cards(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
@@ -380,7 +296,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
     for c in cards:
         by_domain[c["domain"]].append(c)
 
-    # 1. index.json (compact precompiled search payload)
+    # 1. index.json (full-body searchable index + deterministic content fingerprint)
     index_records = []
     for c in cards:
         index_records.append(
@@ -393,16 +309,18 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
                 "markets": c["markets"],
                 "tags": c["tags"],
                 "evidence": c["evidence"],
+                "sources": c["sources"],
                 "updated": c["updated"],
                 "summary": c["summary"],
                 "path": c["path"],
                 "lines": c["lines"],
                 "headings": c["headings"],
-                "body_excerpt": c["body"][:2500],
+                "body": c["body"],
             }
         )
     index_payload = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "fingerprint": compute_kb_fingerprint(root),
         "card_count": len(cards),
         "domains": {
             d: {"zh": zh, "en": en, "count": len(by_domain.get(d, []))}
@@ -436,7 +354,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
 
     for dom, (zh, en) in DOMAIN_META.items():
         dom_cards = sorted(by_domain.get(dom, []), key=lambda x: (x["subdomain"], x["id"]))
-        idx_lines.extend(["", f"<a id=\"{dom}\"></a>", f"## {dom} · {zh} ({en})", ""])
+        idx_lines.extend(["", f'<a id="{dom}"></a>', f"## {dom} · {zh} ({en})", ""])
         if not dom_cards:
             idx_lines.append("_暂无卡片。_")
             continue
@@ -460,7 +378,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
         "# quant-field-notes",
         "",
         "> Structured, on-demand quantitative trading knowledge base for humans and AI agents.",
-        "> Use progressive disclosure: run `python3 scripts/kb.py query \"<keywords>\" --top 5` first, then read only the top 1-3 matched cards. Never bulk-load `kb/`.",
+        '> Use progressive disclosure: run `python3 scripts/kb.py query "<keywords>" --top 5` first, then read only the top 1-3 matched cards. Never bulk-load `kb/`.',
         "",
         "## Entry Points",
         "- [README.md](README.md): Repository overview, license attribution, and installation.",
@@ -485,6 +403,17 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
     return index_payload, index_md, llms_txt
 
 
+def _load_fresh_index(root: Path = REPO_ROOT) -> dict[str, Any]:
+    idx_path = root / "index.json"
+    if idx_path.exists():
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
+        if data.get("fingerprint") == compute_kb_fingerprint(root):
+            return data
+        print("WARN: index.json is out of date; rebuilding in-memory (run `python3 scripts/kb.py build`).", file=sys.stderr)
+    data, _, _ = build_artifacts(root)
+    return data
+
+
 def cmd_build(root: Path = REPO_ROOT) -> int:
     payload, index_md, llms_txt = build_artifacts(root)
     (root / "index.json").write_text(
@@ -497,12 +426,7 @@ def cmd_build(root: Path = REPO_ROOT) -> int:
 
 
 def cmd_map(as_json: bool, root: Path = REPO_ROOT) -> int:
-    idx_path = root / "index.json"
-    if idx_path.exists():
-        data = json.loads(idx_path.read_text(encoding="utf-8"))
-    else:
-        data, _, _ = build_artifacts(root)
-
+    data = _load_fresh_index(root)
     tag_counts: Counter[str] = Counter()
     for c in data["cards"]:
         tag_counts.update(c.get("tags", []))
@@ -556,7 +480,6 @@ def score_cards(
     if not primary_tokens and not expanded_tokens:
         return [(1.0, c) for c in filtered]
 
-    # Build field-weighted term frequencies per doc
     doc_tfs: list[Counter[str]] = []
     doc_lens: list[float] = []
     df: Counter[str] = Counter()
@@ -571,12 +494,12 @@ def score_cards(
             ),
             (c.get("summary", ""), 3.0),
             (" ".join(c.get("headings", [])), 2.0),
-            (c.get("body_excerpt", c.get("body", "")[:2500]), 1.0),
+            (" ".join(c.get("sources", [])), 1.5),
+            (c.get("body", c.get("body_excerpt", "")), 1.0),
         ]
         seen_in_doc: set[str] = set()
         for text, weight in fields:
             for tok in tokenize(text, include_cjk_unigrams=True):
-                # Downweight single CJK chars relative to bigrams/words
                 tok_w = weight * (0.25 if len(tok) == 1 and "\u4e00" <= tok <= "\u9fff" else 1.0)
                 tf[tok] += tok_w
                 seen_in_doc.add(tok)
@@ -607,7 +530,6 @@ def score_cards(
             s += w * _bm25(tf_map, dl, tok)
         for tok in expanded_tokens:
             s += 0.45 * _bm25(tf_map, dl, tok)
-        # Exact substring bonus in title/id/summary
         if q_low and (q_low in c.get("title", "").lower() or q_low in c.get("id", "").lower()):
             s += 5.0
         elif q_low and q_low in c.get("summary", "").lower():
@@ -620,14 +542,8 @@ def score_cards(
 
 
 def cmd_query(args: argparse.Namespace, root: Path = REPO_ROOT) -> int:
-    idx_path = root / "index.json"
-    if idx_path.exists():
-        data = json.loads(idx_path.read_text(encoding="utf-8"))
-        cards = data["cards"]
-    else:
-        data, _, _ = build_artifacts(root)
-        cards = data["cards"]
-
+    data = _load_fresh_index(root)
+    cards = data["cards"]
     hits = score_cards(
         cards,
         args.query,
@@ -706,7 +622,120 @@ def cmd_show(target: str, section: str | None, root: Path = REPO_ROOT) -> int:
     return 0
 
 
-def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str], list[str]]:
+def _normalize_rel(root: Path, raw_path: str) -> str:
+    p = Path(raw_path)
+    if p.is_absolute():
+        try:
+            return p.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            return p.as_posix()
+    return p.as_posix().lstrip("./")
+
+
+def get_changed_kb_files(root: Path = REPO_ROOT) -> set[str]:
+    """Return relative POSIX paths of modified or untracked kb/**/*.md files."""
+    changed: set[str] = set()
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(root), "-c", "core.quotepath=false", "status", "--porcelain", "-uall", "--", "kb"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        for line in res.stdout.splitlines():
+            if len(line) < 4:
+                continue
+            status = line[:2]
+            if "D" in status:
+                continue
+            rel = line[3:].strip()
+            if " -> " in rel:
+                rel = rel.split(" -> ", 1)[1].strip()
+            rel = rel.strip('"')
+            if rel.startswith("kb/") and rel.endswith(".md") and (root / rel).exists():
+                changed.add(rel)
+    except (subprocess.SubprocessError, OSError):
+        pass
+    return changed
+
+
+def _extract_h2_sections(body: str) -> list[tuple[str, list[str]]]:
+    sections: list[tuple[str, list[str]]] = []
+    cur_title: str | None = None
+    cur_lines: list[str] = []
+    in_code = False
+    for line in body.splitlines():
+        s = line.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+        if not in_code and s.startswith("## "):
+            if cur_title is not None:
+                sections.append((cur_title, cur_lines))
+            cur_title = s[3:].strip()
+            cur_lines = []
+        elif cur_title is not None:
+            cur_lines.append(line)
+    if cur_title is not None:
+        sections.append((cur_title, cur_lines))
+    return sections
+
+
+def _check_changed_card_strict(rel: str, meta: dict[str, Any], body: str, errors: list[str]) -> None:
+    """Stricter schema & structural checks applied to new/edited cards without blocking legacy debt."""
+    cid = str(meta.get("id", ""))
+    if cid and not KEBAB_RE.match(cid):
+        errors.append(f"{rel}: id '{cid}' must be lowercase kebab-case")
+
+    upd = str(meta.get("updated", ""))
+    if upd and not DATE_RE.match(upd):
+        errors.append(f"{rel}: updated '{upd}' must be YYYY-MM-DD")
+
+    sources = meta.get("sources")
+    if not isinstance(sources, list) or not [s for s in sources if isinstance(s, str) and s.strip()]:
+        errors.append(f"{rel}: missing or empty frontmatter 'sources' list")
+
+    tags = meta.get("tags")
+    if not isinstance(tags, list) or not (3 <= len(tags) <= 12):
+        errors.append(f"{rel}: tags should contain 3-12 entries (got {len(tags) if isinstance(tags, list) else 0})")
+    else:
+        bad_tags = [t for t in tags if not isinstance(t, str) or not KEBAB_RE.match(t)]
+        if bad_tags:
+            errors.append(f"{rel}: tags must be lowercase kebab-case: {bad_tags}")
+
+    summary_txt = str(meta.get("summary", "")).strip()
+    if len(summary_txt) > 150:
+        errors.append(f"{rel}: summary too long ({len(summary_txt)} chars > 150)")
+
+    if meta.get("kind") == "glossary":
+        return
+
+    non_empty_top = [l.strip() for l in body.splitlines() if l.strip()][:15]
+    if not any("核心判断" in l for l in non_empty_top):
+        errors.append(f"{rel}: missing '核心判断' callout near top of card")
+
+    h2_sections = _extract_h2_sections(body)
+    h2_titles = [t for t, _ in h2_sections]
+    if not any(any(kw in t for kw in FAILURE_H2_KEYWORDS) for t in h2_titles):
+        errors.append(f"{rel}: missing failure-mode/boundary H2 section (e.g. '失效方式与反面证据')")
+
+    rel_sec = [lines for t, lines in h2_sections if "关联卡片" in t]
+    if not rel_sec:
+        errors.append(f"{rel}: missing '## 关联卡片' section")
+    else:
+        rel_text = "\n".join(rel_sec[0])
+        md_links = [
+            tgt for tgt in MD_LINK_RE.findall(rel_text) if not tgt.startswith(("http://", "https://", "#"))
+        ]
+        if not md_links:
+            errors.append(f"{rel}: '## 关联卡片' must contain at least one relative .md link")
+
+
+def run_lint(
+    root: Path = REPO_ROOT,
+    *,
+    strict: bool = False,
+    changed_files: set[str] | None = None,
+) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     kb_dir = root / "kb"
@@ -716,8 +745,10 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
         errors.append("Missing kb/ directory.")
         return errors, warnings
 
+    card_count = 0
     # 1. Validate every card under kb/
     for path in sorted(kb_dir.rglob("*.md")):
+        card_count += 1
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(text)
@@ -752,6 +783,9 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
         for bad in SESSION_RESIDUE_PATTERNS:
             if bad in text:
                 errors.append(f"{rel}: conversational session residue detected: '{bad}'")
+
+        if changed_files is not None and rel in changed_files:
+            _check_changed_card_strict(rel, meta, body, errors)
 
         # Quality density & table integrity guards
         summary_txt = str(meta.get("summary", "")).strip()
@@ -843,11 +877,15 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
         if line_count > 380 and meta.get("kind") != "glossary":
             warnings.append(f"{rel}: {line_count} lines (>380 line guideline)")
 
-    # 2. Validate relative markdown links across all .md files
+    # 2. Validate relative markdown links across all tracked/repo .md files
+    ignored_dirs = {".git", "__pycache__", ".local-private", ".venv", ".pytest_cache"}
+    ignored_scratch = {".kb-scan-proposal.md", ".ethan-scan-proposal.md", ".kb-scan-s2-report.md"}
     for md_path in sorted(root.rglob("*.md")):
-        if ".git" in md_path.parts or ".local-private" in md_path.parts:
+        if any(part in ignored_dirs for part in md_path.parts):
             continue
         rel = md_path.relative_to(root).as_posix()
+        if rel in ignored_scratch:
+            continue
         text = md_path.read_text(encoding="utf-8")
         in_code = False
         for line in text.splitlines():
@@ -859,10 +897,7 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
             line_no_code = re.sub(r"`[^`]*`", "", line)
             for raw_target in MD_LINK_RE.findall(line_no_code):
                 target = raw_target.strip().split()[0]
-                if (
-                    not target
-                    or target.startswith(("http://", "https://", "mailto:", "#"))
-                ):
+                if not target or target.startswith(("http://", "https://", "mailto:", "#")):
                     continue
                 clean_target = target.split("#", 1)[0]
                 if not clean_target:
@@ -871,16 +906,11 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
                 if not resolved.exists():
                     errors.append(f"{rel}: broken relative link -> '{raw_target}'")
 
-    # 3. Privacy and secret leak guard across repo files
-    compiled_priv = [re.compile(p) for p in PRIVACY_PATTERNS]
-    skip_files = {"scripts/kb.py", "tests/test_kb.py", "index.json"}
+    # 3. Privacy and secret leak guard across repo files (public generic + local private file)
+    compiled_priv = [re.compile(p) for p in load_privacy_patterns(root)]
+    skip_files = {"scripts/kb.py", "tests/test_kb.py", "index.json"} | ignored_scratch
     for fpath in sorted(root.rglob("*")):
-        if (
-            not fpath.is_file()
-            or ".git" in fpath.parts
-            or "__pycache__" in fpath.parts
-            or ".local-private" in fpath.parts
-        ):
+        if not fpath.is_file() or any(part in ignored_dirs for part in fpath.parts):
             continue
         rel = fpath.relative_to(root).as_posix()
         if rel in skip_files:
@@ -894,7 +924,7 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
             if m:
                 errors.append(f"{rel}: privacy/secret guard matched '{m.group(0)}'")
 
-    # 4. Strict freshness check for generated files
+    # 4. Strict freshness check for generated files & README card count consistency
     if strict:
         expected_payload, expected_index_md, expected_llms_txt = build_artifacts(root)
         expected_json = json.dumps(expected_payload, ensure_ascii=False, indent=2) + "\n"
@@ -907,26 +937,210 @@ def run_lint(root: Path = REPO_ROOT, *, strict: bool = False) -> tuple[list[str]
             if not fp.exists() or fp.read_text(encoding="utf-8") != expected:
                 errors.append(f"{fname}: out of date (run `python3 scripts/kb.py build`)")
 
+        readme_fp = root / "README.md"
+        if readme_fp.exists():
+            rtxt = readme_fp.read_text(encoding="utf-8")
+            for pat in (r"收录\s*\*\*(\d+)\s*篇\*\*", r"九大知识主题（(\d+)\s*篇）"):
+                for m in re.finditer(pat, rtxt):
+                    if int(m.group(1)) != card_count:
+                        errors.append(
+                            f"README.md: card count mismatch ({m.group(1)} != actual {card_count})"
+                        )
+
     return errors, warnings
 
 
-def cmd_lint(strict: bool, root: Path = REPO_ROOT) -> int:
-    errors, warnings = run_lint(root, strict=strict)
+def cmd_lint(
+    strict: bool,
+    *,
+    changed: bool = False,
+    files: list[str] | None = None,
+    root: Path = REPO_ROOT,
+) -> int:
+    changed_set: set[str] | None = None
+    if files:
+        changed_set = {_normalize_rel(root, f) for f in files}
+    elif changed:
+        changed_set = get_changed_kb_files(root)
+
+    errors, warnings = run_lint(root, strict=strict, changed_files=changed_set)
     for w in warnings:
         print(f"WARN: {w}")
     for e in errors:
         print(f"ERROR: {e}", file=sys.stderr)
-    if errors:
-        print(f"\nLint FAILED: {len(errors)} error(s), {len(warnings)} warning(s).", file=sys.stderr)
+    if errors or (strict and warnings):
+        print(
+            f"\nLint FAILED: {len(errors)} error(s), {len(warnings)} warning(s).",
+            file=sys.stderr,
+        )
         return 1
     print(f"Lint PASSED: 0 errors, {len(warnings)} warning(s).")
+    return 0
+
+
+def cmd_gate(*, no_build: bool = False, changed: bool = False, root: Path = REPO_ROOT) -> int:
+    """Canonical verification gate shared across CI, ethan-scan, ask-ethan, and local workers."""
+    if not no_build:
+        rc = cmd_build(root)
+        if rc != 0:
+            return rc
+    rc = cmd_lint(strict=True, changed=changed, root=root)
+    if rc != 0:
+        return rc
+    suites = ["tests", "skills/ethan-audit/tests", "skills/ethan-diagnose/tests"]
+    for suite in suites:
+        suite_path = root / suite
+        if not suite_path.exists():
+            continue
+        res = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", str(suite_path)],
+            cwd=str(root),
+        )
+        if res.returncode != 0:
+            return res.returncode
+    return 0
+
+
+_CITATION_RE = re.compile(
+    r"\b(?:[A-Z][A-Za-z'\-]+(?:\s+et\s+al\.|\s*(?:&|and)\s*[A-Z][A-Za-z'\-]+)?\s*(?:\((?:18|19|20)\d{2}\)|(?:18|19|20)\d{2}\b)|"
+    r"(?:QJE|JFE|RFS|JFQA|JFM|JBF|JPM|FAJ|JOIM|Econometrica|AER|NBER|SSRN\s*\d+|arXiv:\d+\.\d+|Form\s+S-1|Rule\s+\d+[a-z0-9\-]*))"
+)
+_FORMULA_RE = re.compile(r"(\\pm|\\mp|\\le|\\ge|\\approx|\$\$|\b(?:Sharpe|CAGR|ROC|IR|ICIR)\b)")
+_NUMERIC_UNIT_RE = re.compile(
+    r"(?:(?:\\\$|\$)\d[\d,\.]*(?:[MBK]\b)?|\b\d[\d,\.]*\s*(?:%|bps|µs|us|ms|ns|亿|万|×)|\b\d[\d,\.]*[MB]\b)"
+)
+
+
+def _frontmatter_end_line(text: str) -> int:
+    if not text.startswith("---\n") and not text.startswith("---\r\n"):
+        return 0
+    lines = text.splitlines()
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            return i + 1  # 1-based line number of closing '---'
+    return 0
+
+
+def _get_added_lines(root: Path, rel: str) -> list[tuple[int, str]]:
+    """Return (1-based line_no, text) for added lines via git diff, or full file if untracked."""
+    full_path = root / rel
+    try:
+        tracked = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", rel],
+            capture_output=True,
+            text=True,
+        )
+        if tracked.returncode != 0:
+            return list(enumerate(full_path.read_text(encoding="utf-8").splitlines(), 1))
+        diff = subprocess.run(
+            ["git", "-C", str(root), "diff", "-U0", "HEAD", "--", rel],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        added: list[tuple[int, str]] = []
+        cur_line = 0
+        for raw in diff.stdout.splitlines():
+            if raw.startswith("@@"):
+                m = re.search(r"\+(\d+)", raw)
+                if m:
+                    cur_line = int(m.group(1))
+            elif raw.startswith("+") and not raw.startswith("+++"):
+                added.append((cur_line, raw[1:]))
+                cur_line += 1
+        if added:
+            return added
+    except (subprocess.SubprocessError, OSError):
+        pass
+    return list(enumerate(full_path.read_text(encoding="utf-8").splitlines(), 1))
+
+
+def cmd_claims(
+    *,
+    changed: bool = False,
+    files: list[str] | None = None,
+    anchors_path: str | None = None,
+    root: Path = REPO_ROOT,
+) -> int:
+    """Extract formulas, citations, and numeric claims from target cards to feed Stage 3 review."""
+    if files:
+        targets = sorted({_normalize_rel(root, f) for f in files if (root / _normalize_rel(root, f)).exists()})
+    elif changed:
+        targets = sorted(get_changed_kb_files(root))
+    else:
+        print("Pass --changed or --files <path...>.", file=sys.stderr)
+        return 1
+
+    if not targets:
+        print("No target kb/**/*.md files found.")
+        return 0
+
+    anchor_text = ""
+    if anchors_path:
+        ap = Path(anchors_path)
+        if not ap.is_absolute():
+            ap = root / ap
+        if not ap.exists():
+            print(f"ERROR: anchors file not found: {ap}", file=sys.stderr)
+            return 1
+        anchor_text = ap.read_text(encoding="utf-8").lower()
+
+    print(f"# Stage 3 Claims & Math Audit Worksheet ({len(targets)} file(s))\n")
+    for rel in targets:
+        full_text = (root / rel).read_text(encoding="utf-8")
+        fm_end = _frontmatter_end_line(full_text)
+        meta, _ = parse_frontmatter(full_text)
+        added = _get_added_lines(root, rel)
+
+        math_hits: list[str] = []
+        cite_hits: list[str] = []
+        num_hits: list[str] = []
+        in_display_math = False
+
+        for lno, line in added:
+            if lno <= fm_end:
+                continue
+            s = line.strip()
+            if not s:
+                continue
+            if s.startswith("$$"):
+                if s == "$$" or s.count("$$") == 1:
+                    in_display_math = not in_display_math
+                else:
+                    math_hits.append(f"  - L{lno}: {s[:140]}")
+                continue
+            if in_display_math or _FORMULA_RE.search(s):
+                math_hits.append(f"  - L{lno}: {s[:140]}")
+            cites = _CITATION_RE.findall(s)
+            if cites:
+                flags = []
+                for c in dict.fromkeys(cites):
+                    clow = c.lower()
+                    in_anchor = (not anchor_text) or (clow in anchor_text)
+                    flags.append(c if in_anchor else f"{c} [CHECK-ANCHOR]")
+                cite_hits.append(f"  - L{lno}: {', '.join(flags)}")
+            nums = _NUMERIC_UNIT_RE.findall(s)
+            if nums:
+                num_hits.append(f"  - L{lno}: {', '.join(dict.fromkeys(nums))}")
+
+        print(f"## {rel} (`{meta.get('id', '?')}`, `{meta.get('evidence', '?')}`)")
+        print(f"- **Check 0 (Math / Sign / Ratio lines: {len(math_hits)})**")
+        for h in math_hits[:20]:
+            print(h)
+        print(f"- **Citations ({len(cite_hits)} lines)**")
+        for h in cite_hits[:20]:
+            print(h)
+        print(f"- **Numeric Claims ({len(num_hits)} lines)**")
+        for h in num_hits[:20]:
+            print(h)
+        print()
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="quant-kb",
-        description="On-demand CLI for quant-field-notes (build / map / query / show / lint).",
+        description="On-demand CLI for quant-field-notes (build / map / query / show / lint / gate / claims).",
     )
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -949,7 +1163,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_s.add_argument("--section", help="Optional H2 section substring to extract")
 
     p_l = sub.add_parser("lint", help="Validate schema, links, Claude residue, and privacy")
-    p_l.add_argument("--strict", action="store_true", help="Also verify generated indexes are up to date")
+    p_l.add_argument("--strict", action="store_true", help="Fail on warnings and verify generated indexes & README counts")
+    p_l.add_argument("--changed", action="store_true", help="Enforce strict schema & section checks on modified/untracked kb/ cards")
+    p_l.add_argument("--files", nargs="+", help="Explicit relative card paths for strict changed-card checks")
+
+    p_g = sub.add_parser("gate", help="Run canonical build + strict lint + all 3 unittest suites")
+    p_g.add_argument("--no-build", action="store_true", help="Skip build step (recommended in CI to catch stale artifacts)")
+    p_g.add_argument("--changed", action="store_true", help="Also run changed-card strict schema checks")
+
+    p_c = sub.add_parser("claims", help="Extract formulas, citations, and numeric claims for Stage 3 independent audit")
+    p_c.add_argument("--changed", action="store_true", help="Inspect modified/untracked kb/**/*.md files")
+    p_c.add_argument("--files", nargs="+", help="Explicit relative kb/**/*.md paths to inspect")
+    p_c.add_argument("--anchors", help="Optional Stage 1 proposal / anchor file to cross-check citations against")
 
     return p
 
@@ -965,7 +1190,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "show":
         return cmd_show(args.target, args.section)
     if args.cmd == "lint":
-        return cmd_lint(args.strict)
+        return cmd_lint(args.strict, changed=args.changed, files=args.files)
+    if args.cmd == "gate":
+        return cmd_gate(no_build=args.no_build, changed=args.changed)
+    if args.cmd == "claims":
+        return cmd_claims(changed=args.changed, files=args.files, anchors_path=args.anchors)
     return 1
 
 

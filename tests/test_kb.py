@@ -25,8 +25,9 @@ class TestKnowledgeBase(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_strict_lint_passes_on_repo(self) -> None:
-        errors, _warnings = kb.run_lint(REPO_ROOT, strict=True)
+        errors, warnings = kb.run_lint(REPO_ROOT, strict=True)
         self.assertEqual(errors, [], f"Unexpected lint errors: {errors}")
+        self.assertEqual(warnings, [], f"Unexpected lint warnings: {warnings}")
 
     def test_bilingual_queries_hit_expected_cards(self) -> None:
         cases = [
@@ -102,6 +103,99 @@ class TestKnowledgeBase(unittest.TestCase):
         self.assertEqual(meta["tags"], ["alpha", "beta"])
         self.assertEqual(meta["sources"], ["Paper A", "Paper B"])
         self.assertEqual(kb.extract_headings(body), ["Section 1"])
+
+    def test_ascii_synonym_boundary_no_false_substring_match(self) -> None:
+        # "sr" is a synonym for "sharpe", but must NOT trigger inside "strategy"
+        _, expanded = kb.expand_query_tokens("strategy layout")
+        self.assertNotIn("sharpe", expanded)
+        # Direct token "sr" MUST still expand to "sharpe"
+        _, expanded_sr = kb.expand_query_tokens("sr comparison")
+        self.assertIn("sharpe", expanded_sr)
+
+    def test_changed_card_strict_checks_and_local_privacy_patterns(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "kb" / "03-backtesting-validation").mkdir(parents=True)
+            (tmp / ".local-private").mkdir(parents=True)
+            (tmp / ".local-private" / "privacy_patterns.txt").write_text(
+                "# local custom token\n\\bsecret_project_x\\b\n",
+                encoding="utf-8",
+            )
+            card = tmp / "kb" / "03-backtesting-validation" / "sample.md"
+            card.write_text(
+                "---\n"
+                "id: Bad_ID\n"
+                'title: "Sample"\n'
+                "domain: 03-backtesting-validation\n"
+                "kind: concept\n"
+                "tags: [only-one]\n"
+                "evidence: empirical\n"
+                "updated: 2026/12/11\n"
+                'summary: "A valid length summary for testing changed checks."\n'
+                "---\n\n"
+                "# Sample\n\n"
+                + ("Dense quant text without required headings. " * 25)
+                + "\nLeaked secret_project_x here.\n",
+                encoding="utf-8",
+            )
+            rel = "kb/03-backtesting-validation/sample.md"
+            errors, _ = kb.run_lint(tmp, strict=False, changed_files={rel})
+            joined = "\n".join(errors)
+            self.assertIn("lowercase kebab-case", joined)
+            self.assertIn("YYYY-MM-DD", joined)
+            self.assertIn("missing or empty frontmatter 'sources'", joined)
+            self.assertIn("tags should contain 3-12", joined)
+            self.assertIn("核心判断", joined)
+            self.assertIn("failure-mode/boundary H2", joined)
+            self.assertIn("关联卡片", joined)
+            self.assertIn("secret_project_x", joined)
+
+    def test_claims_flags_unanchored_citations_and_missing_anchor_file(self) -> None:
+        import contextlib, io
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "kb" / "04-execution-microstructure").mkdir(parents=True)
+            card = tmp / "kb" / "04-execution-microstructure" / "demo.md"
+            card.write_text(
+                "---\n"
+                "id: exec-demo\n"
+                'title: "Demo"\n'
+                "domain: 04-execution-microstructure\n"
+                "kind: concept\n"
+                "tags: [hft, demo, test]\n"
+                "evidence: peer-reviewed\n"
+                "sources:\n"
+                '  - "Menkveld (2013)"\n'
+                '  - "Freelanced (2018)"\n'
+                "updated: 2026-12-11\n"
+                'summary: "Demo card for claims anchor check."\n'
+                "---\n\n"
+                "Verified Menkveld (2013) and freelanced Freelanced (2018) with $\\delta \\pm q$.\n",
+                encoding="utf-8",
+            )
+            anchors = tmp / "anchors.md"
+            anchors.write_text("Verified anchor: Menkveld (2013)\n", encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = kb.cmd_claims(
+                    files=["kb/04-execution-microstructure/demo.md"],
+                    anchors_path=str(anchors),
+                    root=tmp,
+                )
+            self.assertEqual(rc, 0)
+            out = buf.getvalue()
+            self.assertIn("Menkveld (2013)", out)
+            self.assertNotIn("Menkveld (2013) [CHECK-ANCHOR]", out)
+            self.assertIn("Freelanced (2018) [CHECK-ANCHOR]", out)
+            # Missing anchor file must fail non-zero
+            err_buf = io.StringIO()
+            with contextlib.redirect_stderr(err_buf):
+                rc_missing = kb.cmd_claims(
+                    files=["kb/04-execution-microstructure/demo.md"],
+                    anchors_path=str(tmp / "does-not-exist.md"),
+                    root=tmp,
+                )
+            self.assertEqual(rc_missing, 1)
 
 
 if __name__ == "__main__":

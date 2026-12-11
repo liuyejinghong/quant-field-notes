@@ -66,17 +66,17 @@ test -f "$KB_ROOT/scripts/kb.py" || { echo "ERROR: set QUANT_KB_ROOT to your qua
 当用户提供单篇文章、学术论文或脱敏实战复盘要求入库时：
 
 1. **先查重**：运行 `python3 "$KB_ROOT/scripts/kb.py" query "<主题>" --top 5`，决定**增补已有主卡**还是**新建原子卡**。
-2. **按单一规范编写**：遵循仓库内 [SCHEMA.md](../../SCHEMA.md)（含篇幅、Frontmatter、失效方式、相对链接与脱敏红线）及 [templates/](../../templates/) 对应模板。
-3. **登记元数据并跑全量门禁**（与 `ethan-scan` 保持同一套严格标准）：
-   - 更新 `sources/README.md` 与 `LOG.md`；若新增了卡片，同步更新 `README.md` 总篇数与对应领域篇数，并在 `scripts/kb.py`（`SYNONYM_GROUPS`）按需补充高频双语同义词；
-   - 在 `"$KB_ROOT"` 下运行完整构建、严格检查与全部 3 套单元测试：
+2. **按单一规范编写**：严格遵循仓库根 [SCHEMA.md](../../SCHEMA.md)（含 Frontmatter、必填 `sources`、CommonMark/KaTeX 卫生、引文锚点纪律与脱敏红线）及 [templates/](../../templates/) 对应模板；无法核实的年份、数字或出处直接省略或明确标注待核，绝不凭记忆补全。
+3. **登记元数据、做独立/数学核验并跑统一门禁**（与 `ethan-scan` 保持同一套严格标准）：
+   - 更新 `sources/README.md` 与 `LOG.md`；若新增了卡片，同步更新 `README.md` 篇数，并按需在 `scripts/synonyms.json` 补充高频双语别名；
+   - 在 `"$KB_ROOT"` 下运行统一门禁与审稿断言抽取：
      ```bash
      cd "$KB_ROOT" && \
-       python3 scripts/kb.py build && \
-       python3 scripts/kb.py lint --strict && \
-       python3 -m unittest discover -s tests && \
-       python3 -m unittest discover -s skills/ethan-audit/tests && \
-       python3 -m unittest discover -s skills/ethan-diagnose/tests
+       python3 scripts/kb.py gate --changed && \
+       python3 scripts/kb.py claims --changed
+     ```
+   - 涉及非平凡公式、微结构机制或外部实证数字时，必须按 `ethan-scan` Stage 3 的 **Check 0（数学符号/量纲/缩放不变性 + 机制时序）** 与独立只读视角复核（优先派发全新只读上下文），确认无误后再同步本地 `qmd`（如已配置）：
+     ```bash
      command -v qmd >/dev/null 2>&1 && qmd collection list 2>/dev/null | grep -q 'quant-field-notes' && (cd "$KB_ROOT" && qmd update && qmd embed)
      ```
-   - 确认 0 error 且全部单测通过后再汇报；仅在用户明确要求时提交或推送。
+   - 确认 0 error / 0 warning 且全部单测通过后再汇报；仅在用户明确要求时使用显式路径提交或推送。
