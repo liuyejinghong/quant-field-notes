@@ -9,9 +9,12 @@ tags: [twap, vwap, pov, almgren-chriss, optimal-execution, implementation-shortf
 evidence: peer-reviewed
 sources:
   - "Robert Almgren & Neil Chriss (2001), Optimal Execution of Portfolio Transactions, Journal of Risk"
+  - "Berkowitz, S. A., Logue, D. E. & Noser, E. A. (1988), The Total Cost of Transactions on the NYSE, Journal of Finance, 43(1), 97–112"
+  - "Madhavan, A. (2002), VWAP Strategies, Trading, 2002(1), 32–39"
+  - "Białkowski, J., Darolles, S. & Le Fol, G. (2008), Improving VWAP Strategies: A Dynamic Volume Approach, Journal of Banking & Finance, 32(9), 1709–1722"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Empirical institutional execution algorithms"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。"
 ---
 
@@ -26,7 +29,7 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 | 算法 | 拆单逻辑 | 适用场景 | 核心弱点 |
 | :--- | :--- | :--- | :--- |
 | **TWAP（时间加权）** | 在 $[0, T]$ 内按等时间间隔均匀拆出等量订单 | 流动性分布均匀、对成交量曲线不敏感、追求极简实现 | 易被高频“猎手”识别出固定周期脉冲；在低流动性午盘/深夜时段冲击偏大 |
-| **VWAP（成交量加权）** | 按历史日内 U 型成交量分布曲线 $v_t$ 比例分配每段目标量 | 考核基准为市场当日 VWAP 的被动/指数调仓 | 遇到突发新闻导致当日真实成交量曲线畸变时跟踪误差大 |
+| **VWAP（成交量加权）** | 按历史日内 U 型成交量分布曲线 $v_t$ 比例分配每段目标量（进阶版按 Białkowski et al. 2008 将量能拆为全市场成分与个股 ARMA/SETAR 动态成分以压降跟踪误差） | 考核基准为市场当日 VWAP 的被动/指数调仓 | 静态 U 型曲线遇突发新闻时跟踪误差大；母单占比过高时引发自身冲击抬升基准的循环假象（Madhavan, 2002） |
 | **POV（成交量占比）** | 实时监控市场成交量，按固定参与率（如 $5\%–15\%$）动态跟单 | 隐藏大单意图、顺应实时流动性波峰波谷 | 市场极度清淡时可能无法在收盘/截止前完成全部数量 |
 | **Almgren-Chriss（IS 最优）** | 最小化目标函数 $\mathbb{E}[\text{IS}] + \lambda \cdot \text{Var}[\text{IS}]$，求解解析执行轨迹 | 希望控制相对于下单时刻到达价（Arrival Price）的滑点与方差 | 依赖临时冲击 $\eta$、永久冲击 $\gamma$ 与波动率 $\sigma$ 的准确标定 |
 
@@ -59,11 +62,13 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 - **忽略多策略并发自我踩踏**：同一账户下多个子策略同时反向或同向执行大单未做内部净额轧差（Internal Netting），平白支付双倍市场冲击与手续费。
 - **在收盘/结算前最后 5 分钟强行赶进度**：若前期 POV 参与率设得太低导致尾盘堆单，最后几分钟被迫巨额市价清仓，造出最差执行价格。
 - **未在剧烈流动性枯竭时暂停拆单**：当盘口点差突然放大 5 倍以上时继续机械按 TWAP 发单，等于把筹码白送给趁火打劫的做市商。
+- **VWAP 基准考核诱发的逆向激励与自冲击（Madhavan, 2002）**：若执行台为追求“低于 VWAP 买入”而刻意延迟执行，在单边上涨行情中虽可能通过拉长执行窗口勉强贴近被推高后的 VWAP，却错失原始到达价造成巨大 Implementation Shortfall；且大单自身成交直接计入 VWAP 分母与分子，订单占当日成交量比例越高，VWAP 指标越容易掩盖真实冲击成本。
 
 ---
 
 ## 关联卡片
 
+- [VWAP、Anchored VWAP 与机构成交基准偏离](../09-indicators-factors/vwap-and-anchored-vwap.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 与平方根冲击定律](market-impact-kyle-amihud-sqrt.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)

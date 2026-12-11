@@ -11,7 +11,7 @@ sources:
   - "joshyattridge/smart-money-concepts (MIT) — FVG、Swing Highs/Lows、BOS/CHoCH 与 Order Block Python 实现"
   - "cantolab/forever-model (MIT) — 开源 FVG + SMT + OB 复刻实现与作者失效自述"
   - "Inner Circle Trader (ICT) price action taxonomy & quantitative falsification notes"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏、订单块、流动性扫荡）转化为可回测规则；核心警告在于多数开源波段识别依赖未来 K 线窗口导致严重重绘。"
 ---
 
@@ -67,6 +67,7 @@ bull_fvg = (low > high.shift(2)) & (close.shift(1) > open.shift(1))
 
 ## 关联卡片
 
+- [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](gann-swing-chart-and-pivot-breakout.md)
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](heikin-ashi-and-renko-bars.md)
 - [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)

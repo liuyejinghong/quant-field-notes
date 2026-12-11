@@ -216,6 +216,8 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["order-anticipator", "quote-matching", "penny-jumping", "stop-hunting", "订单预测者", "贴单抢档", "扫止损", "清算狩猎", "逼空控盘"],
     ["bluffer", "spoofing", "虚张声势", "幌骗"],
     ["qtmath", "quant-trading-math", "51bodila", "qtmath-check", "qtmath-mcp"],
+    ["gann", "gann-swing", "swing-chart", "hilo-activator", "江恩", "江恩摆动图", "三日图", "摆动图"],
+    ["vwap-bands", "vwap-circularity", "balance-day", "initiative-day", "vwap标准差", "均衡日", "失衡趋势日"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

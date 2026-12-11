@@ -11,7 +11,7 @@ sources:
   - "Hosoda, G. (1969), Ichimoku Kinko Hyo"
   - "Donchian, R. (1970) & Faith, C. (2007), Way of the Turtle"
   - "je-suis-tm/quant-trading (Apache-2.0) — Ichimoku & Donchian breakout rules"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "唐奇安通道通过滚动最高/最低价实现极简无参数平滑的趋势突破，一目均衡表则将其扩展为多周期中点均线与前移云带；两者均需警惕未来偏移线（Chikou Span）的工程误用。"
 ---
 
@@ -68,6 +68,7 @@ chikou_bull  = close > close.shift(26)  # 等价于 Chikou 高于 26 期前收�
 
 ## 关联卡片
 
+- [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](gann-swing-chart-and-pivot-breakout.md)
 - [布林带带宽、肯特纳通道与波动率挤压 Squeeze](bollinger-and-keltner-squeeze.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)

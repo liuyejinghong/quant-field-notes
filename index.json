@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 248,
+  "card_count": 249,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -45,7 +45,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 24
+      "count": 25
     }
   },
   "cards": [
@@ -4428,10 +4428,10 @@
         "implementation-shortfall"
       ],
       "evidence": "peer-reviewed",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。",
       "path": "kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md",
-      "lines": 69,
+      "lines": 74,
       "headings": [
         "1. 四大经典拆单算法对比",
         "2. Almgren-Chriss 最优执行轨迹核心直觉",
@@ -4439,7 +4439,7 @@
         "失效方式与常见陷阱",
         "关联卡片"
       ],
-      "body_excerpt": "# 机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行\n\n> **核心判断**：当订单规模超过盘口一档深度的数倍甚至占日均成交量（ADV）的 $1\\%$ 以上时，**执行轨迹本身就是策略收益的生死线**。慢拆单虽然降低即时冲击，却暴露于更长时间的价格波动风险；最优执行本质上是**冲击成本（Impact）** 与**时序风险（Timing Risk）** 之间的帕累托权衡。\n\n---\n\n## 1. 四大经典拆单算法对比\n\n| 算法 | 拆单逻辑 | 适用场景 | 核心弱点 |\n| :--- | :--- | :--- | :--- |\n| **TWAP（时间加权）** | 在 $[0, T]$ 内按等时间间隔均匀拆出等量订单 | 流动性分布均匀、对成交量曲线不敏感、追求极简实现 | 易被高频“猎手”识别出固定周期脉冲；在低流动性午盘/深夜时段冲击偏大 |\n| **VWAP（成交量加权）** | 按历史日内 U 型成交量分布曲线 $v_t$ 比例分配每段目标量 | 考核基准为市场当日 VWAP 的被动/指数调仓 | 遇到突发新闻导致当日真实成交量曲线畸变时跟踪误差大 |\n| **POV（成交量占比）** | 实时监控市场成交量，按固定参与率（如 $5\\%–15\\%$）动态跟单 | 隐藏大单意图、顺应实时流动性波峰波谷 | 市场极度清淡时可能无法在收盘/截止前完成全部数量 |\n| **Almgren-Chriss（IS 最优）** | 最小化目标函数 $\\mathbb{E}[\\text{IS}] + \\lambda \\cdot \\text{Var}[\\text{IS}]$，求解解析执行轨迹 | 希望控制相对于下单时刻到达价（Arrival Price）的滑点与方差 | 依赖临时冲击 $\\eta$、永久冲击 $\\gamma$ 与波动率 $\\sigma$ 的准确标定 |\n\n---\n\n## 2. Almgren-Chriss 最优执行轨迹核心直觉\n\n假设需在 $T$ 时间内卖出 $X$ 单位资产，分为 $N$ 步，每步卖出 $n_k$，剩余库存 $x_k$。总实施缺口（Implementation Shortfall）由**永久冲击**、**临时冲击**与**波动率方差**三部分构成：\n\n- 有效解给出指数衰减型的最优剩余库存轨迹：\n  $$x_j = \\frac{\\sinh(\\kappa(T - t_j))}{\\sinh(\\kappa T)} X, \\qquad \\kappa \\approx \\sqrt{\\frac{\\lambda \\sigma^2}{\\eta}}$$\n- **参数直觉**：\n  - 当**风险厌恶度 $\\lambda$** 或 **市场波动率 $\\sigma$** 极高时（$\\kappa$ 大）：轨迹**前重后轻（Front-Loaded）**，前期快速砍仓以锁定价格，避免后面暴跌踏空；\n  - 当**临时冲击系数 $\\eta$** 极高或风险中性（$\\lambda \\to 0$）时：$\\kappa \\to 0$，轨迹退化为**匀速直线（TWAP）**。\n\n---\n\n## 3. 实战落地抗侦测技巧\n\n1. **时间与数量随机化（Jitter）**：在 TWAP/POV 的子单间隔（如 $\\pm 30\\%$）与子单手数上加入随机扰动，防止被盘口做市商通过周期自相关侦测并抢跑（Front-Running）。\n2. **被动优先 + 超时追单混合路由**：每个时间片内先挂 BBO/Mid-Pegged 被动限价单（Maker）吃返佣或省点差，仅在进度落后于目标轨迹阈值时才转用 IOC 市价追补。\n3. **价格保护上限（Limit Price Cap）**：为所有拆单母单设置绝对最差成交限价（如偏离到达价不超过 $50\\text{ bps}$），防止流动性瞬间真空时算法盲目追高扫盘。\n4. **自适应盘口调度（Liquidity-Seeking）**：当盘口出现异常厚度的对手方挂单或暗池成交机会时，适当提前完成部分额度（Opportunistic Catch-Up）。\n\n---\n\n## 失效方式与常见陷阱\n\n- **固定时间整点触发 TWAP**：如每分钟整点 `00秒` 准时发单，在加密与期货市场上会被掠夺性高频策略精准狙击，每一分钟都被提前抬价吃单。\n- **忽略多策略并发自我踩踏**：同一账户下多个子策略同时反向或同向执行大单未做内部净额轧差（Internal Netting），平白支付双倍市场冲击与手续费。\n- **在收盘/结算前最后 5 分钟强行赶进度**：若前期 POV 参与率设得太低导致尾盘堆单，最后几分钟被迫巨额市价清仓，造出最差执行价格。\n- **未在剧烈流动性枯竭时暂停拆单**：当盘口点差突然放大 5 倍以上时继续机械按 TWAP 发单，等于把筹码白送给趁火打劫的做市商。\n\n---\n\n## 关联卡片\n\n- [市场冲击理论：Kyle's Lambda、Amihud 与平方根冲击定律](market-impact-kyle-amihud-sqrt.md)\n- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)\n- [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)"
+      "body_excerpt": "# 机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行\n\n> **核心判断**：当订单规模超过盘口一档深度的数倍甚至占日均成交量（ADV）的 $1\\%$ 以上时，**执行轨迹本身就是策略收益的生死线**。慢拆单虽然降低即时冲击，却暴露于更长时间的价格波动风险；最优执行本质上是**冲击成本（Impact）** 与**时序风险（Timing Risk）** 之间的帕累托权衡。\n\n---\n\n## 1. 四大经典拆单算法对比\n\n| 算法 | 拆单逻辑 | 适用场景 | 核心弱点 |\n| :--- | :--- | :--- | :--- |\n| **TWAP（时间加权）** | 在 $[0, T]$ 内按等时间间隔均匀拆出等量订单 | 流动性分布均匀、对成交量曲线不敏感、追求极简实现 | 易被高频“猎手”识别出固定周期脉冲；在低流动性午盘/深夜时段冲击偏大 |\n| **VWAP（成交量加权）** | 按历史日内 U 型成交量分布曲线 $v_t$ 比例分配每段目标量（进阶版按 Białkowski et al. 2008 将量能拆为全市场成分与个股 ARMA/SETAR 动态成分以压降跟踪误差） | 考核基准为市场当日 VWAP 的被动/指数调仓 | 静态 U 型曲线遇突发新闻时跟踪误差大；母单占比过高时引发自身冲击抬升基准的循环假象（Madhavan, 2002） |\n| **POV（成交量占比）** | 实时监控市场成交量，按固定参与率（如 $5\\%–15\\%$）动态跟单 | 隐藏大单意图、顺应实时流动性波峰波谷 | 市场极度清淡时可能无法在收盘/截止前完成全部数量 |\n| **Almgren-Chriss（IS 最优）** | 最小化目标函数 $\\mathbb{E}[\\text{IS}] + \\lambda \\cdot \\text{Var}[\\text{IS}]$，求解解析执行轨迹 | 希望控制相对于下单时刻到达价（Arrival Price）的滑点与方差 | 依赖临时冲击 $\\eta$、永久冲击 $\\gamma$ 与波动率 $\\sigma$ 的准确标定 |\n\n---\n\n## 2. Almgren-Chriss 最优执行轨迹核心直觉\n\n假设需在 $T$ 时间内卖出 $X$ 单位资产，分为 $N$ 步，每步卖出 $n_k$，剩余库存 $x_k$。总实施缺口（Implementation Shortfall）由**永久冲击**、**临时冲击**与**波动率方差**三部分构成：\n\n- 有效解给出指数衰减型的最优剩余库存轨迹：\n  $$x_j = \\frac{\\sinh(\\kappa(T - t_j))}{\\sinh(\\kappa T)} X, \\qquad \\kappa \\approx \\sqrt{\\frac{\\lambda \\sigma^2}{\\eta}}$$\n- **参数直觉**：\n  - 当**风险厌恶度 $\\lambda$** 或 **市场波动率 $\\sigma$** 极高时（$\\kappa$ 大）：轨迹**前重后轻（Front-Loaded）**，前期快速砍仓以锁定价格，避免后面暴跌踏空；\n  - 当**临时冲击系数 $\\eta$** 极高或风险中性（$\\lambda \\to 0$）时：$\\kappa \\to 0$，轨迹退化为**匀速直线（TWAP）**。\n\n---\n\n## 3. 实战落地抗侦测技巧\n\n1. **时间与数量随机化（Jitter）**：在 TWAP/POV 的子单间隔（如 $\\pm 30\\%$）与子单手数上加入随机扰动，防止被盘口做市商通过周期自相关侦测并抢跑（Front-Running）。\n2. **被动优先 + 超时追单混合路由**：每个时间片内先挂 BBO/Mid-Pegged 被动限价单（Maker）吃返佣或省点差，仅在进度落后于目标轨迹阈值时才转用 IOC 市价追补。\n3. **价格保护上限（Limit Price Cap）**：为所有拆单母单设置绝对最差成交限价（如偏离到达价不超过 $50\\text{ bps}$），防止流动性瞬间真空时算法盲目追高扫盘。\n4. **自适应盘口调度（Liquidity-Seeking）**：当盘口出现异常厚度的对手方挂单或暗池成交机会时，适当提前完成部分额度（Opportunistic Catch-Up）。\n\n---\n\n## 失效方式与常见陷阱\n\n- **固定时间整点触发 TWAP**：如每分钟整点 `00秒` 准时发单，在加密与期货市场上会被掠夺性高频策略精准狙击，每一分钟都被提前抬价吃单。\n- **忽略多策略并发自我踩踏**：同一账户下多个子策略同时反向或同向执行大单未做内部净额轧差（Internal Netting），平白支付双倍市场冲击与手续费。\n- **在收盘/结算前最后 5 分钟强行赶进度**：若前期 POV 参与率设得太低导致尾盘堆单，最后几分钟被迫巨额市价清仓，造出最差执行价格。\n- **未在剧烈流动性枯竭时暂停拆单**：当盘口点差突然放大 5 倍以上时继续机械按 TWAP 发单，等于把筹码白送给趁火打劫的做市商。\n- **VWAP 基准考核诱发的逆向激励与自冲击（Madhavan, 2002）**：若执行台为追求“低于 VWAP 买入”而刻意延迟执行，在单边上涨行情中虽可能通过拉长执行窗口勉强贴近被推高后的 VWAP，却错失原始到达价造成巨大 Implementation Shortfall；且大单自身成交直接计入 VWAP 分母与分子，订单占当日成交量比例越高，VWAP 指标越容易掩盖真实冲击成本。\n\n---\n\n## 关联卡片\n\n- [VWAP、Anchored VWAP 与机构成交基准偏离](../09-indicators-factors/vwap-and-anchored-vwap.md)\n- [市场冲击理论：Kyle's Lambda、Amihud 与平方根冲击定律](market-imp"
     },
     {
       "id": "exec-avellaneda-stoikov-and-glft-mm",
@@ -8360,6 +8360,46 @@
       "body_excerpt": "# 公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱\n\n> **核心判断**：公式化因子挖掘器不是“发现 Alpha”的机器，而是**最大化你写下的奖励函数的搜索器**——奖励里没有换手项就挖出高换手，搜索空间里没有截面 rank 与行业中性化就挖出隐蔽的行业 / 规模暴露，评估计数不进门禁就挖出多重检验的噪声冠军。动手调超参之前，先审计搜索空间与奖励。\n\n---\n\n## 1. 三种自动挖掘范式与各自的首要失真\n\n| 范式 | 代表实现 | 搜索机制 | 首要失真来源 |\n| :--- | :--- | :--- | :--- |\n| **遗传规划（GP）** | `trevorstephens/gplearn`（★1,902，通用符号回归） | 对表达式树做选择、子树交叉与变异，按训练集适应度择优 | 评估树数 = 种群 × 代数，全部计入试验池；适应度只在训练窗计算；树膨胀（Bloat）偏爱复杂而脆弱的公式 |\n| **RL 协同挖掘** | `ICT-FinD-Lab/alphagen`（★1,313，**未声明许可证**，只可读码参考、不可再分发） | 策略网络逐 token 生成公式，环境以“加入因子池后的集成 IC”作奖励 | 奖励只看训练窗 IC、无换手项；搜索空间缺截面算子；被淘汰与持平同奖励 |\n| **LLM 表达式闭环** | RD-Agent 类研究 Agent，见[RD-Agent 卡](../06-research-systems/rd-agent-and-research-automation.md) | LLM 提假设 → 写表达式 → 回测反馈 → 迭代 | 反馈指标诱导作弊（钻回测口径漏洞）、试验计数无人登记 |\n\n三者的共同点：**挖掘器负责搜索，验证必须由独立门禁完成**。gplearn 是面向表格特征的通用符号回归工具，没有时序 / 截面算子与成本模型，只能作为 GP 挖掘的方法学起点；本卡所有代码级结论均来自对 alphagen master 分支的读码审计（该分支已含 `dso/`、`alphagen_llm/`，超出论文版范围，本卡未审）。\n\n## 2. 搜索空间审计：缺失的算子会变成隐藏暴露\n\n`alphagen/config.py::OPERATORS` 实际激活的算子集为 `Abs, Log, Add, Sub, Mul, Div, Greater, Less, Ref, Mean, Sum, Std, Var, Max, Min, Med, Mad, Delta, WMA, EMA, Cov, Corr`；`Sign / Pow / Skew / Kurt / Rank(ts_rank)` 被注释掉，`CSRank` 不在列；`DELTA_TIMES = [1, 5, 10, 20, 40]`，`MAX_EXPR_LENGTH = 15`。`alphagen_qlib/stock_data.py::FeatureType` 只有 `OPEN / CLOSE / HIGH / LOW / VOLUME / VWAP` 六个特征，没有行业或市值字段。\n\n| 缺失项 | 在 Alpha101 语法中的角色 | 对挖出因子的隐性后果 |\n| :--- | :--- | :--- |\n| 截面 `CSRank` | `rank(x)` 出现在绝大多数公式，剥离量纲并压缩极端值 | 价格水平、成交额等原始量纲直接进入线性池，IC 被高价股 / 大盘股主导 |\n| 时序 `ts_rank` | 时序分位，取值 $[0, 1]$ | 只剩 `Delta / Ref` 差分，表达式对绝对价位敏感 |\n| `IndNeutralize` | 行业内去均值 | 挖出的“Alpha”可能是行业动量或小盘暴露（见 [Barra 卡](barra-style-factors.md)） |\n| `DecayLinear` | 线性衰减平滑，是论文控制换手的主要手段 | 只剩 `WMA / EMA`，且 `WMA` 语义有偏（见下） |\n| 行业 / 市值数据 | 中性化与风格归因的输入 | 既无法在表达式中、也无法在奖励中做中性化 |\n\n### 已启用算子的语义偏差\n\n- **`CSRank._apply` 是序数秩**：`argsort().argsort() / n`（`n` 为非 NaN 样本数）后再置回 NaN——并列值按股票索引顺序打破，而不是 pandas 的 `average` 并列秩，对 `Greater / Less` 这类低基数输出会产生系统性排序偏置。\n- **`WMA._apply` 把最旧一期权重置零**：`weights = arange(n) / sum`，等价于 `decay_linear(x, n - 1)`，与论文 $d, d-1, \\ldots, 1$ 的全非零权重不同。\n- **`EMA._apply` 是截断归一化 EMA**：`alpha = 1 - 2 / (1 + n)`，再做 `alpha^k` 归一化，不是 Wilder 递归口径，窗口之外的历史被硬截断。\n- **`Mean / Std / Var._apply` 非 NaN-aware**：裸 `mean / std / var(dim = -1)`，窗内任一 NaN 即输出 NaN。A 股停牌与新股上市初期高发，大量样本被静默变成零奖励。\n- **`Corr._apply` 用绝对阈值**：`stdmul[(nlvar < 1e-6) | (nrvar < 1e-6)] = 1`——阈值量纲依赖，价格量级大时近常数窗口不被识别。\n- **被禁用的 `Rank._apply`（时序 rank）分母含 NaN**：`(right + left + (right > left)) / (2n)`，`n` 取窗口长，窗内 NaN 不剔除，秩被系统性压"
     },
     {
+      "id": "ind-gann-swing-chart-and-pivot-breakout",
+      "title": "江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱",
+      "domain": "09-indicators-factors",
+      "subdomain": "price-action",
+      "kind": "indicator",
+      "markets": [
+        "futures",
+        "crypto-spot",
+        "crypto-perp",
+        "equities",
+        "fx"
+      ],
+      "tags": [
+        "gann-swing",
+        "swing-chart",
+        "hilo-activator",
+        "pivot-breakout",
+        "trend-following",
+        "repainting",
+        "state-machine"
+      ],
+      "evidence": "practitioner",
+      "updated": "2026-12-11",
+      "summary": "剥离江恩角度线与玄学叙事后，江恩 N 日摆动图本质是事件驱动的价格结构状态机；与固定日历窗口的唐奇安通道不同，其波段拐点不随时间自动衰减，但工程回测极易踩中孕线/包线时序歧义、拐点确认滞后重绘与强牛资产 Beta 伪装 Alpha 陷阱。",
+      "path": "kb/09-indicators-factors/gann-swing-chart-and-pivot-breakout.md",
+      "lines": 160,
+      "headings": [
+        "1. 历史祛魅：从 1909 神话到可编码的机械子集",
+        "2. 价格结构状态机定义与同类通道对照",
+        "2.1 四类基础 K 线原语（严格基于 OHLC 高低点）",
+        "2.2 摆动翻转、突破触发与三类趋势原语对比",
+        "3. 零前视因果状态机实现（通过前缀不变性校验）",
+        "4. 失效方式、工程重绘坑与“BTC 年化 >45%”社媒回测拆雷",
+        "4.1 两类摆动图专属工程重绘坑",
+        "4.2 社媒经典案例排雷：“3 日摆动 + 1% 过滤，BTC 平均一年赚超 45%、单笔 +608%”",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱\n\n> **核心判断**：江恩传奇中唯一可客观编码证伪的机械内核，是其 **2 日/3 日摆动图（Swing Chart）** 与后世 **Robert Krausz（1998）的 HiLo Activator**——它们用连续高低点计数构造**事件驱动的价格结构突破**，克服了唐奇安通道“随日历时间流逝被迫收窄”的特性；但实盘与回测必须严格区隔“事后回画的波段折线”与“因果确认时刻”，且切忌把比特币等长期单边上涨资产的 Beta 漂移误当成策略 Alpha。\n\n---\n\n## 1. 历史祛魅：从 1909 神话到可编码的机械子集\n\n在量化研究中评估任何经典人物体系，第一步是剥离不可证伪的玄学包装，只保留可写成确定性代码的规则：\n\n- **两段对立的史料记录**：1909 年 12 月由 Richard Wyckoff 主编的 *The Ticker and Investment Digest* 刊文称，W. D. Gann 在 1909 年 10 月的 25 个交易日内完成 286 笔交易、盈利 264 笔（胜率约 92.3%）、实现初始保证金 1,000% 的收益。然而 Alexander Elder 在《以交易为生》（*Trading for a Living*, 1993）中记录了对江恩独子 John L. Gann 的访谈：江恩实际上无法仅靠交易养家，主要收入来自售卖课程与教材，去世时包含房产在内的总遗产仅略超 \\$100,000，并非培训机构渲染的五千万美元传奇。\n- **哪些可入研究、哪些直接剔除**：江恩角度线（依赖图表纵横像素缩放比）、时间周期、星象与九宫格属于主观事后解释工具，直接剔除；唯一具备清晰客观定义的是其在 *How to Make Profits Trading in Commodities*（1942）中给出的 **3 日摆动图（3-Day Chart）**（后期手稿笔记中亦建议改用更敏捷的 **2 日图**），以及 Robert Krausz（1998 年 2 月发表于 *Technical Analysis of Stocks & Commodities*）将其计算机化后的 **Gann HiLo Activator**。\n\n---\n\n## 2. 价格结构状态机定义与同类通道对照\n\n### 2.1 四类基础 K 线原语（严格基于 OHLC 高低点）\n\n将当期 K 线 $(H_t, L_t)$ 与上一根**有效参考 K 线** $(H_{\\text{ref}}, L_{\\text{ref}})$ 比较，形成互斥且完备的四种状态：\n\n| K 线类型 | 判定条件 | 经典摆动图处理规则 | 量化因果化要点 |\n| :--- | :--- | :--- | :--- |\n| **上升线（Higher Bar）** | $H_t > H_{\\text{ref}}$ 且 $L_t \\ge L_{\\text{ref}}$ | 推动上升计数 $+1$，清零下降计数 | 更新参考 K 线 |\n| **下降线（Lower Bar）** | $L_t < L_{\\text{ref}}$ 且 $H_t \\le H_{\\text{ref}}$ | 推动下降计数 $+1$，清零上升计数 | 更新参考 K 线 |\n| **孕线（Inside Bar）** | $H_t \\le H_{\\text{ref}}$ 且 $L_t \\ge L_{\\text{ref}}$ | **中性忽略**，不推进也不逆转摆动 | 保持 $(H_{\\text{ref}}, L_{\\text{ref}})$ 与计数不变 |\n| **外包线（Outside Bar）** | $H_t > H_{\\text{ref}}$ 且 $L_t < L_{\\text{ref}}$ | 传统教材常写“等下一根 K 线判定先高后低” | **日线禁止偷看 $t+1$**；因果回测须采用保守规则（如保持当前方向、扩展当前极值、清零反向计数并更新参考线）或下沉次级周期 |\n\n### 2.2 摆动翻转、突破触发与三类趋势原语对比\n\n在 **$k$ 日摆动图**（常见 $k=2$ 或 $k=3$）中：当前处于下降摆动时，连续出现 $k$ 根上升线才将摆动方向翻多，**并在第 $k$ 根收盘时正式确认前一段下降波段的最低点为 `Swing Low`**；上升摆动翻空同理确认 `Swing High`。随后以“向上突破最近已确认 `Swing High` 叠加缓冲 $\\delta$ 做多、向下跌破最近已确认 `Swing Low` 减去缓冲 $\\delta$ 平仓/反手”驱动交易。\n\n| 维度 | 江恩 $k$ 日摆动突破（Gann Swing） | 唐奇安通道（Donchian $N$） | Krausz HiLo Activator（$m=3$） |\n| :--- | :--- | :--- | :--- |\n| **更新驱动** | **事件驱动**（仅在结构拐点确认时更新） | **日历时间驱动**（每过 1 天滚动丢弃最旧极值） | 均线状态驱动（收盘价穿越 3 期高/低点 SMA 翻向） |\n| **横盘时止损表现** | 不随横盘天数自动收紧，保留波段呼吸空间 | 横盘超过 $N$ 天后上下轨被动收窄，易被微幅突破洗出 | 紧密贴合近 3 根 K 线，对短期回调极敏感 |\n| **确认滞后** | 至少滞后 $k$ 根有效 K 线（遇孕线更长） | 零结构确认滞后（仅需 `shift(1)` 防前视） | 仅需当根收盘确认，但锯齿换手显著高于 3 日摆动 |\n| **核心风险** | 大幅急涨后缺乏 3 连阴回撤，导致前低极远、浮盈回吐巨大 | 固定整数周期（20/55 日）拥挤与假突破扫损 | 震荡期高频来回翻转（Whipsaw） |\n\n---\n"
+    },
+    {
       "id": "ind-heikin-ashi-and-renko-bars",
       "title": "平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉",
       "domain": "09-indicators-factors",
@@ -8415,10 +8455,10 @@
         "turtle"
       ],
       "evidence": "empirical",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "唐奇安通道通过滚动最高/最低价实现极简无参数平滑的趋势突破，一目均衡表则将其扩展为多周期中点均线与前移云带；两者均需警惕未来偏移线（Chikou Span）的工程误用。",
       "path": "kb/09-indicators-factors/ichimoku-and-donchian-channels.md",
-      "lines": 74,
+      "lines": 75,
       "headings": [
         "1. 数学定义与统一视角",
         "A. 唐奇安通道（Donchian Channels）",
@@ -8427,7 +8467,7 @@
         "3. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# 一目均衡表与唐奇安通道突破机制\n\n> **核心判断**：一目均衡表的本质不是神秘东方玄学，而是**三组不同周期的唐奇安通道中点**加上向前/向后时间平移构成的趋势与阻力框架；两者都是低自由度、抗过拟合的趋势跟踪基石。\n\n---\n\n## 1. 数学定义与统一视角\n\n### A. 唐奇安通道（Donchian Channels）\n海龟交易法则的核心信号源，直接取过去 $N$ 根 K 线极值（不含当根时防前视）：\n\n$$\\text{Upper}_t = \\max_{i \\in [t-N, t-1]} H_i, \\quad \\text{Lower}_t = \\min_{i \\in [t-N, t-1]} L_i, \\quad \\text{Mid}_t = \\frac{\\text{Upper}_t + \\text{Lower}_t}{2}$$\n\n经典海龟双系统：`System 1` 为 20 日突破入场 / 10 日反向突破出场；`System 2` 为 55 日突破入场 / 20 日反向突破出场。\n\n### B. 一目均衡表（Ichimoku Kinko Hyo，默认 `9, 26, 52`）\n五条线全部基于唐奇安中点 $\\text{Mid}(N)$ 构造：\n- **转换线（Tenkan-sen）**：$\\text{Mid}(9)$；\n- **基准线（Kijun-sen）**：$\\text{Mid}(26)$；\n- **先行带 A（Senkou Span A）**：$\\frac{\\text{Tenkan} + \\text{Kijun}}{2}$ 向前平移 `26` 期（画在未来 $t+26$）；\n- **先行带 B（Senkou Span B）**：$\\text{Mid}(52)$ 向前平移 `26` 期；两者之间构成**云带（Kumo）**；\n- **迟行带（Chikou Span）**：当期收盘价 $C_t$ **向后平移 `26` 期**（画在 $t-26$ 位置）。\n\n```python\n# 一目均衡表无未来函数工程写法：严禁 shift(-26) 参与条件判断\ntenkan = 0.5 * (high.rolling(9).max() + low.rolling(9).min())\nkijun  = 0.5 * (high.rolling(26).max() + low.rolling(26).min())\n# 当期价格相对 26 期前与 52 期前云带的位置（在 t 时刻可观测）\nsenkou_a_now = (0.5 * (tenkan + kijun)).shift(26)\nsenkou_b_now = (0.5 * (high.rolling(52).max() + low.rolling(52).min())).shift(26)\nchikou_bull  = close > close.shift(26)  # 等价于 Chikou 高于 26 期前收盘价\n```\n\n---\n\n## 2. 实战用法与参数边界\n\n- **云带状态过滤**：价格位于 Kumo 云带上方且云带厚度较大时，只做多不做空；价格穿入云带内部代表多空均衡震荡期，应空仓观望或降低杠杆。\n- **24/7 加密市场参数调整**：原 `9, 26, 52` 源于日本战前每周 6 个交易日（1.5 周、1 个月、2 个月）；在 24/7 连续的加密日线上常保持原参数或按 `10, 30, 60` 对齐，但更重要的是维持三者约 `1 : 3 : 6` 的层级比例而非微调单个整数。\n- **唐奇安突破的 ATR 仓位归一化**：海龟法则的核心不是单纯 20/55 日突破，而是配合 `1% 账户净值 / N(ATR20)` 的波动率倒数定仓，确保高波与低波品种风险贡献均衡。\n\n---\n\n## 3. 失效方式与反面证据\n\n- **Chikou Span 未来函数陷阱（致命工程坑）**：由于绘图时把 $C_t$ 向后移了 26 根画在 $t-26$，若直接在回测代码中用 `shift(-26)` 对齐并比较 `Chikou[t] > Close[t]`，等于**用 26 天后的未来收盘价判断今天**！正确逻辑必须是比较“今天的收盘价 $C_t$ 是否高于 26 天前的价格 $C_{t-26}$ 与云带”（等价于 26 期动量）。\n- **假突破与拥挤止损猎杀**：Donchian 20 日高低点全市场可见，在流动性集中的整数关口或前高附近极易触发“扫损假突破”（Wick Sweep），突破后迅速跌回通道内。\n- **超长周期震荡回撤**：在类似 2015–2016 美股或 2023 加密半年横盘期间，唐奇安突破系统会经历连续小额止损（胜率通常仅 30%–40%），依赖少数大趋势的尾部盈亏比覆盖成本。\n\n---\n\n## 关联卡片\n\n- [布林带带宽、肯特纳通道与波动率挤压 Squeeze](bollinger-and-keltner-squeeze.md)\n- [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [加密货币趋势跟踪](../02-strategies/crypto/crypto-trend-following.md)"
+      "body_excerpt": "# 一目均衡表与唐奇安通道突破机制\n\n> **核心判断**：一目均衡表的本质不是神秘东方玄学，而是**三组不同周期的唐奇安通道中点**加上向前/向后时间平移构成的趋势与阻力框架；两者都是低自由度、抗过拟合的趋势跟踪基石。\n\n---\n\n## 1. 数学定义与统一视角\n\n### A. 唐奇安通道（Donchian Channels）\n海龟交易法则的核心信号源，直接取过去 $N$ 根 K 线极值（不含当根时防前视）：\n\n$$\\text{Upper}_t = \\max_{i \\in [t-N, t-1]} H_i, \\quad \\text{Lower}_t = \\min_{i \\in [t-N, t-1]} L_i, \\quad \\text{Mid}_t = \\frac{\\text{Upper}_t + \\text{Lower}_t}{2}$$\n\n经典海龟双系统：`System 1` 为 20 日突破入场 / 10 日反向突破出场；`System 2` 为 55 日突破入场 / 20 日反向突破出场。\n\n### B. 一目均衡表（Ichimoku Kinko Hyo，默认 `9, 26, 52`）\n五条线全部基于唐奇安中点 $\\text{Mid}(N)$ 构造：\n- **转换线（Tenkan-sen）**：$\\text{Mid}(9)$；\n- **基准线（Kijun-sen）**：$\\text{Mid}(26)$；\n- **先行带 A（Senkou Span A）**：$\\frac{\\text{Tenkan} + \\text{Kijun}}{2}$ 向前平移 `26` 期（画在未来 $t+26$）；\n- **先行带 B（Senkou Span B）**：$\\text{Mid}(52)$ 向前平移 `26` 期；两者之间构成**云带（Kumo）**；\n- **迟行带（Chikou Span）**：当期收盘价 $C_t$ **向后平移 `26` 期**（画在 $t-26$ 位置）。\n\n```python\n# 一目均衡表无未来函数工程写法：严禁 shift(-26) 参与条件判断\ntenkan = 0.5 * (high.rolling(9).max() + low.rolling(9).min())\nkijun  = 0.5 * (high.rolling(26).max() + low.rolling(26).min())\n# 当期价格相对 26 期前与 52 期前云带的位置（在 t 时刻可观测）\nsenkou_a_now = (0.5 * (tenkan + kijun)).shift(26)\nsenkou_b_now = (0.5 * (high.rolling(52).max() + low.rolling(52).min())).shift(26)\nchikou_bull  = close > close.shift(26)  # 等价于 Chikou 高于 26 期前收盘价\n```\n\n---\n\n## 2. 实战用法与参数边界\n\n- **云带状态过滤**：价格位于 Kumo 云带上方且云带厚度较大时，只做多不做空；价格穿入云带内部代表多空均衡震荡期，应空仓观望或降低杠杆。\n- **24/7 加密市场参数调整**：原 `9, 26, 52` 源于日本战前每周 6 个交易日（1.5 周、1 个月、2 个月）；在 24/7 连续的加密日线上常保持原参数或按 `10, 30, 60` 对齐，但更重要的是维持三者约 `1 : 3 : 6` 的层级比例而非微调单个整数。\n- **唐奇安突破的 ATR 仓位归一化**：海龟法则的核心不是单纯 20/55 日突破，而是配合 `1% 账户净值 / N(ATR20)` 的波动率倒数定仓，确保高波与低波品种风险贡献均衡。\n\n---\n\n## 3. 失效方式与反面证据\n\n- **Chikou Span 未来函数陷阱（致命工程坑）**：由于绘图时把 $C_t$ 向后移了 26 根画在 $t-26$，若直接在回测代码中用 `shift(-26)` 对齐并比较 `Chikou[t] > Close[t]`，等于**用 26 天后的未来收盘价判断今天**！正确逻辑必须是比较“今天的收盘价 $C_t$ 是否高于 26 天前的价格 $C_{t-26}$ 与云带”（等价于 26 期动量）。\n- **假突破与拥挤止损猎杀**：Donchian 20 日高低点全市场可见，在流动性集中的整数关口或前高附近极易触发“扫损假突破”（Wick Sweep），突破后迅速跌回通道内。\n- **超长周期震荡回撤**：在类似 2015–2016 美股或 2023 加密半年横盘期间，唐奇安突破系统会经历连续小额止损（胜率通常仅 30%–40%），依赖少数大趋势的尾部盈亏比覆盖成本。\n\n---\n\n## 关联卡片\n\n- [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](gann-swing-chart-and-pivot-breakout.md)\n- [布林带带宽、肯特纳通道与波动率挤压 Squeeze](bollinger-and-keltner-squeeze.md)\n- [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [加密货币趋势跟踪](../02-strategies/crypto/crypto-trend-following.md)"
     },
     {
       "id": "ind-kernel-regression-and-knn-indicators",
@@ -8657,17 +8697,17 @@
         "repainting"
       ],
       "evidence": "heuristic",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏、订单块、流动性扫荡）转化为可回测规则；核心警告在于多数开源波段识别依赖未来 K 线窗口导致严重重绘。",
       "path": "kb/09-indicators-factors/smart-money-concepts-fvg-ob.md",
-      "lines": 73,
+      "lines": 74,
       "headings": [
         "1. 四大核心原语的量化定义",
         "2. 实战用法与去重绘改造",
         "3. 失效方式与反面证据",
         "关联卡片"
       ],
-      "body_excerpt": "# ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块\n\n> **核心判断**：SMC 的经济学本质是**微观流动性失衡与止损扫荡（Liquidity Sweep）** 的几何化表达；但其开源实现（如默认 `swing_length=50` 的波段高低点）普遍包含**事后未来窗口**，直接回测极易产生虚假高胜率。\n\n---\n\n## 1. 四大核心原语的量化定义\n\n参考 `smart-money-concepts` 库的算法口径，将主观盘面语言映射为严格 OHLC 规则：\n\n| 概念 | 精确数学定义（以多头为例，空头对称） | 市场微观含义 |\n|---|---|---|\n| **FVG（公允价值缺口）** | $C_{t-1}$ 阳线推进时，满足 $H_{t-2} < L_t$；区间为 $[H_{t-2}, L_t]$，当后续低点跌破 $H_{t-2}$ 时标记为已回补（Mitigated） | 急涨过程中卖方流动性真空区，价格常回踩填补失衡 |\n| **Swing High / Low** | $H_t$ 为前后各 $L$ 根 K 线最高点（**注意：含未来 $L$ 根**） | 市场结构锚点与外部流动性集中区 |\n| **BOS / CHoCH** | 顺原趋势突破前 Swing High 为 **BOS**（结构延续）；逆原趋势跌破前 Swing Low 为 **CHoCH**（结构反转） | 区分趋势延续与趋势结构切换 |\n| **Order Block (OB)** | 引发 BOS/CHoCH 强脉冲前的最后一根反向 K 线（如大涨前最后一根阴线）的 `[Low, High]` 区间 | 机构建仓或空头回补遗留的未成交限价单密集区 |\n| **SMT 背离（跨品种背离）** | 高相关资产对（如 ES/NQ、BTC/ETH）相对同一锚点极值出现一破一不破：$(L_t - L_0)(L'_t - L'_0) < 0$ | 企图识别跨相关标的的局部吸筹/派发背离 |\n\n---\n\n## 2. 实战用法与去重绘改造\n\n- **FVG 无未来函数特性**：3 根 K 线构成的 FVG 在第 $t$ 根收盘时即可完全确定，**不重绘**；量化中常将其作为“回调入场限价区”或衡量单边动能强度的特征（缺口宽度 / ATR）。\n- **Swing / BOS / OB 必须改为因果确认（Causal Confirmation）**：\n  - 原版 `smc.swing_highs_lows(ohlc, swing_length=50)` 需等待 $t+50$ 根 K 线才能确认 $t$ 时刻是否为波段高点；\n  - 实盘与严谨回测中，**只能在 $t + L$ 时刻**（通常取较小窗口如 $L=3\\text{–}5$ 或分形 Fractal）才将 $t$ 标记为“已确认 Swing”，并在 $t + L$ 之后才允许使用该锚点判断 BOS 或生成 Order Block。\n\n```python\n# 因果确认的 5-Bar 分形高点（仅在 t 时刻确认 t-2 是否为局部高点，零前视）\nis_confirmed_swing_high_at_t_minus_2 = (\n    (high.shift(2) > high.shift(4)) & (high.shift(2) > high.shift(3)) &\n    (high.shift(2) > high.shift(1)) & (high.shift(2) > high)\n)\n# FVG 多头缺口（在 t 收盘即时确定，不重绘）\nbull_fvg = (low > high.shift(2)) & (close.shift(1) > open.shift(1))\n```\n\n- **大周期结构与小周期执行**：若将 SMC 纳入量化框架，通常仅用 4h/1d 级别的已确认未回补 FVG 作为支撑/阻力过滤，在 15m/1h 结合真实订单流（CVD 吸收）触发入场。\n\n---\n\n## 3. 失效方式与反面证据\n\n1. **事后重绘与前视偏差（最大陷阱）**：若直接调用未做因果延迟处理的 SMC 开源库做回测，策略会在波段最高点刚刚形成时就“提前知道”它是未来 50 根的最高点并立刻做空，实盘根本无法复现。\n2. **回补即失效的幸存者幻觉**：盘面上肉眼可见的“精准反弹 Order Block”往往经过了事后筛选——那些被直接一穿而过（Invalidated / Breaker）的失败 OB 不会留在图表的视觉焦点里；实证统计单靠无过滤 OB 接针胜率并无显著优势。\n3. **流动性扫荡（Liquidity Sweep）误判**：扫过前高后迅速收回看似诱多，但在真实突破行情中同样会先刺穿前高；缺乏订单流确认（如 CVD 吸收或成交量萎缩）时难以区分真突破与假扫荡。\n4. **FVG 过高频率与日内 SMT 噪声（来自开源复刻实证）**：任何顺畅的三连 K 线波段几乎都会出现 FVG，模式本身极不稀缺；日内相关性资产（如指数权重股消息、加密单币插针或跨所报价微差）随时制造假 SMT 背离，且多数商业/复刻脚本默认**在图表上直接删除已止损的 OB 与失效 FVG**，仅冻结展示止盈单，制造极具误导性的视觉幸存者偏差。\n\n---\n\n## 关联卡片\n\n- [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](heikin-ashi-and-renko-bars.md)\n- [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)\n- [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)\n- [回测十二大陷阱](../03-backtesting-validation/twelve-backtest"
+      "body_excerpt": "# ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块\n\n> **核心判断**：SMC 的经济学本质是**微观流动性失衡与止损扫荡（Liquidity Sweep）** 的几何化表达；但其开源实现（如默认 `swing_length=50` 的波段高低点）普遍包含**事后未来窗口**，直接回测极易产生虚假高胜率。\n\n---\n\n## 1. 四大核心原语的量化定义\n\n参考 `smart-money-concepts` 库的算法口径，将主观盘面语言映射为严格 OHLC 规则：\n\n| 概念 | 精确数学定义（以多头为例，空头对称） | 市场微观含义 |\n|---|---|---|\n| **FVG（公允价值缺口）** | $C_{t-1}$ 阳线推进时，满足 $H_{t-2} < L_t$；区间为 $[H_{t-2}, L_t]$，当后续低点跌破 $H_{t-2}$ 时标记为已回补（Mitigated） | 急涨过程中卖方流动性真空区，价格常回踩填补失衡 |\n| **Swing High / Low** | $H_t$ 为前后各 $L$ 根 K 线最高点（**注意：含未来 $L$ 根**） | 市场结构锚点与外部流动性集中区 |\n| **BOS / CHoCH** | 顺原趋势突破前 Swing High 为 **BOS**（结构延续）；逆原趋势跌破前 Swing Low 为 **CHoCH**（结构反转） | 区分趋势延续与趋势结构切换 |\n| **Order Block (OB)** | 引发 BOS/CHoCH 强脉冲前的最后一根反向 K 线（如大涨前最后一根阴线）的 `[Low, High]` 区间 | 机构建仓或空头回补遗留的未成交限价单密集区 |\n| **SMT 背离（跨品种背离）** | 高相关资产对（如 ES/NQ、BTC/ETH）相对同一锚点极值出现一破一不破：$(L_t - L_0)(L'_t - L'_0) < 0$ | 企图识别跨相关标的的局部吸筹/派发背离 |\n\n---\n\n## 2. 实战用法与去重绘改造\n\n- **FVG 无未来函数特性**：3 根 K 线构成的 FVG 在第 $t$ 根收盘时即可完全确定，**不重绘**；量化中常将其作为“回调入场限价区”或衡量单边动能强度的特征（缺口宽度 / ATR）。\n- **Swing / BOS / OB 必须改为因果确认（Causal Confirmation）**：\n  - 原版 `smc.swing_highs_lows(ohlc, swing_length=50)` 需等待 $t+50$ 根 K 线才能确认 $t$ 时刻是否为波段高点；\n  - 实盘与严谨回测中，**只能在 $t + L$ 时刻**（通常取较小窗口如 $L=3\\text{–}5$ 或分形 Fractal）才将 $t$ 标记为“已确认 Swing”，并在 $t + L$ 之后才允许使用该锚点判断 BOS 或生成 Order Block。\n\n```python\n# 因果确认的 5-Bar 分形高点（仅在 t 时刻确认 t-2 是否为局部高点，零前视）\nis_confirmed_swing_high_at_t_minus_2 = (\n    (high.shift(2) > high.shift(4)) & (high.shift(2) > high.shift(3)) &\n    (high.shift(2) > high.shift(1)) & (high.shift(2) > high)\n)\n# FVG 多头缺口（在 t 收盘即时确定，不重绘）\nbull_fvg = (low > high.shift(2)) & (close.shift(1) > open.shift(1))\n```\n\n- **大周期结构与小周期执行**：若将 SMC 纳入量化框架，通常仅用 4h/1d 级别的已确认未回补 FVG 作为支撑/阻力过滤，在 15m/1h 结合真实订单流（CVD 吸收）触发入场。\n\n---\n\n## 3. 失效方式与反面证据\n\n1. **事后重绘与前视偏差（最大陷阱）**：若直接调用未做因果延迟处理的 SMC 开源库做回测，策略会在波段最高点刚刚形成时就“提前知道”它是未来 50 根的最高点并立刻做空，实盘根本无法复现。\n2. **回补即失效的幸存者幻觉**：盘面上肉眼可见的“精准反弹 Order Block”往往经过了事后筛选——那些被直接一穿而过（Invalidated / Breaker）的失败 OB 不会留在图表的视觉焦点里；实证统计单靠无过滤 OB 接针胜率并无显著优势。\n3. **流动性扫荡（Liquidity Sweep）误判**：扫过前高后迅速收回看似诱多，但在真实突破行情中同样会先刺穿前高；缺乏订单流确认（如 CVD 吸收或成交量萎缩）时难以区分真突破与假扫荡。\n4. **FVG 过高频率与日内 SMT 噪声（来自开源复刻实证）**：任何顺畅的三连 K 线波段几乎都会出现 FVG，模式本身极不稀缺；日内相关性资产（如指数权重股消息、加密单币插针或跨所报价微差）随时制造假 SMT 背离，且多数商业/复刻脚本默认**在图表上直接删除已止损的 OB 与失效 FVG**，仅冻结展示止盈单，制造极具误导性的视觉幸存者偏差。\n\n---\n\n## 关联卡片\n\n- [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](gann-swing-chart-and-pivot-breakout.md)\n- [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](heikin-ashi-and-renko-bars.md)\n- [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)\n- [指标计算的 6 大工程坑](technical-"
     },
     {
       "id": "ind-technical-indicator-computation-pitfalls",
@@ -8762,18 +8802,19 @@
         "volume-profile"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
-      "summary": "VWAP 衡量给定锚定区间内市场真实平均持仓成本；作为机构执行基准与动态支撑阻力，其偏离度标准差常用于日内均值回归与趋势回踩确认。",
+      "updated": "2026-12-11",
+      "summary": "VWAP 并非玄学均线，而是由机构按预期成交量拆单与基准考核（买方倾向低于 VWAP 成交、卖方倾向高于 VWAP 成交）共同塑造的真实筹码成本坐标；结合 ±1σ/±2σ 带宽与 Volume Profile 接受度，可区分均衡回归日与单边失衡日，并警惕大单自冲击循环。",
       "path": "kb/09-indicators-factors/vwap-and-anchored-vwap.md",
-      "lines": 74,
+      "lines": 96,
       "headings": [
         "1. 数学定义与三类锚定口径",
-        "2. 实战用法与参数边界",
-        "3. 失效方式与反面证据",
+        "2. 为什么 VWAP 不是玄学线：机构基准激励与 $\\pm 1\\sigma$ 体制切换",
+        "3. 实战用法与参数边界",
+        "4. 失效方式与反面证据",
         "工程接入清单",
         "关联卡片"
       ],
-      "body_excerpt": "# VWAP、Anchored VWAP 与机构成交基准偏离\n\n> **核心判断**：普通均线平等对待每一根 K 线的时间，而 VWAP 按成交量加权，直接刻画了“自锚定点以来全市场筹码的真实平均成本”；偏离 VWAP 越远，反向均值回归或成本区博弈的张力越强。\n\n---\n\n## 1. 数学定义与三类锚定口径\n\n给定锚定起点 $t_0$ 到当前时刻 $t$，以典型价格 $P_i = (H_i + L_i + C_i)/3$（或逐笔成交价）与成交量 $V_i$ 计算：\n\n$$\\text{VWAP}_{t_0 \\to t} = \\frac{\\sum_{i=t_0}^{t} P_i \\cdot V_i}{\\sum_{i=t_0}^{t} V_i}, \\quad \\sigma_{\\text{vwap}, t} = \\sqrt{\\frac{\\sum_{i=t_0}^{t} V_i (P_i - \\text{VWAP}_t)^2}{\\sum_{i=t_0}^{t} V_i}}$$\n\n| 口径类型 | 锚定起点 $t_0$ | 核心用途 |\n|---|---|---|\n| **Session VWAP** | 当日开盘（股票）或 UTC 00:00（加密） | 日内均值回归（$\\pm 2\\sigma$ 通道）、机构执行滑点考核基准 |\n| **Rolling VWAP** | 过去固定 $N$ 根 K 线（如 24h/7d） | 消除 UTC 00:00 重置跳变，适合 24/7 连续策略因子 |\n| **Anchored VWAP (AVWAP)** | 重大事件点（财报跳空、美联储决议、波段高低点、爆仓插针） | 追踪特定事件后入场资金的集体盈亏平衡线 |\n\n```python\n# Rolling VWAP 与 Z-Score 偏离度（无未来函数标准写法）\ntp = (high + low + close) / 3.0\npv = tp * volume\nr_vwap = pv.rolling(n).sum() / volume.rolling(n).sum()\nr_var = ((tp - r_vwap) ** 2 * volume).rolling(n).sum() / volume.rolling(n).sum()\nvwap_z = (close - r_vwap) / np.sqrt(r_var + 1e-12)\n```\n\n---\n\n## 2. 实战用法与参数边界\n\n- **日内回归 vs 顺势回踩**：在无重大基本面催化、日内振幅受限的震荡市，价格触及 `VWAP ± 2σ` 时倾向向 VWAP 回归；但在强趋势日（如开盘即放量单边走高），价格会沿着 `VWAP + 1σ` 上方运行，此时在 `+2σ` 逆势做空属于“接飞刀”，应改用回踩 VWAP 顺势接多。\n- **AVWAP 心理成本博弈**：当价格从重大事件高点下跌后首次反弹至事件起点的 AVWAP 时，前期被套筹码集体解套，常形成强抛压阻力；反之若放量站稳该 AVWAP，意味着买方吸收了全部套牢盘。\n- **多周期 AVWAP 共振区**：将“最近一次重大跌破起点”与“年线/季度起点”两条 AVWAP 同时投射在图表上，两者交汇区常构成机构流动性密集防御带。\n\n---\n\n## 3. 失效方式与反面证据\n\n- **尾盘/重置前惯性钝化**：Session VWAP 随着累积分母 $\\sum V_i$ 不断变大，到交易时段后半段对新成交价格的敏感度急剧下降（“尾巴摇不动狗”），失去短线参考灵敏度；开盘前几分钟则因分母极小而剧烈抖动。\n- **24/7 市场的任意重置点**：加密货币不存在物理开盘，强行按 UTC 00:00 重置 VWAP 会在换日瞬间产生无经济学意义的基准跳变；实盘因子化建议改用 Rolling VWAP 或重大波动锚定。\n- **刷量与异常大单扭曲**：在存在做市商自成交（Wash Trading）或大宗暗盘补录（Block Trade）的时段，单根畸高成交量会瞬间把 VWAP 永久性拉偏。\n- **强单边趋势日逆势致命**：在宏观重磅数据日（如非农/CPI）形成趋势单边日时，价格全天单向偏离 Session VWAP 超过 `+2σ` 且不回归，机械均值回归策略会遭遇连续止损。\n\n### 工程接入清单\n- 回测中计算实时 VWAP 只能累加截至当前 Bar 的成交量，严禁用全天总成交量归一化分母；\n- 24/7 连续市场优先采用固定时间长度的 Rolling VWAP 或重大波动锚定 AVWAP。\n\n---\n\n## 关联卡片\n\n- [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)\n- [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)\n- [最优执行与 VWAP/TWAP 拆单](../04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md)\n- [WorldQuant 101 公式化 Alpha 体系与衰减规律](worldquant-101-alphas.md)\n- [成交量分布（Volume Profile）与足迹图（Footprint）微结构](volume-profile-and-footprint-microstructure.md)"
+      "body_excerpt": "# VWAP、Anchored VWAP 与机构成交基准偏离\n\n> **核心判断**：普通均线平等对待每一根 K 线的时间，而 VWAP 按成交量加权，直接刻画了“自锚定点以来全市场筹码的真实平均成本”；偏离 VWAP 越远，反向均值回归或成本区博弈的张力越强。\n\n---\n\n## 1. 数学定义与三类锚定口径\n\n给定锚定起点 $t_0$ 到当前时刻 $t$，以典型价格 $P_i = (H_i + L_i + C_i)/3$（或逐笔成交价）与成交量 $V_i$ 计算：\n\n$$\\text{VWAP}_{t_0 \\to t} = \\frac{\\sum_{i=t_0}^{t} P_i \\cdot V_i}{\\sum_{i=t_0}^{t} V_i}, \\quad \\sigma_{\\text{vwap}, t} = \\sqrt{\\frac{\\sum_{i=t_0}^{t} V_i (P_i - \\text{VWAP}_t)^2}{\\sum_{i=t_0}^{t} V_i}}$$\n\n| 口径类型 | 锚定起点 $t_0$ | 核心用途 |\n|---|---|---|\n| **Session VWAP** | 当日开盘（股票）或 UTC 00:00（加密） | 日内均值回归（$\\pm 2\\sigma$ 通道）、机构执行滑点考核基准 |\n| **Rolling VWAP** | 过去固定 $N$ 根 K 线（如 24h/7d） | 消除 UTC 00:00 重置跳变，适合 24/7 连续策略因子 |\n| **Anchored VWAP (AVWAP)** | 重大事件点（财报跳空、美联储决议、波段高低点、爆仓插针） | 追踪特定事件后入场资金的集体盈亏平衡线 |\n\n```python\n# Rolling VWAP 与 Z-Score 偏离度（无未来函数标准写法）\ntp = (high + low + close) / 3.0\npv = tp * volume\nr_vwap = pv.rolling(n).sum() / volume.rolling(n).sum()\nr_var = ((tp - r_vwap) ** 2 * volume).rolling(n).sum() / volume.rolling(n).sum()\nvwap_z = (close - r_vwap) / np.sqrt(r_var + 1e-12)\n```\n\n---\n\n## 2. 为什么 VWAP 不是玄学线：机构基准激励与 $\\pm 1\\sigma$ 体制切换\n\nVWAP 之所以在股指期货（如 ES）与大盘股日内盘口反复成为关键博弈边界，背后不是技术图形自我实现，而是清晰的**机构执行微结构激励**：\n\n1. **拆单算法的目标是“贴近基准”，而非“把价格推向 VWAP”**：自 Berkowitz, Logue & Noser (1988) 将 VWAP 确立为全市场成交成本基准后，主流机构执行算法按预期日内 U 型成交量曲线切分母单（Madhavan, 2002；动态量能分解见 Białkowski, Darolles & Le Fol, 2008）。算法本身是被动跟随成交量节奏，并不试图拉升或砸盘到 VWAP。\n2. **考核不对称塑造“便宜/昂贵”报价地图**：由于大量卖方执行台与买方交易台以当日 Session VWAP 作为绩效考核线，**买方倾向在 VWAP 下方挂单或加大参与率以“跑赢基准”，卖方则倾向在 VWAP 上方积极出货**。这种集体激励把 VWAP 及其 $\\pm 1\\sigma / \\pm 2\\sigma$ 标准差带转化成了市场参与者评估价格高低与集中防御流动性的坐标系。\n3. **$\\pm 1\\sigma$ 处的两类日内体制（Balance vs. Initiative）**：结合拍卖市场理论（AMT）与分时段 Volume Profile，可区分两类截然相反的盘口行为：\n\n| 日内体制 | 盘口特征（VWAP $\\pm 1\\sigma$ 与分时段 POC） | 机构行为与策略含义 |\n| :--- | :--- | :--- |\n| **均衡震荡日（Balance / Responsive）** | 价格偏离至 $\\pm 1\\sigma$ / $\\pm 2\\sigma$ 后缺乏持续放量接受，30 分钟 POC 保持在区间内重叠 | 逆势对手方在 VWAP 上下两侧积极赚取基准优价，均值回归占优 |\n| **失衡趋势日（Imbalance / Initiative）** | 价格在 $+1\\sigma$ 上方或 $-1\\sigma$ 下方形成持续时间与成交量**接受（Acceptance）**，分时段 POC 沿单边阶梯迁移 | 主动方向资金占据主导，原在反向等待贴水成交的基准买/卖单被迫追价或撤退；此时**逆势摸顶/抄底 $\\pm 1\\sigma$ 极易被趋势碾压**，重测 VWAP 或 $\\pm 1\\sigma$ 失败反而构成顺势延续确认 |\n\n> [!NOTE]\n> **单日图例不是统计规律**：盘面复盘中常见“ES 3 分钟图在 $+1\\sigma$ 受阻 → 反抽 VWAP 失败 → 反抽 $-1\\sigma$ 再度失败并单边跌超百点”的教科书案例，但此类单日样本只能说明**机制存在**，绝不构成统计胜率证明——在均衡震荡日走势完全相反。量化落地必须叠加体制识别（如前序波动率、开盘量比 RVOL、分时段 POC 迁移方向），不可机械追涨或机械逆势。\n\n---\n\n## 3. 实战用法与参数边界\n\n- **日内回归 vs 顺势回踩**：在无重大基本面催化、日内振幅受限的震荡市，价格触及 `VWAP ± 2σ` 时倾向向 VWAP 回归；但在强趋势日（如开盘即放量单边走高并被接受在 `VWAP + 1σ` 上方），在 `+1σ` / `+2σ` 逆势做空属于“与主动资金对赌”，应切换为顺势回踩确认。\n- **A"
     },
     {
       "id": "ind-worldquant-101-alphas",
