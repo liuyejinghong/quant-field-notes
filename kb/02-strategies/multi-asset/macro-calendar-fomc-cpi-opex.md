@@ -12,7 +12,7 @@ sources:
   - "Savor, P., & Wilson, M. (2013), How Much Do Investors Care About Macroeconomic Risk?, JFQA"
   - "Ben Dor, A., & Rosa, C. (2019), The Pre-FOMC Drift Post-Publication Attenuation Studies"
   - "Ni, S. X., Pearson, N. D., & Poteshman, A. M. (2005), Stock Price Clustering on Option Expiration Dates, JFE"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "宏观日历与期权到期构成跨资产波动率锚点：Pre-FOMC 漂移发表后已明显衰减；CPI/NFP 的核心定价博弈在隐含波动幅与事后 IV Crush；OpEx 做市商正负 Gamma 墙会显著扭曲事件前后的日内路径。"
 ---
 
@@ -70,6 +70,7 @@ Ni-Pearson-Poteshman (2005) 实证证实，期权到期日标的价格显著向�
 
 ## 关联卡片
 
+- [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](../currencies/fx-benchmark-fixings-gotobi-and-wmr.md)
 - [期权跨式、宽跨式与波动率风险溢价（VRP）](../options-volatility/options-straddle-and-strangle.md)
 - [Gamma Scalping 动态对冲与实现波动率交易](../options-volatility/gamma-scalping.md)
 - [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](../../03-backtesting-validation/event-study-methodology-and-pitfalls.md)

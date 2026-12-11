@@ -10,7 +10,8 @@ evidence: empirical
 sources:
   - "raphaelbgr/falsification-log (https://github.com/raphaelbgr/falsification-log)"
   - "Practitioner methodology on structured Quant Failure Libraries (10-class failure taxonomy & executable regression gate patterns)"
-updated: 2026-12-10
+  - "Practitioner case notes on FX/CFD broker client-agreement restrictions (profit revocation, account freeze, withdrawal disputes) — 未核实自述层，仅作反模式登记"
+updated: 2026-12-11
 summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。"
 ---
 
@@ -47,8 +48,39 @@ summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律�
 | **6. 执行失败** | 延迟导致的 Taker 成交选择性逆向偏差、单腿残仓、拒单 | [概率队列与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md) |
 | **7. 程序故障** | 重复下单、并发状态竞态、平仓拆单失控、重连丢单 | [实盘 OMS 对账与崩溃恢复](../06-research-systems/live-oms-reconciliation-and-recovery.md) |
 | **8. 风险模型失效** | 危机相关性趋 1、极端跳空穿止损、杠杆复利拖累 | [相关性崩溃与尾部分散失灵](../05-risk-portfolio/correlation-breakdown-and-diversification.md) |
-| **9. 交易对手风险** | 平台破产、账户冻结、UMA 预言机争议、出金限制 | [FTX 2022 交易对手风险复盘](case-ftx-2022-counterparty-risk.md) |
+| **9. 交易对手风险** | 平台破产、账户冻结、UMA 预言机争议、出金限制、客户协议利润撤销 | [FTX 2022 交易对手风险复盘](case-ftx-2022-counterparty-risk.md)；下节 2.1 |
 | **10. 人为干预** | 盘中情绪化扛单、临时修改参数、手动绕过风控上限 | [交易前纪律检查闸门](../08-agent-workflows/pre-trade-discipline-gate.md) |
+
+### 2.1 Class #9 的双变量审计：策略边际 ≠ 履约能力
+
+FTX 型风险（交易平台破产、挪用客户资产）只覆盖了 Class #9 的一半。另一半在**零售外汇/CFD 经纪商**身上更常见也更隐蔽：不是“平台跑路”，而是**客户协议中对特定套利行为的限制条款**。常见风险类型包括：
+
+| 限制类别 | 常见实务后果 |
+| :--- | :--- |
+| **延迟报价 / 错价套利限制** | 盈利单被判无效、利润撤销（仅退本金） |
+| **奖励金滥用（bonus abuse）限制** | 追回赠金或返佣收益、冻结账户 |
+| **出金审核与限制** | 出金争议、账户冻结或提现延迟 |
+
+关键结论是双变量而非单变量：**即使策略的统计边际完全真实，经纪商的履约能力仍是独立变量**。实盘前应完成三步核查：
+
+1. **协议尽调前置到回测阶段**：上线前逐条核查客户协议中的延迟/错价套利、奖励金及出金限制条款；
+2. **小资金盈利后全额出金闭环测试**：用小额测试资金跑通“建仓 → 获利 → 全额出金”全流程并记录耗时，直接验证履约能力；
+3. **分散交易对手**：**市场对冲消除不了对手方风险**——多空仓位能中和价格敏感度，但冲不掉“盈利是否会被撤销或拒绝出金”。
+
+### 2.2 六环节失败分类 → 验证工具映射
+
+把失败定位到“哪一个研究环节”，比汇总“最终亏了多少”更有操作价值。实务中常用以下六环节映射本库验真工具（与 [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md) 互为补充）：
+
+| 环节 | 该环节失败的表现 | 对应验真工具 |
+| :--- | :--- | :--- |
+| **1. Alpha 发现** | 信号无经济机制、收益实为 Beta 或波动敏感 | [反过拟合六层审计](../03-backtesting-validation/overfitting-six-layer-audit.md)第 1 层 + 本文 §1 的 8 步否决 |
+| **2. 策略验证** | 样本外坍塌、参数尖峰、多重检验未校正 | [12 个回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)、[前推与 CPCV](../03-backtesting-validation/walk-forward-and-cpcv.md)、[蒙特卡洛与置换](../03-backtesting-validation/monte-carlo-and-permutation-tests.md) |
+| **3. 交易经济性** | 毛利被点差/滑点/资金费吃光，成本翻倍即归零 | [滑点拆解与 TCA](../04-execution-microstructure/slippage-decomposition-tca.md)、[回测引擎真实度](../03-backtesting-validation/backtest-engine-realism-pitfalls.md) |
+| **4. 执行工程** | 延迟造成逆向选择、单腿残仓、拒单与重连丢单 | [概率队列与双边延迟](../04-execution-microstructure/queue-position-and-latency-modeling.md)、[OMS 对账与恢复](../06-research-systems/live-oms-reconciliation-and-recovery.md) |
+| **5. 风险资金管理** | 危机相关性趋 1、穿仓、回撤超预算 | [相关性崩溃](../05-risk-portfolio/correlation-breakdown-and-diversification.md)、[回撤熔断](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) |
+| **6. 交易对手** | 盈利无法提取、利润撤销、账户冻结 | [FTX 2022 复盘](case-ftx-2022-counterparty-risk.md)、本文 §2.1 |
+
+使用方式：**六环节逐项否决，不求和**。任一环节硬否决即应归档为 `DEAD`，而不是用其他环节的好结果去“平均”。报告失败时亦应标注具体归因环节（如“第 3 环节：交易经济性”），而不是只报一条净值曲线。
 
 ---
 
@@ -82,4 +114,5 @@ summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律�
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [案例拆解：clee12111/polymarket-autopsy](case-polymarket-autopsy.md)
 - [实盘 OMS 对账与崩溃恢复](../06-research-systems/live-oms-reconciliation-and-recovery.md)
+- [12 个回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [独立挑刺审查清单](../08-agent-workflows/hostile-quant-review-checklist.md)

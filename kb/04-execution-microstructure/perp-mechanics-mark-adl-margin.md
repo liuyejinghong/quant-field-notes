@@ -10,7 +10,7 @@ evidence: empirical
 sources:
   - "Major crypto derivatives exchange specifications (desensitized engineering synthesis)"
   - "Empirical liquidation & ADL mechanics documentation"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。"
 ---
 
@@ -64,6 +64,7 @@ summary: "永续合约的强平与未实现盈亏不按最新成交价而是按�
 
 ## 关联卡片
 
+- [永续合约无套利定价与 RMA 收敛收益](../02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md)
 - [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [CEX 手续费、费率层级与币种选择](cex-fees-and-symbol-selection.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)

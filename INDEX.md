@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **253** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **255** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 21 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 85 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 87 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 30 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 17 |
@@ -72,9 +72,11 @@ python3 scripts/kb.py map
 | [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md) | `crypto` | `strategy` | `practitioner` | 股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。 |
 | [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md) | `crypto` | `strategy` | `empirical` | 加密原生结构事件具备大资金难以下手的容量甜蜜区：Keyrock 16,000+ 次解锁实证显示 90% 解锁承压且团队断崖解锁均跌约 25%（须提前 30 天布局而非当日追空）；下架看多空 OI 偏斜，费用开关看现金流重估。 |
 | [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) | `crypto` | `strategy` | `peer-reviewed` | 利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。 |
-| [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) | `crypto` | `strategy` | `peer-reviewed` | 单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。 |
+| [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) | `crypto` | `strategy` | `empirical` | 单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。 |
+| [永续合约无套利定价与 RMA 收敛收益（随机到期 + 钳位资金费）](kb/02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md) | `crypto` | `strategy` | `empirical` | 钳位资金费把永续价格钉在可计算的无套利带上；BTC 无费随机到期套利的 52.55% 收益里约 71.6% 来自价格向现货收敛，而非资金费。 |
 | [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md) | `currencies` | `strategy` | `peer-reviewed` | 基于包含利差的外汇远期超额总收益对货币横截面排序，做多近期强势货币、做空弱势货币；与 FX Carry 相关性低且在避险危机期提供对冲保护，但实证利润高度集中于高摩擦新兴货币且短周期换手昂贵。 |
 | [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md) | `currencies` | `strategy` | `peer-reviewed` | 度量各国实际汇率相对购买力平价（PPP）或 5 年实际汇率均值的偏离度，做多深度低估货币、做空高估货币；换手极低且与动量高度负相关，但均值回归半衰期长达 3–5 年，单独持有极易承受漫长逆势回撤。 |
+| [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](kb/02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md) | `currencies` | `strategy` | `peer-reviewed` | 东京 09:55、法兰克福 ECB 与伦敦 16:00 WMR 三个定盘时点把 24 小时 FX 收益切成 W 型；驱动因素是客户美元即时性需求与交易商库存风险管理。 |
 | [外汇套息与美元套息（FX Carry & Dollar Carry）](kb/02-strategies/currencies/fx-carry.md) | `currencies` | `strategy` | `peer-reviewed` | 利用无抛补利率平价（UIP）系统性违背，横截面做多高息货币、做空低息融资货币，并结合 Lustig-Roussanov-Verdelhan 美元套息动态择时美元净敞口；长期稳健但存在日元/瑞郎套息踩踏式负偏崩盘尾部。 |
 | [伦敦开盘区间突破与跨时区流动性释放](kb/02-strategies/currencies/london-session-breakout.md) | `currencies` | `strategy` | `practitioner` | 利用亚洲盘低波动窄幅箱体与伦敦开盘（08:00 London）机构订单集中释放的结构断层，捕捉早盘单边突破。 |
 | [52 周新高动量](kb/02-strategies/equities/52-week-high.md) | `equities` | `strategy` | `peer-reviewed` | 以当前股价与过去 252 日最高价之比刻画投资者锚定偏差，能在不产生长期均值反转的前提下解释大部分经典动量收益；但与低波动率高度共线性且在熊市反弹期同样面临显著崩盘。 |

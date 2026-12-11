@@ -6,12 +6,12 @@ subdomain: crypto
 kind: strategy
 markets: [crypto-spot, crypto-perp]
 tags: [crypto, funding, rate, basis, cash-and-carry, perpetuals, arbitrage]
-evidence: peer-reviewed
+evidence: empirical
 sources:
-  - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetual Futures.* Working paper (arXiv:2212.06888)."
-  - "Ackerer, D., Hugonnier, J. & Jermann, U. (2024). *Perpetual Futures Pricing.* Swiss Finance Institute Research Paper."
+  - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022; rev. 2026-09-17). *Fundamentals of Perpetual Futures.* Working paper (arXiv:2212.06888)."
+  - "Ackerer, D., Hugonnier, J. & Jermann, U. (2023/2024). *Perpetual Futures Pricing.* arXiv:2310.11771."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。"
 ---
 
@@ -53,7 +53,7 @@ $$\text{NetAPR} = \frac{\text{APR}_{\text{gross}} - C_{\text{rt}} \times \frac{3
 | 参数项 | 推荐机构基准 | 实盘设定依据 |
 |---|---|---|
 | 标的池筛选 | BTC、ETH 及前 20 高流动性主流币 | 避免小币现货深度不足与永续 ADL 风险 |
-| 入场阈值 | 7 日滚动年化费率 $> 12\%$ 且建仓基差 $\ge 0$ | 确保至少 10–14 天内回收往返成本并跑赢国债/稳定币息 |
+| 入场阈值 | 7 日滚动年化费率 $> 12\%$ 且建仓基差不低于钳位公允折价（保守实操常取 $\ge 0$ 或 $\ge -5\text{ bp}$） | 确保至少 10–14 天内回收往返成本并跑赢国债/稳定币息，同时避免在 $r<\iota$ 正常贴水时误判 |
 | 资金与杠杆架构 | 优先统一账户/币本位 $1\times$；USDT-M 合约腿 $L \le 2.5\times$ | 预留至少 $+40\%\text{–}60\%$ 上涨缓冲，抵御单日逼空 |
 | 负费率切换规则 | 连续 3 个结算周期（24h）$f_{8\text{h}} < 0$ 或 7 日均值 $< 3\%$ | 及时平仓切回稳定币生息，不硬扛负费率失血 |
 | 执行方式 | 现货端拆单 TWAP/Maker，合约端紧随对冲（Leg-first 流动性差的一侧） | 严控双腿成交价差（Execution Leg Risk） |
@@ -80,7 +80,30 @@ def evaluate_cash_and_carry(f_8h_hist, basis_pct, cost_rt=0.0018, rf_apr=0.045):
 
 ## 学术与实证表现边界
 
-He et al. (2022) 与 Ackerer et al. (2024) 均证实加密永续资金费率存在显著正偏差：2020–2021 年与 2023–2024 年牛市周期中，BTC/ETH 现货+永续期现套利在低杠杆下可录得 $12\%\text{–}28\%$ 年化收益与 $2.5\text{–}4.0$ 以上的账面夏普比率；但在 2022–2023 年熊市期间，资金费率均值大幅回落至 $3\%\text{–}7\%$（且多次跌入负值区），扣除交易费用与账户闲置资金成本后，净收益与美债短端利率（T-Bills）几乎持平。策略呈现极强的**周期依赖性**，属于牛市现金牛而非全天候稳定收益源。
+期现套利呈现极强的**周期依赖性**：资金费率在牛市高企、在去杠杆期跌入负值，扣除双边费用与闲置保证金成本后，净收益与美债短端利率（T-Bills）常常持平。把它当全天候稳定收益源，是这类策略最常见的定位错误。
+
+### 静态 carry 与动态收敛的精确对照（2020-01 至 2024-03，小时频，无费用假设）
+
+He et al.（2022，2026-09-17 修订版）在同一 BTC 样本上给出两条口径，差异完全来自**信号结构**而非杠杆：
+
+| 口径 | 年化收益 | 年化波动 | Sharpe | MaxDD |
+| :--- | :--- | :--- | :--- | :--- |
+| 静态 always-on carry（无费） | $10.18\%$ | $4.55\%$ | $2.24$ | $-5.33\%$ |
+| 动态随机到期套利 RMA（无费） | $52.55\%$ | $4.51\%$ | $11.65$ | $-3.82\%$ |
+
+$2.24$ 与 $11.65$ 的差距（约 $5\times$）说明：**全天候单向持有现货+空永续只拿到资金费这一条腿的报酬，而围绕无套利带做双向收敛交易时，收益主体切换为价格向现货的收敛**。该文对 BTC 无费 RMA 的分解为：收敛贡献 $37.61\%$、资金费贡献 $14.94\%$，合计 $52.55\%$，即约 $71.6\%$ 来自收敛。若把 RMA 当“高频收资金费”运营，会在费率回归 $0.01\%$ 均衡时误判策略已失效，进而用错误的退出规则切断真正的收益来源。
+
+### 为什么“公允价”不是现货价：钳位资金费的方向性
+
+资金费现金流等价于隐含回购利率，因此永续的无套利价由资金费函数本身决定。在交易所实际使用的钳位口径 $\Phi(p)=\kappa p+\operatorname{clamp}(\iota-\kappa p,-\gamma,+\gamma)$ 下，无套利解（$r\neq\iota$ 时）为
+
+$$F_t=\frac{\kappa}{\kappa+\operatorname{sgn}(\iota-r)\,\gamma-r}\,S_t$$
+
+代入 Binance 参数 $\kappa=1$、$\gamma=0.05\%$、$\iota=0.01\%$（每 8h）与同期 $r=0.005\%$（每 8h）得 $F_t\approx 0.99955\,S_t$，即理论永续价相对现货**折价约 4.5 bp**。这与“永续总是溢价”的直觉相反：样本内约 $93\%$ 的小时满足 $r<\iota$，此时钳位处于饱和、由价格折价来消化多余的利率项。**做期现套利时若把现货价当公允价，会在本应贴水的时段把正常折价误读成负基差**（这亦解释了上方实操代码中允许 `-5 bp` 容差的原因）。
+
+同类钳位设计在 Hyperliquid 上同构（沿用 Binance 的 clamp 口径），因此上述折价方向在跨所对照时依然成立；完整的推导、区间解与含成本无套利带见 [永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md)。
+
+> 口径提醒：论文对含费率阈值策略采用**活跃时段年化夏普** $\text{SR}=(\mu/\sigma)\sqrt{N_a}$——高档费率（需 30 日 \$1M 现货 / \$15M 期货 **maker** 量）下 BTC 仅约 $24.19\% / 23.22\%$ 的小时持仓，对应活跃夏普 $3.35 \to 3.27$（无费 $11.65$ 为 $100\%$ 持仓），且建立在小时价、即时成交、零冲击与零交易所违约假设上，样本止于 2024-03，不可外推为 2025–2026 当前收益。
 
 ## 失效方式与反面证据
 
@@ -91,9 +114,9 @@ He et al. (2022) 与 Ackerer et al. (2024) 均证实加密永续资金费率存�
 
 ## 原始研究与文献
 
-- He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetual Futures.* Working paper (arXiv:2212.06888).
-- Ackerer, D., Hugonnier, J. & Jermann, U. (2024). *Perpetual Futures Pricing.* Swiss Finance Institute Research Paper.
+- He, S., Manela, A., Ross, O. & von Wachter, V. (2022; rev. 2026-09-17). *Fundamentals of Perpetual Futures.* Working paper (arXiv:2212.06888). 未通过同行评审；2022 版现金流设定不一致（解出 $F_t=(1+r/\kappa)S_t$），修订版修正为钳位口径。
+- Ackerer, D., Hugonnier, J. & Jermann, U. (2023/2024). *Perpetual Futures Pricing.* arXiv:2310.11771. 线性资金费下的闭式解 $F_t=\kappa/(\kappa-r)S_t$ 首见于此文。
 
 ## 关联卡片
 
-[跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [永续合约机制：标记价格、ADL 与保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md) · [FTX 2022 对手方风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md) · [加密货币趋势跟踪](crypto-trend-following.md)
+[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [永续合约机制：标记价格、ADL 与保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md) · [永续合约引擎黑盒：资金费率、标记价与清算瀑布](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md) · [FTX 2022 对手方风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md) · [加密货币趋势跟踪](crypto-trend-following.md)

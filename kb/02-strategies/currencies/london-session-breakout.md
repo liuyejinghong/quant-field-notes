@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Breedon, F. & Ranaldo, A. (2013). *Intraday Patterns in FX Returns and Order Flow.* Journal of Money, Credit and Banking."
   - "je-suis-tm/quant-trading: London Breakout backtest.py (Apache-2.0)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "利用亚洲盘低波动窄幅箱体与伦敦开盘（08:00 London）机构订单集中释放的结构断层，捕捉早盘单边突破。"
 ---
 
@@ -66,7 +66,7 @@ $$H_{\text{asia}} = \max_{t \in \text{Asia}} High_t, \quad L_{\text{asia}} = \mi
 
 ## 关联卡片
 
-[货币动量](currency-momentum.md) · [外汇套息交易](fx-carry.md) · [开盘区间突破 ORB](../equities/opening-range-breakout.md) · [Dual Thrust 日内区间突破](../multi-asset/dual-thrust.md)
+[FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [货币动量](currency-momentum.md) · [外汇套息交易](fx-carry.md) · [开盘区间突破 ORB](../equities/opening-range-breakout.md) · [Dual Thrust 日内区间突破](../multi-asset/dual-thrust.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。外汇日内突破必须使用含真实 Bid/Ask 点差与夏令时对齐的历史数据检验。

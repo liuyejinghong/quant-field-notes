@@ -9,6 +9,7 @@ tags: [perpetual-futures, funding-rate, mark-price, imn, liquidation-waterfall, 
 evidence: practitioner
 sources:
   - "Binance Futures Official Documentation — Auto-Deleveraging (ADL) Priority Ranking & Funding Rate Specifications"
+  - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022; rev. 2026-09-17). *Fundamentals of Perpetual Futures.* arXiv:2212.06888（钳位资金费的无套利解与 Hyperliquid 钳位同构）"
   - "suoha888/Trader-Archives (MIT) — agintender (@agintender), vida_bwe (@Vida_BWE), yourQuantGuy (@yourQuantGuy) perp engine archives"
 updated: 2026-12-11
 summary: "永续引擎三大黑盒：资金费率（利率项 + 溢价项 clamp、动态 8/N 结算）、标记价算法（TWAP vs 深度加权）与清算瀑布三阶段（IOC 砸盘→保险基金→ADL 分段排名），共同决定持仓成本、爆仓价与盈利腿被强平的顺序。"
@@ -33,6 +34,21 @@ $$F = \bar{P} + \operatorname{clamp}\left(I - \bar{P},\ -0.05\%,\ +0.05\%\right)
 利率项的由来：日利率 $0.03\%$ 按 8 小时结算拆成三份，即 $0.03\% / 3 = 0.01\%$；折合年化约 $10.95\%$，相当于一个偏高的美元融资成本。
 
 **0.01% 均衡**的推演：当多空情绪完全抵消时 $\bar{P} = 0$，于是 $F = 0 + \operatorname{clamp}(0.01\% - 0) = 0.01\%$。而期现套利者会持续把非零溢价压回零——溢价为正则卖合约买现货，为负则反向——结果是绝大多数时间费率都黏在 $0.01\%$ 附近。这不是市场情绪的中性值，而是**交易所为杠杆多头设定的结构性持有成本**，也是做市商（在合约端常为净空头）的基础收入来源。
+
+### 1.1 钳位资金费下的无套利均衡价格
+
+上段的“$\bar{P}=0$、费率黏在 $0.01\%$”是忽略无风险利率差异时的工程粗略直觉；一旦把资金费现金流 $\Phi(p) = \kappa p + \operatorname{clamp}(\iota - \kappa p, -\gamma, +\gamma)$（其中 $p=(F-S)/F$）与同期无风险利率 $r$ 精确配平，钳位公式会直接锁定永续的精确无套利公允价。$r \neq \iota$ 时解为
+
+$$F_t = \frac{\kappa}{\kappa + \operatorname{sgn}(\iota - r)\,\gamma - r}\, S_t$$
+
+代入 Binance 口径 $\kappa=1$、$\gamma=0.05\%$、$\iota=0.01\%$（每 8h）与 $r=0.005\%$（每 8h，折年化约 $5.48\%$）：分母为 $1 + 0.0005 - 0.00005 = 1.00045$，故 $F_t \approx 0.99955\, S_t$——**理论永续价相对现货折价约 4.5 bp**。代回验证：此时 $p=-0.00045$，$\iota - \kappa p = +0.00055 > \gamma$，钳位饱和输出 $+0.0005$，于是 $\Phi(p) = -0.00045 + 0.0005 = +0.00005 = r$，恰好无利可图。
+
+两个反直觉推论，直接决定引擎参数怎么读：
+
+- **钳位不是装饰项**：它会把“永续应当溢价多少”整个改写。忽略钳位（用 $F = \kappa/(\kappa-r)\,S$ 作基准）会让基准价偏离一整个钳位带宽，该文报告忽视钳位时 BTC 收敛策略的 Sharpe 几乎腰斩。
+- **方向由 $\iota - r$ 的符号决定**：$r < \iota$（样本内约 $93\%$ 的小时）时永续应**贴水**，$r > \iota$ 时才升水。这与“资金费率正 = 永续溢价”的民间口径相反：正费率只说明多头付费，不说明价格高于现货。
+
+Hyperliquid 的合约同样沿用 Binance 的 clamp 设计（利率项固定 $0.01\%$，外部预言机价替代指数价），因此上述折价方向与饱和条件在跨所对照时依然成立——**跨所费率套利前应先算一遍两所各自的钳位基准价，再判断名义费率差是不是真错价**。完整推导、区间解、含成本无套利带与收益分解见 [永续合约无套利定价与 RMA 收敛收益](../02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md)。
 
 ---
 
@@ -133,6 +149,7 @@ $$\text{PNL\%} = \frac{\text{Unrealized PnL}}{\lvert \text{Position Notional} \r
 
 - [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](perp-mechanics-mark-adl-margin.md)
 - [资金费率套息 / 期现基差（Cash-and-Carry）](../02-strategies/crypto/funding-rate-basis.md)
+- [永续合约无套利定价与 RMA 收敛收益](../02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md)
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](../02-strategies/crypto/crypto-cross-exchange-funding-arb.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../05-risk-portfolio/futures-and-margin-sizing.md)

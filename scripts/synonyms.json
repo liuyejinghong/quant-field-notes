@@ -1378,5 +1378,25 @@
     "特质风险",
     "逆方差定仓",
     "逆波动率定仓"
+  ],
+  [
+    "random-maturity-arbitrage",
+    "rma",
+    "clamped-funding",
+    "no-arbitrage-perpetual",
+    "随机到期套利",
+    "永续无套利定价",
+    "钳位资金费"
+  ],
+  [
+    "fx-fixing",
+    "gotobi",
+    "tokyo-fixing",
+    "nakane",
+    "wmr-fix",
+    "外汇定盘",
+    "东京定盘",
+    "五十日",
+    "伦敦定盘"
   ]
 ]

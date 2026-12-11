@@ -10,7 +10,7 @@ evidence: empirical
 sources:
   - "Pagonidis, A. (2013). *The IBS Effect: Mean Reversion in Equity ETFs.* SSRN / QuantifiedStrategies."
   - "Clare, A., Seaton, J., Smith, P. N. & Thomas, S. (2016). *The Trend is Our Friend: Risk Parity, Momentum and Trend Following in Global Asset Allocation.* (相关 ETF 微结构均值回归研究)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "用单根 K 线收盘价在日内高低点中的相对位置 IBS=(C-L)/(H-L) 度量尾盘失衡，低位买入、高位平仓捕捉隔日反弹。"
 ---
 
@@ -32,6 +32,7 @@ $$\text{IBS}_t = \frac{C_t - L_t}{H_t - L_t} \in [0, 1]$$
 
 - **尾盘流动性挤压（End-of-Day Inventory Imbalance）**：当指数 ETF 在临近收盘时持续单边抛售并收在全天最低点附近（$\text{IBS} < 0.2$），说明尾盘杠杆 ETF 调仓、共同基金赎回或日内交易员集中平仓造成了暂时性卖压拥挤，迫使做市商在收盘时被动积累多头库存。
 - **次日均值回归与隔夜溢价共振**：做市商在收盘后及次日早盘通过提升报价逐步消化库存，使超跌收盘价向均衡区间回归；该效应与美股天然的隔夜正溢价形成叠加。
+- **星期几的条件交互（Turnaround Tuesday）**：Pagonidis (2013) 指出，低 IBS 的均值回归预测力在美国股指上以**周一最强**——周一尾盘收在低 IBS 后，周二反弹最显著（对应市场俗称的“Turnaround Tuesday”）；而随一周推进，至**周五逐步递减**。常见微结构假说认为周一易集中消化周末信息与风险厌恶抛压、周五则受持仓过周末调仓主导，但实操中应先在自有样本上复核，不宜把同一阈值机械套用于全周或对每天单独拟合参数。
 
 ## 精确规则与数据需求
 
@@ -46,6 +47,8 @@ $$\text{IBS}_t = \frac{C_t - L_t}{H_t - L_t} \in [0, 1]$$
 为避开持续熊市中的连跌损耗，可叠加中期波动率或均线过滤（如仅在 $C_t > \text{SMA}_{200}$ 或波动率分位未极端飙升时开仓），或与 [2 周期 RSI 均值回归](connors-rsi2-mean-reversion.md) 信号等权合并降低单指标噪声。
 
 ### 3. 跨资产与参数敏感性经验
+
+星期几是一个**低自由度**的条件维度：在相同的 $\text{IBS} < 0.2$ 阈值下，若仅按事前假说偏向周一信号、弱化周五信号，相比按星期几分别网格搜索 5 套阈值更能控制多重检验风险——见 [6 层反过拟合统计审计框架](../../03-backtesting-validation/overfitting-six-layer-audit.md)。
 
 | 资产类别 | IBS 典型表现 | 实证建议 |
 |---|---|---|
@@ -63,10 +66,11 @@ $$\text{IBS}_t = \frac{C_t - L_t}{H_t - L_t} \in [0, 1]$$
 - **单边趋势行情钝化**：在强趋势牛市或单边暴跌市中，$\text{IBS}$ 可能连续数日处于极端区间（连续 $\text{IBS} < 0.1$ 阴跌或 $\text{IBS} > 0.9$ 逼空），此时均值回归逻辑失效。
 - **非股指资产适用性差**：在大宗商品期货、加密资产及个股小盘股上，$\text{IBS}$ 往往表现为动量效应（收在最高点次日继续涨）而非均值回归，直接套用股指参数会严重亏损。
 - **高换手摩擦成本**：平均持有周期仅 1–2 天，年化换手率极高；在交易佣金、点差较高的市场（如 A 股印花税或低流动性 ETF）中，毛利极易被交易成本完全抹平。
+- **星期几效应会被样本期长度放大或抹平**：周一最强的结论来自美国股指 ETF 样本，单个指数在特定几年内可能正好没有这个季节性；在样本不足以覆盖多个完整年度时，不要把它当成硬规则使用，也不要把 ETF 结论直推到单只个股或非美股指。
 
 ## 关联卡片
 
-[2 周期 RSI 与趋势过滤超短线均值回归](connors-rsi2-mean-reversion.md) · [短期反转](short-term-reversal.md) · [隔夜收益 vs 日内收益](overnight-vs-intraday.md)
+[2 周期 RSI 与趋势过滤超短线均值回归](connors-rsi2-mean-reversion.md) · [短期反转](short-term-reversal.md) · [隔夜收益 vs 日内收益](overnight-vs-intraday.md) · [6 层反过拟合统计审计框架](../../03-backtesting-validation/overfitting-six-layer-audit.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。高换手短线策略必须用包含滑点与双边手续费的模型重新验证。
