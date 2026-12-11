@@ -1443,5 +1443,43 @@
     "全天候",
     "股债相关性",
     "通胀冲击"
+  ],
+  [
+    "shadow-delta",
+    "minimum-variance-delta",
+    "vanna-volga",
+    "vanna",
+    "volga",
+    "charm",
+    "sticky-strike",
+    "sticky-delta",
+    "影子希腊字母",
+    "最小方差delta",
+    "二阶希腊字母",
+    "离散对冲误差"
+  ],
+  [
+    "forward-volatility",
+    "forward-variance",
+    "variance-time",
+    "event-vol",
+    "vvix",
+    "vol-of-vol",
+    "远期波动率",
+    "远期方差",
+    "方差时间",
+    "事件波动率",
+    "波动率之波动率"
+  ],
+  [
+    "dealer-gamma",
+    "gamma-imbalance",
+    "vega-flip",
+    "autocallable",
+    "soq",
+    "做市商gamma",
+    "雪球敲入",
+    "特别开盘报价",
+    "尾盘动量"
   ]
 ]

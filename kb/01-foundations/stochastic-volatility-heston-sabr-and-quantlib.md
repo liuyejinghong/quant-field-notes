@@ -89,3 +89,5 @@ $$dF_t = \alpha_t F_t^\beta \, dW_t^1, \qquad d\alpha_t = \nu \alpha_t \, dW_t^2
 - [期权偏度交易与尾部对冲](../02-strategies/options-volatility/options-skew-and-tail-hedging.md)
 - [方差风险溢价与期权卖方](../02-strategies/options-volatility/volatility-risk-premium.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
+- [动态对冲的影子希腊字母与 RV 估计器](../02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md)
+- [波动率曲面、远期方差与做市商 Gamma 流向](../02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)

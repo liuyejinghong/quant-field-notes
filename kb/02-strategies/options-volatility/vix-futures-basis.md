@@ -95,4 +95,4 @@ Simon & Campasano (2014) 对 2006–2011 年样本检验表明，按每日基差
 
 ## 关联卡片
 
-[无模型 VIX 指数计算](vix-model-free-calculation.md) · [波动率风险溢价（卖出看跌期权）](volatility-risk-premium.md) · [2018 波动率末日（XIV）复盘](../../07-postmortems-cases/case-volmageddon-xiv-2018.md) · [离散度交易](dispersion-trading.md)
+[无模型 VIX 指数计算](vix-model-free-calculation.md) · [波动率风险溢价（卖出看跌期权）](volatility-risk-premium.md) · [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [2018 波动率末日（XIV）复盘](../../07-postmortems-cases/case-volmageddon-xiv-2018.md) · [离散度交易](dispersion-trading.md)

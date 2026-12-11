@@ -78,3 +78,4 @@ Israelov & Nielsen (2015, *Financial Analysts Journal*) 拆解了 CBOE S&P 500 B
 - [铁鹰与日历价差策略](options-iron-condor-and-calendar.md)
 - [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk 与 AM/PM 结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [交易者的期权数学](../../01-foundations/options-math.md)
+- [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)

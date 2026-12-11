@@ -11,7 +11,8 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "Bates, D. S. (1996). Jumps and Stochastic Volatility. Review of Financial Studies."
   - "Bhansali, V. (2014). *Tail Risk Hedging*."
-updated: 2026-12-10
+  - "Eifert, B. / QVR Advisors. Tail-Hedging Monetization and Structural Volatility Flows (practitioner notes)."
+updated: 2026-12-11
 summary: "波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。"
 ---
 
@@ -44,7 +45,7 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
    - 当 $\text{RR}_{25}$ 处于历史极度负值（市场恐慌过度推高 OTM Put 价格），可构建 **Put Spread**（买近 ATM Put，卖远 OTM Put）或 **Ratio Put Spread**（买 1 份 30-Delta Put，卖 2 份 15-Delta Put），利用偏度陡峭度降低买保护成本。
 2. **低成本尾部保护（Tail Risk Hedging）结构**：
    - **领口策略（Collar）**：持有现货多头 + 卖出 OTM Call（收权利金）+ 买入 OTM Put（付权利金），实现零成本或低成本下行保护，代价是封顶上行收益。
-   - **远期滚展 OTM Put + 货币化规则**：买入 60–90 DTE 的 10–15 Delta Put，不在到期前死拿，而是在 30 DTE 左右展期以避开加速 Theta 损耗；当市场单周暴跌使 Put 翻倍以上时，分批止盈或下移到更低行权价锁定凸性利润（Monetization）。
+   - **远期滚展 OTM Put + 货币化规则**：买入 60–90 DTE 的 10–15 Delta Put，不在到期前死拿，而是在 30 DTE 左右展期以避开加速 Theta 损耗；当市场急跌推升 Put 逼近实值、剩余凸性显著衰减时，及时分批货币化并下移至更低行权价重买凸性（详见下节）。
 3. **跨资产偏度对冲**：
    - 在右偏牛市中利用 OTM Call 卖出补贴左尾 Put 保护，但必须严格控制杠杆以防右侧逼空。
 4. **常用偏度与尾部保护结构对比**：
@@ -56,13 +57,23 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 | **Collar（领口策略）** | 已有现货多头需保值 | 极低或零 | 中高 | 牛市踏空上行空间 |
 | **1x2 Put Ratio Spread** | 看温和回调或卖偏度 | 正权利金 | 负（尾部无保护） | 极端暴跌跌破第二行权价 |
 
+### 货币化（Monetization）与成本-凸性权衡
+
+从业者框架（`practitioner` 口径，Eifert / QVR）强调尾部保护成败不在“买不买”，而在危机爆发时的**动态货币化**与预算分配：
+
+- **以剩余凸性/租金比决定展期**：不应按机械翻倍倍数平仓，而应比较当前头寸的剩余 Gamma/Vega 凸性与每日 Theta 租金——当虚值 Put 随暴跌变成实值（Delta 接近 $-1$、凸性耗尽、变为纯空头线性敞口）时，正是货币化窗口。
+- **货币化的本质是置换凸性**：把已兑现赔付的近实值 Put 卖出锁定现金，用其中一部分利润下移至更低行权价或远移到期重买正 Gamma，而不是把保护仓彻底空仓。
+- **成本-凸性前沿（SPX Put vs VIX Call）**：同等预算下，SPX 虚值 Put 依赖“现货下跌 + IV 上升 + Skew 陡峭”三重共振且自带负 Delta；VIX Call 主要押注波动率飙升而无直接现货 Delta 敞口，两者风险来源不同、不可简单互替，机构组合常拆为现货保护腿与波动率凸性腿协同配置。
+- **供给端扭曲对 Skew 的影响**：结构化 Autocallable 在敲入障碍附近的 Vega Flip 与系统化备兑（Overwrite ETF）的持续 Call 卖出分别在下翼与上翼制造周期性供需失衡，隐含偏度包含结构性供给成分——在缺乏公开逐笔持仓与条款库时虽难以精确量化，偏度均值回归策略仍应将其作为定性条件变量（详见 [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)）。
+
 ## 失效方式与常见误区
 
 - **慢熊阴跌（Slow Grind Down）**：如果市场以每天 -0.3% 的低波动节奏缓慢阴跌数月，IV 不升反降且不触发深度 OTM Put 行权价，尾部保护不仅无法对冲现货回撤，还会持续付出 Theta 租金。
 - **Ratio Spread 的无保护尾部**：1x2 Put Ratio Spread 在温和下跌时表现优异，但一旦遇到超越第二个卖方行权价的系统性崩盘，净空头 Put 会引发巨额保证金亏损。
 - **只买不卖的「保护性流血」**：长期固定买入极度虚值（如 5 Delta）Put 而不设展期与获利了结机制，年化拖累可能高达 3%–8%，最终在危机来临前就把收益磨光。
-- **混淆隐含偏度与实际分布偏度**：隐含偏度包含大量供需结构溢价（机构套保刚需），高左偏并不自动代表现货短期必跌。
+- **混淆隐含偏度与实际分布偏度**：隐含偏度包含大量供需结构溢价（机构套保刚需与结构化产品供给），高左偏并不自动代表现货短期必跌；此外事件到期的短端偏度常因事件方差集中而局部陡峭或出现期限结构倒挂，只看单一 30 天 Skew 容易误判（见 [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) 的事件方差剥离）。
 - **危机高点追买尾部保护**：在恐慌已经爆发、$\text{RR}_{25}$ 处于极端负值时才建仓买 Put，不仅权利金极贵，一旦市场企稳回抽就会立刻遭遇 Vega 与 Skew 双重坍塌。
+- **货币化节奏错配（过早止盈或死拿回吐）**：若市场进入持续数月的高波动熊市，过早把保护腿下移或止盈等于交出最值钱的危机赔付；反之在 V 型急跌急弹中拒绝货币化，Vega 与 Skew 的双坍塌会在数日内吞光全部浮盈。判定依据应是剩余凸性、隐含偏度分位与事件日历，而非简单盈亏比例。
 
 ## 关联卡片
 
@@ -72,3 +83,5 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - [波动率风险溢价](volatility-risk-premium.md)
 - [CBOE 无模型 VIX 计算](vix-model-free-calculation.md)
 - [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](option-to-stock-information-diffusion.md)
+- [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)

@@ -61,10 +61,10 @@ $$\mathrm{d}\Pi \approx \frac{1}{2}\Gamma\,S^2\left(\sigma_{\text{RV}}^2 - \sigm
 ## 失效方式与常见误区
 
 - **对冲过频导致摩擦吞噬全部 Gamma 利润**：在震荡幅度小于交易成本的窄幅区间频繁调仓，会把本应赚取的二阶凸性收益变成纯粹的手续费亏损。
-- **对冲过疏引入路径依赖与方向暴露**：离散对冲的方差正比于 $\frac{1}{N}$，若标的走出一轮「单边急跌后迅速 V 型拉回」而中间未触发对冲，或单边突破后才滞后对冲，理论 $\sigma_{\text{RV}}^2 - \sigma_{\text{IV}}^2$ 公式将产生巨大跟踪误差。
+- **对冲过疏引入路径依赖与方向暴露**：离散对冲的残差标准差按 $1/\sqrt{N}$ 标度（方差正比于 $\frac{1}{N}$，精确标度律与高阶交叉希腊字母见 [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)），若标的走出一轮「单边急跌后迅速 V 型拉回」而中间未触发对冲，或单边突破后才滞后对冲，理论 $\sigma_{\text{RV}}^2 - \sigma_{\text{IV}}^2$ 公式将产生巨大跟踪误差。
 - **Vega 风险未剥离**：若在持有期权期间隐含波动率自身大幅下行，即使当日 $\sigma_{\text{RV}} > \sigma_{\text{IV}}$，组合市值仍可能因 $\text{Vega} \cdot \Delta\sigma_{\text{IV}} < 0$ 而录得净亏损。
 - **盘前/隔夜跳空无法 Scalping**：跳空直接穿过多个行权价区间时，只能在缺口外一次性对冲，丢失中间所有震荡对冲收益。
 
 ## 关联卡片
 
-- [跨式与宽跨式交易](options-straddle-and-strangle.md) · [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md) · [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md) · [交易者的期权数学](../../01-foundations/options-math.md)
+- [跨式与宽跨式交易](options-straddle-and-strangle.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md) · [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md) · [交易者的期权数学](../../01-foundations/options-math.md)

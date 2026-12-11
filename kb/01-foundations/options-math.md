@@ -50,7 +50,7 @@ $$C = S e^{-qT}\Phi(d_1) - K e^{-rT}\Phi(d_2), \qquad d_1 = \frac{\ln(S/K) + (r 
 | **Gamma ($\Gamma$)** | $\partial^2 V / \partial S^2$ | $\approx \frac{1}{S\sigma\sqrt{2\pi T}}$（临近到期趋无穷） | Delta 随标的变动的曲率；多头 Gamma 受益于大波动 |
 | **Vega ($\mathcal{V}$)** | $\partial V / \partial \sigma$ | $\approx 0.4\,S\sqrt{T}$（按 1% IV 计乘 $0.01$） | 隐含波动率上升 1% 的盈亏；期限越长 Vega 越大 |
 | **Theta ($\Theta$)** | $\partial V / \partial t$ | $\approx -\frac{1}{2}\Gamma S^2 \sigma_{\text{IV}}^2$ | 时间流逝成本；ATM 期权临近到期衰减呈 $1/\sqrt{T}$ 加速 |
-| **Vanna / Volga** | $\frac{\partial \Delta}{\partial \sigma}$ / $\frac{\partial \mathcal{V}}{\partial \sigma}$ | 虚值翼部显著放大 | 标的价格与 IV 联动及波动率凸性（Vol-of-Vol）风险 |
+| **Vanna / Volga** | $\frac{\partial \Delta}{\partial \sigma}$ / $\frac{\partial \mathcal{V}}{\partial \sigma}$ | 虚值翼部显著放大 | 标的价格与 IV 联动及波动率凸性（Vol-of-Vol）风险；精确闭式与符号陷阱见 [动态对冲的影子希腊字母](../02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md) |
 
 对一个完成 Delta 中性对冲的期权头寸，按泰勒展开并在小步长 $\Delta t$ 内忽略利率项，其瞬时盈亏满足期权交易最核心的 **Gamma–Theta 盈亏方程**：
 
@@ -97,3 +97,4 @@ def bsm_call_greeks(S, K, T, r, sigma):
 - [期权到现货的信息扩散](../02-strategies/options-volatility/option-to-stock-information-diffusion.md)
 - [期权行权、指派、Pin Risk 与箱式融资边界](../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [CBOE 无模型 VIX 计算](../02-strategies/options-volatility/vix-model-free-calculation.md)
+- [动态对冲的影子希腊字母与 RV 估计器](../02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md)
