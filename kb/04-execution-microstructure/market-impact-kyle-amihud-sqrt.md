@@ -9,10 +9,11 @@ tags: [market-impact, kyle-lambda, amihud, square-root-law, capacity, liquidity]
 evidence: peer-reviewed
 sources:
   - "Albert S. Kyle (1985), Continuous Auctions and Insider Trading, Econometrica"
+  - "Lawrence R. Glosten & Paul R. Milgrom (1985), Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders, Journal of Financial Economics, 14(1), 71–100"
   - "Yakov Amihud (2002), Illiquidity and Stock Returns, Journal of Financial Markets"
   - "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices"
   - "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前精确测算策略的真实资金容量天花板。"
 ---
 
@@ -28,7 +29,9 @@ summary: "市场冲击非线性增长且存在跨市场普适的平方根定律�
 | :--- | :--- | :--- | :--- |
 | **Kyle's Lambda ($\lambda$)** | $\Delta P_t = \lambda \cdot \text{OFI}_t + \epsilon_t$ | 每单位净主动买/卖订单流（Order Flow Imbalance）引发的价格永久变动 | 微观流动性监控、高频冲击系数回归标定 |
 | **Amihud Illiquidity** | $\text{ILLIQ}_i = \frac{1}{D}\sum_{d=1}^{D} \frac{\lvert r_{i,d} \rvert}{\text{DollarVol}_{i,d}}$ | 每单位成交金额引发的日收益率绝对波动幅度 | 仅凭日线 OHLCV 即可筛选全市场流动性最差的垃圾标的 |
-| **Glosten-Milgrom 价差模型** | 做市商报价差源自“知情交易者占比 $\mu$”的逆向选择补偿 | 揭示价差并非单纯手续费，而是市场对信息不对称的定价 | 理解为何突发新闻前流动性撤离、价差瞬间拉宽 |
+| **Glosten-Milgrom 价差模型** | $A - B = \frac{4\pi p(1-p)(V_H - V_L)}{1 - \pi^2(2p-1)^2}$（对称先验 $p=\frac{1}{2}$ 时半价差 $= \pi\Delta$，其中 $\Delta = \frac{V_H - V_L}{2}$） | 做市商向所有交易者收取的逆向选择贝叶斯补偿 | 理解为何突发新闻前流动性撤离、价差瞬间拉宽 |
+
+> **Glosten–Milgrom（1985，*JFE* 14(1), 71–100）序贯贝叶斯定价机制**：设资产真实价值 $V \in \{V_L, V_H\}$（半幅 $\Delta = \frac{V_H - V_L}{2}$）、先验概率 $P(V_H) = p$，市场中比例 $\pi$ 为知情交易者、$1-\pi$ 为等概率随机买卖（各占 $1/2$）的噪音交易者。竞争性零利润做市商必须按条件期望报价 $A = \mathbb{E}[V \mid \text{Buy}]$ 与 $B = \mathbb{E}[V \mid \text{Sell}]$，用噪音流赚到的价差恰好弥补被知情流打穿的逆向选择损失——一旦知情占比 $\pi$ 在财报/宏观公布前飙升或信息分歧 $\Delta$ 扩大，最优价差必然非线性拉宽甚至出现报价真空。
 
 ---
 
@@ -77,3 +80,4 @@ Frazzini, Israel & Moskowitz (2018, AQR, *Trading Costs*) 基于横跨 19 年、
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
+- [ETF 一二级市场套利与授权参与人（AP）申赎机制](../02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md)

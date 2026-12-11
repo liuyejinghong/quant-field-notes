@@ -11,7 +11,7 @@ sources:
   - "Halbert White (2000), A Reality Check for Data Snooping, Econometrica"
   - "Peter R. Hansen (2005), A Test for Superior Predictive Ability, JBES"
   - "Timothy Masters, Permutation and Randomization Tests for Trading System Development"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。"
 ---
 
@@ -49,7 +49,17 @@ summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；�
 
 ---
 
-## 4. 实战落地步骤
+## 4. 信号对照零检验：反向信号测试（Flip Test）与随机入场基准（Random Entry Test）
+
+上述置换检验操作的是**价格序列或收益路径**；在写复杂参数优化之前，还应先用两项零额外建模成本的**信号级对照测试**，迅速戳破“信号毫无方向预测力、赚钱全靠行情漂移或止盈止损形态”的假象：
+
+1. **反向信号测试（Flip Test / Signal Inversion）**：保持全部仓位管理、止损与退出规则不变，将入场方向整体取反（买变卖、卖变买）。若原策略与反向策略在扣费前的表现接近、或仅相差市场多头漂移，说明原入场信号接近随机噪声。
+   - **关键纠偏**：在长期向上漂移的股指/美股等单边多头市场，直接把多头策略反转成纯空头会机械性亏掉市场 Beta 漂移；此时必须在**去漂移（超额于买入持有）口径**或近似对称的双向品种（如外汇、跨期价差）上执行 Flip Test。
+2. **随机入场基准（Random Entry Test）**：锁死完全相同的止损、止盈、持仓时长与资金管理，仅将入场时间戳替换为蒙特卡洛随机抽样（例如生成 `1,000` 条随机入场路径），要求原策略净表现显著击败随机分布的高分位（如 `90%–95%` 分位）。许多在股指牛市中表现亮眼的“趋势入场信号”，换成随机入场配合同等跟踪止盈同样赚钱，证明收益源自市场漂移与退出不对称而非入场逻辑。
+
+---
+
+## 5. 实战落地步骤
 
 1. **仓位压测**：对回测交易明细做 $N=2,000$ 次蒙特卡洛重排，取 **99% 分位 MDD** 反推安全杠杆上限（如要求 $\text{MDD}_{99\%} \le 25\%$）。
 2. **零假设照妖镜**：对含多指标/复杂规则的策略，用对数收益率置换生成 200–500 条保留首尾涨跌幅与波动分布的伪 K 线，对每条伪数据完整重跑**包含寻优过程**的策略流水线，若原策略未能排进前 5%，即属伪发现。
@@ -67,6 +77,7 @@ summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；�
 ## 关联卡片
 
 - [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
+- [假设证伪日志与量化失败案例库](../07-postmortems-cases/case-falsification-log.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
 - [回测指标体系深度解析](risk-adjusted-metrics-deep-dive.md)

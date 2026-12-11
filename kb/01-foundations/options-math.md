@@ -10,7 +10,10 @@ sources:
   - "Hull, J. C. (2022). Options, Futures, and Other Derivatives (11th ed.). Pearson."
   - "Natenberg, S. (2014). Option Volatility and Pricing (2nd ed.). McGraw-Hill."
   - "Sinclair, E. (2020). Positional Option Trading. Wiley."
-updated: 2026-12-10
+  - "Ofek, E., Richardson, M., & Whitelaw, R. F. (2004). Limited Arbitrage and Short Sales Restrictions: Evidence from the Options Markets. Journal of Financial Economics."
+  - "Cremers, M., & Weinbaum, D. (2010). Deviations from Put-Call Parity and Stock Return Predictability. Journal of Financial and Quantitative Analysis."
+  - "van Binsbergen, J. H., Diamond, W. F., & Grotteria, M. (2022). Risk-Free Interest Rates. Journal of Financial Economics."
+updated: 2026-12-11
 summary: "期权本质是对未来已实现波动率与分布偏度的定价合约；掌握看涨看跌平价、Black-Scholes 希腊字母及 Gamma-Theta 动态对冲盈亏方程，才能把波动率差价转化为稳定策略。"
 ---
 
@@ -27,6 +30,9 @@ summary: "期权本质是对未来已实现波动率与分布偏度的定价合�
 $$C - P = S e^{-qT} - K e^{-rT}$$
 
 任何偏离平价超过双边交易成本与融券/借贷利率的报价，都构成无风险盒式/转换套利（Conversion/Reversal）；同时它保证了同执行价、同到期日的欧式 Call 与 Put 必须共享相同的隐含波动率与 Gamma/Vega。
+
+- **美式期权不等式与平价套利的真实摩擦墙**：对允许提前行权、含离散现金股息现值 $D$ 的美式股票期权，平价退化为区间边界 $S_0 - D - K \le C_{\text{Am}} - P_{\text{Am}} \le S_0 - K e^{-rT}$。实盘中绝大多数看似“打破看涨–看跌平价”的个股报价**并非免费捡钱**：Ofek, Richardson & Whitelaw（2004，*JFE*）证明平价偏离高度不对称，主要反映高难度融券标的高昂的借券费（Rebate Rate Spread）与提前行权风险；Cremers & Weinbaum（2010，*JFQA*）则发现控制融券限制后，同执行价 Call–Put 隐含波动率之差（IV Spread）仍显著预测未来个股收益（见 [期权到现货的信息扩散](../02-strategies/options-volatility/option-to-stock-information-diffusion.md)）。
+- **箱式价差（Box Spread）与市场隐含无风险利率**：组合同到期日、两个执行价 $K_1 < K_2$ 的欧式合成多头与合成空头（$(C_{K_1}-P_{K_1})-(C_{K_2}-P_{K_2}) = (K_2 - K_1)e^{-rT}$）可剥离现货方向，直接锁定无便利收益（Convenience Yield）污染的市场隐含无风险利率（van Binsbergen, Diamond & Grotteria, 2022, *JFE*）；但美式期权严禁照搬该结构（存在提前指派断腿爆仓风险，见 [期权行权、指派与箱式融资边界](../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)）。
 
 ### 2. Black–Scholes–Merton（BSM）定价框架
 
@@ -88,4 +94,6 @@ def bsm_call_greeks(S, K, T, r, sigma):
 - [Gamma Scalping 动态对冲](../02-strategies/options-volatility/gamma-scalping.md)
 - [期权偏度与尾部对冲](../02-strategies/options-volatility/options-skew-and-tail-hedging.md)
 - [加密币本位反向期权](../02-strategies/options-volatility/crypto-inverse-options.md)
+- [期权到现货的信息扩散](../02-strategies/options-volatility/option-to-stock-information-diffusion.md)
+- [期权行权、指派、Pin Risk 与箱式融资边界](../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [CBOE 无模型 VIX 计算](../02-strategies/options-volatility/vix-model-free-calculation.md)

@@ -12,7 +12,7 @@ sources:
   - "Empirical execution TCA decomposition practices"
   - "Roger D. Huang & Hans R. Stoll (1997), The Components of the Bid-Ask Spread: A General Approach, Review of Financial Studies"
   - "SEC Rule 605 (2024 Amendments, Regulation NMS)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。"
 ---
 
@@ -33,6 +33,17 @@ $$\text{IS}_{\text{total}} = \underbrace{\text{Fees}}_{\text{显性费率}} + \u
 $$\text{Markout}(\Delta t) = \text{Side} \cdot \frac{P_{\text{mid}}(t_{\text{fill}} + \Delta t) - P_{\text{fill}}}{P_{\text{fill}}}, \qquad \Delta t \in \{1\text{s}, 5\text{s}, 30\text{s}, 5\text{m}\}$$
 
 - 若 Maker 单成交后 5 秒/30 秒平均 Markout 显著为负（比如 `-4 bps`），说明省下了 `2 bps` 手续费却被毒流反向扫了 `4 bps`，净执行反而亏 `2 bps`。
+
+### 持仓周期是隐性成本变量：点差 vs 隔夜融资的 U 型成本边界
+
+交易成本并非只发生在开平仓瞬间，**策略持仓周期（Holding Horizon）本身就是一个核心成本变量**：
+
+| 持仓尺度 | 主导成本源 | 典型失血机制 | 常见盲区 |
+| :--- | :--- | :--- | :--- |
+| **超短线 / 日内高频** | 点差、手续费、延迟滑点与逆向选择 | 单笔毛利极薄，点差与双边费率直接吃光全部期望收益 | 用静态平均滑点忽略高频换手复利磨损 |
+| **多日波段 / 中低频** | 隔夜融资费（Overnight Swap / Margin Interest）、融券借贷费与永续资金费率 | 即使换手极低，逆 Carry 持仓每日持续扣减复利净值 | 外汇/CFD 零售回测与股票空头回测常漏算过夜利息与借券费率 |
+
+两股力量叠加形成关于持仓周期的 **U 型成本边界**：拉短周期死于显性点差与滑点，盲目拉长周期则可能死于隔夜融资/借券负 Carry；完整 TCA 必须将“交易执行摩擦”与“持仓融资/资金费摩擦”统一折算为年化 bps 合并审计。
 
 ---
 
@@ -96,3 +107,5 @@ $$
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [交易亏钱法医级诊断手册](../03-backtesting-validation/trade-loss-forensics.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
+- [ETF 一二级市场套利与授权参与人（AP）申赎机制](../02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md)
+- [主动管理基本定律与有效下注宽度](../05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md)

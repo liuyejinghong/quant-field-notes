@@ -207,6 +207,11 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["quantile-regression", "caviar", "pinball-loss", "check-loss", "conformal", "cqr", "elicitability", "fz0", "vulnerable-growth", "quantile-factor", "分位数回归", "分位交叉", "单调重排", "共形预测", "联合可引出"],
     ["var", "svar", "bvar", "favar", "granger", "toda-yamamoto", "minnesota-prior", "irf", "fevd", "information-share", "hasbrouck", "向量自回归", "格兰杰因果", "脉冲响应", "方差分解", "信息份额", "明尼苏达先验"],
     ["tradingview", "pine-script", "pinescript", "broker-emulator", "bar-magnifier", "pinets", "request.security", "lookahead_on", "fill_orders_on_standard_ohlc", "calc_on_order_fills", "重绘矩阵", "策略测试器"],
+    ["etf-arbitrage", "authorized-participant", "creation-redemption", "iopv", "inav", "custom-basket", "rule-6c-11", "nav-discount", "liquidity-mismatch", "etf套利", "申购赎回", "授权参与人", "折溢价", "现金替代", "qdii溢价"],
+    ["fundamental-law", "grinold", "transfer-coefficient", "effective-breadth", "strategy-risk", "主动管理基本定律", "传递系数", "有效宽度", "下注宽度", "大数定律", "亏损日概率"],
+    ["flip-test", "signal-inversion", "random-entry", "pre-registration", "反向信号测试", "随机入场", "研究预注册"],
+    ["overnight-financing", "overnight-swap", "隔夜融资", "过夜费", "过夜利息"],
+    ["glosten-milgrom", "sequential-trade", "格罗斯滕-米尔格罗姆", "序贯交易模型"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)

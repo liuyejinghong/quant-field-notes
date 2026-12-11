@@ -10,7 +10,7 @@ sources:
   - "López de Prado, M. (2018). Advances in Financial Machine Learning. Wiley."
   - "Bailey, D. H., Borwein, J. M., López de Prado, M., & Zhu, Q. J. (2014). Pseudo-Mathematics and Financial Charlatanism. Notices of the AMS."
   - "Carver, R. (2015). Systematic Trading. Harriman House."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。"
 ---
 
@@ -38,8 +38,8 @@ $$\text{SR}_{\text{net}}(k) = \frac{\mu_{\text{gross}} - k \cdot \text{Turnover}
 
 ## 逐项实操检查清单
 
-### 一、经济假设与研究纪律
-- [ ] 在运行第一行回测代码**之前**已书面冻结假设、目标市场与核心逻辑
+### 一、经济假设与研究预注册（Pre-registration）
+- [ ] **事前研究预注册（Pre-registration）**：在运行第一行回测代码、看到任何曲线**之前**，已书面冻结交易假设、标的池、成本口径与硬性淘汰标准（Pass/Fail 阈值），杜绝事后不断移动球门柱
 - [ ] 能清晰说明交易对手是谁，以及对方为何愿意长期支付这份风险溢价或流动性补贴
 - [ ] 所有超参数取整数/物理意义默认值，或仅在隔离训练折内选出并记录完整试错次数 $N$
 
@@ -61,7 +61,7 @@ $$\text{SR}_{\text{net}}(k) = \frac{\mu_{\text{gross}} - k \cdot \text{Turnover}
 - [ ] 保留至少 20%–30% 最新历史作为**只看一次**的未触碰样本外（Holdout），且未在其上微调参数
 - [ ] 跨子时段、跨牛熊/高低波动体制与相邻参数邻域均表现稳健（参数高原而非针尖峰）
 - [ ] 已剔除单笔/单月极端利润（ex-TopK 检验）并回归基准 Beta，确认不是隐性多头/小盘/高波暴露
-- [ ] 已做随机打乱/合成白噪声数据负对照测试（策略在无信号随机序列上不应跑出虚假正夏普）
+- [ ] 已做负对照测试：除随机打乱/合成白噪声数据外，已通过**反向信号测试（Flip Test）**（去漂移口径）与**随机入场对照（Random Entry Test）**，确认利润来自入场信号而非市场漂移或退出结构（见 [蒙特卡洛与置换检验](monte-carlo-and-permutation-tests.md)）
 
 ### 五、模拟盘与真金上线护栏
 - [ ] 已先跑足模拟盘或极小实盘（Shadow / Canary）并完成**逐笔成交与滑点对账（Implementation Shortfall）**
