@@ -1,85 +1,77 @@
 ---
 name: ask-ethan
-description: Ask Ethan's quantitative trading knowledge base (quant-field-notes) and Field Lab ecosystem. Use whenever the user says "ask Ethan", "问 Ethan", "问一下 Ethan", "查经验库", "查量化知识库", asks to consult quant strategies, backtesting pitfalls, overfitting audits, execution microstructure, risk/Kelly math, live OMS architecture, or postmortem cases, or asks to compile a new quant article/paper/lesson into the knowledge base.
+description: Ask Ethan's quantitative trading knowledge base (quant-field-notes) and suite router. Use for conceptual quant Q&A, strategy/indicator/backtest/risk/OMS/postmortem lookups (when no exported data tables or trade ledgers need CLI execution), single-article/paper ingestion, or routing to ethan-scan / ethan-audit / ethan-diagnose. Trigger on "ask Ethan", "问 Ethan", "问一下 Ethan", "查经验库", or "查量化知识库".
 ---
 
-# Ask Ethan — 量化实战经验库入口与生态路由
+# Ask Ethan — 量化实战经验库入口与套件总路由
 
 > **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
 > **铁律：严禁遍历或批量读取 `kb/` 全部文档。** 永远走“1 次极薄检索 → 只读 1–3 张命中卡片”的三层渐进式披露路径，用事实、公式与失效边界作答。
 
 ---
 
-## 0. 定位检索工具（优先 `qmd` 混合检索，自动回退 `quant-kb`）
+## 1. 工作流 A：低开销按需查经验（1 次检索 + 1–3 次读卡）
 
-1. **优先检测本地 `tobi/qmd`**（BM25 + 本地语义向量 + 重排，适合中文口语与跨术语语义检索）：
-   ```bash
-   # 快速关键词检索（<100ms）
-   qmd search "<关键词>" -c quant-field-notes -n 5
-   # 混合检索 + 本地重排（最佳召回，适合自然语言与中英混合提问）
-   qmd query "<自然语言或中英混合问题>" -c quant-field-notes -n 5
-   ```
-2. **零依赖兜底 / 领域地图与入库门禁使用 `quant-kb`**（优先全局软链 `quant-kb`，否则经本 `SKILL.md` 路径解析 `scripts/kb.py`）：
-   ```bash
-   KB_CLI="$(command -v quant-kb || true)"
-   if [ -z "$KB_CLI" ]; then
-     KB_ROOT="$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().parents[2])' "<path-to-this-SKILL.md>")"
-     KB_CLI="python3 $KB_ROOT/scripts/kb.py"
-   fi
-   ```
+每次独立 shell 调用不共享环境变量，解析一次 `KB_ROOT` 后直接把字面路径代入后续命令（始终双引号包裹路径，兼容含空格路径）：
 
----
-
-## 1. 工作流 A：低开销按需查经验（默认 1 次检索 + 1–3 次读卡）
+```bash
+# 优先 QUANT_KB_ROOT，否则从本 SKILL.md 的物理路径上溯两级到仓库根
+KB_ROOT="${QUANT_KB_ROOT:-$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().parents[2])' "<path-to-this-SKILL.md>")}"
+```
 
 1. **一次检索拿 Top-5 摘要**：
-   - 若本机已注册 `qmd` 的 `quant-field-notes` 集合，优先运行 `qmd query "<问题>" -c quant-field-notes -n 5`（或快速词搜 `qmd search`）；
-   - 否则运行零依赖 `quant-kb`（耗时 `< 20ms`，输出 `< 1.5 KB`）：
+   - 先检测本地 `tobi/qmd` 是否已注册 `quant-field-notes` 集合：
      ```bash
-     $KB_CLI query "<2-6 个中英文关键词>" --top 5
-     # 按需缩小范围：
-     # $KB_CLI query "滑点 挂单" --domain 04-execution-microstructure --top 5
-     # $KB_CLI map   # 仅在需要看全库 9 大领域分布时运行
+     command -v qmd >/dev/null 2>&1 && qmd collection list 2>/dev/null | grep -q 'quant-field-notes'
+     ```
+     若命中，优先运行混合语义检索（加 `--full-path` 直接返回可读磁盘路径）：
+     ```bash
+     qmd query "<自然语言或中英混合问题>" -c quant-field-notes -n 5 --full-path
+     # 快速关键词检索：qmd search "<关键词>" -c quant-field-notes -n 5 --full-path
+     ```
+   - 否则回退零依赖 `quant-kb`（优先全局命令，否则直接调 `python3 "$KB_ROOT/scripts/kb.py"`）：
+     ```bash
+     python3 "$KB_ROOT/scripts/kb.py" query "<2-6 个中英文关键词>" --top 5
+     # 按域缩小范围：python3 "$KB_ROOT/scripts/kb.py" query "滑点 挂单" --domain 04-execution-microstructure --top 5
+     # 全库 9 大领域分布：python3 "$KB_ROOT/scripts/kb.py" map
      ```
 2. **只打开最相关的 1–3 张卡片**：
-   - 用 `read_file` 读取命中结果的 `Path`，或运行 `$KB_CLI show <card-id> --section "<章节名>"` 仅抽取目标小节；
+   - 优先使用 `python3 "$KB_ROOT/scripts/kb.py" show <card-id> --section "<章节名>"` 仅抽取目标小节，或使用宿主的文件读取工具打开命中卡片路径；
    - **高频架构快捷路由**：若用户要求“从零搭建交易系统 / 技术选型不重造轮子 / 设计实盘 OMS、对账与崩溃恢复”，优先读取 `sys-zero-to-one-trading-system-blueprint`、`sys-live-oms-reconciliation-and-recovery` 与 `wf-agent-trading-safety-guardrails`。
-3. **按经验库口径作答并标注出处**：
-   - 结论先行，明确引用命中的卡片标题、证据等级与**失效方式 / 反面证据**，不替策略粉饰回测；
-   - 若问题进入扫库扩充、回测验真或实盘亏损诊断阶段，按下方生态路由表提示或衔接对应工具。
+3. **按经验库口径作答并守住诚实边界**：
+   - 结论先行，明确引用命中卡片标题、证据等级与**失效方式 / 反面证据**，不替策略粉饰回测；
+   - **未命中护栏**：若 Top-5 均未命中相关机制，**明确告知用户经验库当前未覆盖该主题**，区分哪些属于你的通用推断，绝不假借经验库名义编造结论；
+   - 若用户问题进入扫库扩充、亏损归因或回测验真阶段，按下方套件路由表交接。
 
 ---
 
-## 2. Field Lab 生态路由（按场景分流）
+## 2. Ethan 量化套件路由（按输入物与阶段分流）
 
-| 用户当前诉求 | 推荐路由 | 说明 |
+路由到其他 Skill 时，把已确认的**交接载荷**一并带入，避免让用户重复提供路径或口径：
+
+| 场景与输入物 | 路由目标 | 交接载荷（避免重复提问） |
 | :--- | :--- | :--- |
-| 查策略、指标排雷、回测陷阱、微结构、风控仓位、系统架构或历史暴雷 | **留在 `ask-ethan`**（工作流 A） | 检索 `quant-field-notes` 精准读 1–3 张卡片作答 |
-| 把单篇文章、论文或脱敏复盘编译入库 | **留在 `ask-ethan`**（工作流 B） | 查重 → 按 `SCHEMA.md` 撰卡 → 重建索引与门禁 |
-| 系统扫描整个量化子领域，或批量审计多个 GitHub 仓库源码后入库 | **[`kb-scan`](../kb-scan/SKILL.md)** | 三阶段协议：存量盘点 + 源码实读 + 三分流提案 + 独立复核 |
-| 回测跑完要验真（过拟合审计、多重检验 DSR / PBO / SPA、参数高原、跨标的零重调） | **`overfit-guard`**（[Field Lab](https://github.com/liuyejinghong/overfit-guard)） | 若本机已安装该 Skill 直接调用，否则指引用户安装运行 6 层反过拟合体检 |
-| 策略或实盘亏钱要找病因（IS 滑点归因、MAE/MFE、扫损、Purged K-Fold 过滤线索） | **`trade-autopsy`**（[Field Lab](https://github.com/liuyejinghong/trade-autopsy)） | 若本机已安装该 Skill 直接调用，否则指引用户安装运行亏损病因尸检 |
+| 概念提问、策略/指标排雷、架构/风控咨询（无待跑数据表） | **留在 `ask-ethan`**（工作流 A） | — |
+| 单篇文章、论文或脱敏复盘笔记入库（**不含** GitHub 仓库） | **留在 `ask-ethan`**（工作流 B） | — |
+| 扫描整个量化子领域，或审计**任意** GitHub 仓库源码后入库 | **[`ethan-scan`](../ethan-scan/SKILL.md)** | `{目标领域或仓库列表, 是否已授权直接入库}` |
+| 已有闭环成交流水（回测或实盘 CSV/JSON），改策略前先查亏损死因 | **[`ethan-diagnose`](../ethan-diagnose/SKILL.md)** | `{流水路径, 收益/费用符号约定, K 线时间戳约定}` |
+| 已有导出回测试验表 / 参数网格 / 跨资产表，调参后做 6 层防过拟合验真 | **[`ethan-audit`](../ethan-audit/SKILL.md)** | `{数据表路径, 收益单位, 累计历史试验数}` |
 
 ---
 
-## 3. 工作流 B：把单篇文章 / 论文 / 复盘编译入库
+## 3. 工作流 B：单篇文章 / 论文 / 复盘笔记入库
 
-> 若需系统扫描整个量化子领域或批量审计多个 GitHub 开源仓库源码后入库，请直接切换至 [kb-scan Skill](../kb-scan/SKILL.md)。
+> 凡涉及 **GitHub 开源仓库**（即使只有 1 个）或整个子领域扫描，一律改走 [ethan-scan](../ethan-scan/SKILL.md) 执行强制源码实读与开源协议核查。
 
-当用户丢来一篇新文章、GitHub 仓库、论文或脱敏后的实战踩坑要求入库时：
+当用户提供单篇文章、学术论文或脱敏实战复盘要求入库时：
 
-1. **先查重**：运行 `$KB_CLI query "<主题>" --top 5`，判断是**更新已有卡片**还是**新建一张原子卡片**。
-2. **按规范编写**：参照仓库内 [SCHEMA.md](../../SCHEMA.md) 与 [templates/](../../templates/)，控制单卡在 80–220 行（上限 380 行），写清：
-   - 必填 YAML Frontmatter（`id`, `title`, `domain`, `kind`, `tags`, `evidence`, `updated`, `summary`）；
-   - 正文结论先行，**必须包含实质性的「失效方式与反面证据」**与外部来源链接；
-   - **公开仓库脱敏红线**：绝不写入任何私有项目名、实盘账户/实例名、私有策略参数、密钥或本机绝对路径。
-3. **登记并重建索引 + 门禁校验**：
-   - 在 `sources/README.md` 登记新来源，在 `LOG.md` 顶部追加一行记录；
-   - 运行：
+1. **先查重**：运行 `python3 "$KB_ROOT/scripts/kb.py" query "<主题>" --top 5`，决定**增补已有主卡**还是**新建原子卡**。
+2. **按单一规范编写**：遵循仓库内 [SCHEMA.md](../../SCHEMA.md)（含篇幅、Frontmatter、失效方式、相对链接与脱敏红线）及 [templates/](../../templates/) 对应模板。
+3. **登记元数据并跑全量门禁**：
+   - 更新 `sources/README.md` 与 `LOG.md`；若新增了卡片，同步更新 `README.md` 总篇数与对应领域篇数，并在 `scripts/kb.py`（`SYNONYM_GROUPS`）按需补充高频双语同义词；
+   - 在 `"$KB_ROOT"` 下运行完整构建、严格检查与单测：
      ```bash
-     $KB_CLI build
-     $KB_CLI lint --strict
-     # 若本机已安装 qmd，同步刷新本地向量索引：
-     command -v qmd >/dev/null 2>&1 && qmd update && qmd embed
+     cd "$KB_ROOT" && python3 scripts/kb.py build && python3 scripts/kb.py lint --strict && python3 -m unittest discover -s tests
+     command -v qmd >/dev/null 2>&1 && qmd collection list 2>/dev/null | grep -q 'quant-field-notes' && qmd update && qmd embed
      ```
-   - 确认 0 error 后再提交或汇报。
+   - 确认 0 error 且单测全绿后再汇报；仅在用户明确要求时提交或推送。

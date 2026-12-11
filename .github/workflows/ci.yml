@@ -18,5 +18,9 @@ jobs:
           python-version: "3.12"
       - name: Run strict knowledge base lint
         run: python3 scripts/kb.py lint --strict
-      - name: Run unit tests
+      - name: Run unit tests (knowledge base CLI)
         run: python3 -m unittest discover -s tests -v
+      - name: Run unit tests (ethan-audit)
+        run: python3 -m unittest discover -s skills/ethan-audit/tests -v
+      - name: Run unit tests (ethan-diagnose)
+        run: python3 -m unittest discover -s skills/ethan-diagnose/tests -v

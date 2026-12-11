@@ -1,0 +1,85 @@
+# Example configuration for overfit-guard (TOML or JSON; fail-closed on unknown keys).
+# Paths are resolved relative to this config file unless absolute.
+
+[project]
+name = "trend-strategy-v2"
+candidate = "trial_07"
+baseline = "baseline"
+
+# Every [inputs.*] section is optional; unconfigured layers report `unavailable`.
+
+[inputs.period_returns]
+file = "data/period_returns.csv"   # wide: period, baseline, trial_01, ... (or format = "long")
+format = "wide"                    # "wide" or "long"
+return_type = "log"                # "log" or "simple"
+period_col = "period"
+baseline_col = "baseline"
+# trial_cols = ["trial_01", "trial_07"]  # omit to include all non-metadata columns
+# block_col = "half_year"                # optional explicit sub-period label for L2
+# group_col = "year"                     # optional period grouping for L3 LOPO
+
+[inputs.trade_cycles]
+file = "data/paired_trades.csv"    # or use baseline_file + candidate_file instead of file
+id_col = "trade_id"
+baseline_col = "baseline_ret"
+candidate_col = "candidate_ret"
+# baseline_equity_col = "baseline_eq_ret"
+# candidate_equity_col = "candidate_eq_ret"
+return_unit = "decimal"            # "decimal" (0.015 = 1.5%) or "percent" (1.5 = 1.5%)
+
+[inputs.param_grid]
+file = "data/param_grid.csv"
+param_cols = ["lookback", "stop_mult"]
+metric_col = "sharpe"
+baseline_metric = 0.85
+
+[inputs.param_grid.candidate_params]
+lookback = 40.0
+stop_mult = 2.5
+
+[inputs.friction_stress]
+file = "data/friction_stress.csv"
+multiplier_col = "multiplier"
+metric_col = "sharpe"
+extra_bps_col = "extra_bps"
+
+[inputs.cross_domain_transfer]
+file = "data/transfer.csv"
+domain_col = "domain"
+candidate_col = "candidate_sharpe"
+baseline_col = "baseline_sharpe"
+source_domain = "asset_primary"    # or use is_source_col / untouched_col
+
+[analysis]
+periods_per_year = 252.0           # e.g. 252 (equities daily), 365 (24/7 daily), 52 (weekly)
+noise_deadband = 0.0001            # 1 bps deadband for paired trade Wilcoxon / t-test
+discovery_ratio = 0.70             # ignored if split_period is set
+# split_period = "2025-01-01"
+cscv_blocks = 8                    # even integer >= 2 (e.g. 8, 10, 12)
+cscv_metric = "sharpe"             # "sharpe", "mean", or "sum"
+purge_bars = 5                     # per-side seam purge bars for stateful strategies
+# mean_block_len = 10.0            # omit to auto-set ceil(T^(1/3))
+bootstrap_samples = 2000
+seed = 42
+ex_top_k = [1, 3, 5]
+plateau_neighborhood_pct = 0.20
+
+[analysis.trial_count_scenarios]
+# Additional cumulative research trial counts to stress-test DSR against prior snooping.
+cumulative_ledger_50 = 50
+cumulative_ledger_200 = 200
+
+[thresholds]
+# Reference diagnostic thresholds (never combined into a composite score).
+dsr_clear = 0.95
+dsr_warning = 0.80
+pbo_clear = 0.20
+pbo_warning = 0.50
+spa_clear = 0.05
+spa_warning = 0.20
+hlz_t_hurdle = 3.0
+max_single_period_share = 0.55
+plateau_prr_min = 0.70
+cliff_drop_max = 0.50
+friction_2x_retention_min = 0.50
+transfer_tr_min = 0.25

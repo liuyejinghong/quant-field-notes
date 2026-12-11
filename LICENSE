@@ -3,8 +3,8 @@ Copyright (c) 2026 Ethan (liuyejinghong)
 
 This repository uses a dual license:
 
-1. CODE: All source code under `scripts/`, `tests/`, and `.github/` is licensed
-   under the MIT License below.
+1. CODE: All source code under `scripts/`, `tests/`, `.github/`, `skills/*/scripts/`,
+   `skills/*/tests/`, and `skills/*/examples/` is licensed under the MIT License below.
 
 2. DOCUMENTATION & KNOWLEDGE CARDS: All Markdown files under `kb/`, `templates/`,
    `sources/`, `skills/`, and root documentation are licensed under the Creative

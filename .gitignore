@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 .local-private/
+.kb-scan-proposal.md
+.ethan-scan-proposal.md

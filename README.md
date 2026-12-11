@@ -7,7 +7,7 @@
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
 > - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
-[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [Ask Ethan 入口](skills/ask-ethan/SKILL.md) · [扫库 Skill](skills/kb-scan/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
+[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 
@@ -22,64 +22,66 @@
 ## 30 秒接入你的 AI Agent
 
 > **最省事方式（让 Agent 自己装）**：如果你不想手敲命令，直接把下面这句话发给你的 Claude Code / Cursor / Antigravity / Codex：
-> *“请帮我把 `https://github.com/liuyejinghong/quant-field-notes.git` 克隆到本地，按它的 README 为当前 AI 工具创建目录并软链 `ask-ethan`（以及可选的 `kb-scan`）Skill，然后跑一次 `python3 scripts/kb.py map` 验证安装成功。”*
+> *“请帮我把 `https://github.com/liuyejinghong/quant-field-notes.git` 克隆到本地，按它的 README 为当前 AI 工具创建目录并软链 `skills/` 下的全部 4 个 Ethan 量化 Skill（`ask-ethan`、`ethan-scan`、`ethan-audit`、`ethan-diagnose`），然后跑一次 `python3 scripts/kb.py map` 验证安装成功。”*
 
-仓库提供两个可独立挂接的 Skill（统一位于 `skills/`）：
+仓库内置 **4 个成套量化 Skill**（统一收口在 `skills/`，一次克隆全套可用，覆盖“查经验 → 扫库扩充 → 亏损诊断 → 回测验真”完整闭环）：
 
 | Skill | 路径 | 定位 |
 | :--- | :--- | :--- |
-| **`ask-ethan`**（必装） | `skills/ask-ethan/` | 统一品牌入口：说 `ask Ethan` / `查经验库` 或敲 `/ask-ethan` 即可按需查卡、单篇入库，并按场景路由至 `kb-scan` / `overfit-guard` / `trade-autopsy` |
-| **`kb-scan`**（可选） | `skills/kb-scan/` | 领域全景扫描、GitHub 开源源码实读审计、三分流提案与批量入库 |
+| **`ask-ethan`**（必装总入口） | `skills/ask-ethan/` | 查经验库 + 生态总路由：说 `ask Ethan` / `查经验库` 或敲 `/ask-ethan` 即可按需读 1–3 张卡、单篇入库，并按场景自动衔接其余 3 个工具 |
+| **`ethan-audit`**（回测防过拟合） | `skills/ethan-audit/` | 6 层纯 Python 标准库反过拟合体检（原 `overfit-guard`）：复利偏差、留出/滚动、离群刀切、PSR/DSR/PBO/SPA、参数高原、摩擦压力与跨标的零重调 |
+| **`ethan-diagnose`**（亏损病因诊断） | `skills/ethan-diagnose/` | 回测与实盘交易亏损尸检（原 `trade-autopsy`）：IS 滑点对账、MAE/MFE 死因分型、Edge Ratio、插针扫损、连亏聚簇与因果 Purged K-Fold 线索 |
+| **`ethan-scan`**（扫库与源码审计） | `skills/ethan-scan/` | 三阶段扩库协议：领域全景扫描、GitHub 源码实读审计、三分流提案、机械门禁与 4 项独立编辑复核 |
 
-### 1. 克隆仓库并挂接为 Agent Skill（macOS / Linux）
+### 1. 克隆仓库并一键挂接全套 Skill（macOS / Linux）
 
 ```bash
 git clone https://github.com/liuyejinghong/quant-field-notes.git
 cd quant-field-notes
 
-# ① 注册零依赖命令行检索工具（仅需 Python 3.10+）
+# ① 注册零依赖命令行检索工具（仅需 Python 3.11+）
 mkdir -p ~/.local/bin
 ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
 
-# ② 按你使用的 AI 工具挂接主入口 Skill：ask-ethan（任选其一或多个，先建目录防报错）
+# ② 按你使用的 AI 工具一键挂接全部 4 个 Skill（任选对应工具那一行即可）
 # Antigravity / Gemini
-mkdir -p ~/.gemini/config/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.gemini/config/skills/ask-ethan
+mkdir -p ~/.gemini/config/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.gemini/config/skills/$s; done
 # Claude Code
-mkdir -p ~/.claude/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.claude/skills/ask-ethan
+mkdir -p ~/.claude/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.claude/skills/$s; done
 # Cursor
-mkdir -p ~/.cursor/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.cursor/skills/ask-ethan
+mkdir -p ~/.cursor/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.cursor/skills/$s; done
 # Codex / 通用 .agents 生态
-mkdir -p ~/.agents/skills && ln -sfn "$(pwd)/skills/ask-ethan" ~/.agents/skills/ask-ethan
-
-# ③（可选）挂接批量扫库与开源源码审计入库 Skill：kb-scan
-ln -sfn "$(pwd)/skills/kb-scan" ~/.gemini/config/skills/kb-scan    # Antigravity / Gemini
-ln -sfn "$(pwd)/skills/kb-scan" ~/.claude/skills/kb-scan           # Claude Code
-ln -sfn "$(pwd)/skills/kb-scan" ~/.cursor/skills/kb-scan           # Cursor
-ln -sfn "$(pwd)/skills/kb-scan" ~/.agents/skills/kb-scan           # Codex / 通用 .agents 生态
+mkdir -p ~/.agents/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.agents/skills/$s; done
 ```
 
-> **macOS 提示**：如果终端里直接运行 `quant-kb` 报 `command not found`，可将 `export PATH="$HOME/.local/bin:$PATH"` 写入 `~/.zshrc`；即使不配也没关系，`SKILL.md` 会自动回退为 `python3 <仓库路径>/scripts/kb.py`。
+> **macOS 提示**：如果终端里直接运行 `quant-kb` 报 `command not found`，可将 `export PATH="$HOME/.local/bin:$PATH"` 写入 `~/.zshrc`；即使不配也没关系，`ask-ethan` 会自动回退为 `python3 <仓库路径>/scripts/kb.py`。只想先装查库入口？把循环里的 4 个名字缩成 `ask-ethan` 即可。
 
 <details>
 <summary>Windows（PowerShell）或不支持 Skill 的 AI 工具怎么接入？</summary>
 
-- **Windows（PowerShell）**：可直接将 `skills/ask-ethan/`（以及可选的 `skills/kb-scan/`）复制到对应工具的全局 skills 目录（如 `%USERPROFILE%\.claude\skills\ask-ethan`、`%USERPROFILE%\.cursor\skills\ask-ethan`），或在管理员/开发者模式下使用 `New-Item -ItemType SymbolicLink -Path <目标路径> -Target <仓库内对应 skill 路径>` 建立软链；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
-- **不支持 Skill 的工具**：将仓库根目录的 [llms.txt](llms.txt) 或 [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md) 加入你的项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
+- **Windows（PowerShell）**：必须保留完整克隆后的仓库根目录（**不要**只复制 `skills/ask-ethan/` 子目录，否则无法找到同仓的 `scripts/kb.py` 与 `kb/`）。在仓库根目录用目录联接（Junction，无需管理员权限）挂接即可：
+  ```powershell
+  mkdir "$HOME\.claude\skills" -Force
+  foreach ($s in "ask-ethan","ethan-scan","ethan-audit","ethan-diagnose") {
+    New-Item -ItemType Junction -Path "$HOME\.claude\skills\$s" -Target "$PWD\skills\$s" -Force
+  }
+  ```
+  如把 Skill 复制到了其他位置，请同时设置环境变量 `$env:QUANT_KB_ROOT = "<你的 quant-field-notes 仓库绝对路径>"`；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
+- **不支持 Skill 的工具**：仅将 [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md)（或 [llms.txt](llms.txt) 顶部 Entry Points 前 16 行，**不要**整篇粘贴 270 行目录）加入项目规则 / System Prompt，让 Agent 按需调用 `scripts/kb.py`。
 
 </details>
 
 **10 秒验证是否生效 & 日常用法**：
 1. 终端运行 `python3 scripts/kb.py map`，能看到 9 大领域与卡片统计即说明底座就绪；
-2. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接敲 `/ask-ethan` 或用自然语言说：
-   - *“ask Ethan，止损跳空和滑点回测有哪些常见坑？”*
-   - *“问一下 Ethan，帮我对照反过拟合清单审一遍这套策略代码”*
-   - *“查一下经验库，看看零费率做市、挂单队列和逆向选择的实战边界”*
-   - *“用 kb-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”*（挂接 `kb-scan` 后可用）
-   - *“用 kb-scan 审计这个 GitHub 量化仓库的源码，把核心机制和失效边界沉淀进知识库”*（挂接 `kb-scan` 后可用）
-   若看到 Agent 实际调用了 `quant-kb` / `kb.py`（或 `qmd`）并引用具体卡片标题与失效边界，就说明挂接成功。
+2. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接用自然语言触发（支持斜杠 Skill 的工具也可直接敲 `/ask-ethan`）：
+   - *“ask Ethan，止损跳空和滑点回测有哪些常见坑？”* → 触发 `ask-ethan`
+   - *“问一下 Ethan，帮我把这批实盘亏单做一下亏损病因诊断”* → 路由至 `ethan-diagnose`
+   - *“用 ethan-audit 对这组参数网格和样本外收益跑一遍 6 层过拟合验真”* → 触发 `ethan-audit`
+   - *“用 ethan-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”* → 触发 `ethan-scan`
+   若看到 Agent 实际调用了 `quant-kb` / `kb.py`（或对应体检脚本）并引用具体卡片与失效边界，就说明挂接成功。
 3. **让量化项目默认自动触发（推荐）**：在你的量化项目 `AGENTS.md` 或 `CLAUDE.md` 中加一行规则，之后连 `ask Ethan` 都不用每次手动说：
-   > 涉及策略设计、指标排查、回测审计或实盘风控前，先调用 `ask-ethan` Skill 检索对应经验卡。
-4. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片。
+   > 涉及策略设计、指标排查、回测审计或实盘风控前，先调用 `ask-ethan` 检索经验卡；当已导出成交流水时改规则前先跑 `ethan-diagnose`，已导出回测试验表时调参后必跑 `ethan-audit`。
+4. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片与工具脚本。
 
 ### 2. 升级本地混合语义检索 + 中文 0.6B 嵌入模型（可选，推荐重度用户）
 
@@ -156,15 +158,15 @@ python3 scripts/kb.py lint --strict
 
 | 项目 | 定位 |
 | :--- | :--- |
-| **[quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)**（本仓） | 纯 Markdown 知识底座 + 零依赖 CLI/严格质检门禁 + AI Agent 外挂 Skill |
+| **[quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)**（本仓） | 纯 Markdown 知识底座 + 零依赖 CLI/严格质检门禁 + 4 个成套 `ethan-*` 量化 Skill（`ask-ethan` / `ethan-scan` / `ethan-audit` / `ethan-diagnose`） |
 | **[quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web)** · [在线访问](https://liuyejinghong.github.io/quant-field-notes-web/) | 面向人类阅读的解耦 Quartz 4 静态站：自动内联概念互链、交互式知识图谱与反向链接 |
-| **[overfit-guard](https://github.com/liuyejinghong/overfit-guard)**（[Field Lab](https://github.com/liuyejinghong/field-lab)） | 配套可执行 6 层反过拟合统计检测器（PSR/DSR、CSCV-PBO、Hansen SPA、参数高原、跨标的零重调） |
-| **[trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)**（[Field Lab](https://github.com/liuyejinghong/field-lab)） | 配套可执行交易亏损病因体检工具（Implementation Shortfall、MAE/MFE、Edge Ratio、插针扫损、Purged K-Fold） |
+| **[ethan-audit](skills/ethan-audit/SKILL.md)**（原 [overfit-guard](https://github.com/liuyejinghong/overfit-guard)） | 已内嵌本仓的 6 层反过拟合统计检测器（PSR/DSR、CSCV-PBO、Hansen SPA、参数高原、跨标的零重调） |
+| **[ethan-diagnose](skills/ethan-diagnose/SKILL.md)**（原 [trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)） | 已内嵌本仓的交易亏损病因体检工具（Implementation Shortfall、MAE/MFE、Edge Ratio、插针扫损、Purged K-Fold） |
 
 ---
 
 ## 协议与致谢 / License & Attribution
 
-- **代码（`scripts/`、`tests/`、`.github/`）**：[MIT License](LICENSE)。
-- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skills/`）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- **代码（`scripts/`、`tests/`、`.github/`、`skills/*/scripts/`、`skills/*/tests/`、`skills/*/examples/`）**：[MIT License](LICENSE)。
+- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skills/` 内 Markdown 文档）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - **上游致谢**：本库在严格遵守原始开源协议前提下，去壳改编并综合提炼自 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（CC BY 4.0）、[tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（MIT）、[stefan-jansen/machine-learning-for-trading](https://github.com/stefan-jansen/machine-learning-for-trading)（MIT）、[nkaz001/hftbacktest](https://github.com/nkaz001/hftbacktest)（MIT）、[je-suis-tm/quant-trading](https://github.com/je-suis-tm/quant-trading)（Apache-2.0）、[rolling-panda-san/notebooks](https://github.com/rolling-panda-san/notebooks)（MIT）、[pst-group/pysystemtrade](https://github.com/pst-group/pysystemtrade)（GPL-3.0）等开源社区资产；完整来源与协议清单见 [sources/README.md](sources/README.md)。

@@ -47,5 +47,5 @@ summary: "实盘或回测出现亏损时，切忌凭直觉盲目改止损或加�
 
 ## 可执行配套工具与关联卡片
 
-- **可执行开源工具**：[trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)（纯 Python 标准库 CLI 与 Agent Skill，直接输出结构化 JSON 与诊断报告）。
+- **可执行开源工具**：[ethan-diagnose（原 trade-autopsy）](https://github.com/liuyejinghong/quant-field-notes/tree/main/skills/ethan-diagnose)（已内嵌本仓 `skills/ethan-diagnose/SKILL.md`，纯 Python 标准库 CLI 与 Agent Skill，直接输出结构化 JSON 与诊断报告）。
 - 关联卡片：[6 层反过拟合统计审计框架](overfitting-six-layer-audit.md) · [回测引擎真实度 6 大失真陷阱](backtest-engine-realism-pitfalls.md) · [外汇自动化系统 7 个月实盘尸检](../07-postmortems-cases/case-forex-postmortem.md) · [信号事后复盘与交易日志纪律](../08-agent-workflows/signal-postmortem-and-journal.md)

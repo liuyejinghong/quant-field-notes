@@ -53,5 +53,5 @@ summary: "单看全样本复利收益和夏普极易自欺；任何策略改动�
 
 ## 可执行配套工具与关联卡片
 
-- **可执行开源工具**：[overfit-guard](https://github.com/liuyejinghong/overfit-guard)（纯 Python 标准库实现上述 6 层检测与文献公式校验，支持 CLI 与 Agent Skill）。
+- **可执行开源工具**：[ethan-audit（原 overfit-guard）](https://github.com/liuyejinghong/quant-field-notes/tree/main/skills/ethan-audit)（已内嵌本仓 `skills/ethan-audit/SKILL.md`，纯 Python 标准库实现上述 6 层检测与文献公式校验，支持 CLI 与 Agent Skill）。
 - 关联卡片：[12 个回测陷阱](twelve-backtest-pitfalls.md) · [回测引擎真实度 6 大失真陷阱](backtest-engine-realism-pitfalls.md) · [改策略前的交易亏损病因体检](trade-loss-forensics.md) · [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md) · [“复杂性的美德”争议与过参数化边界](../07-postmortems-cases/case-virtue-of-complexity-debate.md) · [核回归、Nadaraya-Watson 与 KNN 指标重绘陷阱](../09-indicators-factors/kernel-regression-and-knn-indicators.md)
