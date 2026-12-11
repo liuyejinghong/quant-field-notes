@@ -76,3 +76,4 @@ summary: "金融特征高度共线会导致严重替代效应，稀释单个特�
 - [三栏位标签与元标签](triple-barrier-and-meta-labeling.md)
 - [机器学习基础](machine-learning.md)
 - [信息驱动 K 线](information-driven-bars.md)
+- [因果因子投资与去偏机器学习：DAG、DML 与不变预测](causal-factor-investing-and-debiased-ml.md)（特征重要性不等于因果效应，混淆与碰撞会令重要性排序失真）

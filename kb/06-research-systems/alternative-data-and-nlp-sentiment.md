@@ -5,14 +5,18 @@ domain: 06-research-systems
 subdomain: data
 kind: architecture
 markets: [equities, crypto-spot, crypto-perp, macro]
-tags: [alternative-data, nlp, sentiment, llm, on-chain, point-in-time]
-evidence: empirical
+tags: [alternative-data, nlp, sentiment, llm, on-chain, point-in-time, financial-text, mnpi, sec-enforcement]
+evidence: peer-reviewed
 sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning"
   - "tradermonty/claude-trading-skills (MIT)"
-updated: 2026-12-10
-summary: "另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、防 LLM 训练语料前视污染，以及对极短半衰期拥挤 Alpha 的成本约束。"
+  - "Loughran, T., & McDonald, B. (2011). When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks. The Journal of Finance, 66(1), 35–65."
+  - "Tetlock, P. C. (2007). Giving Content to Investor Sentiment: The Role of Media in the Stock Market. The Journal of Finance, 62(3), 1139–1168."
+  - "Zhu, C. (2019). Big Data as a Governance Mechanism. The Review of Financial Studies, 32(5), 2021–2061."
+  - "U.S. Securities and Exchange Commission (2021). SEC Charges App Annie and its Founder with Securities Fraud. Press Release 2021-176, September 14, 2021."
+updated: 2026-12-11
+summary: "另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。"
 ---
 
 # 另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减
@@ -62,9 +66,54 @@ summary: "另类数据的成败不取决于模型参数量，而取决于严格�
 
 ---
 
+## 5. 学术锚点：词典误分类、媒体压力与大数据治理
+
+### 5.1 领域词典不是可选项
+
+Loughran & McDonald (2011, *Journal of Finance*) 的核心发现是：通用负面词表（Harvard-IV）在 10-K 语境中严重失真——被标记为负面的词里约 **73.8%** 在该语境下并不表达负面含义（典型如“liability”“tax”“cost”“capital”的会计义）。这不是精度问题，而是**极性定义错误**：通用词表把会计术语当成了坏消息。
+
+工程含义是三条硬约束：
+
+1. **词典必须按文体校准**：10-K、电话会、新闻快讯、社交媒体是四种不同语域，同一词表的误分类率差异极大；
+2. **通用模型的潜在类比风险**：未经金融微调的通用情感分类器或 LLM 在财报语境下同样可能面临隐蔽的术语误判假设；上线前必须用带标注的领域样本做混淆矩阵审计，而不是只看整体准确率；
+3. **系统性误分类的截面污染风险**：当大量常规会计词被误标为负面时，基于原始计数的情绪因子可能被会计术语密度系统性扭曲，在实务中需排查其是否仅代理了公司规模或行业结构而非独立 alpha。
+
+### 5.2 媒体情绪是暂时压力，不是永久基本面
+
+Tetlock (2007, *Journal of Finance*) 基于《华尔街日报》专栏文本构建**市场层面时间序列**媒体悲观度指标，发现高悲观度预测大盘短期（日度尺度）**下行价格压力**，随后在数个交易日内出现**价格回归**，机制偏向注意力与噪声交易者卖压的短期冲击，而非永久性基本面重估。
+
+这条市场层面实证约束了新闻情绪因子的持有期设计：不应把短期媒体情绪压力直接解读为永久基本面 alpha，也不应未经验证就将大盘时序结论机械外推为个股横截面永久斜率。若产品化为事件型信号，需匹配短持有期与回归窗口假设并显式计入高换手成本，且跨样本期与跨市场结构须重新验证。
+
+### 5.3 大数据有真实经济信息，但受制度约束
+
+Zhu (2019, *Review of Financial Studies*) 研究卫星与交易类另类数据对价格信息含量与公司治理外部性的影响，结论是这类数据确实携带真实经济信息，并能改变管理层行为。但这不是“任何卫星数据都能产生 alpha”：其价值受**数据授权范围、隐私合规、覆盖偏差与市场制度**共同约束。同一份数据在不同法域、不同授权条款下的可用性完全不同，这一层约束无法用模型弥补。
+
+## 6. SEC App Annie 案与另类数据合规红线
+
+2021 年 9 月 14 日，SEC 发布 Press Release 2021-176，指控另类数据提供商 App Annie 及其创始人在数据聚合与匿名化程度上作出欺骗性陈述，最终以**超过 \$10M** 的金额和解。这是 SEC 首次针对另类数据提供商的此类执法行动，核心事实是：App Annie 向分享数据的企业承诺仅使用聚合且匿名化的指标，却实际利用未聚合、未匿名化的机密应用性能数据调整其面向交易机构出售的模型估算值。
+
+### 6.1 预防性合规清单
+
+| 环节 | 必查项 | 对应的失败模式 |
+| :--- | :--- | :--- |
+| 合法基础 | 数据获取是否有明确授权链与最小必要原则 | 抓取/采购条款与实际用途不一致 |
+| MNPI 隔离 | 是否存在信息隔离墙与来源白名单 | 供应商数据含未公开重大信息 |
+| 去标识化 | 是否有可验证的匿名化标准与再识别测试 | “匿名”数据可通过设备指纹/产品名反推 |
+| 供应商审计 | 合同是否赋予审计权与穿透核查权 | 供应商对数据来源的陈述无法验证 |
+| 数据血缘 | 每张表能否回溯到来源、授权与加工版本 | 出事后无法界定污染范围 |
+| 许可范围 | 是否禁止转售、二次分发、模型训练 | 下游用途超出授权边界 |
+| 保留与删除 | 是否有到期删除与撤回机制 | 已撤回授权的数据长期留存在特征库 |
+| 泄露通知 | 是否有事件响应与客户告知流程 | 监管问询时无法证明已尽合理注意 |
+
+### 6.2 边界声明
+
+上述内容是**预防性工程建议**，不构成法律意见；该案是执法**和解**，不是普遍适用的司法判例，也不代表监管对其他另类数据形态的立场已经确定。任何真实数据采购都应经所在法域的专业法律审查。
+
 ## 关联卡片
 
 - [ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理](ml4t-end-to-end-pipeline.md)
 - [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)
 - [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)
 - [量化模型选型：树模型 vs Transformer vs 线性模型在低信噪比下的表现](transformer-vs-tabular-in-quant.md)
+- [LLM 与检索增强（RAG）在投研中的正确定位与幻觉陷阱](../08-agent-workflows/rag-and-llm-in-quant-research.md)
+- [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](../02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md)

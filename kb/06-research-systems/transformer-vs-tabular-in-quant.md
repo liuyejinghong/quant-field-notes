@@ -80,3 +80,4 @@ $$\text{SR}_{\text{net}} \approx \text{IC} \cdot \sqrt{\text{BR}} - \frac{2 \cdo
 - [特征重要性：MDI、MDA 与 SFI](../01-foundations/feature-importance-mdi-mda-sfi.md)
 - [滚动前推与组合清除交叉验证 CPCV](../03-backtesting-validation/walk-forward-and-cpcv.md)
 - [“复杂性的美德”争议：过参数化岭回归与样本外崩塌实证](../07-postmortems-cases/case-virtue-of-complexity-debate.md)
+- [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](../02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md)

@@ -86,4 +86,4 @@ $$\text{SMB}_t = \alpha + \beta_M \text{MKT}_t + \beta_V \text{HML}_t + \beta_Q 
 
 ## 关联卡片
 
-[质量 / 毛利率](quality-profitability.md) · [价值（账面市值比）](value-book-to-market.md) · [低波动异象](low-volatility.md) · [Piotroski F 分数](piotroski-f-score.md) · [市场冲击：Kyle、Amihud 与平方根法则](../../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md) · [十二大回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md)
+[质量 / 毛利率](quality-profitability.md) · [横截面机器学习的资产定价](ml-empirical-asset-pricing-and-cross-sectional-models.md) · [价值（账面市值比）](value-book-to-market.md) · [低波动异象](low-volatility.md) · [Piotroski F 分数](piotroski-f-score.md) · [市场冲击：Kyle、Amihud 与平方根法则](../../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md) · [十二大回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md)

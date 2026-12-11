@@ -84,3 +84,5 @@ summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](../05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
 - [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](alternative-data-and-nlp-sentiment.md)
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)
+- [因果因子投资与去偏机器学习：DAG、DML 与不变预测](../01-foundations/causal-factor-investing-and-debiased-ml.md)
+- [LLM 与检索增强（RAG）在投研中的正确定位与幻觉陷阱](../08-agent-workflows/rag-and-llm-in-quant-research.md)

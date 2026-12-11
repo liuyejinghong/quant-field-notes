@@ -95,3 +95,4 @@ def psr_and_se(returns, sr_benchmark=0.0):
 - [蒙特卡洛与置换检验](../03-backtesting-validation/monte-carlo-and-permutation-tests.md)
 - [风险调整指标深度解析](../03-backtesting-validation/risk-adjusted-metrics-deep-dive.md)
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)
+- [因果因子投资与去偏机器学习：DAG、DML 与不变预测](causal-factor-investing-and-debiased-ml.md)

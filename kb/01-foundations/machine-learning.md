@@ -84,3 +84,5 @@ def purged_train_indices(t0, t1, test_start, test_end, embargo_bars=24):
 - [特征重要性：MDI、MDA 与 SFI](feature-importance-mdi-mda-sfi.md)
 - [滚动前推与组合清除交叉验证 CPCV](../03-backtesting-validation/walk-forward-and-cpcv.md)
 - [ML4T 端到端机器学习管线](../06-research-systems/ml4t-end-to-end-pipeline.md)
+- [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](../02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md)
+- [因果因子投资与去偏机器学习：DAG、DML 与不变预测](causal-factor-investing-and-debiased-ml.md)
