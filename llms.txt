@@ -288,7 +288,7 @@
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md): 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。
 - [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md): 利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。
 - [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](kb/09-indicators-factors/gann-swing-chart-and-pivot-breakout.md): 剥离江恩角度线与玄学叙事后，江恩 N 日摆动图本质是事件驱动的价格结构状态机；与固定日历窗口的唐奇安通道不同，其波段拐点不随时间自动衰减，但工程回测极易踩中孕线/包线时序歧义、拐点确认滞后重绘与强牛资产 Beta 伪装 Alpha 陷阱。
-- [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md): 将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏、订单块、流动性扫荡）转化为可回测规则；核心警告在于多数开源波段识别依赖未来 K 线窗口导致严重重绘。
+- [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md): 将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏、订单块、流动性扫荡、AMD 假突破）转化为可回测规则；核心警告是多数开源波段识别依赖未来 K 线窗口导致重绘，且“扫荡必反转”缺少同业评审支持并遭止损级联证据部分反驳。
 - [Barra/Toraniko 多因子风险模型：风格因子与中性化](kb/09-indicators-factors/barra-style-factors.md): 以市场、行业哑变量与风格因子（市值、价值、动量、波动率等）分解截面收益，用于剥离 Alpha 中的隐性风格暴露并构建因子协方差矩阵。
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](kb/09-indicators-factors/adaptive-moving-averages.md): 均线设计本质是在滞后性（Lag）与平滑度（Smoothness）之间做帕累托权衡；KAMA 用效率比动态调速，HMA 用加权差值消滞，SuperTrend 用棘轮机制锁定趋势线。
 - [ADX/DMI、考夫曼效率比 ER 与趋势强度度量](kb/09-indicators-factors/adx-dmi-and-trend-efficiency.md): ADX 与效率比 ER 剥离方向本身、专门度量趋势“纯度”与信噪比；核心价值在于作为行情状态门控（Regime Filter）切换趋势与震荡子策略，而非直接开仓。

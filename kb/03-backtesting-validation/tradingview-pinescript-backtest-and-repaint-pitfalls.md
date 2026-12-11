@@ -5,12 +5,13 @@ domain: 03-backtesting-validation
 subdomain: engine-realism
 kind: pitfall
 markets: [multi-asset, equities, futures, crypto-spot, crypto-perp, fx]
-tags: [tradingview, pine-script, repainting, broker-emulator, bar-magnifier, lookahead, strategy-tester, fill-realism]
+tags: [tradingview, pine-script, repainting, broker-emulator, bar-magnifier, lookahead, strategy-tester, fill-realism, pynecore]
 evidence: empirical
 sources:
   - "TradingView Pine Script v6 官方文档（2026-12 抓取）：Strategies（Broker emulator、Bar detalization / use_bar_magnifier、calc_on_order_fills、process_orders_on_close、calc_on_every_tick、fill_orders_on_standard_ohlc）、Other timeframes and data（lookahead 与偏移规则）、Repainting（barstate.isconfirmed）"
   - "Alorse/pinescript-strategies（gh api 核对：仓库无 LICENSE 文件，package.json 声明 MIT，GitHub 许可证字段为空；仅引用 BACKTEST.md、scripts/backtest.mjs、scripts/lib/pine-when-transform.mjs 与 data/backtest-results.json 的统计，零代码摘录）"
   - "LuxAlgo/PineTS（AGPL-3.0）— 外部 Pine 运行时，仅作转译器版本差异说明"
+  - "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)；README 一致性基准为厂商自报"
 updated: 2026-12-11
 summary: "Strategy Tester 的漂亮曲线常由撮合器默认假设制造：4 tick 合成路径裁定同根止盈止损先后、不偏移的高周期请求搭配 lookahead_on 把未来收盘注入历史、Heikin-Ashi 合成价成交、成交后重算偷看收盘；迁移前须逐项核销。"
 ---
@@ -82,7 +83,7 @@ if signal
 
 ---
 
-## 5. 社区策略的实证基线与外部转译器（PineTS）审计
+## 5. 社区策略的实证基线与外部转译器及运行时（PineTS / PyneCore）审计
 
 `Alorse/pinescript-strategies`（GitHub 388 stars，抓取时 74 个 `.pine` 文件，仓库无 LICENSE 文件）用 `scripts/backtest.mjs` 以 PineTS v0.9.32（`package.json` 锁定；PineTS 当前为 0.14.0，AGPL-3.0）把全部脚本在两份已提交的 BTCUSDT 日线快照上各跑一遍，结果写入 `BACKTEST.md` 与 `data/backtest-results.json`：
 
@@ -107,16 +108,26 @@ if signal
 - **转译器差异（仓库自述）**：PineTS v0.9.32 不实现 `when=` 订单参数（会忽略条件、每根 K 线下单），`scripts/lib/pine-when-transform.mjs` 用括号匹配的文本改写（非完整语法分析）把它换成 `if` 块后再跑；佣金取整、盘中成交价、夏普按月度净值曲线取两位小数等与 TradingView 存在已知差异。结论只能当“磨损基线”，不是对这 17 个策略的判决，更不能外推成“Pine 策略都不行”。
 - **方法论价值**：把“发布策略 → 可运行 → 默认参数有正夏普 → 样本外仍为正”的漏斗逐级量化，是审计任何策略集合（包括自己写的）的通用模板；本库的[六层反过拟合审计](overfitting-six-layer-audit.md)与[回测发车前检查清单](preflight-checklist.md)是同一思路的统计版。
 
+### 5.1 PyneCore：默认关闭 lookahead 的开源 Pine 运行时
+
+- **是什么**：`PyneSys/pynecore`（Apache-2.0）是 Python 实现的 Pine 运行时，可选 Rust 原生扩展（`pyne-ast` / `pyne-parse` / `pyne-transform`）与 Cython 加速；import hook 把 docstring 标记 `@pyne` 的模块改写成逐根 K 线执行的模块，提供 `Series`、`Persistent`、函数调用点的独立状态、Pine 的 `na` 语义与 v6 `ta.*`。相对上面用到的 PineTS，许可证更宽（Apache-2.0 对 AGPL-3.0），配合 PyneComp 转换可覆盖 Pine v1–v6（而非 PineTS 的仅 v5 / v6）。
+- **两条 lookahead 通道默认关闭**：`request.*` 即便写成 `barmerge.lookahead_on`，返回的也只是“截至当前”的高周期值，不会像 TradingView 历史 K 线那样把最终值注入该周期第一根低周期 K 线；盘中重算（`calc_on_order_fills` / `calc_on_every_history_tick`）看到的是按 `(o,h,lo)` 或 `(o,lo,h)` 走过的 4 个 tick 节点上的滚动 `max` / `min`，以及累计 `(node+1)/4` 的成交量，而不是当根的最终高低收。**这就是第 2 节“诊断方法”的可执行版本。**
+- **`PYNE_ALLOW_LOOKAHEAD=1` 是测量开关，不是加速开关**：打开后恢复 TradingView 的 lookahead 行为，用途仅限于差分——同一份数据跑 `=0` 与 `=1` 两遍，输出完全一致只能说明策略在这份样本上未触发 lookahead 依赖；出现分歧即说明结果里混入了未来信息。
+- **TradingView 盘中泄漏 `varip` 探针（作者自报）**：作者在 `_set_path_bar` 的 docstring 里记录了一次在 TradingView 上做的实测——`BINANCE:BTCUSDT 30m` 共 296 根成交 K 线上，盘中首轮执行记录到的 `open/high/low/close` 与最终收盘执行结果零差异，据此说明 TradingView 盘中重算确实暴露整根 K 线的最终极值。该实测为作者自报，未经独立审计。
+- **bar magnifier 的生效条件**：`use_bar_magnifier=True` 虽是默认值，但只有通过 `--timeframe` 显式提供小周期 OHLCV 时才真正生效，否则回落到单根 K 线启发式——第 1 节的审计规则（同根双触必须开高精度重跑）在这里同样适用。
+- **生态边界与署名义务**：运行时本身是 Apache-2.0 开源，但 `pyne compile` 把 `.pine` 自动编译成 `@pyne` 模块要调用外部 PyneSys API（`PyneComp`，需要 `PYNESYS_API_KEY`），手工改写则完全免费。`NOTICE` §4(d) 要求衍生产品或服务对用户可见地标注 “Powered by PyneSys” 署名。
+- **一致性基准是厂商自报**：README（`wild.pynesys.io` 快照 2026-12-11）称其把 1,424 个已发布 TradingView 脚本（v1–v6，经 PyneComp 转换）跑出 1,924 个可比输出、194M 个绘图值与 TradingView 逐位一致、595,866 笔策略交易的时序一致。**这组数字是厂商自报、非独立审计**；测量该语料时的 `PYNE_ALLOW_LOOKAHEAD` 取值并未披露，因此不能同时主张“与 TradingView 逐位一致”与“对泄漏脚本已关闭 lookahead”——两者只能取其一，自证只能靠同一语料上的差分重放。
+
 ---
 
-## 6. 迁移 / 上线前的 6 条生产门禁
+## 6. 迁移边界与上线前 6 条生产门禁
 
 1. **先在标准 OHLC 图上重跑**（或开 `fill_orders_on_standard_ohlc = true`），与合成图结果对比；差异大即判定原结果不可信。
 2. **全部高周期请求改为“偏移 + `lookahead_on`”**，任何不偏移的 `lookahead_on` 直接判未来函数；用“实时跑一段再刷新重载”的对比确认无重绘。
 3. **开 High historical detail 复核同根双触敏感性**，并补“所有双触 K 线先止损”的最坏路径下界。
 4. **三个时序开关显式设定并写进报告**：`calc_on_order_fills = false`（或改用 On history bar tick），`process_orders_on_close` 只在你确实能以收盘价成交时打开，`calc_on_every_tick` 仅实盘且需滚动前推对齐。
 5. **费用、滑点、延迟显式设置**：佣金、滑点（ticks）、`default_qty_*` 与真实下单规模一致，并做 2× 费率敏感性；默认 0 滑点的曲线不作为证据。
-6. **迁移到自有引擎时做逐笔对账**：导出 Strategy Tester 的成交清单，在相同数据上逐笔比对时间、价格、数量；对不齐的交易逐笔归因（路径、费用、复权、时区）后再谈绩效。
+6. **迁移到自有引擎时做逐笔对账**：导出 Strategy Tester 的成交清单，在相同数据上逐笔比对时间、价格、数量；对不齐的交易逐笔归因（路径、费用、复权、时区）后再谈绩效。迁到 PyneCore 时再加一道：正式绩效只在 `PYNE_ALLOW_LOOKAHEAD=0` 下产出，随后补一次 `=1` 的差分重放，任何分歧都判定为对 lookahead 的依赖，开关打开状态下的绩效数字一概不作数——也正因如此，PyneCore 对含泄漏的脚本并不与 TradingView 逐位一致，这是设计而非缺陷。
 
 ---
 
@@ -128,3 +139,4 @@ if signal
 - [实盘与回测偏差的系统排查手册](live-backtest-discrepancy-debugging.md)
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](../09-indicators-factors/technical-indicator-computation-pitfalls.md)
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](../09-indicators-factors/heikin-ashi-and-renko-bars.md)
+- [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)

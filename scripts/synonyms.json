@@ -1595,5 +1595,44 @@
     "financial-dictionary",
     "领域词典",
     "金融情感词典"
+  ],
+  [
+    "pynecore",
+    "pynecomp",
+    "pyne",
+    "重绘差分"
+  ],
+  [
+    "reality-check",
+    "white-reality-check",
+    "白氏现实检验",
+    "White 现实检验"
+  ],
+  [
+    "false-discovery-rate",
+    "fdr",
+    "错误发现率"
+  ],
+  [
+    "persistence-test",
+    "持续性检验"
+  ],
+  [
+    "stop-cascade",
+    "price-cascade",
+    "价格瀑布"
+  ],
+  [
+    "predatory-trading",
+    "掠夺性交易"
+  ],
+  [
+    "round-number-clustering",
+    "整数关口聚集"
+  ],
+  [
+    "amd-pattern",
+    "accumulation-manipulation-distribution",
+    "假突破派发"
   ]
 ]

@@ -46,6 +46,7 @@ $$w_t = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{t-1}},\ w_{\max}
 $$\hat{\sigma}_{t-1}^2 = \max\!\left(\hat{\sigma}_{\text{fast},t-1}^2,\ \hat{\sigma}_{\text{slow},t-1}^2\right), \quad \text{其中 } \hat{\sigma}_{\text{ewma},t}^2 = \lambda \hat{\sigma}_{\text{ewma},t-1}^2 + (1 - \lambda) r_t^2$$
 
 常用衰减系数对应半衰期约 10–15 日（快窗）与 40–60 日（慢窗），确保波动飙升时**快速减仓**、波动回落时**审慎加仓**。
+   - **实时缩放优先低参数 EWMA**：在**实时波动率目标化缩放**这种一步前瞻用途上，仅需固定衰减系数的 EWMA / 已实现波动率缩放（Harvey et al., 2018 实务基线）无需滚动拟合 GARCH(1,1) 的 $\omega, \alpha, \beta$，从而避开参数估计风险（窗口长度、参数漂移、非平稳），通常与 GARCH(1,1) 持平或略优；长期多步波动率预测场景另当别论，见 [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md)。
 
 3. **实际杠杆收益核算（必须计入现金收益与杠杆融资利差）**：设无风险利率 $r_{f,t}$，杠杆融资加点 $s_{\text{borrow}}$（如 $50\text{–}150\text{ bps}$）：
 
@@ -81,7 +82,13 @@ def vol_target_exposure(rets, prev_w, target_vol=0.12, max_lev=1.5, buffer_rel=0
 
 ## 学术与实证表现边界
 
-Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、盈利、投资等）上测得，按月度已实现方差倒数缩放可将市场组合夏普从约 $0.45$ 提升至 $0.60+$，对动量因子（规避动量崩盘）改善尤为惊人。Man Institute 的 Harvey et al. (2018) 进一步在 1926–2017 年跨资产样本中确认：波动率目标化在**股票与信用债等风险资产**上显著提高夏普并降低最大回撤与负偏度，但在**政府债券、外汇与商品**上几乎不提升夏普比率（仅起到稳定波动与削减极端左尾的作用）；其续作 *The Best of Strategies for the Worst of Times*（Harvey et al., 2019）将波动率目标化置于完整的危机对冲工具箱（看跌期权、信用做空、长期国债、动态趋势跟踪）中横向对比，结论是：单纯波动率缩放成本极低且无持续期权权利金失血，但对**持续性熊市**最有效，对突袭式闪崩仍需搭配动态趋势或尾部保护。Cederburg et al. (2020) 的严肃反驳指出，计入实时参数估计、$1.5\times$ 杠杆上限与交易成本后，波动率管理在大量样本外股票因子上并未显著跑赢静态买入持有，其真正稳健的优势是**显著压缩极端左尾与避免复利深度回撤**。
+Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、盈利、投资等）上测得，按月度已实现方差倒数缩放可将市场组合夏普从约 $0.45$ 提升至 $0.60+$，对动量因子（规避动量崩盘）改善尤为惊人。Man Institute 的 Harvey et al. (2018) 进一步在 1926–2017 年跨资产样本中确认：波动率目标化在**股票与信用债等风险资产**上显著提高夏普并降低最大回撤与负偏度，但在**政府债券、外汇与商品**上几乎不提升夏普比率（仅起到稳定波动与削减极端左尾的作用）；其续作 *The Best of Strategies for the Worst of Times*（Harvey et al., 2019）将波动率目标化置于完整的危机对冲工具箱（看跌期权、信用做空、长期国债、动态趋势跟踪）中横向对比，结论是：单纯波动率缩放成本极低且无持续期权权利金失血，但对**持续性熊市**最有效，对突袭式闪崩仍需搭配动态趋势或尾部保护。Cederburg et al. (2020) 的严肃反驳指出，计入实时参数估计、$1.5\times$ 杠杆上限与交易成本后，波动率管理在大量样本外股票因子上相对**同波动率的静态混合基准**并无显著增益（若改用未缩放的 100% 指数作对照，会把静态降杠杆误记成动态择时的功劳），其真正稳健的优势是**显著压缩极端左尾与避免复利深度回撤**。
+
+**同波动率静态混合基准**：风险匹配的反事实权重取
+
+$$w_{\text{static}} = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{\text{index}}},\ w_{\max}\right)$$
+
+其中 $\hat{\sigma}_{\text{index}}$ 为全样本一次性估计（口径与 $\hat{\sigma}_{t-1}$ 对齐、不随 $t$ 更新），$1 - w_{\text{static}}$ 的余量在 $w_{\text{static}} \le 1$ 时赚取 $r_f$、在 $w_{\text{static}} > 1$ 时按 $r_f + s_{\text{borrow}}$ 融资，与上文杠杆收益公式的符号约定一致（若触及上限 $w_{\max}$，静态基线与动态策略的已实现波动率将不再严格相等）。取 $\sigma_{\text{target}} = 10\%$、$\hat{\sigma}_{\text{index}} = 20\%$ 得 $w_{\text{static}} = 0.5$：当 $0 < w_{\text{static}} \le 1$（或 $w_{\text{static}} > 1$ 且 $s_{\text{borrow}} = 0$）、并按超额收益 $r_t - r_{f,t}$ 口径计算夏普时，$r_{\text{static},t} - r_{f,t} = w_{\text{static}}\,(r_t - r_{f,t})$，静态组合的夏普比率与指数完全相同；若改用“总收益减平均无风险利率”的口径，则还须 $r_{f,t}$ 在持有期内近似为常数，否则现金腿自身的方差不随 $w_{\text{static}}$ 缩放，夏普不再不变。超额收益与单期波动率随 $w_{\text{static}}$ 线性缩放；最大回撤只在单期或不复利口径下严格线性，复利口径下为 $DD(w_{\text{static}}) \ge w_{\text{static}} \cdot DD(1)$ 的一阶近似（例如连续两期各跌 $10\%$，$w_{\text{static}} = 0.5$ 时回撤 $9.75\%$ 而非 $9.5\%$）。于是拿波动率目标化的**最大回撤 / 尾部损失**直接对标未缩放的 100% 指数，会把**静态降杠杆**记成**动态择时**的功劳；必须拆成“VT − 同波动率静态混合”（纯动态择时增量）与“同波动率静态混合 − 100% 指数”（纯静态降杠杆效应）两段分别报告。
 
 ## 失效方式与反面证据
 
@@ -98,4 +105,4 @@ Moreira & Muir (2017) 在 1926–2015 年美股大盘及主要因子（动量、
 
 ## 关联卡片
 
-[趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md)
+[趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md) · [12 个回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md)

@@ -18,6 +18,7 @@ sources:
   - "Institutional open-source infrastructure audits (man-group/ArcticDB, goldmansachs/gs-quant, optiver/timestamp9, lballabio/QuantLib)"
   - "vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：vnpy_xt/xt_gateway.py、xt_datafeed.py、xt_config.py、pyproject.toml（miniQMT / xtquant 券商网关）"
   - "51bodila/quant-trading-math (MIT, v1.2.0) 源码审计：qtmath/{level01..10,check,mcp_server}.py 与 assets/quant-math-sheet.png"
+  - "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)"
 updated: 2026-12-11
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -69,6 +70,9 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **国内期货/全市场：`vnpy/vnpy`（VeighNa）** | Python/C++ | 国内 CTP 期货、期权与多市场事件驱动实盘框架事实标准。 | 国内实盘接口生态无敌；偏执行框架而非现代截面 ML 投研栈。 |
 | **国内期货 CTA 子引擎：`vnpy/vnpy_ctastrategy`** | Python | `CtaTemplate → BacktestingEngine → CtaEngine + CTP` 的策略生命周期范本，回测 / 实盘共用一份回调代码。 | 统计口径陷阱：线性年化命名为 `cagr_value`、`annual_days=240` 却用 `√252` 年化下行风险；模板 `fixed_size=1` 与 `close ± 5` 忽略波动率与 `pricetick`，见[国内期货 CTA 引擎卡](china-futures-cta-engineering-vnpy.md)。 |
 | **高频逐笔做市：`nkaz001/hftbacktest`** | Rust + Python | 开源界高频做市回测标杆：完整 L2/L3 重建、概率队列位置、行情/报单双边延迟仿真，自带 GLFT/OBI 教程。 | 只要做挂单做市或秒级策略，必须用它或同类队列引擎验真。 |
+| **Pine 迁移复现：`PyneSys/pynecore`** | Python（可选 Rust / Cython） | Apache-2.0 的 Pine 运行时桥：import hook 把 docstring 标记 `@pyne` 的模块改写成逐根 K 线执行的 Python 模块，默认关闭 TradingView 的两条 lookahead 通道（高周期请求只给“截至当前”值；盘中重算只给 4 tick 节点上的滚动极值与累计 `(node+1)/4` 成交量），`PYNE_ALLOW_LOOKAHEAD=1` 仅作重绘差分测量。 | 不是离线 `.pine` 解析器：`pyne compile` 走外部 PyneComp API 且需 `PYNESYS_API_KEY`（手工改写免费）；bar magnifier 须显式给 `--timeframe` 才生效；`NOTICE` §4(d) 要求衍生品对用户可见标出 “Powered by PyneSys” 署名。厂商自报的 1,424 个脚本 / 194M 绘图值一致性未经独立审计、且语料上的 lookahead 设置未披露，见[TradingView Pine Script 回测真实度陷阱](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)。 |
+
+> 上表末行属于 **Pine 策略迁移运行时**这一横切类别，而非第四种独立撮合范式：用于将 Pine 逻辑迁入 Python 生态并做 lookahead 差分验真，三类回测引擎的选型逻辑不变。
 
 ---
 
@@ -156,3 +160,4 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)
+- [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)

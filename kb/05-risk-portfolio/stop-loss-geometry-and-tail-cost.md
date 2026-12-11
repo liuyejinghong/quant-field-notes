@@ -11,7 +11,8 @@ sources:
   - "Kaminski & Lo (2014), When Do Stop-Loss Rules Stop Losses?"
   - "tradermonty/claude-trading-skills (MIT)"
   - "Robert Carver (2015), Systematic Trading"
-updated: 2026-12-10
+  - "Osler, C. L. (2003). Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis. Journal of Finance, 58(5), 1791-1819."
+updated: 2026-12-11
 summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。"
 ---
 
@@ -46,7 +47,7 @@ summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成�
 - **止损与信号分离 vs 信号驱动出场**：
   - 趋势/突破类策略：必须配较宽的保护性硬止损（如 $2.5 \sim 3.5\text{ATR}$）或追踪止损，用**硬止损防黑天鹅 + 信号反转做常规出场**。
   - 均值回归类策略：紧硬止损往往会大幅摧毁均值回归策略的期望收益（因为越跌赔率越高），更适合用**小初始仓位 + 时间止损 + 极端灾难止损（Catastrophe Stop，如 $5\sigma$）**。
-- **避开整数关口与流动性聚集区**：不要把止损精确挂在前高/前低或整数心理价位（极易成为做市商与大资金流动性扫荡的靶子），应略微外扩随机扰动或采用收盘价确认机制（配合灾难保护单）。
+- **避开整数关口外侧的止损聚集区**：Osler (2003) 的外汇做市商账簿实证表明，止盈单聚集在整数关口上，而止损单正聚集在整数关口**略外侧**（一旦击破即触发正反馈价格瀑布）；因此仅把止损“略微外扩”越过整数位反而容易撞进聚集区，应拉开足够的波动率缓冲或改用收盘价确认机制（配合灾难保护单）。
 
 ---
 
@@ -66,3 +67,4 @@ summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成�
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)
 - [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
+- [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](../09-indicators-factors/smart-money-concepts-fvg-ob.md)

@@ -4,11 +4,15 @@ title: "12 个回测陷阱"
 domain: 03-backtesting-validation
 kind: pitfall
 markets: [multi-asset]
-tags: [backtesting, validation, twelve-backtest-pitfalls]
+tags: [backtesting, validation, twelve-backtest-pitfalls, data-snooping, reality-check]
 evidence: practitioner
 sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "Practitioner backtesting anti-patterns (OOS-peeking dev-window pruning & low-trade-count calendar metric skew, 2026-12)"
+  - "Brock, Lakonishok & LeBaron (1992) — 26 条基础规则，经 Sullivan, Timmermann & White (1999) 扩展为 7,846 条（二手转引）"
+  - "Sullivan, R., Timmermann, A. & White, H. (1999). Data-Snooping, Technical Trading Rule Performance, and the Bootstrap. Journal of Finance, 54(5), 1647-1691."
+  - "White, H. (2000). A Reality Check for Data Snooping. Econometrica, 68(5), 1097-1126."
+  - "Bajgrowicz, P. & Scaillet, O. (2012). Technical trading revisited: False discoveries, persistence tests, and transaction costs. Journal of Financial Economics, 106(3), 473-491."
 updated: 2026-12-11
 summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。"
 ---
@@ -55,6 +59,8 @@ summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结
 
 **修正**：先写下假设，记录尝试过的每一个变体，要求 t > 3 而不是 t > 2，优先使用整数/默认参数。见[多重检验](../01-foundations/statistics.md)。
 
+**经典基准（日频 DJIA 技术规则）**：Brock, Lakonishok & LeBaron (1992) 的 26 条规则在 Sullivan, Timmermann & White (1999) 手中被扩展成 **7,846 条规则的全搜索宇宙**，在约百年的日频 DJIA 上用 White 的 Reality Check 自举检验（正式发表于 White (2000) *Econometrica*）。把整个搜索宇宙计入后，单条规则的统计显著性大幅缩水，样本内的表面优势也未能延续到后续的样本外区间。Bajgrowicz & Scaillet (2012) 在 1897–2011 年的日频 DJIA 上重做同一宇宙，用 FDR（False Discovery Rate）筛出样本内赢家，再做滚动持续性检验并计入真实交易成本：即使 FDR 判定多条规则样本内显著，投资者事前依旧挑不出未来的赢家，而现实成本足以抹平样本内利润。该结论严格限于日频 DJIA 技术规则，不要外推到日内或非股票策略；WRC / SPA 的检验机制与实现口径见[蒙特卡洛与置换检验](monte-carlo-and-permutation-tests.md) §3。
+
 ## 6. 过拟合
 
 **是什么**：一个灵活到学会了你特定样本中噪声的模型。是数据窥探的近亲。
@@ -100,6 +106,8 @@ summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结
 | **Calmar / 最大回撤类指标** | 被极少数回撤事件主导 | MaxDD 由一两笔极端亏损决定，重抽样后 Calmar 波动剧烈，不适合做精细排名 |
 | **逐笔 t 类检验（如 `edge_t` 等单笔显著性指标）** | 样本量小导致标准误偏大 | 难以给出稳健的 pass/reject 判定；切忌为了放行低笔数策略而事后调低显著性门槛 |
 
+比“笔数偏少”更极端的是**从未空仓**：连续调仓、从不回到零仓位的策略（波动率目标化、风险平价等）按“开仓 → 平仓”的逐笔定义，在数十年样本里只登记 $N = 1$ 次开平循环。这是由“开平一笔”的统计口径决定的结构性退化：trade-level 蒙特卡洛、交易集中度检查与按交易块的 block bootstrap 在**结构上退化**（$N - 1 = 0$ 个自由度，逐笔重抽分布坍缩为点质量），必须改用日频 / 月频**区间收益**的块自举与 HAC（异方差与自相关稳健）标准误推断；一次 rebalance 不是一笔新交易，见[波动率管理组合](../02-strategies/multi-asset/volatility-targeting.md)。
+
 **修正规范**：
 
 1. **先报笔数，再报指标**：任何 trade-level MC 结论必须附带总笔数 $N$ 与重抽样分布的分位区间，不写单点 p 值；
@@ -107,6 +115,7 @@ summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结
 3. **考虑序列相关性**：当交易收益存在**正序列自相关**时，朴素 i.i.d. $t$ 检验会系统性高估显著性，须改用块自举或 HAC 标准误；
 4. **笔数不足就换判定口径**：$N$ 较低时优先看**经济机制 + 跨市场/跨周期稳健性 + 成本翻倍生存性**，而不是靠降低显著性阈值让结论通过；
 5. **参数与笔数耦合**：放宽入场阈值会同时提高笔数与降低单笔均值，任何“优化”必须在一个二维平面上报告（笔数 × 净边际），否则高笔数配置会被误读为更稳健。
+6. **从不空仓的策略改用区间收益口径**：波动率目标化、风险平价这类连续缩放策略没有“逐笔”可抽样，笔数口径本身失效——按日频 / 月频收益做块自举（保留波动率聚集与自相关结构）并配 HAC 标准误，不要把每次调仓数成新交易（见[波动率管理组合](../02-strategies/multi-asset/volatility-targeting.md)）。
 
 具体实现与置换/自举代码口径见 [蒙特卡洛与置换检验](monte-carlo-and-permutation-tests.md)；指标层面的定义与坑见 [回测指标](backtest-metrics.md)。
 
@@ -150,3 +159,4 @@ summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结
 - [蒙特卡洛与置换检验](monte-carlo-and-permutation-tests.md)
 - [时点数据 PIT、生存者偏差与公司行动复权](point-in-time-and-corporate-actions.md)
 - [改策略前的交易亏损病因体检](trade-loss-forensics.md)
+- [波动率管理组合（Volatility Targeting / Managed Portfolios）](../02-strategies/multi-asset/volatility-targeting.md)

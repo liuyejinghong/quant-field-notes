@@ -10,7 +10,7 @@ evidence: empirical
 sources:
   - "Soska, K. et al. (2021). *Towards Understanding Cryptocurrency Derivatives: A Case Study of BitMEX.* FC / arXiv."
   - "Brunnermeier, M. K. & Pedersen, L. H. (2009). *Market Liquidity and Funding Liquidity.* Review of Financial Studies (杠杆螺旋理论基础)."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。"
 ---
 
@@ -64,7 +64,7 @@ summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与�
 
 ## 关联卡片
 
-[网格交易与马丁格尔的数学本质](crypto-grid-trading.md) · [盘口不平衡与订单流](../market-microstructure/order-book-imbalance.md) · [期现资金费率基差套利](funding-rate-basis.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md)
+[网格交易与马丁格尔的数学本质](crypto-grid-trading.md) · [盘口不平衡与订单流](../market-microstructure/order-book-imbalance.md) · [期现资金费率基差套利](funding-rate-basis.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md) · [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。强平瀑布期市场基础设施稳定性极差，严禁高杠杆抄底。
