@@ -1,6 +1,7 @@
-# Ethan Audit（原 `overfit-guard`）
+# Ethan Audit
 
-> [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件：纯 Python 3.11+ 标准库 6 层回测过拟合体检引擎。
+> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件（原 `overfit-guard`）：纯 Python 3.11+ 标准库 6 层回测防过拟合验真引擎。
 
 给量化策略回测与多轮参数优化做一次 6 层过拟合体检。输入试验池收益矩阵、逐笔交易周期、参数网格、交易摩擦扰动与未触碰跨资产迁移表，一次性算出复利放大偏差、发现/留出期一致性、极端离群与周期刀切、有效独立试验数（$N_{\text{eff}}$）、非年化 PSR/DSR、边界清洗 CSCV/PBO、Politis–Romano 平稳块自助法、Hansen SPA 检验、参数高原悬崖检测与跨领域零重调“测谎仪”。
 
@@ -19,19 +20,19 @@
 | **L5 参数高原与悬崖** | 识别孤立优化尖峰与网格边界贴边 | 1D/2D 邻域留存比 PRR、邻域达标率 NPR、最大悬崖跌幅、单轴敏感度 |
 | **L6 摩擦压力与跨领域迁移** | 验证微观成本韧性与零重调跨资产泛化 | 2x 摩擦留存比、线性插值盈亏平衡倍率/基点、未触碰目标域中位迁移比 TR 与测谎仪警报 |
 
-## 输出示例
+## 输出示例（可一键复现）
 
-下面是一个合成试验池（20 个候选变体、1,200 个日频周期、2D 参数网格与 3 个未触碰跨资产测试域）的报告节选：
+下面是对内置合成数据集（运行 `python3 examples/generate_demo_data.py` 生成：20 个候选变体、600 个日频周期、5×5 参数网格与 3 个未触碰跨资产测试域）执行 `overfit-guard.toml` 的**真实原样输出节选**：
 
 ```markdown
 | 层级 | 维度 | 状态 | 核心观测 |
 | --- | --- | --- | --- |
-| L1 复利与逐笔优势 | `layer1_compounding_edge` | 正常 (clear) | Δlog=+0.4120, 1xΔ=+39.80%, 放大=1.42x, Wilcoxon p=0.0018 |
-| L2 发现/留出与子周期 | `layer2_temporal_consistency` | 正常 (clear) | 发现/留出 Δlog=+0.285/+0.127，子周期胜出 6/8 (75.0%) |
-| L3 离群与周期刀切 | `layer3_outlier_jackknife` | 正常 (clear) | exTop3=正，exTop5=正；LOPO 5/5 正（最大单期 29.4%） |
-| L4 多重检验 (DSR/PBO/SPA) | `layer4_multiple_testing` | 关注 (caution) | DSR(exc,V_fl)=0.918，PBO=14.3%，SPA p_c=0.0320，t_HAC=2.74 |
-| L5 参数高原与悬崖 | `layer5_parameter_plateau` | 正常 (clear) | PRR=0.89，NPR=100%，最大跌幅=16.2%，悬崖=False |
-| L6 摩擦压力与跨领域迁移 | `layer6_friction_and_transfer` | 正常 (clear) | 2x摩擦留存=78.5%；跨领域中位TR=0.68（测谎警报=False） |
+| L1 复利与逐笔优势 | `layer1_compounding_edge` | 正常 (clear) | Δlog=+0.5067, 1xΔ=+51.23%, 放大=1.82x, Wilcoxon p=0.0000 |
+| L2 发现/留出与子周期 | `layer2_temporal_consistency` | 正常 (clear) | 发现/留出 Δlog=+0.531/+0.147，子周期胜出 8/8 (100.0%) |
+| L3 离群与周期刀切 | `layer3_outlier_jackknife` | 正常 (clear) | exTop3=正，exTop5=正；LOPO 3/3 正（最大单期 44.5%） |
+| L4 多重检验 (DSR/PBO/SPA) | `layer4_multiple_testing` | 正常 (clear) | DSR(exc,V_fl)=0.982，PBO=0.0%，SPA p_c=0.0005，t_HAC=6.20 |
+| L5 参数高原与悬崖 | `layer5_parameter_plateau` | 正常 (clear) | PRR=0.96，NPR=100%，最大跌幅=4.5%，悬崖=False |
+| L6 摩擦压力与跨领域迁移 | `layer6_friction_and_transfer` | 正常 (clear) | 2x摩擦留存=77.0%；跨领域中位TR=0.72（测谎警报=False） |
 ```
 
 每次运行输出两份结果：JSON 包含全部统计量、场景表、`definitions` 和带文献链接的 `definition_metadata`；Markdown 是一页中文摘要。
@@ -46,16 +47,21 @@
 
 > 为保持 CLI 脚本与既有配置/测试向后兼容，脚本文件名 `scripts/overfit_guard.py` 与示例配置名 `examples/overfit-guard.toml` 保持不变。
 
-## 使用
+## 快速试跑与使用
 
 ```bash
-python3 <skill-dir>/scripts/overfit_guard.py \
-  --config path/to/overfit-guard.toml \
-  --json out/overfit-audit.json \
-  --markdown out/overfit-audit.md
+# 直接在 quant-field-notes 仓库内运行内置 5 表合成演示（零外部数据）
+cd skills/ethan-audit
+python3 scripts/overfit_guard.py \
+  --config examples/overfit-guard.toml \
+  --json /tmp/demo-audit.json \
+  --markdown /tmp/demo-audit.md
+
+# 若需重新生成内置示例数据（seed=42）
+python3 examples/generate_demo_data.py
 ```
 
-在仓库根目录直接运行时可将 `<skill-dir>/` 省略为 `scripts/overfit_guard.py`。
+在其它策略仓库调用时，把路径换成 `python3 <skill-dir>/scripts/overfit_guard.py --config path/to/your-config.toml`。
 
 - 只写 `--json` 或 `--markdown` 中的一个也可以；都不写时，严格 RFC 8259 JSON 输出到终端。
 - `[inputs.*]` 内的相对数据路径以**配置文件所在目录**为基准，`--json` / `--markdown` / `--embed` 以当前工作目录为基准。

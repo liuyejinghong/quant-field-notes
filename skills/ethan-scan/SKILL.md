@@ -1,9 +1,9 @@
 ---
 name: ethan-scan
-description: Sweep a quantitative trading domain or audit any GitHub quant repository (single or multi-repo), paper batch, or indicator set, triage findings (New Card / Merge / Reject), author SCHEMA-compliant cards into quant-field-notes, and run full verification and editorial audit. Trigger on "ethan-scan", "kb-scan", "扫库", auditing a GitHub quant repo for KB archiving, or bulk-curating cards.
+description: Sweep a quantitative trading domain or inspect and review any GitHub quant repository (single or multi-repo), paper batch, or indicator set, triage findings (New Card / Merge / Reject), author SCHEMA-compliant cards into quant-field-notes, and run full verification and editorial review (not backtest overfitting checks -> use ethan-audit). Trigger on "ethan-scan", "kb-scan", "扫库", ingesting a GitHub quant repo into the KB, or bulk-curating cards.
 ---
 
-# Ethan Scan — 量化知识库领域扫描、源码审计与入库协议
+# Ethan Scan — 量化知识库领域扫描、源码实读与入库协议
 
 > **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
 > 面向任意 AI Agent 的三阶段扩库协议：**Stage 1 盘点与源码实读出三分流提案（暂停确认）→ Stage 2 高密度撰卡并过全量门禁 → Stage 3 独立复核事实与边界**。
@@ -12,14 +12,15 @@ description: Sweep a quantitative trading domain or audit any GitHub quant repos
 
 ## 0. 定位知识库根目录
 
-每次独立 shell 调用不共享环境变量，解析一次 `KB_ROOT` 后把字面路径代入后续命令（始终双引号包裹路径，兼容含空格路径）：
+每次独立 shell 调用不共享环境变量：先解析一次仓库根目录 `KB_ROOT`（将 `<path-to-this-SKILL.md>` 替换为本文件实际路径），确认存在 `scripts/kb.py` 后把字面路径双引号代入后续命令：
 
 ```bash
 KB_ROOT="${QUANT_KB_ROOT:-$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().parents[2])' "<path-to-this-SKILL.md>")}"
+test -f "$KB_ROOT/scripts/kb.py" || { echo "ERROR: set QUANT_KB_ROOT to your quant-field-notes repo root" >&2; exit 1; }
 ```
 
-- **源码审计工具**：优先使用 `gh api` 直接拉取原始源码；若未安装或未登录 `gh`，可回退到网页读取 raw 文件或临时浅克隆（`git clone --depth 1` 到临时目录，审计后删除）。
-- **本地语义索引（可选）**：若本机 `qmd` 已注册 `quant-field-notes` 集合，可在 Stage 3 同步刷新。
+- **源码实读工具**：优先用 `gh api` 拉取原始源码；未安装或未登录 `gh` 时，可回退到网页读取 raw 文件或临时浅克隆（`git clone --depth 1` 到临时目录，读完删除）。
+- **本地语义索引（可选）**：若本机 `qmd` 已注册 `quant-field-notes` 集合，在 Stage 3 同步刷新。
 
 ---
 
@@ -30,7 +31,7 @@ KB_ROOT="${QUANT_KB_ROOT:-$(python3 -c 'import pathlib, sys; print(pathlib.Path(
 
 ---
 
-## Stage 1：存量盘点、一手源审计与三分流提案
+## Stage 1：存量盘点、一手源实读与三分流提案
 
 ### 1. 先盘点存量覆盖
 
@@ -46,7 +47,7 @@ python3 "$KB_ROOT/scripts/kb.py" query "<2-6 个中英文核心词>" --top 5
 ### 2. 一手源采集与反幻觉标准
 
 1. **学术论文与实证数据**：核实作者、发表年份、期刊/来源与核心实证数字。**所有数字必须直接来自本会话工具输出**；无法核实的年份、数字或出处直接省略，或集中列在提案的 `Unverified` 小节，绝不猜测补全。
-2. **GitHub 仓库必须实读源码**：禁止仅凭 README 写结论。审计仓库时必须检查目录树与核心算法/撮合/风控源码：
+2. **GitHub 仓库必须实读源码**：禁止仅凭 README 写结论。检查仓库目录树与核心算法/撮合/风控源码：
    ```bash
    # 查看目录树
    gh api 'repos/<owner>/<repo>/git/trees/HEAD?recursive=1' --jq '.tree[].path'
@@ -69,7 +70,7 @@ python3 "$KB_ROOT/scripts/kb.py" query "<2-6 个中英文核心词>" --top 5
 输出简洁的分流提案（直接汇报给用户，或写入临时文件 `.ethan-scan-proposal.md`，控制在 **120 行以内**），必须包含：
 1. **存量覆盖清单**：该领域已有相关卡片及覆盖盲区；
 2. **三分流表**：每项标明 `New Card` / `Merge into Existing` / `Reject`、精确目标路径与一句话理由；
-3. **已核验证据表**：论文（作者、年份、实证结论）与 GitHub 仓库（具体审计过的源码路径 + 机制/局限 + 许可证）；
+3. **已核验证据表**：论文（作者、年份、实证结论）与 GitHub 仓库（具体实读过的源码路径 + 机制/局限 + 许可证）；
 4. **未核实项（如有）**：明确列出未能核实而不写入正文的内容。
 
 **完成标准**：若非预授权模式，展示提案并**暂停等待用户确认**后再进入 Stage 2。

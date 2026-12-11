@@ -1,69 +1,82 @@
 ---
 name: ethan-diagnose
-description: Ethan Diagnose (formerly trade-autopsy) — run pure-stdlib trade loss forensics when the user has a closed-trade ledger (backtest or live CSV/JSON/JSONL/Parquet) to audit losing months, execution shortfall, friction bleed, or stop/entry failures before changing strategy rules. Trigger on "ethan-diagnose", "trade-autopsy", "亏损诊断", "交易尸检", or "实盘复盘找死因" with trade data (for conceptual questions without ledgers, use ask-ethan).
+description: Run pure-stdlib trade loss forensics when the user has a closed-trade ledger (backtest or live CSV/JSON/JSONL/Parquet) to diagnose losing months, execution shortfall, friction bleed, or stop/entry failures before changing strategy rules (for conceptual questions without ledgers, use ask-ethan). Trigger on "ethan-diagnose", "亏损诊断", "交易尸检", "实盘复盘找死因", or legacy alias "trade-autopsy".
 ---
 
-# Ethan Diagnose (Trade Autopsy)
+# Ethan Diagnose — 回测与实盘交易亏损诊断引擎
 
-Diagnose where closed trades lose money before modifying strategy rules, sizing, or execution. Works identically for **backtest ledgers** and **live-trading ledgers** using Python 3.11+ standard library only (`.csv`, `json`, `jsonl` native; lazy `pyarrow` for `.parquet`), with fail-closed config/causality checks and independent modules (no composite score).
+> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> **改策略之前，先分清亏的是“脏单/摩擦/执行漂移”，还是“不可避免的风格税”。** 用纯 Python 3.11+ 标准库同时支持**回测账本**与**实盘账本**亏损归因——**各模块独立输出、不合成总分、因果与配置严格 fail-closed**。
 
-**Minimum viable input**: `[inputs.trades]` alone already runs M0 (hygiene/economics), M1, M4, M5, and M7. Optional `reference_trades`, `ohlcv_fine`/`ohlcv_anchor`, and timestamped `features` unlock M0c reconciliation, M2/M3 price-path audits, and M6 meta-labeling; omit uncollected files cleanly so dependent modules report `unavailable`.
+**最小可用输入**：只要提供 `[inputs.trades]` 一张闭环成交表即可直接跑 M0（卫生/经济学）、M1、M4、M5 与 M7；可选叠加 `reference_trades`、`ohlcv_fine`/`ohlcv_anchor` 与带时间戳的 `features` 解锁 M0c 对账、M2/M3 价格路径与 M6 元标签线索，未提供的模块诚实标为 `unavailable`。
 
-Read [`references/formulas.md`](references/formulas.md) for exact equations, `bar_open` vs `bar_close` zero-lookahead guards, reconciliation conservation laws, and primary literature citations, and [`../../kb/03-backtesting-validation/trade-loss-forensics.md`](../../kb/03-backtesting-validation/trade-loss-forensics.md) for methodology context.
+精确公式、`bar_open` vs `bar_close` 零前瞻边界、对账守恒律与文献出处见 [`references/formulas.md`](references/formulas.md)；配套方法论卡片见 [`../../kb/03-backtesting-validation/trade-loss-forensics.md`](../../kb/03-backtesting-validation/trade-loss-forensics.md)。
 
-## Choose Your Mode
+---
 
-- **Backtest diagnosis**: Start from [`examples/trade-autopsy.toml`](examples/trade-autopsy.toml). Supply `trades` + optional `ohlcv_fine`, `ohlcv_anchor`, and timestamped `features`.
-- **Live-trading postmortem**: Start from [`examples/live-autopsy.toml`](examples/live-autopsy.toml). Add `[inputs.trades]` economics/metadata columns (`pnl_amount_col`, `fee_col`, `funding_col`, `notional_col`, `metadata_cols`), `[hygiene].exclude_if` to isolate manual/bug/probe trades with full PnL audit trail, optional `[inputs.reference_trades]` + `[reconciliation]` to separate matched execution shortfall from unmatched/diverged live trades and missed opportunity cost, `[analysis.derived_features]` (`enabled = true`) for strictly causal regime slices, and `[report]` (`top_periods_n`, `top_losers_n`, `include_regime_slices`).
+## 选择模式
 
-## Workflow
+- **回测亏损体检**：从 [`examples/trade-autopsy.toml`](examples/trade-autopsy.toml) 起步，提供 `trades` 及可选 `ohlcv_fine`、`ohlcv_anchor`、`features`。
+- **实盘亏损月尸检**：从 [`examples/live-autopsy.toml`](examples/live-autopsy.toml) 起步，补充经济学/元数据列（`pnl_amount_col`, `fee_col`, `funding_col`, `notional_col`, `metadata_cols`）、`[hygiene].exclude_if`（带完整剔除损益留痕）、可选 `[inputs.reference_trades]` + `[reconciliation]`（分离匹配执行落差、未匹配实盘单与漏单机会成本）、`[analysis.derived_features]`（严格因果 `standard_v1` 市场状态切片）与 `[report]`。
 
-1. **Inventory and verify data conventions before writing config.**
-   - Confirm return unit (`decimal` vs `percent`), fee/funding unit and sign (`cost_positive` vs `signed`), OHLCV timestamp convention (`bar_open` vs `bar_close`), and whether partial live fills have already been aggregated to closed trade cycles.
-   - Never fabricate missing gross/fee/funding/notional columns; omit uncollected columns so dependent sub-reports report `unavailable`.
-   - *Done when*: every path, column mapping, sign convention, and bar timestamp convention is verified.
+---
 
-2. **Author a fail-closed TOML/JSON config.**
-   - Validate hygiene exclusions strictly against objective pre-existing metadata (manual ops, known bugs, tiny probes) — never exclude normal losing strategy trades retroactively.
-   - Include `feature_ts_col` in `[inputs.features]` so `feature_ts <= entry_ts` is enforced fail-closed. Without `feature_ts_col`, M6 refuses to run (`unverified_causality`) unless `allow_unverified_causality = true` is explicitly declared for static pre-entry tables.
-   - Relative input data paths inside `[inputs.*]` resolve against the config file's parent directory, whereas CLI output flags (`--json`, `--markdown`, `--embed`) resolve against the current working directory.
-   - *Done when*: config has zero unknown keys or type errors.
+## 执行流程
 
-3. **Run the CLI.**
-   ```bash
-   python3 "<skill-dir>/scripts/trade_autopsy.py" \
-     --config path/to/config.toml \
-     --json out/autopsy.json \
-     --markdown out/autopsy.md \
-     --lang zh
-   ```
-   - `<skill-dir>` is the directory containing this `SKILL.md`; always run `"<skill-dir>/scripts/trade_autopsy.py"` rather than assuming `scripts/trade_autopsy.py` exists in the current working directory.
-   - Match `--lang zh` or `--lang en` to the user's language; optionally pass `--embed page.html [--embed-id trade-autopsy-data]` to safely update an existing JSON `<script>` block.
-   - *Done when*: command exits 0 and emits strict RFC 8259 JSON (`NaN`/`Infinity` forbidden) plus Markdown.
+### 1. 核对环境与数据口径（先验口径再写配置）
+- 确认 Python 3.11+ 可用（`python3 -c 'import tomllib'`，macOS 自带 3.9 需改用 Homebrew / venv Python）。
+- 逐项核对：收益单位（`decimal` vs `percent`）、手续费与资金费正负号约定（`cost_positive` vs `signed`）、K 线时间戳口径（`bar_open` vs `bar_close`），以及实盘部分成交是否已聚合为闭环交易周期。
+- 严禁伪造缺失的毛利/费用/名义本金列；缺列直接省略，让依赖子报告标为 `unavailable`。
+- **完成标准**：路径、列映射、符号约定与 K 线时间戳口径全部核实。
 
-4. **Interpret modules independently without collapsing into a single verdict.**
-   - **M0 (Hygiene / Economics / Reconciliation)**: Read raw vs excluded PnL, headline vs **substantive win rate** (separating breakeven micro-wins), friction-flipped trades, equal-weight 1x vs notional-weighted sizing drag, and `matched_execution_gap` vs `live_only_unmatched`. Never add `missed_reference_only_opportunity` to realized live PnL.
-   - **M1–M3 (Price Path)**: Separate low-MFE `instant_adverse` losses (heuristic bucket `mfe < instant_adverse_mfe_pct` — inspect entry mechanism & data coverage before concluding irreducible noise) from `post_tp_friction` and `wick_sweep_stop`; weigh M2 `E-Ratio` against exit/reversal roles; weigh M3 reclaim rates and multi-horizon post-exit rebounds (`1h/4h/12h`) against true-breakout close extra loss.
-   - **M4–M5 (Sequence)**: Inspect per-domain Wald-Wolfowitz runs (multi-domain runs are never concatenated by default); reject loss-streak pauses when `cooldown_likely_harmful` is true; inspect M5 toxic reverse pairs.
-   - **M6 (Meta-Labeling Leads)**: Treat M6 strictly as a **research lead generator**, never a final rule verdict. Respect `unverified_causality`, `insufficient_sample`, and 95% Hanley-McNeil confidence intervals; `near_noise` does not prove absence of nonlinear edge.
-   - **M7 (Worst Periods & Regimes)**: Combine worst-period PnL with market return/range/Kaufman ER, trend alignment, and volatility buckets; verify any single-month clue across multi-year and cross-asset data before touching parameters.
-   - *Done when*: report data coverage, unavailable modules, and classify every concrete finding as (a) ops/version/friction fix, (b) irreducible style tax, (c) trap to avoid, or (d) falsifiable hypothesis queued for stateful backtesting + [`ethan-audit`](../ethan-audit/SKILL.md).
+### 2. 编写 Fail-Closed TOML/JSON 配置
+- `[hygiene].exclude_if` 只能按事前客观元数据排除人工操作、已知 Bug 或极小探针单——**严禁事后剔除正常亏损策略单**。
+- `[inputs.features]` 必须提供 `feature_ts_col` 以强制执行 `feature_ts <= entry_ts` 因果门禁；缺该列时 M6 默认拒跑（`unverified_causality`），除非对静态开仓前表显式声明 `allow_unverified_causality = true`。
+- 路径规则：`[inputs.*]` 内相对路径以**配置文件所在目录**为基准；CLI 输出参数以当前工作目录为基准。
+- **完成标准**：配置零未知键、零类型错误。
 
-## Input & Config Sections
+### 3. 运行诊断 CLI
+```bash
+python3 "<skill-dir>/scripts/trade_autopsy.py" \
+  --config path/to/config.toml \
+  --json out/autopsy.json \
+  --markdown out/autopsy.md \
+  --lang zh
+```
+- `<skill-dir>` 为本 `SKILL.md` 所在目录；在任意策略仓调用时始终指向 `"<skill-dir>/scripts/trade_autopsy.py"`。
+- `--lang zh` / `--lang en` 按用户语言自动匹配；可选 `--embed page.html [--embed-id trade-autopsy-data]` 更新已有 HTML 的 JSON `<script>` 块。
+- **完成标准**：退出码为 `0`，产出严格 RFC 8259 JSON（禁止 `NaN`/`Infinity`）与 Markdown 报告。
 
-| Section | Purpose & Key Options |
-| --- | --- |
-| `[inputs.trades]` (required) | Closed trade cycles (`trade_id, entry_ts, exit_ts, side, entry_price, return` + optional `rule, exit_reason, tp_reached, stop_price, exit_price, mae, mfe, domain, gross_return_col, fee_col, funding_col, pnl_amount_col, gross_amount_col, notional_col, leverage_col, fee_unit/sign, funding_unit/sign, metadata_cols`) |
-| `[inputs.reference_trades]` | Optional reference backtest ledger using the same schema for 1-to-1 reconciliation |
-| `[inputs.ohlcv_fine]` / `[inputs.ohlcv_anchor]` | Optional fine and decision-timeframe bars (`ts_convention = "bar_open" \| "bar_close"`) |
-| `[inputs.features]` | Optional pre-entry features (`(domain, trade_id)` join, `feature_ts_col` fail-closed guard, `allow_unverified_causality`) |
-| `[hygiene]` | Optional deterministic `exclude_if` filters (`eq, neq, in, not_in, exists, missing`) with full excluded-PnL accounting |
-| `[reconciliation]` | Optional matching tolerances (`entry_window_seconds`, `exit_window_seconds`, `price_tolerance_pct`, `ambiguous_match = "best_cost" \| "fail"`) |
-| `[analysis]` / `[analysis.derived_features]` | Thresholds, `breakeven_win_cap_pct`, `post_exit_horizons_hours`, `m4_pool_domains`, M6 sample/label guards, and opt-in causal `standard_v1` derived features |
+### 4. 分模块独立解读并归类下一步行动
+禁止合成单一评分，按模块核查：
+- **M0（卫生 / 经济学 / 对账）**：对照原始 vs 剔除损益、表面胜率 vs **实质胜率**（剥离保本微盈）、摩擦反杀笔数、1x 等权 vs 名义加权仓位拖累，以及 `matched_execution_gap` vs `live_only_unmatched`（严禁把 `missed_reference_only_opportunity` 加进实盘已实现盈亏）。
+- **M1–M3（价格路径）**：区分低 MFE 桶 `instant_adverse`（启发式分桶 `mfe < instant_adverse_mfe_pct`——务必结合入场机制与数据覆盖核查，不可自动断定为不可避免噪声）、`post_tp_friction` 与 `wick_sweep_stop`；结合出场/反手角色判读 M2 `E-Ratio`；权衡 M3 收回率及离场后 `1h/4h/12h` 反弹与真破位等收盘多亏的净期望。
+- **M4–M5（序列结构）**：分域独立看 Wald-Wolfowitz 游程（多域默认不拼接）；`cooldown_likely_harmful` 为真时否决“连亏停机冷静期”；排查 M5 毒性反手双杀规则对。
+- **M6（元标签研究线索）**：严格当作**研究线索生成器**而非最终改规则判决；尊重 `unverified_causality`、`insufficient_sample` 与 95% Hanley-McNeil 置信区间；`near_noise` 也不等价于证明无非线性优势。
+- **M7（最差周期与市场状态）**：结合最差月/周/季与盘面涨跌、振幅、Kaufman ER、顺逆势及波动率分桶；单月线索必须跨多年、跨品种复验后再动参数。
+- **完成标准**：报告数据覆盖与 `unavailable` 模块，并将每条实证发现归入四类之一——(a) 运维/版本/摩擦修复，(b) 不可避免的风格税，(c) 需绕开的陷阱，或 (d) 进入状态机回测并交由 [`ethan-audit`](../ethan-audit/SKILL.md) 验真的**可证伪假设**。
+
+---
+
+## 配置段速查
+
+| 配置段 | 用途与关键项 |
+| :--- | :--- |
+| `[inputs.trades]`（必填） | 闭环成交记录（`trade_id, entry_ts, exit_ts, side, entry_price, return` + 可选 `rule, exit_reason, tp_reached, stop_price, exit_price, mae, mfe, domain, gross_return_col, fee_col, funding_col, pnl_amount_col, gross_amount_col, notional_col, leverage_col, fee_unit/sign, funding_unit/sign, metadata_cols`） |
+| `[inputs.reference_trades]` | 可选参考回测账本（同 schema），用于一对一对账 |
+| `[inputs.ohlcv_fine]` / `[inputs.ohlcv_anchor]` | 可选细粒度与决策周期 K 线（`ts_convention = "bar_open" \| "bar_close"`） |
+| `[inputs.features]` | 可选开仓前特征（`(domain, trade_id)` 关联、`feature_ts_col` 因果门禁、`allow_unverified_causality`） |
+| `[hygiene]` | 可选确定性 `exclude_if` 过滤（`eq, neq, in, not_in, exists, missing`），保留完整剔除损益账 |
+| `[reconciliation]` | 可选匹配容差（`entry_window_seconds`, `exit_window_seconds`, `price_tolerance_pct`, `ambiguous_match = "best_cost" \| "fail"`） |
+| `[analysis]` / `[analysis.derived_features]` | 阈值、`breakeven_win_cap_pct`、`post_exit_horizons_hours`、`m4_pool_domains`、M6 样本/标签门禁与严格因果 `standard_v1` 衍生特征 |
 | `[report]` | `period = "month" \| "week" \| "quarter"`, `top_periods_n`, `top_losers_n`, `include_regime_slices` |
 
-## Scope Boundaries
+---
 
-- **Diagnosis only**: never modifies strategy code, never runs a stateful simulator, and never replaces [`ethan-audit`](../ethan-audit/SKILL.md).
-- **Zero silent fabrication**: missing economic columns, unverified feature timestamps, or small M6 samples surface explicit statuses (`unavailable`, `unverified_causality`, `insufficient_sample`) rather than synthetic zeros.
-- **Suite handoffs**: validate modified strategy hypotheses against overfitting → [`ethan-audit`](../ethan-audit/SKILL.md); conceptual pitfalls & literature lookup → [`ask-ethan`](../ask-ethan/SKILL.md).
+## 能力边界与套件交接
+
+- **只做诊断，不改策略代码**：不运行状态机回测器，也绝不替代过拟合验真。
+- **零静默造数**：缺失列、未验时间戳或小样本 M6 一律显式输出 `unavailable` / `unverified_causality` / `insufficient_sample`。
+- **双向交接载荷**：
+  - **将 (d) 类可证伪假设改写回测后验真** → 转交 [`ethan-audit`](../ethan-audit/SKILL.md)，携带 `{可证伪假设清单, 新增与累计历史试验数, 导出试验池/参数网格路径}`；
+  - **查阅微结构/止损/执行经验卡** → 咨询 [`ask-ethan`](../ask-ethan/SKILL.md)。

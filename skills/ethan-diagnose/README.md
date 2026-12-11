@@ -1,6 +1,7 @@
-# Ethan Diagnose（原 `trade-autopsy`）
+# Ethan Diagnose
 
-> [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件：纯 Python 3.11+ 标准库回测与实盘交易亏损诊断引擎。
+> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件（原 `trade-autopsy`）：纯 Python 3.11+ 标准库回测与实盘交易亏损诊断引擎。
 
 面向**回测亏损体检**与**实盘亏损尸检**双高频场景的纯标准库量化亏损归因引擎。输入闭环成交记录、可选参考回测账本、细粒度/决策周期 K 线及开仓前特征表，一次性跑完：
 
@@ -40,13 +41,14 @@
 ### 1. 回测亏损体检（内置 240 笔合成演示数据集）
 
 ```bash
-python3 <skill-dir>/scripts/trade_autopsy.py \
+cd skills/ethan-diagnose
+python3 scripts/trade_autopsy.py \
   --config examples/trade-autopsy.toml \
-  --json out/demo-autopsy.json \
-  --markdown out/demo-autopsy.md
+  --json /tmp/demo-autopsy.json \
+  --markdown /tmp/demo-autopsy.md
 ```
 
-在仓库根目录直接运行时可将 `<skill-dir>/` 省略为 `scripts/trade_autopsy.py`。
+在其它策略仓库调用时，把路径换成 `python3 <skill-dir>/scripts/trade_autopsy.py --config path/to/your-config.toml`。
 
 ### 2. 实盘亏损月尸检与参考回测对账
 

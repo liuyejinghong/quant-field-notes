@@ -1,7 +1,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
 **不卖课，不吹圣杯，先写清楚怎么会亏钱。**  
-收录 **245 篇**经过去水提纯的量化实战知识卡，覆盖数理基础、指标因子、多资产策略、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+由实战派量化开发者 **Ethan** 从真实实盘踩坑、回测验真与源码审计中持续提炼：收录 **245 篇**去水知识卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -26,12 +26,12 @@
 
 仓库内置 **4 个成套量化 Skill**（统一收口在 `skills/`，一次克隆全套可用，覆盖“查经验 → 扫库扩充 → 亏损诊断 → 回测验真”完整闭环）：
 
-| Skill | 路径 | 定位 |
+| Skill | 路径 | 帮你挡住哪类亏损 / 做什么 |
 | :--- | :--- | :--- |
-| **`ask-ethan`**（必装总入口） | `skills/ask-ethan/` | 查经验库 + 生态总路由：说 `ask Ethan` / `查经验库` 或敲 `/ask-ethan` 即可按需读 1–3 张卡、单篇入库，并按场景自动衔接其余 3 个工具 |
-| **`ethan-audit`**（回测防过拟合） | `skills/ethan-audit/` | 6 层纯 Python 标准库反过拟合体检（原 `overfit-guard`）：复利偏差、留出/滚动、离群刀切、PSR/DSR/PBO/SPA、参数高原、摩擦压力与跨标的零重调 |
-| **`ethan-diagnose`**（亏损病因诊断） | `skills/ethan-diagnose/` | 回测与实盘交易亏损尸检（原 `trade-autopsy`）：IS 滑点对账、MAE/MFE 死因分型、Edge Ratio、插针扫损、连亏聚簇与因果 Purged K-Fold 线索 |
-| **`ethan-scan`**（扫库与源码审计） | `skills/ethan-scan/` | 三阶段扩库协议：领域全景扫描、GitHub 源码实读审计、三分流提案、机械门禁与 4 项独立编辑复核 |
+| **`ask-ethan`**（必装总入口） | `skills/ask-ethan/` | **挡住“凭感觉拍策略”**：说 `ask Ethan` / `查经验库` 即按需精读 1–3 张卡片、强制列明失效边界，并自动路由其余 3 个工具 |
+| **`ethan-diagnose`**（改前先查死因） | `skills/ethan-diagnose/` | **挡住“盲目调参”**：输入回测或实盘成交流水，先剥离脏单、滑点摩擦、插针误杀与连亏幻觉，分清“可修漏点”还是“风格税” |
+| **`ethan-audit`**（改后防过拟合） | `skills/ethan-audit/` | **挡住“美化出来的夏普”**：你的 DSR 是在第几百次试错后算的？跑 6 层统计验真（DSR/PBO/SPA/参数高原/跨标的零重调） |
+| **`ethan-scan`**（扫库与源码实读） | `skills/ethan-scan/` | **挡住“看 README 吹票”**：三阶段扩库协议——领域盘点、实读 GitHub 源码与协议、三分流提案与独立编辑复核 |
 
 ### 1. 克隆仓库并一键挂接全套 Skill（macOS / Linux）
 
@@ -39,11 +39,14 @@
 git clone https://github.com/liuyejinghong/quant-field-notes.git
 cd quant-field-notes
 
-# ① 注册零依赖命令行检索工具（仅需 Python 3.11+）
+# ① 检查 Python 3.11+（macOS 系统自带 3.9，若报错请用 brew install python 或虚拟环境）
+python3 -c 'import tomllib' && echo "Python 3.11+ OK"
+
+# ② 注册零依赖命令行检索工具
 mkdir -p ~/.local/bin
 ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
 
-# ② 按你使用的 AI 工具一键挂接全部 4 个 Skill（任选对应工具那一行即可）
+# ③ 按你使用的 AI 工具一键挂接全部 4 个 Skill（任选对应工具那一行即可）
 # Antigravity / Gemini
 mkdir -p ~/.gemini/config/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.gemini/config/skills/$s; done
 # Claude Code
@@ -71,17 +74,43 @@ mkdir -p ~/.agents/skills && for s in ask-ethan ethan-scan ethan-audit ethan-dia
 
 </details>
 
-**10 秒验证是否生效 & 日常用法**：
-1. 终端运行 `python3 scripts/kb.py map`，能看到 9 大领域与卡片统计即说明底座就绪；
-2. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接用自然语言触发（支持斜杠 Skill 的工具也可直接敲 `/ask-ethan`）：
+**60 秒看真本事（内置演示数据一键复现，零外部文件）**：
+
+```bash
+# ① 查库引擎：1 秒看全库 9 大领域地图
+python3 scripts/kb.py map
+
+# ② 过拟合 6 层验真引擎（内置 20 变体 × 600 交易日合成试验池）
+(cd skills/ethan-audit && python3 scripts/overfit_guard.py --config examples/overfit-guard.toml --markdown /tmp/demo-audit.md) && head -n 18 /tmp/demo-audit.md
+
+# ③ 亏损诊断引擎（内置 240 笔合成成交 + 15m/1h K 线 + 特征表）
+(cd skills/ethan-diagnose && python3 scripts/trade_autopsy.py --config examples/trade-autopsy.toml --markdown /tmp/demo-autopsy.md) && head -n 18 /tmp/demo-autopsy.md
+```
+
+<details>
+<summary>点击预览上面第 ② 条命令的真实 6 层体检输出（seed=42，100% 可逐字复现）</summary>
+
+| 层级 | 维度 | 状态 | 核心观测 |
+| --- | --- | --- | --- |
+| L1 复利与逐笔优势 | `layer1_compounding_edge` | 正常 (clear) | Δlog=+0.5067, 1xΔ=+51.23%, 放大=1.82x, Wilcoxon p=0.0000 |
+| L2 发现/留出与子周期 | `layer2_temporal_consistency` | 正常 (clear) | 发现/留出 Δlog=+0.531/+0.147，子周期胜出 8/8 (100.0%) |
+| L3 离群与周期刀切 | `layer3_outlier_jackknife` | 正常 (clear) | exTop3=正，exTop5=正；LOPO 3/3 正（最大单期 44.5%） |
+| L4 多重检验 (DSR/PBO/SPA) | `layer4_multiple_testing` | 正常 (clear) | DSR(exc,V_fl)=0.982，PBO=0.0%，SPA p_c=0.0005，t_HAC=6.20 |
+| L5 参数高原与悬崖 | `layer5_parameter_plateau` | 正常 (clear) | PRR=0.96，NPR=100%，最大跌幅=4.5%，悬崖=False |
+| L6 摩擦压力与跨领域迁移 | `layer6_friction_and_transfer` | 正常 (clear) | 2x摩擦留存=77.0%；跨领域中位TR=0.72（测谎警报=False） |
+
+</details>
+
+**验证 Agent 触发 & 日常用法**：
+1. **新开一个 Agent 对话**（让工具重新加载 Skill 目录），在任意项目里直接用自然语言触发（支持斜杠 Skill 的工具也可直接敲 `/ask-ethan`）：
    - *“ask Ethan，止损跳空和滑点回测有哪些常见坑？”* → 触发 `ask-ethan`
-   - *“问一下 Ethan，帮我把这批实盘亏单做一下亏损病因诊断”* → 路由至 `ethan-diagnose`
-   - *“用 ethan-audit 对这组参数网格和样本外收益跑一遍 6 层过拟合验真”* → 触发 `ethan-audit`
+   - *“用 ethan-diagnose 跑一下 `skills/ethan-diagnose/examples/trade-autopsy.toml` 演示账本，告诉我主要亏在哪里”* → 直达 `ethan-diagnose`
+   - *“用 ethan-audit 跑一下 `skills/ethan-audit/examples/overfit-guard.toml`，逐层解读 6 层结果”* → 直达 `ethan-audit`
    - *“用 ethan-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”* → 触发 `ethan-scan`
-   若看到 Agent 实际调用了 `quant-kb` / `kb.py`（或对应体检脚本）并引用具体卡片与失效边界，就说明挂接成功。
-3. **让量化项目默认自动触发（推荐）**：在你的量化项目 `AGENTS.md` 或 `CLAUDE.md` 中加一行规则，之后连 `ask Ethan` 都不用每次手动说：
+   若看到 Agent 实际调用了 `quant-kb` / `kb.py` 或对应体检脚本，并引用具体卡片与失效边界，即挂接成功。
+2. **让量化项目默认自动触发（推荐）**：在你的量化项目 `AGENTS.md` 或 `CLAUDE.md` 中加一行规则，之后连 `ask Ethan` 都不用每次手动说：
    > 涉及策略设计、指标排查、回测审计或实盘风控前，先调用 `ask-ethan` 检索经验卡；当已导出成交流水时改规则前先跑 `ethan-diagnose`，已导出回测试验表时调参后必跑 `ethan-audit`。
-4. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片与工具脚本。
+3. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片与工具脚本。
 
 ### 2. 升级本地混合语义检索 + 中文 0.6B 嵌入模型（可选，推荐重度用户）
 
@@ -160,8 +189,8 @@ python3 scripts/kb.py lint --strict
 | :--- | :--- |
 | **[quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)**（本仓） | 纯 Markdown 知识底座 + 零依赖 CLI/严格质检门禁 + 4 个成套 `ethan-*` 量化 Skill（`ask-ethan` / `ethan-scan` / `ethan-audit` / `ethan-diagnose`） |
 | **[quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web)** · [在线访问](https://liuyejinghong.github.io/quant-field-notes-web/) | 面向人类阅读的解耦 Quartz 4 静态站：自动内联概念互链、交互式知识图谱与反向链接 |
-| **[ethan-audit](skills/ethan-audit/SKILL.md)**（原 [overfit-guard](https://github.com/liuyejinghong/overfit-guard)） | 已内嵌本仓的 6 层反过拟合统计检测器（PSR/DSR、CSCV-PBO、Hansen SPA、参数高原、跨标的零重调） |
-| **[ethan-diagnose](skills/ethan-diagnose/SKILL.md)**（原 [trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)） | 已内嵌本仓的交易亏损病因体检工具（Implementation Shortfall、MAE/MFE、Edge Ratio、插针扫损、Purged K-Fold） |
+| **[ethan-audit](skills/ethan-audit/README.md)**（内置组件） | 本仓内置的 6 层反过拟合统计验真引擎（原独立仓 `overfit-guard` 已收口合并至本仓维护） |
+| **[ethan-diagnose](skills/ethan-diagnose/README.md)**（内置组件） | 本仓内置的交易亏损病因诊断引擎（原独立仓 `trade-autopsy` 已收口合并至本仓维护） |
 
 ---
 
