@@ -5,7 +5,7 @@ description: Ask Ethan's quantitative trading knowledge base (quant-field-notes)
 
 # Ask Ethan — 量化实战经验库入口与套件总路由
 
-> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > **铁律：严禁遍历或批量读取 `kb/` 全部文档。** 永远走“1 次极薄检索 → 只读 1–3 张命中卡片”的三层渐进式披露路径，用事实、公式与失效边界作答。
 
 ---

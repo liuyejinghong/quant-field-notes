@@ -1,9 +1,9 @@
 # Ethan Diagnose
 
-> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件（原 `trade-autopsy`）：纯 Python 3.11+ 标准库回测与实盘交易亏损诊断引擎。
 
-面向**回测亏损体检**与**实盘亏损尸检**双高频场景的纯标准库量化亏损归因引擎。输入闭环成交记录、可选参考回测账本、细粒度/决策周期 K 线及开仓前特征表，一次性跑完：
+面向**回测亏损体检**与**实盘亏损复盘**双高频场景的纯标准库量化亏损归因引擎。输入闭环成交记录、可选参考回测账本、细粒度/决策周期 K 线及开仓前特征表，一次性跑完：
 
 - **M0 数据卫生、交易经济学与参考对账**：按客观元数据过滤人工/Bug/探针单（全量留痕）、区分实质胜率与保本微盈、拆分毛收益/手续费/资金费与等权 vs 名义加权拖累，并按 Perold (1988) 执行落差一对一对齐参考回测（将漏单机会成本与实盘已实现损益严格分开）。
 - **M1–M6 六把核心诊断手术刀**：持仓极值四类死因分型（John Sweeney MAE/MFE）、海龟原生入场优势比（Curtis Faith E-Ratio）、盘中插针与离场后 `1h/4h/12h` 多视野走势审计、按域独立的 Wald-Wolfowitz 连亏聚簇与冷静期陷阱检验、反手双杀归因矩阵，以及带因果门禁与 Hanley-McNeil 95% 置信区间的 López de Prado Purged K-Fold 元标签线索体检。
@@ -50,7 +50,7 @@ python3 scripts/trade_autopsy.py \
 
 在其它策略仓库调用时，把路径换成 `python3 <skill-dir>/scripts/trade_autopsy.py --config path/to/your-config.toml`。
 
-### 2. 实盘亏损月尸检与参考回测对账
+### 2. 实盘亏损月复盘与参考回测对账
 
 复制 [`examples/live-autopsy.toml`](examples/live-autopsy.toml)，填入实盘成交表、可选参考回测表、1m/1h K 线与 `[hygiene]` 排除规则后运行同一命令即可。
 

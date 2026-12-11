@@ -5,7 +5,7 @@ description: Run a 6-layer pure-stdlib backtest overfitting audit when the user 
 
 # Ethan Audit — 6 层回测防过拟合验真引擎
 
-> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > **你的夏普是在第几次试错之后算出来的？** 用纯 Python 3.11+ 标准库对回测试验池、参数网格与跨资产表现跑 6 层独立统计验真——**不合成总分、不打星级、配置严格 fail-closed**，每项指标附原始文献出处与适用局限。
 
 **最小可用输入**：不需要凑齐全部 5 张表就能跑。只要提供 `[inputs.period_returns]` 即可先跑 L1 / L2 / L4；未收集的 `[inputs.*]` 段直接省略，对应层级会诚实标为 `unavailable`，绝不伪造零值。

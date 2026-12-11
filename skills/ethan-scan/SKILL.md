@@ -5,7 +5,7 @@ description: Sweep a quantitative trading domain or inspect and review any GitHu
 
 # Ethan Scan — 量化知识库领域扫描、源码实读与入库协议
 
-> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > 面向任意 AI Agent 的三阶段扩库协议：**Stage 1 盘点与源码实读出三分流提案（暂停确认）→ Stage 2 高密度撰卡并过全量门禁 → Stage 3 独立复核事实与边界**。
 
 ---

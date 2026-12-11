@@ -1,11 +1,11 @@
 ---
 name: ethan-diagnose
-description: Run pure-stdlib trade loss forensics when the user has a closed-trade ledger (backtest or live CSV/JSON/JSONL/Parquet) to diagnose losing months, execution shortfall, friction bleed, or stop/entry failures before changing strategy rules (for conceptual questions without ledgers, use ask-ethan). Trigger on "ethan-diagnose", "亏损诊断", "交易尸检", "实盘复盘找死因", or legacy alias "trade-autopsy".
+description: Run pure-stdlib trade loss forensics when the user has a closed-trade ledger (backtest or live CSV/JSON/JSONL/Parquet) to diagnose losing months, execution shortfall, friction bleed, or stop/entry failures before changing strategy rules (for conceptual questions without ledgers, use ask-ethan). Trigger on "ethan-diagnose", "亏损诊断", "亏损归因", "实盘复盘", "实盘复盘找死因", or legacy alias "trade-autopsy".
 ---
 
 # Ethan Diagnose — 回测与实盘交易亏损诊断引擎
 
-> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > **改策略之前，先分清亏的是“脏单/摩擦/执行漂移”，还是“不可避免的风格税”。** 用纯 Python 3.11+ 标准库同时支持**回测账本**与**实盘账本**亏损归因——**各模块独立输出、不合成总分、因果与配置严格 fail-closed**。
 
 **最小可用输入**：只要提供 `[inputs.trades]` 一张闭环成交表即可直接跑 M0（卫生/经济学）、M1、M4、M5 与 M7；可选叠加 `reference_trades`、`ohlcv_fine`/`ohlcv_anchor` 与带时间戳的 `features` 解锁 M0c 对账、M2/M3 价格路径与 M6 元标签线索，未提供的模块诚实标为 `unavailable`。
@@ -17,7 +17,7 @@ description: Run pure-stdlib trade loss forensics when the user has a closed-tra
 ## 选择模式
 
 - **回测亏损体检**：从 [`examples/trade-autopsy.toml`](examples/trade-autopsy.toml) 起步，提供 `trades` 及可选 `ohlcv_fine`、`ohlcv_anchor`、`features`。
-- **实盘亏损月尸检**：从 [`examples/live-autopsy.toml`](examples/live-autopsy.toml) 起步，补充经济学/元数据列（`pnl_amount_col`, `fee_col`, `funding_col`, `notional_col`, `metadata_cols`）、`[hygiene].exclude_if`（带完整剔除损益留痕）、可选 `[inputs.reference_trades]` + `[reconciliation]`（分离匹配执行落差、未匹配实盘单与漏单机会成本）、`[analysis.derived_features]`（严格因果 `standard_v1` 市场状态切片）与 `[report]`。
+- **实盘亏损月复盘**：从 [`examples/live-autopsy.toml`](examples/live-autopsy.toml) 起步，补充经济学/元数据列（`pnl_amount_col`, `fee_col`, `funding_col`, `notional_col`, `metadata_cols`）、`[hygiene].exclude_if`（带完整剔除损益留痕）、可选 `[inputs.reference_trades]` + `[reconciliation]`（分离匹配执行落差、未匹配实盘单与漏单机会成本）、`[analysis.derived_features]`（严格因果 `standard_v1` 市场状态切片）与 `[report]`。
 
 ---
 
