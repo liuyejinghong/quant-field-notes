@@ -11,7 +11,7 @@ sources:
   - "Asness, C. S., Frazzini, A. & Pedersen, L. H. (2012). *Leverage Aversion and Risk Parity.* Financial Analysts Journal, 68(1), 47-59."
   - "Maillard, S., Roncalli, T. & Teïletche, J. (2010). *The Properties of Equally Weighted Risk Contribution Portfolios.* Journal of Portfolio Management, 36(4), 60-70."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "令股票、名义债券、通胀挂钩债与商品等大类资产对组合总方差的边际风险贡献相等，并辅以适度杠杆锚定目标波动率；本质是对杠杆厌恶溢价与全天候宏观分散化的系统收割，但极度脆弱于高通胀加息引发的股债同跌。"
 ---
 
@@ -101,4 +101,4 @@ Asness, Frazzini & Pedersen (2012) 在 1926–2010 年美国及 1986–2010 年�
 
 ## 关联卡片
 
-[层次风险平价（HRP）](../../05-risk-portfolio/hierarchical-risk-parity-hrp.md) · [波动率管理组合](volatility-targeting.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md)
+[趋势跟踪的凸性引擎与风险平价下界](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [层次风险平价（HRP）](../../05-risk-portfolio/hierarchical-risk-parity-hrp.md) · [波动率管理组合](volatility-targeting.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md)

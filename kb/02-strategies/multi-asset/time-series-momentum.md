@@ -10,8 +10,9 @@ evidence: peer-reviewed
 sources:
   - "Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2), 228-250."
   - "Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017). *A Century of Evidence on Trend-Following Investing.* Journal of Portfolio Management, 44(1), 15-29."
+  - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "对股指、债券、外汇与商品数十个独立期货市场按自身过去 1–12 个月超额收益符号做多或做空，并以近期波动率倒数缩放单品种风险；提供极具价值的“危机 Alpha”微笑曲线，但无趋势震荡期可连续多年跑输。"
 ---
 
@@ -81,18 +82,23 @@ def tsmom_portfolio_weights(cum_excess_df, asset_class_map, target_vol=0.12, idm
 
 Hurst, Ooi & Pedersen (2017) 将 TSMOM 回溯检验延伸至 **1880–2016 年（137 年跨世纪样本）**，结果令人震撼：在横跨金本位、大萧条、滞胀、互联网泡沫与 2008 金融危机的每一个十年中，跨资产趋势跟踪均录得正超额收益，扣除模拟机构费用后百年净夏普比率约 $0.75\text{–}0.85$，且在美股历史最差的 10 次深熊中绝大多数实现大幅正收益（例如 2008 年与 2022 年股债双杀期，主流 CTA 指数大涨 $+20\%$ 至 $+35\%$）。但样本外现实（SG CTA 指数 2010–2025 年）表明，扣费后公开 CTA 实盘长期夏普更接近 $0.40\text{–}0.60$，且盈利高度集中在少数宏大趋势年份，其余时间以横盘微亏为主。
 
+**第二组独立证据（1800–2013 年）**：Lempérière et al. (2014) 用一条更朴素的信号——$s_n(t)=\left[p(t-1)-\mathrm{EMA}_n\{p\}(t-1)\right]/\sigma_n(t-1)$，$\sigma_n$ 为月度绝对价格变化的指数移动平均（EMA），基准 $n=5$ 月，PnL 按 $\mathrm{sign}(s_n)/\sigma_n$ 下注——在 1960–2013 年的 27 个期货合约（7 商品 + 7 十年期国债 + 7 股指 + 6 外汇）上得到夏普 0.78、$t=5.7$、去漂移 $t^*=5.0$（Table 1；原文 Fig. 1 报 0.8 / $t=5.9$、去漂移 $t^*=5.0$，与 long-only 仅 $+15\%$ 相关）；把同一信号接到 1800–2013 年的现货序列上，夏普 0.72、$t^*=9.8$，四个 50 年分块（1800–1850 / 1850–1900 / 1900–1950 / 1950 后）夏普 0.60 / 0.57 / 0.81 / 0.99 全为正，说明这条收益不是股票 beta 的伪装。
+
+**为什么必须截断信号**：同一篇论文把下月价格变化对 $s_n$ 做回归，线性拟合斜率 $b=0.038\pm0.002$，但三次拟合的 $s_n^3$ 系数显著为负；改用 $\Delta(t)=a+b\,s^*\tanh(s_n/s^*)+\xi(t)$ 拟合后同时优于线性与三次（小信号斜率 $b\approx0.075$、$s^*\approx0.89$，饱和平台 $\approx b s^*\approx 0.067$），且 $n$ 从 2.5 月变到 10 月时参数几乎不动。含义是：**价格偏离均线超过约 $0.89$ 倍 $\sigma_n$（即 $|s_n|>0.89$）后，边际预测力趋于平台饱和**，把 $|s_n|=3$ 当 $|s_n|=1$ 的三倍去下注，是在为一个不存在的线性外推付风险预算。这是上文第 3 条“截断至 $[-1,+1]$”与 [Carver Forecast 封顶](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md) 的实证理由（两套标度不可直接换算，见该卡）。信号饱和与凸性的完整机制推导见 [趋势凸性卡](trend-following-convexity-variance-and-signal-saturation.md)。
+
 ## 失效方式与反面证据
 
 1. **长达数年的无趋势政策干预震荡期（2011–2013 年、2015–2019 年）**：央行强力托底压平波动、宏观缺乏持续单边方向时，价格反复假突破并迅速回归区间，趋势跟踪者不断“追涨杀跌”，曾令全球 CTA 行业经历长达 4–5 年的净值停滞与投资者大规模赎回。
 2. **极速 V 型危机反转与政策突发转向（2020 年 3–4 月、2023 年 3 月硅谷银行事件）**：TSMOM 擅长应对耗时数月展开的慢速危机（2008、2022），但面对短短 2–3 周急跌后立刻被央行暴力拉回的 V 型冲击，慢速信号在底部才翻空并在暴力反弹中遭遇双重打脸；2023 年 3 月美债 2 年期收益率单日暴跌超 $60\text{ bps}$，令全行业重仓做空国债的 CTA 基金单周暴跌 $8\%\text{–}15\%$。
-3. **跨资产宏观共振导致的“假分散”**：当通胀或央行利率政策成为驱动全球一切资产的唯一主因子时，股指、国债、外汇、商品四大板块的趋势信号全部指向同一个底层押注（如全部等价于“押注美联储继续加息”），表面上分散在 50 个品种，实质上变成单一宏观方向的高倍杠杆赌注，一旦 CPI 数据意外降温，全盘 50 个品种在同一分钟内同步暴亏。
+3. **跨资产宏观共振导致的假分散**：当通胀或央行利率政策成为驱动全球一切资产的唯一主因子时，股指、国债、外汇、商品四大板块的趋势信号全部指向同一个底层押注（如全部等价于“押注美联储继续加息”），表面上分散在 50 个品种，实质上变成单一宏观方向的高倍杠杆赌注，一旦 CPI 数据意外降温，全盘 50 个品种在同一分钟内同步暴亏。
 
 ## 原始研究与文献
 
 - Moskowitz, T. J., Ooi, Y. H. & Pedersen, L. H. (2012). *Time Series Momentum.* Journal of Financial Economics, 104(2), 228-250.
 - Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017). *A Century of Evidence on Trend-Following Investing.* Journal of Portfolio Management, 44(1), 15-29.
+- Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274).
 - Carver, R. (2015). *Systematic Trading: A Unique New Method for Designing Trading and Investing Systems.* Harriman House.
 
 ## 关联卡片
 
-[EWMAC 趋势预测](ewmac-trend-forecast.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [管理期货 CTA 基金层架构（基金层视角）](managed-futures-cta-architecture.md) · [国内期货 CTA 引擎工程（vnpy_ctastrategy）](../../06-research-systems/china-futures-cta-engineering-vnpy.md)
+[EWMAC 趋势预测](ewmac-trend-forecast.md) · [趋势凸性与方差差恒等式](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [管理期货 CTA 基金层架构（基金层视角）](managed-futures-cta-architecture.md) · [国内期货 CTA 引擎工程（vnpy_ctastrategy）](../../06-research-systems/china-futures-cta-engineering-vnpy.md)

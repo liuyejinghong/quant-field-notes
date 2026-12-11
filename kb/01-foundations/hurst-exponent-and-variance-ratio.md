@@ -11,7 +11,7 @@ sources:
   - "SoYuCry/awesome-quant-interview (MIT)"
   - "Lo, A. W. & MacKinlay, A. C. (1988). Stock Market Prices Do Not Follow Random Walks. Review of Financial Studies."
   - "Chan, E. P. (2013). *Algorithmic Trading*."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "赫斯特指数 H 与 Lo-MacKinlay 方差比检验通过刻画多尺度方差随时间跨度的标度律，量化区分随机游走、持续性趋势与均值回归体制。"
 ---
 
@@ -71,4 +71,4 @@ $$\text{VR}(q) = \frac{\mathrm{Var}(x_t - x_{t-q})}{q \cdot \mathrm{Var}(x_t - x
 
 ## 关联卡片
 
-- [OU 均值回归与半衰期](ornstein-uhlenbeck-half-life.md) · [协整检验：Engle-Granger 与 Johansen](cointegration-engle-granger-johansen.md) · [时间序列基础](time-series.md)
+- [趋势跟踪的凸性引擎：方差差恒等式与信号饱和](../02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md) · [OU 均值回归与半衰期](ornstein-uhlenbeck-half-life.md) · [协整检验：Engle-Granger 与 Johansen](cointegration-engle-granger-johansen.md) · [时间序列基础](time-series.md)

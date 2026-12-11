@@ -11,7 +11,7 @@ sources:
   - "Kaufman, P. J. (1995), Smarter Trading (KAMA)"
   - "Hull, A. (2005), Hull Moving Average (HMA)"
   - "Seban, O. — SuperTrend ATR-based trend-following envelope"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "均线设计本质是在滞后性（Lag）与平滑度（Smoothness）之间做帕累托权衡；KAMA 用效率比动态调速，HMA 用加权差值消滞，SuperTrend 用棘轮机制锁定趋势线。"
 ---
 
@@ -65,6 +65,7 @@ for i in range(start, len(close)):
 
 ## 关联卡片
 
+- [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](../02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
 - [ADX/DMI、考夫曼效率比 ER 与趋势强度度量](adx-dmi-and-trend-efficiency.md)
 - [抛物线转向 SAR、吊灯止损与动态追踪出场](parabolic-sar-and-chandelier-exit.md)
 - [一目均衡表与唐奇安通道突破机制](ichimoku-and-donchian-channels.md)

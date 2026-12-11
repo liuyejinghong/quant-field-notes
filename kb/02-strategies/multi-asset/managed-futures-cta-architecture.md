@@ -14,7 +14,11 @@ sources:
   - "Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1)."
   - "Garg, A., Goulding, C. L., Harvey, C. R. & Mazzoleni, M. G. (2019). *Momentum Turning Points.* SSRN 3489539."
   - "Robert Carver (2015), Systematic Trading；pst-group/pysystemtrade (GPL-3.0) 架构评析"
-updated: 2026-12-10
+  - "Dao, T.-L., Nguyen, T.-T., Deremble, C., Lempérière, Y., Bouchaud, J.-P. & Potters, M. (2017). *Tail Protection for Long Investors: Trend Convexity at Work.* Journal of Investment Strategies, 7(1), 61-84 (arXiv:1607.02410)."
+  - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
+  - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
+  - "Greyserman, A. & Kaminski, K. (2014). *Trend Following with Managed Futures: The Search for Crisis Alpha.* Wiley."
+updated: 2026-12-11
 summary: "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。"
 ---
 
@@ -81,7 +85,27 @@ def cta_portfolio_return(returns: pd.DataFrame, sector: dict, speeds=(21, 63, 25
 - **少数危机月**：大幅正收益（多个板块同时出现可持续趋势）；
 - 结果是**正偏度 + 胜率低于 50%**，与 Carry 的"高胜率 + 负偏度"恰好相反。
 
-### 2.2 证据边界（均来自已入库文献）
+### 2.2 “合成跨式”的数学来源
+
+上面那句“近似合成跨式”不是比喻。设价格 $S_t=S_0+\sum_{u\le t}D_u$、持仓 $\Pi_t=\lambda(S_t-S_0)$（$\Pi_0=0$），则累计盈亏恒等于
+
+$$G_T=\frac{\lambda}{2}\left[\left(S_T-S_0\right)^2-\sum_{t=1}^{T}D_t^2\right]$$
+
+首项是长期已实现方差，减项是短期已实现方差；写成期望即 $\left\langle G_T\right\rangle=\frac{\lambda T}{2}\left[\sigma^2(T)-\sigma^2(1)\right]$。这条恒等式给出本卡最重要的一条失效边界：位移若集中在单日，两项相等，趋势 PnL 恰为 0——**趋势对冲的是持续时间与趋势尺度匹配（且不短于再平衡周期）的错位，不是跳空**。Greyserman & Kaminski (2014) 将这类在持续错位中获利的策略界定为发散型（Divergent）策略。完整推导、三条路径的数值核验、与裸宽跨式条带/对冲后组合的对照见 [趋势凸性卡](trend-following-convexity-variance-and-signal-saturation.md)。
+
+Fung & Hsieh (2001) 给同一件事一个可回归的载体：把 CTA 收益投影到**回望跨式**上，用原始趋势跟踪策略（Primitive Trend-Following Strategy，PTFS）作为资产基准风格因子，剥离线性股债因子解释不了的非线性凸收益。
+
+### 2.3 凸性的可测性：为什么必须按趋势尺度看
+
+Dao et al. (2017) 只用一条 $\tau=180$ 交易日（约 6 个月）的未饱和单 EMA 趋势、四大板块最流动的期货合约与等风险权重，就在 2000 年 1 月至 2015 年 10 月的样本上把 SG CTA 指数的相关性做到 80% 以上，夏普也接近（假设 2% 固定交易成本加 1% 管理费 / 20% 业绩报酬）。同一组月度收益对 S&P 500 做二次拟合只有 $R^2=0.02$，改用约 90 日聚合口径后升到 0.18（正文表述约 0.2）——**凸性必须按趋势的时间尺度测量，否则会被时间聚合抹平**。剩余缺口来自分散化：趋势跑在一篮子合约上，参照物只有一个股指，组合层的抛物线被平均成更平的一条。
+
+对多头组合的对冲价值仍有严格下界：等风险多头组合（与 J.P. Morgan 风险平价指数相关性 89%）满足 $G\mid T^{RP}\ge\Upsilon(\tau)\left[(T^{RP})^2-1\right]$，即趋势复现器的盈亏不低于同一条趋势直接跑在风险平价组合上的期望值。
+
+### 2.4 两百年独立证据与信号饱和
+
+Lempérière et al. (2014) 用 $n=5$ 月的 EMA 偏离信号在 1960–2013 年的 27 个期货合约上得到夏普 0.78、$t=5.7$、去漂移 $t^*=5.0$（Fig. 1 报 0.8 / $t=5.9$）；扩到 1800–2013 年的现货序列则为夏普 0.72、$t^*=9.8$，四个 50 年分块全为正，且趋势 PnL 与 long-only 仅 +15% 相关。同一篇论文还给出价格偏离均线在约 $0.89$ 倍 $\sigma_n$（$|s_n|\approx 0.89$）处饱和的实证：**信号强到饱和平台后，继续线性放大仓位只是在放大噪声**，这为第 1 节袖套层的 **Forecast 封顶（如 $\pm 20$）** 提供了独立实证依据（注意 $s^*$ 与 Forecast 属不同归一化标度，不可直接数值换算，且不同于组合风险缩放层的杠杆上限 $L_{\max}$）。
+
+### 2.5 历史实证边界
 
 - Hurst-Ooi-Pedersen (2017) 的 1880–2016 百年样本：每个十年正超额收益，扣模拟机构费用后净夏普约 0.75–0.85；在美股最差的 10 次深熊中绝大多数录得大幅正收益（详见 [TSMOM 卡](time-series-momentum.md)）。
 - 2008 与 2022 年：股债或股汇的持续单边行情中主流 CTA 指数 +20% 至 +35%。
@@ -123,7 +147,9 @@ def cta_portfolio_return(returns: pd.DataFrame, sector: dict, speeds=(21, 63, 25
 | 透明度 / 流动性 / 定制 | 高；可按需设波动率目标、袖套与板块预算 | 低；份额申赎规则与锁定期由基金决定 |
 | 尾部行为 | 与指数"平均"一致 | 危机中的风险管理差异大，个体分散度高 |
 
-结论：复制拿到的是趋势的 **风格 beta**——Hurst-Ooi-Pedersen (2017) 把百年趋势收益解释为可解释、可复制的风格溢价，这是复制成立的理由；复制拿不到的是个体管理人的差异（速度、市场、执行）。对多数配置者，合理顺序是"先复制拿到 beta，再用小比例选择管理人获取差异化 alpha"，并用滚动跟踪差检验复制的真实成本（展期 + 交易 + 披露滞后）。
+结论：复制拿到的是趋势的 **风格 beta**——Hurst-Ooi-Pedersen (2017) 把百年趋势收益解释为可解释、可复制的风格溢价，Dao et al. (2017) 又用一条单速度朴素趋势把 SG CTA 的相关性做到 80% 以上，这是复制成立的理由；复制拿不到的是个体管理人的差异（速度、市场、执行）。对多数配置者，合理顺序是"先复制拿到 beta，再用小比例选择管理人获取差异化 alpha"，并用滚动跟踪差检验复制的真实成本（展期 + 交易 + 披露滞后）。
+
+**真实机构 CTA 本身也分成两支**。纯价格趋势（机械价格信号、宽品种广度、不设固定盈利目标、靠容忍多年回撤来保留最大正偏度与危机凸性）与多策略 + 另类市场（趋势之外叠加 Carry、季节性、宏观基本面袖套，并从约 50 个拥挤的传统流动性期货下沉到小众商品、特殊外汇交叉盘、电力/排放/信用/场外市场）。前者侧重危机凸性，后者用更多正交收益流换取更高长期夏普；两者难以同时最大化，取舍细节与购买者约束见 [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)。
 
 ---
 
@@ -146,10 +172,12 @@ def cta_portfolio_return(returns: pd.DataFrame, sector: dict, speeds=(21, 63, 25
 4. **Carry + 趋势互补失效窗口**：崩盘快于趋势最快一档的速度时两者同向亏损；或套息是慢失血而趋势横盘，对冲根本不触发。
 5. **指数复制的跟踪差与费用幻觉**：披露滞后、按月再平衡与展期成本会侵蚀费用节省；"复制 = 免费的 CTA"只在跟踪差长期为正且稳定时成立。
 6. **低波期杠杆堆积**：组合波动率目标在低波期把杠杆推到上限，闪崩时缩放层放大损失，见 [波动率管理组合](volatility-targeting.md)。
-7. **本卡的文献边界**：袖套构成与偏度数值的定量断言依赖已入库的 MOP 2012 / HOP 2017 / Koijen et al. 2018；"Demystifying Managed Futures" 等文献与 CTA 指数复制的学术研究未在本卡核验，第 4 节按 practitioner 口径。
+7. **指数复制的口径边界**：Dao et al. (2017) 只用单一速度（$\tau=180$ 交易日）、等风险权重与 2% 固定成本就把 SG CTA 指数的相关性做到 80% 以上，说明“复制拿到的是趋势风格 beta”成立；但该样本止于 2015 年 10 月，复现器也不含展期择时、执行 alpha 与另类市场，因此 >80% 只属于该样本与该口径，不能外推为“任何时期都能复制”。
 
 ## 关联卡片
 
+- [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](trend-following-convexity-variance-and-signal-saturation.md)
+- [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)
 - [Rob Carver EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md)
 - [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md)

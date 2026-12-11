@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Carver, R. (2015). *Systematic Trading: A unique new method for designing trading and investing systems.* Harriman House."
   - "pst-group/pysystemtrade: systems/provided/rules/ewmac.py (GPL-3.0)"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "用多组快慢指数均线差除以价格波动率生成连续预测值，经标准乘数缩放到均值 10、封顶 ±20 后加权合成仓位。"
 ---
 
@@ -66,7 +66,7 @@ $$N_{\text{target}} = \frac{\text{Equity} \times \tau_{\text{vol}} \times w_{\te
 
 ## 关联卡片
 
-[时间序列动量（趋势跟踪）](time-series-momentum.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [风险平价](risk-parity.md) · [期货换月与连续合约复权](../commodities/futures-roll-and-continuous-contracts.md)
+[趋势跟踪的凸性引擎与信号饱和](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [风险平价](risk-parity.md) · [期货换月与连续合约复权](../commodities/futures-roll-and-continuous-contracts.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。多速度参数与分散乘数应使用跨市场先验固定值，切勿针对单品种优化。

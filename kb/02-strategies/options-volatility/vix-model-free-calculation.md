@@ -11,7 +11,7 @@ sources:
   - "CBOE (2019). *The CBOE Volatility Index — VIX White Paper*."
   - "Demeterfi, K., Derman, E., Kamal, M., & Zou, J. (1999). More Than You Ever Wanted to Know About Volatility Swaps."
   - "Carr, P. & Madan, D. (1998). Towards a Theory of Volatility Trading."
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。"
 ---
 
@@ -65,6 +65,7 @@ $$\sigma^2 = \frac{2}{T}\sum_i \frac{\Delta K_i}{K_i^2} e^{RT} Q(K_i) - \frac{1}
 
 ## 关联卡片
 
+- [趋势跟踪的凸性引擎：裸跨式与方差差恒等式](../multi-asset/trend-following-convexity-variance-and-signal-saturation.md)
 - [VIX 期货基差](vix-futures-basis.md)
 - [波动率风险溢价](volatility-risk-premium.md)
 - [波动率偏度与尾部保护](options-skew-and-tail-hedging.md)

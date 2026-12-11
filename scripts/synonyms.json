@@ -1398,5 +1398,27 @@
     "东京定盘",
     "五十日",
     "伦敦定盘"
+  ],
+  [
+    "trend-convexity",
+    "lookback-straddle",
+    "ptfs",
+    "signal-saturation",
+    "signature-plot",
+    "趋势凸性",
+    "回望跨式",
+    "信号饱和",
+    "方差差恒等式"
+  ],
+  [
+    "alternative-markets",
+    "divergent-convergent",
+    "pure-trend",
+    "winton",
+    "man-ahl",
+    "另类市场",
+    "发散型策略",
+    "收敛型策略",
+    "纯价格趋势"
   ]
 ]

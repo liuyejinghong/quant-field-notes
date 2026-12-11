@@ -10,7 +10,8 @@ evidence: practitioner
 sources:
   - "Robert Carver (2015), Systematic Trading & Leveraged Trading"
   - "pst-group/pysystemtrade (GPL-3.0)"
-updated: 2026-12-10
+  - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
+updated: 2026-12-11
 summary: "Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。"
 ---
 
@@ -31,6 +32,8 @@ summary: "Carver 框架将任意策略信号统一标准化为均值绝对值 10
 2. **硬封顶（Capping at $\pm 20$）**：
    $$\text{Forecast}_{\text{capped}} = \text{clip}(\text{Forecast}, -20, +20)$$
    - 防止极端异常值（如暴涨暴跌时的巨额均线偏离）触发失控的满仓甚至爆仓杠杆。
+   - **不仅是防爆仓，而是预测力本身会饱和**：Lempérière et al. (2014) 在 1960–2013 年的 27 个期货合约上把下月价格变化对趋势信号 $s_n$ 做回归，线性拟合斜率 $b=0.038\pm0.002$，但三次拟合的 $s_n^3$ 系数显著为负；改用 $\Delta(t)=a+b\,s^*\tanh(s_n/s^*)+\xi(t)$ 拟合后同时优于线性与三次（小信号斜率 $b\approx0.075$、$s^*\approx0.89$，饱和平台 $\approx b s^*\approx 0.067$），且回看期 $n$ 从 2.5 月变到 10 月时参数几乎不动。也就是说，价格偏离均线超过约 $0.89$ 倍 $\sigma_n$（即 $|s_n|>0.89$）后，边际预测力趋于饱和，超出部分加仓只是放大噪声。
+   - **两套标度不可换算**：$s_n$ 是按 $\sigma_n$（月度绝对价格变化的 EMA）归一化的无量纲偏离（饱和点 $s^*\approx0.89$），而 Forecast 的标度由“均值绝对值 $=10$”这一人为归一化定义；两者之间不存在可直接换算的常数。能对齐的只有结论本身——封顶点应落在预测力饱和之后，而不是把封顶当成纯粹的爆仓保险。完整推导与 200 年证据见 [趋势凸性卡](../02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md)。
 
 ---
 
@@ -83,6 +86,7 @@ $$\text{Position}_{j,t} = \frac{\text{Capital} \times \sigma_{\text{target}}}{\t
 ## 关联卡片
 
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)
+- [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](../02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
