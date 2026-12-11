@@ -88,3 +88,4 @@ $$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}
 - [跨市场领先-滞后（Lead-Lag）套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [滑点分解与交易成本分析（TCA）](slippage-decomposition-tca.md)
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
+- [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](trader-taxonomy-zero-sum-and-dealer-spread-economics.md)

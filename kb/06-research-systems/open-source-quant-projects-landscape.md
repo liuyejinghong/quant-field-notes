@@ -16,6 +16,7 @@ sources:
   - "Formulaic alpha mining & Alpha101 replication audits (ICT-FinD-Lab/alphagen, trevorstephens/gplearn, yli188/WorldQuant_alpha101_code, STHSF/alpha101)"
   - "Institutional open-source infrastructure audits (man-group/ArcticDB, goldmansachs/gs-quant, optiver/timestamp9, lballabio/QuantLib)"
   - "vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：vnpy_xt/xt_gateway.py、xt_datafeed.py、xt_config.py、pyproject.toml（miniQMT / xtquant 券商网关）"
+  - "51bodila/quant-trading-math (MIT, v1.2.0) 源码审计：qtmath/{level01..10,check,mcp_server}.py 与 assets/quant-math-sheet.png"
 updated: 2026-12-11
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -53,6 +54,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`TA-Lib/ta-lib-python`** | C/Python | 经典技术指标 C 底层标准实现（150+ 指标，速度极快）。 | 仅作基础算子库，直接用默认指标信号几乎无超额收益。 |
 | **`ICT-FinD-Lab/alphagen`** | Python | RL 公式化 Alpha 协同挖掘（策略网络逐 token 生成表达式，以“加入因子池后的集成 IC”为奖励），1.3k★。 | **未声明许可证（`license=null`），只可读码参考，不可再分发或商用**；奖励仅训练窗 IC、无换手项，搜索空间无截面 `rank` / 行业中性化，`eval_cnt` 无门禁，见[公式化因子挖掘陷阱卡](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)。 |
 | **`trevorstephens/gplearn`** | Python | 遗传规划符号回归通用基线（1.9k★），可作公式化因子 GP 挖掘的方法学起点。 | 面向表格特征，无时序 / 截面算子与成本模型；适应度只在训练窗计算，评估树数 = 种群 × 代数须全部计入试验池；仅作方法参照。 |
+| **`51bodila/quant-trading-math`** | Python | 仅依赖 `numpy + scipy` 的 10 级 50 公式教学与校验函数库（MIT，v1.2.0，★3.0k，含 215 个 `test_*` 测试函数与 `qtmath-check` 体检 CLI），涵盖 MacKinnon (2010) 有限样本协整临界值、精确离散半衰期、Ledoit-Wolf 收缩、因果 `hmm_filter` 与 PSR/DSR/MinTRL。 | 仅适作轻量教学/面试核对与公式速验，不可直接当生产级审计或研究引擎：① `qtmath/mcp_server.py::build_tools()` 将全部 150 个非回调公开函数（152 中排除 2 个 callable 参数函数）扁平注册为独立 MCP 工具（完整 `tools/list` JSON 约 100 KB，其中 `inputSchema` 约 50 KB、docstring 约 33 KB），直接挂载严重消耗 Agent 上下文并降低选工具精度，建议改用本地 `import qtmath` 或 CLI；② `qtmath/check.py::check_strategy()` 未调用同仓 `level02_statistics.py` 已实现的 Lo (2002) 自相关调整 `sharpe_t_stat_autocorr`（该函数也漏写进 `__all__`），对正自相关收益高估显著性，且 `trials_sharpe_std` 缺省按纯白噪声 `1/sqrt(n-1)` 估算；③ `level05` 的 `adf_test` 用固定渐近临界值、`garch_neg_loglik` 无优化器，`level09` 为无逆向选择/无队列的有限期 A-S，`level10` 的 `walk_forward_splits` 缺 `embargo`/CPCV、`fit_gaussian_hmm` 仅单变量高斯且单随机种子按均值排序易标签翻转；④ 速查图 `assets/quant-math-sheet.png` 存在 8.3 误印 `r(0)`、5.4 印连续近似 `-\ln 2/\lambda` 与代码离散解不一致、10.3 将 `SR₀` 门槛误标为 DSR 等瑕疵。 |
 
 ---
 

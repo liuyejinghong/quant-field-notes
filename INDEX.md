@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **247** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **248** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -17,7 +17,7 @@ python3 scripts/kb.py map
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 21 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 84 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 27 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 28 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 16 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 27 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 19 |
@@ -185,6 +185,7 @@ python3 scripts/kb.py map
 | [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](kb/04-execution-microstructure/markout-and-adverse-selection-audit.md) | `market-making` | `concept` | `empirical` | Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。 |
 | [加密做市商借币期权协议（Token Loan + Call Option）与低流通控盘足迹](kb/04-execution-microstructure/mm-token-loan-call-option-and-operator-terms.md) | `market-making` | `concept` | `practitioner` | 山寨币做市协议的标准骨架是“借币 + 欧式看涨期权”：项目方零现金借出 1%–5% 流通量，做市商获得免费上行期权并用 Delta 对冲在更高价位持续卖出，形成结构性抛压；MOVE 案例证明条款会在 TGE 当日被兑现为砸盘。 |
 | [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](kb/04-execution-microstructure/retail-zero-fee-market-making.md) | `market-making` | `concept` | `empirical` | 零 Maker 费率（如 USDC 永续 0% 挂单或 0/0 链上订单簿）是个人小资金跨过高频做市费率死线的唯一门票；盈利依赖主场 Lead-Lag 公允价与 GLFT 偏斜，但受极低容量、UFR 限频与负偏态黑天鹅硬约束。 |
+| [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](kb/04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md) | `market-making` | `concept` | `peer-reviewed` | 基于 Larry Harris（2003）第 8–14 章框架，将市场参与者按动机拆为功利型、逐利型与徒劳型，建立策略立项前的零和对手方审问、寄生型订单预测机制与做市商价差及库存漂移分解。 |
 | [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md) | `market-rules` | `concept` | `practitioner` | 程序化交易须先报告后交易、重大变更即报；高频交易按单账户申报加撤单每秒 ≥300 笔或单日 ≥20,000 笔认定，附带额外报告、更严监控与差异化收费；四类异常行为应在下单通道上用双窗口限流器事前拦截。 |
 | [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md) | `market-rules` | `concept` | `practitioner` | 梳理美股实盘最常触发限仓、强平与税务亏损的五大基础制度：T+1 结算与现金账户 GFV、2026 年 FINRA Rule 4210 废除 25,000 美元 PDT 门槛后的实时保证金制、Reg T 与组合保证金差异、MWCB/LULD 熔断规则以及 61 天洗售与小盘股增发稀释陷阱。 |
 | [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md) | `onchain` | `concept` | `peer-reviewed` | 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。 |

@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "Synthesis of backtest-skeptic and verification-separation practices"
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "以挑剔量化基金经理视角对策略规格、回测代码与实验结果进行冷酷审计的标准化核查清单，要求明确给出 PASS / FIX / REJECT 裁定与下一步必跑测试。"
 ---
 
@@ -42,7 +42,7 @@ summary: "以挑剔量化基金经理视角对策略规格、回测代码与实�
 7. **离群依赖与反作弊基准**：剔除最赚钱的前 3–5 笔交易后是否翻负？若策略靠降低平均杠杆降了回撤，与“等平均杠杆静态基线”相比还有超额吗？
 8. **隐藏贝塔与市场体制**：把策略收益对大盘/主流币做回归，去掉 Beta 后 Alpha 显著吗？样本是否覆盖了至少一次大崩盘和一段长期横盘震荡？
 9. **容量与微结构现实主义**：在目标资金体量下，单笔订单占盘口/日成交量的比例是多少？限价单有没有按严格穿透（Strict-Through）检验？
-10. **经济逻辑与对手方**：到底是谁在持续稳定地亏钱给你？如果说不出对手方是谁、为什么他们不会明天消失，大概率是数据挖掘产物。
+10. **经济逻辑与对手方**：到底是谁在持续稳定地亏钱给你？按 [Harris 交易者三分法与零和对手方框架](../04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md) 明确对手方究竟是功利型刚需、徒劳型过度交易还是已拥挤的知情流；如果说不出对手方是谁、为什么他们不会明天离场，大概率是数据挖掘产物。
 
 ---
 
@@ -67,3 +67,4 @@ summary: "以挑剔量化基金经理视角对策略规格、回测代码与实�
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [案例拆解：clee12111/polymarket-autopsy](../07-postmortems-cases/case-polymarket-autopsy.md)
+- [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](../04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md)

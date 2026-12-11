@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "card_count": 247,
+  "card_count": 248,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -20,7 +20,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 27
+      "count": 28
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -4465,7 +4465,7 @@
       "updated": "2026-12-10",
       "summary": "做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。",
       "path": "kb/04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md",
-      "lines": 73,
+      "lines": 74,
       "headings": [
         "1. Avellaneda-Stoikov (2008) 经典双步框架",
         "2. GLFT 模型（2013）的工程化突破",
@@ -4750,7 +4750,7 @@
       "updated": "2026-12-10",
       "summary": "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。",
       "path": "kb/04-execution-microstructure/markout-and-adverse-selection-audit.md",
-      "lines": 90,
+      "lines": 91,
       "headings": [
         "1. 精确定义与盈亏分解方程",
         "2. 四种典型 Markout 曲线形态与诊断含义",
@@ -5237,6 +5237,46 @@
         "关联卡片"
       ],
       "body_excerpt": "# 交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解\n\n> **核心判断**：如果不知道滑点到底亏在**等太久错过价格（延迟/机会成本）**，还是亏在**一笔吃穿盘口（冲击）**，抑或是亏在**限价单专在不利时刻成交（逆向选择）**，任何执行优化都是盲人摸象。TCA（Transaction Cost Analysis）就是执行层的法医验尸报告。\n\n---\n\n## 1. 实施缺口（Implementation Shortfall, IS）四项拆解\n\n以策略产生信号的瞬间中间价 $P_{\\text{decision}}$（到达价 Arrival Price）为基准，假设买入方向（卖出方向符号取反），总执行成本拆解为：\n\n$$\\text{IS}_{\\text{total}} = \\underbrace{\\text{Fees}}_{\\text{显性费率}} + \\underbrace{(P_{\\text{submit}} - P_{\\text{decision}})}_{\\text{1. 信号与路由延迟}} + \\underbrace{(P_{\\text{fill}} - P_{\\text{submit}})}_{\\text{2. 盘口价差与即时冲击}} + \\underbrace{\\text{Opportunity Cost}}_{\\text{3. 漏单/撤单机会成本}}$$\n\n对已成交的被动 Maker 单，还需额外监控 **4. 成交后标价漂移（Post-Fill Markout / 逆向选择）**：\n\n$$\\text{Markout}(\\Delta t) = \\text{Side} \\cdot \\frac{P_{\\text{mid}}(t_{\\text{fill}} + \\Delta t) - P_{\\text{fill}}}{P_{\\text{fill}}}, \\qquad \\Delta t \\in \\{1\\text{s}, 5\\text{s}, 30\\text{s}, 5\\text{m}\\}$$\n\n- 若 Maker 单成交后 5 秒/30 秒平均 Markout 显著为负（比如 `-4 bps`），说明省下了 `2 bps` 手续费却被毒流反向扫了 `4 bps`，净执行反而亏 `2 bps`。\n\n### 持仓周期是隐性成本变量：点差 vs 隔夜融资的 U 型成本边界\n\n交易成本并非只发生在开平仓瞬间，**策略持仓周期（Holding Horizon）本身就是一个核心成本变量**：\n\n| 持仓尺度 | 主导成本源 | 典型失血机制 | 常见盲区 |\n| :--- | :--- | :--- | :--- |\n| **超短线 / 日内高频** | 点差、手续费、延迟滑点与逆向选择 | 单笔毛利极薄，点差与双边费率直接吃光全部期望收益 | 用静态平均滑点忽略高频换手复利磨损 |\n| **多日波段 / 中低频** | 隔夜融资费（Overnight Swap / Margin Interest）、融券借贷费与永续资金费率 | 即使换手极低，逆 Carry 持仓每日持续扣减复利净值 | 外汇/CFD 零售回测与股票空头回测常漏算过夜利息与借券费率 |\n\n两股力量叠加形成关于持仓周期的 **U 型成本边界**：拉短周期死于显性点差与滑点，盲目拉长周期则可能死于隔夜融资/借券负 Carry；完整 TCA 必须将“交易执行摩擦”与“持仓融资/资金费摩擦”统一折算为年化 bps 合并审计。\n\n---\n\n## 2. 价差三段恒等式、E/Q 比率与 Rule 605 口径\n\n价差不是一个数字，而是由三个价格锚点（成交瞬间中间价 $M_t$、成交价 $P_{\\text{fill}}$、成交后 $\\Delta$ 时刻中间价 $M_{t+\\Delta}$）串成的一条链：报价价差（QS）→ 有效价差（ES）→ 已实现价差（RS）。记主动方方向 $D_t \\in \\{+1, -1\\}$（主动买 $+1$、主动卖 $-1$），**有符号** 有效价差满足 Huang & Stoll (1997) 与 SEC Rule 605 共用的精确加法恒等式：\n\n$$\n\\text{ES}_t = 2 D_t (P_{\\text{fill}} - M_t) = \\underbrace{2 D_t (P_{\\text{fill}} - M_{t+\\Delta})}_{\\text{Realized Spread（流动性提供方净毛利）}} + \\underbrace{2 D_t (M_{t+\\Delta} - M_t)}_{\\text{Price Impact（逆向选择 / 信息冲击）}}\n$$\n\n- **绝对值口径的坑**：科普图常用 $2\\lvert P_{\\text{fill}} - M_t \\rvert$ 计算有效价差，但当限价单或价格改善成交落在中间价优势侧（如买单成交价低于 $M_t$）时，真实成本为负（净收益），绝对值却把它错记成正滑点——批发商内部化的价格改善与暗池中价成交会被全部“反向计费”。\n- **与 Markout 的精确等价**：从被动流动性提供方视角（$s = -D_t$），半个已实现价差严格等于做市方 Markout（金额口径）：$\\frac{1}{2}\\text{RS}(\\Delta) = (-D_t)(M_{t+\\Delta} - P_{\\text{fill}}) = \\text{Markout}_{\\text{maker}}(\\Delta)$；除以 $P_{\\text{fill}}$ 即得 [Markout 审计卡](markout-and-adverse-selection-audit.md)中的 bps 口径。\n- **E/Q 比率判读**（$\\text{E/Q} = \\text{ES} / \\text{QS}$，Rule 605 的标准化指标）：\n\n| E/Q 比率 | 物理含义 | 执行诊断 |\n"
+    },
+    {
+      "id": "exec-trader-taxonomy-zero-sum-and-dealer-spread-economics",
+      "title": "交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）",
+      "domain": "04-execution-microstructure",
+      "subdomain": "market-making",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "futures",
+        "crypto-spot",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "harris",
+        "zero-sum",
+        "counterparty",
+        "trader-taxonomy",
+        "order-anticipator",
+        "dealer-spread",
+        "adverse-selection",
+        "inventory-drift"
+      ],
+      "evidence": "peer-reviewed",
+      "updated": "2026-12-11",
+      "summary": "基于 Larry Harris（2003）第 8–14 章框架，将市场参与者按动机拆为功利型、逐利型与徒劳型，建立策略立项前的零和对手方审问、寄生型订单预测机制与做市商价差及库存漂移分解。",
+      "path": "kb/04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md",
+      "lines": 114,
+      "headings": [
+        "1. 零和会计恒等式与立项四问（Counterparty Test）",
+        "2. Harris（2003）交易者三分法与资金流向图谱（Ch. 8–13）",
+        "3. 寄生型订单预测（Order Anticipators）的四类手法与反噬风险（Ch. 11）",
+        "4. 做市商价差分解与库存风险双源拆解（Ch. 13–14）",
+        "4.1 买卖价差的三成分与盈亏不对称",
+        "4.2 库存风险双源：零均值随机噪声 vs 结构性漂移",
+        "5. 失效方式与反面证据",
+        "关联卡片"
+      ],
+      "body_excerpt": "# 交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）\n\n> **核心判断**：研究任何主动交易策略之前，第一问不该是「这个信号历史回测夏普多高」，而应是 **「利润在会计上从谁口袋里流出来、他为什么愿意或被迫付这笔钱，以及他何时会离场」**。Larry Harris（2003）的参与者三分法与做市商价差拆解证明：净资金长期从**功利型**与**徒劳型**流向**逐利型**与中介；对做市商而言，横截面多币种分散只能平滑随机噪声，**绝不能抵消资产共同的负向漂移与单向累积的逆向选择**。\n\n---\n\n## 1. 零和会计恒等式与立项四问（Counterparty Test）\n\nHarris（2003，第 8 章 *Why People Trade*）指出，从会计恒等式出发，**交易本身是零和博弈**——赢家的毛收益恰好等于输家的毛亏损；扣除交易所手续费、清算费、印花税与经纪佣金后，主动交易整体是**负和博弈**：\n\n$$\\sum_{i} \\text{PnL}_i^{\\text{gross}} = 0, \\qquad \\sum_{i} \\text{PnL}_i^{\\text{net}} = -\\sum_{i} \\text{Friction}_i < 0$$\n\n> **边界区分**：长期持有生产性资产（股票企业盈利增长、债券票息）属于实体经济创造的**正和风险溢价**；上述零和/负和约束严格针对**围绕基准的择时、选股超额与微观结构交易利润**。\n\n因此，策略进入代码编写与参数搜索前必须通过**对手方立项四问**：\n1. **谁是对手方**：你赚的钱对应哪一类参与者的亏损或流动性支付？\n2. **付款动机是否可持续**：对方是出于制度约束/对冲刚需而长期付费，还是仅凭一时情绪入场？\n3. **比较优势为何成立**：你在信息、速度、库存风险承载或规则认知上凭什么排在同类竞争者前面？\n4. **付款方撤离的极端情形**：一旦市场转冷、急于成交者离场，策略收益是否立刻跌破摩擦成本？\n\n---\n\n## 2. Harris（2003）交易者三分法与资金流向图谱（Ch. 8–13）\n\n| 一级分类 | 典型参与者与子类 | 交易动机与行为特征 | 长期净资金流向与实证证据 |\n| :--- | :--- | :--- | :--- |\n| **功利型交易者**<br>（Utilitarian，Ch. 8） | 养老金/ETF 定投配置、被动指数调仓、套期保值生产商、换汇/链上换 Gas 刚需、急于变现或止损出逃者 | 追求**交易之外的效用**（风险转移、资产调拨、即时成交或娱乐体验），交易只是工具，理性接受支付价差与时机成本。 | **结构性净付款方**：为市场提供最核心的外部利润池；一旦其交易理由消失，所有逐利策略收入同步变薄。 |\n| **徒劳型交易者**<br>（Futile，Ch. 8） | 过度自信的高频散户、听信消息/KOL 加杠杆追涨者、未做样本外验证的过拟合策略 | 主观认为自己具备盈利优势，但客观上缺乏统计或信息边际，沦为无信息噪声流。 | **非理性净付款方**：Barber & Odean（2000 *JF*）显示 1991–1996 年美股交易最频繁的五分之一散户年化净收益仅 `11.4%`（同期大盘 `17.9%`）；Barber et al.（2009 *RFS*）核算台湾全市场个人投资者交易总亏损达当地 GDP 的 `2.2%`（个人总收入的 `2.8%`），年化拖累 `3.8` 个百分点，而机构同期获 `+1.5` 个百分点增益。 |\n| **逐利型：知情交易者**<br>（Informed，Ch. 10） | 基本面价值研究者、快讯新闻交易者、跨市场/ETF 套利者 | 拥有更优估值或更快公共信息处理能力，主动扫除陈旧报价。 | **净收割方（正外部性）**：从落后报价与无知情流获利，同时推动价格向基本面收敛（价格发现）。 |\n| **逐利型：订单预测者**<br>（Order Anticipators，Ch. 11） | 抢跑者、贴单抢档者、逼空控盘者、止损/清算狩猎者 | 不研究资产基本面，专门预测他人即将落地的订单流并提前卡位。 | **净收割方（负外部性）**：不提供流动性也不提供基本面定价，像寄生税一样把功利型资金逼出市场。 |\n| **逐利型：虚张声势者**<br>（Bluffers，Ch. 12） | 幌骗（Spoofing）、对敲刷量、散布谣言与 KOL 喊单出货者 | 主动制造虚假订单流或伪信息，诱使动量追高者与徒劳型参与者跨价差接盘。 | **操纵型收割方**：多数受监管辖区属违法行为；若遭遇价值交易者识破并反手承接（Calling the Bluff），操纵方自身会高价套牢。 |\n| **逐利型：交易商**<br>（Dealers，Ch. 13） | 传统做市商、高频被动做市团队、链上 AMM/CLMM 流动性提供者（LP） | 不预测长期公允价值，持续挂出双边报价，向急于成交方出售**即时性（Immediacy）**。 | **流动性净收割方**：盈利取决于能否用无知情流的价差收入覆盖知情流造成的逆向选择亏损。 |\n\n---\n\n## 3. 寄生型订单预测（Order Anticipators）的四类手法与反噬风险（Ch. 11）\n\n| 手法 | 运行机制 | 传统市场与加密/链上映射 | 自身反噬与失败条件 |\n| :--- | :--- | :--- | :--- |\n| **抢跑与三明治**<br>（Front-Running / Sandwich） | 借经纪通道、交易所权限或公开内存池窥见大额市价单，先一步买入抬价再卖给原单。 | 传统证券市场属明确违法；公链公开 Mempool 演化为 MEV 夹子攻击，见 [MEV、PBS 与订单流保护](mev-pbs-and-orderflow-protection.md)。 | 倒逼大单转向暗池、"
     },
     {
       "id": "exec-uniswap-v3-lvr-and-jit",
@@ -6559,7 +6599,7 @@
       "updated": "2026-12-11",
       "summary": "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。",
       "path": "kb/06-research-systems/open-source-quant-projects-landscape.md",
-      "lines": 153,
+      "lines": 155,
       "headings": [
         "1. 行情接入与数据管道层",
         "2. 因子研究、计量统计与衍生品定价层",
@@ -7712,17 +7752,17 @@
         "verification"
       ],
       "evidence": "practitioner",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "summary": "以挑剔量化基金经理视角对策略规格、回测代码与实验结果进行冷酷审计的标准化核查清单，要求明确给出 PASS / FIX / REJECT 裁定与下一步必跑测试。",
       "path": "kb/08-agent-workflows/hostile-quant-review-checklist.md",
-      "lines": 69,
+      "lines": 70,
       "headings": [
         "审查角色与输出契约",
         "必查 10 项核心拷问",
         "审查报告固定模板",
         "关联卡片"
       ],
-      "body_excerpt": "# 量化策略与回测的独立挑刺审查清单（Skeptic Review）\n\n> **核心判断**：AI 和人类研究者都天然倾向于帮自己的策略找理由。唯一有效的纠偏方式，是在全新上下文中运行一份无情、按严重度分级的证伪审查清单——**不客气、不编造数字、直接跑代码拿证据**。\n\n---\n\n## 审查角色与输出契约\n\n1. **必须独立上下文**：负责审查的会话/人员不能是刚写完策略代码的那一个，防止确认偏差。\n2. **必须输出明确三选一裁定**：\n   - `PASS`：关键红线全过，可进入下一阶段（模拟盘或小资金灰度）；\n   - `FIX`：发现具体可修复的工程/口径缺陷，列出必须修完再复审的清单；\n   - `REJECT`：底层逻辑不成立、过拟合穿帮或摩擦后无边际，直接证伪封箱。\n3. **每条问题必须带精确证据**：代码行号、具体交易样本或复现命令，拒绝泛泛而谈。\n\n---\n\n## 必查 10 项核心拷问\n\n1. **高收益第一秒必疑 Bug**：日频夏普 > 2.5 或异常平滑的资金曲线，先查 `shift(1)` 漏写、收盘价成交收盘信号、`ffill` 错位、止损跳空穿价或代理 PnL 算错。\n2. **幸存者偏差与时点数据**：标的池是否是“今天仍存活的头部资产”？基本面/事件数据是否按公告发布日滞后而非报告期末？\n3. **成本与费率极性**：是否计入双向佣金 + 半价差 + 滑点 + 融券/资金费？保护性止损是否按 Taker 扣费？**成本翻倍后策略还活着吗？**\n4. **合成随机数据照妖镜**：把真实价格替换成带轻微漂移的随机游走后，策略是否依然表现亮眼？（若是，100% 有代码 Bug 或隐含多头偏置。）\n5. **多重检验与隐形试验池**：一共试过多少组回看期、阈值和过滤条件？如果计入全部尝试数 $N_{\\text{total}}$，通缩夏普（DSR）和过拟合概率（PBO）还过关吗？\n6. **参数高原 vs 针尖悬崖**：把核心参数上下浮动 15%–25%，收益是平缓变化还是断崖暴跌？\n7. **离群依赖与反作弊基准**：剔除最赚钱的前 3–5 笔交易后是否翻负？若策略靠降低平均杠杆降了回撤，与“等平均杠杆静态基线”相比还有超额吗？\n8. **隐藏贝塔与市场体制**：把策略收益对大盘/主流币做回归，去掉 Beta 后 Alpha 显著吗？样本是否覆盖了至少一次大崩盘和一段长期横盘震荡？\n9. **容量与微结构现实主义**：在目标资金体量下，单笔订单占盘口/日成交量的比例是多少？限价单有没有按严格穿透（Strict-Through）检验？\n10. **经济逻辑与对手方**：到底是谁在持续稳定地亏钱给你？如果说不出对手方是谁、为什么他们不会明天消失，大概率是数据挖掘产物。\n\n---\n\n## 审查报告固定模板\n\n```markdown\n- **裁定 (Verdict)**：PASS / FIX / REJECT\n- **阻断级问题（按严重度排序）**：\n  1. [问题] — 证据（文件:行号 / 指标）— 最小修法\n- **接下来必须立刻跑的 3 个证伪测试**：\n  1. ...\n  2. ...\n  3. ...\n- **Proves（本次已证实）** vs **DoesNotProve（未覆盖边界）**\n```\n\n---\n\n## 关联卡片\n\n- [12 个回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [案例拆解：clee12111/polymarket-autopsy](../07-postmortems-cases/case-polymarket-autopsy.md)"
+      "body_excerpt": "# 量化策略与回测的独立挑刺审查清单（Skeptic Review）\n\n> **核心判断**：AI 和人类研究者都天然倾向于帮自己的策略找理由。唯一有效的纠偏方式，是在全新上下文中运行一份无情、按严重度分级的证伪审查清单——**不客气、不编造数字、直接跑代码拿证据**。\n\n---\n\n## 审查角色与输出契约\n\n1. **必须独立上下文**：负责审查的会话/人员不能是刚写完策略代码的那一个，防止确认偏差。\n2. **必须输出明确三选一裁定**：\n   - `PASS`：关键红线全过，可进入下一阶段（模拟盘或小资金灰度）；\n   - `FIX`：发现具体可修复的工程/口径缺陷，列出必须修完再复审的清单；\n   - `REJECT`：底层逻辑不成立、过拟合穿帮或摩擦后无边际，直接证伪封箱。\n3. **每条问题必须带精确证据**：代码行号、具体交易样本或复现命令，拒绝泛泛而谈。\n\n---\n\n## 必查 10 项核心拷问\n\n1. **高收益第一秒必疑 Bug**：日频夏普 > 2.5 或异常平滑的资金曲线，先查 `shift(1)` 漏写、收盘价成交收盘信号、`ffill` 错位、止损跳空穿价或代理 PnL 算错。\n2. **幸存者偏差与时点数据**：标的池是否是“今天仍存活的头部资产”？基本面/事件数据是否按公告发布日滞后而非报告期末？\n3. **成本与费率极性**：是否计入双向佣金 + 半价差 + 滑点 + 融券/资金费？保护性止损是否按 Taker 扣费？**成本翻倍后策略还活着吗？**\n4. **合成随机数据照妖镜**：把真实价格替换成带轻微漂移的随机游走后，策略是否依然表现亮眼？（若是，100% 有代码 Bug 或隐含多头偏置。）\n5. **多重检验与隐形试验池**：一共试过多少组回看期、阈值和过滤条件？如果计入全部尝试数 $N_{\\text{total}}$，通缩夏普（DSR）和过拟合概率（PBO）还过关吗？\n6. **参数高原 vs 针尖悬崖**：把核心参数上下浮动 15%–25%，收益是平缓变化还是断崖暴跌？\n7. **离群依赖与反作弊基准**：剔除最赚钱的前 3–5 笔交易后是否翻负？若策略靠降低平均杠杆降了回撤，与“等平均杠杆静态基线”相比还有超额吗？\n8. **隐藏贝塔与市场体制**：把策略收益对大盘/主流币做回归，去掉 Beta 后 Alpha 显著吗？样本是否覆盖了至少一次大崩盘和一段长期横盘震荡？\n9. **容量与微结构现实主义**：在目标资金体量下，单笔订单占盘口/日成交量的比例是多少？限价单有没有按严格穿透（Strict-Through）检验？\n10. **经济逻辑与对手方**：到底是谁在持续稳定地亏钱给你？按 [Harris 交易者三分法与零和对手方框架](../04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md) 明确对手方究竟是功利型刚需、徒劳型过度交易还是已拥挤的知情流；如果说不出对手方是谁、为什么他们不会明天离场，大概率是数据挖掘产物。\n\n---\n\n## 审查报告固定模板\n\n```markdown\n- **裁定 (Verdict)**：PASS / FIX / REJECT\n- **阻断级问题（按严重度排序）**：\n  1. [问题] — 证据（文件:行号 / 指标）— 最小修法\n- **接下来必须立刻跑的 3 个证伪测试**：\n  1. ...\n  2. ...\n  3. ...\n- **Proves（本次已证实）** vs **DoesNotProve（未覆盖边界）**\n```\n\n---\n\n## 关联卡片\n\n- [12 个回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)\n- [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)\n- [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)\n- [案例拆解：clee12111/polymarket-autopsy](../07-postmortems-cases/case-polymarket-autopsy.md)\n- [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](../04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md)"
     },
     {
       "id": "wf-mlops-governance-for-trading",

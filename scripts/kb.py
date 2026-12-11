@@ -212,6 +212,10 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["flip-test", "signal-inversion", "random-entry", "pre-registration", "反向信号测试", "随机入场", "研究预注册"],
     ["overnight-financing", "overnight-swap", "隔夜融资", "过夜费", "过夜利息"],
     ["glosten-milgrom", "sequential-trade", "格罗斯滕-米尔格罗姆", "序贯交易模型"],
+    ["trader-taxonomy", "utilitarian-trader", "futile-trader", "profit-motivated", "zero-sum", "counterparty-economics", "交易者三分法", "功利型交易者", "徒劳型交易者", "逐利型交易者", "零和对手方", "谁会亏钱"],
+    ["order-anticipator", "quote-matching", "penny-jumping", "stop-hunting", "订单预测者", "贴单抢档", "扫止损", "清算狩猎", "逼空控盘"],
+    ["bluffer", "spoofing", "虚张声势", "幌骗"],
+    ["qtmath", "quant-trading-math", "51bodila", "qtmath-check", "qtmath-mcp"],
 ]
 
 _SYN_LOOKUP: dict[str, set[str]] = defaultdict(set)
