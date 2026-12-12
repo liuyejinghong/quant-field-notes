@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **265** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **266** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -22,7 +22,7 @@ python3 scripts/kb.py map
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 27 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 19 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 25 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 26 |
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -334,6 +334,7 @@ python3 scripts/kb.py map
 | [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) | `pitfalls` | `pitfall` | `empirical` | 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。 |
 | [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md) | `positioning` | `indicator` | `empirical` | 利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。 |
 | [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](kb/09-indicators-factors/gann-swing-chart-and-pivot-breakout.md) | `price-action` | `indicator` | `practitioner` | 剥离江恩角度线与玄学叙事后，江恩 N 日摆动图本质是事件驱动的价格结构状态机；与固定日历窗口的唐奇安通道不同，其波段拐点不随时间自动衰减，但工程回测极易踩中孕线/包线时序歧义、拐点确认滞后重绘与强牛资产 Beta 伪装 Alpha 陷阱。 |
+| [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](kb/09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md) | `price-action` | `indicator` | `peer-reviewed` | 发达市场扣费与数据窥探校正后蜡烛图形态普遍无稳健超额收益，CL 均价退出需在实盘约束下核验；TA-Lib 核心形态无趋势校验且易受切分契约影响，宜改用连续无量纲 OHLC 特征。 |
 | [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md) | `price-action` | `indicator` | `heuristic` | 将主观 ICT/SMC 概念（FVG 失衡缺口、BOS/CHoCH 结构破坏、订单块、流动性扫荡、AMD 假突破）转化为可回测规则；核心警告是多数开源波段识别依赖未来 K 线窗口导致重绘，且“扫荡必反转”缺少同业评审支持并遭止损级联证据部分反驳。 |
 | [Barra/Toraniko 多因子风险模型：风格因子与中性化](kb/09-indicators-factors/barra-style-factors.md) | `risk-factors` | `indicator` | `peer-reviewed` | 以市场、行业哑变量与风格因子（市值、价值、动量、波动率等）分解截面收益，用于剥离 Alpha 中的隐性风格暴露并构建因子协方差矩阵。 |
 | [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](kb/09-indicators-factors/adaptive-moving-averages.md) | `trend` | `indicator` | `empirical` | 均线设计本质是在滞后性（Lag）与平滑度（Smoothness）之间做帕累托权衡；KAMA 用效率比动态调速，HMA 用加权差值消滞，SuperTrend 用棘轮机制锁定趋势线。 |

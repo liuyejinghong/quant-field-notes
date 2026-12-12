@@ -71,3 +71,4 @@ fill_price = real_open.shift(-1)  # 仅在回测账本中对齐下一期真实�
 - [回测引擎拟真度陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)
+- [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)

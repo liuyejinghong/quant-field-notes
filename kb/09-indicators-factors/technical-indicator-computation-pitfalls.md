@@ -21,7 +21,7 @@ summary: "系统梳理技术指标与量化因子从回测到实盘最常见的 
 
 ---
 
-## 1. 六大工程坑清单与修复规范
+## 1. 六大工程陷阱清单与失效边界修复规范
 
 ### 坑 1：TA-Lib 递归预热期（Unstable Period）漂移
 - **现象**：EMA、RSI、ATR、ADX 等递归指标依赖历史初值；回测一次拉取 5 年全量 K 线计算，而实盘只拉取最近 50 根 K 线，导致同一时刻的 `ADX(14)` 或 `RSI(14)` 数值出现明显偏差。
@@ -74,3 +74,4 @@ def assert_no_repainting(compute_fn, df, check_idx: int, tol: float = 1e-9):
 - [Ehlers 数字信号处理（DSP）滤波与周期指标](ehlers-dsp-filters-and-cycles.md)
 - [核回归、Nadaraya-Watson 与 KNN 指标重绘陷阱](kernel-regression-and-knn-indicators.md)
 - [TradingView Pine Script 回测真实度陷阱与重绘矩阵](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
+- [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)

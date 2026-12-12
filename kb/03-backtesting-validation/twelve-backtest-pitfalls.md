@@ -160,3 +160,4 @@ summary: "系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结
 - [时点数据 PIT、生存者偏差与公司行动复权](point-in-time-and-corporate-actions.md)
 - [改策略前的交易亏损病因体检](trade-loss-forensics.md)
 - [波动率管理组合（Volatility Targeting / Managed Portfolios）](../02-strategies/multi-asset/volatility-targeting.md)
+- [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](../09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md)

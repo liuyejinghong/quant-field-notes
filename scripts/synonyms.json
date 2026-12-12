@@ -1545,5 +1545,44 @@
     "amd-pattern",
     "accumulation-manipulation-distribution",
     "假突破派发"
+  ],
+  [
+    "candlestick-patterns",
+    "japanese-candlestick",
+    "蜡烛图形态",
+    "日本蜡烛图",
+    "K线形态"
+  ],
+  [
+    "hammer",
+    "cdlhammer",
+    "锤子线"
+  ],
+  [
+    "hanging-man",
+    "cdlhangingman",
+    "上吊线"
+  ],
+  [
+    "engulfing",
+    "cdlengulfing",
+    "吞没形态",
+    "看涨吞没",
+    "看跌吞没"
+  ],
+  [
+    "morning-star",
+    "cdlmorningstar",
+    "启明星",
+    "希望之星"
+  ],
+  [
+    "evening-star",
+    "cdleveningstar",
+    "黄昏星"
+  ],
+  [
+    "bar-clock-aliasing",
+    "时间桶混叠"
   ]
 ]
