@@ -19,7 +19,9 @@ sources:
   - "vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：vnpy_xt/xt_gateway.py、xt_datafeed.py、xt_config.py、pyproject.toml（miniQMT / xtquant 券商网关）"
   - "51bodila/quant-trading-math (MIT, v1.2.0) 源码审计：qtmath/{level01..10,check,mcp_server}.py 与 assets/quant-math-sheet.png"
   - "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)"
-updated: 2026-12-11
+  - "qusong0627/QuantMind（AGPL-3.0，2,091 stars as of 2026-12-12）源码审计：docker-compose.yml、alphaagent/components/workflow/alphaagent_loop.py、backend/services/engine/alpha_agent/factor_materialize_gate.py、backend/services/mcp/{tools/__init__.py,auth.py}、backend/services/api/routers/qwenpaw_proxy.py、backend/services/trade_shared/trade_config.py、backend/services/live_trading/services/{broker_client.py,qmt_exec_client.py}、backend/services/simulation/services/execution_engine.py"
+  - "himself65/finance-skills（MIT，3,674 stars as of 2026-12-12）源码审计：opencli-plugins/{hyperliquid/lib/{api,funding}.js,tradingview/lib/{cdp,cookies,scanner}.js}、plugins/data-providers/{mcp.json,skills/tradingview-mcp/SKILL.md,skills/fintel-data/SKILL.md}、plugins/market-analysis/skills/{options-payoff/references/bs_code.md,sepa-strategy/SKILL.md}"
+updated: 2026-12-12
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
 
@@ -40,6 +42,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`bmoscon/cryptofeed`** | Python | 异步多所加密实时 L2/成交/清算流采集器，直接对接 Redis/ClickHouse/Parquet。 | 轻量实时落盘首选；超高速低抖动落盘可换 Rust 生态 `barter-data`。 |
 | **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |
 | **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |
+| **`himself65/finance-skills`** | JS / Markdown | 面向编码代理的只读金融研究技能包（MIT，★3.7k，共 26 个 `SKILL.md` 覆盖数据采集、市场分析（含期权收益图/SEPA 等）与社媒阅读），仅 `opencli-plugins/hyperliquid` 与 `tradingview` 含本地 JS CLI 与单测；前者严格只调公开只读 `POST /info` 且按各所 `fundingIntervalHours` 年化资金费率，明确不触碰 `/exchange`。 | **纯 `🟢 Read-Only` 投研侧车，无本地回测、定价或执行引擎**：① 其余 24 个技能均无本地代码实现，多为 Markdown SOP（如 `options-payoff/references/bs_code.md` 仅提供供模型嵌网页的欧式无股息 $q = 0$ 平波动率 BS 片段且 `T = dte / 365`，不含美式提前行权与波动率曲面；`fintel-data` 须自备付费 `FINTEL_API_KEY`）；② `tradingview-reader` 经本地桌面端 CDP `Storage.getCookies` 抓取浏览器登录态 Cookie 以绕过 CORS，存在调试端口与会话凭据暴露面，见[AI 交易安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)；③ `tradingview-mcp` 经 `uvx` 拉取第三方 `atilaahmettaner/tradingview-mcp`，其 `SKILL.md` 明示期权链无 Greeks、`smart_money_analysis` 仅为 Yahoo OHLCV 公式代理且默认 `exchange` 为 `EGX`。 |
 
 ---
 
@@ -127,6 +130,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - **交易所网格 / 马丁 DCA 机器人（含已停更的 FTX 网格仓与二元期权倍投 bot）**：这类仓库的"必胜"来自 K 线穿价即成交、同根先止盈后入场的回测幻觉与有限样本下的高胜率，而不是正期望；只有带敷口硬上限、加仓倍数 < 2、摊低阶段就止损的实现才值得读码，见[Passivbot 架构审计](passivbot-architecture.md)与[马丁格尔 / DCA / 反马丁仓位卡](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
 - **预测市场"跨平台套利 bot"（如 `ImMike/polymarket-arbitrage`，321★）**：费用模型用固定百分比（`polymarket_taker_fee=0.015`、`kalshi_taker_fee=0.01`）加每单固定 gas，与 Kalshi 在 50¢ 附近达峰的费用曲线、CLOB 签名者不付 gas 的现实都不符；`MarketMatcher` 以 0.6 相似度接受"同人物不同预测类型"的配对，会让对冲双腿同输。默认 `default_order_size: 5`（"\$50 budget"）、`mm_enabled: false`，只能当反面教材读，见 [Polymarket 套利实战卡](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)。
 - **镜像分发的 A 股"内置完整复权因子"行情库（`hello245m/free-stockdb`，3.3k★，MIT）**：开源部分只是 LevelDB KV 服务的 C++ HTTP 壳——`cpp/src/server.cpp` 单线程 `recv` 8KB 缓冲、无鉴权、响应固定带 `Access-Control-Allow-Origin: *`、`cmd=set` 可直接写库；Python 查询引擎是闭源 `stockdb.pyd`，镜像地址 `sync_url.txt` 只有注释示例，上游行情商、退市 / 幸存者处理与复权因子生成均不在仓库，README 的"清洗 / 退市 / 复权"无对应代码可审。`pybao/stock_sdk.py::_apply_fq_in_memory` 以最新因子为基准做前复权且不调成交量，每次除权后整段历史被改写。只能当"不可审计的 A 股快照"看待，陷阱拆解见[时点数据与复权卡](../03-backtesting-validation/point-in-time-and-corporate-actions.md)。
+- **一体化重型 AI 投研-IM-交易打包平台（如 `qusong0627/QuantMind`，2.1k★，AGPL-3.0）**：全仓 4,249 个文件（约 276 MB），`docker-compose.yml` 需同时编排 9 个服务（`db` / `redis` / `quantmind` / `celery-worker` / `celery-beat` / `data-gateway` / `huntly` / `rsshub` / `qwenpaw`），并直接内置 `rd-agent/`（MIT）与改编自 `qlib_rd_loop` 的 `alphaagent/`，另加 `electron/` 与 `bridge/windows/`。其正向边界值得参考：`backend/services/mcp/tools/__init__.py` 仅注册 `meta` / `tasks` / `training` / `inference` / `factor` / `backtest` 6 组非下单工具且 `auth.py` 用 HMAC-SHA256 校验双密钥、`trade_config.py` 默认 `ENABLE_REAL_TRADING=false`、模拟盘 `execution_engine.py` 跟踪涨跌停/停牌与行情延迟。但核心局限同样明显：① **AGPL-3.0 强网络传染许可**，对外托管修改版须开放源码；② 将研究框架、IM 远程代理（`qwenpaw_proxy.py`）、资讯聚合（`huntly` / `rsshub`）与实盘桥接（`qmt_exec_client.py` 经 Redis 阻塞 `brpop` RPC 调 Windows 大 QMT，`broker_client.py` 支持 `bridge`/`redis`/`qmt`/`tdx`/`qmt_exec`/`tiger`/`futu`）绑在同一巨仓，违背“研究栈与执行栈解耦”铁律；③ `factor_materialize_gate.py` 仅以 `mean_rho_by_column` 做值级相关性去重，本身不替代 DSR/PBO/SPA 多重检验门禁；④ `broker_client.py::create_broker` 在未设置 `QMT_CMD_HMAC_SECRET` 时仅打警告并将 `RedisBroker` 降级为不签名模式（fail-open），且 `PaperTradingBroker` 固定 `COMMISSION_RATE = 0.0003`，接入前须按[AI 交易安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)逐项加固。
 
 ### 最高星 Alpha101 复现的算子语义陷阱
 - **`yli188/WorldQuant_alpha101_code`（887★，2019-03 停更）与 `STHSF/alpha101`（190★，MIT）**：前者按单只股票 Series 构造 `Alphas`，`rank` 退化为时序百分位秩（注释掉的 `axis=1` 才是面板版）、`scale` 用全样本绝对值和归一（前视泄露）、`decay_linear` 先 `ffill` 再 `bfill` 以未来值填早期 NaN、`ts_rank` 返回 `[1, window]` 而非 `[0, 1]`、`indneutralize` 无定义，且 `alpha001` 就地别名修改 `self.close`，使 #2–#101 全部读到被篡改的收盘价；后者 `rank(axis=1)` 正确，但 `scale` 的 `sum()` 默认 `axis=0` 沿时间轴泄露、同样 `bfill`。逐算子审计表与 pandas 参考实现见 [WorldQuant 101 卡](../09-indicators-factors/worldquant-101-alphas.md)。
@@ -160,3 +164,4 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)
 - [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
+- [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
