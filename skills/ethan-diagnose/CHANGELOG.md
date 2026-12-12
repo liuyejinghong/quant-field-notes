@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-12
+
+- **`M2.edge_ratio` 全视野覆盖分子对齐**：修复短视野满覆盖而长视野存在右删失时 `brief.json` 显示 `partial (N/N)` 的反直觉问题；现在 `coverage.used` 采用跨所有配置视野的最小有效完成笔数（`min(computed_trades_by_horizon)`），并在 `estimate` 中暴露分视野 `computed_by_horizon` / `censored_by_horizon` 与 `PARTIAL_HORIZON_COVERAGE` 原因码。
+
 ## 0.3.0 - 2026-12-12
 
 Evidence contract v2, pure-stdlib performance upgrades, statistical/causal calibration, and Agent-first CLI:

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-12
+
+- **`L4.cscv_pbo` 样本外亏损率门禁**：修复“PBO 偏低（相对排序稳）但 `oos_loss_prob > 0.50`（样本外多数/全部跑输基线）时 `signal` 仍显示 `supports`”的问题；现在 `oos_loss_prob > 0.50` 自动附 `OOS_LOSS_PROB_ABOVE_HALF` 且禁止 `supports`（`>= 0.80` 判 `contradicts`，`(0.50, 0.80)` 判 `inconclusive`）。
+
 ## 0.3.0 - 2026-12-12
 
 v2 证据契约、纯标准库性能跃升、统计方法校准与 Agent 低 Token 入口升级：

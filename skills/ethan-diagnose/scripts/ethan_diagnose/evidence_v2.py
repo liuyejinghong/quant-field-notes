@@ -296,9 +296,9 @@ def build_v2_checks(
         comp_map = m2.get("computed_trades_by_horizon") or {}
         cens_map = m2.get("censored_trades_by_horizon") or {}
         gap_map = m2.get("internal_gap_by_horizon") or {}
-        max_comp = max(comp_map.values(), default=0)
+        min_comp = min(comp_map.values(), default=0)
         has_cens = any(v > 0 for v in cens_map.values()) or any(v > 0 for v in gap_map.values())
-        cov_m2 = "partial" if (has_cens or max_comp < total_trades) else "full"
+        cov_m2 = "partial" if (has_cens or min_comp < total_trades) else "full"
         sig_m2 = "contradicts" if m2["status"] == "warning" else ("inconclusive" if m2["status"] == "caution" else "supports")
         adv_rules = list(m2.get("adverse_entry_rules") or [])
         rc_m2: list[str] = []
@@ -314,6 +314,8 @@ def build_v2_checks(
                     "required_test": "state_machine_backtest",
                 }
             )
+        if cov_m2 == "partial":
+            rc_m2.append("PARTIAL_HORIZON_COVERAGE")
         if not rc_m2:
             rc_m2.append("ENTRY_EDGE_POSITIVE")
         ers = m2.get("overall_raw_edge_ratio") or {}
@@ -322,9 +324,14 @@ def build_v2_checks(
         checks["M2.edge_ratio"] = make_check(
             claim="positive_raw_entry_edge",
             signal=sig_m2,
-            coverage=make_coverage(cov_m2, used=max_comp, eligible=total_trades, unit="trades"),
+            coverage=make_coverage(cov_m2, used=min_comp, eligible=total_trades, unit="trades"),
             evidence="descriptive",
-            estimate={"overall_raw_edge_ratio": ers, "adverse_entry_rules": adv_rules},
+            estimate={
+                "overall_raw_edge_ratio": ers,
+                "adverse_entry_rules": adv_rules,
+                "computed_by_horizon": comp_map,
+                "censored_by_horizon": cens_map,
+            },
             reason_codes=rc_m2,
             definition_ref="M2.edge_ratio",
             detail_ref="details/M2.json",

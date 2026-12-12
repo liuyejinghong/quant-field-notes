@@ -159,7 +159,7 @@ class TestV03ContractAndCLI(unittest.TestCase):
             report = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(report["schema_version"], 2)
             self.assertEqual(report["tool"], "ethan-audit")
-            self.assertEqual(report["tool_version"], "0.3.0")
+            self.assertEqual(report["tool_version"], (SKILL_DIR / "VERSION").read_text(encoding="utf-8").strip())
             self.assertNotIn("composite_score", report["meta"])
             self.assertNotIn("scoring_policy", report["meta"])
             self.assertNotIn("definitions", report)
@@ -623,6 +623,28 @@ class TestV03StatisticalMethodsAndCalibration(unittest.TestCase):
         )
         # Naive cherry-picking without joint maxT suffers severe FWER inflation (~20-30%)
         self.assertGreater(cal["naive_cherry_pick_fpr"], cal["joint_maxt_fpr"])
+
+    def test_v031_cscv_pbo_low_pbo_high_oos_loss_prob_cannot_support(self) -> None:
+        # Low PBO (0.04) but OOS loss probability == 1.00 (IS winner loses vs baseline in every OOS split)
+        from ethan_audit import v2_bundle
+
+        demo_cfg = SKILL_DIR / "examples" / "overfit-guard.toml"
+        cfg = overfit_guard.load_config(demo_cfg)
+        cfg["analysis"]["bootstrap_samples"] = 100
+        rep = layers_and_report.run_audit(cfg, demo_cfg.parent, profile="core")
+        layers = rep["layers"]
+        layers["layer4_multiple_testing"]["cscv_pbo"]["pbo"] = 0.043
+        layers["layer4_multiple_testing"]["cscv_pbo"]["oos_loss_prob"] = 1.00
+        checks_hi = v2_bundle.build_v2_checks(layers, cfg)
+        chk_hi = checks_hi["L4.cscv_pbo"]
+        self.assertEqual(chk_hi["status"]["signal"], "contradicts")
+        self.assertIn("OOS_LOSS_PROB_ABOVE_HALF", chk_hi["reason_codes"])
+
+        layers["layer4_multiple_testing"]["cscv_pbo"]["oos_loss_prob"] = 0.65
+        checks_mid = v2_bundle.build_v2_checks(layers, cfg)
+        chk_mid = checks_mid["L4.cscv_pbo"]
+        self.assertEqual(chk_mid["status"]["signal"], "inconclusive")
+        self.assertIn("OOS_LOSS_PROB_ABOVE_HALF", chk_mid["reason_codes"])
 
 
 if __name__ == "__main__":

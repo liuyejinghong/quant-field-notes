@@ -393,6 +393,8 @@ def build_v2_checks(
             )
         else:
             pbo_v = float(cscv["pbo"])
+            oos_loss_raw = cscv.get("oos_loss_prob")
+            oos_loss_v = float(oos_loss_raw) if _is_finite(oos_loss_raw) else None
             mode = cscv.get("sampling_mode", "exact")
             cov_c = "partial" if (mode != "exact" or cscv.get("excluded_degenerate_strategies")) else "full"
             ev_c = "descriptive" if mode != "exact" else "exploratory"
@@ -400,13 +402,18 @@ def build_v2_checks(
             if mode != "exact":
                 rc_c.append("CSCV_SAMPLED_APPROX")
             if pbo_v > th["pbo_warning"]:
-                sig_c = "contradicts"
                 rc_c.append("PBO_ABOVE_WARNING")
-            elif pbo_v <= th["pbo_clear"]:
-                sig_c = "supports"
-            else:
-                sig_c = "inconclusive"
+            elif pbo_v > th["pbo_clear"]:
                 rc_c.append("PBO_ABOVE_CLEAR")
+            if oos_loss_v is not None and oos_loss_v > 0.50:
+                rc_c.append("OOS_LOSS_PROB_ABOVE_HALF")
+
+            if pbo_v > th["pbo_warning"] or (oos_loss_v is not None and oos_loss_v >= 0.80):
+                sig_c = "contradicts"
+            elif (oos_loss_v is not None and oos_loss_v > 0.50) or pbo_v > th["pbo_clear"]:
+                sig_c = "inconclusive"
+            else:
+                sig_c = "supports"
             checks["L4.cscv_pbo"] = make_check(
                 claim="low_backtest_overfitting_probability",
                 signal=sig_c,

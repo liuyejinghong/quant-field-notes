@@ -132,7 +132,7 @@ class TestV03ContractAndCalibration(unittest.TestCase):
             report = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(report["schema_version"], 2)
             self.assertEqual(report["tool"], "ethan-diagnose")
-            self.assertEqual(report["tool_version"], "0.3.0")
+            self.assertEqual(report["tool_version"], (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip())
             self.assertNotIn("definitions", report)
             self.assertNotIn("definition_metadata", report)
             self.assertNotIn("score", report)
@@ -668,6 +668,43 @@ class TestV03ContractAndCalibration(unittest.TestCase):
             if "strong_sig" in m6_s["confirmatory_features"]:
                 sig_hits += 1
         self.assertGreaterEqual(sig_hits / 40.0, 0.85, f"Signal detection power too low: {sig_hits}/40")
+
+    def test_v031_m2_partial_coverage_uses_min_completed_across_horizons(self) -> None:
+        from ethan_diagnose.evidence_v2 import assemble_v2_envelope
+
+        demo_cfg = REPO_ROOT / "examples" / "trade-autopsy.toml"
+        cfg = load_and_validate_config(demo_cfg)
+        rep = run_autopsy(cfg, demo_cfg.parent)
+        m2 = dict(rep["modules"]["module2_edge_ratio"])
+        tot = int(rep["project"]["total_trades"])
+        m2["computed_trades_by_horizon"] = {"3h": tot, "24h": tot - 2}
+        m2["censored_trades_by_horizon"] = {"3h": 0, "24h": 2}
+        m2["internal_gap_by_horizon"] = {"3h": 0, "24h": 0}
+        report, brief, _ = assemble_v2_envelope(
+            config=cfg,
+            base_dir=demo_cfg.parent,
+            version=(REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+            profile="core",
+            input_rows={"trades": tot},
+            hyg=rep["accounting"]["hygiene"],
+            eco=rep["accounting"]["economics"],
+            rec=rep["accounting"]["reconciliation"],
+            m1=rep["modules"]["module1_mae_mfe_taxonomy"],
+            m2=m2,
+            m3=rep["modules"]["module3_wick_sweep_audit"],
+            m4=rep["modules"]["module4_loss_clustering"],
+            m5=rep["modules"]["module5_whipsaw_attribution"],
+            m6=rep["modules"]["module6_meta_labeling"],
+            m7=rep["regime_and_periods"],
+            project_summary=rep["project"],
+        )
+        chk = report["checks"]["M2.edge_ratio"]
+        self.assertEqual(chk["coverage"]["state"], "partial")
+        self.assertEqual(chk["coverage"]["used"], tot - 2)
+        self.assertEqual(chk["coverage"]["eligible"], tot)
+        self.assertIn("PARTIAL_HORIZON_COVERAGE", chk["reason_codes"])
+        brief_row = next(r for r in brief["checks"] if r[0] == "M2.edge_ratio")
+        self.assertIn(f"({tot - 2}/{tot})", brief_row[4])
 
 
 if __name__ == "__main__":
