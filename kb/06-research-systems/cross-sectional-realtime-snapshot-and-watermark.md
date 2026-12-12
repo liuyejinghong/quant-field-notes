@@ -97,3 +97,4 @@ snapshot = {
 - [量化数据质量审计 8 项标准 SOP](../08-agent-workflows/data-quality-audit-sop.md)
 - [面向 CEX 中低频研究的加密因子层设计](crypto-factor-layer.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](market-data-ingestion-lob-sync-and-trading-calendars.md)

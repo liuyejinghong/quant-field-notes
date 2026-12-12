@@ -132,3 +132,7 @@ Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事
 - [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [量化数据源、交易所 API 与数据卫生核查清单](data-sources-and-brokers.md)
+- [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](market-data-ingestion-lob-sync-and-trading-calendars.md)
+- [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](strategy-incubation-sequential-decay-and-override-accounting.md)
+- [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](trading-observability-alerting-and-dead-mans-switch.md)
+- [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](trading-infrastructure-opsec-secrets-and-supply-chain.md)

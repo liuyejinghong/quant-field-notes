@@ -83,3 +83,4 @@ $$\text{SR}_{\text{net}}(k) = \frac{\mu_{\text{gross}} - k \cdot \text{Turnover}
 - [实盘与回测差异排查方法论](live-backtest-discrepancy-debugging.md)
 - [自动化交易安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [凯利公式与仓位管理](../05-risk-portfolio/kelly-criterion.md)
+- [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](../06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md)

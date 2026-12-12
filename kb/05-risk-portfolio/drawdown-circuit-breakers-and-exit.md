@@ -108,3 +108,5 @@ $$r_{\text{recover}} = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}$$
 - [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与路径依赖数学](volatility-drag-and-leverage-decay.md)
 - [盈利提现纪律与场外本金隔离](profit-withdrawal-and-off-exchange-reserve.md)
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)
+- [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](../06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md)
+- [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](../06-research-systems/trading-observability-alerting-and-dead-mans-switch.md)

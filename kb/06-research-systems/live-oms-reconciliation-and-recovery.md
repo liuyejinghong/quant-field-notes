@@ -148,3 +148,5 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](open-source-quant-projects-landscape.md)
+- [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](trading-observability-alerting-and-dead-mans-switch.md)
+- [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](trading-infrastructure-opsec-secrets-and-supply-chain.md)

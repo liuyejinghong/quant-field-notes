@@ -88,3 +88,4 @@ summary: "链上量化与 DeFi 交易的最大本金损失往往来自底层基�
 - [案例尸检：2022 DeFi LUNA/UST 死亡螺旋脱锚](../07-postmortems-cases/case-defi-luna-ust-depeg-2022.md)
 - [案例尸检：2022 FTX 崩盘与交易所对手方风险](../07-postmortems-cases/case-ftx-2022-counterparty-risk.md)
 - [AI 交易安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
+- [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](../06-research-systems/trading-infrastructure-opsec-secrets-and-supply-chain.md)
