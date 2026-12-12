@@ -4,7 +4,7 @@ title: "Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar R
 domain: 02-strategies
 subdomain: fixed-income
 kind: strategy
-markets: [agency-mbs, rates]
+markets: [fixed-income, agency-mbs, rates]
 tags: [agency-mbs, negative-convexity, prepayment, oas, tba, dollar-roll, convexity-hedging, fixed-income]
 evidence: peer-reviewed
 sources:
@@ -150,6 +150,5 @@ Gross carry 是远期价格、票息和预期本金的未扣费合计。Net carr
 ## 关联卡片
 
 - [DV01、KRD 与凸性残差](../../05-risk-portfolio/fixed-income-risk-units-dv01-krd-convexity.md)
-- [国债现券与期货基差及融资约束](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
+- [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [风险平价](../multi-asset/risk-parity.md)
-- [随机波动率、Heston、SABR 与 QuantLib](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)

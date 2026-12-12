@@ -4,7 +4,7 @@ title: "利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 
 domain: 02-strategies
 subdomain: fixed-income
 kind: strategy
-markets: [fixed-income, futures, rates]
+markets: [fixed-income, rates]
 tags: [interest-rate-swap, sofr, ois, multi-curve, negative-swap-spread, tips, swaption, fixed-income]
 evidence: peer-reviewed
 sources:
@@ -159,3 +159,5 @@ Hagan 等（2002）的 SABR 通过 $\beta$ 改变 backbone。$\beta=1$ 更接近
 - [随机波动率、Heston、SABR 与 QuantLib](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [风险平价](../multi-asset/risk-parity.md)
 - [跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md)
+- [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
+- [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)

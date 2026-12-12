@@ -51,7 +51,7 @@ Hagan et al. (2002) 提出的 SABR（Stochastic Alpha, Beta, Rho）模型直接�
 $$dF_t = \alpha_t F_t^\beta \, dW_t^1, \qquad d\alpha_t = \nu \alpha_t \, dW_t^2, \qquad \mathbb{E}[dW_t^1 dW_t^2] = \rho \, dt$$
 
 - **核心优势**：给定单一到期日 $T$，Hagan 渐近展开公式给出隐含波动率 $\sigma_{\text{BS}}(K, F)$ 的**闭合解析近似**，毫秒级完成微笑曲线拟合，且能显式修正 BSM 下 Delta 对冲忽略“现货变动带动微笑平移（Backbone）”的偏差（Bartlett / Hagan 修正 Delta）。
-- **负利率与 Shifted SABR**：当远期利率 $F \le 0$ 时，标准对数正态 $F^\beta$ 在零点发散；QuantLib 在 `ql/termstructures/volatility/sabr.hpp` 中明确区分为 `unsafeSabrLogNormalVolatility`（标准）与 `unsafeShiftedSabrVolatility`（引入平移量 $s$ 使 $F + s > 0$，支撑负利率与极低价商品定价）。
+- **负利率与 Shifted SABR**：当远期利率 $F \le 0$ 时，分数幂 $F^\beta$（$0 < \beta < 1$）在负利率区无实数定义，且 Hagan 渐近隐含波动率公式在零点附近失效（$\beta < 1$ 处存在边界奇异性）；QuantLib 在 `ql/termstructures/volatility/sabr.hpp` 中明确区分为 `unsafeSabrLogNormalVolatility`（标准）与 `unsafeShiftedSabrVolatility`（引入平移量 $s$ 使 $F + s > 0$，支撑负利率与极低价商品定价）。
 - **著名失效陷阱**：Hagan 一阶渐近展开在**深度虚值低行权价（Low Strike Wing）与长到期高 $\nu$** 下，隐含概率密度（由期权价格对行权价二阶导 $\partial^2 C / \partial K^2$ 导出）可能出现**负值**，制造出理论蝶式套利（Butterfly Arbitrage），用于数字期权或 CMS 定价时会产生灾难性错价，须改用无套利有限差分 PDE（Hagan 2014）或 SVI 参数化替代。
 
 ---

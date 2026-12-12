@@ -85,3 +85,4 @@ summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳�
 - [Passivbot 架构审计](../06-research-systems/passivbot-architecture.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [TradingView Pine Script 回测真实度陷阱与重绘矩阵](tradingview-pinescript-backtest-and-repaint-pitfalls.md)
+- [0DTE 卖波策略：半价差量纲、强平与左尾风险](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)

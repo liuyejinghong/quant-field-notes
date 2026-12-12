@@ -112,7 +112,7 @@ cost_pct = half_spread_pct + fee_pct
 | 时间或机制 | SPXW 当日到期 | SPY / QQQ 当日到期 |
 | :--- | :--- | :--- |
 | 合约权利 | 欧式、PM 现金结算，乘数 \$100 | 美式、实物交割，须考虑行权和被指派后的持股或交股能力 |
-| 15:00–15:45 ET | 不涉及 ETF 份额交割；仍须核对账户风控 | 资金不足的价差账户可能遭券商提前强平，回测应另设市价平仓情景 |
+| 14:00–15:45 ET（因券商而异） | 不涉及 ETF 份额交割；仍须核对账户风控 | 资金不足的价差账户可能遭券商提前强平（具体窗口以所用券商协议为准，见[期权行权与结算卡](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)），回测应另设市价平仓情景 |
 | 到期停盘 | 16:00 ET；16:15 ET 属于未到期序列 | 16:15 ET；合约仍在交易不保证账户仍能持仓 |
 | 默认行权 | 按现金结算结果核算，不交割 ETF | OCC 例外行权机制（Exercise-by-Exception），价内达到 \$0.01 默认行权 |
 | 盘后至 17:30 ET | 无实物腿反行权造成的隔夜股票缺口 | 反行权指令窗口（Contrary Exercise Advice）可能使两腿结果不配对，留下单边股票风险 |
@@ -143,7 +143,7 @@ $$
 
 1. **止损与反转双重打击**：宏观消息跳价、盘口拉宽时，多腿止损可能按接近满损的价格成交并承担滑点，随后又错过 V 形反转。用各腿可成交报价回放，不以触发价代替成交价。
 2. **错用历史毛利**：将 2022 年前低流动性样本单列；未扣全腿价差或 ES 对冲滑点的毛收益，不能当作当前可交易净收益。
-3. **替换标的却沿用结算假设**：用 SPY 代替 SPXW 时，若遗漏 15:00 ET 起的潜在强平与盘后断腿路径，应拒绝这份回测。
+3. **替换标的却沿用结算假设**：用 SPY 代替 SPXW 时，若遗漏到期日下午风控强平窗口（常见 14:00–15:45 ET，因券商而异）与盘后断腿路径，应拒绝这份回测。
 4. **混淆卖方与做市商**：即便某组固定入场、跨价差持有到期的净夏普为负，也不能据此否定低延迟做市的价差收入和库存管理。反过来，也不能给静态卖方假设零跨价差成本。
 
 ## 关联卡片
@@ -154,4 +154,4 @@ $$
 - [波动率风险溢价](volatility-risk-premium.md)
 - [期权行权、指派、Pin Risk 与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [假设证伪日志与可执行回归测试](../../07-postmortems-cases/case-falsification-log.md)
-- [回测引擎真实度与执行陷阱](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [回测引擎真实度陷阱：为何离线盈利一上实盘就失效](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)

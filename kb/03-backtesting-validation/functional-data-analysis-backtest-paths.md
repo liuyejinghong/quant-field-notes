@@ -1,11 +1,11 @@
 ---
 id: bt-functional-data-analysis-backtest-paths
-title: "回测路径的函数型数据分析：FoSR / SoFR 回归、参考相对曲线与开源实现对照"
+title: "回测路径的函数型数据分析：FoSR / Scalar-on-Function 回归、参考相对曲线与开源实现对照"
 domain: 03-backtesting-validation
 subdomain: metrics
 kind: concept
 markets: [equities, futures, crypto-perp, multi-asset]
-tags: [functional-data-analysis, fosr, sofr, backtest-path, penalized-spline, benchmark-relative, metrics]
+tags: [functional-data-analysis, fosr, scalar-on-function-regression, backtest-path, penalized-spline, benchmark-relative, metrics]
 evidence: empirical
 sources:
   - "Ozimek, K. (2026), Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths, arXiv:2612.13072 (preprint, 方法学演示)"

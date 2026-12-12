@@ -165,6 +165,6 @@ $$
 ## 关联卡片
 
 - [DV01、KRD 与凸性残差](../../05-risk-portfolio/fixed-income-risk-units-dv01-krd-convexity.md)
-- [国债现券与期货基差及融资约束](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
+- [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md)
 - [LTCM 1998 收敛套利与流动性枯竭](../../07-postmortems-cases/case-ltcm-1998.md)

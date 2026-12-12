@@ -64,7 +64,7 @@ $$2\left(e^{J} - 1 - J\right) = J^2 + \frac{1}{3}J^3 + \frac{1}{12}J^4 + \dots$$
 2. **VIX 期货基差与复制对冲**：
    - VIX 期货的最终结算价是到期日的 SOQ（而非到期日盘中的现货 VIX），复制对冲必须对齐这一结算口径；VIX 期货价格还受预期方差与凸性调整（Convexity Adjustment）影响，通常呈现 Contango 结构（见 [VIX 期货基差](vix-futures-basis.md)）。远期方差与事件方差的剥离方法见 [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)。
 3. **离散度与方差溢价基准**：
-   - 将 VIX 平方与 SPX 30 天实际已实现方差对比，即可精确度量市场隐含方差风险溢价（VRP = $\sigma_{\text{VIX}}^2 - \text{RV}^2$）。
+   - 将 VIX 平方与 SPX 30 天实际已实现方差对比，即可精确度量隐含减已实现方差溢价（$\sigma_{\text{VIX}}^2 - \text{RV}^2$；与[波动率风险溢价](volatility-risk-premium.md)中以 $\mathrm{VRP} = \mathrm{RV}^2 - \mathrm{IV}^2 < 0$ 定义的口径符号相反、绝对值等价）。
 4. **无模型算法实现要点（复现 CBOE 白皮书）**：
    - **利率 $R$ 选择**：分别对应近月与次近月到期日的美国国债恒定期限收益率（CMT 曲线有界三次样条插值），不能直接用单一隔夜利率代替。
    - **远期价格 $F$ 确定**：寻找 Call 与 Put 中间价差值 $|C - P|$ 最小的行权价 $K^*$，计算 $F = K^* + e^{RT}(C(K^*) - P(K^*))$。

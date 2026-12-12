@@ -8,7 +8,7 @@ markets: [equities, crypto-spot, crypto-perp, futures, options, multi-asset]
 tags: [open-source, github, ecosystem, qlib, lean, nautilus, hftbacktest, vectorbt, riskfolio, ccxt, vnpy, vnpy-xt]
 evidence: practitioner
 sources:
-  - "GitHub open-source quantitative finance & HFT repository audits (microsoft/qlib, QuantConnect/Lean, nautechsystems/nautilus_trader, nkaz001/hftbacktest, ccxt/ccxt, freqtrade/freqtrade, hummingbot/hummingbot, vnpy/vnpy)"
+  - "GitHub open-source quantitative finance & HFT repository audits (microsoft/qlib, QuantConnect/Lean, nautechsystems/nautilus_trader, nkaz001/hftbacktest, ccxt/ccxt, freqtrade/freqtrade, hummingbot/hummingbot, vnpy/vnpy, pst-group/pysystemtrade)"
   - "Portfolio, econometrics, event-driven & derivatives standards (lballabio/QuantLib, dcajasn/Riskfolio-Lib, skfolio/skfolio, bashtage/arch, ranaroussi/quantstats, dgunning/edgartools, ProsusAI/finbert)"
   - "cvxgrp/cvxportfolio (GPL-3.0) 源码审计：cvxportfolio/{costs,policies,risks,simulator}.py（斯坦福凸优化 SPO/MPO-MPC 组合库）"
   - "Microstructure, agent MCP & LOB research repos (DaruFinance/crypto-adverse-selection, zadescoxp/order-flow-mcp, jpmorganchase/abides-jpmc-public, JJJerome/mbt_gym, zcakhaa/DeepLOB, LeonardoBerti00/TLOB)"
@@ -99,7 +99,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`freqtrade/freqtrade`** | Python | 加密中低频实盘机器人标杆（Telegram 控制、风控保护、回测/Dry-Run/实盘闭环完整）。 | 适合分钟/小时级趋势与均值回归快速落地，不适合亚秒级做市。 |
 | **`hummingbot/hummingbot`** | Python/Cython | 加密做市与跨所/DEX 套利最成熟开源框架，接入数十家 CEX 与链上协议。 | 极佳的做市原型与多所执行验证器；拼顶级交易所毫秒级延迟力不从心。 |
 | **`enarjord/passivbot`** | Rust + Python | 加密多币种 DCA / 马丁类机器人标杆：钱包敷口硬上限裁剪、次几何加仓、动态间距与 unstuck 认亏四道护栏，回测 / 优化 / 实盘共享同一份入场 / 止盈数学。 | 作为被审计对象而非被推荐策略；回测器 K 线穿价即足额成交、同根先止盈后入场、净值下限代替强平，三项假设系统性偏乐观。 |
-| **`robcarver17/pysystemtrade`** | Python | 《Systematic Trading》作者开源的多资产期货趋势与波动率目标化系统范本。 | 学习规则化预测合成、工具权重与去杠杆风控的教科书级源码。 |
+| **`pst-group/pysystemtrade`** | Python | 《Systematic Trading》作者开源的多资产期货趋势与波动率目标化系统范本。 | 学习规则化预测合成、工具权重与去杠杆风控的教科书级源码。 |
 | **`barter-rs/barter-rs`** / **`OrderBook-rs`** | Rust | 异步多所行情执行框架与线程安全内存订单簿组件。 | 自研 Rust 低延迟加密执行层与 L2 盘口维护的优质参考底座。 |
 | **`Polymarket/py-clob-client`** | Python | Polymarket CLOB 官方客户端：EIP-712 订单签名、`neg_risk` 开关切换 exchange / NegRiskAdapter 地址、按 tick 的数量 / 金额取整。 | 签名域由 `neg_risk` 决定，标错即被撮合合约拒单；买方份额向下取整构成隐式成本，见 [Polymarket 套利实战卡](../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)。 |
 | **`Polymarket/poly-market-maker`** | Python | 预测市场做市参考实现：围绕 CLOB 中价的 $\sqrt{p}$ 恒定函数阶梯报价、3 档 bands、差集撤单 / 补单同步循环。 | AMM 策略按链上余额报价不计在途挂单（重复报价）、`MIN_SIZE=15` 补单死区、配置非法时静默不报价，见[预测市场 CLOB 做市卡](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)。 |

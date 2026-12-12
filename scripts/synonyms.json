@@ -863,7 +863,7 @@
     "am-settlement",
     "box-spread",
     "期权行权",
-    "钉扎风险",
+    "特别开盘报价",
     "箱式价差"
   ],
   [
@@ -1408,7 +1408,6 @@
     "autocallable",
     "做市商gamma",
     "雪球敲入",
-    "特别开盘报价",
     "尾盘动量"
   ],
   [
@@ -1443,10 +1442,15 @@
     "抛补利率平价"
   ],
   [
+    "tips",
     "tips-treasury",
+    "breakeven-inflation",
     "inflation-swap",
+    "zcis",
     "通胀保值债",
-    "通胀互换"
+    "通胀挂钩债",
+    "通胀互换",
+    "盈亏平衡通胀"
   ],
   [
     "ipca",
@@ -1686,13 +1690,6 @@
     "swap-spread",
     "负互换利差",
     "互换利差"
-  ],
-  [
-    "tips",
-    "breakeven-inflation",
-    "zcis",
-    "通胀挂钩债",
-    "盈亏平衡通胀"
   ],
   [
     "swaption",

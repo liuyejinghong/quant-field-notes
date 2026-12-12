@@ -4,7 +4,7 @@ title: "固收与利率组合风险单位：DV01、关键利率久期（KRD）�
 domain: 05-risk-portfolio
 subdomain: fixed-income-risk
 kind: concept
-markets: [futures, multi-asset, equities]
+markets: [fixed-income, futures, multi-asset, equities]
 tags: [dv01, pv01, key-rate-duration, krd, convexity, fixed-income, yield-curve, duration-hedge]
 evidence: peer-reviewed
 sources:

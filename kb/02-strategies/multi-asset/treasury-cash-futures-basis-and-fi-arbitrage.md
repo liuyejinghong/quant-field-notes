@@ -201,3 +201,4 @@ if __name__ == "__main__":
 - [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](../equities/corporate-events-ma-rebalance-spinoff.md)
 - [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](../fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md)
 - [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](../fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
+- [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](../fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md)

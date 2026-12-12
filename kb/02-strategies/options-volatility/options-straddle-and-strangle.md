@@ -67,4 +67,4 @@ summary: "跨式与宽跨式通过同时买卖同到期日的 Call 与 Put 纯�
 
 ## 关联卡片
 
-- [Gamma Scalping](gamma-scalping.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [铁鹰与日历价差](options-iron-condor-and-calendar.md) · [波动率风险溢价](volatility-risk-premium.md) · [交易者的期权数学](../../01-foundations/options-math.md)
+- [Gamma Scalping](gamma-scalping.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [铁鹰与日历价差](options-iron-condor-and-calendar.md) · [波动率风险溢价](volatility-risk-premium.md) · [0DTE 卖波策略：半价差量纲、强平与左尾风险](0dte-short-vol-strategies-frictions-and-tail-risks.md) · [交易者的期权数学](../../01-foundations/options-math.md)
