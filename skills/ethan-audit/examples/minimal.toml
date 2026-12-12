@@ -1,0 +1,13 @@
+[project]
+name = "trend-strategy-v2"
+candidate = "trial_07"
+baseline = "baseline"
+
+[inputs.period_returns]
+file = "data/period_returns.csv"
+format = "wide"
+return_type = "log"
+return_unit = "decimal"
+
+[analysis]
+periods_per_year = 252

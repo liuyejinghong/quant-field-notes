@@ -1,4 +1,4 @@
-"""Fail-closed TOML/JSON configuration loader and semantic validator for ethan-audit."""
+"""Fail-closed TOML/JSON/draft/CLI configuration loader and validator for ethan-audit."""
 
 from __future__ import annotations
 
@@ -8,16 +8,64 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+from .contract import VALID_HOLDOUT_STATUSES
+
 
 class ConfigError(ValueError):
     """Raised when configuration contains unknown keys, invalid types, or bad values."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: str = "CONFIG_ERROR",
+        field: str | None = None,
+        allowed: list[Any] | None = None,
+        retryable: bool = True,
+    ) -> None:
+        super().__init__(message)
+        self.code = code
+        self.field = field
+        self.allowed = allowed
+        self.retryable = retryable
 
-_RESERVED_DSR_SCENARIOS = frozenset({"n_eff_pr", "n_eff_entropy", "pool_raw_M"})
+
+class PreconditionError(ValueError):
+    """Raised when strict execution preconditions (draft lock, fingerprint) fail."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: str = "PRECONDITION_FAILED",
+        field: str | None = None,
+        allowed: list[Any] | None = None,
+        retryable: bool = True,
+    ) -> None:
+        super().__init__(message)
+        self.code = code
+        self.field = field
+        self.allowed = allowed
+        self.retryable = retryable
+
+
+_RESERVED_DSR_SCENARIOS = frozenset(
+    {"n_eff_pr", "n_eff_entropy", "pool_raw_M", "cumulative_provenance"}
+)
 _CONVENTION_COLS = frozenset({"return_type", "return_unit"})
 
-_TOP_KEYS = {"project", "inputs", "analysis", "thresholds"}
+_TOP_KEYS = {"project", "inputs", "analysis", "thresholds", "provenance"}
 _PROJECT_KEYS = {"name", "candidate", "baseline"}
+_PROVENANCE_DEFAULTS: dict[str, Any] = {
+    "run_id": None,
+    "parent_run_id": None,
+    "strategy_version": None,
+    "dataset_hash": None,
+    "trial_count": None,
+    "holdout_status": "unknown",
+    "time_basis": None,
+    "closed_trade_ledger": None,
+}
 _INPUT_SECTIONS = {
     "period_returns": {
         "file",
@@ -74,6 +122,7 @@ _INPUT_SECTIONS = {
 }
 
 _ANALYSIS_DEFAULTS: dict[str, Any] = {
+    "profile": "core",
     "periods_per_year": 252.0,
     "noise_deadband": 0.0001,
     "split_period": None,
@@ -81,6 +130,8 @@ _ANALYSIS_DEFAULTS: dict[str, Any] = {
     "discovery_ratio": 0.70,
     "cscv_blocks": 8,
     "cscv_metric": "sharpe",
+    "max_cscv_splits": 20000,
+    "strict_cscv_budget": False,
     "purge_bars": 0,
     "mean_block_len": None,
     "bootstrap_samples": 2000,
@@ -121,57 +172,62 @@ _PROBABILITY_THRESHOLDS = frozenset(
 def _reject_unknown_keys(section: dict[str, Any], allowed: set[str], label: str) -> None:
     unknown = sorted(set(section.keys()) - allowed)
     if unknown:
-        raise ConfigError(f"Unknown key(s) in [{label}]: {', '.join(unknown)}")
+        raise ConfigError(
+            f"Unknown key(s) in [{label}]: {', '.join(unknown)}",
+            code="UNKNOWN_CONFIG_KEY",
+            field=label,
+            allowed=sorted(allowed),
+        )
 
 
 def _require_mapping(obj: Any, label: str) -> dict[str, Any]:
     if not isinstance(obj, dict):
-        raise ConfigError(f"[{label}] must be a table/object")
+        raise ConfigError(f"[{label}] must be a table/object", field=label)
     return obj
 
 
 def _check_nonempty_str(val: Any, name: str) -> str:
     if not isinstance(val, str) or not val.strip():
-        raise ConfigError(f"{name} must be a non-empty string, got {val!r}")
+        raise ConfigError(f"{name} must be a non-empty string, got {val!r}", field=name)
     return val
 
 
 def _check_finite_num(val: Any, name: str) -> float:
     if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
-        raise ConfigError(f"{name} must be a finite number, got {val!r}")
+        raise ConfigError(f"{name} must be a finite number, got {val!r}", field=name)
     return float(val)
 
 
 def _check_positive_num(val: Any, name: str) -> float:
     num = _check_finite_num(val, name)
     if num <= 0.0:
-        raise ConfigError(f"{name} must be a positive finite number, got {val!r}")
+        raise ConfigError(f"{name} must be a positive finite number, got {val!r}", field=name)
     return num
 
 
 def _check_nonneg_num(val: Any, name: str) -> float:
     num = _check_finite_num(val, name)
     if num < 0.0:
-        raise ConfigError(f"{name} must be a non-negative finite number, got {val!r}")
+        raise ConfigError(f"{name} must be a non-negative finite number, got {val!r}", field=name)
     return num
 
 
 def _check_int(val: Any, name: str, *, minimum: int = 0) -> int:
     if isinstance(val, bool) or not isinstance(val, int) or val < minimum:
-        raise ConfigError(f"{name} must be an integer >= {minimum}, got {val!r}")
+        raise ConfigError(f"{name} must be an integer >= {minimum}, got {val!r}", field=name)
     return int(val)
 
 
 def _validate_optional_str_fields(spec: dict[str, Any], fields: tuple[str, ...], section: str) -> None:
     for field in fields:
-        if field in spec:
+        if field in spec and spec[field] is not None:
             _check_nonempty_str(spec[field], f"[{section}].{field}")
 
 
 def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
     _reject_unknown_keys(raw_inputs, set(_INPUT_SECTIONS.keys()), "inputs")
     if not raw_inputs:
-        raise ConfigError("[inputs] must configure at least one dataset")
+        raise ConfigError("[inputs] must configure at least one dataset", field="inputs")
     validated: dict[str, Any] = {}
     for sec_name, spec_raw in raw_inputs.items():
         spec = dict(_require_mapping(spec_raw, f"inputs.{sec_name}"))
@@ -180,22 +236,37 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
             _check_nonempty_str(spec.get("file"), "[inputs.period_returns].file")
             fmt = spec.get("format", "wide")
             if fmt not in ("wide", "long"):
-                raise ConfigError(f"[inputs.period_returns] format must be 'wide' or 'long', got {fmt!r}")
+                raise ConfigError(
+                    f"[inputs.period_returns] format must be 'wide' or 'long', got {fmt!r}",
+                    field="inputs.period_returns.format",
+                    allowed=["wide", "long"],
+                )
             rt = spec.get("return_type", "log")
             if rt not in ("log", "simple"):
-                raise ConfigError(f"[inputs.period_returns] return_type must be 'log' or 'simple', got {rt!r}")
+                raise ConfigError(
+                    f"[inputs.period_returns] return_type must be 'log' or 'simple', got {rt!r}",
+                    field="inputs.period_returns.return_type",
+                    allowed=["log", "simple"],
+                )
             unit = spec.get("return_unit", "decimal")
             if unit not in ("decimal", "percent"):
-                raise ConfigError(f"[inputs.period_returns] return_unit must be 'decimal' or 'percent', got {unit!r}")
+                raise ConfigError(
+                    f"[inputs.period_returns] return_unit must be 'decimal' or 'percent', got {unit!r}",
+                    field="inputs.period_returns.return_unit",
+                    allowed=["decimal", "percent"],
+                )
             _validate_optional_str_fields(
                 spec,
                 ("period_col", "baseline_col", "variant_col", "return_col", "block_col", "group_col"),
                 "inputs.period_returns",
             )
-            if "trial_cols" in spec:
+            if "trial_cols" in spec and spec["trial_cols"] is not None:
                 tcols = spec["trial_cols"]
                 if not isinstance(tcols, list) or not tcols:
-                    raise ConfigError("[inputs.period_returns] trial_cols must be a non-empty list of strings")
+                    raise ConfigError(
+                        "[inputs.period_returns] trial_cols must be a non-empty list of strings",
+                        field="inputs.period_returns.trial_cols",
+                    )
                 seen_t: set[str] = set()
                 base_col = spec.get("baseline_col", "baseline")
                 meta_cols = {
@@ -204,7 +275,7 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
                     *_CONVENTION_COLS,
                 }
                 for opt_meta in ("block_col", "group_col", "variant_col", "return_col"):
-                    if opt_meta in spec:
+                    if opt_meta in spec and spec[opt_meta] is not None:
                         meta_cols.add(spec[opt_meta])
                 for col in tcols:
                     _check_nonempty_str(col, "[inputs.period_returns].trial_cols[]")
@@ -251,11 +322,17 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
             if policy not in ("strict", "intersection", "opportunity_union_zero"):
                 raise ConfigError(
                     f"[inputs.trade_cycles] pairing_policy must be 'strict', 'intersection', or "
-                    f"'opportunity_union_zero', got {policy!r}"
+                    f"'opportunity_union_zero', got {policy!r}",
+                    field="inputs.trade_cycles.pairing_policy",
+                    allowed=["strict", "intersection", "opportunity_union_zero"],
                 )
             unit = spec.get("return_unit", "decimal")
             if unit not in ("decimal", "percent"):
-                raise ConfigError(f"[inputs.trade_cycles] return_unit must be 'decimal' or 'percent', got {unit!r}")
+                raise ConfigError(
+                    f"[inputs.trade_cycles] return_unit must be 'decimal' or 'percent', got {unit!r}",
+                    field="inputs.trade_cycles.return_unit",
+                    allowed=["decimal", "percent"],
+                )
             _validate_optional_str_fields(
                 spec,
                 (
@@ -282,11 +359,11 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
                     raise ConfigError(f"[inputs.param_grid] duplicate entry {col!r} in param_cols")
                 seen_p.add(col)
             _validate_optional_str_fields(spec, ("metric_col",), "inputs.param_grid")
-            if "baseline_metric" in spec:
+            if "baseline_metric" in spec and spec["baseline_metric"] is not None:
                 spec["baseline_metric"] = _check_finite_num(
                     spec["baseline_metric"], "[inputs.param_grid].baseline_metric"
                 )
-            if "candidate_params" in spec:
+            if "candidate_params" in spec and spec["candidate_params"] is not None:
                 cp = _require_mapping(spec["candidate_params"], "inputs.param_grid.candidate_params")
                 if set(cp.keys()) != set(pcols):
                     raise ConfigError(
@@ -314,37 +391,57 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
     return validated
 
 
-def load_config(config_path: str | Path) -> dict[str, Any]:
-    """Load and fail-closed validate a TOML or JSON configuration file."""
-    path = Path(config_path)
-    if not path.is_file():
-        raise ConfigError(f"Config file not found: {path}")
-    suffix = path.suffix.lower()
-    try:
-        if suffix == ".toml":
-            raw = tomllib.loads(path.read_text(encoding="utf-8"))
-        elif suffix == ".json":
-            raw = json.loads(path.read_text(encoding="utf-8"))
-        else:
-            raise ConfigError(f"Unsupported config extension {suffix!r}; expected .toml or .json")
-    except (tomllib.TOMLDecodeError, json.JSONDecodeError) as exc:
-        raise ConfigError(f"Failed to parse {path}: {exc}") from exc
+def _validate_provenance(raw_prov: dict[str, Any] | None) -> dict[str, Any]:
+    prov = dict(_PROVENANCE_DEFAULTS)
+    if raw_prov is None:
+        return prov
+    table = _require_mapping(raw_prov, "provenance")
+    _reject_unknown_keys(table, set(_PROVENANCE_DEFAULTS.keys()), "provenance")
+    prov.update(table)
 
+    for str_key in (
+        "run_id",
+        "parent_run_id",
+        "strategy_version",
+        "dataset_hash",
+        "time_basis",
+        "closed_trade_ledger",
+    ):
+        if prov[str_key] is not None:
+            _check_nonempty_str(prov[str_key], f"provenance.{str_key}")
+
+    if prov["trial_count"] is not None:
+        prov["trial_count"] = _check_int(prov["trial_count"], "provenance.trial_count", minimum=1)
+
+    hs = prov["holdout_status"]
+    if hs not in VALID_HOLDOUT_STATUSES:
+        raise ConfigError(
+            f"provenance.holdout_status must be one of {VALID_HOLDOUT_STATUSES}, got {hs!r}",
+            field="provenance.holdout_status",
+            allowed=list(VALID_HOLDOUT_STATUSES),
+        )
+    return prov
+
+
+def validate_config_dict(raw: Any) -> dict[str, Any]:
+    """Single canonical fail-closed validator for TOML, JSON, confirmed draft, and CLI configs."""
     root = _require_mapping(raw, "root")
     _reject_unknown_keys(root, _TOP_KEYS, "root")
 
     if "project" not in root:
-        raise ConfigError("Missing required [project] section")
+        raise ConfigError("Missing required [project] section", field="project")
     project = dict(_require_mapping(root["project"], "project"))
     _reject_unknown_keys(project, _PROJECT_KEYS, "project")
     _check_nonempty_str(project.get("name"), "[project].name")
     for opt in ("candidate", "baseline"):
-        if opt in project:
+        if opt in project and project[opt] is not None:
             _check_nonempty_str(project[opt], f"[project.{opt}]")
 
     if "inputs" not in root:
-        raise ConfigError("Missing required [inputs] section")
+        raise ConfigError("Missing required [inputs] section", field="inputs")
     inputs = _validate_inputs(_require_mapping(root["inputs"], "inputs"))
+
+    provenance = _validate_provenance(root.get("provenance"))
 
     analysis = dict(_ANALYSIS_DEFAULTS)
     if "analysis" in root:
@@ -352,29 +449,50 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
         _reject_unknown_keys(raw_ana, set(_ANALYSIS_DEFAULTS.keys()), "analysis")
         analysis.update(raw_ana)
 
+    if analysis["profile"] not in ("core", "extended"):
+        raise ConfigError(
+            f"analysis.profile must be 'core' or 'extended', got {analysis['profile']!r}",
+            field="analysis.profile",
+            allowed=["core", "extended"],
+        )
     analysis["periods_per_year"] = _check_positive_num(analysis["periods_per_year"], "analysis.periods_per_year")
     analysis["noise_deadband"] = _check_nonneg_num(analysis["noise_deadband"], "analysis.noise_deadband")
     dr = _check_positive_num(analysis["discovery_ratio"], "analysis.discovery_ratio")
     if dr >= 1.0:
-        raise ConfigError(f"analysis.discovery_ratio must be in (0, 1), got {dr}")
+        raise ConfigError(f"analysis.discovery_ratio must be in (0, 1), got {dr}", field="analysis.discovery_ratio")
     analysis["discovery_ratio"] = dr
     if analysis["split_period"] is not None:
         _check_nonempty_str(analysis["split_period"], "analysis.split_period")
     if analysis["split_policy"] not in ("exact", "next_available"):
         raise ConfigError(
-            f"analysis.split_policy must be 'exact' or 'next_available', got {analysis['split_policy']!r}"
+            f"analysis.split_policy must be 'exact' or 'next_available', got {analysis['split_policy']!r}",
+            field="analysis.split_policy",
+            allowed=["exact", "next_available"],
         )
     s_blocks = _check_int(analysis["cscv_blocks"], "analysis.cscv_blocks", minimum=2)
     if s_blocks % 2 != 0:
-        raise ConfigError(f"analysis.cscv_blocks must be an even integer >= 2, got {s_blocks}")
+        raise ConfigError(
+            f"analysis.cscv_blocks must be an even integer >= 2, got {s_blocks}",
+            field="analysis.cscv_blocks",
+        )
     analysis["cscv_blocks"] = s_blocks
     if analysis["cscv_metric"] not in ("sharpe", "mean", "sum"):
-        raise ConfigError(f"analysis.cscv_metric must be sharpe/mean/sum, got {analysis['cscv_metric']!r}")
+        raise ConfigError(
+            f"analysis.cscv_metric must be sharpe/mean/sum, got {analysis['cscv_metric']!r}",
+            field="analysis.cscv_metric",
+            allowed=["sharpe", "mean", "sum"],
+        )
+    analysis["max_cscv_splits"] = _check_int(analysis["max_cscv_splits"], "analysis.max_cscv_splits", minimum=2)
+    if not isinstance(analysis["strict_cscv_budget"], bool):
+        raise ConfigError(
+            f"analysis.strict_cscv_budget must be a boolean, got {analysis['strict_cscv_budget']!r}",
+            field="analysis.strict_cscv_budget",
+        )
     analysis["purge_bars"] = _check_int(analysis["purge_bars"], "analysis.purge_bars", minimum=0)
     if analysis["mean_block_len"] is not None:
         mbl = _check_positive_num(analysis["mean_block_len"], "analysis.mean_block_len")
         if mbl < 1.0:
-            raise ConfigError(f"analysis.mean_block_len must be >= 1.0, got {mbl}")
+            raise ConfigError(f"analysis.mean_block_len must be >= 1.0, got {mbl}", field="analysis.mean_block_len")
         analysis["mean_block_len"] = mbl
     analysis["bootstrap_samples"] = _check_int(analysis["bootstrap_samples"], "analysis.bootstrap_samples", minimum=100)
     analysis["seed"] = _check_int(analysis["seed"], "analysis.seed", minimum=0)
@@ -383,7 +501,7 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
         or not analysis["ex_top_k"]
         or not all(isinstance(k, int) and not isinstance(k, bool) and k >= 1 for k in analysis["ex_top_k"])
     ):
-        raise ConfigError("analysis.ex_top_k must be a non-empty list of positive integers")
+        raise ConfigError("analysis.ex_top_k must be a non-empty list of positive integers", field="analysis.ex_top_k")
     analysis["plateau_neighborhood_pct"] = _check_positive_num(
         analysis["plateau_neighborhood_pct"], "analysis.plateau_neighborhood_pct"
     )
@@ -392,7 +510,8 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
     if collisions:
         raise ConfigError(
             "analysis.trial_count_scenarios cannot use reserved built-in scenario name(s): "
-            + ", ".join(collisions)
+            + ", ".join(collisions),
+            field="analysis.trial_count_scenarios",
         )
     validated_scen: dict[str, float] = {}
     for k, v in scen.items():
@@ -409,7 +528,7 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
         for k, v in raw_th.items():
             val = _check_nonneg_num(v, f"thresholds.{k}")
             if k in _PROBABILITY_THRESHOLDS and val > 1.0:
-                raise ConfigError(f"thresholds.{k} must be in [0, 1], got {val}")
+                raise ConfigError(f"thresholds.{k} must be in [0, 1], got {val}", field=f"thresholds.{k}")
             thresholds[k] = val
 
     if thresholds["dsr_warning"] > thresholds["dsr_clear"]:
@@ -428,4 +547,32 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
             f"thresholds.spa_warning ({thresholds['spa_warning']})"
         )
 
-    return {"project": project, "inputs": inputs, "analysis": analysis, "thresholds": thresholds}
+    return {
+        "project": project,
+        "inputs": inputs,
+        "provenance": provenance,
+        "analysis": analysis,
+        "thresholds": thresholds,
+    }
+
+
+def load_config(config_path: str | Path) -> dict[str, Any]:
+    """Load and fail-closed validate a TOML or JSON configuration file."""
+    path = Path(config_path)
+    if not path.is_file():
+        raise ConfigError(f"Config file not found: {path}", code="CONFIG_NOT_FOUND", field="config")
+    suffix = path.suffix.lower()
+    try:
+        if suffix == ".toml":
+            raw = tomllib.loads(path.read_text(encoding="utf-8"))
+        elif suffix == ".json":
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            raise ConfigError(
+                f"Unsupported config extension {suffix!r}; expected .toml or .json",
+                allowed=[".toml", ".json"],
+            )
+    except (tomllib.TOMLDecodeError, json.JSONDecodeError) as exc:
+        raise ConfigError(f"Failed to parse {path}: {exc}", code="CONFIG_PARSE_ERROR") from exc
+
+    return validate_config_dict(raw)

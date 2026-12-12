@@ -24,12 +24,12 @@ def max_drawdown_from_logs(log_returns: Sequence[float]) -> float:
     return mdd
 
 
-def _profit_factor(returns: Sequence[float]) -> float:
+def _profit_factor(returns: Sequence[float]) -> tuple[float | None, str | None]:
     pos = math.fsum(r for r in returns if r > 0.0)
     neg = math.fsum(-r for r in returns if r < 0.0)
     if neg <= 1e-12:
-        return 999.0 if pos > 0.0 else 0.0
-    return pos / neg
+        return (None, "PROFIT_FACTOR_UNDEFINED_NO_LOSSES")
+    return (pos / neg, None)
 
 
 def partition_subperiods(
@@ -176,6 +176,10 @@ def eval_layer1(
     else:
         summary_str = f"Δlog={d_log:+.4f}, 1xΔ={d_sum1x * 100:+.2f}%, Wilcoxon p={w_db['p_greater']:.4f}"
 
+    base_pf, base_pf_reason = _profit_factor(b_1x)
+    cand_pf, cand_pf_reason = _profit_factor(c_1x)
+    pf_reasons = [r for r in (base_pf_reason, cand_pf_reason) if r]
+
     return {
         "signal": signal,
         "coverage": "full",
@@ -193,8 +197,11 @@ def eval_layer1(
         "cand_sum_1x": c_sum1x,
         "delta_sum_1x": d_sum1x,
         "compounding_amplification_ratio": amp_ratio,
-        "base_pf_1x": _profit_factor(b_1x),
-        "cand_pf_1x": _profit_factor(c_1x),
+        "base_pf_1x": base_pf,
+        "cand_pf_1x": cand_pf,
+        "base_pf_reason": base_pf_reason,
+        "cand_pf_reason": cand_pf_reason,
+        "reason_codes": list(dict.fromkeys(pf_reasons)),
         "base_win_rate": sum(1 for r in b_1x if r > 0.0) / max(len(b_1x), 1),
         "cand_win_rate": sum(1 for r in c_1x if r > 0.0) / max(len(c_1x), 1),
         "wilcoxon_deadband": w_db,
@@ -356,10 +363,22 @@ def eval_layer2(
     else:
         signal = "clear"
 
+    holdout_status = str((config.get("provenance") or {}).get("holdout_status") or "unknown")
+    l2_reasons: list[str] = []
+    if holdout_status == "touched":
+        l2_reasons.append("HOLDOUT_ALREADY_TOUCHED")
+    elif holdout_status == "unknown":
+        l2_reasons.append("HOLDOUT_STATUS_UNKNOWN")
+    if split_shifted:
+        l2_reasons.append("SPLIT_PERIOD_SHIFTED")
+
     actual_split = periods.periods[split_idx]
     return {
         "signal": signal,
         "coverage": "full",
+        "holdout_status": holdout_status,
+        "holdout_evidence_downgraded": holdout_status == "touched",
+        "reason_codes": l2_reasons,
         "split_policy": split_policy,
         "requested_split_period": split_period,
         "actual_split_period": actual_split,
@@ -387,6 +406,7 @@ def eval_layer2(
         "summary": (
             f"发现/留出 Δlog={disc['delta_log_return']:+.3f}/{hold['delta_log_return']:+.3f}，"
             f"子周期胜出 {beat}/{total_w} ({beat_all * 100:.1f}%)"
+            + ("（留出已触碰）" if holdout_status == "touched" else "")
         ),
     }
 

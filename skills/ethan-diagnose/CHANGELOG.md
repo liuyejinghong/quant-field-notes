@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0 - 2026-12-12
+
+Evidence contract v2, pure-stdlib performance upgrades, statistical/causal calibration, and Agent-first CLI:
+
+- **v2 Evidence Contract, Lineage & Externalized Metrics**:
+  - Unified `schema_version = 2` envelope with orthogonal 3D atomic checks (`signal` / `coverage` / `evidence`) across `M0a`–`M7`, deterministic `run_id`, optional `[provenance]` section, and `ask-ethan`-compatible `handoff` (`ready` | `needs_data` | `needs_external_backtest` | `blocked`).
+  - Externalized static formulas, literature citations, and limitations into `references/metrics.json`; default JSON omits embedded `definitions`/`definition_metadata` (opt-in via `--include-definitions`).
+  - Refactored `reporting.py` to build a single language-agnostic fact view rendered identically to Chinese and English (fixes missing `domain` column in top-losers, dynamic M2 thresholds, dynamic M3 configured horizons, and M5 toxic pairs parity).
+- **Pure-Stdlib Equivalent Performance Upgrades**:
+  - Streaming columnar OHLCV ingestion directly into compact `array('q')` / `array('d')` storage, sharing one `BarIndex` and precomputed anchor ATR series across M1/M2/M3/M5/M7.
+  - M6 Purged MDA caches per-fold standardized matrices and baseline logits, updating only the permuted column (`w_j * (z_perm - z_orig)`) and recording logistic convergence audit (`converged`, `iterations`, `active_features`).
+- **Statistical & Causal Method Upgrades**:
+  - **M6**: 3-tier feature evidence (`descriptive` / `exploratory` / `confirmatory`) with frozen discovery direction, embargo strictly after `max(test_exit_ns)`, overlap-cluster-robust AUC inference + time-block 95% CI, Holm-Bonferroni FWER adjustment (`p_raw` / `p_holm`), causal train-OOF walk-forward `q20` threshold, and auto-exclusion/warning for ledger outcome columns when `feature_cols` is omitted.
+  - **M4**: Exact combinatorial Wald-Wolfowitz runs test (`method = "exact_combinatorial"`) for small/imbalanced samples (`n <= 60` or `min(n1, n0) <= 5`, fixing the 39-trade 1-loss normal-approx false alarm `p = 2/39 ≈ 0.0513`), multi-domain Holm correction, and conditional post-streak effects (`Delta_k`, median diff, ex-max-winner sensitivity, time-block 95% CI).
+  - **M5**: Separates event-pair combined loss (`pair_loss_sum`) from deduplicated unique-trade loss (`unique_trade_loss_sum`) and `overlap_trade_count` on reversal chains `A -> B -> C`.
+  - **M7**: Strictly prefix-invariant `expanding_asof` causal volatility buckets (default, alongside opt-in `retrospective_quantiles`), `report.period_basis = "entry" | "exit"`, unrounded ranking, and multi-domain per-domain period breakdown with explicit representative-domain disclosure.
+  - **M0a / M0c**: Hygiene `missing_policy = "keep" | "exclude"` (default `"keep"`), forbidden built-in/outcome `metadata_cols` aliases, and additive `matched_net_return_gap` decomposition (`entry_price_gap`, `exit_price_gap`, `explicit_cost_gap`, `residual_gap`).
+- **Agent-First CLI, 3-Tier Artifacts & Thin `SKILL.md`**:
+  - Added `inspect` (locked `draft.json` with `unresolved` + input fingerprint), `run` (`--config`, `--draft`, or strict zero-TOML `--trades --schema closed-trades-v1`), `show` (drill-down without rerun), and `explain` (metric lookup from `references/metrics.json`), with structured JSON errors (`0/2/3/4` exit codes) and 100% legacy `--config` direct invocation compatibility.
+  - Trimmed `SKILL.md` to ~40 lines, added `examples/minimal.toml`, `references/input-schema.md`, and paired live demo data so `examples/live-autopsy.toml` runs out of the box.
+
 ## 0.2.1 - 2026-12-09
 
 - **M6 gross-return label integrity**: `meta_label_mode = "gross_above_deadband"` now strictly excludes trades missing `gross_ret` (reporting `excluded_missing_gross_ret`) instead of silently falling back to net return `t.ret`.

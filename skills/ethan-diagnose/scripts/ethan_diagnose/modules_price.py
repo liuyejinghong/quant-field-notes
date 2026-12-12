@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping
 
 from .io_loaders import BarSeries, TradeRecord
 from .stats_core import mean, quantile
@@ -36,8 +36,8 @@ def _quantiles_pct(values: list[float]) -> dict[str, float | None]:
 
 def run_wick_sweep_audit(
     trades: list[TradeRecord],
-    anchor_bars_by_domain: dict[str, BarSeries] | None,
-    fine_bars_by_domain: dict[str, BarSeries] | None,
+    anchor_bars_by_domain: Mapping[str, BarSeries | BarIndex] | None,
+    fine_bars_by_domain: Mapping[str, BarSeries | BarIndex] | None,
     analysis: dict[str, Any],
     thresholds: dict[str, float],
     return_domain_keys: bool = False,
@@ -262,6 +262,7 @@ def run_wick_sweep_audit(
         "fixed_buffer_saved_rates": {
             f"{b * 100:.2f}%": round(buf_saved_counts[b] / audited_n, 4) for b in buf_pcts
         },
+        "post_exit_horizons_hours": post_horizons,
         "post_exit_horizons": post_exit_summary,
         "tradeoff_note": (
             "High wick reclaim does NOT guarantee close-confirmed stops win net: "
@@ -272,7 +273,7 @@ def run_wick_sweep_audit(
 
 def run_mae_mfe_taxonomy(
     trades: list[TradeRecord],
-    fine_bars_by_domain: dict[str, BarSeries] | None,
+    fine_bars_by_domain: Mapping[str, BarSeries | BarIndex] | None,
     reclaimed_ids: set[Any],
     analysis: dict[str, Any],
     thresholds: dict[str, float],
@@ -529,10 +530,12 @@ def run_mae_mfe_taxonomy(
 
 def run_edge_ratio(
     trades: list[TradeRecord],
-    fine_bars_by_domain: dict[str, BarSeries] | None,
-    anchor_bars_by_domain: dict[str, BarSeries] | None,
+    fine_bars_by_domain: Mapping[str, BarSeries | BarIndex] | None,
+    anchor_bars_by_domain: Mapping[str, BarSeries | BarIndex] | None,
     analysis: dict[str, Any],
     thresholds: dict[str, float],
+    *,
+    atr_by_domain: Mapping[str, list[float | None]] | None = None,
 ) -> dict[str, Any]:
     """M2: Curtis Faith (2007) Exit-Independent Entry Edge Ratio with post-censoring sample gates & gap detection."""
     bars_map = fine_bars_by_domain or anchor_bars_by_domain
@@ -552,7 +555,8 @@ def run_edge_ratio(
 
     atr_lookup: dict[str, tuple[BarIndex, list[float | None]]] = {}
     for dom, ab in anchor_idx.items():
-        atr_lookup[dom] = (ab, compute_atr_series(ab, atr_period))
+        pre = atr_by_domain.get(dom) if atr_by_domain is not None else None
+        atr_lookup[dom] = (ab, pre if pre is not None else compute_atr_series(ab, atr_period))
 
     def _entry_atr(t: TradeRecord) -> float | None:
         pair = atr_lookup.get(t.domain)

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import itertools
 import math
+import random
 from typing import Any, Sequence
 
 from .stats_math import ZERO_STD_TOL, ZERO_VAR_TOL, rankdata_average
@@ -19,19 +21,52 @@ def _median(sorted_vals: Sequence[float]) -> float:
     return 0.5 * (sorted_vals[mid - 1] + sorted_vals[mid])
 
 
+def _iter_symmetric_sampled_splits(
+    s_blocks: int,
+    half: int,
+    max_splits: int,
+    seed: int,
+) -> tuple[Iterator[tuple[int, ...]], int]:
+    """Generate unique complementary (IS, OOS) split pairs preserving exact symmetry."""
+    target_pairs = max(1, max_splits // 2)
+    rng = random.Random(seed)
+    others = list(range(1, s_blocks))
+    seen: set[tuple[int, ...]] = set()
+    pairs: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
+    all_set = set(range(s_blocks))
+    max_attempts = target_pairs * 20 + 100
+    attempts = 0
+    while len(pairs) < target_pairs and attempts < max_attempts:
+        attempts += 1
+        chosen = (0,) + tuple(sorted(rng.sample(others, half - 1)))
+        if chosen in seen:
+            continue
+        seen.add(chosen)
+        comp = tuple(sorted(all_set - set(chosen)))
+        pairs.append((chosen, comp))
+
+    def _gen() -> Iterator[tuple[int, ...]]:
+        for a, b in pairs:
+            yield a
+            yield b
+
+    return _gen(), 2 * len(pairs)
+
+
 def cscv_pbo(
     blocks: Sequence[Sequence[Sequence[float]]],
     strategy_names: Sequence[str],
     *,
     metric: str = "sharpe",
     purge_bars: int = 0,
+    max_cscv_splits: int = 20000,
+    strict_cscv_budget: bool = False,
+    seed: int = 42,
 ) -> dict[str, Any]:
     """Combinatorially Symmetric Cross-Validation (Bailey et al. 2014/2017).
 
-    `blocks` has shape [S][M][n_b] (S contiguous blocks, M strategies).
-    `purge_bars` trims `purge_bars` observations from both ends of each block
-    when the block has > 2 * purge_bars + 4 observations, creating a
-    2 * purge_bars seam purge gap for stateful strategies.
+    Streams splits without materializing full combinations and maintains O(M)
+    per-trial rank statistics instead of O(M * K) rank lists.
     """
     s_blocks = len(blocks)
     if s_blocks < 2 or s_blocks % 2 != 0:
@@ -43,6 +78,8 @@ def cscv_pbo(
         raise ValueError(f"Unsupported CSCV metric: {metric}")
     if purge_bars < 0:
         raise ValueError(f"purge_bars must be >= 0, got {purge_bars}")
+    if max_cscv_splits < 2:
+        raise ValueError(f"max_cscv_splits must be >= 2, got {max_cscv_splits}")
 
     for s_idx, blk in enumerate(blocks):
         if len(blk) != m_total:
@@ -50,6 +87,24 @@ def cscv_pbo(
         col_lens = {len(col) for col in blk}
         if len(col_lens) != 1:
             raise ValueError(f"Block {s_idx}: strategy columns have mismatched lengths {sorted(col_lens)}")
+
+    half = s_blocks // 2
+    total_combinations = math.comb(s_blocks, half)
+    if total_combinations > max_cscv_splits and strict_cscv_budget:
+        return {
+            "status": "unavailable",
+            "reason_code": "cscv_budget_exceeded",
+            "reason": (
+                f"CSCV 组合数 C({s_blocks}, {half})={total_combinations} 超过严格预算上限 "
+                f"max_cscv_splits={max_cscv_splits}"
+            ),
+            "metric": metric,
+            "S_blocks": s_blocks,
+            "total_combinations": total_combinations,
+            "max_cscv_splits": max_cscv_splits,
+            "sampling_mode": "budget_exceeded",
+            "M_strategies": m_total,
+        }
 
     min_block_len = min((len(blk[0]) for blk in blocks if blk), default=0)
     if purge_bars > 0 and min_block_len <= 2 * purge_bars + 4:
@@ -75,7 +130,6 @@ def cscv_pbo(
         else:
             purged_all.append([list(col) for col in blk])
 
-    # For Sharpe metric, exclude globally zero-variance strategies consistently (P0-04)
     active_idx: list[int] = []
     excluded_degenerate: list[str] = []
     if metric == "sharpe":
@@ -168,9 +222,15 @@ def cscv_pbo(
                         out[m] = 0.0
         return out
 
-    half = s_blocks // 2
-    splits = list(itertools.combinations(range(s_blocks), half))
-    n_splits = len(splits)
+    if total_combinations <= max_cscv_splits:
+        sampling_mode = "exact"
+        split_iter: Iterator[tuple[int, ...]] = itertools.combinations(range(s_blocks), half)
+        n_splits = total_combinations
+    else:
+        sampling_mode = "sampled_approx"
+        split_iter, n_splits = _iter_symmetric_sampled_splits(
+            s_blocks, half, max_cscv_splits, seed
+        )
 
     is_best_scores: list[float] = []
     oos_best_scores: list[float] = []
@@ -180,10 +240,11 @@ def cscv_pbo(
     pbo_lt_acc = 0.0
     oos_loss_acc = 0.0
     winner_counts = [0.0] * m_strats
-    per_strat_ranks: list[list[float]] = [[] for _ in range(m_strats)]
+    per_strat_rank_sum = [0.0] * m_strats
+    per_strat_rank_sq = [0.0] * m_strats
     per_strat_oos_pos = [0] * m_strats
 
-    for is_idx in splits:
+    for is_idx in split_iter:
         n_is = sum(blk_n[s] for s in is_idx)
         n_oos = tot_n - n_is
         is_u = [math.fsum(blk_u_sum[s][m] for s in is_idx) for m in range(m_strats)]
@@ -203,7 +264,8 @@ def cscv_pbo(
         denom = m_strats + 1.0
         for m in range(m_strats):
             w_m = ranks_oos[m] / denom
-            per_strat_ranks[m].append(w_m)
+            per_strat_rank_sum[m] += w_m
+            per_strat_rank_sq[m] += w_m * w_m
             if j_oos[m] > 0.0:
                 per_strat_oos_pos[m] += 1
 
@@ -253,12 +315,13 @@ def cscv_pbo(
 
     per_trial: dict[str, dict[str, Any]] = {}
     for m, name in enumerate(active_names):
-        sr_ranks = sorted(per_strat_ranks[m])
+        mean_r = per_strat_rank_sum[m] / n_splits
+        var_r = max(0.0, per_strat_rank_sq[m] / n_splits - mean_r * mean_r)
         per_trial[name] = {
             "is_winner_splits": winner_counts[m],
             "is_winner_share": winner_counts[m] / n_splits,
-            "oos_rel_rank_median": _median(sr_ranks),
-            "oos_rel_rank_mean": math.fsum(sr_ranks) / n_splits,
+            "oos_rel_rank_mean": mean_r,
+            "oos_rel_rank_std": math.sqrt(var_r),
             "oos_positive_rate": per_strat_oos_pos[m] / n_splits,
         }
 
@@ -270,6 +333,9 @@ def cscv_pbo(
     return {
         "status": "ok",
         "metric": metric,
+        "sampling_mode": sampling_mode,
+        "total_combinations": total_combinations,
+        "max_cscv_splits": max_cscv_splits,
         "S_blocks": s_blocks,
         "purge_bars_per_side": purge_bars,
         "requested_purge_bars_per_side": purge_bars,
@@ -366,7 +432,7 @@ def lopo_jackknife(
     period_cand_logs: dict[str, float],
     period_base_logs: dict[str, float],
 ) -> dict[str, Any]:
-    """Leave-One-Period-Out jackknife and single-period max contribution share."""
+    """Leave-One-Period-Out jackknife in O(P) time and single-period max share."""
     periods = sorted(set(period_cand_logs) & set(period_base_logs))
     if not periods:
         return {"periods_count": 0, "positive_log_count": 0, "details": []}

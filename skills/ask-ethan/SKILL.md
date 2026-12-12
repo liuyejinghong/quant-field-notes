@@ -47,18 +47,20 @@ test -f "$KB_ROOT/scripts/kb.py" || { echo "ERROR: set QUANT_KB_ROOT to your qua
 
 ## 2. Ethan 量化套件路由（按输入物与阶段分流）
 
-路由到其他 Skill 时，传递以下**最小 JSON 交接契约**（未知字段显式填 `null`，绝不猜填），并明确标注**中间策略改写与状态机回测属于外部步骤**（本套件两个体检引擎均只读导出表，不直接运行回测器）：
+路由到其他 Skill 时，传递以下**最小 JSON 交接契约**（未知字段显式填 `null`，绝不用 `0` 冒充未知；v0.3 起由 `ethan-diagnose` / `ethan-audit` 自动输出 `handoff.json` 并附带 `state: ready | needs_data | needs_external_backtest | blocked`），并明确标注**中间策略改写与状态机回测属于外部步骤**（本套件两个体检引擎均只读导出表，不直接运行回测器）：
 
 ```json
 {
+  "handoff_version": 1,
+  "state": "ready | needs_data | needs_external_backtest | blocked",
   "run_id": "<YYYYMMDD-short-id>",
-  "strategy_version": "<git-sha-or-tag>",
-  "dataset_hash": "<sha256-prefix-or-null>",
+  "strategy_version": "<git-sha-or-tag-or-null>",
+  "dataset_hash": "<sha256-or-null>",
   "candidate": "<variant-name-or-null>",
   "baseline": "<baseline-name-or-null>",
   "return_unit": "decimal | percent | null",
   "time_basis": "bar_open | bar_close | period_label | null",
-  "trial_count": 0,
+  "trial_count": null,
   "holdout_status": "untouched | touched | unknown"
 }
 ```

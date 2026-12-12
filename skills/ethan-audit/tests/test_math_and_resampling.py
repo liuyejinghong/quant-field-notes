@@ -58,16 +58,25 @@ class TestStatsMath(unittest.TestCase):
         self.assertAlmostEqual(eigs[1], 1.5, places=10)
         self.assertAlmostEqual(eigs[2], 1.5, places=10)
 
-        # Identical columns -> N_eff == 1
+        # Identical columns -> N_eff == 1 (default skips Jacobi; extended computes spectral entropy)
         base = [math.sin(i * 0.2) for i in range(120)]
-        ne_dup = stats_math.effective_num_trials([base, [2.0 * v for v in base], [0.5 * v for v in base]])
+        ne_dup_core = stats_math.effective_num_trials([base, [2.0 * v for v in base], [0.5 * v for v in base]])
+        self.assertAlmostEqual(ne_dup_core["n_eff_pr"], 1.0, places=6)
+        self.assertIsNone(ne_dup_core["n_eff_entropy"])
+        self.assertFalse(ne_dup_core["spectral_computed"])
+
+        ne_dup = stats_math.effective_num_trials(
+            [base, [2.0 * v for v in base], [0.5 * v for v in base]],
+            compute_spectral=True,
+        )
         self.assertAlmostEqual(ne_dup["n_eff_pr"], 1.0, places=6)
         self.assertAlmostEqual(ne_dup["n_eff_entropy"], 1.0, places=6)
+        self.assertTrue(ne_dup["converged"])
 
         # Orthogonal / uncorrelated columns -> N_eff close to N
         rng = random.Random(99)
         indep = [[rng.gauss(0.0, 1.0) for _ in range(400)] for _ in range(5)]
-        ne_ind = stats_math.effective_num_trials(indep)
+        ne_ind = stats_math.effective_num_trials(indep, compute_spectral=True)
         self.assertGreater(ne_ind["n_eff_pr"], 4.5)
         self.assertLessEqual(ne_ind["n_eff_pr"], 5.0 + 1e-9)
         self.assertGreater(ne_ind["n_eff_entropy"], 4.7)

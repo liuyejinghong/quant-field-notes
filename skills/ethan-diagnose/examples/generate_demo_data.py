@@ -244,5 +244,200 @@ def generate(out_dir: Path, seed: int = 42) -> None:
     print(f"Generated {len(trade_rows)} trades, {len(anchor_rows)} anchor bars, {len(fine_rows)} fine bars in {out_dir}")
 
 
+def generate_live_demo(out_dir: Path, seed: int = 77) -> None:
+    """Generate compact paired live-vs-reference demo dataset matching examples/live-autopsy.toml."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(seed)
+    # 6 days spanning 2026-10-27..2026-11-02 (144h = 8,640 1m bars, crossing Oct/Nov boundary; >=50h warmup for MA50)
+    base_ts = int(datetime(2026, 10, 27, 0, 0, tzinfo=timezone.utc).timestamp())
+    n_hours = 144
+    dom = "ETH"
+    price = 3000.0
+    fine_by_hour: dict[int, list[tuple[int, float, float, float, float]]] = {}
+    for h in range(n_hours):
+        h_ts = base_ts + h * 3600
+        mlist: list[tuple[int, float, float, float, float]] = []
+        for m in range(60):
+            m_ts = h_ts + m * 60
+            o = price
+            c = max(50.0, o * (1.0 + rng.gauss(0.0, 0.0012)))
+            hi = max(o, c) * (1.0 + abs(rng.gauss(0.0, 0.0008)))
+            lo = min(o, c) * (1.0 - abs(rng.gauss(0.0, 0.0008)))
+            mlist.append(_valid_bar(m_ts, o, hi, lo, c))
+            price = c
+        fine_by_hour[h] = mlist
+
+    live_rows: list[dict[str, object]] = []
+    ref_rows: list[dict[str, object]] = []
+    tid = 1
+    rid = 1
+
+    # 3 non-strategy hygiene trades (manual / bug / probe)
+    for idx, (tag, is_man) in enumerate((("manual", "true"), ("bug", "false"), ("probe", "false"))):
+        eh = 54 + idx * 2
+        e_ts = base_ts + eh * 3600
+        x_ts = e_ts + 1800
+        ep = fine_by_hour[eh][0][1]
+        xp = fine_by_hour[eh][30][4]
+        notl = 1000.0
+        gross = round(notl * (xp - ep) / ep, 4)
+        fee = round(notl * 0.0008, 4)
+        fund = 0.0
+        net = round(gross - fee + fund, 4)
+        live_rows.append(
+            {
+                "trade_id": f"L{tid:03d}",
+                "domain": dom,
+                "entry_ts": _iso(e_ts),
+                "exit_ts": _iso(x_ts),
+                "side": "long",
+                "entry_price": f"{ep:.4f}",
+                "exit_price": f"{xp:.4f}",
+                "return": f"{net / notl:.6f}",
+                "gross_pnl": f"{gross:.4f}",
+                "fee": f"{fee:.4f}",
+                "funding": f"{fund:.4f}",
+                "net_pnl": f"{net:.4f}",
+                "notional": f"{notl:.2f}",
+                "leverage": "2.0",
+                "rule": "ops_override",
+                "exit_reason": "manual_close",
+                "audit_tag": tag,
+                "is_manual": is_man,
+            }
+        )
+        tid += 1
+
+    # 38 clean strategy trades across hours 60..136 (crossing 2026-10 -> 2026-11)
+    for k in range(38):
+        eh = 60 + k * 2
+        if eh + 2 >= n_hours:
+            break
+        e_ts = base_ts + eh * 3600
+        x_ts = e_ts + 3600
+        side = 1 if k % 2 == 0 else -1
+        rule = ("trend_breakout", "pullback_entry", "band_reversion")[k % 3]
+        ref_ep = fine_by_hour[eh][0][1]
+        ref_xp = fine_by_hour[eh][59][4]
+        # Realistic slight adverse entry slippage (~4 bps)
+        live_ep = ref_ep * (1.0 + side * 0.0004)
+        live_xp = ref_xp * (1.0 - side * 0.0002)
+        notl = 5000.0 if (k % 5 == 0) else 2000.0
+        gross_ret = side * (live_xp - live_ep) / live_ep
+        gross = round(notl * gross_ret, 4)
+        fee = round(notl * 0.0008, 4)
+        fund = round(notl * rng.uniform(-0.0002, 0.0001), 4)
+        net = round(gross - fee + fund, 4)
+        net_ret = net / notl
+        if net_ret < -0.0001:
+            exit_reason = "anchor_stop" if k % 3 == 0 else ("reverse_exit" if k % 3 == 1 else "hard_stop")
+        else:
+            exit_reason = "trailing_tp"
+        live_rows.append(
+            {
+                "trade_id": f"L{tid:03d}",
+                "domain": dom,
+                "entry_ts": _iso(e_ts),
+                "exit_ts": _iso(x_ts),
+                "side": "long" if side > 0 else "short",
+                "entry_price": f"{live_ep:.4f}",
+                "exit_price": f"{live_xp:.4f}",
+                "return": f"{net_ret:.6f}",
+                "gross_pnl": f"{gross:.4f}",
+                "fee": f"{fee:.4f}",
+                "funding": f"{fund:.4f}",
+                "net_pnl": f"{net:.4f}",
+                "notional": f"{notl:.2f}",
+                "leverage": "2.0",
+                "rule": rule,
+                "exit_reason": exit_reason,
+                "audit_tag": "strategy",
+                "is_manual": "false",
+            }
+        )
+        tid += 1
+
+        # Match 35 of 38 in reference backtest (leave 3 live-only)
+        if k % 12 != 11:
+            ref_net_ret = side * (ref_xp - ref_ep) / ref_ep - 0.0006
+            ref_rows.append(
+                {
+                    "trade_id": f"R{rid:03d}",
+                    "domain": dom,
+                    "entry_ts": _iso(e_ts),
+                    "exit_ts": _iso(x_ts),
+                    "side": "long" if side > 0 else "short",
+                    "entry_price": f"{ref_ep:.4f}",
+                    "exit_price": f"{ref_xp:.4f}",
+                    "return": f"{ref_net_ret:.6f}",
+                    "rule": rule,
+                    "exit_reason": exit_reason,
+                }
+            )
+            rid += 1
+
+    # Add 2 missed reference-only opportunity trades
+    for eh in (137, 139):
+        e_ts = base_ts + eh * 3600
+        x_ts = e_ts + 3600
+        ep = fine_by_hour[eh][0][1]
+        xp = fine_by_hour[eh][59][4]
+        ref_rows.append(
+            {
+                "trade_id": f"R{rid:03d}",
+                "domain": dom,
+                "entry_ts": _iso(e_ts),
+                "exit_ts": _iso(x_ts),
+                "side": "long",
+                "entry_price": f"{ep:.4f}",
+                "exit_price": f"{xp:.4f}",
+                "return": f"{((xp - ep) / ep) - 0.0006:.6f}",
+                "rule": "trend_breakout",
+                "exit_reason": "trailing_tp",
+            }
+        )
+        rid += 1
+
+    bars_1m_rows: list[dict[str, object]] = []
+    bars_1h_rows: list[dict[str, object]] = []
+    for h in range(n_hours):
+        mlist = fine_by_hour[h]
+        bars_1h_rows.append(
+            {
+                "domain": dom,
+                "ts": _iso(mlist[0][0]),
+                "open": f"{mlist[0][1]:.4f}",
+                "high": f"{max(b[2] for b in mlist):.4f}",
+                "low": f"{min(b[3] for b in mlist):.4f}",
+                "close": f"{mlist[-1][4]:.4f}",
+            }
+        )
+        for m_ts, mo, mhi, mlo, mcl in mlist:
+            bars_1m_rows.append(
+                {
+                    "domain": dom,
+                    "ts": _iso(m_ts),
+                    "open": f"{mo:.4f}",
+                    "high": f"{mhi:.4f}",
+                    "low": f"{mlo:.4f}",
+                    "close": f"{mcl:.4f}",
+                }
+            )
+
+    def _write_csv(path: Path, rows: list[dict[str, object]]) -> None:
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    _write_csv(out_dir / "live_trades.csv", live_rows)
+    _write_csv(out_dir / "reference_backtest_trades.csv", ref_rows)
+    _write_csv(out_dir / "bars_1m.csv", bars_1m_rows)
+    _write_csv(out_dir / "bars_1h.csv", bars_1h_rows)
+    print(f"Generated live demo: {len(live_rows)} live trades, {len(ref_rows)} ref trades, {len(bars_1h_rows)} 1h bars, {len(bars_1m_rows)} 1m bars in {out_dir}")
+
+
 if __name__ == "__main__":
-    generate(Path(__file__).resolve().parent / "data")
+    data_dir = Path(__file__).resolve().parent / "data"
+    generate(data_dir)
+    generate_live_demo(data_dir)

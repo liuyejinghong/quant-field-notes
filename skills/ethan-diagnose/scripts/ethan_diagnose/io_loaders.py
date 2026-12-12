@@ -1,16 +1,19 @@
-"""Schema-validated loaders for trades, reference trades, OHLCV bars, and causal pre-entry features."""
+"""Schema-validated loaders for trades, reference trades, columnar OHLCV bars, and causal pre-entry features."""
 
 from __future__ import annotations
 
+import csv
 import math
+from array import array
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from .records import (
     LoaderError,
+    _validate_csv_headers,
+    iter_records,
     read_headers,
-    read_records,
     resolve_data_path,
     to_bool,
     to_float,
@@ -19,6 +22,80 @@ from .records import (
 from .time_utils import NS_PER_SEC, parse_side, parse_timestamp_ns, sec_to_ns
 
 VALID_RETURN_BASES = ("notional_net", "margin_net", "unknown")
+VALID_TIMESTAMP_FORMATS = ("auto", "iso8601-aware", "iso8601-naive-utc", "unix-s", "unix-ms", "unix-us", "unix-ns")
+
+BUILTIN_FILTER_FIELDS = frozenset({"trade_id", "domain", "rule", "exit_reason", "side"})
+OUTCOME_COL_NAMES = frozenset(
+    {
+        "return",
+        "ret",
+        "net_ret",
+        "net_return",
+        "gross_ret",
+        "gross_return",
+        "pnl",
+        "net_pnl",
+        "gross_pnl",
+        "pnl_amount",
+        "gross_amount",
+        "mae",
+        "mfe",
+        "profit",
+        "loss",
+    }
+)
+FEATURE_OUTCOME_BLACKLIST = OUTCOME_COL_NAMES | frozenset(
+    {
+        "exit_price",
+        "exit_ts",
+        "exit_reason",
+        "tp_reached",
+        "is_win",
+        "win",
+        "label",
+        "target",
+        "y",
+        "outcome",
+    }
+)
+
+
+def normalize_return_basis(raw: Any, label: str) -> str:
+    if raw is None:
+        return "notional_net"
+    s = str(raw).strip()
+    if s == "net":
+        return "notional_net"
+    if s not in VALID_RETURN_BASES:
+        raise LoaderError(f"[{label}].return_basis must be one of {VALID_RETURN_BASES} (or 'net'), got {raw!r}")
+    return s
+
+
+def resolve_time_options(cfg: dict[str, Any], label: str) -> tuple[str, str]:
+    """Resolve (timestamp_unit, naive_timezone) honoring optional timestamp_format."""
+    ts_fmt = cfg.get("timestamp_format")
+    default_unit = "auto"
+    default_tz = "UTC"
+    if ts_fmt is not None:
+        if not isinstance(ts_fmt, str) or ts_fmt not in VALID_TIMESTAMP_FORMATS:
+            raise LoaderError(
+                f"[{label}].timestamp_format must be one of {VALID_TIMESTAMP_FORMATS}, got {ts_fmt!r}"
+            )
+        if ts_fmt == "iso8601-aware":
+            default_tz = "reject"
+        elif ts_fmt == "iso8601-naive-utc":
+            default_tz = "UTC"
+        elif ts_fmt == "unix-s":
+            default_unit = "s"
+        elif ts_fmt == "unix-ms":
+            default_unit = "ms"
+        elif ts_fmt == "unix-us":
+            default_unit = "us"
+        elif ts_fmt == "unix-ns":
+            default_unit = "ns"
+    ts_unit = str(cfg.get("timestamp_unit", default_unit))
+    naive_tz = str(cfg.get("naive_timezone", default_tz))
+    return ts_unit, naive_tz
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,7 +125,7 @@ class TradeRecord:
     notional: float | None = None
     leverage: float | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
-    # Exact nanosecond timestamps and contract provenance (P0-02, P0-03, P0-05, P0-16)
+    # Exact nanosecond timestamps and contract provenance
     entry_ts_ns: int | None = None
     exit_ts_ns: int | None = None
     return_basis: str = "notional_net"
@@ -71,12 +148,12 @@ class BarSeries:
     domain: str
     ts_convention: str  # "bar_open" or "bar_close"
     bar_seconds: float
-    ts: list[float]
-    open: list[float]
-    high: list[float]
-    low: list[float]
-    close: list[float]
-    ts_ns: list[int] | None = None
+    ts: Sequence[float]
+    open: Sequence[float]
+    high: Sequence[float]
+    low: Sequence[float]
+    close: Sequence[float]
+    ts_ns: Sequence[int] | None = None
     bar_ns: int | None = None
 
 
@@ -88,7 +165,7 @@ class FeatureTable:
     lookahead_checked: bool
     causality_status: str = "verified_timestamp"
     rows_by_key: dict[tuple[str, str], list[float | None]] = field(default_factory=dict)
-    audit: dict[str, int] = field(default_factory=dict)
+    audit: dict[str, Any] = field(default_factory=dict)
 
     def lookup(self, domain: str, trade_id: str) -> list[float | None] | None:
         if self.rows_by_key:
@@ -103,13 +180,15 @@ def _require_col_in(avail_cols: set[str], col: str, label: str) -> None:
         raise LoaderError(f"Required/configured column {col!r} missing in {label}; available: {sorted(avail_cols)}")
 
 
-def _collect_available_columns(path: Path, rows: list[dict[str, Any]]) -> set[str]:
+def _collect_available_columns(path: Path, rows: list[dict[str, Any]] | None = None) -> set[str]:
     if path.suffix.lower() == ".csv":
         return set(read_headers(path))
-    cols: set[str] = set()
-    for r in rows:
-        cols.update(r.keys())
-    return cols
+    if rows is not None:
+        cols: set[str] = set()
+        for r in rows:
+            cols.update(r.keys())
+        return cols
+    return set(read_headers(path))
 
 
 def _validate_col_name(val: Any, key: str, label: str) -> str | None:
@@ -139,11 +218,32 @@ def _parse_cost_pair(
     return amt, ret_dec
 
 
+def validate_metadata_col_aliases(
+    metadata_cols: dict[str, str],
+    outcome_cols: set[str],
+    label: str,
+) -> None:
+    """Reject metadata_cols aliases that shadow built-in fields or point to return/outcome columns."""
+    forbidden_targets = {c.strip().lower() for c in outcome_cols if c} | OUTCOME_COL_NAMES
+    for logical_k, raw_c in metadata_cols.items():
+        if not isinstance(logical_k, str) or not logical_k.strip():
+            raise LoaderError(f"[{label}].metadata_cols keys must be non-empty strings")
+        if not isinstance(raw_c, str) or not raw_c.strip():
+            raise LoaderError(f"[{label}].metadata_cols[{logical_k!r}] must be a non-empty string")
+        lk_norm = logical_k.strip().lower()
+        if lk_norm in BUILTIN_FILTER_FIELDS:
+            raise LoaderError(
+                f"[{label}].metadata_cols[{logical_k!r}] cannot override built-in field {lk_norm!r}"
+            )
+        rc_norm = raw_c.strip().lower()
+        if rc_norm in forbidden_targets:
+            raise LoaderError(
+                f"[{label}].metadata_cols[{logical_k!r}]={raw_c!r} cannot map to return/outcome column {raw_c!r}"
+            )
+
+
 def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades") -> list[TradeRecord]:
     path = resolve_data_path(cfg.get("file"), base_dir)
-    rows = read_records(path)
-    if not rows:
-        raise LoaderError(f"Trades dataset is empty ({label}): {path}")
 
     id_col = _validate_col_name(cfg.get("id_col", "trade_id"), "id_col", label) or "trade_id"
     entry_ts_col = _validate_col_name(cfg.get("entry_ts_col", "entry_ts"), "entry_ts_col", label) or "entry_ts"
@@ -156,13 +256,9 @@ def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades
         raise LoaderError(f"[{label}].return_unit must be 'decimal' or 'percent', got {return_unit!r}")
     scale = 0.01 if return_unit == "percent" else 1.0
 
-    return_basis = str(cfg.get("return_basis", "notional_net"))
-    if return_basis not in VALID_RETURN_BASES:
-        raise LoaderError(f"[{label}].return_basis must be one of {VALID_RETURN_BASES}, got {return_basis!r}")
+    return_basis = normalize_return_basis(cfg.get("return_basis", "notional_net"), label)
     allow_cross_notional = return_basis == "notional_net"
-
-    ts_unit = str(cfg.get("timestamp_unit", "auto"))
-    naive_tz = str(cfg.get("naive_timezone", "UTC"))
+    ts_unit, naive_tz = resolve_time_options(cfg, label)
 
     rule_col = _validate_col_name(cfg.get("rule_col"), "rule_col", label)
     exit_reason_col = _validate_col_name(cfg.get("exit_reason_col"), "exit_reason_col", label)
@@ -188,13 +284,23 @@ def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades
     gross_amount_col = _validate_col_name(cfg.get("gross_amount_col"), "gross_amount_col", label)
     notional_col = _validate_col_name(cfg.get("notional_col"), "notional_col", label)
     leverage_col = _validate_col_name(cfg.get("leverage_col"), "leverage_col", label)
-    fee_unit = cfg.get("fee_unit")  # "amount" | "decimal" | "percent" | None
+    fee_unit = cfg.get("fee_unit")
     fee_sign = cfg.get("fee_sign", "cost_positive")
-    funding_unit = cfg.get("funding_unit")  # "amount" | "decimal" | "percent" | None
+    funding_unit = cfg.get("funding_unit")
     funding_sign = cfg.get("funding_sign", "signed")
     metadata_cols: dict[str, str] = dict(cfg.get("metadata_cols") or {})
 
-    # P0-01: Validate ALL required and explicitly configured optional columns exist in dataset headers
+    outcome_cols = {
+        c
+        for c in (return_col, gross_return_col, pnl_amount_col, gross_amount_col, mae_col, mfe_col)
+        if c is not None
+    }
+    validate_metadata_col_aliases(metadata_cols, outcome_cols, label)
+
+    rows = list(iter_records(path))
+    if not rows:
+        raise LoaderError(f"Trades dataset is empty ({label}): {path}")
+
     avail_cols = _collect_available_columns(path, rows)
     for col in (id_col, entry_ts_col, exit_ts_col, side_col, entry_price_col, return_col):
         _require_col_in(avail_cols, col, label)
@@ -219,15 +325,12 @@ def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades
         if opt_col:
             _require_col_in(avail_cols, opt_col, label)
     for logical_k, raw_c in metadata_cols.items():
-        if not isinstance(raw_c, str) or not raw_c.strip():
-            raise LoaderError(f"[{label}].metadata_cols[{logical_k!r}] must be a non-empty string")
         if raw_c not in avail_cols:
             raise LoaderError(
                 f"Configured metadata column {raw_c!r} (for {logical_k!r}) missing in {label}; "
                 f"available: {sorted(avail_cols)}"
             )
 
-    # P0-03: Never silently guess 'amount' when notional/amount cols are present alongside fee/funding
     has_amt_context = bool(pnl_amount_col or gross_amount_col or notional_col)
     if fee_col and not fee_unit:
         if has_amt_context:
@@ -398,13 +501,13 @@ def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades
     return out
 
 
-def _infer_bar_ns(ts_ns_list: list[int]) -> int:
-    if len(ts_ns_list) < 2:
+def _infer_bar_ns(ts_ns_arr: Sequence[int]) -> int:
+    if len(ts_ns_arr) < 2:
         return 3600 * NS_PER_SEC
     diffs = sorted(
-        ts_ns_list[i + 1] - ts_ns_list[i]
-        for i in range(min(len(ts_ns_list) - 1, 500))
-        if ts_ns_list[i + 1] > ts_ns_list[i]
+        ts_ns_arr[i + 1] - ts_ns_arr[i]
+        for i in range(min(len(ts_ns_arr) - 1, 500))
+        if ts_ns_arr[i + 1] > ts_ns_arr[i]
     )
     if not diffs:
         raise LoaderError("OHLCV timestamps are not strictly increasing")
@@ -415,7 +518,93 @@ def _ohlc_equal(a: tuple[float, float, float, float], b: tuple[float, float, flo
     return all(abs(x - y) <= 1e-12 * max(1.0, abs(x), abs(y)) for x, y in zip(a, b))
 
 
+class _ColumnarBarAccum:
+    """Streaming columnar accumulator writing directly into compact C arrays ('q'/'d')."""
+
+    __slots__ = ("ts_ns", "open", "high", "low", "close", "row_idx", "is_sorted", "prev_ts")
+
+    def __init__(self) -> None:
+        self.ts_ns: array[int] = array("q")
+        self.open: array[float] = array("d")
+        self.high: array[float] = array("d")
+        self.low: array[float] = array("d")
+        self.close: array[float] = array("d")
+        self.row_idx: array[int] = array("q")
+        self.is_sorted: bool = True
+        self.prev_ts: int | None = None
+
+    def append(self, ts_ns: int, op: float, hi: float, lo: float, cl: float, idx: int, dom: str, label: str) -> None:
+        if self.prev_ts is not None:
+            if ts_ns == self.prev_ts and self.is_sorted:
+                prev_ohlc = (self.open[-1], self.high[-1], self.low[-1], self.close[-1])
+                if not _ohlc_equal(prev_ohlc, (op, hi, lo, cl)):
+                    raise LoaderError(
+                        f"Conflicting duplicate OHLCV bar at timestamp {ts_ns / NS_PER_SEC} for domain {dom!r} "
+                        f"in {label} (rows {self.row_idx[-1]} and {idx})"
+                    )
+                return
+            if ts_ns < self.prev_ts:
+                self.is_sorted = False
+        self.ts_ns.append(ts_ns)
+        self.open.append(op)
+        self.high.append(hi)
+        self.low.append(lo)
+        self.close.append(cl)
+        self.row_idx.append(idx)
+        self.prev_ts = ts_ns
+
+    def finalize(self, dom: str, ts_convention: str, explicit_bar_sec: float | None, label: str) -> BarSeries:
+        ts_ns = self.ts_ns
+        op_arr = self.open
+        hi_arr = self.high
+        lo_arr = self.low
+        cl_arr = self.close
+        ridx_arr = self.row_idx
+
+        if not self.is_sorted:
+            n = len(ts_ns)
+            order = sorted(range(n), key=lambda i: (ts_ns[i], ridx_arr[i]))
+            s_ts = array("q")
+            s_op = array("d")
+            s_hi = array("d")
+            s_lo = array("d")
+            s_cl = array("d")
+            s_ridx = array("q")
+            for k in order:
+                t_k = ts_ns[k]
+                if s_ts and s_ts[-1] == t_k:
+                    if not _ohlc_equal((s_op[-1], s_hi[-1], s_lo[-1], s_cl[-1]), (op_arr[k], hi_arr[k], lo_arr[k], cl_arr[k])):
+                        raise LoaderError(
+                            f"Conflicting duplicate OHLCV bar at timestamp {t_k / NS_PER_SEC} for domain {dom!r} "
+                            f"in {label} (rows {s_ridx[-1]} and {ridx_arr[k]})"
+                        )
+                    continue
+                s_ts.append(t_k)
+                s_op.append(op_arr[k])
+                s_hi.append(hi_arr[k])
+                s_lo.append(lo_arr[k])
+                s_cl.append(cl_arr[k])
+                s_ridx.append(ridx_arr[k])
+            ts_ns, op_arr, hi_arr, lo_arr, cl_arr = s_ts, s_op, s_hi, s_lo, s_cl
+
+        ts_sec = array("d", (x / NS_PER_SEC for x in ts_ns))
+        bar_ns = sec_to_ns(float(explicit_bar_sec)) if explicit_bar_sec is not None else _infer_bar_ns(ts_ns)
+        return BarSeries(
+            domain=dom,
+            ts_convention=ts_convention,
+            bar_seconds=bar_ns / NS_PER_SEC,
+            ts=ts_sec,
+            open=op_arr,
+            high=hi_arr,
+            low=lo_arr,
+            close=cl_arr,
+            ts_ns=ts_ns,
+            bar_ns=bar_ns,
+        )
+
+
 def load_ohlcv(cfg: dict[str, Any], base_dir: Path, label: str) -> dict[str, BarSeries]:
+    """Stream OHLCV bars directly into compact array('q')/array('d') columns with strict OHLC invariants."""
     path = resolve_data_path(cfg.get("file"), base_dir)
     ts_col = _validate_col_name(cfg.get("ts_col", "ts"), "ts_col", label) or "ts"
     open_col = _validate_col_name(cfg.get("open_col", "open"), "open_col", label) or "open"
@@ -431,38 +620,28 @@ def load_ohlcv(cfg: dict[str, Any], base_dir: Path, label: str) -> dict[str, Bar
     )
     ts_convention = str(cfg.get("ts_convention", "bar_open"))
     explicit_bar_sec = cfg.get("bar_seconds")
-    ts_unit = str(cfg.get("timestamp_unit", "auto"))
-    naive_tz = str(cfg.get("naive_timezone", "UTC"))
+    ts_unit, naive_tz = resolve_time_options(cfg, label)
 
-    cols = [ts_col, open_col, high_col, low_col, close_col]
+    req_cols = [ts_col, open_col, high_col, low_col, close_col]
     if domain_col:
-        cols.append(domain_col)
-    rows = read_records(path, columns=cols if path.suffix.lower() == ".parquet" else None)
-    if not rows:
-        raise LoaderError(f"OHLCV dataset is empty ({label}): {path}")
+        req_cols.append(domain_col)
 
-    # P0-01: Validate ALL required and explicitly configured optional columns (including domain_col!)
-    avail_cols = _collect_available_columns(path, rows)
-    for col in (ts_col, open_col, high_col, low_col, close_col):
-        _require_col_in(avail_cols, col, label)
-    if domain_col:
-        _require_col_in(avail_cols, domain_col, label)
+    accums: dict[str, _ColumnarBarAccum] = {}
+    row_count = 0
 
-    grouped: dict[str, list[tuple[int, float, float, float, float, int]]] = {}
-    for idx, row in enumerate(rows, start=1):
-        ts_ns = parse_timestamp_ns(row.get(ts_col), ts_col, idx, timestamp_unit=ts_unit, naive_timezone=naive_tz)
-        op = to_float(row.get(open_col), open_col, idx)
-        hi = to_float(row.get(high_col), high_col, idx)
-        lo = to_float(row.get(low_col), low_col, idx)
-        cl = to_float(row.get(close_col), close_col, idx)
+    def _ingest_bar(raw_ts: Any, raw_o: Any, raw_h: Any, raw_l: Any, raw_c: Any, raw_dom: Any, idx: int) -> None:
+        ts_ns = parse_timestamp_ns(raw_ts, ts_col, idx, timestamp_unit=ts_unit, naive_timezone=naive_tz)
+        op = to_float(raw_o, open_col, idx)
+        hi = to_float(raw_h, high_col, idx)
+        lo = to_float(raw_l, low_col, idx)
+        cl = to_float(raw_c, close_col, idx)
 
-        # P0-09: Strict positive OHLC and invariant low <= min(open, close) <= max(open, close) <= high
         if op <= 0.0 or hi <= 0.0 or lo <= 0.0 or cl <= 0.0:
             raise LoaderError(
                 f"Non-positive OHLC price (o={op}, h={hi}, l={lo}, c={cl}) in {label} at row {idx}"
             )
-        body_lo = min(op, cl)
-        body_hi = max(op, cl)
+        body_lo = op if op < cl else cl
+        body_hi = cl if op < cl else op
         if hi < lo or lo > body_lo + 1e-12 or hi < body_hi - 1e-12:
             raise LoaderError(
                 f"Invalid OHLCV bar invariant (o={op}, h={hi}, l={lo}, c={cl}; "
@@ -470,7 +649,6 @@ def load_ohlcv(cfg: dict[str, Any], base_dir: Path, label: str) -> dict[str, Bar
             )
 
         if domain_col:
-            raw_dom = row.get(domain_col)
             dom_s = "" if raw_dom is None else str(raw_dom).strip()
             if not dom_s:
                 if has_explicit_default_domain:
@@ -484,45 +662,80 @@ def load_ohlcv(cfg: dict[str, Any], base_dir: Path, label: str) -> dict[str, Bar
         else:
             dom = default_domain
 
-        grouped.setdefault(dom, []).append((ts_ns, op, hi, lo, cl, idx))
+        acc = accums.get(dom)
+        if acc is None:
+            acc = _ColumnarBarAccum()
+            accums[dom] = acc
+        acc.append(ts_ns, op, hi, lo, cl, idx, dom, label)
 
-    result: dict[str, BarSeries] = {}
-    for dom, items in grouped.items():
-        items.sort(key=lambda x: (x[0], x[5]))
-        dedup: list[tuple[int, float, float, float, float, int]] = []
-        for item in items:
-            if dedup and dedup[-1][0] == item[0]:
-                prev = dedup[-1]
-                if not _ohlc_equal((prev[1], prev[2], prev[3], prev[4]), (item[1], item[2], item[3], item[4])):
-                    raise LoaderError(
-                        f"Conflicting duplicate OHLCV bar at timestamp {item[0] / NS_PER_SEC} for domain {dom!r} "
-                        f"in {label} (rows {prev[5]} and {item[5]})"
-                    )
-                continue
-            dedup.append(item)
+    if path.suffix.lower() == ".csv":
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.reader(handle)
+            try:
+                raw_headers = next(reader)
+            except StopIteration as exc:
+                raise LoaderError(f"CSV file has no header row: {path}") from exc
+            headers = _validate_csv_headers(raw_headers, path)
+            col_pos = {h: i for i, h in enumerate(headers)}
+            avail_cols = set(headers)
+            for col in req_cols:
+                _require_col_in(avail_cols, col, label)
+            n_cols = len(headers)
+            i_ts = col_pos[ts_col]
+            i_o = col_pos[open_col]
+            i_h = col_pos[high_col]
+            i_l = col_pos[low_col]
+            i_c = col_pos[close_col]
+            i_dom = col_pos[domain_col] if domain_col else -1
+            for lineno, values in enumerate(reader, start=2):
+                if not values or all(not cell.strip() for cell in values):
+                    continue
+                if len(values) != n_cols:
+                    raise LoaderError(f"CSV row {lineno} in {path} has {len(values)} fields, expected {n_cols}")
+                row_count += 1
+                _ingest_bar(
+                    values[i_ts],
+                    values[i_o],
+                    values[i_h],
+                    values[i_l],
+                    values[i_c],
+                    values[i_dom] if i_dom >= 0 else None,
+                    row_count,
+                )
+    else:
+        seen_cols: set[str] = set()
+        proj_cols = req_cols if path.suffix.lower() == ".parquet" else None
+        for idx, row in enumerate(iter_records(path, columns=proj_cols), start=1):
+            row_count = idx
+            if idx == 1:
+                seen_cols.update(row.keys())
+                for col in req_cols:
+                    if col not in seen_cols:
+                        # Check full header set before failing (in case sparse JSON object omitted optional col on row 1)
+                        all_h = _collect_available_columns(path)
+                        _require_col_in(all_h, col, label)
+            _ingest_bar(
+                row.get(ts_col),
+                row.get(open_col),
+                row.get(high_col),
+                row.get(low_col),
+                row.get(close_col),
+                row.get(domain_col) if domain_col else None,
+                idx,
+            )
 
-        ts_ns_list = [x[0] for x in dedup]
-        ts_list = [x / NS_PER_SEC for x in ts_ns_list]
-        bar_ns = sec_to_ns(float(explicit_bar_sec)) if explicit_bar_sec is not None else _infer_bar_ns(ts_ns_list)
-        bar_sec = bar_ns / NS_PER_SEC
-        result[dom] = BarSeries(
-            domain=dom,
-            ts_convention=ts_convention,
-            bar_seconds=bar_sec,
-            ts=ts_list,
-            open=[x[1] for x in dedup],
-            high=[x[2] for x in dedup],
-            low=[x[3] for x in dedup],
-            close=[x[4] for x in dedup],
-            ts_ns=ts_ns_list,
-            bar_ns=bar_ns,
-        )
-    return result
+    if row_count == 0:
+        raise LoaderError(f"OHLCV dataset is empty ({label}): {path}")
+
+    return {
+        dom: acc.finalize(dom, ts_convention, explicit_bar_sec, label)
+        for dom, acc in accums.items()
+    }
 
 
 def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]) -> FeatureTable:
     path = resolve_data_path(cfg.get("file"), base_dir)
-    rows = read_records(path)
+    rows = list(iter_records(path))
     if not rows:
         raise LoaderError(f"Features dataset is empty: {path}")
 
@@ -538,8 +751,7 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
     explicit_cols = cfg.get("feature_cols")
     feature_groups = cfg.get("feature_groups") or {}
     allow_unverified = bool(cfg.get("allow_unverified_causality", False))
-    ts_unit = str(cfg.get("timestamp_unit", "auto"))
-    naive_tz = str(cfg.get("naive_timezone", "UTC"))
+    ts_unit, naive_tz = resolve_time_options(cfg, "inputs.features")
 
     avail_cols = _collect_available_columns(path, rows)
     _require_col_in(avail_cols, id_col, "inputs.features")
@@ -554,13 +766,30 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
     if domain_col:
         meta_cols.add(domain_col)
 
+    excluded_outcome_cols: list[str] = []
+    auto_warnings: list[str] = []
     if explicit_cols is not None:
         feature_names = [str(c) for c in explicit_cols]
         for col in feature_names:
             _require_col_in(avail_cols, col, "inputs.features")
     else:
         ordered_cols = read_headers(path) if path.suffix.lower() == ".csv" else list(rows[0].keys())
-        feature_names = [k for k in ordered_cols if k not in meta_cols]
+        feature_names = []
+        for k in ordered_cols:
+            if k in meta_cols:
+                continue
+            if k.strip().lower() in FEATURE_OUTCOME_BLACKLIST:
+                excluded_outcome_cols.append(k)
+                continue
+            feature_names.append(k)
+        if excluded_outcome_cols:
+            auto_warnings.append(
+                f"inputs.features.feature_cols not configured; auto-excluded ledger outcome column(s): {excluded_outcome_cols}"
+            )
+        else:
+            auto_warnings.append(
+                "inputs.features.feature_cols not configured; auto-discovered feature columns (specify feature_cols explicitly for strict auditing)"
+            )
     if not feature_names:
         raise LoaderError("No numeric feature columns found in inputs.features")
 
@@ -622,7 +851,6 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
                 orphan_feature_rows += 1
             key = (matched_trade.domain, tid) if matched_trade is not None else (default_domain, tid)
 
-        # P0-02: Exact integer nanosecond causality gate — zero future tolerance
         if feature_ts_col and matched_trade is not None:
             fts_ns = parse_timestamp_ns(
                 row.get(feature_ts_col),
@@ -657,13 +885,15 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
         if (vals := rows_by_key.get((t.domain, t.trade_id))) is not None
         and any(v is not None and math.isfinite(v) for v in vals)
     )
-    audit = {
+    audit: dict[str, Any] = {
         "feature_rows": len(rows),
         "matched_trades": matched_trades_n,
         "usable_matched_trades": usable_matched_n,
         "trades_missing_features": len(trades) - matched_trades_n,
         "orphan_feature_rows": orphan_feature_rows,
         "domain_mismatch_rows": domain_mismatch_rows,
+        "excluded_outcome_cols": excluded_outcome_cols,
+        "warnings": auto_warnings,
     }
     return FeatureTable(
         feature_names=feature_names,

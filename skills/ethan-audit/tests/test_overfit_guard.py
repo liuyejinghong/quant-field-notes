@@ -268,14 +268,30 @@ class TestOverfitGuardEndToEnd(unittest.TestCase):
                 ])
             self.assertEqual(rc, 0)
             data = json.loads(out_json.read_text(encoding="utf-8"))
-            self.assertIsNone(data["meta"]["composite_score"])
-            self.assertIn("layer4.psr_dsr", data["definitions"])
-            self.assertIn("source_url", data["definition_metadata"]["layer4.hansen_spa"])
+            self.assertEqual(data["schema_version"], 2)
+            self.assertNotIn("composite_score", data["meta"])
+            self.assertNotIn("definitions", data)
+            self.assertNotIn("definition_metadata", data)
+            self.assertIn("L4.dsr", data["checks"])
+            self.assertEqual(data["checks"]["L4.dsr"]["definition_ref"], "L4.dsr")
             self.assertEqual(data["layers"]["layer1_compounding_edge"]["signal"], "clear")
             self.assertEqual(data["layers"]["layer5_parameter_plateau"]["signal"], "clear")
             self.assertFalse(data["layers"]["layer6_friction_and_transfer"]["cross_domain_transfer"]["lie_detector_alert"])
             self.assertIn("六层总览", out_md.read_text(encoding="utf-8"))
             self.assertIn("synthetic-strategy", html.read_text(encoding="utf-8"))
+
+            # --include-definitions embeds static definitions & metadata on demand
+            inc_json = root / "good_with_defs.json"
+            with redirect_stdout(io.StringIO()):
+                rc_defs = overfit_guard.main([
+                    "--config", str(good_cfg),
+                    "--json", str(inc_json),
+                    "--include-definitions",
+                ])
+            self.assertEqual(rc_defs, 0)
+            defs_data = json.loads(inc_json.read_text(encoding="utf-8"))
+            self.assertIn("L4.dsr", defs_data["definitions"])
+            self.assertIn("source_url", defs_data["definition_metadata"]["L4.spa"])
 
             # Overfit scenario must trigger warnings on L2, L3, L5, L6
             bad_cfg = _build_synthetic_suite(root / "bad", overfit_mode=True)

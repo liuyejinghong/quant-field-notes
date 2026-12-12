@@ -1,0 +1,126 @@
+{
+  "catalog_version": "diagnose-metrics-v3",
+  "tool": "ethan-diagnose",
+  "metrics": {
+    "M0a.hygiene": {
+      "module": "M0a",
+      "title": "实盘数据卫生过滤与全量损益留痕 / Live Ledger Hygiene Filtering",
+      "formula": "N_raw = N_included + N_excluded; PnL_raw = PnL_included + PnL_excluded (mutual exclusion by first matching rule; missing_policy defaults to 'keep').",
+      "summary": "Deterministic pre-declared metadata filtering for non-strategy trades (manual/bug/probe) preserving full excluded count and PnL audit trail.",
+      "evidence_type": "practitioner",
+      "source_citation": "CFA Institute (2018), GIPS Standards",
+      "source_url": "https://www.cfainstitute.org/en/research/foundation/2018/gips-standards",
+      "threshold_status": "tool_default",
+      "limitations": "Exclusion rules must rely strictly on objective pre-declared metadata; never tag normal losing strategy trades post-hoc to beautify metrics. Built-in fields and return/outcome columns cannot be aliased via metadata_cols.",
+      "counterfactual_limit": "Accounting segregation only; does not prove operational errors would have been profitable if avoided."
+    },
+    "M0b.economics": {
+      "module": "M0b",
+      "title": "毛净收益守恒、摩擦反杀、保本微盈与名义加权拆解 / Trade Economics & Accounting Conservation",
+      "formula": "P_net = P_gross + F_signed + U_signed; r_net = r_gross + f_signed + u_signed; sizing_drag = (sum(P_net)/sum(N) - mean(r_net)) * 10000 bps (requires 100% same-currency notional_net coverage).",
+      "summary": "Separates substantive wins, breakeven micro-wins, flat trades, and losses; checks per-trade gross/fee/funding/net conservation, friction-flipped losses, and equal-weight vs notional-weighted drag.",
+      "evidence_type": "practitioner",
+      "source_citation": "Perold (1988), The Implementation Shortfall, Journal of Portfolio Management",
+      "source_url": "https://doi.org/10.3905/jpm.1988.409150",
+      "threshold_status": "tool_default",
+      "limitations": "Missing explicit fee/funding/notional columns mark dependent sub-checks unavailable; partial amount coverage is never reported as full ledger net PnL; mixed currencies or non-notional return bases disable sizing drag.",
+      "counterfactual_limit": "Reducing fees or changing sizing alters fill rates and capital constraints; validate any fee/sizing change in a stateful backtester."
+    },
+    "M0c.reconciliation": {
+      "module": "M0c",
+      "title": "实盘 vs 参考回测执行落差对账 / Live vs Reference Reconciliation (Implementation Shortfall)",
+      "formula": "included_live = matched_live + live_only; matched_net_return_gap = entry_price_gap + exit_price_gap + explicit_cost_gap + residual_gap; missed_reference_only_opportunity reported separately.",
+      "summary": "Deterministic 1-to-1 bipartite matching (domain/side bucket + bisect time index + exact MCMF on full candidate graph by default) separating matched execution shortfall, unmatched live trades, and missed reference opportunities.",
+      "evidence_type": "research",
+      "source_citation": "Perold (1988), The Implementation Shortfall, Journal of Portfolio Management 14(3):4-9",
+      "source_url": "https://doi.org/10.3905/jpm.1988.409150",
+      "threshold_status": "tool_default",
+      "limitations": "Partial fills must be aggregated into closed trade cycles before reconciliation. Oversized dense components explicitly report approximate_pruned or greedy_dense_fallback. Missed reference opportunities are never added to realized live PnL.",
+      "counterfactual_limit": "Execution gap measures historical live-vs-reference divergence; closing the gap requires order-execution and latency engineering, not parameter tuning."
+    },
+    "M1.mae_mfe": {
+      "module": "M1",
+      "title": "MAE / MFE 亏损病因分型 / Intrabar MAE/MFE Loss Taxonomy",
+      "formula": "MFE_i = max(0, s_i*(H_win - P_entry)/P_entry); MAE_i = min(0, s_i*(L_win - P_entry)/P_entry) over exact full_contained gap-free fine bar windows (or precomputed mae/mfe).",
+      "summary": "Classifies losing trades into instant_adverse, micro_profit_reversal, wick_sweep_stop, post_tp_friction (bounded by friction_loss_cap_pct), and post_tp_reversal, plus post-exit rebound rate.",
+      "evidence_type": "research",
+      "source_citation": "Sweeney (1985/1996), Campaign Trading / Maximum Adverse Excursion",
+      "source_url": "https://www.wiley.com/en-us/Campaign+Trading%3A+Tactics+and+Strategies+to+Exploit+the+Markets-p-9780471141532",
+      "threshold_status": "tool_default",
+      "limitations": "Requires fine OHLCV bars aligned to exact entry/exit boundaries without internal gaps (or precomputed MAE/MFE). Partial-boundary bars are excluded from strict excursion buckets to avoid pre-entry spike contamination.",
+      "counterfactual_limit": "Descriptive path taxonomy only; high instant_adverse share often includes unavoidable market exploration cost."
+    },
+    "M2.edge_ratio": {
+      "module": "M2",
+      "title": "原生入场优势比 / Exit-Independent Entry Edge Ratio (E-Ratio)",
+      "formula": "E-Ratio(H) = mean(MFE_H) / mean(|MAE_H|) over full-coverage, gap-free [entry_ts, entry_ts + H] windows (plus causal ATR_p normalized variant).",
+      "summary": "Measures raw directional entry edge independent of exit rules across configured horizons, enforcing post-censoring minimum trade counts per rule before flagging adverse rules.",
+      "evidence_type": "research",
+      "source_citation": "Faith (2007), Way of the Turtle",
+      "source_url": "https://www.mhprofessional.com/way-of-the-turtle-the-secret-methods-that-turned-ordinary-people-into-legendary-traders-9780071486644-usa",
+      "threshold_status": "theory",
+      "limitations": "E-Ratio < 1.0 indicates adverse raw entry excursions, but reversal entries may also act as exits for prior positions. Scanning multiple horizons increases selection risk; check sample coverage and censoring counts.",
+      "counterfactual_limit": "Removing an adverse rule changes slot availability and downstream entries; verify in an external stateful backtester."
+    },
+    "M3.wick_sweep": {
+      "module": "M3",
+      "title": "盘中插针扫损与离场后多视野走势审计 / Intrabar Wick-Sweep & Post-Exit Audit",
+      "formula": "reclaim_rate = count(close_anchor > stop_lvl for long, < stop_lvl for short) / audited_stop_losses; true_breakout_delta = mean(close_price_ret) - mean(intrabar_price_ret).",
+      "summary": "Audits stop-loss exits matched by explicit stop reason or verified stop-price touch against enclosing anchor bar close, chronological post-exit rebound to TP1, true-breakout extra price loss, fixed buffer save rates, and all-loser post-exit horizons.",
+      "evidence_type": "practitioner",
+      "source_citation": "BIS Quarterly Review (2023), Microstructure & Stop-Loss Cascades",
+      "source_url": "https://www.bis.org/publ/qtrpdf/r_qt2309e.htm",
+      "threshold_status": "tool_default",
+      "limitations": "Never back-solves missing stop/exit price from net return. Reclaimed rebound requires full post-exit bar coverage and chronological TP-vs-SL ordering (same-bar hits counted as ambiguous).",
+      "counterfactual_limit": "High wick reclaim does NOT prove close-confirmed stops win net; true-breakout tail loss, hard-stop hits, and slot lockup must be tested in a stateful backtester."
+    },
+    "M4.loss_clustering": {
+      "module": "M4",
+      "title": "连亏聚簇游程检验与因果事件流条件期望 / Loss Clustering Runs Test & Causal Conditional Expectancy",
+      "formula": "Exact combinatorial P(R <= r | n1, n0) for n <= 60 or min(n1, n0) <= 5, normal approximation otherwise; multi-domain Holm-Bonferroni correction; Delta_k = E[r | S_closed = k] - E[r | S_closed = 0] with block bootstrap 95% CI.",
+      "summary": "Tests binary loss clustering per domain without splicing unrelated assets, using strict causal exit_ts <= entry_ts event streams for prior-streak conditional expectancy, leave-out-max-winner sensitivity, and time-block confidence intervals.",
+      "evidence_type": "research",
+      "source_citation": "Wald & Wolfowitz (1940), On a Test Whether Two Samples Are from the Same Population, Annals of Mathematical Statistics 11(2):147-162; Holm (1979)",
+      "source_url": "https://doi.org/10.1214/aoms/1177731909",
+      "threshold_status": "theory",
+      "limitations": "Binary runs test ignores loss magnitude differences. Failing to reject randomness does not prove independence, and small post-streak buckets carry wide uncertainty.",
+      "counterfactual_limit": "Never issues a boolean cooldown veto; cooldown rules alter capital path and opportunity set and must be tested via external stateful backtest."
+    },
+    "M5.whipsaw": {
+      "module": "M5",
+      "title": "反手双杀打脸归因矩阵 / Post-Trade Whipsaw Double-Hit Attribution",
+      "formula": "double_hit_rate = double_hit_pairs / paired_opposite_entries; reports pair_loss_sum alongside deduplicated unique_trade_loss_sum and overlap_trade_count.",
+      "summary": "Pairs losing reverse-exit trades with immediate opposite-direction re-entries (gap <= whipsaw_max_gap_seconds), tracking exit_reason coverage, end-censoring, overlap ambiguity, and deduplicated chain losses.",
+      "evidence_type": "practitioner",
+      "source_citation": "Brinson & Fachler (1985), Measuring Non-U.S. Equity Portfolio Performance, Financial Analysts Journal",
+      "source_url": "https://doi.org/10.2469/faj.v41.n4.19",
+      "threshold_status": "tool_default",
+      "limitations": "Requires explicit exit_reason_col; missing exit reasons return unavailable. In reversal chains A->B->C, pair_loss_sum double-counts B while unique_trade_loss_sum deduplicates trades.",
+      "counterfactual_limit": "Blocking reverse exits can also prevent larger losses on the original position; verify rule-pair changes and slot drift in a stateful backtester."
+    },
+    "M6.meta_labeling": {
+      "module": "M6",
+      "title": "防泄露元标签三层证据与 Purged CV / Zero-Leakage Meta-Labeling with 3-Tier Evidence",
+      "formula": "Purged & Embargoed K-Fold (embargo applied strictly after max(test_exit_ns)) L2 Logistic Regression + cached-logit MDA; frozen discovery direction -> validation one-sided cluster-robust AUC test + Holm-Bonferroni p_holm + time-block 95% CI; WF q20 threshold frozen on train OOF.",
+      "summary": "Research lead generator evaluating pre-entry features under strict nanosecond causality gates, separating descriptive, exploratory, and confirmatory feature tiers with overlap-aware block uncertainty and FWER control.",
+      "evidence_type": "research",
+      "source_citation": "Lopez de Prado (2018), Advances in Financial Machine Learning; Hanley & McNeil (1982); Holm (1979)",
+      "source_url": "https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086",
+      "threshold_status": "tool_default",
+      "limitations": "Linear L2 logistic regression cannot detect pure U-shaped/non-monotonic structure; weak AUC only shows no stable monotonic edge under this model, not absence of nonlinear signal. Negative MDA under correlated features blocks unconditional incremental-model claims without proving zero standalone signal.",
+      "counterfactual_limit": "Confirmatory feature leads authorize external stateful backtest experiments only; they never directly authorize live filtering or sizing without ethan-audit validation."
+    },
+    "M7.worst_periods": {
+      "module": "M7",
+      "title": "最差周期聚合与因果市场状态切片 / Worst-Period & Causal Regime Attribution",
+      "formula": "Periods grouped by report.period_basis ('entry' | 'exit'), ranked on unrounded PnL/return; Kaufman ER = |C_T - O_0| / sum(|Delta C|); expanding_asof volatility buckets use strictly causal prior history for prefix invariance.",
+      "summary": "Aggregates worst-N periods with representative-domain market return/range/Kaufman ER, per-domain multi-domain period detail, direction/trend-alignment slices, causal volatility buckets, and top individual losers.",
+      "evidence_type": "practitioner",
+      "source_citation": "Kaufman (1995/2020), Trading Systems and Methods",
+      "source_url": "https://www.wiley.com/en-us/Trading+Systems+and+Methods%2C+6th+Edition-p-9781119605355",
+      "threshold_status": "tool_default",
+      "limitations": "Single worst-period loss can be driven by sample size, leverage, or tail outliers. Multi-domain market context uses one representative domain (explicitly flagged). Retrospective quantile buckets are descriptive only; expanding_asof requires warmup trades.",
+      "counterfactual_limit": "Post-hoc worst-period patterns must be replicated across years and assets before modifying strategy parameters."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Minimal ethan-diagnose config (standard closed-trades-v1 headers).
+[project]
+name = "minimal-demo"
+
+[inputs.trades]
+file = "data/trades.csv"
+return_unit = "decimal"
+return_basis = "net"
+timestamp_format = "iso8601-aware"

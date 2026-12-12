@@ -14,7 +14,7 @@ TARGETS = (
     REPO_ROOT / "skills" / "ethan-audit" / "scripts" / "ethan_audit",
     REPO_ROOT / "skills" / "ethan-diagnose" / "scripts" / "ethan_diagnose",
 )
-SYNC_FILES = ("records.py",)
+SYNC_FILES = ("records.py", "contract.py")
 
 
 def _sha256(path: Path) -> str:

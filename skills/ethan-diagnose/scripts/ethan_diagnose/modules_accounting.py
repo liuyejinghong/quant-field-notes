@@ -52,15 +52,17 @@ def _scalar_matches(raw_val: Any, target: Any) -> bool:
     return _norm_cmp(raw_val) == _norm_cmp(target)
 
 
-def _rule_matches(t: TradeRecord, rule: dict[str, Any]) -> bool:
+def _rule_matches(t: TradeRecord, rule: dict[str, Any], default_missing_policy: str = "keep") -> bool:
     val = _field_value(t, rule["field"])
     op = rule["op"]
+    is_missing = val is None or (isinstance(val, str) and val.strip() == "")
     if op == "exists":
-        return val is not None and (not isinstance(val, str) or val.strip() != "")
+        return not is_missing
     if op == "missing":
-        return val is None or (isinstance(val, str) and val.strip() == "")
-    if val is None:
-        return op == "neq" or op == "not_in"
+        return is_missing
+    if is_missing:
+        eff_policy = str(rule.get("missing_policy", default_missing_policy))
+        return eff_policy == "exclude"
     if op == "eq":
         return _scalar_matches(val, rule["value"])
     if op == "neq":
@@ -104,11 +106,14 @@ def run_hygiene_filter(
     hygiene_cfg: dict[str, Any] | None,
 ) -> tuple[list[TradeRecord], dict[str, Any]]:
     """M0a: Filter non-strategy trades (manual/bug/probe/ops) with full accounting trail."""
-    rules: list[dict[str, Any]] = list((hygiene_cfg or {}).get("exclude_if") or [])
+    cfg = hygiene_cfg or {}
+    rules: list[dict[str, Any]] = list(cfg.get("exclude_if") or [])
+    missing_policy = str(cfg.get("missing_policy", "keep"))
     if not rules:
         return list(raw_trades), {
             "status": "clear",
             "applied": False,
+            "missing_policy": missing_policy,
             "raw_trade_count": len(raw_trades),
             "included_trade_count": len(raw_trades),
             "excluded_trade_count": 0,
@@ -126,7 +131,7 @@ def run_hygiene_filter(
     for t in raw_trades:
         matched_label: str | None = None
         for idx, r in enumerate(rules, start=1):
-            if _rule_matches(t, r):
+            if _rule_matches(t, r, default_missing_policy=missing_policy):
                 matched_label = r.get("label") or f"rule_{idx}:{r['field']}_{r['op']}"
                 break
         if matched_label is not None:
@@ -148,6 +153,7 @@ def run_hygiene_filter(
     return included, {
         "status": status,
         "applied": True,
+        "missing_policy": missing_policy,
         "raw_trade_count": len(raw_trades),
         "included_trade_count": len(included),
         "excluded_trade_count": len(excluded),
@@ -708,7 +714,16 @@ def run_reference_reconciliation(
     ref_only = [ref_trades[i] for i in range(len(ref_trades)) if i not in used_ref]
     matched_ids = {t.trade_id for t in matched_live}
 
-    # Execution shortfall on matched trades (live - ref)
+    # Execution shortfall on matched trades (live - ref) + additive net-return gap decomposition
+    def _explicit_cost_ret(t: TradeRecord) -> float | None:
+        if t.fee_ret is not None or t.funding_ret is not None:
+            if (t.fee_col_provided and t.fee_ret is None) or (t.funding_col_provided and t.funding_ret is None):
+                return None
+            return (t.fee_ret or 0.0) + (t.funding_ret or 0.0)
+        if t.gross_ret is not None:
+            return t.ret - t.gross_ret
+        return None
+
     ret_gaps = [lt.ret - rt.ret for lt, rt in matched_pairs]
     entry_slips = [
         -lt.side * (lt.entry_price - rt.entry_price) / rt.entry_price
@@ -719,6 +734,36 @@ def run_reference_reconciliation(
         for lt, rt in matched_pairs
         if lt.exit_price is not None and rt.exit_price is not None
     ]
+    cost_gaps: list[float] = []
+    resid_gaps: list[float] = []
+    for lt, rt in matched_pairs:
+        c_l = _explicit_cost_ret(lt)
+        c_r = _explicit_cost_ret(rt)
+        if c_l is not None and c_r is not None:
+            cg = c_l - c_r
+            cost_gaps.append(cg)
+            if lt.exit_price is not None and rt.exit_price is not None:
+                eg = -lt.side * (lt.entry_price - rt.entry_price) / rt.entry_price
+                xg = lt.side * (lt.exit_price - rt.exit_price) / rt.entry_price
+                resid_gaps.append((lt.ret - rt.ret) - (eg + xg + cg))
+
+    n_m = len(matched_pairs)
+    has_full_entry = n_m > 0 and len(entry_slips) == n_m
+    has_full_exit = n_m > 0 and len(exit_slips) == n_m
+    has_full_cost = n_m > 0 and len(cost_gaps) == n_m
+    has_full_resid = n_m > 0 and len(resid_gaps) == n_m
+    matched_net_return_gap: dict[str, Any] = {
+        "total_sum": round(sum(ret_gaps), 6) if n_m > 0 else None,
+        "total_mean_bps": round(mean(ret_gaps) * 10000.0, 2) if n_m > 0 else None,
+        "entry_price_gap": round(sum(entry_slips), 6) if has_full_entry else None,
+        "exit_price_gap": round(sum(exit_slips), 6) if has_full_exit else None,
+        "explicit_cost_gap": round(sum(cost_gaps), 6) if has_full_cost else None,
+        "residual_gap": round(sum(resid_gaps), 6) if has_full_resid else None,
+        "entry_price_gap_mean_bps": round(mean(entry_slips) * 10000.0, 2) if has_full_entry else None,
+        "exit_price_gap_mean_bps": round(mean(exit_slips) * 10000.0, 2) if has_full_exit else None,
+        "explicit_cost_gap_mean_bps": round(mean(cost_gaps) * 10000.0, 2) if has_full_cost else None,
+        "residual_gap_mean_bps": round(mean(resid_gaps) * 10000.0, 2) if has_full_resid else None,
+    }
     matched_currencies = {
         c
         for lt, rt in matched_pairs
@@ -771,6 +816,7 @@ def run_reference_reconciliation(
                 round(sum(amt_gaps), 2) if len(amt_gaps) == len(matched_pairs) and matched_pairs else None
             ),
         },
+        "matched_net_return_gap": matched_net_return_gap,
         "accounting_note": (
             "included_live = matched_live + live_only; matched_execution_gap = matched_live - matched_reference. "
             "missed_reference_only_opportunity is opportunity cost and is NEVER added to realized live PnL."

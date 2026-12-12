@@ -1,4 +1,4 @@
-"""M6: Lopez de Prado (2018) Purged & Embargoed K-Fold Meta-Labeling (strict sample, CI & replication guards)."""
+"""M6: Zero-leakage Purged & Embargoed K-Fold Meta-Labeling with 3-tier evidence, Holm-Bonferroni, time-block CI, and cached-logit MDA."""
 
 from __future__ import annotations
 
@@ -8,10 +8,17 @@ from typing import Any
 
 from .io_loaders import FeatureTable, TradeRecord
 from .stats_core import (
+    LogisticFoldCache,
+    LogisticModel,
     auc_ci_hanley_mcneil,
+    auc_cluster_inference,
+    build_overlap_clusters,
     fit_logistic_model,
+    holm_bonferroni,
     mean,
     predict_logistic_model,
+    predict_permuted_column,
+    prepare_logistic_cache,
     purged_kfold_splits,
     quantile,
     roc_auc_exact,
@@ -34,10 +41,10 @@ def _purged_oof_auc(
     y: list[int],
     splits: list[tuple[list[int], list[int]]],
     l2_reg: float,
-) -> tuple[float | None, list[float | None], list[tuple[list[int], list[int], Any]]]:
+) -> tuple[float | None, list[float | None], list[tuple[list[int], list[int], LogisticModel]]]:
     n = len(y)
     oof: list[float | None] = [None] * n
-    fitted_folds: list[tuple[list[int], list[int], Any]] = []
+    fitted_folds: list[tuple[list[int], list[int], LogisticModel]] = []
     for tr_idx, te_idx in splits:
         if len(tr_idx) < 8 or not te_idx:
             continue
@@ -54,35 +61,114 @@ def _purged_oof_auc(
     return roc_auc_exact(valid_y, valid_p), oof, fitted_folds
 
 
+def compute_purged_mda_cached(
+    x_prim: list[list[float | None]],
+    y_prim: list[int],
+    fnames: list[str],
+    fitted_folds: list[tuple[list[int], list[int], LogisticModel]],
+    base_auc: float,
+    *,
+    mda_repeats: int = 3,
+    seed: int = 42,
+) -> dict[str, float]:
+    """Compute Purged OOS Permutation MDA using cached per-fold standardized columns & base logits."""
+    rng = random.Random(seed)
+    n = len(y_prim)
+    fold_caches: list[tuple[list[int], LogisticFoldCache]] = [
+        (te_idx, prepare_logistic_cache(model, [x_prim[i] for i in te_idx]))
+        for _, te_idx, model in fitted_folds
+    ]
+    mda_scores: dict[str, float] = {}
+    reps = max(1, mda_repeats)
+    for j, fname in enumerate(fnames):
+        drops: list[float] = []
+        for _ in range(reps):
+            perm_oof: list[float | None] = [None] * n
+            for te_idx, cache in fold_caches:
+                perm_order = list(range(len(te_idx)))
+                rng.shuffle(perm_order)
+                preds = predict_permuted_column(cache, j, perm_order)
+                for idx_i, p in zip(te_idx, preds):
+                    perm_oof[idx_i] = p
+            vy = [y_prim[i] for i in range(n) if perm_oof[i] is not None]
+            vp = [float(perm_oof[i]) for i in range(n) if perm_oof[i] is not None]
+            p_auc = roc_auc_exact(vy, vp)
+            if p_auc is not None:
+                drops.append(base_auc - p_auc)
+        mda_scores[fname] = round(mean(drops), 5) if drops else 0.0
+    return mda_scores
+
+
 def _single_feature_stats(
     vals: list[float | None],
     y: list[int],
     rets: list[float],
+    entry_ns: list[int],
+    exit_ns: list[int],
+    *,
+    direction: int = 1,
     min_n: int = 10,
     min_class: int = 2,
-) -> tuple[float | None, float | None, tuple[float, float] | None, int, int, int]:
-    pairs = [(float(v), yi, ri) for v, yi, ri in zip(vals, y, rets) if v is not None and math.isfinite(v)]
-    n_valid = len(pairs)
-    n_pos = sum(1 for _, yi, _ in pairs if yi == 1)
+    n_boot: int = 200,
+    seed: int = 42,
+) -> dict[str, Any]:
+    valid_indices = [i for i, v in enumerate(vals) if v is not None and math.isfinite(v)]
+    n_valid = len(valid_indices)
+    ys = [y[i] for i in valid_indices]
+    n_pos = sum(ys)
     n_neg = n_valid - n_pos
     if n_valid < min_n or n_pos < min_class or n_neg < min_class:
-        return None, None, None, n_valid, n_pos, n_neg
-    xs = [p[0] for p in pairs]
-    ys = [p[1] for p in pairs]
+        return {
+            "auc": None,
+            "spread": None,
+            "hm_ci": None,
+            "block_ci": None,
+            "p_one_sided": None,
+            "effective_blocks": 0,
+            "n_valid": n_valid,
+            "n_pos": n_pos,
+            "n_neg": n_neg,
+        }
+    xs = [float(vals[i]) for i in valid_indices]  # type: ignore[arg-type]
+    rs = [rets[i] for i in valid_indices]
+    e_ns = [entry_ns[i] for i in valid_indices]
+    x_ns = [exit_ns[i] for i in valid_indices]
+    clusters = build_overlap_clusters(e_ns, x_ns)
+
+    inf = auc_cluster_inference(ys, xs, clusters, direction=direction, n_boot=n_boot, seed=seed)
     auc = roc_auc_exact(ys, xs)
-    ci = auc_ci_hanley_mcneil(auc, n_pos, n_neg)
+    hm_ci = auc_ci_hanley_mcneil(auc, n_pos, n_neg)
+
     q20 = quantile(xs, 0.20)
     q80 = quantile(xs, 0.80)
-    if q20 is None or q80 is None:
-        return auc, None, ci, n_valid, n_pos, n_neg
-    bot = [p[2] for p in pairs if p[0] <= q20]
-    top = [p[2] for p in pairs if p[0] >= q80]
-    spread = (mean(top) - mean(bot)) * 100.0 if (bot and top) else None
-    return auc, spread, ci, n_valid, n_pos, n_neg
+    spread: float | None = None
+    if q20 is not None and q80 is not None:
+        bot = [r for x, r in zip(xs, rs) if x <= q20]
+        top = [r for x, r in zip(xs, rs) if x >= q80]
+        if bot and top:
+            spread = (mean(top) - mean(bot)) * 100.0
+
+    return {
+        "auc": auc,
+        "spread": spread,
+        "hm_ci": hm_ci,
+        "block_ci": inf["block_ci_95"],
+        "p_one_sided": inf["p_one_sided"],
+        "effective_blocks": inf["effective_blocks"],
+        "n_valid": n_valid,
+        "n_pos": n_pos,
+        "n_neg": n_neg,
+    }
 
 
 def _row_has_usable_feature(row: list[float | None]) -> bool:
     return any(v is not None and math.isfinite(v) for v in row)
+
+
+def _ci_excludes_half_in_dir(ci: list[float] | tuple[float, float] | None, direction: int) -> bool:
+    if ci is None:
+        return False
+    return (ci[0] > 0.5) if direction >= 0 else (ci[1] < 0.5)
 
 
 def run_meta_labeling(
@@ -90,10 +176,15 @@ def run_meta_labeling(
     features: FeatureTable | None,
     analysis: dict[str, Any],
     thresholds: dict[str, float],
+    *,
+    block_bootstrap_samples: int = 200,
+    return_all_features: bool = False,
 ) -> dict[str, Any]:
-    """M6: Zero-leakage Purged K-Fold meta-labeling lead generator with strict causality, sample, and CI guards."""
+    """M6: Zero-leakage Purged K-Fold meta-labeling lead generator with 3-tier feature evidence & Holm FWER control."""
     if features is None:
         return {"status": "unavailable", "reason": "inputs.features not provided (and derived_features.feed_meta is false)"}
+
+    feature_warnings = list(features.audit.get("warnings") or [])
 
     if features.causality_status == "unverified_causality":
         return {
@@ -101,6 +192,7 @@ def run_meta_labeling(
             "causality_status": features.causality_status,
             "lookahead_checked": False,
             "feature_audit": features.audit,
+            "warnings": feature_warnings,
             "reason": (
                 "inputs.features lacks feature_ts_col; add feature_ts_col for fail-closed causality verification "
                 "or explicitly set inputs.features.allow_unverified_causality = true for static pre-entry tables."
@@ -122,6 +214,7 @@ def run_meta_labeling(
     min_class = int(analysis.get("meta_min_class_count", 8))
     min_slice_n = int(analysis.get("meta_min_slice_samples", 15))
     min_slice_class = max(4, min_class // 2)
+    min_eff_blocks = min(10, min_slice_n)
 
     raw_joined: list[tuple[TradeRecord, list[float | None]]] = []
     for t in trades:
@@ -138,13 +231,13 @@ def run_meta_labeling(
                 "lookahead_checked": features.lookahead_checked,
                 "label_mode": label_mode,
                 "excluded_missing_gross_ret": len(raw_joined),
+                "warnings": feature_warnings,
                 "reason": "meta_label_mode='gross_above_deadband' requires gross_return_col (or gross_amount_col + notional_col)",
             }
         before_n = len(raw_joined)
         raw_joined = [(t, row) for t, row in raw_joined if t.gross_ret is not None]
         excluded_missing_gross_ret = before_n - len(raw_joined)
 
-    # P0-17 Layer 1: Rows with all-None features MUST NOT count as usable matched rows
     joined = [(t, row) for t, row in raw_joined if _row_has_usable_feature(row)]
     all_null_feature_rows = len(raw_joined) - len(joined)
 
@@ -158,6 +251,7 @@ def run_meta_labeling(
             "usable_trades": 0,
             "all_null_feature_rows": all_null_feature_rows,
             "feature_audit": features.audit,
+            "warnings": feature_warnings,
             "reason": f"all {len(raw_joined)} matched feature rows have exclusively null/non-finite values",
         }
         if label_mode == "gross_above_deadband":
@@ -175,6 +269,7 @@ def run_meta_labeling(
             "all_null_feature_rows": all_null_feature_rows,
             "required_min_samples": min_samples,
             "feature_audit": features.audit,
+            "warnings": feature_warnings,
             "reason": f"only {len(joined)} usable trades matched features (need >= {min_samples})",
         }
         if label_mode == "gross_above_deadband":
@@ -208,6 +303,7 @@ def run_meta_labeling(
             "negative_labels": n_neg_prim,
             "label_mode": label_mode,
             "feature_audit": features.audit,
+            "warnings": feature_warnings,
             "reason": (
                 f"primary domain has n={len(prim)}, pos={n_pos_prim}, neg={n_neg_prim} "
                 f"(need n>={min_samples}, pos>={min_class}, neg>={min_class})"
@@ -221,14 +317,29 @@ def run_meta_labeling(
     d = len(fnames)
     splits = purged_kfold_splits(entry_ns, exit_ns, n_splits=cv_folds, embargo_pct=embargo_pct)
     cv_auc, oof_preds, fitted_folds = _purged_oof_auc(x_prim, y_prim, splits, l2_reg=l2_reg)
-    oof_y = [y_prim[i] for i in range(len(y_prim)) if oof_preds[i] is not None]
+    oof_idxs = [i for i in range(len(y_prim)) if oof_preds[i] is not None]
+    oof_y = [y_prim[i] for i in oof_idxs]
+    oof_p = [float(oof_preds[i]) for i in oof_idxs]
     oof_pos = sum(oof_y)
     oof_neg = len(oof_y) - oof_pos
     cv_ci = auc_ci_hanley_mcneil(cv_auc, oof_pos, oof_neg)
+    oof_clusters = build_overlap_clusters([entry_ns[i] for i in oof_idxs], [exit_ns[i] for i in oof_idxs])
+    cv_block_inf = auc_cluster_inference(
+        oof_y, oof_p, oof_clusters, direction=1, n_boot=block_bootstrap_samples, seed=seed
+    )
 
     fitted_folds_count = len(fitted_folds)
     skipped_folds_count = len(splits) - fitted_folds_count
     constant_folds_count = sum(1 for _, _, m in fitted_folds if m.constant_prob is not None)
+    conv_folds = sum(1 for _, _, m in fitted_folds if m.converged)
+    max_iters = max((m.iterations for _, _, m in fitted_folds), default=0)
+    logistic_convergence = {
+        "converged": (fitted_folds_count > 0 and conv_folds == fitted_folds_count),
+        "folds_converged": conv_folds,
+        "folds_total": fitted_folds_count,
+        "iterations": max_iters,
+        "active_features": [m.active_features for _, _, m in fitted_folds],
+    }
 
     group_cv_auc: dict[str, float | None] = {}
     name_to_idx = {name: i for i, name in enumerate(fnames)}
@@ -239,25 +350,34 @@ def run_meta_labeling(
             g_auc, _, _ = _purged_oof_auc(xg, y_prim, splits, l2_reg=l2_reg)
             group_cv_auc[gname] = round(g_auc, 4) if g_auc is not None else None
 
-    # P0-18: Guard WF split against len(prim) < 20 (prevents IndexError when n=10..19)
+    # Walk-Forward chronological split with strict purge + embargo after max(train_exit_ns)
     if split_ts is not None:
         split_ts_ns = sec_to_ns(float(split_ts))
         wf_tr_idx = [i for i in range(len(prim)) if exit_ns[i] < split_ts_ns]
-        wf_te_idx = [i for i in range(len(prim)) if entry_ns[i] >= split_ts_ns]
+        wf_te_raw = [i for i in range(len(prim)) if entry_ns[i] >= split_ts_ns]
     elif len(prim) >= 20:
         cut = max(10, min(len(prim) - 10, int(len(prim) * disc_ratio)))
         cut_ts_ns = entry_ns[cut]
         wf_tr_idx = [i for i in range(cut) if exit_ns[i] < cut_ts_ns]
-        wf_te_idx = list(range(cut, len(prim)))
+        wf_te_raw = list(range(cut, len(prim)))
     else:
         wf_tr_idx = []
-        wf_te_idx = []
+        wf_te_raw = []
+
+    wf_embargo_count = max(0, int(math.ceil(len(prim) * embargo_pct))) if wf_tr_idx else 0
+    if wf_tr_idx and wf_embargo_count > 0:
+        max_tr_exit = max(exit_ns[i] for i in wf_tr_idx)
+        post_tr = [i for i in wf_te_raw if entry_ns[i] > max_tr_exit]
+        wf_te_idx = post_tr[wf_embargo_count:]
+    else:
+        wf_te_idx = wf_te_raw
 
     wf_out: dict[str, Any] = {
         "available": False,
         "reason": f"insufficient walk-forward split (n={len(prim)}, train={len(wf_tr_idx)}, test={len(wf_te_idx)}, need >= 10 each)",
     }
     if len(wf_tr_idx) >= 10 and len(wf_te_idx) >= 10:
+        wf_x_tr = [x_prim[i] for i in wf_tr_idx]
         wf_y_tr = [y_prim[i] for i in wf_tr_idx]
         wf_y = [y_prim[i] for i in wf_te_idx]
         wf_tr_pos = sum(wf_y_tr)
@@ -271,12 +391,36 @@ def run_meta_labeling(
                 "reason": "walk-forward train or test partition lacks >= 2 observations per class",
             }
         else:
-            wf_model = fit_logistic_model([x_prim[i] for i in wf_tr_idx], wf_y_tr, l2_reg=l2_reg)
+            wf_model = fit_logistic_model(wf_x_tr, wf_y_tr, l2_reg=l2_reg)
             wf_preds = predict_logistic_model(wf_model, [x_prim[i] for i in wf_te_idx])
             wf_r = [r_prim[i] for i in wf_te_idx]
             wf_auc = roc_auc_exact(wf_y, wf_preds)
             wf_ci = auc_ci_hanley_mcneil(wf_auc, wf_pos, wf_neg)
-            q20 = quantile(wf_preds, 0.20)
+            wf_te_clusters = build_overlap_clusters(
+                [entry_ns[i] for i in wf_te_idx], [exit_ns[i] for i in wf_te_idx]
+            )
+            wf_block_inf = auc_cluster_inference(
+                wf_y, wf_preds, wf_te_clusters, direction=1, n_boot=block_bootstrap_samples, seed=seed + 11
+            )
+
+            # Strict causal q20 threshold: frozen on training OOF prediction distribution (ZERO test-set lookahead!)
+            tr_n_splits = min(cv_folds, max(2, len(wf_tr_idx) // 5))
+            tr_splits = purged_kfold_splits(
+                [entry_ns[i] for i in wf_tr_idx],
+                [exit_ns[i] for i in wf_tr_idx],
+                n_splits=tr_n_splits,
+                embargo_pct=embargo_pct,
+            )
+            _, tr_oof_raw, _ = _purged_oof_auc(wf_x_tr, wf_y_tr, tr_splits, l2_reg=l2_reg)
+            tr_oof_valid = [float(p) for p in tr_oof_raw if p is not None]
+            if len(tr_oof_valid) >= 5:
+                q20 = quantile(tr_oof_valid, 0.20)
+                q20_source = "train_purged_oof"
+            else:
+                tr_insample = predict_logistic_model(wf_model, wf_x_tr)
+                q20 = quantile(tr_insample, 0.20)
+                q20_source = "train_insample_fallback"
+
             bot_idx = [k for k, p in enumerate(wf_preds) if q20 is not None and p <= q20]
             top_idx = [k for k, p in enumerate(wf_preds) if q20 is not None and p > q20]
             bot_wr = (sum(wf_y[k] for k in bot_idx) / len(bot_idx)) if bot_idx else None
@@ -284,13 +428,12 @@ def run_meta_labeling(
             bot_sum = sum(wf_r[k] for k in bot_idx) * 100.0
             top_sum = sum(wf_r[k] for k in top_idx) * 100.0
 
-            # Remove misleading `near_noise_ceiling` verdict
             if wf_auc is None or wf_auc < 0.52:
                 action_diag = "weak_or_unconfirmed_oos"
             elif wf_auc >= auc_signal_min and bot_sum > 0.0:
-                action_diag = "prefer_confidence_sizing_over_binary_block"
+                action_diag = "external_backtest_sizing_hypothesis"
             elif wf_auc >= auc_signal_min and bot_sum <= 0.0:
-                action_diag = "filter_or_downsize_candidate"
+                action_diag = "external_backtest_filter_hypothesis"
             else:
                 action_diag = "weak_signal_caution"
 
@@ -298,10 +441,15 @@ def run_meta_labeling(
                 "available": True,
                 "train_n": len(wf_tr_idx),
                 "test_n": len(wf_te_idx),
+                "embargo_dropped": wf_embargo_count,
                 "test_pos": wf_pos,
                 "test_neg": wf_neg,
+                "effective_blocks": wf_block_inf["effective_blocks"],
                 "oos_auc": round(wf_auc, 4) if wf_auc is not None else None,
                 "oos_auc_ci_95": list(wf_ci) if wf_ci is not None else None,
+                "oos_auc_block_ci_95": wf_block_inf["block_ci_95"],
+                "q20_threshold": round(q20, 6) if q20 is not None else None,
+                "q20_threshold_source": q20_source,
                 "bottom_20pct_n": len(bot_idx),
                 "bottom_20pct_win_rate": round(bot_wr, 4) if bot_wr is not None else None,
                 "top_80pct_win_rate": round(top_wr, 4) if top_wr is not None else None,
@@ -310,38 +458,34 @@ def run_meta_labeling(
                 "action_diagnosis": action_diag,
             }
 
-    # Purged OOS Permutation MDA reusing once-fitted fold models
-    rng = random.Random(seed)
+    # Purged OOS Permutation MDA via cached standardized matrices & base logits
     mda_scores: dict[str, float] = {}
     if cv_auc is not None and fitted_folds:
-        fold_te_rows = [(te_idx, model, [x_prim[i] for i in te_idx]) for _, te_idx, model in fitted_folds]
-        for j, fname in enumerate(fnames):
-            drops: list[float] = []
-            for _ in range(max(1, mda_repeats)):
-                perm_oof: list[float | None] = [None] * len(y_prim)
-                for te_idx, model, te_rows in fold_te_rows:
-                    col_vals = [row[j] for row in te_rows]
-                    rng.shuffle(col_vals)
-                    x_te_perm = [row[:j] + [col_vals[k]] + row[j + 1 :] for k, row in enumerate(te_rows)]
-                    preds = predict_logistic_model(model, x_te_perm)
-                    for idx_i, p in zip(te_idx, preds):
-                        perm_oof[idx_i] = p
-                vy = [y_prim[i] for i in range(len(y_prim)) if perm_oof[i] is not None]
-                vp = [float(perm_oof[i]) for i in range(len(y_prim)) if perm_oof[i] is not None]
-                p_auc = roc_auc_exact(vy, vp)
-                if p_auc is not None:
-                    drops.append(cv_auc - p_auc)
-            mda_scores[fname] = round(mean(drops), 5) if drops else 0.0
+        mda_scores = compute_purged_mda_cached(
+            x_prim,
+            y_prim,
+            fnames,
+            fitted_folds,
+            cv_auc,
+            mda_repeats=mda_repeats,
+            seed=seed,
+        )
 
-    # Multi-domain or Discovery/Holdout slices with strict per-feature non-null & CI validation
+    # Discovery vs Validation slices
     slices: dict[str, list[tuple[TradeRecord, list[float | None]]]] = {}
     if len(dom_counts) >= 2:
-        for dom in sorted(dom_counts.keys()):
+        discovery_slice_name = primary_dom
+        validation_slice_names = [dom for dom in sorted(dom_counts.keys()) if dom != primary_dom]
+        for dom in [primary_dom] + validation_slice_names:
             slices[dom] = [p for p in joined if p[0].domain == dom]
     elif len(wf_tr_idx) >= min_slice_n and len(wf_te_idx) >= min_slice_n:
+        discovery_slice_name = "discovery"
+        validation_slice_names = ["holdout"]
         slices["discovery"] = [prim[i] for i in wf_tr_idx]
         slices["holdout"] = [prim[i] for i in wf_te_idx]
     else:
+        discovery_slice_name = primary_dom
+        validation_slice_names = []
         slices[primary_dom] = prim
 
     valid_slice_names = [
@@ -352,42 +496,107 @@ def run_meta_labeling(
         and sum(1 - _label_trade(p[0], label_mode, deadband, be_cap) for p in spairs) >= min_slice_class
     ]
 
+    # Pre-extract per-slice labels/returns/timestamps once
+    slice_meta: dict[str, tuple[list[int], list[float], list[int], list[int]]] = {}
+    for sname, spairs in slices.items():
+        slice_meta[sname] = (
+            [_label_trade(p[0], label_mode, deadband, be_cap) for p in spairs],
+            [p[0].ret for p in spairs],
+            [p[0].entry_ns for p in spairs],
+            [p[0].exit_ns for p in spairs],
+        )
+
+    causality_verified = features.causality_status in ("verified_timestamp", "verified_derived_anchor_bars")
     sfi_rows: list[dict[str, Any]] = []
+    raw_val_pvals: list[float | None] = []
+
     for j, fname in enumerate(fnames):
         prim_vals = [row[j] for row in x_prim]
-        prim_auc, prim_spread, prim_ci, prim_valid_n, _, _ = _single_feature_stats(
-            prim_vals, y_prim, r_prim, min_n=10, min_class=2
+        prim_st = _single_feature_stats(
+            prim_vals,
+            y_prim,
+            r_prim,
+            entry_ns,
+            exit_ns,
+            direction=1,
+            min_n=10,
+            min_class=2,
+            n_boot=block_bootstrap_samples,
+            seed=seed + 100 + j,
         )
-        slice_aucs: dict[str, float | None] = {}
+        prim_auc = prim_st["auc"]
+
+        # Step 1: Discovery slice -> freeze direction strictly on discovery
+        disc_pairs = slices[discovery_slice_name]
+        disc_y, disc_r, disc_e, disc_x = slice_meta[discovery_slice_name]
+        disc_vals = [p[1][j] for p in disc_pairs]
+        disc_st = _single_feature_stats(
+            disc_vals,
+            disc_y,
+            disc_r,
+            disc_e,
+            disc_x,
+            direction=1,
+            min_n=10,
+            min_class=2,
+            n_boot=block_bootstrap_samples,
+            seed=seed + 200 + j,
+        )
+        disc_auc = disc_st["auc"]
+        frozen_dir = 1 if (disc_auc is not None and disc_auc >= 0.5) else -1
+
         slice_details: dict[str, dict[str, Any]] = {}
         signs: list[int] = []
         ci_clear_count = 0
         feat_valid_slices = 0
+        val_p_list: list[float] = []
+        all_val_block_ci_clear = bool(validation_slice_names)
+        all_val_blocks_sufficient = bool(validation_slice_names)
 
         for sname, spairs in slices.items():
+            s_y, s_r, s_e, s_x = slice_meta[sname]
             s_vals = [p[1][j] for p in spairs]
-            s_y = [_label_trade(p[0], label_mode, deadband, be_cap) for p in spairs]
-            s_r = [p[0].ret for p in spairs]
-            s_auc, _, s_ci, s_valid_n, s_pos, s_neg = _single_feature_stats(
-                s_vals, s_y, s_r, min_n=10, min_class=2
-            )
-            slice_aucs[sname] = round(s_auc, 4) if s_auc is not None else None
-            ci_excl = bool(s_ci is not None and (s_ci[0] > 0.5 or s_ci[1] < 0.5))
+            if sname == discovery_slice_name:
+                st = disc_st
+            else:
+                st = _single_feature_stats(
+                    s_vals,
+                    s_y,
+                    s_r,
+                    s_e,
+                    s_x,
+                    direction=frozen_dir,
+                    min_n=10,
+                    min_class=2,
+                    n_boot=block_bootstrap_samples,
+                    seed=seed + 300 + j,
+                )
+            s_auc = st["auc"]
+            hm_ci = st["hm_ci"]
+            blk_ci = st["block_ci"]
+            eff_blk = int(st["effective_blocks"])
+            hm_excl = bool(hm_ci is not None and (hm_ci[0] > 0.5 or hm_ci[1] < 0.5))
+            blk_excl_dir = _ci_excludes_half_in_dir(blk_ci, frozen_dir)
             meets_slice_gate = bool(
                 sname in valid_slice_names
-                and s_valid_n >= min_slice_n
-                and s_pos >= min_slice_class
-                and s_neg >= min_slice_class
+                and st["n_valid"] >= min_slice_n
+                and st["n_pos"] >= min_slice_class
+                and st["n_neg"] >= min_slice_class
                 and s_auc is not None
             )
             slice_details[sname] = {
+                "role": "discovery" if sname == discovery_slice_name else "validation",
                 "n": len(spairs),
-                "non_null_n": s_valid_n,
-                "pos": s_pos,
-                "neg": s_neg,
-                "auc": slice_aucs[sname],
-                "ci_95": list(s_ci) if s_ci is not None else None,
-                "ci_excludes_half": ci_excl,
+                "non_null_n": st["n_valid"],
+                "effective_blocks": eff_blk,
+                "pos": st["n_pos"],
+                "neg": st["n_neg"],
+                "auc": round(s_auc, 4) if s_auc is not None else None,
+                "ci_95": list(hm_ci) if hm_ci is not None else None,
+                "block_ci_95": blk_ci,
+                "p_one_sided": st["p_one_sided"] if sname != discovery_slice_name else None,
+                "ci_excludes_half": hm_excl,
+                "block_ci_excludes_half": blk_excl_dir,
                 "meets_feature_slice_gate": meets_slice_gate,
             }
             if meets_slice_gate:
@@ -395,12 +604,25 @@ def run_meta_labeling(
                 assert s_auc is not None
                 if abs(s_auc - 0.5) >= 0.015:
                     signs.append(1 if s_auc > 0.5 else -1)
-                    if ci_excl:
+                    if hm_excl and blk_excl_dir:
                         ci_clear_count += 1
+            if sname != discovery_slice_name:
+                if not meets_slice_gate or eff_blk < min_eff_blocks or st["p_one_sided"] is None:
+                    all_val_blocks_sufficient = False
+                    all_val_block_ci_clear = False
+                else:
+                    val_p_list.append(float(st["p_one_sided"]))
+                    if not blk_excl_dir:
+                        all_val_block_ci_clear = False
 
-        # P0-17 / Demo noise_feature fix:
-        # `direction_consistent` is purely descriptive; `validated` requires ALL valid slices to pass
-        # per-feature sample gates, agree in direction, exclude 0.5 in 95% CI, and have non-negative MDA.
+        disc_blocks_ok = (
+            slice_details[discovery_slice_name]["meets_feature_slice_gate"]
+            and slice_details[discovery_slice_name]["effective_blocks"] >= min_eff_blocks
+            and _ci_excludes_half_in_dir(disc_st["block_ci"], frozen_dir)
+        )
+        val_p_raw: float | None = max(val_p_list) if (all_val_blocks_sufficient and val_p_list) else None
+        raw_val_pvals.append(val_p_raw)
+
         direction_consistent = bool(
             len(valid_slice_names) >= 2
             and feat_valid_slices == len(valid_slice_names)
@@ -409,39 +631,85 @@ def run_meta_labeling(
         )
         mda_val = mda_scores.get(fname, 0.0)
         mda_non_neg = mda_val >= 0.0
-        validated = bool(
-            direction_consistent
-            and ci_clear_count == len(valid_slice_names)
-            and mda_non_neg
-        )
 
         sfi_rows.append(
             {
                 "feature": fname,
-                "primary_non_null_n": prim_valid_n,
+                "primary_non_null_n": prim_st["n_valid"],
+                "primary_effective_blocks": prim_st["effective_blocks"],
                 "primary_auc": round(prim_auc, 4) if prim_auc is not None else None,
-                "primary_auc_ci_95": list(prim_ci) if prim_ci is not None else None,
+                "primary_auc_ci_95": list(prim_st["hm_ci"]) if prim_st["hm_ci"] is not None else None,
+                "primary_auc_block_ci_95": prim_st["block_ci"],
                 "abs_edge": round(abs(prim_auc - 0.5), 4) if prim_auc is not None else 0.0,
-                "top_minus_bottom_20pct_ret_pct": round(prim_spread, 3) if prim_spread is not None else None,
+                "top_minus_bottom_20pct_ret_pct": round(prim_st["spread"], 3) if prim_st["spread"] is not None else None,
+                "frozen_direction": frozen_dir if disc_auc is not None else None,
                 "mda_auc_drop": mda_val,
                 "mda_non_negative": mda_non_neg,
-                "slice_aucs": slice_aucs,
+                "p_raw": round(val_p_raw, 6) if val_p_raw is not None else None,
+                "p_holm": None,
                 "slice_details": slice_details,
                 "valid_slices_checked": len(valid_slice_names),
                 "feature_valid_slices": feat_valid_slices,
                 "ci_clear_slices": ci_clear_count,
                 "direction_consistent": direction_consistent,
-                "validated": validated,
+                "_disc_blocks_ok": disc_blocks_ok,
+                "_val_block_ci_clear": all_val_block_ci_clear,
+                "_val_blocks_ok": all_val_blocks_sufficient,
+                "evidence_tier": "none",
+                "validated": False,
             }
         )
 
+    # Apply Holm-Bonferroni FWER correction across all candidate features
+    holm_pvals = holm_bonferroni(raw_val_pvals)
+    for row, p_h in zip(sfi_rows, holm_pvals):
+        row["p_holm"] = p_h
+        disc_ok = bool(row.pop("_disc_blocks_ok"))
+        val_ci_ok = bool(row.pop("_val_block_ci_clear"))
+        val_blk_ok = bool(row.pop("_val_blocks_ok"))
+
+        stat_confirmed = bool(
+            row["direction_consistent"]
+            and disc_ok
+            and val_blk_ok
+            and val_ci_ok
+            and p_h is not None
+            and p_h < 0.05
+        )
+        if stat_confirmed and causality_verified:
+            row["evidence_tier"] = "confirmatory"
+            row["validated"] = True
+        elif stat_confirmed and not causality_verified:
+            row["evidence_tier"] = "exploratory"
+            row["validated"] = True
+        elif (row["p_raw"] is not None and row["p_raw"] < 0.05) or (
+            row["direction_consistent"] and row["abs_edge"] >= 0.03
+        ):
+            row["evidence_tier"] = "exploratory"
+            row["validated"] = False
+        elif row["primary_auc"] is not None:
+            row["evidence_tier"] = "descriptive"
+            row["validated"] = False
+        else:
+            row["evidence_tier"] = "none"
+            row["validated"] = False
+
+    tier_order = {"confirmatory": 3, "exploratory": 2, "descriptive": 1, "none": 0}
     sfi_rows.sort(
-        key=lambda r: (r["validated"], r["ci_clear_slices"], r["direction_consistent"], r["abs_edge"], r["mda_auc_drop"]),
+        key=lambda r: (
+            tier_order[r["evidence_tier"]],
+            r["validated"],
+            r["ci_clear_slices"],
+            r["direction_consistent"],
+            r["abs_edge"],
+            r["mda_auc_drop"],
+        ),
         reverse=True,
     )
     validated_feats = [r["feature"] for r in sfi_rows if r["validated"]]
+    confirmatory_feats = [r["feature"] for r in sfi_rows if r["evidence_tier"] == "confirmatory"]
+    exploratory_feats = [r["feature"] for r in sfi_rows if r["evidence_tier"] == "exploratory"]
 
-    # P0-17: Separate no_usable_features, insufficient_oof, insufficient_replication, diagnostic_signal, near_noise
     reason: str | None = None
     if fitted_folds_count > 0 and constant_folds_count == fitted_folds_count:
         status = "no_usable_features"
@@ -467,7 +735,7 @@ def run_meta_labeling(
     elif cv_auc >= auc_signal_min and validated_feats:
         status = "diagnostic_signal"
     else:
-        status = "near_noise"
+        status = "no_monotonic_edge"
 
     out_meta: dict[str, Any] = {
         "status": status,
@@ -484,23 +752,33 @@ def run_meta_labeling(
         "negative_labels": n_neg_prim,
         "feature_count": d,
         "feature_audit": features.audit,
-        "purged_cv_folds": cv_folds,
         "purged_cv_folds_requested": cv_folds,
         "purged_cv_folds_fitted": fitted_folds_count,
         "purged_cv_folds_skipped": skipped_folds_count,
         "purged_cv_folds_constant": constant_folds_count,
         "purged_cv_oof_n": len(oof_y),
+        "purged_cv_effective_blocks": cv_block_inf["effective_blocks"],
         "embargo_pct": embargo_pct,
         "purged_cv_oof_auc": round(cv_auc, 4) if cv_auc is not None else None,
         "purged_cv_oof_auc_ci_95": list(cv_ci) if cv_ci is not None else None,
+        "purged_cv_oof_auc_block_ci_95": cv_block_inf["block_ci_95"],
+        "logistic_convergence": logistic_convergence,
         "group_purged_cv_auc": group_cv_auc,
         "walk_forward": wf_out,
+        "discovery_slice": discovery_slice_name,
+        "validation_slices": validation_slice_names,
         "replication_slices": list(slices.keys()),
         "valid_replication_slices": valid_slice_names,
+        "confirmatory_features": confirmatory_feats,
+        "exploratory_features": exploratory_feats,
         "validated_features": validated_feats,
         "replicated_features": validated_feats,
         "feature_ranking": sfi_rows[:25],
     }
+    if return_all_features:
+        out_meta["single_feature_importance"] = sfi_rows
+    if feature_warnings:
+        out_meta["warnings"] = feature_warnings
     if reason is not None:
         out_meta["reason"] = reason
     if label_mode == "gross_above_deadband":

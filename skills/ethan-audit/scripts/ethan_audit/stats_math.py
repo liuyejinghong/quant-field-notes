@@ -14,7 +14,9 @@ from typing import Any, Sequence
 from .math_core import (
     EULER_MASCHERONI,
     finite_floats,
+    hansen_hac_long_run_var,
     jacobi_eigenvalues_symmetric,
+    jacobi_eigenvalues_symmetric_with_diagnostics,
     norm_cdf,
     norm_pdf,
     norm_ppf,
@@ -26,6 +28,7 @@ from .math_core import (
 
 ZERO_STD_TOL = 1e-12
 ZERO_VAR_TOL = ZERO_STD_TOL * ZERO_STD_TOL
+_Z_975 = norm_ppf(0.975)
 
 __all__ = [
     "EULER_MASCHERONI",
@@ -35,7 +38,9 @@ __all__ = [
     "effective_num_trials",
     "expected_max_normal",
     "finite_floats",
+    "hansen_hac_long_run_var",
     "jacobi_eigenvalues_symmetric",
+    "jacobi_eigenvalues_symmetric_with_diagnostics",
     "norm_cdf",
     "norm_pdf",
     "norm_ppf",
@@ -45,6 +50,7 @@ __all__ = [
     "rankdata_average",
     "regularized_incomplete_beta",
     "sample_moments",
+    "sharpe_hac_inference",
     "student_t_pvalues",
     "wilcoxon_signed_rank",
 ]
@@ -75,6 +81,7 @@ def sample_moments(
         if periods_per_year is not None:
             out["sr_ann_naive"] = float("nan")
             out["sr_ann_lo2002"] = float("nan")
+            out["lo_status"] = "insufficient_sample"
         return out
 
     mu = math.fsum(arr) / n
@@ -99,6 +106,7 @@ def sample_moments(
         if periods_per_year is not None:
             out["sr_ann_naive"] = float("nan")
             out["sr_ann_lo2002"] = float("nan")
+            out["lo_status"] = "degenerate"
         return out
 
     sr = mu / std
@@ -128,8 +136,12 @@ def sample_moments(
         for lag in range(1, max_lag + 1):
             rk = math.fsum(xc[i] * xc[i + lag] for i in range(n - lag)) / ss
             denom_sum += 2.0 * (q - lag) * rk
-        eta_q = (q / math.sqrt(denom_sum)) if denom_sum > 1e-9 else math.sqrt(q)
-        out["sr_ann_lo2002"] = sr * eta_q
+        if denom_sum > 1e-9:
+            out["sr_ann_lo2002"] = sr * (q / math.sqrt(denom_sum))
+            out["lo_status"] = "ok"
+        else:
+            out["sr_ann_lo2002"] = float("nan")
+            out["lo_status"] = "invalid_variance"
     return out
 
 
@@ -173,12 +185,96 @@ def probabilistic_sharpe_ratio(
     }
 
 
-def _exact_expected_max_normal_small(n: float, *, steps: int = 160) -> float:
-    """Exact integral E[max_{1..N} Z_i] = int x * N * phi(x) * Phi(x)^(N-1) dx via Simpson rule.
+def sharpe_hac_inference(
+    values: Sequence[float],
+    mean_block_len: float,
+    *,
+    sr_benchmark: float = 0.0,
+) -> dict[str, Any]:
+    """Sharpe influence function + O(T) Hansen HAC serial-dependence robust SE/CI/p-value.
 
-    Defined continuously for real N >= 1; equals 0 at N=1 and 1/sqrt(pi) at N=2
-    to machine precision, and is strictly increasing in N.
+    Computes psi_t = z_t - (SR / 2) * (z_t^2 - 1), where z_t = (r_t - mu) / sigma,
+    and estimates long-run variance Omega_psi via exact O(T) Hansen stationary-bootstrap
+    HAC kernel. Reported alongside original non-annualized PSR without altering PSR.
     """
+    arr = finite_floats(values)
+    psr_orig = probabilistic_sharpe_ratio(arr, sr_benchmark=sr_benchmark)
+    n = int(psr_orig["T"])
+    sr = psr_orig["sr"]
+    if psr_orig.get("degenerate") or n < 4 or not math.isfinite(sr):
+        return {
+            "status": "unavailable",
+            "reason": psr_orig.get("reason") or "insufficient_sample",
+            "T": n,
+            "mean_block_len": float(mean_block_len),
+            "sr": sr,
+            "sr_benchmark": float(sr_benchmark),
+            "psr_original": psr_orig["psr"],
+            "sr_se_iid": float("nan"),
+            "sr_se_hac": float("nan"),
+            "sr_ci95_hac": [float("nan"), float("nan")],
+            "sr_z_hac": float("nan"),
+            "sr_p_hac": float("nan"),
+            "sr_p_hac_two_sided": float("nan"),
+        }
+
+    mu = float(psr_orig["mean"])
+    xc = [v - mu for v in arr]
+    m2 = math.fsum(u * u for u in xc) / n
+    sigma_pop = math.sqrt(m2)
+    z_seq = [u / sigma_pop for u in xc]
+    sr_pop = mu / sigma_pop
+    psi = [zt - 0.5 * sr_pop * (zt * zt - 1.0) for zt in z_seq]
+
+    denom_sq = psr_orig["denom_sq"]
+    sr_se_iid = (
+        math.sqrt(denom_sq / (n - 1))
+        if (math.isfinite(denom_sq) and denom_sq > 0.0)
+        else float("nan")
+    )
+
+    omega_psi = hansen_hac_long_run_var([psi], mean_block_len)[0]
+    if not math.isfinite(omega_psi) or omega_psi <= 1e-18:
+        return {
+            "status": "invalid_variance",
+            "reason": "non_positive_hac_variance",
+            "T": n,
+            "mean_block_len": float(mean_block_len),
+            "sr": sr,
+            "sr_benchmark": float(sr_benchmark),
+            "psr_original": psr_orig["psr"],
+            "sr_se_iid": sr_se_iid,
+            "sr_se_hac": float("nan"),
+            "sr_ci95_hac": [float("nan"), float("nan")],
+            "sr_z_hac": float("nan"),
+            "sr_p_hac": float("nan"),
+            "sr_p_hac_two_sided": float("nan"),
+        }
+
+    se_hac = math.sqrt(omega_psi / n)
+    z_hac = (sr - float(sr_benchmark)) / se_hac
+    p_one = norm_sf(z_hac)
+    p_two = min(1.0, 2.0 * norm_sf(abs(z_hac)))
+    return {
+        "status": "ok",
+        "reason": None,
+        "T": n,
+        "mean_block_len": float(mean_block_len),
+        "sr": sr,
+        "sr_benchmark": float(sr_benchmark),
+        "psr_original": psr_orig["psr"],
+        "sr_se_iid": sr_se_iid,
+        "sr_se_hac": se_hac,
+        "se_inflation_ratio": (se_hac / sr_se_iid) if (math.isfinite(sr_se_iid) and sr_se_iid > 0.0) else float("nan"),
+        "sr_ci95_hac": [sr - _Z_975 * se_hac, sr + _Z_975 * se_hac],
+        "sr_z_hac": z_hac,
+        "sr_p_hac": p_one,
+        "sr_p_hac_two_sided": p_two,
+    }
+
+
+def _exact_expected_max_normal_small(n: float, *, steps: int = 160) -> float:
+    """Exact integral E[max_{1..N} Z_i] = int x * N * phi(x) * Phi(x)^(N-1) dx via Simpson rule."""
     if n <= 1.0:
         return 0.0
     a, b = -7.5, 8.5
@@ -199,12 +295,7 @@ def _exact_expected_max_normal_small(n: float, *, steps: int = 160) -> float:
 
 
 def expected_max_normal(n_trials: float) -> float:
-    """Monotonic, non-negative E[max_{1..N} Z_i] for all real N >= 1.
-
-    Uses exact continuous order-statistic integral for small N (avoiding the
-    negative-value collapse of the asymptotic BLP Eq. 8 formula as N -> 1+),
-    joining continuously and monotonically to Bailey & Lopez de Prado (2014) Eq. 8.
-    """
+    """Monotonic, non-negative E[max_{1..N} Z_i] for all real N >= 1."""
     n = float(n_trials)
     if math.isnan(n):
         return float("nan")
@@ -269,8 +360,18 @@ def deflated_sharpe_ratio(
     }
 
 
-def effective_num_trials(columns: Sequence[Sequence[float]]) -> dict[str, Any]:
-    """Compute N_eff via Spectral Participation Ratio, Spectral Entropy, and Avg-Corr."""
+def effective_num_trials(
+    columns: Sequence[Sequence[float]],
+    *,
+    compute_spectral: bool = False,
+) -> dict[str, Any]:
+    """Compute N_eff PR, avg/min correlation diagnostics, and optional Jacobi spectral entropy.
+
+    By default (`compute_spectral=False`), computes PR directly via pairwise squared
+    correlation sums without allocating an M x M matrix or running Jacobi decomposition.
+    Set `compute_spectral=True` (`--profile extended`) to also compute spectral entropy,
+    top-5 eigenvalues, and Jacobi convergence diagnostics (`converged`, `sweeps`, `max_offdiag`).
+    """
     n_total = len(columns)
     if n_total == 0:
         return {
@@ -279,9 +380,14 @@ def effective_num_trials(columns: Sequence[Sequence[float]]) -> dict[str, Any]:
             "active_indices": [],
             "degenerate_indices": [],
             "n_eff_pr": 0.0,
-            "n_eff_entropy": 0.0,
+            "n_eff_entropy": 0.0 if compute_spectral else None,
             "n_eff_avg_corr": 0.0,
             "avg_offdiag_corr": 0.0,
+            "min_offdiag_corr": None,
+            "max_offdiag_corr": None,
+            "neg_corr_pair_share": 0.0,
+            "mirror_pair_warning": False,
+            "spectral_computed": compute_spectral,
             "top5_eigenvalues": [],
         }
 
@@ -320,62 +426,105 @@ def effective_num_trials(columns: Sequence[Sequence[float]]) -> dict[str, Any]:
             "active_indices": [],
             "degenerate_indices": degenerate_indices,
             "n_eff_pr": 0.0,
-            "n_eff_entropy": 0.0,
+            "n_eff_entropy": 0.0 if compute_spectral else None,
             "n_eff_avg_corr": 0.0,
             "avg_offdiag_corr": 0.0,
+            "min_offdiag_corr": None,
+            "max_offdiag_corr": None,
+            "neg_corr_pair_share": 0.0,
+            "mirror_pair_warning": False,
+            "spectral_computed": compute_spectral,
             "top5_eigenvalues": [],
         }
     if n_active == 1:
-        return {
+        res_one: dict[str, Any] = {
             "n_total_cols": n_total,
             "n_active_cols": 1,
             "active_indices": active_indices,
             "degenerate_indices": degenerate_indices,
             "n_eff_pr": 1.0,
-            "n_eff_entropy": 1.0,
+            "n_eff_entropy": 1.0 if compute_spectral else None,
             "n_eff_avg_corr": 1.0,
             "avg_offdiag_corr": 1.0,
-            "top5_eigenvalues": [1.0],
+            "min_offdiag_corr": None,
+            "max_offdiag_corr": None,
+            "neg_corr_pair_share": 0.0,
+            "mirror_pair_warning": False,
+            "spectral_computed": compute_spectral,
+            "top5_eigenvalues": [1.0] if compute_spectral else [],
         }
+        if compute_spectral:
+            res_one.update({"converged": True, "sweeps": 0, "max_offdiag": 0.0})
+        return res_one
 
-    corr = [[0.0] * n_active for _ in range(n_active)]
+    corr: list[list[float]] | None = (
+        [[0.0] * n_active for _ in range(n_active)] if compute_spectral else None
+    )
     off_sum = 0.0
     sq_sum = float(n_active)
+    min_corr = 1.0
+    max_corr = -1.0
+    neg_pairs = 0
+    total_pairs = n_active * (n_active - 1) // 2
+
     for i in range(n_active):
-        corr[i][i] = 1.0
+        if corr is not None:
+            corr[i][i] = 1.0
         zi = standardized[i]
         for j in range(i + 1, n_active):
             zj = standardized[j]
             rij = max(-1.0, min(1.0, math.fsum(a * b for a, b in zip(zi, zj, strict=True))))
-            corr[i][j] = rij
-            corr[j][i] = rij
+            if corr is not None:
+                corr[i][j] = rij
+                corr[j][i] = rij
             off_sum += 2.0 * rij
             sq_sum += 2.0 * rij * rij
+            if rij < min_corr:
+                min_corr = rij
+            if rij > max_corr:
+                max_corr = rij
+            if rij < 0.0:
+                neg_pairs += 1
 
     n_eff_pr = (n_active * n_active) / max(sq_sum, 1e-18)
     rho_bar = off_sum / (n_active * (n_active - 1))
     n_eff_rho = n_active / (1.0 + (n_active - 1.0) * max(rho_bar, 0.0))
+    neg_share = neg_pairs / total_pairs if total_pairs > 0 else 0.0
+    mirror_warn = bool(min_corr <= -0.5)
 
-    raw_eigs = jacobi_eigenvalues_symmetric(corr)
-    eigs = [max(0.0, v) for v in raw_eigs]
-    s1 = math.fsum(eigs)
-    if s1 > 1e-18:
-        ent = -math.fsum((v / s1) * math.log(v / s1) for v in eigs if (v / s1) > 1e-15)
-        n_eff_ent = math.exp(ent)
-    else:
-        n_eff_ent = 1.0
-
-    return {
+    out: dict[str, Any] = {
         "n_total_cols": n_total,
         "n_active_cols": n_active,
         "active_indices": active_indices,
         "degenerate_indices": degenerate_indices,
         "n_eff_pr": n_eff_pr,
-        "n_eff_entropy": n_eff_ent,
+        "n_eff_entropy": None,
         "n_eff_avg_corr": n_eff_rho,
         "avg_offdiag_corr": rho_bar,
-        "top5_eigenvalues": eigs[:5],
+        "min_offdiag_corr": min_corr,
+        "max_offdiag_corr": max_corr,
+        "neg_corr_pair_share": neg_share,
+        "mirror_pair_warning": mirror_warn,
+        "spectral_computed": compute_spectral,
+        "top5_eigenvalues": [],
     }
+
+    if compute_spectral and corr is not None:
+        jac = jacobi_eigenvalues_symmetric_with_diagnostics(corr)
+        eigs = [max(0.0, v) for v in jac["eigenvalues"]]
+        s1 = math.fsum(eigs)
+        if s1 > 1e-18:
+            ent = -math.fsum((v / s1) * math.log(v / s1) for v in eigs if (v / s1) > 1e-15)
+            n_eff_ent = math.exp(ent)
+        else:
+            n_eff_ent = 1.0
+        out["n_eff_entropy"] = n_eff_ent
+        out["top5_eigenvalues"] = eigs[:5]
+        out["converged"] = jac["converged"]
+        out["sweeps"] = jac["sweeps"]
+        out["max_offdiag"] = jac["max_offdiag"]
+
+    return out
 
 
 def wilcoxon_signed_rank(
@@ -409,7 +558,6 @@ def wilcoxon_signed_rank(
     n_neg = n - n_pos
 
     if n <= 20:
-        # Exact conditional sign-flip DP using doubled integer ranks (exact with or without ties)
         doubled_ranks = [int(round(2.0 * r)) for r in ranks]
         max_sum = sum(doubled_ranks)
         dp = [0] * (max_sum + 1)

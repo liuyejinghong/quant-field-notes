@@ -1,25 +1,110 @@
-"""Sequence forensic modules: M4 Loss Clustering (causal event stream) and M5 Whipsaw Attribution."""
+"""Sequence forensic modules: M4 Loss Clustering (exact/asymptotic runs + Holm + block CI) and M5 Whipsaw Attribution."""
 
 from __future__ import annotations
 
 from collections import deque
-from typing import Any
+from typing import Any, Mapping
 
 from .io_loaders import BarSeries, TradeRecord
-from .stats_core import lag1_autocorr, mean, wald_wolfowitz_runs_test
+from .stats_core import (
+    block_bootstrap_mean_diff_ci,
+    build_overlap_clusters,
+    holm_bonferroni,
+    lag1_autocorr,
+    mean,
+    quantile,
+    wald_wolfowitz_runs_test,
+)
 from .time_utils import NS_PER_SEC, sec_to_ns
-from .windows import build_bar_indices, favorable_adverse
+from .windows import BarIndex, build_bar_indices, favorable_adverse
 
 
 def _summarize_bucket(items: list[TradeRecord], deadband: float) -> dict[str, Any]:
     if not items:
-        return {"n": 0, "win_rate": None, "mean_ret_pct": None, "sum_ret_pct": 0.0}
+        return {"n": 0, "win_rate": None, "mean_ret_pct": None, "median_ret_pct": None, "sum_ret_pct": 0.0}
     wins = sum(1 for t in items if t.ret > deadband)
+    rets = [t.ret for t in items]
+    med = quantile(rets, 0.5)
     return {
         "n": len(items),
         "win_rate": round(wins / len(items), 4),
-        "mean_ret_pct": round(mean([t.ret for t in items]) * 100.0, 3),
-        "sum_ret_pct": round(sum(t.ret for t in items) * 100.0, 2),
+        "mean_ret_pct": round(mean(rets) * 100.0, 3),
+        "median_ret_pct": round(med * 100.0, 3) if med is not None else None,
+        "sum_ret_pct": round(sum(rets) * 100.0, 2),
+    }
+
+
+def _compute_conditional_effect(
+    condition_name: str,
+    target_items: list[TradeRecord],
+    base_items: list[TradeRecord],
+    *,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Compute Delta_k = E[r|S=k] - E[r|S=0], median diff, ex-max-winner sensitivity, and time-block 95% CI."""
+    if not target_items or not base_items:
+        return {
+            "condition": condition_name,
+            "n": len(target_items),
+            "baseline_n": len(base_items),
+            "independent_blocks": 0,
+            "mean_difference": None,
+            "mean_difference_pct": None,
+            "median_difference": None,
+            "median_difference_pct": None,
+            "ex_max_winner_mean_difference": None,
+            "ex_max_winner_sign_flipped": None,
+            "ci95": None,
+            "ci95_pct": None,
+            "action": "test_external_cooldown_counterfactual",
+        }
+
+    t_rets = [t.ret for t in target_items]
+    b_rets = [t.ret for t in base_items]
+    m_t = mean(t_rets)
+    m_b = mean(b_rets)
+    delta_mean = m_t - m_b
+
+    med_t = quantile(t_rets, 0.5)
+    med_b = quantile(b_rets, 0.5)
+    delta_med = (med_t - med_b) if (med_t is not None and med_b is not None) else None
+
+    if len(t_rets) >= 2:
+        max_idx = max(range(len(t_rets)), key=lambda i: t_rets[i])
+        t_ex_max = [r for i, r in enumerate(t_rets) if i != max_idx]
+        ex_max_delta: float | None = mean(t_ex_max) - m_b
+        sign_flipped: bool | None = bool((delta_mean > 0.0 and ex_max_delta <= 0.0) or (delta_mean < 0.0 and ex_max_delta >= 0.0))
+    else:
+        ex_max_delta = None
+        sign_flipped = None
+
+    # Build time-overlap clusters over combined target + baseline trades for block bootstrap CI
+    combined: list[tuple[TradeRecord, bool]] = [(t, True) for t in target_items] + [(t, False) for t in base_items]
+    clusters = build_overlap_clusters(
+        [t.entry_ns for t, _ in combined],
+        [t.exit_ns for t, _ in combined],
+    )
+    cl_pairs: list[tuple[list[float], list[float]]] = []
+    for cl in clusters:
+        a_vals = [combined[idx][0].ret for idx in cl if combined[idx][1]]
+        b_vals = [combined[idx][0].ret for idx in cl if not combined[idx][1]]
+        cl_pairs.append((a_vals, b_vals))
+
+    ci95, n_blocks = block_bootstrap_mean_diff_ci(cl_pairs, n_boot=300, seed=seed)
+    return {
+        "condition": condition_name,
+        "n": len(target_items),
+        "baseline_n": len(base_items),
+        "independent_blocks": n_blocks,
+        "mean_difference": round(delta_mean, 6),
+        "mean_difference_pct": round(delta_mean * 100.0, 3),
+        "median_difference": round(delta_med, 6) if delta_med is not None else None,
+        "median_difference_pct": round(delta_med * 100.0, 3) if delta_med is not None else None,
+        "ex_max_winner_mean_difference": round(ex_max_delta, 6) if ex_max_delta is not None else None,
+        "ex_max_winner_sign_flipped": sign_flipped,
+        "ci95": list(ci95) if ci95 is not None else None,
+        "ci95_pct": [round(ci95[0] * 100.0, 3), round(ci95[1] * 100.0, 3)] if ci95 is not None else None,
+        "action": "test_external_cooldown_counterfactual",
     }
 
 
@@ -28,7 +113,7 @@ def run_loss_clustering(
     analysis: dict[str, Any],
     thresholds: dict[str, float],
 ) -> dict[str, Any]:
-    """M4: Wald-Wolfowitz runs test + causal entry/exit event-stream conditional expectancy."""
+    """M4: Exact/asymptotic Wald-Wolfowitz runs test + multi-domain Holm + causal conditional effects."""
     if len(trades) < 6:
         return {"status": "unavailable", "reason": "fewer than 6 trades available"}
 
@@ -36,6 +121,7 @@ def run_loss_clustering(
     win_ns = int(round(float(analysis["rolling_loss_window_hours"]) * 3600.0 * NS_PER_SEC))
     runs_alpha = float(thresholds["runs_p_warning"])
     pool_domains = bool(analysis.get("m4_pool_domains", False))
+    seed = int(analysis.get("seed", 42))
 
     by_dom: dict[str, list[TradeRecord]] = {}
     for t in trades:
@@ -48,10 +134,11 @@ def run_loss_clustering(
     isolated_loss_sum = 0.0
     cluster3_loss_sum = 0.0
     total_loss_sum = 0.0
-    significant_domains: list[str] = []
     overlapping_entry_count = 0
 
-    for dom, dtrades in sorted(by_dom.items()):
+    sorted_doms = sorted(by_dom.keys())
+    for dom in sorted_doms:
+        dtrades = by_dom[dom]
         entries_sorted = sorted(dtrades, key=lambda t: (t.entry_ns, t.exit_ns, t.trade_id))
         exits_sorted = sorted(dtrades, key=lambda t: (t.exit_ns, t.entry_ns, t.trade_id))
 
@@ -59,18 +146,10 @@ def run_loss_clustering(
         rets = [t.ret for t in entries_sorted]
         rt = wald_wolfowitz_runs_test(bin_seq)
         rt["return_lag1_autocorr"] = round(ac, 4) if (ac := lag1_autocorr(rets)) is not None else None
-        rt["test_method"] = "normal_approximation" if rt["p_value"] is not None else "untestable_single_class"
+        rt["test_method"] = rt["method"]
         dom_runs[dom] = rt
-        if (
-            rt["n"] >= 6
-            and rt["z_stat"] is not None
-            and rt["p_value"] is not None
-            and rt["z_stat"] < 0
-            and rt["p_value"] < runs_alpha
-        ):
-            significant_domains.append(dom)
 
-        # P0-14: Strict causal event stream — only trades with exit_ns <= entry_ns update prior streak/window
+        # Strict causal event stream — only trades with exit_ns <= entry_ns update prior streak/window
         cur_streak = 0
         recent_loss_exits: deque[int] = deque()
         exit_ptr = 0
@@ -120,12 +199,30 @@ def run_loss_clustering(
                 cluster3_loss_sum += run_loss
             i = j
 
-    # Avoid splicing independent domains into a fake contiguous runs sequence
+    # Holm-Bonferroni correction across domains for lower-tail clustering p-values
+    raw_dom_p_lowers = [
+        dom_runs[d].get("p_lower") if dom_runs[d]["n"] >= 6 else None
+        for d in sorted_doms
+    ]
+    holm_dom_p_lowers = holm_bonferroni(raw_dom_p_lowers)
+    significant_domains: list[str] = []
+    for dom, p_holm in zip(sorted_doms, holm_dom_p_lowers):
+        rt = dom_runs[dom]
+        rt["p_lower_holm"] = p_holm
+        if (
+            rt["n"] >= 6
+            and rt["z_stat"] is not None
+            and p_holm is not None
+            and rt["z_stat"] < 0
+            and p_holm < runs_alpha
+        ):
+            significant_domains.append(dom)
+
     if len(dom_runs) == 1:
-        overall_runs = dict(dom_runs[next(iter(dom_runs))])
+        overall_runs = dict(dom_runs[sorted_doms[0]])
         overall_runs["scope"] = "single_domain"
         significant_clustering = bool(significant_domains)
-        runs_test_available = overall_runs.get("p_value") is not None
+        runs_test_available = overall_runs.get("p_lower") is not None
     elif pool_domains:
         chrono = sorted(trades, key=lambda t: (t.entry_ns, t.exit_ns, t.domain, t.trade_id))
         bin_all = [1 if t.ret < -deadband else 0 for t in chrono]
@@ -135,16 +232,15 @@ def run_loss_clustering(
             round(ac, 4) if (ac := lag1_autocorr(ret_all)) is not None else None
         )
         overall_runs["scope"] = "chronological_pooled"
-        overall_runs["test_method"] = (
-            "normal_approximation" if overall_runs.get("p_value") is not None else "untestable_single_class"
-        )
-        z_val, p_val = overall_runs.get("z_stat"), overall_runs.get("p_value")
-        significant_clustering = bool(z_val is not None and p_val is not None and z_val < 0 and p_val < runs_alpha)
-        runs_test_available = p_val is not None
+        overall_runs["test_method"] = overall_runs["method"]
+        overall_runs["p_lower_holm"] = overall_runs.get("p_lower")
+        z_val, p_low = overall_runs.get("z_stat"), overall_runs.get("p_lower")
+        significant_clustering = bool(z_val is not None and p_low is not None and z_val < 0 and p_low < runs_alpha)
+        runs_test_available = p_low is not None
     else:
         total_n = sum(r["n"] for r in dom_runs.values())
         total_losses = sum(r["n_losses"] for r in dom_runs.values())
-        runs_test_available = any(r.get("p_value") is not None for r in dom_runs.values())
+        runs_test_available = any(r.get("p_lower") is not None for r in dom_runs.values())
         overall_runs = {
             "scope": "per_domain_only",
             "n": total_n,
@@ -154,11 +250,14 @@ def run_loss_clustering(
             "expected_runs": None,
             "z_stat": None,
             "p_value": None,
+            "p_lower": None,
+            "p_lower_holm": min((p for p in holm_dom_p_lowers if p is not None), default=None),
+            "method": "per_domain_holm",
             "lag1_autocorr": None,
             "return_lag1_autocorr": None,
             "significant_domains": significant_domains,
             "note": (
-                "Multi-domain runs are evaluated per domain without concatenating separate assets; "
+                "Multi-domain runs are evaluated per domain with Holm-Bonferroni FWER adjustment without concatenating separate assets; "
                 "set analysis.m4_pool_domains=true only when domains share a single chronological state."
             ),
         }
@@ -167,7 +266,20 @@ def run_loss_clustering(
     streak_summary = {k: _summarize_bucket(v, deadband) for k, v in streak_buckets.items()}
     window_summary = {k: _summarize_bucket(v, deadband) for k, v in window_buckets.items()}
 
-    # P0-15: Remove misleading boolean veto `cooldown_likely_harmful`; report descriptive post-streak observation
+    # Conditional post-streak effects (Delta_k, median diff, leave-out-max-winner, time-block 95% CI)
+    streak2plus = streak_buckets["2"] + streak_buckets["3+"]
+    cond_effects = {
+        "prior_closed_losses>=2": _compute_conditional_effect(
+            "prior_closed_losses>=2", streak2plus, streak_buckets["0"], seed=seed
+        ),
+        "prior_closed_losses==2": _compute_conditional_effect(
+            "prior_closed_losses==2", streak_buckets["2"], streak_buckets["0"], seed=seed + 1
+        ),
+        "prior_closed_losses>=3": _compute_conditional_effect(
+            "prior_closed_losses>=3", streak_buckets["3+"], streak_buckets["0"], seed=seed + 2
+        ),
+    }
+
     m0 = streak_summary["0"]["mean_ret_pct"]
     m2 = streak_summary["2"]["mean_ret_pct"]
     m3 = streak_summary["3+"]["mean_ret_pct"]
@@ -180,6 +292,7 @@ def run_loss_clustering(
         "streak3plus_mean_ret_pct": m3,
         "positive_post_streak2_expectancy": bool(m2 is not None and m2 > 0.0),
         "positive_post_streak3plus_expectancy": bool(m3 is not None and m3 > 0.0),
+        "delta_ge2_vs_0": cond_effects["prior_closed_losses>=2"],
         "uncertainty_note": (
             "Descriptive conditional observation only (not a cooldown veto); "
             "small streak buckets carry high variance and must be validated in a stateful backtester."
@@ -208,6 +321,7 @@ def run_loss_clustering(
         "isolated_loss_share": round(abs(isolated_loss_sum) / denom, 4) if denom > 1e-12 else 0.0,
         "streak3plus_loss_share": round(abs(cluster3_loss_sum) / denom, 4) if denom > 1e-12 else 0.0,
         "conditional_by_prior_loss_streak": streak_summary,
+        "conditional_effects": cond_effects,
         "conditional_by_rolling_window_losses": {
             "window_hours": float(analysis["rolling_loss_window_hours"]),
             "buckets": window_summary,
@@ -222,11 +336,11 @@ def run_loss_clustering(
 
 def run_whipsaw_attribution(
     trades: list[TradeRecord],
-    fine_bars_by_domain: dict[str, BarSeries] | None,
+    fine_bars_by_domain: Mapping[str, BarSeries | BarIndex] | None,
     analysis: dict[str, Any],
     thresholds: dict[str, float],
 ) -> dict[str, Any]:
-    """M5: Post-trade reverse / whipsaw 'double-hit' attribution matrix with missing-column & censoring guards."""
+    """M5: Post-trade reverse / whipsaw attribution distinguishing pair losses from deduplicated unique-trade losses."""
     deadband = float(analysis["loss_deadband"])
     rev_reasons = {r.strip().lower() for r in analysis["reverse_exit_reasons"]}
     max_gap_ns = sec_to_ns(float(analysis["whipsaw_max_gap_seconds"]))
@@ -239,7 +353,6 @@ def run_whipsaw_attribution(
     if not trades:
         return {"status": "unavailable", "reason": "no included trades available", "double_hit_rate": None}
 
-    # P0-16: Fail honestly when exit_reason_col was not provided or has zero non-unknown coverage
     all_unprovided = all(t.exit_reason_provided is False for t in trades)
     known_reason_n = sum(
         1
@@ -256,6 +369,9 @@ def run_whipsaw_attribution(
             "paired_opposite_entries": 0,
             "end_censored_reverses": 0,
             "double_hit_rate": None,
+            "pair_loss_sum": 0.0,
+            "unique_trade_loss_sum": 0.0,
+            "overlap_trade_count": 0,
             "top_toxic_pairs": [],
         }
 
@@ -269,6 +385,9 @@ def run_whipsaw_attribution(
             "paired_opposite_entries": 0,
             "end_censored_reverses": 0,
             "double_hit_rate": None,
+            "pair_loss_sum": 0.0,
+            "unique_trade_loss_sum": 0.0,
+            "overlap_trade_count": 0,
             "top_toxic_pairs": [],
         }
 
@@ -285,7 +404,9 @@ def run_whipsaw_attribution(
     end_censored = 0
     overlap_ambiguity = 0
     double_hit_count = 0
-    double_hit_combined_loss = 0.0
+    double_hit_pair_loss_sum = 0.0
+    dh_trade_counts: dict[tuple[str, str], int] = {}
+    dh_trade_rets: dict[tuple[str, str], float] = {}
     old_dir_rebound_checked = 0
     old_dir_rebound_hits = 0
     pair_stats: dict[str, dict[str, Any]] = {}
@@ -312,7 +433,6 @@ def run_whipsaw_attribution(
                     if fav >= rebound_pct:
                         old_dir_rebound_hits += 1
 
-            # Locate the first subsequent trade entering at or after prev.exit_ns
             if i + 1 >= n_d:
                 end_censored += 1
                 continue
@@ -333,7 +453,13 @@ def run_whipsaw_attribution(
                 is_dh = nxt.ret < -deadband
                 if is_dh:
                     double_hit_count += 1
-                    double_hit_combined_loss += prev.ret + nxt.ret
+                    double_hit_pair_loss_sum += prev.ret + nxt.ret
+                    pk_prev = (prev.domain, prev.trade_id)
+                    pk_nxt = (nxt.domain, nxt.trade_id)
+                    dh_trade_counts[pk_prev] = dh_trade_counts.get(pk_prev, 0) + 1
+                    dh_trade_counts[pk_nxt] = dh_trade_counts.get(pk_nxt, 0) + 1
+                    dh_trade_rets[pk_prev] = prev.ret
+                    dh_trade_rets[pk_nxt] = nxt.ret
                 pkey = f"{prev.rule} -> {nxt.rule}"
                 ps = pair_stats.setdefault(
                     pkey,
@@ -355,11 +481,16 @@ def run_whipsaw_attribution(
             "end_censored_reverses": 0,
             "overlapping_ambiguity_count": 0,
             "double_hit_rate": None,
+            "pair_loss_sum": 0.0,
+            "unique_trade_loss_sum": 0.0,
+            "overlap_trade_count": 0,
             "top_toxic_pairs": [],
         }
 
     dh_rate: float | None = (double_hit_count / paired_count) if paired_count > 0 else None
     loss_share = abs(rev_loss_sum) / abs(total_gross_loss)
+    unique_loss_sum = sum(dh_trade_rets.values())
+    overlap_trade_count = sum(1 for c in dh_trade_counts.values() if c > 1)
 
     top_pairs = []
     toxic_items = [(k, ps) for k, ps in pair_stats.items() if ps["double_hit_count"] > 0]
@@ -401,7 +532,12 @@ def run_whipsaw_attribution(
         "overlapping_ambiguity_count": overlap_ambiguity,
         "double_hit_count": double_hit_count,
         "double_hit_rate": round(dh_rate, 4) if dh_rate is not None else None,
-        "double_hit_combined_loss_pct": round(double_hit_combined_loss * 100.0, 2),
+        "pair_loss_sum": round(double_hit_pair_loss_sum, 6),
+        "double_hit_combined_loss_pct": round(double_hit_pair_loss_sum * 100.0, 2),
+        "unique_trade_loss_sum": round(unique_loss_sum, 6),
+        "unique_trade_loss_sum_pct": round(unique_loss_sum * 100.0, 2),
+        "unique_double_hit_trades": len(dh_trade_rets),
+        "overlap_trade_count": overlap_trade_count,
         "old_direction_post_exit_rebound_rate": (
             round(old_dir_rebound_hits / old_dir_rebound_checked, 4) if old_dir_rebound_checked > 0 else None
         ),

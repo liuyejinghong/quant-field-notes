@@ -1,69 +1,53 @@
-# Ethan Diagnose
+# Ethan Diagnose (v0.3.0)
 
 > **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件（原 `trade-autopsy`）：纯 Python 3.11+ 标准库回测与实盘交易亏损诊断引擎。
 
-面向**回测亏损体检**与**实盘亏损复盘**双高频场景的纯标准库量化亏损归因引擎。输入闭环成交记录、可选参考回测账本、细粒度/决策周期 K 线及开仓前特征表，一次性跑完：
+面向**回测亏损体检**与**实盘亏损复盘**双高频场景的纯标准库量化亏损归因引擎。采用统一 **`schema_version = 2` 三维证据契约**（`signal` / `coverage` / `evidence`）、可重放血缘（`provenance`）、跨工具交接（`handoff`）与三层产物（`brief.json` / `report.json` / `details/*.json`）：
 
-- **M0 数据卫生、交易经济学与参考对账**：按客观元数据过滤人工/Bug/探针单（全量留痕）、区分实质胜率与保本微盈、拆分毛收益/手续费/资金费与等权 vs 名义加权拖累，并按 Perold (1988) 执行落差一对一对齐参考回测（将漏单机会成本与实盘已实现损益严格分开）。
-- **M1–M6 六把核心诊断手术刀**：持仓极值四类死因分型（John Sweeney MAE/MFE）、海龟原生入场优势比（Curtis Faith E-Ratio）、盘中插针与离场后 `1h/4h/12h` 多视野走势审计、按域独立的 Wald-Wolfowitz 连亏聚簇与冷静期陷阱检验、反手双杀归因矩阵，以及带因果门禁与 Hanley-McNeil 95% 置信区间的 López de Prado Purged K-Fold 元标签线索体检。
-- **M7 最差周期与市场状态切片**：按月/周/季排序 Top-N 最差周期并叠加盘面涨跌、振幅与 Kaufman 趋势效率（ER），可选启用严格零前瞻 `standard_v1` 衍生特征完成顺逆势与波动率分桶归因。
+- **M0 数据卫生、交易经济学与参考对账**：`missing_policy` 防误删空白行、禁别名覆盖内置/结果列、逐笔毛净费资金守恒校验、等权 vs 名义加权拖累，以及 Perold (1988) 一对一精确 MCMF 对账与 `matched_net_return_gap` 四分量拆解（`entry_price_gap` / `exit_price_gap` / `explicit_cost_gap` / `residual_gap`）。
+- **M1–M5 价格路径与序列归因**：John Sweeney MAE/MFE 分型、Curtis Faith E-Ratio、盘中插针与多视野离场走势审计、小样本精确组合 Wald-Wolfowitz 游程检验 + 多域 Holm 校正 + 时间块 95% CI 条件效应（M4），以及区分事件对亏损与去重独立交易亏损的反手双杀归因（M5）。
+- **M6 防泄露元标签三层证据**：严格纳秒因果门禁、从 `max(test_exit_ns)` 之后起算的 Purged & Embargoed K-Fold、基准 logit 缓存加速 MDA、训练集 OOF 冻结 Walk-Forward `q20`、重叠持仓事件簇时间块 CI 与 Holm-Bonferroni 校正，区分 `descriptive` / `exploratory` / `confirmatory` 三级证据。
+- **M7 最差周期与因果状态切片**：支持 `period_basis = "entry" | "exit"`、按未舍入值排序、多域分域周期明细，以及严格前缀不变的 `expanding_asof` 因果波动率分桶。
 
-配套方法论卡片见 [改策略前的交易亏损病因体检](../../kb/03-backtesting-validation/trade-loss-forensics.md)。与同套件的 [**`ethan-audit`**](../ethan-audit/README.md) 组成完整闭环：
-- **改策略之前 / 复盘实盘月亏 → `ethan-diagnose`**：先剥离脏单、版本分叉与摩擦失血，分清不可避免的风格税与真实结构漏点；
-- **改策略之后 → `ethan-audit`**：再对优化试验池做 6 层反过拟合与跨品种零重调测谎。
-
-所有模块独立输出、**不合成总分**，每个维度附带原始文献出处、阈值口径与局限说明。
-
-## 模块总览
-
-| 模块 | 来源方法论 | 解决什么问题 |
-| --- | --- | --- |
-| **M0 卫生 / 经济学 / 对账** | Perold (1988) Implementation Shortfall | 剥离非策略脏单（保留损益账）、拆分保本微盈/摩擦反杀/名义加权拖累、一对一对账参考回测与执行落差 |
-| **M1 持仓极值分型** | John Sweeney (1985/1996) MAE / MFE | 将亏单分为**开单即错、微盈反杀、插针误杀、过首盈摩擦**四类，附离场后反弹率与分位数 |
-| **M2 原生入场优势比** | Curtis Faith (2007) E-Ratio | 屏蔽全部出场规则，单独检验入场信号在多时间窗内的原始与严格因果 ATR 归一化顺逆风优势 |
-| **M3 插针与离场后走势** | 微观结构止损审计 | 核查锚点止损或 `stop_price` 亏单的当根收盘收回率与真破位多亏，并统计全亏单 `1h/4h/12h` 离场后走势 |
-| **M4 连亏聚簇检验** | Wald & Wolfowitz (1940) Runs Test | 分域独立检验连亏聚集性（多域默认不拼接伪序列），对照连亏条件期望排查冷静期踏空陷阱 |
-| **M5 反手双杀矩阵** | Post-Trade Attribution | 配对反手亏单与紧随反向新单，量化双杀率、合并净亏与 Top 互杀规则对 |
-| **M6 元标签线索体检** | López de Prado (2018) & Hanley-McNeil (1982) | 严格因果门禁 + 样本量门槛 + Purged CV OOF AUC（95% CI）、Walk-Forward 降仓 vs 拦截诊断与 Purged MDA |
-| **M7 最差周期与 Regime** | Kaufman (1995) Efficiency Ratio | Top-N 最差月/周/季及盘面 ER、可选严格因果 `standard_v1` 顺逆势与波动率分桶、Top-N 亏单明细 |
-
-## 安装
+## 安装与依赖
 
 需要 Python 3.11+（`tomllib`），**核心零第三方依赖**。原生支持 `.csv`、`.json`、`.jsonl`；输入 `.parquet` 时按需延迟导入可选依赖 `pyarrow`。
 
-本工具已作为单一事实来源内置于 `quant-field-notes` 仓库，请按仓库根 [README.md](../../README.md) 一键克隆并软链全套 `ethan-*` Skill（勿再单独克隆旧仓库，以免产生重复 Skill）。
-
-> 为保持 CLI 脚本与既有配置/测试向后兼容，脚本文件名 `scripts/trade_autopsy.py` 与示例配置名保持不变。
-
 ## 快速上手
-
-### 1. 回测亏损体检（内置 240 笔合成演示数据集）
 
 ```bash
 cd skills/ethan-diagnose
-python3 scripts/trade_autopsy.py \
-  --config examples/trade-autopsy.toml \
-  --json /tmp/demo-autopsy.json \
-  --markdown /tmp/demo-autopsy.md
+
+# 1. 探查未知账本口径（生成带 unresolved 锁的草稿，绝不猜测单位/正负号/时间戳）
+python3 scripts/trade_autopsy.py inspect --trades examples/data/trades.csv --draft /tmp/draft.json
+
+# 2. 零 TOML 严格直跑（标准 closed-trades-v1 表头）
+python3 scripts/trade_autopsy.py run \
+  --trades examples/data/trades.csv --schema closed-trades-v1 \
+  --return-unit decimal --return-basis net --timestamp-format iso8601-aware \
+  --out /tmp/diagnose-zero --brief
+
+# 3. 完整回测演示（三层产物 + 紧凑摘要）
+python3 scripts/trade_autopsy.py run --config examples/trade-autopsy.toml --out /tmp/diagnose-demo --brief
+
+# 4. 实盘配对演示（M0 卫生/经济学/对账 + M7 因果状态切片）
+python3 scripts/trade_autopsy.py run --config examples/live-autopsy.toml --out /tmp/diagnose-live --brief
+
+# 5. 免重跑下钻细账 & 查询指标公式/文献/局限
+python3 scripts/trade_autopsy.py show /tmp/diagnose-demo --check M6 --feature noise_feature
+python3 scripts/trade_autopsy.py explain M6.meta_labeling
+
+# 6. 旧直调命令 100% 兼容
+python3 scripts/trade_autopsy.py --config examples/trade-autopsy.toml --json /tmp/a.json --markdown /tmp/a.md
 ```
 
-在其它策略仓库调用时，把路径换成 `python3 <skill-dir>/scripts/trade_autopsy.py --config path/to/your-config.toml`。
+## 文档与测试
 
-### 2. 实盘亏损月复盘与参考回测对账
-
-复制 [`examples/live-autopsy.toml`](examples/live-autopsy.toml)，填入实盘成交表、可选参考回测表、1m/1h K 线与 `[hygiene]` 排除规则后运行同一命令即可。
-
-- 默认输出中文 Markdown 报告；加 `--lang en` 输出英文报告；
-- `[inputs.*]` 内的相对数据路径以**配置文件所在目录**为基准，`--json` / `--markdown` / `--embed` 以当前工作目录为基准；
-- `--embed page.html` 可将 JSON 安全替换进已有 HTML 的 `<script type="application/json" id="trade-autopsy-data">` 块；
-- 全配置与统计口径严格 **fail-closed（v0.2.1 加固）**：未知键、非法类型、未声明的过滤字段或特征表未来泄露（`feature_ts > entry_ts`）均直接报错中止；M6 `gross_above_deadband` 严格剔除缺毛收益样本（不回落净收益）并分列请求/拟合/跳过折数；M2 与 M3 固定视野指标要求完整时间窗覆盖并单独统计右删失样本（`truncated_losers` / `censored_trades_by_horizon`）。
-
-## 数学口径与文献
-
-完整公式、零前瞻时间边界与文献出处见 [`references/formulas.md`](references/formulas.md)。
-
-## 测试
+- 操作协议：[`SKILL.md`](SKILL.md)
+- 输入 Schema：[`references/input-schema.md`](references/input-schema.md)
+- 数学公式与指标目录：[`references/formulas.md`](references/formulas.md) / [`references/metrics.json`](references/metrics.json)
+- 最小配置示例：[`examples/minimal.toml`](examples/minimal.toml) / [`examples/live-autopsy.toml`](examples/live-autopsy.toml)
 
 ```bash
 python3 -m unittest discover -s tests -v

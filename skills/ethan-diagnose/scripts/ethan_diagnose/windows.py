@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import bisect
+from array import array
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Mapping, Sequence
 
 from .io_loaders import BarSeries, TradeRecord
 from .stats_core import quantile
@@ -50,15 +51,16 @@ class BarIndex:
         self.low = bars.low
         self.open = bars.open
         self.close = bars.close
-        self.ts_ns: list[int] = (
-            list(bars.ts_ns) if bars.ts_ns is not None else [sec_to_ns(t) for t in bars.ts]
-        )
+        if bars.ts_ns is not None:
+            self.ts_ns: Sequence[int] = bars.ts_ns
+        else:
+            self.ts_ns = array("q", (sec_to_ns(t) for t in bars.ts))
         self.bar_ns: int = bars.bar_ns if bars.bar_ns is not None else sec_to_ns(bars.bar_seconds)
         self.n = len(self.ts_ns)
 
         # Prefix count of internal gaps where adjacent bar spacing exceeds bar_ns (+ tolerance)
         gap_tol_ns = max(NS_PER_MS, self.bar_ns // 1000)
-        gap_prefix = [0] * self.n
+        gap_prefix: array[int] = array("q", [0]) * self.n
         acc = 0
         for i in range(1, self.n):
             if (self.ts_ns[i] - self.ts_ns[i - 1]) > (self.bar_ns + gap_tol_ns):
@@ -68,8 +70,8 @@ class BarIndex:
 
         # 64-bar block extrema for fast range_hi_lo without slicing copies
         n_blocks = (self.n + _BLOCK_SIZE - 1) // _BLOCK_SIZE
-        b_hi = [0.0] * n_blocks
-        b_lo = [0.0] * n_blocks
+        b_hi: array[float] = array("d", [0.0]) * n_blocks
+        b_lo: array[float] = array("d", [0.0]) * n_blocks
         hi_arr = self.high
         lo_arr = self.low
         for b in range(n_blocks):
@@ -251,10 +253,10 @@ class BarIndex:
         return WindowResult(hi, lo, status, boundary_precision, i0, i1, strict_hi, strict_lo)
 
 
-def build_bar_indices(bars_by_domain: dict[str, BarSeries] | None) -> dict[str, BarIndex]:
+def build_bar_indices(bars_by_domain: Mapping[str, BarSeries | BarIndex] | None) -> dict[str, BarIndex]:
     if not bars_by_domain:
         return {}
-    return {dom: BarIndex(bs) for dom, bs in bars_by_domain.items()}
+    return {dom: (bs if isinstance(bs, BarIndex) else BarIndex(bs)) for dom, bs in bars_by_domain.items()}
 
 
 def _ensure_index(bars: BarSeries | BarIndex) -> BarIndex:
