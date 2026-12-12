@@ -303,12 +303,13 @@ def eval_layer6(
         else:
             base_row = min(base_candidates, key=lambda r: abs(r["multiplier"] - 1.0))
             m1 = base_row["metric"]
+            base_non_pos = m1 <= 0.0
             ret_map = {
-                f"{r['multiplier']:g}x": (r["metric"] / m1 if abs(m1) > 1e-12 else float("nan"))
+                f"{r['multiplier']:g}x": (r["metric"] / m1 if not base_non_pos else float("nan"))
                 for r in rows
             }
             r2x = next((r for r in rows if r is not base_row and abs(r["multiplier"] - 2.0) <= 0.15), None)
-            ret_2x = (r2x["metric"] / m1) if (r2x is not None and abs(m1) > 1e-12) else None
+            ret_2x = (r2x["metric"] / m1) if (r2x is not None and not base_non_pos) else None
             be_mult = None
             be_bps = None
             for a, b in zip(rows, rows[1:]):
@@ -321,13 +322,17 @@ def eval_layer6(
             fr_out = {
                 "status": "ok",
                 "base_1x_metric": m1,
+                "base_1x_non_positive": base_non_pos,
                 "retention_by_multiplier": ret_map,
                 "retention_at_2x": ret_2x,
                 "breakeven_multiplier": be_mult,
                 "breakeven_extra_bps": be_bps,
                 "rows": rows,
             }
-            if ret_2x is not None:
+            if base_non_pos:
+                parts.append(f"1x摩擦基线指标非正({m1:.2f})，无法计算正向留存比")
+                warnings.append("friction_base_non_positive")
+            elif ret_2x is not None:
                 parts.append(f"2x摩擦留存={ret_2x * 100:.1f}%")
                 if ret_2x < th["friction_2x_retention_min"]:
                     warnings.append("2x_friction_collapse")
@@ -345,6 +350,7 @@ def eval_layer6(
             }
         else:
             src_metric = math.fsum(r["candidate_metric"] for r in src_rows) / len(src_rows)
+            any_src_non_pos = any(r["candidate_metric"] <= 0.0 for r in src_rows)
             untouched = [r for r in rows if (r["untouched"] is True) and not r["is_source"]]
             missing_untouched = [r["domain"] for r in rows if r["untouched"] is None and not r["is_source"]]
             if not untouched:
@@ -358,9 +364,14 @@ def eval_layer6(
                     "untouched_evidence_missing_domains": missing_untouched,
                 }
             else:
-                trs = [r["candidate_metric"] / src_metric for r in untouched] if abs(src_metric) > 1e-12 else []
-                med_tr = _median(trs) if trs else float("nan")
-                mean_tr = (math.fsum(trs) / len(trs)) if trs else float("nan")
+                if src_metric <= 0.0:
+                    trs: list[float] = []
+                    med_tr = float("nan")
+                    mean_tr = float("nan")
+                else:
+                    trs = [r["candidate_metric"] / src_metric for r in untouched]
+                    med_tr = _median(trs) if trs else float("nan")
+                    mean_tr = (math.fsum(trs) / len(trs)) if trs else float("nan")
                 pos_rate = sum(1 for r in untouched if r["candidate_metric"] > 0.0) / max(len(untouched), 1)
                 with_base = [r for r in untouched if "baseline_metric" in r]
                 beat_base_rate = (
@@ -370,13 +381,17 @@ def eval_layer6(
                 )
                 lie_alert = bool(
                     untouched
-                    and src_metric > 0.0
-                    and ((math.isfinite(med_tr) and med_tr < th["transfer_tr_min"]) or pos_rate < 0.50)
+                    and (
+                        (src_metric <= 0.0)
+                        or (math.isfinite(med_tr) and med_tr < th["transfer_tr_min"])
+                        or pos_rate < 0.50
+                    )
                 )
                 tr_out = {
                     "status": "ok",
                     "source_domains": [r["domain"] for r in src_rows],
                     "source_metric": src_metric,
+                    "source_metric_non_positive": src_metric <= 0.0,
                     "untouched_count": len(untouched),
                     "untouched_evidence_missing_domains": missing_untouched,
                     "median_transfer_ratio": med_tr,
@@ -387,16 +402,26 @@ def eval_layer6(
                     "per_domain": [
                         {
                             **r,
-                            "transfer_ratio": (r["candidate_metric"] / src_metric) if abs(src_metric) > 1e-12 else float("nan"),
+                            "transfer_ratio": (
+                                r["candidate_metric"] / src_metric
+                                if src_metric > 0.0
+                                else float("nan")
+                            ),
                         }
                         for r in rows
                     ],
                 }
-                parts.append(f"跨领域中位TR={med_tr:.2f}（测谎警报={lie_alert}）")
-                if lie_alert:
-                    warnings.append("cross_domain_lie_detector")
-                elif math.isfinite(med_tr) and med_tr < 0.50:
-                    cautions.append("cross_domain_weak")
+                if src_metric <= 0.0:
+                    parts.append(f"源域指标非正({src_metric:.2f})，无法解释为正向迁移")
+                    warnings.append("cross_domain_source_non_positive")
+                else:
+                    parts.append(f"跨领域中位TR={med_tr:.2f}（测谎警报={lie_alert}）")
+                    if any_src_non_pos:
+                        cautions.append("cross_domain_partial_source_non_positive")
+                    if lie_alert:
+                        warnings.append("cross_domain_lie_detector")
+                    elif math.isfinite(med_tr) and med_tr < 0.50:
+                        cautions.append("cross_domain_weak")
 
     if fr_out.get("status") != "ok" and tr_out.get("status") != "ok":
         reasons = [x["reason"] for x in (fr_out, tr_out) if x.get("reason")]
@@ -449,6 +474,11 @@ def run_audit(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
 
     candidate = config["project"].get("candidate")
     if not candidate and periods is not None:
+        if len(periods.trials_log) > 1:
+            raise loaders.LoaderError(
+                f"Multiple trial variants ({len(periods.trials_log)}) in period_returns; "
+                "[project].candidate must be explicitly specified instead of defaulting to the first column."
+            )
         candidate = next(iter(periods.trials_log.keys()))
     candidate = candidate or "candidate"
     if periods is not None and candidate not in periods.trials_log:
@@ -476,6 +506,16 @@ def run_audit(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
             "baseline": baseline_label,
             "composite_score": None,
             "scoring_policy": "No composite score; inspect all 6 diagnostic layers independently.",
+            "period_return_normalization": (
+                {
+                    "return_type": periods.return_type,
+                    "return_unit": periods.return_unit,
+                    "raw_quantiles": periods.raw_return_quantiles,
+                    "log_quantiles": periods.log_return_quantiles,
+                }
+                if periods is not None
+                else None
+            ),
         },
         "config": config,
         "definitions": defs_mod.build_definitions(config),

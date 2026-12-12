@@ -86,14 +86,14 @@ def generate(out_dir: Path, seed: int = 42) -> None:
 
     # 5. Cross-domain zero-retune transfer table
     transfer_rows = [
-        {"domain": "asset_primary", "candidate_sharpe": "1.4800", "baseline_sharpe": "0.8500"},
-        {"domain": "asset_beta", "candidate_sharpe": "1.1200", "baseline_sharpe": "0.7800"},
-        {"domain": "asset_gamma", "candidate_sharpe": "1.0600", "baseline_sharpe": "0.7200"},
-        {"domain": "asset_delta", "candidate_sharpe": "0.9400", "baseline_sharpe": "0.7000"},
+        {"domain": "asset_primary", "candidate_sharpe": "1.4800", "baseline_sharpe": "0.8500", "untouched": "false"},
+        {"domain": "asset_beta", "candidate_sharpe": "1.1200", "baseline_sharpe": "0.7800", "untouched": "true"},
+        {"domain": "asset_gamma", "candidate_sharpe": "1.0600", "baseline_sharpe": "0.7200", "untouched": "true"},
+        {"domain": "asset_delta", "candidate_sharpe": "0.9400", "baseline_sharpe": "0.7000", "untouched": "true"},
     ]
     _write_csv(
         out_dir / "transfer.csv",
-        ["domain", "candidate_sharpe", "baseline_sharpe"],
+        ["domain", "candidate_sharpe", "baseline_sharpe", "untouched"],
         transfer_rows,
     )
 

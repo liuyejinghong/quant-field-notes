@@ -9,13 +9,13 @@ tags: [postmortem, measurement-bug, paper-trading, polymarket, anti-predictive, 
 evidence: empirical
 sources:
   - "clee12111/polymarket-autopsy — A 45-Day Autopsy of a Systematic Polymarket Trading Bot (https://github.com/clee12111/polymarket-autopsy)"
-updated: 2026-12-10
-summary: "45 天预测市场量化机器人尸检：三类测量 Bug 将模拟盘收益虚增 135 倍，且模拟盘期望与实盘期望呈显著负相关（ρ = -0.43）——“高收益第一秒必疑 Bug”。"
+updated: 2026-12-12
+summary: "45 天预测市场量化机器人尸检：三类测量 Bug 将模拟盘收益虚增约 135 倍；在 6 套上线架构样本中模拟盘与实盘期望秩相关为负（ρ = -0.43，小样本方向警示）——“高收益第一秒必疑 Bug”。"
 ---
 
 # 案例拆解：clee12111/polymarket-autopsy（135 倍模拟盘幻觉与测量 Bug 尸检）
 
-> **核心判断**：当一个回测或模拟盘结果好得惊人时，第一反应不是庆祝，而是默认存在测量或状态 Bug。被污染的模拟盘不仅“偏乐观”，甚至可能与实盘表现**完全负相关**——模拟盘排名最高的机器人，实盘亏得最惨。
+> **核心判断**：当一个回测或模拟盘结果好得惊人时，第一反应不是庆祝，而是默认存在测量或状态 Bug。被测量缺陷污染的模拟盘不仅偏乐观，还可能按“利用 Bug 程度”反向筛出实盘更脆弱的架构。
 
 ---
 
@@ -24,7 +24,7 @@ summary: "45 天预测市场量化机器人尸检：三类测量 Bug 将模拟�
 - **投入规模**：250+ 小时、分类 2,409 个钱包、部署 180 个模拟盘机器人、模拟 417,008 笔交易。
 - **纸面幻觉 vs 真实清洗**：模拟盘账面总盈利 `+$157,115`，但排查出三类测量 Bug 后，干净模拟盘盈利仅剩 `+$1,162`——**虚增高达 ~135 倍（99% 是幻觉）**。
 - **小资金实盘检验**：投入 `$300` 真金、跑完 105 笔实盘成交，净亏 `-$96`。
-- **反预测现象（Anti-Prediction）**：在 6 套上线架构中，模拟盘期望收益（Paper EV）与实盘期望收益（Live EV）的 Spearman 秩相关系数为 **`ρ = -0.43`**。原因在于：那些最擅长利用模拟盘测量缺陷（如前瞻/幻影成交/事件前向填充错位）的架构，在模拟盘得分最高，到了真金白银的盘口上反而最脆弱。
+- **反预测现象（Anti-Prediction）**：在 6 套上线架构中，模拟盘期望收益（Paper EV）与实盘期望收益（Live EV）的 Spearman 秩相关系数为 **`ρ = -0.43`**（注：样本量仅 $n = 6$，双侧近似检验 $p \approx 0.40$，不构成统计显著证明，但提供了直观的机制警示：最擅长利用模拟盘测量缺陷——如前瞻、幻影成交、事件前向填充错位——的架构在模拟盘得分最高，转到真实盘口时反而最脆弱）。
 
 ---
 
@@ -40,7 +40,6 @@ summary: "45 天预测市场量化机器人尸检：三类测量 Bug 将模拟�
 
 ## 关联卡片
 
-- [预测市场量化基础](../04-execution-microstructure/prediction-markets.md)
-- [预测市场定价偏差](../04-execution-microstructure/prediction-markets.md)
+- [预测市场量化基础与定价偏差](../04-execution-microstructure/prediction-markets.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [独立挑刺审查清单](../08-agent-workflows/hostile-quant-review-checklist.md)

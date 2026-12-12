@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: frameworks
 kind: architecture
 markets: [equities, crypto-spot, crypto-perp]
-tags: [qlib, workflow, datahandler, factors, ic, rolling-validation, crypto]
+tags: [qlib, workflow, datahandler, factor, ic, rolling-validation, crypto]
 evidence: practitioner
 sources:
   - "Microsoft Qlib official repository & paper (https://github.com/microsoft/qlib)"
@@ -35,13 +35,13 @@ summary: "Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操�
 
 ---
 
-## 3. 迁移到加密市场必须重写的四大假设
+## 3. 迁移到加密市场必须重写的四大假设与失效边界
 
 | 维度 | 股票默认约定（不可照搬） | 加密市场正确口径 |
 | :--- | :--- | :--- |
 | **交易时钟** | 固定交易日、开收盘集合竞价、T+1/涨跌停 | 24/7 连续市场，按 UTC 小时/分钟切分，无停板保护 |
 | **价格与标签** | 复权收盘价收益率 | 区分 `last / mark / index` 价格，明确执行延迟与盘口滑点 |
-| **持有成本** | 佣金 + 印花税 + 融券费 | Maker/Taker 双费率 + **每 8 小时真实资金费率** + 杠杆强平风险 |
+| **持有成本** | 佣金 + 印花税 + 融券费 | Maker/Taker 双费率 + **动态周期真实资金费率（1h/4h/8h）** + 杠杆强平风险 |
 | **因子特征** | 财报基本面 + Alpha158 日频量价 | 动量/波动/流动性 + **Funding / Basis / Open Interest** 加密原生状态 |
 
 ---
@@ -51,4 +51,4 @@ summary: "Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操�
 - [面向 CEX 中低频研究的加密因子层设计](crypto-factor-layer.md)
 - [RD-Agent 与量化研究自动化层定位](rd-agent-and-research-automation.md)
 - [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](transformer-vs-tabular-in-quant.md)
-- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

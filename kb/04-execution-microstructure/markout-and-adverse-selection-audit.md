@@ -12,7 +12,7 @@ sources:
   - "Cartea, Á., Jaimungal, S., & Penalva, J. (2015), Algorithmic and High-Frequency Trading, Cambridge University Press"
   - "Oxford-Man Institute Empirical Studies on Passive Fill Probability vs. Post-Fill Returns in Perpetual Swaps"
   - "QuestDB & ClickHouse Post-Trade Markout ASOF JOIN Engineering Patterns"
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。"
 ---
 
@@ -28,11 +28,11 @@ summary: "Markout 曲线把被动成交拆解为半价差捕获、返佣与成�
 
 $$\text{MO}(\Delta t) = s \cdot \frac{P_{\text{mid}}(t_0 + \Delta t) - P_{\text{fill}}}{P_{\text{fill}}}, \qquad s = \begin{cases} +1 & \text{买入成交} \\ -1 & \text{卖出成交} \end{cases}$$
 
-由此可将单笔被动成交的净收益严格拆解为三项：
+由此可将单笔被动成交的净收益（统一以成交价 $P_{\text{fill}}$ 为分母）精确拆解为三项：
 
-$$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}}_{\text{名义半价差捕获}} + \underbrace{r_{\text{maker}}}_{\text{Maker 返佣 / 负费率}} - \underbrace{\text{AS}(\Delta t)}_{\text{逆向选择漂移}}$$
+$$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text{fill}}}{P_{\text{fill}}}}_{\text{成交瞬间价差捕获（贴 BBO 时约等于半价差）}} - \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text{mid}}(t_0 + \Delta t)}{P_{\text{fill}}}}_{\text{逆向选择漂移 }\text{AS}_{\text{fill}}(\Delta t)}, \qquad \text{PnL}_{\text{net}}(\Delta t) = \text{MO}(\Delta t) + r_{\text{maker}}$$
 
-其中 $\text{AS}(\Delta t) = s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text{mid}}(t_0 + \Delta t)}{P_{\text{mid}}(t_0)}$ 度量成交后价格朝不利方向继续穿行的幅度。
+注意三点口径约束：(1) 仅当两项共享同一分母 $P_{\text{fill}}$（或金额口径）时分解恒等式才严格成立，不可把以 $P_{\text{mid}}(t_0)$ 为分母的 $\text{AS}_{\text{mid}}$ 与以 $P_{\text{fill}}$ 为分母的 $\text{MO}$ 直接相加减；(2) 首项仅在恰好按当时买一/卖一成交时等于名义半价差，深档位挂单或价内成交时偏离半价差；(3) 须额外叠加入场 Maker 返佣或手续费 $r_{\text{maker}}$ 才是净收益。
 
 > **与已实现价差的代数等价**：站在被动流动性提供方视角（$s = -D_t$，$D_t$ 为主动方方向），金额口径的做市方 Markout 严格等于半个已实现价差：$\frac{1}{2}\text{RS}(\Delta) = (-D_t)(M_{t+\Delta} - P_{\text{fill}}) = \text{Markout}_{\text{maker}}(\Delta)$（$M$ 即上式的 $P_{\text{mid}}$）；因此 Rule 605 披露的 Realized Spread 与自建 Markout 审计可互相校验，推导见 [TCA 卡](slippage-decomposition-tca.md)。
 
@@ -56,7 +56,7 @@ $$\text{PnL}_{\text{net}}(\Delta t) = \underbrace{\frac{1}{2}\text{Spread}_{t_0}
 对 Binance、Bybit、Hyperliquid 永续逐笔盘口与成交带的大规模复现研究（如开源基准 `DaruFinance/crypto-adverse-selection` 与牛津 Man Institute 永续做市实证）揭示了两条反直觉规律：
 
 1. **裸挂买一/卖一的净 Markout 为负**：在不含返佣的情况下，静态贴盘口（BBO）被动成交在 10 秒窗口内的净 Markout 跨交易所普遍落在 **`-0.4 bps` 至 `-1.0 bps`** 区间。也就是说，表面上每笔赚了半个价差，实际上全被知情扫单方的后续顺势漂移吞没。
-2. **成交概率与成交后收益严格负相关**：离盘口越近、越容易成交的挂单（尤其是排在厚队列末尾的被动单），成交后的逆向漂移越惨烈；挂在偏离盘口 1–2 档的保守单 Markout 显著改善，但成交率骤降且容易漏掉反弹行情。
+2. **成交概率与成交后收益高度负相关（逆向选择权衡）**：在主流永续盘口回放样本中，离盘口越近、越容易成交的挂单（尤其是排在厚队列末尾的被动单），成交后逆向漂移通常越差；挂在偏离盘口 1–2 档的保守单 Markout 往往改善，但成交率骤降且容易漏掉有利行情（具体弹性需按标的 tick 大小与队列深度分样本估计）。
 
 ---
 

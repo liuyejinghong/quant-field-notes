@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import deque
 import math
 from typing import Any
 
@@ -279,6 +280,161 @@ def run_economics_breakdown(
     }
 
 
+def _max_cardinality_min_cost_matching(
+    edges: list[tuple[float, int, int]],
+    *,
+    max_candidates_per_node: int = 16,
+    max_component_edges: int = 20000,
+) -> tuple[list[tuple[int, int]], str]:
+    """Exact maximum-cardinality minimum-cost 1-to-1 bipartite matching (pure stdlib).
+
+    Prunes ultra-dense candidate neighborhoods to top-k lowest-cost edges per node for scalability,
+    decomposes into connected components, and solves each component via successive shortest
+    augmenting paths (SPFA). Falls back to deterministic greedy only if a single component
+    still exceeds `max_component_edges`.
+    """
+    if not edges:
+        return [], "exact_mcmf"
+
+    # Keep top-k lowest-cost edges per live and per ref node (edges are already cost-sorted)
+    kept_idxs: set[int] = set()
+    l_cnt: dict[int, int] = {}
+    r_cnt: dict[int, int] = {}
+    for idx, (_, li, ri) in enumerate(edges):
+        lc = l_cnt.get(li, 0)
+        rc = r_cnt.get(ri, 0)
+        if lc < max_candidates_per_node or rc < max_candidates_per_node:
+            kept_idxs.add(idx)
+            l_cnt[li] = lc + 1
+            r_cnt[ri] = rc + 1
+    pruned_edges = [edges[i] for i in sorted(kept_idxs)]
+
+    adj_l: dict[int, list[int]] = {}
+    adj_r: dict[int, list[int]] = {}
+    for idx, (_, li, ri) in enumerate(pruned_edges):
+        adj_l.setdefault(li, []).append(idx)
+        adj_r.setdefault(ri, []).append(idx)
+
+    seen_l: set[int] = set()
+    seen_r: set[int] = set()
+    matched: list[tuple[int, int]] = []
+    solver_mode = "exact_mcmf"
+
+    for start_l in sorted(adj_l):
+        if start_l in seen_l:
+            continue
+        comp_l: list[int] = []
+        comp_r: list[int] = []
+        comp_edge_idxs: set[int] = set()
+        q: deque[tuple[str, int]] = deque([("l", start_l)])
+        seen_l.add(start_l)
+        while q:
+            side, node = q.popleft()
+            if side == "l":
+                comp_l.append(node)
+                for eidx in adj_l[node]:
+                    comp_edge_idxs.add(eidx)
+                    ri = pruned_edges[eidx][2]
+                    if ri not in seen_r:
+                        seen_r.add(ri)
+                        q.append(("r", ri))
+            else:
+                comp_r.append(node)
+                for eidx in adj_r[node]:
+                    comp_edge_idxs.add(eidx)
+                    li = pruned_edges[eidx][1]
+                    if li not in seen_l:
+                        seen_l.add(li)
+                        q.append(("l", li))
+
+        if len(comp_edge_idxs) > max_component_edges:
+            solver_mode = "greedy_dense_fallback"
+            used_l_c: set[int] = set()
+            used_r_c: set[int] = set()
+            for eidx in sorted(comp_edge_idxs):
+                _, li, ri = pruned_edges[eidx]
+                if li not in used_l_c and ri not in used_r_c:
+                    used_l_c.add(li)
+                    used_r_c.add(ri)
+                    matched.append((li, ri))
+            continue
+
+        comp_l.sort()
+        comp_r.sort()
+        l_map = {li: i + 1 for i, li in enumerate(comp_l)}
+        nl = len(comp_l)
+        r_map = {ri: nl + 1 + j for j, ri in enumerate(comp_r)}
+        nr = len(comp_r)
+        src = 0
+        sink = nl + nr + 1
+        n_nodes = sink + 1
+
+        # Residual graph adjacency: each edge is [to, rev_idx, cap, cost]
+        graph: list[list[list[Any]]] = [[] for _ in range(n_nodes)]
+
+        def _add_edge(u: int, v: int, cap: int, cost: float) -> int:
+            fwd_idx = len(graph[u])
+            rev_idx = len(graph[v])
+            graph[u].append([v, rev_idx, cap, cost])
+            graph[v].append([u, fwd_idx, 0, -cost])
+            return fwd_idx
+
+        for li in comp_l:
+            _add_edge(src, l_map[li], 1, 0.0)
+        for ri in comp_r:
+            _add_edge(r_map[ri], sink, 1, 0.0)
+
+        lr_records: list[tuple[int, int, int, int]] = []
+        for rank, eidx in enumerate(sorted(comp_edge_idxs)):
+            cost, li, ri = pruned_edges[eidx]
+            u = l_map[li]
+            v = r_map[ri]
+            fidx = _add_edge(u, v, 1, cost + rank * 1e-11)
+            lr_records.append((u, fidx, li, ri))
+
+        inf = float("inf")
+        eps = 1e-13
+        while True:
+            dist = [inf] * n_nodes
+            parent_v = [-1] * n_nodes
+            parent_e = [-1] * n_nodes
+            in_q = [False] * n_nodes
+            dist[src] = 0.0
+            spfa: deque[int] = deque([src])
+            in_q[src] = True
+            while spfa:
+                u = spfa.popleft()
+                in_q[u] = False
+                du = dist[u]
+                for ei, e in enumerate(graph[u]):
+                    if e[2] > 0:
+                        nd = du + e[3]
+                        v = e[0]
+                        if nd + eps < dist[v]:
+                            dist[v] = nd
+                            parent_v[v] = u
+                            parent_e[v] = ei
+                            if not in_q[v]:
+                                spfa.append(v)
+                                in_q[v] = True
+            if parent_v[sink] == -1:
+                break
+            cur = sink
+            while cur != src:
+                pu = parent_v[cur]
+                pe = parent_e[cur]
+                rev = graph[pu][pe][1]
+                graph[pu][pe][2] -= 1
+                graph[cur][rev][2] += 1
+                cur = pu
+
+        for u, fidx, li, ri in lr_records:
+            if graph[u][fidx][2] == 0:
+                matched.append((li, ri))
+
+    return matched, solver_mode
+
+
 def run_reference_reconciliation(
     live_trades: list[TradeRecord],
     ref_trades: list[TradeRecord] | None,
@@ -337,17 +493,15 @@ def run_reference_reconciliation(
             "while reconciliation.ambiguous_match='fail'"
         )
 
-    # Deterministic 1-to-1 minimum-cost matching
+    # Exact deterministic 1-to-1 maximum-cardinality minimum-cost bipartite matching
     all_edges.sort(key=lambda e: (e[0], live_trades[e[1]].entry_ts, live_trades[e[1]].trade_id, ref_trades[e[2]].trade_id))
-    used_live: set[int] = set()
-    used_ref: set[int] = set()
-    matched_pairs: list[tuple[TradeRecord, TradeRecord]] = []
-    for _, li, ri in all_edges:
-        if li in used_live or ri in used_ref:
-            continue
-        used_live.add(li)
-        used_ref.add(ri)
-        matched_pairs.append((live_trades[li], ref_trades[ri]))
+    matched_idx_pairs, matching_solver = _max_cardinality_min_cost_matching(all_edges)
+    matched_idx_pairs.sort(key=lambda pair: (live_trades[pair[0]].entry_ts, live_trades[pair[0]].trade_id, ref_trades[pair[1]].trade_id))
+    used_live: set[int] = {li for li, _ in matched_idx_pairs}
+    used_ref: set[int] = {ri for _, ri in matched_idx_pairs}
+    matched_pairs: list[tuple[TradeRecord, TradeRecord]] = [
+        (live_trades[li], ref_trades[ri]) for li, ri in matched_idx_pairs
+    ]
 
     matched_live = [lt for lt, _ in matched_pairs]
     matched_ref = [rt for _, rt in matched_pairs]
@@ -374,9 +528,11 @@ def run_reference_reconciliation(
 
     unmatched_key = "live_only_diverged" if has_version_label else "live_only_unmatched"
     match_rate = len(matched_pairs) / len(live_trades) if live_trades else 0.0
-    if match_rate < 0.50 or (ret_gaps and mean(ret_gaps) < -0.0025):
+    ref_cov_rate = len(matched_pairs) / len(ref_trades) if ref_trades else 0.0
+    min_cov_rate = min(match_rate, ref_cov_rate)
+    if min_cov_rate < 0.50 or (ret_gaps and mean(ret_gaps) < -0.0025):
         status = "warning"
-    elif match_rate < 0.80 or (ret_gaps and mean(ret_gaps) < -0.0008):
+    elif min_cov_rate < 0.80 or (ret_gaps and mean(ret_gaps) < -0.0008):
         status = "caution"
     else:
         status = "clear"
@@ -389,7 +545,8 @@ def run_reference_reconciliation(
         "live_only_count": len(live_only),
         "reference_only_count": len(ref_only),
         "live_match_rate": round(match_rate, 4),
-        "reference_coverage_rate": round(len(matched_pairs) / len(ref_trades), 4) if ref_trades else 0.0,
+        "reference_coverage_rate": round(ref_cov_rate, 4),
+        "matching_solver": matching_solver,
         "ambiguous_candidates": {"live": ambiguous_live, "reference": ambiguous_ref},
         "matched_live": _pnl_summary(matched_live),
         "matched_reference": _pnl_summary(matched_ref),

@@ -8,7 +8,7 @@ description: Run pure-stdlib trade loss forensics when the user has a closed-tra
 > **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
 > **改策略之前，先分清亏的是“脏单/摩擦/执行漂移”，还是“不可避免的风格税”。** 用纯 Python 3.11+ 标准库同时支持**回测账本**与**实盘账本**亏损归因——**各模块独立输出、不合成总分、因果与配置严格 fail-closed**。
 
-**最小可用输入**：只要提供 `[inputs.trades]` 一张闭环成交表即可直接跑 M0（卫生/经济学）、M1、M4、M5 与 M7；可选叠加 `reference_trades`、`ohlcv_fine`/`ohlcv_anchor` 与带时间戳的 `features` 解锁 M0c 对账、M2/M3 价格路径与 M6 元标签线索，未提供的模块诚实标为 `unavailable`。
+**最小可用输入**：只要提供 `[inputs.trades]` 一张闭环成交表即可直接跑 M0（卫生/经济学）、M4、M5 与 M7（若表内预计算了 `mae_col`/`mfe_col` 亦可解锁 M1）；可选叠加 `reference_trades`、`ohlcv_fine`/`ohlcv_anchor` 与带时间戳的 `features` 解锁 M0c 对账、M1/M2/M3 价格路径与 M6 元标签线索，未提供或零覆盖的模块一律诚实标为 `unavailable`。
 
 精确公式、`bar_open` vs `bar_close` 零前瞻边界、对账守恒律与文献出处见 [`references/formulas.md`](references/formulas.md)；配套方法论卡片见 [`../../kb/03-backtesting-validation/trade-loss-forensics.md`](../../kb/03-backtesting-validation/trade-loss-forensics.md)。
 
@@ -75,8 +75,8 @@ python3 "<skill-dir>/scripts/trade_autopsy.py" \
 
 ## 能力边界与套件交接
 
-- **只做诊断，不改策略代码**：不运行状态机回测器，也绝不替代过拟合验真。
-- **零静默造数**：缺失列、未验时间戳或小样本 M6 一律显式输出 `unavailable` / `unverified_causality` / `insufficient_sample`。
-- **双向交接载荷**：
-  - **将 (d) 类可证伪假设改写回测后验真** → 转交 [`ethan-audit`](../ethan-audit/SKILL.md)，携带 `{可证伪假设清单, 新增与累计历史试验数, 导出试验池/参数网格路径}`；
+- **只做诊断，不改策略代码**：不运行状态机回测器（修改策略与重跑回测属于外部步骤），也绝不替代过拟合验真。
+- **零静默造数**：缺失列、零覆盖、未验时间戳或小样本 M6 一律显式输出 `unavailable` / `unverified_causality` / `insufficient_sample`。
+- **双向交接载荷**（遵循 [`ask-ethan`](../ask-ethan/SKILL.md) 最小 JSON 交接契约）：
+  - **将 (d) 类可证伪假设经外部回测改写后验真** → 转交 [`ethan-audit`](../ethan-audit/SKILL.md)，携带 `{run_id, strategy_version, dataset_hash, candidate, baseline, return_unit, time_basis, trial_count, holdout_status, 可证伪假设清单, 导出试验池/参数网格路径}`；
   - **查阅微结构/止损/执行经验卡** → 咨询 [`ask-ethan`](../ask-ethan/SKILL.md)。

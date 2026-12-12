@@ -12,6 +12,7 @@ baseline = "baseline"
 file = "data/period_returns.csv"   # wide: period, baseline, trial_01, ... (or format = "long")
 format = "wide"                    # "wide" or "long"
 return_type = "log"                # "log" or "simple"
+return_unit = "decimal"            # "decimal" (0.015 = 1.5%) or "percent" (1.5 = 1.5%)
 period_col = "period"
 baseline_col = "baseline"
 # trial_cols = ["trial_01", "trial_07"]  # omit to include all non-metadata columns
@@ -48,7 +49,8 @@ file = "data/transfer.csv"
 domain_col = "domain"
 candidate_col = "candidate_sharpe"
 baseline_col = "baseline_sharpe"
-source_domain = "asset_primary"    # or use is_source_col / untouched_col
+source_domain = "asset_primary"    # or use is_source_col
+untouched_col = "untouched"        # required explicit OOS proof (never inferred by omission)
 
 [analysis]
 periods_per_year = 252.0           # e.g. 252 (equities daily), 365 (24/7 daily), 52 (weekly)

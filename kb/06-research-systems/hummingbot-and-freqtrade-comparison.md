@@ -81,7 +81,6 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
-- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [马丁格尔、定投 DCA 与反马丁加仓](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)
 - [Passivbot 架构审计](passivbot-architecture.md)

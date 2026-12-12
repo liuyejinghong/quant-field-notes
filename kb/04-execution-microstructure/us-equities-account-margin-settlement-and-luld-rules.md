@@ -11,14 +11,15 @@ sources:
   - "SEC Rule 15c6-1 Amendments (T+1 Settlement Cycle, effective May 28, 2024)"
   - "SEC Approval of SR-FINRA-2025-017 (FINRA Rule 4210 Pattern Day Trader Overhaul, effective June 4, 2026; broker transition through October 20, 2027)"
   - "SEC Market-Wide Circuit Breakers (MWCB) & NMS Plan to Address Extraordinary Market Volatility (LULD)"
-  - "IRS Internal Revenue Code Section 1091 (Wash Sale 61-Day Window)"
-updated: 2026-12-10
-summary: "梳理美股实盘最常触发限仓、强平与税务亏损的五大基础制度：T+1 结算与现金账户 GFV、2026 年 FINRA Rule 4210 废除 25,000 美元 PDT 门槛后的实时保证金制、Reg T 与组合保证金差异、MWCB/LULD 熔断规则以及 61 天洗售与小盘股增发稀释陷阱。"
+  - "IRS Internal Revenue Code Section 1091 & Rev. Rul. 2008-5 (Wash Sale 61-Day Window & IRA Permanent Disallowance)"
+updated: 2026-12-12
+summary: "梳理美股（美国司法辖区）实盘最常触发限仓、强平与税务亏损的五大制度：T+1 与 GFV、FINRA 4210 废除 25,000 美元 PDT 门槛（券商迁移过渡期至 2027-10-20）、Reg T 与组合保证金、MWCB/LULD 熔断及 61 天洗售与增发稀释。"
 ---
 
 # 美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱
 
 > **核心判断**：很多在回测里夏普漂亮的策略，一上美股实盘就撞墙——原因往往不是信号失效，而是触发了**账户结算违规（GFV）、熔断停牌（LULD）、组合保证金集中度冲击、61 天洗售税负**，或在小盘股做多时踩中静默增发（ATM Offering）。懂制度是写美股交易系统的零号前置条件。
+> **监管元信息**：适用辖区 `US (SEC / FINRA / IRS)`｜关键生效日 `T+1: 2024-05-28`、`FINRA 4210: 2026-06-04`（券商过渡期至 `2027-10-20`）｜建议复核期限 `2027-11-01`（涉税实操须由持牌税务专业人士复核）。
 
 ---
 
@@ -64,8 +65,8 @@ summary: "梳理美股实盘最常触发限仓、强平与税务亏损的五大�
 
 ## 5. 洗售税负（Wash Sale）与小盘股增发稀释
 
-1. **IRS 洗售规则（IRC Section 1091）**：
-   - **61 天窗口**（亏损卖出日**前 30 天 + 当日 + 后 30 天**）：若在该窗口内买回“实质相同（Substantially Identical）”证券（**包含同标的看涨期权或深实值看跌期权，且跨普通账户与 IRA 账户合并计算**），当笔亏损在当年报税时**不允许抵扣盈利**，而是递延计入新仓位的成本基数。
+1. **IRS 洗售规则（IRC Section 1091 & Rev. Rul. 2008-5）**：
+   - **61 天窗口**（亏损卖出日**前 30 天 + 当日 + 后 30 天**）：若在该窗口内买回“实质相同（Substantially Identical）”证券（包含同标的看涨期权或深实值看跌期权），当笔亏损在当年报税时**不允许直接抵扣盈利**：在**普通应税账户**中回买时，亏损递延并调增新仓位的成本基数；但若在**应税账户亏损卖出并在 IRA 账户中回买**（依据 IRS Rev. Rul. 2008-5），该笔亏损不仅当年不可抵扣，且**不会调增 IRA 成本基数，而是永久丧失抵扣权**（涉税判定须由美国持牌 CPA / 税务律师逐案确认）。
    - **高频/高换手灾难场景**：年末若账面盈利 \$5 万、同时另有 \$6 万亏损被 12 月底的反复回买全部锁成 Wash Sale 递延，次年报税可能面对“实际总亏 \$1 万、却须为 \$5 万账面盈利缴税”的现金流危机（美国高换手全职交易者常需评估 Mark-to-Market Section 475(f) 税务选举，或使用免洗售的 1256 股指期货/欧式指数期权）。
 2. **小盘股股权稀释暗坑**：美股低价小盘股常提前向 SEC 备案 **Shelf Registration（S-3 储架注册）** 与 **ATM（At-The-Market）增发协议**，一旦股价因热点拉升，公司可直接趁放量在二级市场静默抛售新股，并频繁配合 **Reverse Split（合股）** 保壳——回测若只看量价形态做多暴涨小盘股，极易成为公司增发融资的接盘侠。
 
@@ -83,6 +84,7 @@ summary: "梳理美股实盘最常触发限仓、强平与税务亏损的五大�
 - [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk 与 AM/PM 结算](options-exercise-assignment-pin-risk-and-settlement.md)
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](closing-auction-nasdaq-cross-imbalance.md)
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
+- [税务批次（Tax Lots）、成本基础与券商年结对账规范](tax-lots-cost-basis-and-broker-reconciliation.md)
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线](../07-postmortems-cases/case-basket-options-tax-leverage-2014.md)
 - [期货与保证金仓位管理](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [公司事件驱动：并购套利、指数调仓与分拆](../02-strategies/equities/corporate-events-ma-rebalance-spinoff.md)

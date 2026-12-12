@@ -38,12 +38,17 @@
   [
     "dsr",
     "psr",
-    "pbo",
-    "spa",
-    "cscv",
     "deflated",
-    "通缩夏普",
+    "通缩夏普"
+  ],
+  [
+    "pbo",
+    "cscv",
     "过拟合概率"
+  ],
+  [
+    "spa",
+    "hansen-spa"
   ],
   [
     "kelly",
@@ -53,21 +58,27 @@
   ],
   [
     "funding",
-    "basis",
-    "carry",
     "资金费率",
-    "资金费",
-    "基差",
+    "资金费"
+  ],
+  [
+    "basis",
+    "基差"
+  ],
+  [
+    "carry",
     "套息"
   ],
   [
     "maker",
-    "taker",
     "limit",
     "挂单",
-    "吃单",
     "限价单",
     "被动成交"
+  ],
+  [
+    "taker",
+    "吃单"
   ],
   [
     "momentum",
@@ -80,8 +91,7 @@
     "reversal",
     "mean-reversion",
     "反转",
-    "均值回归",
-    "回归"
+    "均值回归"
   ],
   [
     "stop",
@@ -1584,5 +1594,57 @@
   [
     "bar-clock-aliasing",
     "时间桶混叠"
+  ],
+  [
+    "twr",
+    "时间加权收益",
+    "份额化净值"
+  ],
+  [
+    "mwr",
+    "modified-dietz",
+    "资金加权收益"
+  ],
+  [
+    "permno",
+    "figi",
+    "security-master",
+    "证券主数据",
+    "代码复用"
+  ],
+  [
+    "lot-size",
+    "min-notional",
+    "离散取整",
+    "整手约束"
+  ],
+  [
+    "watermark",
+    "late-data",
+    "水位线",
+    "迟到数据",
+    "截面冻结"
+  ],
+  [
+    "rto",
+    "rpo",
+    "fencing-token",
+    "主备切换",
+    "脑裂"
+  ],
+  [
+    "tax-lot",
+    "1099-b",
+    "form-8949",
+    "w-8ben",
+    "税务批次",
+    "成本基础"
+  ],
+  [
+    "dv01",
+    "pv01",
+    "krd",
+    "key-rate-duration",
+    "关键利率久期"
   ]
 ]

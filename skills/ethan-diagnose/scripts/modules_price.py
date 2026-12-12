@@ -221,6 +221,8 @@ def run_mae_mfe_taxonomy(
     total_losers = 0
     total_gross_loss = 0.0
     computed_trades = 0
+    raw_losers = sum(1 for t in trades if t.ret < -deadband)
+    raw_gross_loss = sum(t.ret for t in trades if t.ret < -deadband)
 
     for t in trades:
         mfe, mae = t.mfe, t.mae
@@ -277,8 +279,52 @@ def run_mae_mfe_taxonomy(
         rr["gross_loss_pct"] += t.ret * 100.0
         rr[cat] += 1
 
+    coverage_rate = round(computed_trades / len(trades), 4) if trades else 0.0
+    loser_coverage_rate = round(total_losers / raw_losers, 4) if raw_losers > 0 else (1.0 if computed_trades > 0 else 0.0)
+    loss_amount_coverage_rate = (
+        round(abs(total_gross_loss) / abs(raw_gross_loss), 4)
+        if abs(raw_gross_loss) > 1e-12
+        else (1.0 if computed_trades > 0 else 0.0)
+    )
+
+    if computed_trades == 0:
+        return {
+            "status": "unavailable",
+            "reason": "no trades had computable MAE/MFE coverage (fine bars misaligned or missing)",
+            "total_trades": len(trades),
+            "computed_trades": 0,
+            "coverage_rate": 0.0,
+            "raw_losing_trades": raw_losers,
+            "losing_trades": 0,
+            "loser_coverage_rate": 0.0,
+            "loss_amount_coverage_rate": 0.0,
+            "taxonomy": {},
+        }
     if total_losers == 0:
-        return {"status": "clear", "computed_trades": computed_trades, "losing_trades": 0, "taxonomy": {}}
+        if raw_losers > 0:
+            return {
+                "status": "unavailable",
+                "reason": f"{raw_losers} losing trades exist, but none had computable MAE/MFE coverage",
+                "total_trades": len(trades),
+                "computed_trades": computed_trades,
+                "coverage_rate": coverage_rate,
+                "raw_losing_trades": raw_losers,
+                "losing_trades": 0,
+                "loser_coverage_rate": 0.0,
+                "loss_amount_coverage_rate": 0.0,
+                "taxonomy": {},
+            }
+        return {
+            "status": "clear",
+            "total_trades": len(trades),
+            "computed_trades": computed_trades,
+            "coverage_rate": coverage_rate,
+            "raw_losing_trades": 0,
+            "losing_trades": 0,
+            "loser_coverage_rate": 1.0,
+            "loss_amount_coverage_rate": 1.0,
+            "taxonomy": {},
+        }
 
     denom = abs(total_gross_loss * 100.0)
     tax_out: dict[str, Any] = {}
@@ -304,15 +350,25 @@ def run_mae_mfe_taxonomy(
     wick_share = tax_out["wick_sweep_stop"]["loss_share"]
     if wick_share >= thresholds["wick_loss_share_warning"] or inst_share >= thresholds["instant_adverse_warning"]:
         status = "warning"
-    elif wick_share >= thresholds["wick_loss_share_caution"] or inst_share >= thresholds["instant_adverse_caution"]:
+    elif (
+        wick_share >= thresholds["wick_loss_share_caution"]
+        or inst_share >= thresholds["instant_adverse_caution"]
+        or loser_coverage_rate < 0.80
+        or loss_amount_coverage_rate < 0.80
+    ):
         status = "caution"
     else:
         status = "clear"
 
     return {
         "status": status,
+        "total_trades": len(trades),
         "computed_trades": computed_trades,
+        "coverage_rate": coverage_rate,
+        "raw_losing_trades": raw_losers,
         "losing_trades": total_losers,
+        "loser_coverage_rate": loser_coverage_rate,
+        "loss_amount_coverage_rate": loss_amount_coverage_rate,
         "total_gross_loss_pct": round(total_gross_loss * 100.0, 2),
         "taxonomy": tax_out,
         "excursion_quantiles_pct": {

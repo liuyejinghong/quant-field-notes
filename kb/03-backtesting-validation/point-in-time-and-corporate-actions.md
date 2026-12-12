@@ -74,3 +74,4 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
 - [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)
 - [回测发车前检查清单](preflight-checklist.md)
 - [实盘与回测偏差的系统排查手册](live-backtest-discrepancy-debugging.md)
+- [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](../06-research-systems/security-master-and-historical-identifiers.md)

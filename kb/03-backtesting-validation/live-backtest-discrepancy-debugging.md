@@ -75,3 +75,4 @@ summary: "实盘与回测不一致时，应按时间对齐、数据同源、订�
 - [交易亏钱法医级诊断手册](trade-loss-forensics.md)
 - [交易成本分析 TCA 四项拆解](../04-execution-microstructure/slippage-decomposition-tca.md)
 - [高频回测中的概率队列位置与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md)
+- [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](../06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md)

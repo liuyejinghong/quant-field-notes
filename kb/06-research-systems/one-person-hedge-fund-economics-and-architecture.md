@@ -120,7 +120,7 @@ summary: "拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个
 
 - [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)
 - [PySystemTrade 架构评析：Carver 系统化期货组合与规则分层](pysystemtrade-architecture.md)
-- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](../05-risk-portfolio/correlation-breakdown-and-diversification.md)
 - [波动率目标化策略（Volatility Targeting）](../02-strategies/multi-asset/volatility-targeting.md)
 - [六层反过拟合审计框架：PSR/DSR、CSCV-PBO、Hansen SPA 与跨标的零重调](../03-backtesting-validation/overfitting-six-layer-audit.md)

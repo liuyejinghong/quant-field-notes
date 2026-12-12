@@ -242,6 +242,138 @@ class TestV02IntegrityGuards(unittest.TestCase):
         self.assertEqual(res7["purged_blocks_count"], 4)
         self.assertIn("pbo", res7)
 
+    def test_p0_omitted_untouched_col_never_fabricates_oos(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_csv(
+                root / "t.csv",
+                ["domain", "candidate_metric"],
+                [
+                    {"domain": "ETH", "candidate_metric": 1.5},
+                    {"domain": "SOL", "candidate_metric": 1.2},
+                ],
+            )
+            tr = io_loaders.load_transfer_matrix({"file": "t.csv", "source_domain": "ETH"}, root)
+            cfg = {
+                "inputs": {"cross_domain_transfer": {"file": "t.csv", "source_domain": "ETH"}},
+                "thresholds": {"friction_2x_retention_min": 0.5, "transfer_tr_min": 0.25},
+            }
+            res = layers_and_report.eval_layer6(None, tr, cfg)
+            self.assertEqual(res["signal"], "unavailable")
+            self.assertEqual(res["cross_domain_transfer"]["status"], "unavailable")
+            self.assertEqual(res["cross_domain_transfer"]["untouched_evidence_missing_domains"], ["SOL"])
+
+    def test_p0_non_monotonic_and_unorderable_periods_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_csv(
+                root / "rev.csv",
+                ["period", "baseline", "cand"],
+                [
+                    {"period": "2026-01-03", "baseline": 0.01, "cand": 0.02},
+                    {"period": "2026-01-02", "baseline": 0.01, "cand": 0.02},
+                    {"period": "2026-01-01", "baseline": 0.01, "cand": 0.02},
+                ],
+            )
+            with self.assertRaises(io_loaders.LoaderError):
+                io_loaders.load_period_returns({"file": "rev.csv", "format": "wide"}, root)
+
+            _write_csv(
+                root / "bad_lbl.csv",
+                ["period", "baseline", "cand"],
+                [
+                    {"period": "alpha", "baseline": 0.01, "cand": 0.02},
+                    {"period": "beta", "baseline": 0.01, "cand": 0.02},
+                ],
+            )
+            with self.assertRaises(io_loaders.LoaderError):
+                io_loaders.load_period_returns({"file": "bad_lbl.csv", "format": "wide"}, root)
+
+    def test_p0_period_return_unit_percent_and_quantiles(self) -> None:
+        import math
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_csv(
+                root / "pct.csv",
+                ["period", "baseline", "cand"],
+                [
+                    {"period": "2026-01-01", "baseline": 1.0, "cand": 2.0},
+                    {"period": "2026-01-02", "baseline": -0.5, "cand": 1.0},
+                ],
+            )
+            mat = io_loaders.load_period_returns(
+                {"file": "pct.csv", "format": "wide", "return_type": "simple", "return_unit": "percent"},
+                root,
+            )
+            self.assertEqual(mat.return_unit, "percent")
+            self.assertAlmostEqual(mat.baseline_log[0], math.log1p(0.01), places=12)
+            self.assertAlmostEqual(mat.trials_log["cand"][0], math.log1p(0.02), places=12)
+            self.assertIsNotNone(mat.raw_return_quantiles)
+            self.assertIsNotNone(mat.log_return_quantiles)
+
+    def test_p0_multi_trial_requires_explicit_candidate_and_non_positive_source_warns(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_csv(
+                root / "p.csv",
+                ["period", "baseline", "t1", "t2"],
+                [
+                    {"period": f"2026-01-0{i}", "baseline": 0.01, "t1": 0.02, "t2": 0.03}
+                    for i in range(1, 7)
+                ],
+            )
+            cfg_path = root / "c.toml"
+            cfg_path.write_text(
+                '[project]\nname = "no-cand"\n[inputs.period_returns]\nfile = "p.csv"\n',
+                encoding="utf-8",
+            )
+            cfg = overfit_guard.load_config(cfg_path)
+            with self.assertRaises(io_loaders.LoaderError):
+                layers_and_report.run_audit(cfg, root)
+
+            # Non-positive source domain metric must NOT look like positive transfer ratio (-0.8 / -1.0 = +0.8)
+            tr = io_loaders.TransferData(
+                rows=[
+                    {"domain": "SRC", "candidate_metric": -1.0, "is_source": True, "untouched": False},
+                    {"domain": "TGT", "candidate_metric": -0.8, "is_source": False, "untouched": True},
+                ]
+            )
+            res = layers_and_report.eval_layer6(
+                None,
+                tr,
+                {
+                    "inputs": {"cross_domain_transfer": {"file": "x.csv"}},
+                    "thresholds": {"friction_2x_retention_min": 0.5, "transfer_tr_min": 0.25},
+                },
+            )
+            self.assertEqual(res["signal"], "warning")
+            self.assertTrue(res["cross_domain_transfer"]["source_metric_non_positive"])
+            self.assertTrue(res["cross_domain_transfer"]["lie_detector_alert"])
+
+            # Non-positive 1x friction base must NOT divide negative/negative into +150% clear
+            fr_neg = io_loaders.FrictionStressData(
+                rows=[{"multiplier": 1.0, "metric": -1.0}, {"multiplier": 2.0, "metric": -1.5}]
+            )
+            res_fr = layers_and_report.eval_layer6(
+                fr_neg,
+                None,
+                {
+                    "inputs": {"friction_stress": {"file": "f.csv"}},
+                    "thresholds": {"friction_2x_retention_min": 0.5, "transfer_tr_min": 0.25},
+                },
+            )
+            self.assertEqual(res_fr["signal"], "warning")
+            self.assertTrue(res_fr["friction_stress"]["base_1x_non_positive"])
+            self.assertIsNone(res_fr["friction_stress"]["retention_at_2x"])
+
+            # Pure ISO date vs timezone-aware ISO datetime must not silently mix
+            k_date = io_loaders.parse_period_sort_key("2025-03-08")
+            k_next = io_loaders.parse_period_sort_key("2025-03-09")
+            self.assertEqual(k_date[0], "date")
+            self.assertLess(k_date[1], k_next[1])
+            k_utc = io_loaders.parse_period_sort_key("2025-03-08T00:00:00Z")
+            self.assertEqual(k_utc[0], "datetime_utc")
+
 
 if __name__ == "__main__":
     unittest.main()

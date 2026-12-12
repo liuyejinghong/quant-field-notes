@@ -649,6 +649,66 @@ class TestV02LiveAndGuards(unittest.TestCase):
             finally:
                 ta_mod._SCRIPT_DIR = orig_dir
 
+    def test_p0_reconciliation_exact_max_cardinality_and_ref_coverage_and_m1_zero_cov(self) -> None:
+        from modules_price import run_mae_mfe_taxonomy
+
+        # 1. Exact max-cardinality min-cost bipartite matching counterexample:
+        # Live entry_ts={10, 14}, Ref entry_ts={7, 11}, tol=3 (all other fields equal).
+        # Greedy picks (10->11) and gets cardinality 1; optimal pairs (10->7) & (14->11) for cardinality 2!
+        live_ce = [
+            _make_trade("L10", 10.0, 20.0, side=1, entry_price=100.0, ret=0.01),
+            _make_trade("L14", 14.0, 24.0, side=1, entry_price=100.0, ret=0.01),
+        ]
+        ref_ce = [
+            _make_trade("R7", 7.0, 17.0, side=1, entry_price=100.0, ret=0.01),
+            _make_trade("R11", 11.0, 21.0, side=1, entry_price=100.0, ret=0.01),
+        ]
+        rec_ce, matched_ce = run_reference_reconciliation(
+            live_ce, ref_ce, {"entry_window_seconds": 3.0, "exit_window_seconds": 5.0}
+        )
+        self.assertEqual(rec_ce["matched_count"], 2)
+        self.assertEqual(matched_ce, {"L10", "L14"})
+        self.assertEqual(rec_ce["status"], "clear")
+
+        # 2. 1 live vs 100 ref trades (1 matched, 0 return gap) must NOT be clear
+        live_one = [_make_trade("L0", 0.0, 3600.0, side=1, entry_price=100.0, ret=0.01)]
+        ref_many = [
+            _make_trade(f"R{i}", i * 10000.0, i * 10000.0 + 3600.0, side=1, entry_price=100.0, ret=0.01)
+            for i in range(100)
+        ]
+        rec_cov, _ = run_reference_reconciliation(live_one, ref_many, {"entry_window_seconds": 60.0})
+        self.assertEqual(rec_cov["live_match_rate"], 1.0)
+        self.assertEqual(rec_cov["reference_coverage_rate"], 0.01)
+        self.assertEqual(rec_cov["status"], "warning")
+
+        # 3. M1 zero MAE/MFE coverage on misaligned fine bars must return unavailable, NOT clear
+        bars_far = {
+            "ETH": BarSeries(
+                domain="ETH",
+                ts_convention="bar_open",
+                bar_seconds=3600.0,
+                ts=[900000.0, 903600.0],
+                open=[100.0, 100.0],
+                high=[101.0, 101.0],
+                low=[99.0, 99.0],
+                close=[100.0, 100.0],
+            )
+        }
+        losers_uncov = [_make_trade("U1", 0.0, 3600.0, ret=-0.02)]
+        m1_zero = run_mae_mfe_taxonomy(losers_uncov, bars_far, set(), _ANALYSIS_DEFAULTS, _THRESHOLD_DEFAULTS)
+        self.assertEqual(m1_zero["status"], "unavailable")
+        self.assertEqual(m1_zero["computed_trades"], 0)
+
+        # 4. Winner has precomputed MAE/MFE, but loser lacks MAE/MFE -> still unavailable, NOT clear
+        mixed_cov = [
+            _make_trade("W1", 0.0, 3600.0, ret=0.02, mae=-0.005, mfe=0.025),
+            _make_trade("L1", 7200.0, 10800.0, ret=-0.03, mae=None, mfe=None),
+        ]
+        m1_mixed = run_mae_mfe_taxonomy(mixed_cov, None, set(), _ANALYSIS_DEFAULTS, _THRESHOLD_DEFAULTS)
+        self.assertEqual(m1_mixed["status"], "unavailable")
+        self.assertEqual(m1_mixed["raw_losing_trades"], 1)
+        self.assertEqual(m1_mixed["losing_trades"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -199,7 +199,17 @@ def eval_layer2(
     ppy = float(ana["periods_per_year"])
     split_period = ana.get("split_period")
     if split_period:
-        split_idx = next((i for i, p in enumerate(periods.periods) if p >= split_period), n)
+        split_kind, split_key = loaders.parse_period_sort_key(split_period)
+        first_kind, _ = loaders.parse_period_sort_key(periods.periods[0])
+        if split_kind != first_kind:
+            raise loaders.LoaderError(
+                f"analysis.split_period {split_period!r} ({split_kind}) is incompatible with "
+                f"period_returns format ({first_kind})"
+            )
+        split_idx = next(
+            (i for i, p in enumerate(periods.periods) if loaders.parse_period_sort_key(p)[1] >= split_key),
+            n,
+        )
         if split_idx < 2 or (n - split_idx) < 2:
             return {
                 "signal": "unavailable",

@@ -102,18 +102,18 @@ def _build_synthetic_suite(root: Path, *, overfit_mode: bool) -> Path:
 
     transfer_rows = (
         [
-            {"domain": "asset_a", "candidate_metric": 1.60, "baseline_metric": 0.90},
-            {"domain": "asset_b", "candidate_metric": 1.15, "baseline_metric": 0.80},
-            {"domain": "asset_c", "candidate_metric": 1.05, "baseline_metric": 0.75},
+            {"domain": "asset_a", "candidate_metric": 1.60, "baseline_metric": 0.90, "untouched": "false"},
+            {"domain": "asset_b", "candidate_metric": 1.15, "baseline_metric": 0.80, "untouched": "true"},
+            {"domain": "asset_c", "candidate_metric": 1.05, "baseline_metric": 0.75, "untouched": "true"},
         ]
         if not overfit_mode
         else [
-            {"domain": "asset_a", "candidate_metric": 1.80, "baseline_metric": 0.90},
-            {"domain": "asset_b", "candidate_metric": -0.20, "baseline_metric": 0.80},
-            {"domain": "asset_c", "candidate_metric": 0.10, "baseline_metric": 0.75},
+            {"domain": "asset_a", "candidate_metric": 1.80, "baseline_metric": 0.90, "untouched": "false"},
+            {"domain": "asset_b", "candidate_metric": -0.20, "baseline_metric": 0.80, "untouched": "true"},
+            {"domain": "asset_c", "candidate_metric": 0.10, "baseline_metric": 0.75, "untouched": "true"},
         ]
     )
-    _write_csv(root / "transfer.csv", ["domain", "candidate_metric", "baseline_metric"], transfer_rows)
+    _write_csv(root / "transfer.csv", ["domain", "candidate_metric", "baseline_metric", "untouched"], transfer_rows)
 
     cfg = root / "config.toml"
     cfg.write_text(
@@ -151,6 +151,7 @@ extra_bps_col = "extra_bps"
 [inputs.cross_domain_transfer]
 file = "transfer.csv"
 source_domain = "asset_a"
+untouched_col = "untouched"
 
 [analysis]
 periods_per_year = 252.0

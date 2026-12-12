@@ -41,7 +41,7 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 
 ---
 
-## 3. 编码代理 × 券商终端：先读网关的过滤规则
+## 3. 编码代理 × 券商终端：网关过滤陷阱与失效边界
 
 让编码代理把策略接到券商终端（如 miniQMT 的开源网关 `vnpy_xt`）之前，先让它复述网关会丢掉什么：
 
@@ -56,8 +56,7 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 
 ## 关联卡片
 
-- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)
-- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
 - [AI Agent 量化知识库渐进式披露架构](../08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)

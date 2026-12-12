@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date, datetime, timezone
+import re
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +43,116 @@ class PeriodReturnMatrix:
     return_type: str
     block_labels: list[str] | None
     group_labels: list[str] | None
+    return_unit: str = "decimal"
+    raw_return_quantiles: dict[str, float] | None = None
+    log_return_quantiles: dict[str, float] | None = None
+
+
+_YM_RE = re.compile(r"^(\d{4})-(\d{1,2})$")
+_YQ_RE = re.compile(r"^(\d{4})-?[Qq]([1-4])$")
+_YH_RE = re.compile(r"^(\d{4})-?[Hh]([1-2])$")
+_YW_RE = re.compile(r"^(\d{4})-?[Ww](\d{1,2})$")
+_YD_RE = re.compile(r"^(\d{4})-?[Dd](\d{1,3})$")
+_NUM_RE = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
+
+
+def parse_period_sort_key(label: str) -> tuple[str, Any]:
+    """Parse a period label into a host-timezone-independent comparable (kind, key) tuple."""
+    text = str(label).strip()
+    if not text:
+        raise LoaderError("Empty period label cannot be ordered chronologically")
+    # Pure ISO date (YYYY-MM-DD): calendar tuple, completely independent of host TZ / DST
+    if len(text) == 10 and text[4:5] == "-" and text[7:8] == "-":
+        try:
+            d = date.fromisoformat(text)
+            return ("date", (d.year, d.month, d.day))
+        except ValueError:
+            pass
+    # ISO datetime (aware vs naive kept distinct so silent TZ mixing fails closed)
+    if "T" in text or "t" in text or (" " in text and ":" in text):
+        iso_cand = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
+        try:
+            dt = datetime.fromisoformat(iso_cand)
+            if dt.tzinfo is not None:
+                return ("datetime_utc", dt.astimezone(timezone.utc).timestamp())
+            return ("datetime_naive", dt.replace(tzinfo=timezone.utc).timestamp())
+        except ValueError:
+            pass
+    m = _YM_RE.match(text)
+    if m:
+        yr, mo = int(m.group(1)), int(m.group(2))
+        if 1 <= mo <= 12:
+            return ("ym", (yr, mo))
+    m = _YQ_RE.match(text)
+    if m:
+        return ("yq", (int(m.group(1)), int(m.group(2))))
+    m = _YH_RE.match(text)
+    if m:
+        return ("yh", (int(m.group(1)), int(m.group(2))))
+    m = _YW_RE.match(text)
+    if m:
+        wk = int(m.group(2))
+        if 1 <= wk <= 53:
+            return ("yw", (int(m.group(1)), wk))
+    m = _YD_RE.match(text)
+    if m:
+        day = int(m.group(2))
+        if 1 <= day <= 366:
+            return ("yd", (int(m.group(1)), day))
+    if _NUM_RE.match(text):
+        return ("numeric", float(text))
+    raise LoaderError(
+        f"Unorderable period label {label!r}; expected ISO date/datetime, YYYY-MM, "
+        "YYYY-Qn, YYYY-Hn, YYYY-Wnn, YYYY-Dnnn, or numeric index"
+    )
+
+
+def _validate_monotonic_periods(periods: list[str], path: Path) -> None:
+    if not periods:
+        return
+    prev_kind, prev_key = parse_period_sort_key(periods[0])
+    prev_raw = periods[0]
+    for idx, p in enumerate(periods[1:], start=1):
+        kind, key = parse_period_sort_key(p)
+        if kind != prev_kind:
+            raise LoaderError(
+                f"Mixed period formats in {path}: {prev_raw!r} ({prev_kind}) vs {p!r} ({kind}) at row {idx}"
+            )
+        if key <= prev_key:
+            raise LoaderError(
+                f"Periods must be strictly ascending in {path}: {p!r} appears after {prev_raw!r} at row {idx}"
+            )
+        prev_key = key
+        prev_raw = p
+
+
+def _validate_contiguous_blocks(blocks: list[str] | None, path: Path) -> None:
+    if not blocks:
+        return
+    closed: set[str] = set()
+    cur = blocks[0]
+    for idx, lbl in enumerate(blocks[1:], start=1):
+        if lbl != cur:
+            if lbl in closed:
+                raise LoaderError(
+                    f"Non-contiguous block_col label {lbl!r} reappears at row {idx} in {path}"
+                )
+            closed.add(cur)
+            cur = lbl
+
+
+def _series_quantiles(vals: list[float]) -> dict[str, float]:
+    if not vals:
+        return {}
+    s = sorted(vals)
+    n = len(s)
+    def _q(p: float) -> float:
+        pos = p * (n - 1)
+        lo = int(pos)
+        hi = min(n - 1, lo + 1)
+        frac = pos - lo
+        return round(s[lo] + frac * (s[hi] - s[lo]), 6)
+    return {"min": _q(0.0), "p05": _q(0.05), "p50": _q(0.50), "p95": _q(0.95), "max": _q(1.0)}
 
 
 @dataclass(frozen=True)
@@ -84,6 +196,10 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
 
     fmt = spec.get("format", "wide")
     return_type = spec.get("return_type", "log")
+    return_unit = spec.get("return_unit", "decimal")
+    if return_unit not in ("decimal", "percent"):
+        raise LoaderError(f"Unsupported return_unit {return_unit!r}; expected 'decimal' or 'percent'")
+    scale = 0.01 if return_unit == "percent" else 1.0
     period_col = spec.get("period_col", "period")
     baseline_col = spec.get("baseline_col", "baseline")
     block_col = spec.get("block_col")
@@ -116,6 +232,8 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         seen_periods: set[str] = set()
         base_log: list[float] = []
         trials_log: dict[str, list[float]] = {c: [] for c in trial_cols}
+        raw_vals: list[float] = []
+        norm_vals: list[float] = []
         blocks: list[str] | None = [] if block_col else None
         groups: list[str] | None = [] if group_col else None
 
@@ -125,15 +243,24 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                 raise LoaderError(f"Duplicate period {p!r} at row {idx} in {path}")
             seen_periods.add(p)
             periods.append(p)
-            b_val = to_float(row[baseline_col], baseline_col, idx)
-            base_log.append(to_log_return(b_val, return_type, f"{baseline_col}[{idx}]"))
+            b_raw = to_float(row[baseline_col], baseline_col, idx)
+            b_log = to_log_return(b_raw * scale, return_type, f"{baseline_col}[{idx}]")
+            raw_vals.append(b_raw)
+            norm_vals.append(b_log)
+            base_log.append(b_log)
             for col in trial_cols:
-                t_val = to_float(row[col], col, idx)
-                trials_log[col].append(to_log_return(t_val, return_type, f"{col}[{idx}]"))
+                t_raw = to_float(row[col], col, idx)
+                t_log = to_log_return(t_raw * scale, return_type, f"{col}[{idx}]")
+                raw_vals.append(t_raw)
+                norm_vals.append(t_log)
+                trials_log[col].append(t_log)
             if blocks is not None and block_col:
                 blocks.append(str(row[block_col]))
             if groups is not None and group_col:
                 groups.append(str(row[group_col]))
+
+        _validate_monotonic_periods(periods, path)
+        _validate_contiguous_blocks(blocks, path)
 
         return PeriodReturnMatrix(
             periods=periods,
@@ -143,6 +270,9 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
             return_type=return_type,
             block_labels=blocks,
             group_labels=groups,
+            return_unit=return_unit,
+            raw_return_quantiles=_series_quantiles(raw_vals),
+            log_return_quantiles=_series_quantiles(norm_vals),
         )
 
     if fmt == "long":
@@ -153,6 +283,8 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         variants_order: list[str] = []
         variant_seen: set[str] = set()
         grid: dict[tuple[str, str], float] = {}
+        raw_vals_long: list[float] = []
+        norm_vals_long: list[float] = []
         block_map: dict[str, str] = {}
         group_map: dict[str, str] = {}
 
@@ -162,7 +294,10 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                     raise LoaderError(f"Missing column {req!r} at row {idx} in {path}")
             p = str(row[period_col])
             v = str(row[variant_col])
-            val = to_log_return(to_float(row[return_col], return_col, idx), return_type, f"{v}@{p}")
+            raw_v = to_float(row[return_col], return_col, idx)
+            val = to_log_return(raw_v * scale, return_type, f"{v}@{p}")
+            raw_vals_long.append(raw_v)
+            norm_vals_long.append(val)
             if p not in period_seen:
                 period_seen.add(p)
                 periods_order.append(p)
@@ -173,10 +308,17 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                 raise LoaderError(f"Duplicate (period, variant)=({p!r}, {v!r}) at row {idx} in {path}")
             grid[(p, v)] = val
             if block_col and block_col in row:
-                block_map[p] = str(row[block_col])
+                b_lbl = str(row[block_col])
+                if p in block_map and block_map[p] != b_lbl:
+                    raise LoaderError(f"Conflicting block_col values for period {p!r} in {path}")
+                block_map[p] = b_lbl
             if group_col and group_col in row:
-                group_map[p] = str(row[group_col])
+                g_lbl = str(row[group_col])
+                if p in group_map and group_map[p] != g_lbl:
+                    raise LoaderError(f"Conflicting group_col values for period {p!r} in {path}")
+                group_map[p] = g_lbl
 
+        _validate_monotonic_periods(periods_order, path)
         if baseline_col not in variant_seen:
             raise LoaderError(f"Baseline variant {baseline_col!r} not found in long table {path}")
         trial_names = spec.get("trial_cols") or [v for v in variants_order if v != baseline_col]
@@ -194,14 +336,20 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                     raise LoaderError(f"Missing return for variant {t!r} at period {p!r} in {path}")
                 trials_log[t].append(grid[(p, t)])
 
+        blocks_long = [block_map[p] for p in periods_order] if block_col else None
+        _validate_contiguous_blocks(blocks_long, path)
+
         return PeriodReturnMatrix(
             periods=periods_order,
             baseline_name=baseline_col,
             baseline_log=base_log,
             trials_log=trials_log,
             return_type=return_type,
-            block_labels=[block_map[p] for p in periods_order] if block_col else None,
+            block_labels=blocks_long,
             group_labels=[group_map[p] for p in periods_order] if group_col else None,
+            return_unit=return_unit,
+            raw_return_quantiles=_series_quantiles(raw_vals_long),
+            log_return_quantiles=_series_quantiles(norm_vals_long),
         )
 
     raise LoaderError(f"Unsupported period_returns format {fmt!r}; expected 'wide' or 'long'")
@@ -389,7 +537,8 @@ def load_transfer_matrix(spec: dict[str, Any], base_dir: Path) -> TransferData:
             else:
                 untouched = to_bool(raw_u)
         else:
-            untouched = not is_src
+            # Never fabricate untouched OOS status when untouched_col is omitted.
+            untouched = False if is_src else None
         item: dict[str, Any] = {
             "domain": domain,
             "candidate_metric": to_float(row[cand_col], cand_col, idx),

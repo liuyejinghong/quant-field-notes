@@ -44,7 +44,7 @@ summary: "中高频实盘系统的核心竞争力在确定性与异常恢复能�
 
 ## 3. WebSocket 断线重连与订单簿状态机一致性
 
-加密与现代电子交易所的实盘事故 70% 发生在断线重连瞬间：
+加密与现代电子交易所的大多数实盘状态事故集中在断线重连瞬间：
 
 1. **增量订单簿（Order Book Diff）断层修复**：
    - 断线期间丢失哪怕一条增量推送，本地订单簿就会出现永久性交叉盘口（Crossed Book）。
@@ -121,7 +121,6 @@ SBE 是交易所二进制协议的事实标准，其 C++ 代码生成器（`sbe-
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)
-- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖与赢家通吃的延迟排名](../04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)

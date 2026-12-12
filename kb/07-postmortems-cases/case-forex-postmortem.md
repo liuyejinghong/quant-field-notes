@@ -1,6 +1,6 @@
 ---
 id: case-forex-postmortem
-title: "案例拆解：djctwo/forex-postmortem（7 个月外汇自动化系统实盘尸检）"
+title: "案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）"
 domain: 07-postmortems-cases
 subdomain: postmortem
 kind: case-study
@@ -9,11 +9,11 @@ tags: [postmortem, pre-registered-gate, entry-edge, counterfactual, analytics, f
 evidence: empirical
 sources:
   - "djctwo/forex-postmortem — Anatomy of a Failed Trading System (https://github.com/djctwo/forex-postmortem)"
-updated: 2026-12-10
-summary: "公开真实亏损账本的 7 个月外汇 EA 尸检：事前写死量化退出门禁，并用“同入场 + 事后上帝视角最优出场”反事实上限，彻底证伪系统入场边际并果断止损关停。"
+updated: 2026-12-12
+summary: "公开 7 个月外汇 ECN 模拟盘亏损账本尸检：事前写死量化退出门禁，并用“同入场 + 事后上帝视角最优出场”反事实上限，证伪该样本下达成目标期望的可行性并果断关停。"
 ---
 
-# 案例拆解：djctwo/forex-postmortem（7 个月外汇自动化系统实盘尸检）
+# 案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）
 
 > **核心判断**：绝大多数亏损交易项目之所以无止境空转，是因为从未在数据到来之前写死“什么结果算失败”。本案例最有价值的遗产不是策略本身，而是**事前锁定退出门禁 + 反事实上限检验**两把手术刀。
 
@@ -34,7 +34,7 @@ summary: "公开真实亏损账本的 7 个月外汇 EA 尸检：事前写死量
 很多交易者亏损后会陷入无限优化止盈/止损的循环。作者做了一个极其锋利的反事实测试：
 - 保持原有全部入场点不变，假设你能用**事后上帝视角（hindsight-optimal）** 在每笔交易的最佳点位出场；
 - 结果即使在这种现实中不可能达到的理想上限下，单笔期望也只有 `+$0.65`（仅为门禁 `+$5.00` 的 13%）。
-- **结论**：这直接从数学上证明了**入场信号本身没有正向边际**，任何止盈止损微调都不可能把系统救活，省去了数月无效优化。
+- **结论**：即便在不可实现的后验最优出场下仍远低于 `+$5.00` 门禁，直接证伪了该套入场信号在当前样本与成本下达到目标期望的可行性（注意：该上限仅否决“靠调止盈止损跨过门禁”，本身并不等价于证明零摩擦毛期望严格非正），从而果断关停，省去数月无效参数优化。
 
 ### 2.2 版本化修订纪律（Revision Discipline）
 禁止在服务器上随手改参数。每次策略修改必须走闭环记录：

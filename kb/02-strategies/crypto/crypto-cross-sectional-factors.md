@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: crypto
 kind: strategy
 markets: [crypto-spot, crypto-perp]
-tags: [crypto, cross-sectional, factors, size, momentum, survivorship-bias]
+tags: [crypto, cross-sectional, factor, size, momentum, survivorship-bias]
 evidence: peer-reviewed
 sources:
   - "Liu, Y., Tsyvinski, A. & Wu, X. (2022). *Common Risk Factors in Cryptocurrency.* Journal of Finance, 77(2), 1133-1177."

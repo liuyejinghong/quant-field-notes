@@ -143,6 +143,7 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](china-futures-cta-engineering-vnpy.md)
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](low-latency-cpp-rust-quant-basics.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道装配表与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
+- [整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂](host-failover-dr-and-single-writer-guard.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)

@@ -66,7 +66,7 @@ summary: "中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级
 
 ## 关联卡片
 
-- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](pysystemtrade-architecture.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [量化数据源、券商 API 与免费替代清单](data-sources-and-brokers.md)

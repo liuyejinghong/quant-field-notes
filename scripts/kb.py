@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -121,6 +122,22 @@ for _grp in SYNONYM_GROUPS:
 ASCII_TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9_+-]*")
 CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
 MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
+_GREEK_FINANCIAL_MAP = str.maketrans(
+    {
+        "α": " alpha ",
+        "β": " beta ",
+        "γ": " gamma ",
+        "δ": " delta ",
+        "σ": " sigma ",
+        "ρ": " rho ",
+        "λ": " lambda ",
+        "μ": " mu ",
+        "θ": " theta ",
+        "ν": " nu ",
+        "κ": " kappa ",
+        "ω": " omega ",
+    }
+)
 
 
 def _is_ascii(text: str) -> bool:
@@ -195,8 +212,8 @@ def extract_headings(body: str) -> list[str]:
 
 
 def tokenize(text: str, *, include_cjk_unigrams: bool = True) -> list[str]:
-    """Bilingual tokenizer: English words + CJK bigrams (and optional unigrams)."""
-    low = text.lower()
+    """Bilingual tokenizer: English words + Greek math symbols + CJK bigrams (and optional unigrams)."""
+    low = text.lower().translate(_GREEK_FINANCIAL_MAP)
     tokens: list[str] = []
     for m in ASCII_TOKEN_RE.findall(low):
         tokens.append(m)
@@ -237,12 +254,26 @@ def expand_query_tokens(query: str) -> tuple[list[str], set[str]]:
             if (len(key) >= 2 and key in low_q) or key in primary_set:
                 matched_cjk.append(key)
 
-    # Longest-match suppression for CJK keys: if a longer matched CJK key strictly contains a shorter one,
-    # suppress the shorter key to prevent substring pollution (e.g. '收盘集合竞价' suppresses '集合竞价').
+    # Longest-match suppression for both CJK and compound ASCII keys:
+    # - CJK: '收盘集合竞价' suppresses '集合竞价'
+    # - ASCII: 'treasury-basis' suppresses constituent 'basis'
     suppressed_cjk = {
         short for short in matched_cjk if any(short != long_k and short in long_k for long_k in matched_cjk)
     }
-    for key in matched_ascii + [k for k in matched_cjk if k not in suppressed_cjk]:
+    suppressed_ascii = {
+        short
+        for short in matched_ascii
+        if any(
+            short != long_k
+            and ("-" in long_k or " " in long_k or "_" in long_k)
+            and short in re.split(r"[-_.\s]+", long_k)
+            for long_k in matched_ascii
+        )
+    }
+    active_keys = [k for k in matched_ascii if k not in suppressed_ascii] + [
+        k for k in matched_cjk if k not in suppressed_cjk
+    ]
+    for key in active_keys:
         for term in _SYN_LOOKUP[key]:
             expanded.update(tokenize(term, include_cjk_unigrams=False))
             if len(term) == 1:
@@ -357,6 +388,24 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
     for dom, (zh, en) in DOMAIN_META.items():
         cnt = len(by_domain.get(dom, []))
         idx_lines.append(f"| `{dom}` | [{zh}](#{dom}) | {en} | {cnt} |")
+
+    market_counts: Counter[str] = Counter()
+    kind_counts: Counter[str] = Counter()
+    for c in cards:
+        market_counts.update(c.get("markets", []))
+        if c.get("kind"):
+            kind_counts[c["kind"]] += 1
+    idx_lines.extend(
+        [
+            "",
+            "## 多维快速入口（按市场 / 类型）",
+            "",
+            "- **按市场过滤**（`python3 scripts/kb.py query \"<关键词>\" --market <market>`）："
+            + " · ".join(f"`{m}` ({cnt})" for m, cnt in market_counts.most_common(12)),
+            "- **按类型过滤**（`python3 scripts/kb.py query \"<关键词>\" --kind <kind>`）："
+            + " · ".join(f"`{k}` ({cnt})" for k, cnt in kind_counts.most_common()),
+        ]
+    )
 
     for dom, (zh, en) in DOMAIN_META.items():
         dom_cards = sorted(by_domain.get(dom, []), key=lambda x: (x["subdomain"], x["id"]))
@@ -484,7 +533,7 @@ def score_cards(
 
     primary_tokens, expanded_tokens = expand_query_tokens(query)
     if not primary_tokens and not expanded_tokens:
-        return [(1.0, c) for c in filtered]
+        return []
 
     doc_tfs: list[Counter[str]] = []
     doc_lens: list[float] = []
@@ -548,6 +597,15 @@ def score_cards(
 
 
 def cmd_query(args: argparse.Namespace, root: Path = REPO_ROOT) -> int:
+    if args.top <= 0:
+        print(f"ERROR: --top must be a positive integer (got {args.top})", file=sys.stderr)
+        return 2
+    max_chars = getattr(args, "max_chars", None)
+    if max_chars is not None and max_chars <= 0:
+        print(f"ERROR: --max-chars must be a positive integer (got {max_chars})", file=sys.stderr)
+        return 2
+    compact = bool(getattr(args, "compact", False))
+
     data = _load_fresh_index(root)
     cards = data["cards"]
     hits = score_cards(
@@ -574,28 +632,49 @@ def cmd_query(args: argparse.Namespace, root: Path = REPO_ROOT) -> int:
             }
             for score, c in hits
         ]
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        out_json = json.dumps(payload, ensure_ascii=False, indent=2)
+        if max_chars is not None and len(out_json) > max_chars:
+            # Trim result list cleanly until valid JSON fits budget (always keeping valid JSON)
+            while len(payload) > 1 and len(out_json) > max_chars:
+                payload.pop()
+                out_json = json.dumps(payload, ensure_ascii=False, indent=2)
+        print(out_json)
         return 0
 
     if not hits:
         print("No matching cards found. Try `quant-kb map` or broader keywords.")
         return 0
 
-    print(f"Top {len(hits)} matches for `{args.query}`:\n")
+    lines_out: list[str] = [f"Top {len(hits)} matches for `{args.query}`:"]
+    if not compact:
+        lines_out.append("")
+    used_chars = sum(len(x) + 1 for x in lines_out)
     for rank, (score, c) in enumerate(hits, 1):
-        heads = " · ".join(c["headings"][:5])
-        print(f"{rank}. **{c['title']}** (`{c['id']}`, score={score}, `{c['evidence']}`)")
-        print(f"   - Path: `{c['path']}` ({c['lines']} lines)")
-        print(f"   - Summary: {c['summary']}")
-        if heads:
-            print(f"   - Sections: {heads}")
+        if compact:
+            block = [f"{rank}. `{c['id']}` ({score}, `{c['evidence']}`) — {c['title']} [`{c['path']}`]"]
+        else:
+            heads = " · ".join(c["headings"][:5])
+            block = [
+                f"{rank}. **{c['title']}** (`{c['id']}`, score={score}, `{c['evidence']}`)",
+                f"   - Path: `{c['path']}` ({c['lines']} lines)",
+                f"   - Summary: {c['summary']}",
+            ]
+            if heads:
+                block.append(f"   - Sections: {heads}")
+        block_len = sum(len(x) + 1 for x in block)
+        if max_chars is not None and rank > 1 and used_chars + block_len > max_chars:
+            lines_out.append(f"... (truncated by --max-chars {max_chars})")
+            break
+        lines_out.extend(block)
+        used_chars += block_len
+    print("\n".join(lines_out))
     return 0
 
 
 def cmd_show(target: str, section: str | None, root: Path = REPO_ROOT) -> int:
-    cards = collect_cards(root)
+    data = _load_fresh_index(root)
     matched = None
-    for c in cards:
+    for c in data["cards"]:
         if c["id"] == target or c["path"] == target or c["path"].endswith(target):
             matched = c
             break
@@ -610,16 +689,23 @@ def cmd_show(target: str, section: str | None, root: Path = REPO_ROOT) -> int:
 
     lines = full_text.splitlines()
     out: list[str] = []
-    capturing = False
+    capturing_level: int | None = None
+    in_code = False
     sec_low = section.lower()
     for line in lines:
-        if line.startswith("## "):
-            if capturing:
-                break
-            if sec_low in line.lower():
-                capturing = True
+        s = line.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+        if not in_code and (line.startswith("## ") or line.startswith("### ")):
+            lvl = 2 if line.startswith("## ") else 3
+            if capturing_level is not None:
+                if lvl <= capturing_level:
+                    break
+            elif sec_low in line.lower():
+                capturing_level = lvl
                 out.append(line)
-        elif capturing:
+                continue
+        if capturing_level is not None:
             out.append(line)
     if not out:
         print(f"Section '{section}' not found in {matched['path']}", file=sys.stderr)
@@ -638,8 +724,8 @@ def _normalize_rel(root: Path, raw_path: str) -> str:
     return p.as_posix().lstrip("./")
 
 
-def get_changed_kb_files(root: Path = REPO_ROOT) -> set[str]:
-    """Return relative POSIX paths of modified or untracked kb/**/*.md files."""
+def get_changed_kb_files(root: Path = REPO_ROOT, base_ref: str | None = None) -> set[str]:
+    """Return relative POSIX paths of modified/untracked kb/**/*.md files (plus git diff vs base_ref if set)."""
     changed: set[str] = set()
     try:
         res = subprocess.run(
@@ -662,6 +748,38 @@ def get_changed_kb_files(root: Path = REPO_ROOT) -> set[str]:
                 changed.add(rel)
     except (subprocess.SubprocessError, OSError):
         pass
+
+    eff_base = base_ref or (
+        f"origin/{os.environ['GITHUB_BASE_REF']}"
+        if os.environ.get("GITHUB_BASE_REF")
+        else None
+    )
+    if eff_base:
+        try:
+            diff_res = subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(root),
+                    "-c",
+                    "core.quotepath=false",
+                    "diff",
+                    "--name-only",
+                    "--diff-filter=ACMR",
+                    f"{eff_base}...HEAD",
+                    "--",
+                    "kb",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            for rel in diff_res.stdout.splitlines():
+                rel = rel.strip().strip('"')
+                if rel.startswith("kb/") and rel.endswith(".md") and (root / rel).exists():
+                    changed.add(rel)
+        except (subprocess.SubprocessError, OSError):
+            pass
     return changed
 
 
@@ -866,6 +984,11 @@ def run_lint(
 
         body_no_blocks = re.sub(r"```.*?```", "", body, flags=re.S)
         body_no_blocks = re.sub(r"\$\$.*?\$\$", "", body_no_blocks, flags=re.S)
+        for m_code in re.finditer(r"`([^`\n]+)`", body_no_blocks):
+            if r"\$" in m_code.group(1):
+                errors.append(
+                    f"{rel}: escaped '\\$' inside inline code span renders literally (use bare '$' inside backticks): {m_code.group(1)[:50]!r}"
+                )
         for para in re.split(r"\n\s*\n", body_no_blocks):
             clean_p = re.sub(r"`[^`]*`", "CODE", para)
             dollars = [m.start() for m in re.finditer(r"(?<!\\)\$", clean_p)]
@@ -1029,7 +1152,8 @@ def cmd_gate(*, no_build: bool = False, changed: bool = False, root: Path = REPO
     for suite in suites:
         suite_path = root / suite
         if not suite_path.exists():
-            continue
+            print(f"ERROR: required test suite directory missing: {suite}", file=sys.stderr)
+            return 1
         res = subprocess.run(
             [sys.executable, "-m", "unittest", "discover", "-s", str(suite_path)],
             cwd=str(root),
@@ -1094,7 +1218,7 @@ def run_doctor(root: Path = REPO_ROOT) -> dict[str, Any]:
                         errors.append({"code": "shattered_tag", "path": rel, "detail": f"stopword tag '{t}'"})
 
         kind = str(meta.get("kind", ""))
-        if kind not in {"glossary", "case-study", "pitfall"}:
+        if kind not in {"glossary", "case-study"}:
             h2_titles = [t for t, _ in _extract_h2_sections(body)]
             if not any(any(kw in t for kw in FAILURE_H2_KEYWORDS) for t in h2_titles):
                 warnings.append({"code": "missing_failure_h2", "path": rel, "detail": f"kind={kind}"})
@@ -1225,9 +1349,11 @@ def _fold_ascii(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
 
 
-def _citation_in_anchors(cite: str, anchor_lines: list[str]) -> bool:
-    if not anchor_lines:
+def _citation_in_anchors(cite: str, anchor_lines: list[str], *, has_anchors: bool = False) -> bool:
+    if not has_anchors:
         return True
+    if not anchor_lines:
+        return False
     cfold = _fold_ascii(cite)
     if any(cfold in line for line in anchor_lines):
         return True
@@ -1303,6 +1429,7 @@ def cmd_claims(
         print("No target kb/**/*.md files found.")
         return 0
 
+    has_anchors = bool(anchors_path)
     anchor_lines: list[str] = []
     if anchors_path:
         ap = Path(anchors_path)
@@ -1311,7 +1438,18 @@ def cmd_claims(
         if not ap.exists():
             print(f"ERROR: anchors file not found: {ap}", file=sys.stderr)
             return 1
-        anchor_lines = [_fold_ascii(ln) for ln in ap.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        in_unverified = False
+        for ln in ap.read_text(encoding="utf-8").splitlines():
+            st = ln.strip()
+            if not st:
+                continue
+            if re.match(r"^#{1,6}\s+.*unverified", st, re.I) or re.match(r"^unverified\s*:", st, re.I):
+                in_unverified = True
+                continue
+            if in_unverified and re.match(r"^#{1,6}\s+", st):
+                in_unverified = False
+            if not in_unverified:
+                anchor_lines.append(_fold_ascii(ln))
 
     print(f"# Stage 3 Claims & Math Audit Worksheet ({len(targets)} file(s))\n")
     for rel in targets:
@@ -1324,6 +1462,19 @@ def cmd_claims(
         cite_hits: list[str] = []
         num_hits: list[str] = []
         in_display_math = False
+
+        summary_txt = str(meta.get("summary", "")).strip()
+        if summary_txt:
+            sum_cites = _CITATION_RE.findall(summary_txt)
+            if sum_cites:
+                s_flags = [
+                    c if _citation_in_anchors(c, anchor_lines, has_anchors=has_anchors) else f"{c} [CHECK-ANCHOR]"
+                    for c in dict.fromkeys(sum_cites)
+                ]
+                cite_hits.append(f"  - summary: {', '.join(s_flags)}")
+            sum_nums = _NUMERIC_UNIT_RE.findall(summary_txt)
+            if sum_nums:
+                num_hits.append(f"  - summary: {', '.join(dict.fromkeys(sum_nums))}")
 
         for lno, line in added:
             if lno <= fm_end:
@@ -1343,7 +1494,7 @@ def cmd_claims(
             if cites:
                 flags = []
                 for c in dict.fromkeys(cites):
-                    in_anchor = _citation_in_anchors(c, anchor_lines)
+                    in_anchor = _citation_in_anchors(c, anchor_lines, has_anchors=has_anchors)
                     flags.append(c if in_anchor else f"{c} [CHECK-ANCHOR]")
                 cite_hits.append(f"  - L{lno}: {', '.join(flags)}")
             nums = _NUMERIC_UNIT_RE.findall(s)
@@ -1383,11 +1534,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_q.add_argument("--tag", help="Filter by exact tag")
     p_q.add_argument("--market", help="Filter by market")
     p_q.add_argument("--top", type=int, default=5, help="Max results (default 5)")
+    p_q.add_argument("--compact", action="store_true", help="Single-line ultra-thin output per hit")
+    p_q.add_argument("--max-chars", type=int, default=None, help="Hard character budget for output")
     p_q.add_argument("--json", action="store_true", help="Output JSON")
 
     p_s = sub.add_parser("show", help="Print a card by id or relative path")
     p_s.add_argument("target", help="Card id or path")
-    p_s.add_argument("--section", help="Optional H2 section substring to extract")
+    p_s.add_argument("--section", help="Optional H2/H3 section substring to extract")
 
     p_l = sub.add_parser("lint", help="Validate schema, links, Claude residue, and privacy")
     p_l.add_argument("--strict", action="store_true", help="Fail on warnings and verify generated indexes & README counts")

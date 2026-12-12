@@ -143,7 +143,6 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 ## 关联卡片
 
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)
-- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [Passivbot 架构审计：Rust 核心 DCA 机器人与回测真实度边界](passivbot-architecture.md)
 - [NautilusTrader 架构评析：Rust 核心 + Python 接口的高保真事件驱动底座](nautilus-trader-architecture.md)

@@ -6,10 +6,10 @@ subdomain: academic-audit
 kind: case-study
 markets: [crypto-spot, crypto-perp, multi-asset]
 tags: [nefedov, sharpe, overfitting, ablation, capacity, market-impact, dsr, crypto]
-evidence: peer-reviewed
+evidence: empirical
 sources:
-  - "Sergey Nefedov (2026), How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies, SSRN 7350238"
-updated: 2026-12-10
+  - "Sergey Nefedov (2026), How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies, SSRN 7350238 (working paper)"
+updated: 2026-12-12
 summary: "用 S1→S5 五级消融阶梯、累计试验数 N 校正与平方根市场冲击模型，定量剥离加密量化回测中由成本低估、数据窥探和流动性容量制造的虚假夏普。"
 ---
 
@@ -51,7 +51,7 @@ $$\iota \approx \eta \cdot \sigma \cdot \sqrt{\pi} = \eta \cdot \sigma \cdot \sq
 
 ## 3. 对量化研究流程的硬约束
 
-1. **事前锁定累计试验数 $N$**：每次研究周期结束把所有跑过的变体（含淘汰项）记入实验台账，在终审 DSR 时以累计 $N$ 而非“最后一次对比的 3 个变体”作为分母。
+1. **事前锁定累计试验数 $N$**：每次研究周期结束把所有跑过的变体（含淘汰项）记入实验台账，在终审 DSR 时以累计 $N$（经极值期望进入基准夏普门槛 $SR_0^*$，而非仅用“最后一次对比的 3 个变体”）计算多重检验惩罚。
 2. **禁止脱离资金规模谈夏普**：报告任何高换手策略时，必须附带 `$100k / $500k / $2M` 至少三档 AUM 的冲击后夏普。
 
 ---

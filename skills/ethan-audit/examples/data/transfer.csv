@@ -1,5 +1,5 @@
-domain,candidate_sharpe,baseline_sharpe
-asset_primary,1.4800,0.8500
-asset_beta,1.1200,0.7800
-asset_gamma,1.0600,0.7200
-asset_delta,0.9400,0.7000
+domain,candidate_sharpe,baseline_sharpe,untouched
+asset_primary,1.4800,0.8500,false
+asset_beta,1.1200,0.7800,true
+asset_gamma,1.0600,0.7200,true
+asset_delta,0.9400,0.7000,true

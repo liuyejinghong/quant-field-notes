@@ -56,20 +56,20 @@ python3 "<skill-dir>/scripts/overfit_guard.py" \
 
 | 配置段 | 期望列 | 格式 |
 | :--- | :--- | :--- |
-| `[inputs.period_returns]` | 宽表：`period, baseline, trial_1, ...`（可选 `block`, `group`）；长表：`period, variant, return` | `.csv`, `.json`, `.jsonl`, `.parquet`* |
-| `[inputs.trade_cycles]` | 配对单表 `file`：`trade_id, baseline_ret, candidate_ret`（可选 `*_equity_col`）；或双表 `baseline_file` + `candidate_file` | `.csv`, `.json`, `.jsonl`, `.parquet`* |
+| `[inputs.period_returns]` | 宽表：`period, baseline, trial_1, ...`（可选 `block`, `group`, `return_type`, `return_unit`；`period` 须严格递增且可排序）；长表：`period, variant, return` | `.csv`, `.json`, `.jsonl`, `.parquet`* |
+| `[inputs.trade_cycles]` | 配对单表 `file`：`trade_id, baseline_ret, candidate_ret`（可选 `*_equity_col`, `return_unit`）；或双表 `baseline_file` + `candidate_file` | `.csv`, `.json`, `.jsonl`, `.parquet`* |
 | `[inputs.param_grid]` | `param_cols = [...]`, `metric_col`（可选 `baseline_metric`, `candidate_params`） | `.csv`, `.json`, `.jsonl`, `.parquet`* |
 | `[inputs.friction_stress]` | `multiplier`, `metric`（可选 `baseline_metric`, `extra_bps`, `label`） | `.csv`, `.json`, `.jsonl`, `.parquet`* |
-| `[inputs.cross_domain_transfer]` | `domain`, `candidate_metric`（可选 `baseline_metric`, `is_source`, `untouched`, `source_domain`） | `.csv`, `.json`, `.jsonl`, `.parquet`* |
+| `[inputs.cross_domain_transfer]` | `domain`, `candidate_metric`（**必须显式提供 `untouched_col` 证明 OOS，缺列一律视作未知拒算**；可选 `baseline_metric`, `is_source`, `source_domain`） | `.csv`, `.json`, `.jsonl`, `.parquet`* |
 
-`*` `.parquet` 按需延迟导入可选依赖 `pyarrow`；CSV / JSON / JSONL 100% 纯标准库。
+`*` `.parquet` 按需延迟导入可选依赖 `pyarrow`；CSV / JSON / JSONL 100% 纯标准库。多变体试验池必须在 `[project].candidate` 显式指定候选名称（不再默认取首列）。
 
 ---
 
 ## 能力边界与套件交接
 
-- **只读导出表，不运行策略回测器**：未来函数、撮合顺序假设与资金费还原仍由上游回测引擎负责。
+- **只读导出表，不运行策略回测器**：策略修改、未来函数防护、撮合顺序假设与资金费还原属于外部回测步骤，本工具不替代端到端回测执行。
 - **全试验池决定 L4 诚实度**：只喂入精挑细选的幸存变体会系统性低估 PBO、虚高 DSR / SPA。
-- **双向交接载荷**：
-  - **验真不通过，需先找亏单根因再改规则** → 转交 [`ethan-diagnose`](../ethan-diagnose/SKILL.md)，携带 `{告警/失败层级, 候选与基线闭环成交流水路径, 费用/时间戳口径}`；
+- **双向交接载荷**（遵循 [`ask-ethan`](../ask-ethan/SKILL.md) 最小 JSON 交接契约）：
+  - **验真不通过，需先找亏单根因再改规则** → 转交 [`ethan-diagnose`](../ethan-diagnose/SKILL.md)，携带 `{run_id, strategy_version, dataset_hash, candidate, baseline, return_unit, time_basis, 告警层级, 闭环成交流水路径}`；
   - **排查回测失真/统计概念** → 咨询 [`ask-ethan`](../ask-ethan/SKILL.md)。

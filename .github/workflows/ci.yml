@@ -13,8 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run canonical knowledge base gate (no-build strict lint + all 3 test suites)
-        run: python3 scripts/kb.py gate --no-build
+      - name: Run canonical knowledge base gate (no-build strict lint + changed-card checks + all 3 test suites)
+        run: |
+          python3 scripts/kb.py gate --no-build --changed
+          python3 scripts/kb.py doctor

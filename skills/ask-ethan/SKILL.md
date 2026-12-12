@@ -40,22 +40,36 @@ test -f "$KB_ROOT/scripts/kb.py" || { echo "ERROR: set QUANT_KB_ROOT to your qua
    - **高频架构快捷路由**：若用户要求“从零搭建交易系统 / 技术选型不重造轮子 / 设计实盘 OMS、对账与崩溃恢复”，优先读取 `sys-zero-to-one-trading-system-blueprint`、`sys-live-oms-reconciliation-and-recovery` 与 `wf-agent-trading-safety-guardrails`。
 3. **按经验库口径作答并守住诚实边界**：
    - 结论先行，明确引用命中卡片标题、证据等级与**失效方式 / 反面证据**，不替策略粉饰回测；
-   - **未命中护栏**：若 Top-5 均未命中相关机制，**明确告知用户经验库当前未覆盖该主题**，区分哪些属于你的通用推断，绝不假借经验库名义编造结论；
+   - **未命中回退护栏**：若 `qmd` 首次 Top-5 均未命中（或 `qmd` 报错/索引滞后），先如实表述“当前检索未命中”，再执行一次本地零依赖回退（`python3 "$KB_ROOT/scripts/kb.py" query "<精确词/英文别名>" --domain <域> --top 5 --compact`）；两次仍无实质覆盖时，才告知用户经验库当前未覆盖该主题，并严格区分通用推断与库内事实，绝不假借经验库名义编造结论；
    - 若用户问题进入扫库扩充、亏损归因或回测验真阶段，按下方套件路由表交接。
 
 ---
 
 ## 2. Ethan 量化套件路由（按输入物与阶段分流）
 
-路由到其他 Skill 时，把已确认的**交接载荷**一并带入，避免让用户重复提供路径或口径：
+路由到其他 Skill 时，传递以下**最小 JSON 交接契约**（未知字段显式填 `null`，绝不猜填），并明确标注**中间策略改写与状态机回测属于外部步骤**（本套件两个体检引擎均只读导出表，不直接运行回测器）：
 
-| 场景与输入物 | 路由目标 | 交接载荷（避免重复提问） |
+```json
+{
+  "run_id": "<YYYYMMDD-short-id>",
+  "strategy_version": "<git-sha-or-tag>",
+  "dataset_hash": "<sha256-prefix-or-null>",
+  "candidate": "<variant-name-or-null>",
+  "baseline": "<baseline-name-or-null>",
+  "return_unit": "decimal | percent | null",
+  "time_basis": "bar_open | bar_close | period_label | null",
+  "trial_count": 0,
+  "holdout_status": "untouched | touched | unknown"
+}
+```
+
+| 场景与输入物 | 路由目标 | 额外路径载荷 |
 | :--- | :--- | :--- |
 | 概念提问、策略/指标排雷、架构/风控咨询（无待跑数据表） | **留在 `ask-ethan`**（工作流 A） | — |
 | 单篇文章、论文或脱敏复盘笔记入库（**不含** GitHub 仓库） | **留在 `ask-ethan`**（工作流 B） | — |
 | 扫描整个量化子领域，或实读**任意** GitHub 仓库源码后入库 | **[`ethan-scan`](../ethan-scan/SKILL.md)** | `{目标领域或仓库列表, 是否已授权直接入库}` |
-| 已有闭环成交流水（回测或实盘 CSV/JSON），改策略前先查亏损死因 | **[`ethan-diagnose`](../ethan-diagnose/SKILL.md)** | `{流水路径, 收益/费用符号约定, K 线时间戳约定}` |
-| 已有导出回测试验表 / 参数网格 / 跨资产表，调参后做 6 层防过拟合验真 | **[`ethan-audit`](../ethan-audit/SKILL.md)** | `{数据表路径, 收益单位, 累计历史试验数}` |
+| 已有闭环成交流水（回测或实盘 CSV/JSON），改策略前先查亏损死因 | **[`ethan-diagnose`](../ethan-diagnose/SKILL.md)** | `{流水路径, 参考回测/OHLCV/特征路径, 费用符号约定}` |
+| 已有导出回测试验表 / 参数网格 / 跨资产表，调参后做 6 层防过拟合验真 | **[`ethan-audit`](../ethan-audit/SKILL.md)** | `{试验池/网格/摩擦/跨资产路径, 累计历史试验场景}` |
 
 ---
 
@@ -66,17 +80,5 @@ test -f "$KB_ROOT/scripts/kb.py" || { echo "ERROR: set QUANT_KB_ROOT to your qua
 当用户提供单篇文章、学术论文或脱敏实战复盘要求入库时：
 
 1. **先查重**：运行 `python3 "$KB_ROOT/scripts/kb.py" query "<主题>" --top 5`，决定**增补已有主卡**还是**新建原子卡**。
-2. **按单一规范编写**：严格遵循仓库根 [SCHEMA.md](../../SCHEMA.md)（含 Frontmatter、必填 `sources`、CommonMark/KaTeX 卫生、引文锚点纪律与脱敏红线）及 [templates/](../../templates/) 对应模板；无法核实的年份、数字或出处直接省略或明确标注待核，绝不凭记忆补全。
-3. **登记元数据、做独立/数学核验并跑统一门禁**（与 `ethan-scan` 保持同一套严格标准）：
-   - 更新 `sources/README.md` 与 `LOG.md`；若新增了卡片，同步更新 `README.md` 篇数，并按需在 `scripts/synonyms.json` 补充高频双语别名；
-   - 在 `"$KB_ROOT"` 下运行统一门禁与审稿断言抽取：
-     ```bash
-     cd "$KB_ROOT" && \
-       python3 scripts/kb.py gate --changed && \
-       python3 scripts/kb.py claims --changed
-     ```
-   - 涉及非平凡公式、微结构机制或外部实证数字时，必须按 `ethan-scan` Stage 3 的 **Check 0（数学符号/量纲/缩放不变性 + 机制时序）** 与独立只读视角复核（优先派发全新只读上下文），确认无误后再同步本地 `qmd`（如已配置）：
-     ```bash
-     command -v qmd >/dev/null 2>&1 && qmd collection list 2>/dev/null | grep -q 'quant-field-notes' && (cd "$KB_ROOT" && qmd update && qmd embed)
-     ```
-   - 确认 0 error / 0 warning 且全部单测通过后再汇报；仅在用户明确要求时使用显式路径提交或推送。
+2. **严格遵守单一规范与验收标准**：卡片格式、证据分级、排版卫生、元数据同步、统一门禁（`python3 scripts/kb.py gate --changed`）与引文核验统一遵循 [SCHEMA.md](../../SCHEMA.md) 及 [ethan-scan Stage 3](../ethan-scan/SKILL.md#stage-3独立只读五项复核含-check-0-数学与机制清理与验收)（涉及非平凡公式、微结构机制或外部实证数字时，强制执行独立只读复核与 Check 0 数学/量纲核验，禁止作者上下文自我审批）。
+3. **可选同步与交付**：门禁 0 error / 0 warning、单测全绿且复核 `PASS` 后，如本机已注册 `qmd` 可刷新本地索引（`qmd update && qmd embed`）；仅在用户明确要求时使用显式路径提交或推送。

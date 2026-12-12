@@ -13,7 +13,7 @@ sources:
   - "López de Prado, M. M. (2023). Causal Factor Investing: Can Factor Investing Become Scientific? Elements in Quantitative Finance. Cambridge University Press."
   - "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.). Cambridge University Press."
   - "Cinelli, C., Forney, A., & Pearl, J. (2024). A Crash Course in Good and Bad Controls. Sociological Methods & Research, 53(3), 1071–1104."
-updated: 2026-12-11
+updated: 2026-12-12
 summary: "因子研究的相关性不等于因果效应：混淆、碰撞与 M-bias 会让控制变量越加越错；DML 用 Neyman 正交得分与交叉拟合去除正则化偏差，ICP 用跨 regime 不变性做保守因果检验，但都不解决未观测时变混淆。"
 ---
 
@@ -131,7 +131,7 @@ $$
 - 含 $g_0$ 得分的乘积率条件为 $\left\lVert\hat m-m_0\right\rVert_{P,2}\cdot\left\lVert\hat g-g_0\right\rVert_{P,2}=o\left(N^{-1/2}\right)$（Robinson 部分消除得分则需 $\left\lVert\hat m-m_0\right\rVert_{P,2}^2=o\left(N^{-1/2}\right)$ 与 $\left\lVert\hat m-m_0\right\rVert_{P,2}\cdot\left\lVert\hat\ell-\ell_0\right\rVert_{P,2}=o\left(N^{-1/2}\right)$）；
 - 满足条件时 $\sqrt N\left(\tilde\theta-\theta_0\right)$ 渐近正态，方差为 $\left[\mathbb{E}V^2\right]^{-1}\mathbb{E}\left[V^2U^2\right]\left[\mathbb{E}V^2\right]^{-1}$，可用夹心估计。
 
-只要其中一项是“慢慢收敛的深度网络”，乘积率就不成立，此时 DML 的置信区间会系统性过窄。**因此 DML 不是“用了就无偏”，而是“必须同时报告 nuisance 的样本外误差”**。
+若其中一项 nuisance 收敛过慢，**且另一项的收敛速率不足以弥补乘积项**（例如 Robinson 得分下需同时满足 $\lVert\hat m-m_0\rVert_{P,2}^2=o(N^{-1/2})$ 与 $\lVert\hat m-m_0\rVert_{P,2}\cdot\lVert\hat\ell-\ell_0\rVert_{P,2}=o(N^{-1/2})$），乘积率条件才会失效，此时 DML 的正则化偏差不再可忽略，置信区间会系统性过窄。**因此 DML 不是“用了就无偏”，而是“必须同时报告两项 nuisance 的样本外误差与速率敏感度”**。
 
 ### 3.5 金融面板的时间结构
 

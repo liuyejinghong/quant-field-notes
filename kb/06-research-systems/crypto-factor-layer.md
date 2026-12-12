@@ -5,11 +5,12 @@ domain: 06-research-systems
 subdomain: factors
 kind: architecture
 markets: [crypto-spot, crypto-perp]
-tags: [crypto, factors, funding, open-interest, liquidity, cross-sectional, data-requirements]
+tags: [crypto, factor, funding, open-interest, liquidity, cross-sectional, data-requirements]
 evidence: practitioner
 sources:
-  - "Practitioner research on CEX crypto-native factor families & data requirements"
-updated: 2026-12-10
+  - "Practitioner data-contract specification for CEX crypto-native factor families"
+  - "Cross-referenced with kb/04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md (variable funding cadence)"
+updated: 2026-12-12
 summary: "加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。"
 ---
 
@@ -35,18 +36,19 @@ summary: "加密量化不应机械照搬股票因子库，而应以动量、波�
 
 ---
 
-## 2. 因子研究的数据最低要求
+## 2. 因子研究的数据契约最低要求
 
-- **OHLCV + 成交额 + 成交笔数**：统一 UTC 时间戳、无缺失跳洞、明确标注标的上市/下架时间（防幸存者偏差）；
-- **永续合约历史资金费率（8h/周期）与标记/指数价格**：绝不能用常数假设替代历史真实资金费；
-- **持仓量（OI）与盘口快照（可选）**：用于拥挤度与容量评估。
+- **OHLCV + 成交额 + 成交笔数**：统一 UTC 时间戳、明确 `bar_open`/`bar_close` 约定、字段单位统一（标价币 vs 计价币 USDT）、标注上市/下架时间与历史交易对更名（防幸存者偏差）；
+- **永续合约历史资金费率与标记/指数价格**：**严禁写死 8h 固定结算周期**——交易所可在高波动期将结算频率动态切为 `4h / 2h / 1h`（见 [永续资金费算法与 ADL 引擎](../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)），须记录每条费率对应的真实结算时间戳与 `funding_interval_hours`，绝不用常数替代历史真实资金费；
+- **持仓量（OI）与截面冻结时间戳**：明确 OI 是按币本位张数还是美元名义额计量，并在同一 UTC 截面冻结后再做横截面 rank / z-score，防止不同步币种混入未来信息。
 
 ---
 
-## 3. CTA 时间序列 vs 横截面多空的关系
+## 3. CTA 时间序列 vs 横截面多空与失效边界
 
 - **时间序列（TSMOM / 单币趋势）**：赚单边大趋势与波动扩张的钱，对 BTC/ETH 主流币容量大；
 - **横截面（CS 排序多空）**：做多强币、做空弱币以对冲大盘 Beta，但对山寨币借币/资金费、换手摩擦与极端逼空尾部风险极度敏感。两者应分层评估，不可混用同一套止损逻辑。
+- **典型失效边界**：(1) **低流动性尾部幻觉**——剔除日均成交额排名靠后的尾部山寨币或施加真实冲击后，大量纸面高 IC 因子归零；(2) **资金费反杀**——横截面空头腿在极端行情下承担负资金费率或被动态缩周期收割，毛收益为正但扣费后净亏；(3) **无成本证伪**——仅列特征名录不做净成本与换手衰减验真，无法证明因子存在可交易 Alpha。
 
 ---
 
@@ -55,4 +57,5 @@ summary: "加密量化不应机械照搬股票因子库，而应以动量、波�
 - [加密货币横截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)
 - [资金费率套息 / 期现基差](../02-strategies/crypto/funding-rate-basis.md)
 - [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)
-- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)
+- [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
+- [永续合约引擎设计：钳位资金费算法、标记价中位数、保险基金与 ADL](../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)

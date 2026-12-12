@@ -49,6 +49,13 @@ class TestKnowledgeBase(unittest.TestCase):
             ("VaR CVaR", "risk-var-cvar-and-stress-testing"),
             ("收盘集合竞价", "exec-closing-auction-nasdaq-cross-imbalance"),
             ("backwardation", "strat-commodity-term-structure"),
+            ("TWR MWR 份额化净值", "risk-cash-flow-and-nav-accounting-twr-mwr"),
+            ("PERMNO FIGI 代码复用", "sys-security-master-and-historical-identifiers"),
+            ("整手 离散取整 min_notional", "risk-discrete-portfolio-rounding-and-lot-constraints"),
+            ("Watermark 迟到数据 截面冻结", "sys-cross-sectional-realtime-snapshot-and-watermark"),
+            ("RTO RPO Fencing Token 脑裂", "sys-host-failover-dr-and-single-writer-guard"),
+            ("1099-B W-8BEN 税务批次", "exec-tax-lots-cost-basis-and-broker-reconciliation"),
+            ("DV01 KRD 关键利率久期 凸性", "risk-fixed-income-risk-units-dv01-krd-convexity"),
         ]
         for query, expected_id in cases:
             hits = kb.score_cards(self.cards, query)[:3]
@@ -107,6 +114,25 @@ class TestKnowledgeBase(unittest.TestCase):
             self.assertIn("broken markdown table", joined)
             self.assertIn("thin card body", joined)
             self.assertIn("privacy/secret guard", joined)
+
+            # Inline code span containing escaped \$ must also be flagged
+            bad_bt = tmp / "kb" / "03-backtesting-validation" / "bad_bt.md"
+            bad_bt.write_text(
+                "---\n"
+                "id: bt-bad-bt\n"
+                'title: "Bad Backtick"\n'
+                "domain: 03-backtesting-validation\n"
+                "kind: concept\n"
+                "tags: [test, lint, backtick]\n"
+                "evidence: practitioner\n"
+                "updated: 2026-12-12\n"
+                'summary: "Testing escaped dollar inside inline code span."\n'
+                "---\n\n"
+                + ("Dense quant prose with `\\$100` inside inline backticks. " * 20),
+                encoding="utf-8",
+            )
+            err_bt, _ = kb.run_lint(tmp, strict=False)
+            self.assertIn("inside inline code span", "\n".join(err_bt))
 
     def test_frontmatter_parser_multiline_and_inline(self) -> None:
         raw = (
@@ -224,6 +250,73 @@ class TestKnowledgeBase(unittest.TestCase):
                     root=tmp,
                 )
             self.assertEqual(rc_missing, 1)
+
+    def test_p0_empty_token_query_greek_symbols_negative_top_and_h3_show(self) -> None:
+        import contextlib, io
+        # Punctuation-only query must NOT return all cards at score 1.0
+        self.assertEqual(kb.score_cards(self.cards, "!!! ??? ---"), [])
+        # Bare Greek symbols normalize to English financial names
+        self.assertIn("alpha", kb.tokenize("α"))
+        self.assertIn("beta", kb.tokenize("β"))
+        self.assertGreater(len(kb.score_cards(self.cards, "α β")), 0)
+        # Compound hyphenated ASCII suppresses generic constituent synonym ('treasury-basis' must NOT pull 'funding'/'carry')
+        _, exp_tb = kb.expand_query_tokens("treasury-basis")
+        self.assertNotIn("funding", exp_tb)
+        self.assertNotIn("资金费率", exp_tb)
+        self.assertNotIn("carry", exp_tb)
+        self.assertIn("implied-repo", exp_tb)
+        # Negative --top must fail cleanly with exit code 2
+        err_buf = io.StringIO()
+        with contextlib.redirect_stderr(err_buf):
+            rc_neg = kb.main(["query", "kelly", "--top", "-1"])
+        self.assertEqual(rc_neg, 2)
+        # --compact and --max-chars work cleanly
+        out_buf = io.StringIO()
+        with contextlib.redirect_stdout(out_buf):
+            rc_cmp = kb.main(["query", "kelly", "--top", "5", "--compact", "--max-chars", "220"])
+        self.assertEqual(rc_cmp, 0)
+        self.assertIn("risk-kelly-criterion", out_buf.getvalue())
+        # show --section matches H3 headings accurately
+        h3_buf = io.StringIO()
+        with contextlib.redirect_stdout(h3_buf):
+            rc_h3 = kb.cmd_show("found-causal-factor-investing-debiased-ml", "碰撞偏误的代数直觉", REPO_ROOT)
+        self.assertEqual(rc_h3, 0)
+        self.assertIn("碰撞偏误的代数直觉", h3_buf.getvalue())
+
+    def test_claims_ignores_unverified_section_and_checks_summary(self) -> None:
+        import contextlib, io
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "kb" / "04-execution-microstructure").mkdir(parents=True)
+            card = tmp / "kb" / "04-execution-microstructure" / "u.md"
+            card.write_text(
+                "---\n"
+                "id: exec-u\n"
+                'title: "U"\n'
+                "domain: 04-execution-microstructure\n"
+                "kind: concept\n"
+                "tags: [hft, demo, test]\n"
+                "evidence: empirical\n"
+                "sources:\n"
+                '  - "Smith (2020)"\n'
+                "updated: 2026-12-12\n"
+                'summary: "Summary cites FakePaper (2024) with 99% accuracy."\n'
+                "---\n\n"
+                "Body cites GhostAuthor (2021).\n",
+                encoding="utf-8",
+            )
+            anchors = tmp / "anchors.md"
+            anchors.write_text(
+                "## Verified\n- Smith (2020)\n\n## Unverified\n- GhostAuthor (2021)\n",
+                encoding="utf-8",
+            )
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = kb.cmd_claims(files=["kb/04-execution-microstructure/u.md"], anchors_path=str(anchors), root=tmp)
+            self.assertEqual(rc, 0)
+            out = buf.getvalue()
+            self.assertIn("FakePaper (2024) [CHECK-ANCHOR]", out)
+            self.assertIn("GhostAuthor (2021) [CHECK-ANCHOR]", out)
 
 
 if __name__ == "__main__":

@@ -131,6 +131,7 @@ DeMiguel、Martín-Utrera、Nogales 与 Uppal（2020，*Review of Financial Stud
 
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
+- [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](discrete-portfolio-rounding-and-lot-constraints.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 收缩与 Black-Litterman](mvo-shrinkage-and-black-litterman.md)
 - [EMN 因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)
 - [交易成本分析 TCA 四项拆解](../04-execution-microstructure/slippage-decomposition-tca.md)

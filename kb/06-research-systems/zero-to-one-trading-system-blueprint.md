@@ -5,12 +5,12 @@ domain: 06-research-systems
 subdomain: architecture
 kind: architecture
 markets: [crypto-perp, crypto-spot, equities, futures, multi-asset]
-tags: [blueprint, build-vs-buy, glue-layer, oms, tech-stack, architecture, roadmap, reuse]
+tags: [blueprint, build-vs-buy, glue-layer, oms, tech-stack, architecture, roadmap, reuse, research-stack, five-layer]
 evidence: practitioner
 sources:
   - "Practitioner synthesis of the KB's own architecture audits: nautechsystems/nautilus_trader、pst-group/pysystemtrade、freqtrade/freqtrade、hummingbot/hummingbot、vnpy/vnpy_ctastrategy、QuantConnect/Lean、microsoft/qlib、nkaz001/hftbacktest（见 sources/README.md）"
   - "Live OMS reconciliation source audit（nautilus_trader、hummingbot Issue #8576、freqtrade、pysystemtrade、vnpy OmsEngine）→ kb/06-research-systems/live-oms-reconciliation-and-recovery.md"
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "从零搭交易系统而不重造轮子，关键是把范围严格三分：交易所适配器、指标内核、统计检验、队列仿真一律复用；PIT 数据、逐笔历史、低抖动 VPS 值得买；只有目标仓位到订单意图的翻译、幂等查单、对账循环、保护单绑定、硬风控网关与审计台账必须自己写。"
 ---
 
@@ -46,6 +46,16 @@ summary: "从零搭交易系统而不重造轮子，关键是把范围严格三�
 | **Own** | 只追加审计日志与实验台账（$N_{\text{total}}$） | 每笔订单意图、交易所原始回执、每个参数试验都要可回溯 | 没有 $N_{\text{total}}$ 就没有 DSR / PBO 审计 |
 
 Own 这一桶的共同特征是：它们都是**确定性的、与策略无关的、出错后直接等于资金损失**的逻辑。它们的规模不大，但必须是你能逐行读懂、能单测、能在故障时解释每一条状态迁移的代码。
+
+### 1.1 研究栈 vs 执行栈与五层解耦边界（合并自原架构薄卡）
+
+不要把“能连交易所发单的程序化交易栈（Execution Stack）”当成“能验证 Alpha 的量化研究栈（Research Stack）”。系统必须按五层物理隔离职责：
+
+1. **L1 数据与特征层**：PIT 清洗、动态周期真实资金费（`1h/4h/8h`，绝不写死 8h）、退市/更名主数据对齐、Parquet/DuckDB 落盘，严禁手修或前视；
+2. **L2 研究与验证层**：Pandas 研究 + Polars 重型 ETL + 因子 IC/Rank IC 与 6 层反过拟合审计，严禁触碰实盘 API 密钥；
+3. **L3 研究自动化层（可选）**：AI Agent 仅做假设生成、日志诊断与独立盲审，只有在 L2 门禁机械化之后才引入，绝不绕过门禁改线上参数；
+4. **L4 组合与风险层**：先用规则化权重（等权/反波动率/风险平价），有稳健 Alpha 后再引入凸优化（CVXPY），统一管理账户总敞口与容量；
+5. **L5 执行与运营层**：确定性 OMS/EMS、Maker-First 拆单、保护止损、真相对账与单机 VPS + Docker Compose 灰度运营，演进顺序永远是先打通 `L1 + L2 + L5`，再补 `L4`，最后才按需引入 `L3`。
 
 ---
 
@@ -94,7 +104,7 @@ Own 这一桶的共同特征是：它们都是**确定性的、与策略无关�
 |---|---|---|
 | Phase 1 数据卫生与时点基线 | PIT 清洗、复权、退市处理、缺失值规则全部落盘为可重跑脚本 | [8 项质量审计](../08-agent-workflows/data-quality-audit-sop.md)全过；任意一天的数据快照可按时间点重建 |
 | Phase 2 诚实回测、双引擎对账与反过拟合 | 向量化粗筛 + 事件驱动全真验证；全量试验台账 | 向量化与事件驱动逐笔对账差额在阈值内，见[双引擎对账卡](../03-backtesting-validation/event-driven-vs-vectorized.md)；[6 层反过拟合审计](../03-backtesting-validation/overfitting-six-layer-audit.md)通过；$N_{\text{total}}$ 记录完整 |
-| Phase 3 带硬护栏的模拟盘与实盘对账演练 | 7 条护栏、幂等查单循环、对账循环、保护单绑定 | [安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)全部落地；模拟盘毕业：至少 30 笔完整成交或连续 2 个月、夏普不低于回测一半、实测滑点低于成本假设、最近 2 周零未解释异常、熔断最大亏损低于净资产 2%；并完成一次"在途订单期间硬重启 + 启动对账"演练与一次"查单 5xx 注入"演练，验收标准见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md) |
+| Phase 3 带硬护栏的模拟盘与实盘对账演练 | 7 条护栏、幂等查单循环、对账循环、保护单绑定 | [安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)全部落地；通过[7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)的模拟盘工程准出参考门禁（运维零异常、实测滑点对齐、尾部熔断隔离，不把短模拟盘误当统计显著性证明）；并完成一次“在途订单期间硬重启 + 启动对账”演练与一次“查单 5xx 注入”演练，验收标准见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md) |
 | Phase 4 最小子账户实盘、亏损归因与灰度变更 | 子账户隔离、只追加审计、月度尸检、变更事务 | 按[7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)闭环；每月用[亏损病因体检](../03-backtesting-validation/trade-loss-forensics.md)区分执行问题与信号问题；任何代码或参数变更走[变更控制规范](../08-agent-workflows/production-strategy-change-control.md)的影子 → 撤单快照 → 灰度 → 全量四阶段 |
 
 Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事故的环节：对账循环只有在"进程被 `kill -9` 时恰好有在途订单"和"交易所查单接口连续返回 5xx"两种情况下才会暴露缺陷。
@@ -105,8 +115,8 @@ Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事
 
 1. **GPL-3.0 传染**：Freqtrade 与 PySystemTrade 均为 GPL-3.0，内部自用部署不受限制，但基于它们做闭源 SaaS 或分发二进制会触发传染条款；Hummingbot（Apache-2.0）、vnpy（MIT）、Lean（Apache-2.0）对闭源更友好；vectorbt 是 Apache-2.0 加 Commons Clause（禁止转售 / 托管服务），选型时须按商业模式核对，见[开源生态全景](open-source-quant-projects-landscape.md)。
 2. **上游连接器 bug 需要 fork 与热修能力**：Hummingbot Issue #8576（Hyperliquid 永续连接器，已读码确认）把 HTTP 5xx / 429 当作订单不存在计数，活单被判丢失后被网格重复下单。选框架之前先确认三件事：能 fork、能打补丁、升级路径可复现；否则一次上游故障就是一次仓位事故。
-3. **把 OMS / 对账塞进策略 `on_bar` 回调**：五个框架无一例外把对账放在策略之外独立运转——Nautilus 的节点循环、PySystemTrade 的定时器、Freqtrade 的机器人循环、vnpy 的引擎事件分发。策略回调只应产生订单意图；一旦对账依赖策略被调用，策略停了护栏就没了。
-4. **过早微服务、Kafka、K8s**：单机 VPS + Docker Compose 是个人与小团队的默认答案，运维复杂度本身就是一种失效方式，见[10 维度选型指南](quant-tech-stack-selection.md)。
+3. **把 OMS / 对账塞进策略 `on_bar` 回调**：策略回调只应产生订单意图，对账与风控必须独立于策略回调运转——但各开源框架的原生对账完整度差异极大（如 `vnpy` `OmsEngine` 并无内建周期真相对账，必须外建持久化与对账守护进程；各框架源码审计实情以[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)为唯一权威口径）。一旦对账依赖策略回调触发，策略停了护栏就没了。
+4. **过早微服务、Kafka、K8s**：单机 VPS + Docker Compose 是个人与小团队的默认答案，运维复杂度本身就是一种失效方式。
 5. **把重型全能框架当实盘执行引擎**：Qlib 是研究平台而不是 OMS / EMS；Lean 的实盘连接器与数据不在主仓库、自托管偏重，单人纯加密团队往往过重，见[Qlib 方法论卡](qlib-methodology-and-crypto-migration.md)与[LEAN 架构卡](lean-engine-architecture.md)。
 6. **只持久化仓位、不持久化在途订单 ID**：vnpy `OmsEngine` 纯内存、`cta_strategy_data.json` 只存声明变量，硬重启后 `cancel_all` 撤不到旧单；自写胶水层若复制这个模型，崩溃后必然留下无人跟踪的活单。
 7. **Reuse / Buy / Own 边界划错**：自己写交易所连接器是最常见的时间黑洞；买了 L2 历史数据却仍用 K 线回测做市，是把 Buy 的投入浪费在 Reuse 缺位上。
@@ -117,9 +127,6 @@ Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事
 
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](open-source-quant-projects-landscape.md)
-- [程序化交易栈 vs 真正的量化研究栈](quant-research-stack-overview.md)
-- [量化系统 10 维度技术选型指南](quant-tech-stack-selection.md)
-- [加密量化系统五层架构总图](crypto-quant-five-layer-architecture.md)
 - [AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](one-person-hedge-fund-economics-and-architecture.md)
 - [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)

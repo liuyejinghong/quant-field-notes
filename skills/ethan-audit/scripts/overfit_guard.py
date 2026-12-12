@@ -37,6 +37,7 @@ _INPUT_SECTIONS = {
         "file",
         "format",
         "return_type",
+        "return_unit",
         "period_col",
         "baseline_col",
         "trial_cols",
@@ -164,6 +165,9 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
             rt = spec.get("return_type", "log")
             if rt not in ("log", "simple"):
                 raise ConfigError(f"[inputs.period_returns] return_type must be 'log' or 'simple', got {rt!r}")
+            unit = spec.get("return_unit", "decimal")
+            if unit not in ("decimal", "percent"):
+                raise ConfigError(f"[inputs.period_returns] return_unit must be 'decimal' or 'percent', got {unit!r}")
             if "trial_cols" in spec and (
                 not isinstance(spec["trial_cols"], list)
                 or not all(isinstance(c, str) for c in spec["trial_cols"])
