@@ -1,20 +1,22 @@
-"""Structured dataset loaders for overfit-guard layers (L1-L6)."""
+"""Structured dataset loaders for ethan-audit layers (L1-L6)."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+import math
 import re
 from pathlib import Path
 from typing import Any
 
-from io_formats import (
+from .records import (
     LoaderError,
+    read_headers,
     read_records,
     resolve_data_path,
     to_bool,
     to_float,
-    to_log_return,
+    to_optional_bool,
 )
 
 __all__ = [
@@ -29,9 +31,23 @@ __all__ = [
     "load_period_returns",
     "load_trade_cycles",
     "load_transfer_matrix",
+    "parse_period_sort_key",
+    "read_headers",
     "read_records",
     "resolve_data_path",
+    "to_log_return",
 ]
+
+_CONVENTION_COLS = frozenset({"return_type", "return_unit"})
+_PAIRING_POLICIES = frozenset({"strict", "intersection", "opportunity_union_zero"})
+
+
+def to_log_return(val: float, return_type: str, context: str) -> float:
+    if return_type == "log":
+        return val
+    if val <= -1.0:
+        raise LoaderError(f"Simple return <= -1.0 ({val}) cannot convert to log-return ({context})")
+    return math.log1p(val)
 
 
 @dataclass(frozen=True)
@@ -61,14 +77,12 @@ def parse_period_sort_key(label: str) -> tuple[str, Any]:
     text = str(label).strip()
     if not text:
         raise LoaderError("Empty period label cannot be ordered chronologically")
-    # Pure ISO date (YYYY-MM-DD): calendar tuple, completely independent of host TZ / DST
     if len(text) == 10 and text[4:5] == "-" and text[7:8] == "-":
         try:
             d = date.fromisoformat(text)
             return ("date", (d.year, d.month, d.day))
         except ValueError:
             pass
-    # ISO datetime (aware vs naive kept distinct so silent TZ mixing fails closed)
     if "T" in text or "t" in text or (" " in text and ":" in text):
         iso_cand = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
         try:
@@ -146,13 +160,80 @@ def _series_quantiles(vals: list[float]) -> dict[str, float]:
         return {}
     s = sorted(vals)
     n = len(s)
+
     def _q(p: float) -> float:
         pos = p * (n - 1)
         lo = int(pos)
         hi = min(n - 1, lo + 1)
         frac = pos - lo
         return round(s[lo] + frac * (s[hi] - s[lo]), 6)
+
     return {"min": _q(0.0), "p05": _q(0.05), "p50": _q(0.50), "p95": _q(0.95), "max": _q(1.0)}
+
+
+def _check_row_convention(
+    row: dict[str, Any],
+    *,
+    expected_type: str | None,
+    expected_unit: str | None,
+    row_idx: int,
+    path: Path,
+) -> None:
+    if expected_type is not None and "return_type" in row:
+        raw_rt = row["return_type"]
+        if raw_rt is not None and str(raw_rt).strip() != "":
+            got = str(raw_rt).strip().lower()
+            if got != expected_type:
+                raise LoaderError(
+                    f"Return type conflict at row {row_idx} in {path}: "
+                    f"data declares {got!r}, config specifies {expected_type!r}"
+                )
+    if expected_unit is not None and "return_unit" in row:
+        raw_ru = row["return_unit"]
+        if raw_ru is not None and str(raw_ru).strip() != "":
+            got = str(raw_ru).strip().lower()
+            if got != expected_unit:
+                raise LoaderError(
+                    f"Return unit conflict at row {row_idx} in {path}: "
+                    f"data declares {got!r}, config specifies {expected_unit!r}"
+                )
+
+
+def _require_nonempty_str(row: dict[str, Any], col: str, row_idx: int, path: Path) -> str:
+    if col not in row:
+        raise LoaderError(f"Missing column {col!r} at row {row_idx} in {path}")
+    raw = row[col]
+    if raw is None or isinstance(raw, bool):
+        raise LoaderError(f"Missing or invalid string value for {col!r} at row {row_idx} in {path}")
+    text = str(raw).strip()
+    if not text:
+        raise LoaderError(f"Empty value for {col!r} at row {row_idx} in {path}")
+    return text
+
+
+def _validate_explicit_trial_cols(
+    raw_trial_cols: Any,
+    *,
+    baseline_col: str,
+    meta_cols: set[str],
+    path: Path,
+) -> list[str]:
+    if not isinstance(raw_trial_cols, list) or not raw_trial_cols:
+        raise LoaderError(f"Explicit trial_cols must be a non-empty list of strings ({path})")
+    seen: set[str] = set()
+    cleaned: list[str] = []
+    for col in raw_trial_cols:
+        if not isinstance(col, str) or not col.strip():
+            raise LoaderError(f"trial_cols contains invalid/empty column name {col!r} ({path})")
+        if col in seen:
+            raise LoaderError(f"Duplicate column {col!r} in trial_cols ({path})")
+        if col == baseline_col:
+            raise LoaderError(f"trial_cols cannot include baseline_col {baseline_col!r} ({path})")
+        if col in meta_cols:
+            raise LoaderError(f"trial_cols cannot include metadata column {col!r} ({path})")
+        seen.add(col)
+        cleaned.append(col)
+    return cleaned
 
 
 @dataclass(frozen=True)
@@ -166,6 +247,7 @@ class TradeCycleTable:
     inner_shared: int
     cand_only: int
     base_only: int
+    pairing_policy: str = "strict"
 
 
 @dataclass(frozen=True)
@@ -190,12 +272,15 @@ class TransferData:
 def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMatrix:
     """Load wide or long period-return matrix for baseline + trial pool."""
     path = resolve_data_path(spec["file"], base_dir)
+    headers = read_headers(path)
     rows = read_records(path)
     if not rows:
         raise LoaderError(f"Period returns file is empty: {path}")
 
     fmt = spec.get("format", "wide")
     return_type = spec.get("return_type", "log")
+    if return_type not in ("log", "simple"):
+        raise LoaderError(f"Unsupported return_type {return_type!r}; expected 'log' or 'simple'")
     return_unit = spec.get("return_unit", "decimal")
     if return_unit not in ("decimal", "percent"):
         raise LoaderError(f"Unsupported return_unit {return_unit!r}; expected 'decimal' or 'percent'")
@@ -206,12 +291,11 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
     group_col = spec.get("group_col")
 
     if fmt == "wide":
-        headers = list(rows[0].keys())
         if period_col not in headers:
             raise LoaderError(f"Missing period_col {period_col!r} in {path}")
         if baseline_col not in headers:
             raise LoaderError(f"Missing baseline_col {baseline_col!r} in {path}")
-        meta_cols = {period_col, baseline_col}
+        meta_cols = {period_col, baseline_col, *_CONVENTION_COLS}
         if block_col:
             if block_col not in headers:
                 raise LoaderError(f"Missing block_col {block_col!r} in {path}")
@@ -221,7 +305,12 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                 raise LoaderError(f"Missing group_col {group_col!r} in {path}")
             meta_cols.add(group_col)
 
-        trial_cols = spec.get("trial_cols") or [c for c in headers if c not in meta_cols]
+        if "trial_cols" in spec and spec["trial_cols"] is not None:
+            trial_cols = _validate_explicit_trial_cols(
+                spec["trial_cols"], baseline_col=baseline_col, meta_cols=meta_cols, path=path
+            )
+        else:
+            trial_cols = [c for c in headers if c not in meta_cols]
         for col in trial_cols:
             if col not in headers:
                 raise LoaderError(f"Missing trial column {col!r} in {path}")
@@ -238,29 +327,40 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         groups: list[str] | None = [] if group_col else None
 
         for idx, row in enumerate(rows):
-            p = str(row[period_col])
+            _check_row_convention(
+                row, expected_type=return_type, expected_unit=return_unit, row_idx=idx, path=path
+            )
+            p = _require_nonempty_str(row, period_col, idx, path)
             if p in seen_periods:
                 raise LoaderError(f"Duplicate period {p!r} at row {idx} in {path}")
             seen_periods.add(p)
             periods.append(p)
+            if baseline_col not in row:
+                raise LoaderError(f"Missing baseline_col {baseline_col!r} at row {idx} in {path}")
             b_raw = to_float(row[baseline_col], baseline_col, idx)
             b_log = to_log_return(b_raw * scale, return_type, f"{baseline_col}[{idx}]")
             raw_vals.append(b_raw)
             norm_vals.append(b_log)
             base_log.append(b_log)
             for col in trial_cols:
+                if col not in row:
+                    raise LoaderError(f"Missing trial column {col!r} at row {idx} in {path}")
                 t_raw = to_float(row[col], col, idx)
                 t_log = to_log_return(t_raw * scale, return_type, f"{col}[{idx}]")
                 raw_vals.append(t_raw)
                 norm_vals.append(t_log)
                 trials_log[col].append(t_log)
             if blocks is not None and block_col:
-                blocks.append(str(row[block_col]))
+                blocks.append(_require_nonempty_str(row, block_col, idx, path))
             if groups is not None and group_col:
-                groups.append(str(row[group_col]))
+                groups.append(_require_nonempty_str(row, group_col, idx, path))
 
         _validate_monotonic_periods(periods, path)
         _validate_contiguous_blocks(blocks, path)
+
+        n_periods = len(periods)
+        if len(base_log) != n_periods or any(len(s) != n_periods for s in trials_log.values()):
+            raise LoaderError(f"Internal alignment mismatch while loading {path}")
 
         return PeriodReturnMatrix(
             periods=periods,
@@ -278,6 +378,22 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
     if fmt == "long":
         variant_col = spec.get("variant_col", "variant")
         return_col = spec.get("return_col", "return")
+        meta_cols_long = {period_col, variant_col, return_col, *_CONVENTION_COLS}
+        if block_col:
+            if block_col not in headers:
+                raise LoaderError(f"Missing block_col {block_col!r} in {path}")
+            meta_cols_long.add(block_col)
+        if group_col:
+            if group_col not in headers:
+                raise LoaderError(f"Missing group_col {group_col!r} in {path}")
+            meta_cols_long.add(group_col)
+
+        explicit_trials: list[str] | None = None
+        if "trial_cols" in spec and spec["trial_cols"] is not None:
+            explicit_trials = _validate_explicit_trial_cols(
+                spec["trial_cols"], baseline_col=baseline_col, meta_cols=meta_cols_long, path=path
+            )
+
         periods_order: list[str] = []
         period_seen: set[str] = set()
         variants_order: list[str] = []
@@ -289,11 +405,13 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         group_map: dict[str, str] = {}
 
         for idx, row in enumerate(rows):
-            for req in (period_col, variant_col, return_col):
-                if req not in row:
-                    raise LoaderError(f"Missing column {req!r} at row {idx} in {path}")
-            p = str(row[period_col])
-            v = str(row[variant_col])
+            _check_row_convention(
+                row, expected_type=return_type, expected_unit=return_unit, row_idx=idx, path=path
+            )
+            p = _require_nonempty_str(row, period_col, idx, path)
+            v = _require_nonempty_str(row, variant_col, idx, path)
+            if return_col not in row:
+                raise LoaderError(f"Missing column {return_col!r} at row {idx} in {path}")
             raw_v = to_float(row[return_col], return_col, idx)
             val = to_log_return(raw_v * scale, return_type, f"{v}@{p}")
             raw_vals_long.append(raw_v)
@@ -307,13 +425,13 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
             if (p, v) in grid:
                 raise LoaderError(f"Duplicate (period, variant)=({p!r}, {v!r}) at row {idx} in {path}")
             grid[(p, v)] = val
-            if block_col and block_col in row:
-                b_lbl = str(row[block_col])
+            if block_col:
+                b_lbl = _require_nonempty_str(row, block_col, idx, path)
                 if p in block_map and block_map[p] != b_lbl:
                     raise LoaderError(f"Conflicting block_col values for period {p!r} in {path}")
                 block_map[p] = b_lbl
-            if group_col and group_col in row:
-                g_lbl = str(row[group_col])
+            if group_col:
+                g_lbl = _require_nonempty_str(row, group_col, idx, path)
                 if p in group_map and group_map[p] != g_lbl:
                     raise LoaderError(f"Conflicting group_col values for period {p!r} in {path}")
                 group_map[p] = g_lbl
@@ -321,7 +439,11 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         _validate_monotonic_periods(periods_order, path)
         if baseline_col not in variant_seen:
             raise LoaderError(f"Baseline variant {baseline_col!r} not found in long table {path}")
-        trial_names = spec.get("trial_cols") or [v for v in variants_order if v != baseline_col]
+        trial_names = (
+            explicit_trials
+            if explicit_trials is not None
+            else [v for v in variants_order if v != baseline_col]
+        )
         if not trial_names:
             raise LoaderError(f"No non-baseline trial variants found in long table {path}")
 
@@ -336,8 +458,13 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                     raise LoaderError(f"Missing return for variant {t!r} at period {p!r} in {path}")
                 trials_log[t].append(grid[(p, t)])
 
+        n_periods = len(periods_order)
+        if len(base_log) != n_periods or any(len(s) != n_periods for s in trials_log.values()):
+            raise LoaderError(f"Internal alignment mismatch while loading {path}")
+
         blocks_long = [block_map[p] for p in periods_order] if block_col else None
         _validate_contiguous_blocks(blocks_long, path)
+        groups_long = [group_map[p] for p in periods_order] if group_col else None
 
         return PeriodReturnMatrix(
             periods=periods_order,
@@ -346,7 +473,7 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
             trials_log=trials_log,
             return_type=return_type,
             block_labels=blocks_long,
-            group_labels=[group_map[p] for p in periods_order] if group_col else None,
+            group_labels=groups_long,
             return_unit=return_unit,
             raw_return_quantiles=_series_quantiles(raw_vals_long),
             log_return_quantiles=_series_quantiles(norm_vals_long),
@@ -357,12 +484,22 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
 
 def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
     """Load per-trade cycle returns from a paired table or two per-variant files."""
-    scale = 0.01 if spec.get("return_unit", "decimal") == "percent" else 1.0
+    return_unit = spec.get("return_unit", "decimal")
+    if return_unit not in ("decimal", "percent"):
+        raise LoaderError(f"Unsupported return_unit {return_unit!r}; expected 'decimal' or 'percent'")
+    scale = 0.01 if return_unit == "percent" else 1.0
+    explicit_id_col = "id_col" in spec and spec["id_col"] is not None
     id_col = spec.get("id_col", "trade_id")
     period_col = spec.get("period_col")
+    pairing_policy = spec.get("pairing_policy", "strict")
+    if pairing_policy not in _PAIRING_POLICIES:
+        raise LoaderError(
+            f"Unsupported pairing_policy {pairing_policy!r}; expected one of {sorted(_PAIRING_POLICIES)}"
+        )
 
     if "file" in spec:
         path = resolve_data_path(spec["file"], base_dir)
+        headers = read_headers(path)
         rows = read_records(path)
         if not rows:
             raise LoaderError(f"Trade cycles file is empty: {path}")
@@ -371,27 +508,66 @@ def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
         b_eq_col = spec.get("baseline_equity_col")
         c_eq_col = spec.get("candidate_equity_col")
 
+        if explicit_id_col and id_col not in headers:
+            raise LoaderError(f"Explicitly configured id_col {id_col!r} not found in {path}")
+        if b_col not in headers:
+            raise LoaderError(f"Missing baseline_col {b_col!r} in {path}")
+        if c_col not in headers:
+            raise LoaderError(f"Missing candidate_col {c_col!r} in {path}")
+        if b_eq_col is not None and b_eq_col not in headers:
+            raise LoaderError(
+                f"Explicitly configured baseline_equity_col {b_eq_col!r} not found in {path}"
+            )
+        if c_eq_col is not None and c_eq_col not in headers:
+            raise LoaderError(
+                f"Explicitly configured candidate_equity_col {c_eq_col!r} not found in {path}"
+            )
+        if period_col is not None and period_col not in headers:
+            raise LoaderError(f"Explicitly configured period_col {period_col!r} not found in {path}")
+
+        use_id_col = explicit_id_col or (id_col in headers)
         ids, b1x, c1x, beq, ceq = [], [], [], [], []
         seen_ids: set[str] = set()
         periods: list[str] | None = [] if period_col else None
         for idx, row in enumerate(rows):
-            if id_col in row:
-                tid = str(row[id_col])
+            _check_row_convention(
+                row, expected_type="simple", expected_unit=return_unit, row_idx=idx, path=path
+            )
+            if use_id_col:
+                tid = _require_nonempty_str(row, id_col, idx, path)
                 if tid in seen_ids:
                     raise LoaderError(f"Duplicate trade_id {tid!r} at row {idx} in {path}")
                 seen_ids.add(tid)
             else:
                 tid = str(idx)
             ids.append(tid)
+            if b_col not in row:
+                raise LoaderError(f"Missing baseline_col {b_col!r} at row {idx} in {path}")
+            if c_col not in row:
+                raise LoaderError(f"Missing candidate_col {c_col!r} at row {idx} in {path}")
             bv = to_float(row[b_col], b_col, idx) * scale
             cv = to_float(row[c_col], c_col, idx) * scale
             b1x.append(bv)
             c1x.append(cv)
-            beq.append(to_float(row[b_eq_col], b_eq_col, idx) * scale if b_eq_col and b_eq_col in row else bv)
-            ceq.append(to_float(row[c_eq_col], c_eq_col, idx) * scale if c_eq_col and c_eq_col in row else cv)
+            if b_eq_col is not None:
+                if b_eq_col not in row:
+                    raise LoaderError(
+                        f"Missing baseline_equity_col {b_eq_col!r} at row {idx} in {path}"
+                    )
+                beq.append(to_float(row[b_eq_col], b_eq_col, idx) * scale)
+            else:
+                beq.append(bv)
+            if c_eq_col is not None:
+                if c_eq_col not in row:
+                    raise LoaderError(
+                        f"Missing candidate_equity_col {c_eq_col!r} at row {idx} in {path}"
+                    )
+                ceq.append(to_float(row[c_eq_col], c_eq_col, idx) * scale)
+            else:
+                ceq.append(cv)
             if periods is not None and period_col:
-                periods.append(str(row[period_col]))
-        return TradeCycleTable(ids, b1x, c1x, beq, ceq, periods, len(ids), 0, 0)
+                periods.append(_require_nonempty_str(row, period_col, idx, path))
+        return TradeCycleTable(ids, b1x, c1x, beq, ceq, periods, len(ids), 0, 0, pairing_policy)
 
     b_path = resolve_data_path(spec["baseline_file"], base_dir)
     c_path = resolve_data_path(spec["candidate_file"], base_dir)
@@ -399,30 +575,78 @@ def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
     eq_col = spec.get("equity_return_col")
 
     def _index_file(path: Path) -> tuple[dict[str, tuple[float, float]], dict[str, str]]:
+        headers = read_headers(path)
         recs = read_records(path)
+        if not recs:
+            raise LoaderError(f"Trade cycles file is empty: {path}")
+        if id_col not in headers:
+            raise LoaderError(f"Missing id_col {id_col!r} in {path}")
+        if ret_col not in headers:
+            raise LoaderError(f"Missing return_col {ret_col!r} in {path}")
+        if eq_col is not None and eq_col not in headers:
+            raise LoaderError(f"Explicitly configured equity_return_col {eq_col!r} not found in {path}")
+        if period_col is not None and period_col not in headers:
+            raise LoaderError(f"Explicitly configured period_col {period_col!r} not found in {path}")
         out: dict[str, tuple[float, float]] = {}
         pmap: dict[str, str] = {}
         for idx, row in enumerate(recs):
-            if id_col not in row:
-                raise LoaderError(f"Missing id_col {id_col!r} at row {idx} in {path}")
-            tid = str(row[id_col])
+            _check_row_convention(
+                row, expected_type="simple", expected_unit=return_unit, row_idx=idx, path=path
+            )
+            tid = _require_nonempty_str(row, id_col, idx, path)
             if tid in out:
                 raise LoaderError(f"Duplicate trade_id {tid!r} at row {idx} in {path}")
+            if ret_col not in row:
+                raise LoaderError(f"Missing return_col {ret_col!r} at row {idx} in {path}")
             r1 = to_float(row[ret_col], ret_col, idx) * scale
-            re_val = to_float(row[eq_col], eq_col, idx) * scale if eq_col and eq_col in row else r1
+            if eq_col is not None:
+                if eq_col not in row:
+                    raise LoaderError(f"Missing equity_return_col {eq_col!r} at row {idx} in {path}")
+                re_val = to_float(row[eq_col], eq_col, idx) * scale
+            else:
+                re_val = r1
             out[tid] = (r1, re_val)
-            if period_col and period_col in row:
-                pmap[tid] = str(row[period_col])
+            if period_col is not None:
+                pmap[tid] = _require_nonempty_str(row, period_col, idx, path)
         return out, pmap
 
     b_map, b_pmap = _index_file(b_path)
     c_map, c_pmap = _index_file(c_path)
-    all_ids = sorted(set(b_map) | set(c_map))
-    if not all_ids:
-        raise LoaderError("No trades found across baseline_file and candidate_file")
+    b_ids = set(b_map)
+    c_ids = set(c_map)
+    shared_ids = sorted(b_ids & c_ids)
+    cand_only_count = len(c_ids - b_ids)
+    base_only_count = len(b_ids - c_ids)
+    inner_shared_count = len(shared_ids)
+
+    if period_col is not None:
+        for tid in shared_ids:
+            if b_pmap[tid] != c_pmap[tid]:
+                raise LoaderError(
+                    f"Conflicting period for shared trade_id {tid!r}: "
+                    f"baseline={b_pmap[tid]!r} vs candidate={c_pmap[tid]!r}"
+                )
+
+    if pairing_policy == "strict":
+        if cand_only_count > 0 or base_only_count > 0:
+            raise LoaderError(
+                f"Trade ID mismatch under pairing_policy='strict': "
+                f"shared={inner_shared_count}, cand_only={cand_only_count}, base_only={base_only_count}. "
+                "Align trade IDs or explicitly set pairing_policy='intersection' or 'opportunity_union_zero'."
+            )
+        selected_ids = shared_ids
+        if not selected_ids:
+            raise LoaderError("No trades found across baseline_file and candidate_file")
+    elif pairing_policy == "intersection":
+        selected_ids = shared_ids
+    else:  # opportunity_union_zero
+        selected_ids = sorted(b_ids | c_ids)
+        if not selected_ids:
+            raise LoaderError("No trades found across baseline_file and candidate_file")
+
     b1x, c1x, beq, ceq = [], [], [], []
     periods_list: list[str] | None = [] if period_col else None
-    for tid in all_ids:
+    for tid in selected_ids:
         bv, bve = b_map.get(tid, (0.0, 0.0))
         cv, cve = c_map.get(tid, (0.0, 0.0))
         b1x.append(bv)
@@ -430,18 +654,19 @@ def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
         beq.append(bve)
         ceq.append(cve)
         if periods_list is not None:
-            periods_list.append(c_pmap.get(tid, b_pmap.get(tid, "")))
+            periods_list.append(c_pmap[tid] if tid in c_pmap else b_pmap[tid])
 
     return TradeCycleTable(
-        trade_ids=all_ids,
+        trade_ids=selected_ids,
         baseline_1x=b1x,
         candidate_1x=c1x,
         baseline_eq=beq,
         candidate_eq=ceq,
         periods=periods_list,
-        inner_shared=len(set(b_map) & set(c_map)),
-        cand_only=len(set(c_map) - set(b_map)),
-        base_only=len(set(b_map) - set(c_map)),
+        inner_shared=inner_shared_count,
+        cand_only=cand_only_count,
+        base_only=base_only_count,
+        pairing_policy=pairing_policy,
     )
 
 
@@ -452,30 +677,49 @@ def load_param_grid(spec: dict[str, Any], base_dir: Path) -> ParamGridData:
     if not rows:
         raise LoaderError(f"Parameter grid file is empty: {path}")
     param_cols = list(spec["param_cols"])
+    if not param_cols or len(set(param_cols)) != len(param_cols):
+        raise LoaderError(f"param_cols must be a non-empty list without duplicates ({path})")
     metric_col = spec.get("metric_col", "metric")
+    if metric_col in param_cols:
+        raise LoaderError(f"metric_col {metric_col!r} cannot also appear in param_cols ({path})")
+
     parsed: list[dict[str, float]] = []
+    seen_coords: set[tuple[float, ...]] = set()
     for idx, row in enumerate(rows):
         entry: dict[str, float] = {}
         for col in param_cols:
             if col not in row:
                 raise LoaderError(f"Missing parameter column {col!r} in {path}")
             entry[col] = to_float(row[col], col, idx)
+        coord = tuple(entry[col] for col in param_cols)
+        if coord in seen_coords:
+            raise LoaderError(
+                f"Duplicate parameter coordinates {dict(zip(param_cols, coord, strict=True))} "
+                f"at row {idx} in {path}"
+            )
+        seen_coords.add(coord)
         if metric_col not in row:
             raise LoaderError(f"Missing metric column {metric_col!r} in {path}")
         entry[metric_col] = to_float(row[metric_col], metric_col, idx)
         parsed.append(entry)
-    cand_params = (
-        {k: float(v) for k, v in spec["candidate_params"].items()}
-        if spec.get("candidate_params") is not None
+
+    cand_params: dict[str, float] | None = None
+    if spec.get("candidate_params") is not None:
+        cand_params = {
+            k: to_float(v, f"candidate_params.{k}", 0) for k, v in spec["candidate_params"].items()
+        }
+    base_metric = (
+        to_float(spec["baseline_metric"], "baseline_metric", 0)
+        if spec.get("baseline_metric") is not None
         else None
     )
-    base_metric = float(spec["baseline_metric"]) if spec.get("baseline_metric") is not None else None
     return ParamGridData(param_cols, metric_col, parsed, base_metric, cand_params)
 
 
 def load_friction_stress(spec: dict[str, Any], base_dir: Path) -> FrictionStressData:
     """Load execution friction / cost stress perturbation table."""
     path = resolve_data_path(spec["file"], base_dir)
+    headers = read_headers(path)
     rows = read_records(path)
     if not rows:
         raise LoaderError(f"Friction stress file is empty: {path}")
@@ -484,19 +728,47 @@ def load_friction_stress(spec: dict[str, Any], base_dir: Path) -> FrictionStress
     base_col = spec.get("baseline_metric_col")
     bps_col = spec.get("extra_bps_col")
     label_col = spec.get("label_col")
+
+    if mult_col not in headers or metric_col not in headers:
+        raise LoaderError(f"Friction file {path} missing {mult_col!r} or {metric_col!r}")
+    if base_col is not None and base_col not in headers:
+        raise LoaderError(f"Explicitly configured baseline_metric_col {base_col!r} not found in {path}")
+    if bps_col is not None and bps_col not in headers:
+        raise LoaderError(f"Explicitly configured extra_bps_col {bps_col!r} not found in {path}")
+    if label_col is not None and label_col not in headers:
+        raise LoaderError(f"Explicitly configured label_col {label_col!r} not found in {path}")
+
     parsed: list[dict[str, Any]] = []
+    seen_mults: set[float] = set()
     for idx, row in enumerate(rows):
         if mult_col not in row or metric_col not in row:
             raise LoaderError(f"Friction row {idx} missing {mult_col!r} or {metric_col!r}")
+        mult = to_float(row[mult_col], mult_col, idx)
+        if mult <= 0.0:
+            raise LoaderError(
+                f"Friction multiplier must be strictly positive, got {mult!r} at row {idx} in {path}"
+            )
+        mult_key = round(mult, 9)
+        if mult_key in seen_mults:
+            raise LoaderError(f"Duplicate friction multiplier {mult!r} at row {idx} in {path}")
+        seen_mults.add(mult_key)
         item: dict[str, Any] = {
-            "multiplier": to_float(row[mult_col], mult_col, idx),
+            "multiplier": mult,
             "metric": to_float(row[metric_col], metric_col, idx),
         }
-        if base_col and base_col in row and row[base_col] != "":
-            item["baseline_metric"] = to_float(row[base_col], base_col, idx)
-        if bps_col and bps_col in row and row[bps_col] != "":
-            item["extra_bps"] = to_float(row[bps_col], bps_col, idx)
-        if label_col and label_col in row:
+        if base_col is not None:
+            if base_col not in row:
+                raise LoaderError(f"Missing baseline_metric_col {base_col!r} at row {idx} in {path}")
+            if row[base_col] != "" and row[base_col] is not None:
+                item["baseline_metric"] = to_float(row[base_col], base_col, idx)
+        if bps_col is not None:
+            if bps_col not in row:
+                raise LoaderError(f"Missing extra_bps_col {bps_col!r} at row {idx} in {path}")
+            if row[bps_col] != "" and row[bps_col] is not None:
+                item["extra_bps"] = to_float(row[bps_col], bps_col, idx)
+        if label_col is not None:
+            if label_col not in row:
+                raise LoaderError(f"Missing label_col {label_col!r} at row {idx} in {path}")
             item["label"] = str(row[label_col])
         parsed.append(item)
     parsed.sort(key=lambda r: r["multiplier"])
@@ -506,6 +778,7 @@ def load_friction_stress(spec: dict[str, Any], base_dir: Path) -> FrictionStress
 def load_transfer_matrix(spec: dict[str, Any], base_dir: Path) -> TransferData:
     """Load untouched cross-domain / cross-asset transferability table."""
     path = resolve_data_path(spec["file"], base_dir)
+    headers = read_headers(path)
     rows = read_records(path)
     if not rows:
         raise LoaderError(f"Transfer matrix file is empty: {path}")
@@ -516,28 +789,36 @@ def load_transfer_matrix(spec: dict[str, Any], base_dir: Path) -> TransferData:
     untouched_col = spec.get("untouched_col")
     source_domain = spec.get("source_domain")
 
+    if domain_col not in headers or cand_col not in headers:
+        raise LoaderError(f"Transfer file {path} missing {domain_col!r} or {cand_col!r}")
+    if base_col is not None and base_col not in headers:
+        raise LoaderError(f"Explicitly configured baseline_col {base_col!r} not found in {path}")
+    if src_col is not None and source_domain is None and src_col not in headers:
+        raise LoaderError(f"Explicitly configured is_source_col {src_col!r} not found in {path}")
+    if untouched_col is not None and untouched_col not in headers:
+        raise LoaderError(f"Explicitly configured untouched_col {untouched_col!r} not found in {path}")
+
     parsed: list[dict[str, Any]] = []
     seen_domains: set[str] = set()
     for idx, row in enumerate(rows):
         if domain_col not in row or cand_col not in row:
             raise LoaderError(f"Transfer row {idx} missing {domain_col!r} or {cand_col!r}")
-        domain = str(row[domain_col])
+        domain = _require_nonempty_str(row, domain_col, idx, path)
         if domain in seen_domains:
             raise LoaderError(f"Duplicate domain {domain!r} at row {idx} in {path}")
         seen_domains.add(domain)
-        is_src = (
-            (domain == source_domain)
-            if source_domain is not None
-            else (to_bool(row[src_col], False) if src_col and src_col in row else False)
-        )
-        if untouched_col is not None:
-            raw_u = row.get(untouched_col)
-            if untouched_col not in row or raw_u is None or str(raw_u).strip() == "":
-                untouched: bool | None = None
-            else:
-                untouched = to_bool(raw_u)
+        if source_domain is not None:
+            is_src = domain == source_domain
+        elif src_col is not None:
+            if src_col not in row:
+                raise LoaderError(f"Missing is_source_col {src_col!r} at row {idx} in {path}")
+            is_src = to_bool(row[src_col], False)
         else:
-            # Never fabricate untouched OOS status when untouched_col is omitted.
+            is_src = False
+
+        if untouched_col is not None:
+            untouched: bool | None = to_optional_bool(row.get(untouched_col))
+        else:
             untouched = False if is_src else None
         item: dict[str, Any] = {
             "domain": domain,
@@ -545,7 +826,7 @@ def load_transfer_matrix(spec: dict[str, Any], base_dir: Path) -> TransferData:
             "is_source": is_src,
             "untouched": untouched,
         }
-        if base_col and base_col in row and row[base_col] != "":
+        if base_col is not None and base_col in row and row[base_col] != "" and row[base_col] is not None:
             item["baseline_metric"] = to_float(row[base_col], base_col, idx)
         parsed.append(item)
     return TransferData(parsed)

@@ -1,4 +1,4 @@
-"""trade-autopsy CLI: Quantitative trade loss forensics for backtest & live ledgers (pure Python 3.11+ stdlib).
+"""ethan-diagnose CLI (trade_autopsy.py): Quantitative trade loss forensics for backtest & live ledgers (pure Python 3.11+ stdlib).
 
 Usage:
     python3 scripts/trade_autopsy.py --config examples/trade-autopsy.toml \
@@ -18,7 +18,7 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_DIR))
 
-from config_schema import (  # noqa: E402, F401
+from ethan_diagnose.config_schema import (  # noqa: E402, F401
     ConfigError,
     _ANALYSIS_DEFAULTS,
     _RECON_DEFAULTS,
@@ -26,19 +26,19 @@ from config_schema import (  # noqa: E402, F401
     _THRESHOLD_DEFAULTS,
     load_and_validate_config,
 )
-from io_formats import LoaderError  # noqa: E402
-from io_loaders import load_features, load_ohlcv, load_trades  # noqa: E402
-from module_meta import run_meta_labeling  # noqa: E402
-from modules_accounting import (  # noqa: E402
+from ethan_diagnose.io_loaders import load_features, load_ohlcv, load_trades  # noqa: E402
+from ethan_diagnose.module_meta import run_meta_labeling  # noqa: E402
+from ethan_diagnose.modules_accounting import (  # noqa: E402
     run_economics_breakdown,
     run_hygiene_filter,
     run_reference_reconciliation,
 )
-from modules_price import run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
-from modules_regime import derive_standard_features, run_regime_and_period_attribution  # noqa: E402
-from modules_sequence import run_loss_clustering, run_whipsaw_attribution  # noqa: E402
-from reporting import embed_json_in_html, render_markdown  # noqa: E402
-from reporting_defs import build_definition_metadata, build_definitions  # noqa: E402
+from ethan_diagnose.modules_price import run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
+from ethan_diagnose.modules_regime import derive_standard_features, run_regime_and_period_attribution  # noqa: E402
+from ethan_diagnose.modules_sequence import run_loss_clustering, run_whipsaw_attribution  # noqa: E402
+from ethan_diagnose.records import LoaderError, atomic_write_text, dump_strict_json  # noqa: E402
+from ethan_diagnose.reporting import EmbedError, embed_json_in_html, prepare_embedded_html, render_markdown  # noqa: E402, F401
+from ethan_diagnose.reporting_defs import build_definition_metadata, build_definitions  # noqa: E402
 
 
 def run_autopsy(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
@@ -92,7 +92,7 @@ def run_autopsy(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
         raise RuntimeError(f"Empty VERSION file: {version_file}")
 
     return {
-        "tool": "trade-autopsy",
+        "tool": "ethan-diagnose",
         "version": version,
         "generated_at_utc": datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "project": {
@@ -125,8 +125,23 @@ def run_autopsy(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
     }
 
 
+def _check_output_path_conflicts(out_json: str | None, out_md: str | None, embed_html: str | None) -> None:
+    targets: list[tuple[str, Path]] = []
+    if out_json:
+        targets.append(("--json", Path(out_json).resolve()))
+    if out_md:
+        targets.append(("--markdown", Path(out_md).resolve()))
+    if embed_html:
+        targets.append(("--embed", Path(embed_html).resolve()))
+    seen: dict[Path, str] = {}
+    for flag, resolved in targets:
+        if resolved in seen:
+            raise ConfigError(f"Output path conflict: {seen[resolved]} and {flag} resolve to the same file {resolved}")
+        seen[resolved] = flag
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="trade-autopsy: quantitative trade loss forensics CLI (backtest & live).")
+    parser = argparse.ArgumentParser(description="ethan-diagnose: quantitative trade loss forensics CLI (backtest & live).")
     parser.add_argument("--config", required=True, help="Path to TOML or JSON config file.")
     parser.add_argument("--json", dest="out_json", help="Path to write strict RFC 8259 JSON report.")
     parser.add_argument("--markdown", dest="out_md", help="Path to write compact Markdown report.")
@@ -136,26 +151,31 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        _check_output_path_conflicts(args.out_json, args.out_md, args.embed_html)
         cfg_path = Path(args.config).resolve()
         config = load_and_validate_config(cfg_path)
         report = run_autopsy(config, cfg_path.parent)
-    except (ConfigError, LoaderError) as exc:
+
+        # Prepare and validate all outputs BEFORE writing anything atomically
+        json_text = dump_strict_json(report) + "\n"
+        md_text = render_markdown(report, lang=args.lang, report_cfg=config["report"]) if args.out_md else None
+        html_text = (
+            prepare_embedded_html(Path(args.embed_html), report, element_id=args.embed_id)
+            if args.embed_html
+            else None
+        )
+
+        if args.out_json:
+            atomic_write_text(Path(args.out_json), json_text)
+        if args.out_md and md_text is not None:
+            atomic_write_text(Path(args.out_md), md_text)
+        if args.embed_html and html_text is not None:
+            atomic_write_text(Path(args.embed_html), html_text)
+        if not args.out_json and not args.out_md and not args.embed_html:
+            sys.stdout.write(json_text)
+    except (ConfigError, LoaderError, EmbedError, json.JSONDecodeError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-
-    json_text = json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
-    if args.out_json:
-        out_p = Path(args.out_json)
-        out_p.parent.mkdir(parents=True, exist_ok=True)
-        out_p.write_text(json_text, encoding="utf-8")
-    if args.out_md:
-        md_p = Path(args.out_md)
-        md_p.parent.mkdir(parents=True, exist_ok=True)
-        md_p.write_text(render_markdown(report, lang=args.lang, report_cfg=config["report"]), encoding="utf-8")
-    if args.embed_html:
-        embed_json_in_html(Path(args.embed_html), report, element_id=args.embed_id)
-    if not args.out_json and not args.out_md and not args.embed_html:
-        sys.stdout.write(json_text)
     return 0
 
 

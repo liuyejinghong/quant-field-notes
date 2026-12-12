@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from stats_core import (  # noqa: E402
+from ethan_diagnose.stats_core import (  # noqa: E402
     fit_predict_logistic,
     purged_kfold_splits,
     roc_auc_exact,

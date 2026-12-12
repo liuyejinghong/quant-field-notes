@@ -19,6 +19,15 @@ def norm_cdf(z: float) -> float:
     return 0.5 * math.erfc(-z / _SQRT2)
 
 
+def norm_sf(z: float) -> float:
+    """Standard normal survival function 1 - Phi(z) without cancellation in upper tail."""
+    if not math.isfinite(z):
+        if math.isnan(z):
+            return float("nan")
+        return 0.0 if z > 0.0 else 1.0
+    return 0.5 * math.erfc(z / _SQRT2)
+
+
 def norm_pdf(z: float) -> float:
     """Standard normal PDF phi(z)."""
     return math.exp(-0.5 * z * z) / _SQRT2PI
@@ -155,8 +164,8 @@ def student_t_pvalues(t_stat: float, df: int) -> tuple[float, float]:
     if df <= 0 or not math.isfinite(t_stat):
         return (float("nan"), float("nan"))
     if df > 10000:
-        p_greater = 1.0 - norm_cdf(t_stat)
-        p_two = min(1.0, 2.0 * min(p_greater, 1.0 - p_greater))
+        p_greater = norm_sf(t_stat)
+        p_two = min(1.0, 2.0 * norm_sf(abs(t_stat)))
         return (p_two, p_greater)
     x = df / (df + t_stat * t_stat)
     p_two = min(1.0, max(0.0, regularized_incomplete_beta(0.5 * df, 0.5, x)))
@@ -165,8 +174,12 @@ def student_t_pvalues(t_stat: float, df: int) -> tuple[float, float]:
 
 
 def finite_floats(values: Sequence[float]) -> list[float]:
-    """Filter sequence to finite Python floats."""
-    return [float(v) for v in values if isinstance(v, (int, float)) and math.isfinite(v)]
+    """Filter sequence to finite non-boolean Python floats."""
+    return [
+        float(v)
+        for v in values
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    ]
 
 
 def rankdata_average(values: Sequence[float]) -> tuple[list[float], list[int]]:

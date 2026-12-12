@@ -51,7 +51,7 @@ python3 "<skill-dir>/scripts/trade_autopsy.py" \
 禁止合成单一评分，按模块核查：
 - **M0（卫生 / 经济学 / 对账）**：对照原始 vs 剔除损益、表面胜率 vs **实质胜率**（剥离保本微盈）、摩擦反杀笔数、1x 等权 vs 名义加权仓位拖累，以及 `matched_execution_gap` vs `live_only_unmatched`（严禁把 `missed_reference_only_opportunity` 加进实盘已实现盈亏）。
 - **M1–M3（价格路径）**：区分低 MFE 桶 `instant_adverse`（启发式分桶 `mfe < instant_adverse_mfe_pct`——务必结合入场机制与数据覆盖核查，不可自动断定为不可避免噪声）、`post_tp_friction` 与 `wick_sweep_stop`；结合出场/反手角色判读 M2 `E-Ratio`；权衡 M3 收回率及离场后 `1h/4h/12h` 反弹与真破位等收盘多亏的净期望。
-- **M4–M5（序列结构）**：分域独立看 Wald-Wolfowitz 游程（多域默认不拼接）；`cooldown_likely_harmful` 为真时否决“连亏停机冷静期”；排查 M5 毒性反手双杀规则对。
+- **M4–M5（序列结构）**：分域独立看 Wald-Wolfowitz 游程（多域默认不拼接）与严格因果入场/离场事件流条件连亏后收益观测（仅作描述性参考，须经状态机回测验证冷静期，不做布尔否决）；排查 M5 毒性反手双杀规则对（缺 `exit_reason_col` 时为 `unavailable`）。
 - **M6（元标签研究线索）**：严格当作**研究线索生成器**而非最终改规则判决；尊重 `unverified_causality`、`insufficient_sample` 与 95% Hanley-McNeil 置信区间；`near_noise` 也不等价于证明无非线性优势。
 - **M7（最差周期与市场状态）**：结合最差月/周/季与盘面涨跌、振幅、Kaufman ER、顺逆势及波动率分桶；单月线索必须跨多年、跨品种复验后再动参数。
 - **完成标准**：报告数据覆盖与 `unavailable` 模块，并将每条实证发现归入四类之一——(a) 运维/版本/摩擦修复，(b) 不可避免的风格税，(c) 需绕开的陷阱，或 (d) 进入状态机回测并交由 [`ethan-audit`](../ethan-audit/SKILL.md) 验真的**可证伪假设**。

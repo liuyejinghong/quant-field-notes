@@ -13,8 +13,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import resampling  # noqa: E402
-import stats_math  # noqa: E402
+from ethan_audit import resampling, stats_math  # noqa: E402
 
 
 class TestStatsMath(unittest.TestCase):

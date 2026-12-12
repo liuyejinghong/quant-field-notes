@@ -13,10 +13,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import cscv  # noqa: E402
-import io_loaders  # noqa: E402
-import layers_and_report  # noqa: E402
-import layers_core  # noqa: E402
+from ethan_audit import cscv, io_loaders, layers_and_report, layers_core  # noqa: E402
 import overfit_guard  # noqa: E402
 
 

@@ -109,7 +109,7 @@ def lag1_autocorr(series: Sequence[float]) -> float | None:
 
 
 def wald_wolfowitz_runs_test(binary_seq: Sequence[int]) -> dict[str, float | int | None]:
-    """Exact Wald-Wolfowitz (1940) runs test for randomness of a binary sequence."""
+    """Wald-Wolfowitz (1940) runs test (normal approximation with continuity correction)."""
     n = len(binary_seq)
     n1 = sum(1 for b in binary_seq if b == 1)
     n0 = n - n1
@@ -153,8 +153,8 @@ def wald_wolfowitz_runs_test(binary_seq: Sequence[int]) -> dict[str, float | int
 
 
 def purged_kfold_splits(
-    entry_ts: Sequence[float],
-    exit_ts: Sequence[float],
+    entry_ts: Sequence[float | int],
+    exit_ts: Sequence[float | int],
     n_splits: int = 5,
     embargo_pct: float = 0.01,
 ) -> list[tuple[list[int], list[int]]]:

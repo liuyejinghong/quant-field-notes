@@ -11,7 +11,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from io_formats import LoaderError  # noqa: E402
+from ethan_diagnose.records import LoaderError  # noqa: E402
 from trade_autopsy import ConfigError, load_and_validate_config, main, run_autopsy  # noqa: E402
 
 
@@ -82,15 +82,17 @@ class TestCliAndConfig(unittest.TestCase):
             self.assertEqual(rc_en, 0)
 
             data = json.loads(out_json.read_text(encoding="utf-8"))
-            self.assertEqual(data["tool"], "trade-autopsy")
+            self.assertEqual(data["tool"], "ethan-diagnose")
             self.assertEqual(data["project"]["total_trades"], 240)
             for mkey, mod in data["modules"].items():
                 self.assertNotEqual(mod["status"], "unavailable", f"{mkey} unexpectedly unavailable")
-            # Planted signals recovered on demo dataset
-            self.assertIn("dist_ma20_atr", data["modules"]["module6_meta_labeling"]["replicated_features"])
+            # Planted signals recovered on demo dataset; noise_feature MUST NOT be validated!
+            self.assertIn("dist_ma20_atr", data["modules"]["module6_meta_labeling"]["validated_features"])
+            self.assertNotIn("noise_feature", data["modules"]["module6_meta_labeling"]["validated_features"])
+            self.assertNotIn("noise_feature", data["modules"]["module6_meta_labeling"]["replicated_features"])
             self.assertGreater(data["modules"]["module3_wick_sweep_audit"]["wick_reclaim_rate"], 0.30)
-            self.assertIn("trade-autopsy", out_md_zh.read_text(encoding="utf-8"))
-            self.assertIn("trade-autopsy Forensic Report", out_md_en.read_text(encoding="utf-8"))
+            self.assertIn("ethan-diagnose", out_md_zh.read_text(encoding="utf-8"))
+            self.assertIn("ethan-diagnose Forensic Report", out_md_en.read_text(encoding="utf-8"))
             self.assertIn('"demo-synthetic-strategy"', html.read_text(encoding="utf-8"))
 
 

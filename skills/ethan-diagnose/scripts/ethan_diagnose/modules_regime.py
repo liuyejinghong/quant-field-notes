@@ -6,10 +6,10 @@ import math
 from datetime import datetime, timezone
 from typing import Any
 
-from io_formats import format_utc_iso
-from io_loaders import BarSeries, FeatureTable, TradeRecord
-from modules_price import compute_atr_series, last_closed_bar_idx
-from stats_core import mean, quantile
+from .io_loaders import BarSeries, FeatureTable, TradeRecord
+from .stats_core import mean, quantile
+from .time_utils import format_utc_iso
+from .windows import BarIndex, build_bar_indices, compute_atr_series
 
 STANDARD_V1_FEATURES = [
     "atr_pct",
@@ -39,17 +39,17 @@ def _period_key(ts_sec: float, period: str) -> str:
 
 
 def _compute_standard_v1_series(
-    bars: BarSeries,
+    bidx: BarIndex,
     atr_period: int = 14,
     ma_fast: int = 20,
     ma_slow: int = 50,
     er_window: int = 20,
 ) -> dict[str, list[float | None]]:
-    """Precompute strictly causal per-bar standard_v1 indicator series (no lookahead)."""
-    n = len(bars.ts)
-    cl = bars.close
-    atrs = compute_atr_series(bars, atr_period)
-    bars_24h = max(1, int(round(86400.0 / max(1.0, bars.bar_seconds))))
+    """Precompute strictly causal per-bar standard_v1 indicator series (no lookahead, gap-aware)."""
+    n = bidx.n
+    cl = bidx.close
+    atrs = compute_atr_series(bidx, atr_period)
+    bars_24h = max(1, int(round(86400.0 / max(1.0, bidx.bars.bar_seconds))))
 
     atr_pct: list[float | None] = [None] * n
     dist_ma20_atr: list[float | None] = [None] * n
@@ -75,9 +75,8 @@ def _compute_standard_v1_series(
         if atr_i is not None and atr_i > 1e-12:
             atr_pct[i] = atr_i / c
 
-        if i + 1 >= ma_fast:
+        if i + 1 >= ma_fast and not bidx.has_internal_gap(i + 1 - ma_fast, i + 1):
             ma20 = (ps[i + 1] - ps[i + 1 - ma_fast]) / ma_fast
-            # Centered variance avoids catastrophic cancellation on high-price low-vol series
             var20 = sum((cl[k] - ma20) ** 2 for k in range(i + 1 - ma_fast, i + 1)) / ma_fast
             sd20 = math.sqrt(max(0.0, var20))
             if ma20 > 1e-12:
@@ -85,7 +84,7 @@ def _compute_standard_v1_series(
             if atr_i is not None and atr_i > 1e-12:
                 dist_ma20_atr[i] = (c - ma20) / atr_i
 
-            if i + 1 >= ma_slow:
+            if i + 1 >= ma_slow and not bidx.has_internal_gap(i + 1 - ma_slow, i + 1):
                 ma50 = (ps[i + 1] - ps[i + 1 - ma_slow]) / ma_slow
                 if c > ma20 and ma20 > ma50:
                     trend_dir[i] = 1.0
@@ -94,12 +93,12 @@ def _compute_standard_v1_series(
                 else:
                     trend_dir[i] = 0.0
 
-        if i >= er_window:
+        if i >= er_window and not bidx.has_internal_gap(i - er_window, i + 1):
             net_move = abs(c - cl[i - er_window])
             path_len = abs_diff_ps[i + 1] - abs_diff_ps[i + 1 - er_window]
             er_ser[i] = (net_move / path_len) if path_len > 1e-12 else 0.0
 
-        if i >= bars_24h and cl[i - bars_24h] > 1e-12:
+        if i >= bars_24h and cl[i - bars_24h] > 1e-12 and not bidx.has_internal_gap(i - bars_24h, i + 1):
             ret24[i] = (c / cl[i - bars_24h]) - 1.0
 
     return {
@@ -124,22 +123,24 @@ def derive_standard_features(
     if not anchor_bars_by_domain:
         return None, {"available": False, "reason": "inputs.ohlcv_anchor not provided"}
 
+    idx_by_dom = build_bar_indices(anchor_bars_by_domain)
     series_by_dom = {
-        dom: _compute_standard_v1_series(bars, atr_period=atr_period)
-        for dom, bars in anchor_bars_by_domain.items()
+        dom: _compute_standard_v1_series(bidx, atr_period=atr_period)
+        for dom, bidx in idx_by_dom.items()
     }
 
     rows_by_key: dict[tuple[str, str], list[float | None]] = {}
     cov_counts = {f: 0 for f in STANDARD_V1_FEATURES}
+    usable_matched = 0
     n = len(trades)
 
     for t in trades:
-        bars = anchor_bars_by_domain.get(t.domain)
+        bidx = idx_by_dom.get(t.domain)
         ser = series_by_dom.get(t.domain)
-        if bars is None or ser is None:
+        if bidx is None or ser is None:
             rows_by_key[(t.domain, t.trade_id)] = [None] * len(STANDARD_V1_FEATURES)
             continue
-        idx = last_closed_bar_idx(bars, t.entry_ts, asof=asof)
+        idx = bidx.last_closed_bar_idx(t.entry_ns, asof=asof)
         if idx is None:
             rows_by_key[(t.domain, t.trade_id)] = [None] * len(STANDARD_V1_FEATURES)
             continue
@@ -154,6 +155,8 @@ def derive_standard_features(
             t_align,
         ]
         rows_by_key[(t.domain, t.trade_id)] = vals
+        if any(v is not None and math.isfinite(v) for v in vals):
+            usable_matched += 1
         for fname, v in zip(STANDARD_V1_FEATURES, vals):
             if v is not None:
                 cov_counts[fname] += 1
@@ -165,12 +168,14 @@ def derive_standard_features(
         lookahead_checked=True,
         causality_status="verified_derived_anchor_bars",
         rows_by_key=rows_by_key,
-        audit={"derived_trades": n, "matched_trades": n},
+        audit={"derived_trades": n, "matched_trades": usable_matched, "usable_matched_trades": usable_matched},
     )
     meta = {
-        "available": True,
+        "available": usable_matched > 0,
         "feature_set": "standard_v1",
+        "atr_period": atr_period,
         "asof": asof,
+        "usable_trades": usable_matched,
         "coverage_rates": {f: round(cov_counts[f] / n, 4) if n > 0 else 0.0 for f in STANDARD_V1_FEATURES},
     }
     return ft, meta
@@ -205,7 +210,6 @@ def _period_market_context(
             for i in idxs
             if bars.close[i] > 1e-12
         ]
-        # Include opening bar displacement |close[0] - open[0]| so ER is strictly bounded in [0, 1]
         abs_moves = abs(bars.close[idxs[0]] - op) + sum(
             abs(bars.close[idxs[k]] - bars.close[idxs[k - 1]]) for k in range(1, len(idxs))
         )
@@ -235,14 +239,15 @@ def _slice_stats(items: list[TradeRecord], deadband: float, be_cap: float) -> di
         "sum_ret_pct": round(sum(t.ret for t in items) * 100.0, 2),
         "mean_ret_pct": round(mean([t.ret for t in items]) * 100.0, 3),
     }
+    currencies = {t.pnl_currency for t in items if t.pnl_currency}
     amts = [t.pnl_amount for t in items if t.pnl_amount is not None]
-    if len(amts) == len(items):
+    if len(amts) == len(items) and len(currencies) <= 1:
         out["sum_pnl_amount"] = round(sum(amts), 2)
     fees = [t.fee_amount for t in items if t.fee_amount is not None]
-    if len(fees) == len(items):
+    if len(fees) == len(items) and len(currencies) <= 1:
         out["sum_fee_amount"] = round(sum(fees), 2)
     notls = [t.notional for t in items if t.notional is not None]
-    if len(notls) == len(items):
+    if len(notls) == len(items) and len(currencies) <= 1:
         out["mean_notional"] = round(mean(notls), 2)
     levs = [t.leverage for t in items if t.leverage is not None]
     if len(levs) == len(items):
@@ -274,13 +279,15 @@ def run_regime_and_period_attribution(
     primary_dom = max(dom_counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
     mkt_ctx = _period_market_context(anchor_bars_by_domain, primary_dom, period)
 
+    currencies = {t.pnl_currency for t in trades if t.pnl_currency}
+    use_amount_sort = all(t.pnl_amount is not None for t in trades) and len(currencies) <= 1
+
     # 1. Period aggregation
     by_period: dict[str, list[TradeRecord]] = {}
     for t in trades:
         by_period.setdefault(_period_key(t.entry_ts, period), []).append(t)
 
     period_rows: list[dict[str, Any]] = []
-    use_amount_sort = all(t.pnl_amount is not None for t in trades)
     for pk, p_items in sorted(by_period.items()):
         row = {"period": pk, **_slice_stats(p_items, deadband, be_cap)}
         if pk in mkt_ctx:
@@ -299,7 +306,7 @@ def run_regime_and_period_attribution(
         "short": _slice_stats([t for t in trades if t.side < 0], deadband, be_cap),
     }
 
-    # 3. Trend-alignment & Volatility-bucket slices (strictly from causal derived features when available)
+    # 3. Trend-alignment & Volatility-bucket slices
     trend_slices: dict[str, Any] = {"available": False}
     vol_buckets: dict[str, Any] = {"available": False}
     if derived_table is not None:
@@ -348,6 +355,7 @@ def run_regime_and_period_attribution(
                 bin_bounds[lb].append(av * 100.0)
             vol_buckets = {
                 "available": True,
+                "bucketing_mode": "retrospective_quantiles",
                 "coverage_rate": round(len(atr_pairs) / len(trades), 4),
                 "bucket_count": n_bins,
                 "buckets": {
@@ -361,11 +369,11 @@ def run_regime_and_period_attribution(
                 },
             }
 
-    # 4. Top-N individual losing trades (sorted by amount when available, else net return)
+    # 4. Top-N individual losing trades
     losers = [t for t in trades if t.ret < -deadband]
     losers_sorted = sorted(
         losers,
-        key=lambda t: (t.pnl_amount if (use_amount_sort and t.pnl_amount is not None) else t.ret, t.entry_ts),
+        key=lambda t: (t.pnl_amount if (use_amount_sort and t.pnl_amount is not None) else t.ret, t.entry_ns),
     )
     n_show_losers = top_losers_n if top_losers_n > 0 else 0
     top_losers = []
@@ -390,7 +398,6 @@ def run_regime_and_period_attribution(
             item["mae_pct"] = round(t.mae * 100.0, 3)
         top_losers.append(item)
 
-    # Status highlights whether losses concentrate heavily in one worst period or adverse regime
     status = "clear"
     if worst_sorted:
         w0 = worst_sorted[0]
@@ -401,6 +408,7 @@ def run_regime_and_period_attribution(
     return {
         "status": status,
         "period_granularity": period,
+        "ranking_basis": "pnl_amount" if use_amount_sort else "sum_ret_pct",
         "primary_domain_for_market_context": primary_dom,
         "total_periods": len(period_rows),
         "worst_periods": worst_sorted[:n_show_periods],

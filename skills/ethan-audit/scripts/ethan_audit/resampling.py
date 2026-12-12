@@ -1,6 +1,7 @@
 """Politis-Romano stationary block bootstrap, Hansen (2005) SPA, and CSCV facade.
 
-Uses circular prefix sums over geometric block runs for fast, exact stdlib
+Uses exact O(T) circular recurrence for Hansen (2005) HAC long-run variance
+and circular prefix sums over geometric block runs for fast, exact stdlib
 bootstrap evaluation while re-exporting CSCV/PBO and jackknife utilities.
 """
 
@@ -10,7 +11,8 @@ import math
 import random
 from typing import Any, Sequence
 
-from cscv import cscv_pbo, ex_top_k_jackknife, lopo_jackknife
+from .cscv import cscv_pbo, ex_top_k_jackknife, lopo_jackknife
+from .stats_math import ZERO_STD_TOL
 
 __all__ = [
     "calmar_from_log_returns",
@@ -51,8 +53,8 @@ def stationary_block_bootstrap_runs(
     """
     if n_obs <= 0:
         raise ValueError("n_obs must be positive")
-    if mean_block_len <= 0.0:
-        raise ValueError("mean_block_len must be positive")
+    if not math.isfinite(mean_block_len) or mean_block_len < 1.0:
+        raise ValueError(f"mean_block_len must be finite and >= 1.0, got {mean_block_len!r}")
     p_new = min(1.0, max(1e-9, 1.0 / float(mean_block_len)))
     rng = random.Random(seed)
     log_q = math.log(1.0 - p_new) if p_new < 1.0 else None
@@ -97,7 +99,14 @@ def hansen_hac_long_run_var(
     columns: Sequence[Sequence[float]],
     mean_block_len: float,
 ) -> list[float]:
-    """Hansen (2005) exact stationary-bootstrap HAC long-run variance omega_k^2."""
+    """Hansen (2005) exact stationary-bootstrap HAC long-run variance omega_k^2.
+
+    Uses an exact O(T) circular recurrence matching the full O(T^2) kernel
+      kappa(T, h) = ((T - h) / T) * q^h + (h / T) * q^(T - h),  q = 1 - 1 / L_b
+    with zero tail truncation and math.fsum accumulation for U_0, V_0, and dot sums.
+    """
+    if not math.isfinite(mean_block_len) or mean_block_len < 1.0:
+        raise ValueError(f"mean_block_len must be finite and >= 1.0, got {mean_block_len!r}")
     p = min(1.0, max(1e-9, 1.0 / float(mean_block_len)))
     q = 1.0 - p
     out: list[float] = []
@@ -109,18 +118,40 @@ def hansen_hac_long_run_var(
         mu = math.fsum(col) / n
         xc = [v - mu for v in col]
         gamma0 = math.fsum(u * u for u in xc) / n
-        max_h = (
-            min(n - 1, int(math.ceil(math.log(1e-12) / math.log(max(q, 1e-12)))))
-            if q < 1.0
-            else n - 1
-        )
-        omega_sq = gamma0
+        if gamma0 <= 0.0 or q <= 0.0:
+            out.append(gamma0)
+            continue
+
+        # Exact circular recurrence:
+        #   U_t = sum_{h=1}^{n-1} q^h * xc[(t - h) mod n]
+        #   V_t = sum_{h=1}^{n-1} h * q^h * xc[(t - h) mod n]
+        #   omega^2 = gamma0 + (2 / n) * sum_{t=0}^{n-1} xc[t] * (U_t - V_t / n)
+        u_terms: list[float] = []
+        v_terms: list[float] = []
         q_pow = 1.0
-        for h in range(1, max_h + 1):
+        for h in range(1, n):
             q_pow *= q
-            kappa = ((n - h) / n) * q_pow + (h / n) * (q ** (n - h))
-            gamma_h = math.fsum(xc[i] * xc[i + h] for i in range(n - h)) / n
-            omega_sq += 2.0 * kappa * gamma_h
+            if q_pow == 0.0:
+                break
+            val = q_pow * xc[n - h]
+            u_terms.append(val)
+            v_terms.append(h * val)
+        u = math.fsum(u_terms)
+        v = math.fsum(v_terms)
+
+        q_n = q ** n
+        n_q_n = n * q_n
+        inv_n = 1.0 / n
+        dots: list[float] = [xc[0] * (u - v * inv_n)]
+        for t in range(n - 1):
+            xt = xc[t]
+            xnext = xc[t + 1]
+            u_plus_x = u + xt
+            u = q * u_plus_x - q_n * xnext
+            v = q * (v + u_plus_x) - n_q_n * xnext
+            dots.append(xnext * (u - v * inv_n))
+
+        omega_sq = gamma0 + (2.0 * inv_n) * math.fsum(dots)
         out.append(omega_sq)
     return out
 
@@ -141,7 +172,8 @@ def calmar_from_log_returns(log_returns: Sequence[float], periods_per_year: floa
         if dd > max_dd:
             max_dd = dd
     years = max(n / float(periods_per_year), 1e-9)
-    cagr = math.expm1(cum / years)
+    ratio = cum / years
+    cagr = math.expm1(min(ratio, 700.0)) if ratio >= -700.0 else -1.0
     if max_dd > 1e-9:
         return cagr / max_dd
     return 999.0 if cagr > 0.0 else 0.0
@@ -162,7 +194,7 @@ def stationary_bootstrap_paired_test(
     if n != len(r_base) or n < 4:
         raise ValueError(f"Paired series must have equal length >= 4, got {n} and {len(r_base)}")
 
-    d = [c - b for c, b in zip(r_cand, r_base)]
+    d = [c - b for c, b in zip(r_cand, r_base, strict=True)]
     d_sum_obs = math.fsum(d)
     d_mean_obs = d_sum_obs / n
     d_var_obs = math.fsum((v - d_mean_obs) ** 2 for v in d) / (n - 1)
@@ -212,19 +244,25 @@ def stationary_bootstrap_paired_test(
     )
     omega_sq = hansen_hac_long_run_var([d], mean_block_len)[0]
     omega_hac = math.sqrt(omega_sq) if omega_sq > 1e-18 else (boot_se * math.sqrt(n))
-    t_hac = (math.sqrt(n) * d_mean_obs / omega_hac) if omega_hac > 1e-15 else 0.0
+    excess_degenerate = d_std_obs <= ZERO_STD_TOL
+    if omega_hac > ZERO_STD_TOL:
+        t_hac = math.sqrt(n) * d_mean_obs / omega_hac
+    elif abs(d_mean_obs) <= ZERO_STD_TOL:
+        t_hac = 0.0
+    else:
+        t_hac = float("nan")
 
-    if d_std_obs > 1e-15:
+    if d_std_obs > ZERO_STD_TOL:
         t_obs = d_mean_obs / (d_std_obs / math.sqrt(n))
         ge_cnt = sum(
             1
-            for mb, sb in zip(d_boot_means, d_boot_sds)
-            if sb > 1e-15 and ((mb - d_mean_obs) / (sb / math.sqrt(n))) >= t_obs
+            for mb, sb in zip(d_boot_means, d_boot_sds, strict=True)
+            if sb > ZERO_STD_TOL and ((mb - d_mean_obs) / (sb / math.sqrt(n))) >= t_obs
         )
         p_studentized = (1 + ge_cnt) / (b_count + 1)
     else:
-        t_obs = 0.0
-        p_studentized = 0.5
+        t_obs = float("nan") if abs(d_mean_obs) > ZERO_STD_TOL else 0.0
+        p_studentized = float("nan")
 
     cal_c_obs = calmar_from_log_returns(r_cand, periods_per_year)
     cal_b_obs = calmar_from_log_returns(r_base, periods_per_year)
@@ -234,6 +272,7 @@ def stationary_bootstrap_paired_test(
     sorted_sums = sorted(m * n for m in d_boot_means)
     sorted_cal = sorted(d_cal_boot)
     return {
+        "status": "degenerate_zero_variance" if excess_degenerate else "ok",
         "T": n,
         "mean_block_len": float(mean_block_len),
         "n_boot": b_count,
@@ -264,14 +303,20 @@ def hansen_spa_test(
 ) -> dict[str, Any]:
     """Hansen (2005) SPA test guaranteeing p_lower <= p_consistent <= p_upper.
 
-    Also computes White (2000) Reality Check (unstudentized LFC) `p_white_rc`.
+    Also computes White (2000) Reality Check (unstudentized LFC) `p_white_rc`
+    independently across ALL finite columns (not filtered by SPA's omega > 1e-12).
     """
     m_count = len(excess_columns)
     if m_count == 0 or len(strategy_names) != m_count:
         raise ValueError("excess_columns and strategy_names must be non-empty and match in length")
     n_obs = len(excess_columns[0])
+    for idx, col in enumerate(excess_columns):
+        if len(col) != n_obs:
+            raise ValueError(
+                f"All excess_columns must have equal length; col[0]={n_obs}, col[{idx}]={len(col)}"
+            )
     if n_obs < 4:
-        return {"T": n_obs, "M": m_count, "error": "insufficient_data"}
+        return {"status": "unavailable", "T": n_obs, "M": m_count, "error": "insufficient_data"}
 
     runs_list = (
         boot_runs
@@ -281,12 +326,19 @@ def hansen_spa_test(
     b_count = len(runs_list)
     sqrt_t = math.sqrt(n_obs)
 
-    d_bar = [math.fsum(col) / n_obs for col in excess_columns]
-    prefixes = [_circular_prefix_sum(col) for col in excess_columns]
+    rc_idx = [
+        m
+        for m in range(m_count)
+        if all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in excess_columns[m])
+    ]
+    d_bar = [math.fsum(col) / n_obs if m in rc_idx else float("nan") for m, col in enumerate(excess_columns)]
+    prefixes = [_circular_prefix_sum(col) if m in rc_idx else [] for m, col in enumerate(excess_columns)]
     boot_means: list[list[float]] = [
         [
-            math.fsum(pref[st + ln] - pref[st] for st, ln in runs) / n_obs
-            for pref in prefixes
+            (math.fsum(prefixes[m][st + ln] - prefixes[m][st] for st, ln in runs) / n_obs)
+            if m in rc_idx
+            else float("nan")
+            for m in range(m_count)
         ]
         for runs in runs_list
     ]
@@ -295,7 +347,9 @@ def hansen_spa_test(
     omega: list[float] = []
     hac_exact_used = 0
     for m in range(m_count):
-        if omega_sq_hac[m] > 1e-18:
+        if m not in rc_idx:
+            omega.append(0.0)
+        elif omega_sq_hac[m] > 1e-18:
             omega.append(math.sqrt(omega_sq_hac[m]))
             hac_exact_used += 1
         else:
@@ -304,38 +358,79 @@ def hansen_spa_test(
             bm_sd = math.sqrt(math.fsum((v - bm_mu) ** 2 for v in bm) / max(b_count - 1, 1))
             omega.append(bm_sd * sqrt_t)
 
-    active_idx = [m for m in range(m_count) if omega[m] > 1e-12]
-    if not active_idx:
+    # Separate active sets: White RC (unstudentized, all finite columns) vs SPA (studentized, omega > 1e-12)
+    spa_idx = [m for m in rc_idx if omega[m] > ZERO_STD_TOL]
+    zero_var_trials = [strategy_names[m] for m in rc_idx if m not in spa_idx]
+    const_pos_trials = [
+        strategy_names[m] for m in rc_idx if m not in spa_idx and d_bar[m] > ZERO_STD_TOL
+    ]
+    data_quality_warnings: list[str] = []
+    if zero_var_trials:
+        data_quality_warnings.append("zero_variance_excess_trials_detected")
+    if const_pos_trials:
+        data_quality_warnings.append("constant_positive_excess_detected")
+
+    if rc_idx:
+        v_rc_obs = max(0.0, max(sqrt_t * d_bar[m] for m in rc_idx))
+        rc_ge = 0
+        for b in range(b_count):
+            row = boot_means[b]
+            mx = 0.0
+            for m in rc_idx:
+                val = sqrt_t * (row[m] - d_bar[m])
+                if val > mx:
+                    mx = val
+            if mx >= v_rc_obs:
+                rc_ge += 1
+        p_white_rc = (1 + rc_ge) / (b_count + 1)
+        rc_best_m = max(rc_idx, key=lambda m: d_bar[m])
+        rc_best_trial: str | None = strategy_names[rc_best_m]
+    else:
+        v_rc_obs = float("nan")
+        p_white_rc = float("nan")
+        rc_best_trial = None
+
+    if not spa_idx:
         return {
+            "status": "degenerate_zero_variance",
+            "spa_status": "degenerate_zero_variance",
             "T": n_obs,
             "M": m_count,
             "M_active": 0,
-            "t_spa_obs": 0.0,
+            "M_rc_active": len(rc_idx),
+            "hac_exact_used_count": hac_exact_used,
+            "n_boot": b_count,
+            "mean_block_len": float(mean_block_len),
+            "t_spa_obs": float("nan"),
             "best_trial": None,
-            "p_lower": 1.0,
-            "p_consistent": 1.0,
-            "p_upper": 1.0,
-            "p_white_rc": 1.0,
+            "rc_best_trial": rc_best_trial,
+            "v_rc_obs": v_rc_obs,
+            "zero_variance_trials": zero_var_trials,
+            "data_quality_warnings": data_quality_warnings,
+            "p_lower": float("nan"),
+            "p_consistent": float("nan"),
+            "p_upper": float("nan"),
+            "p_white_rc": p_white_rc,
         }
 
     t_vec = [0.0] * m_count
-    for m in active_idx:
+    for m in spa_idx:
         t_vec[m] = sqrt_t * d_bar[m] / omega[m]
 
-    best_m = max(active_idx, key=lambda m: t_vec[m])
+    best_m = max(spa_idx, key=lambda m: t_vec[m])
     t_obs = max(0.0, t_vec[best_m])
 
     c_thresh = math.sqrt(2.0 * math.log(max(math.log(max(n_obs, 3)), 1.0001)))
     mu_u = [0.0] * m_count
-    mu_c = [d_bar[m] if t_vec[m] < -c_thresh else 0.0 for m in range(m_count)]
-    mu_l = [min(0.0, d_bar[m]) for m in range(m_count)]
+    mu_c = [d_bar[m] if (m in spa_idx and t_vec[m] < -c_thresh) else 0.0 for m in range(m_count)]
+    mu_l = [min(0.0, d_bar[m]) if m in spa_idx else 0.0 for m in range(m_count)]
 
     def _p_for_null(mu_null: list[float]) -> float:
         ge = 0
         for b in range(b_count):
             row = boot_means[b]
             mx = 0.0
-            for m in active_idx:
+            for m in spa_idx:
                 val = sqrt_t * (row[m] - d_bar[m] + mu_null[m]) / omega[m]
                 if val > mx:
                     mx = val
@@ -343,28 +438,26 @@ def hansen_spa_test(
                 ge += 1
         return (1 + ge) / (b_count + 1)
 
-    v_rc_obs = max(0.0, max(sqrt_t * d_bar[m] for m in active_idx))
-    rc_ge = 0
-    for b in range(b_count):
-        row = boot_means[b]
-        mx = max(0.0, max(sqrt_t * (row[m] - d_bar[m]) for m in active_idx))
-        if mx >= v_rc_obs:
-            rc_ge += 1
-    p_white_rc = (1 + rc_ge) / (b_count + 1)
-
     return {
+        "status": "ok",
+        "spa_status": "ok",
         "T": n_obs,
         "M": m_count,
-        "M_active": len(active_idx),
+        "M_active": len(spa_idx),
+        "M_rc_active": len(rc_idx),
         "hac_exact_used_count": hac_exact_used,
         "n_boot": b_count,
         "mean_block_len": float(mean_block_len),
         "hansen_consistent_threshold": c_thresh,
-        "n_poor_models_excluded": sum(1 for m in active_idx if t_vec[m] < -c_thresh),
+        "n_poor_models_excluded": sum(1 for m in spa_idx if t_vec[m] < -c_thresh),
         "t_spa_obs": t_obs,
         "best_trial": strategy_names[best_m],
         "best_trial_t_hac": t_vec[best_m],
-        "t_hac_by_trial": {strategy_names[m]: t_vec[m] for m in active_idx},
+        "rc_best_trial": rc_best_trial,
+        "v_rc_obs": v_rc_obs,
+        "zero_variance_trials": zero_var_trials,
+        "data_quality_warnings": data_quality_warnings,
+        "t_hac_by_trial": {strategy_names[m]: t_vec[m] for m in spa_idx},
         "p_lower": _p_for_null(mu_l),
         "p_consistent": _p_for_null(mu_c),
         "p_upper": _p_for_null(mu_u),

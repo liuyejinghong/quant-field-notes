@@ -11,16 +11,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from config_schema import ConfigError, _ANALYSIS_DEFAULTS, _THRESHOLD_DEFAULTS, load_and_validate_config  # noqa: E402
-from io_formats import LoaderError  # noqa: E402
-from io_loaders import BarSeries, TradeRecord, load_features, load_trades  # noqa: E402
-from module_meta import run_meta_labeling  # noqa: E402
-from modules_accounting import run_economics_breakdown, run_hygiene_filter, run_reference_reconciliation  # noqa: E402
-from modules_price import run_wick_sweep_audit  # noqa: E402
-from modules_regime import derive_standard_features, run_regime_and_period_attribution  # noqa: E402
-from modules_sequence import run_loss_clustering  # noqa: E402
-from price_utils import last_closed_bar_idx, window_hi_lo  # noqa: E402
-from stats_core import auc_ci_hanley_mcneil  # noqa: E402
+from ethan_diagnose.config_schema import ConfigError, _ANALYSIS_DEFAULTS, _THRESHOLD_DEFAULTS, load_and_validate_config  # noqa: E402
+from ethan_diagnose.io_loaders import BarSeries, FeatureTable, TradeRecord, load_features, load_trades  # noqa: E402
+from ethan_diagnose.module_meta import run_meta_labeling  # noqa: E402
+from ethan_diagnose.modules_accounting import run_economics_breakdown, run_hygiene_filter, run_reference_reconciliation  # noqa: E402
+from ethan_diagnose.modules_price import run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
+from ethan_diagnose.modules_regime import derive_standard_features, run_regime_and_period_attribution  # noqa: E402
+from ethan_diagnose.modules_sequence import run_loss_clustering  # noqa: E402
+from ethan_diagnose.records import LoaderError  # noqa: E402
+from ethan_diagnose.stats_core import auc_ci_hanley_mcneil  # noqa: E402
+from ethan_diagnose.windows import compute_post_exit_horizons, find_enclosing_bar_idx, last_closed_bar_idx, window_hi_lo  # noqa: E402
 from trade_autopsy import main, run_autopsy  # noqa: E402
 
 
@@ -422,8 +422,6 @@ class TestV02LiveAndGuards(unittest.TestCase):
             self.assertEqual([t.trade_id for t in inc], ["T3"])
 
         # 2. bar_open gap must NOT leak future bar into window_hi_lo or misalign enclosing bar
-        from price_utils import find_enclosing_bar_idx
-
         gap_bars = BarSeries(
             domain="ETH",
             ts_convention="bar_open",
@@ -489,11 +487,12 @@ class TestV02LiveAndGuards(unittest.TestCase):
             [t_eth, t_sol],
             {"ETH": b_dom, "SOL": b_sol},
             {"ETH": b_dom, "SOL": b_sol},
-            _ANALYSIS_DEFAULTS,
+            {**_ANALYSIS_DEFAULTS, "post_exit_horizon_hours": 1.0},
             _THRESHOLD_DEFAULTS,
             return_domain_keys=True,
         )
         self.assertEqual(m3_md["reclaimed_count"], 2)
+        self.assertIsNotNone(m3_md["reclaimed_rebound_to_tp_rate"])
         self.assertLessEqual(m3_md["reclaimed_rebound_to_tp_rate"], 1.0)
         self.assertEqual(rec_keys, {("ETH", "T1"), ("SOL", "T1")})
 
@@ -526,7 +525,6 @@ class TestV02LiveAndGuards(unittest.TestCase):
             r = 0.02 if i % 2 == 0 else -0.02
             overlap_trades.append(_make_trade(f"O{i}", i * 3600.0, ex, ret=r))
             fmap[("ETH", f"O{i}")] = [1.0 if i % 3 == 0 else (-1.0 if i % 2 == 1 else 0.2)]
-        from io_loaders import FeatureTable
 
         ft_ov = FeatureTable(
             feature_names=["f1"],
@@ -549,9 +547,6 @@ class TestV02LiveAndGuards(unittest.TestCase):
         )
 
     def test_v021_gross_label_isolation_right_censoring_folds_and_version_fail_closed(self) -> None:
-        from io_loaders import FeatureTable
-        from modules_price import run_edge_ratio
-        from price_utils import compute_post_exit_horizons
         import trade_autopsy as ta_mod
 
         # 1. M6 gross_above_deadband must exclude trades without gross_ret instead of falling back to net return
@@ -616,7 +611,7 @@ class TestV02LiveAndGuards(unittest.TestCase):
             rows_by_key=fmap_a,
         )
         m6_zero = run_meta_labeling(all_ov, ft_a, {**_ANALYSIS_DEFAULTS, "cv_folds": 5}, _THRESHOLD_DEFAULTS)
-        self.assertEqual(m6_zero["status"], "insufficient_sample")
+        self.assertEqual(m6_zero["status"], "insufficient_oof")
         self.assertEqual(m6_zero["purged_cv_folds_requested"], 5)
         self.assertEqual(m6_zero["purged_cv_folds_fitted"], 0)
         self.assertEqual(m6_zero["purged_cv_folds_skipped"], 5)
@@ -650,8 +645,6 @@ class TestV02LiveAndGuards(unittest.TestCase):
                 ta_mod._SCRIPT_DIR = orig_dir
 
     def test_p0_reconciliation_exact_max_cardinality_and_ref_coverage_and_m1_zero_cov(self) -> None:
-        from modules_price import run_mae_mfe_taxonomy
-
         # 1. Exact max-cardinality min-cost bipartite matching counterexample:
         # Live entry_ts={10, 14}, Ref entry_ts={7, 11}, tol=3 (all other fields equal).
         # Greedy picks (10->11) and gets cardinality 1; optimal pairs (10->7) & (14->11) for cardinality 2!

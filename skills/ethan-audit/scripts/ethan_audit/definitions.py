@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-import json
 import math
 import re
 from pathlib import Path
 from typing import Any
 
+from .records import atomic_write_text, dump_strict_json
+
 _SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.IGNORECASE | re.DOTALL)
 _ATTR_RE = re.compile(
-    r"""([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)')"""
+    r"""([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))"""
 )
 
 
@@ -106,7 +107,7 @@ def build_definition_metadata(config: dict[str, Any]) -> dict[str, dict[str, Any
         ),
         "layer3.ex_top_k": (
             "L3",
-            "极端离群剔除（exTop1/3/5）",
+            "极端离群剔除（exTopK）",
             "domain_signal",
             "",
             "tool_default",
@@ -229,7 +230,7 @@ def _signal_zh(signal: str) -> str:
         "clear": "正常 (clear)",
         "caution": "关注 (caution)",
         "warning": "预警 (warning)",
-        "unavailable": "未提供数据 (unavailable)",
+        "unavailable": "不可用 (unavailable)",
     }.get(signal, signal)
 
 
@@ -238,7 +239,7 @@ def render_markdown(report: dict[str, Any]) -> str:
     meta = report["meta"]
     layers = report["layers"]
     lines = [
-        f"# overfit-guard 过拟合审计报告 — {meta['project']}",
+        f"# ethan-audit 过拟合审计报告 — {meta['project']}",
         "",
         f"- **候选方案**：`{meta['candidate']}` | **基线**：`{meta['baseline']}` | **生成时间**：{report['generated_at']}",
         "- **口径说明**：本报告按 6 层独立统计与稳健性诊断呈现，**不合成总分、不排单一等级**；参考阈值用于风险提示，具体口径与局限见 JSON `definition_metadata`。",
@@ -275,6 +276,12 @@ def render_markdown(report: dict[str, Any]) -> str:
                 f"- 复利对数净增量：{_fmt(l1['delta_log_wealth'], '+.4f')}（财富倍数比 {_fmt(l1['wealth_multiple_ratio'], '.3f')}x）；"
                 f"1x 加性净增量：{_fmt_pct(l1['delta_sum_1x'], 2)}；复利放大倍数：{_fmt(l1['compounding_amplification_ratio'], '.2f')}x"
             )
+        if l1.get("source") == "trade_cycles":
+            lines.append(
+                f"- 交易配对（策略 `{l1.get('pairing_policy', 'strict')}`）：共同样本 {l1.get('inner_shared', 0)}，"
+                f"仅候选 {l1.get('cand_only', 0)}，仅基线 {l1.get('base_only', 0)}，"
+                f"覆盖率 {_fmt_pct(l1.get('shared_coverage'))}"
+            )
         w = l1["wilcoxon_deadband"]
         pt = l1["paired_t_deadband"]
         lines.append(
@@ -307,11 +314,15 @@ def render_markdown(report: dict[str, Any]) -> str:
         if l3.get("ex_top_k_status") == "unavailable_due_to_ruin":
             lines.append("- 极端剔除：不可用（交易权益归零 ≤ -100%，对数财富 exTopK 不计算）")
         elif ex:
-            parts = [
-                f"{k}: Δlog={_fmt(v['remaining_delta_log'], '+.4f')} ({'正' if v['stays_positive_log'] else '负'})"
-                for k, v in ex.items()
-            ]
-            lines.append("- 极端剔除：" + " | ".join(parts))
+            ex_parts = []
+            for k, v in ex.items():
+                if v.get("status") != "ok":
+                    ex_parts.append(f"{k}: 样本不足")
+                else:
+                    ex_parts.append(
+                        f"{k}: Δlog={_fmt(v['remaining_delta_log'], '+.4f')} ({'正' if v['stays_positive_log'] else '负'})"
+                    )
+            lines.append("- 极端剔除：" + " | ".join(ex_parts))
         lopo = l3.get("lopo")
         if lopo and lopo.get("periods_count", 0) > 0:
             lines.append(
@@ -343,17 +354,17 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"绝对 DSR={_fmt(dsr_abs['dsr'], '.4f')}（V_floor={_fmt(dsr_abs['dsr_vfloor'], '.4f')}）"
         )
         cscv = l4.get("cscv_pbo")
-        if cscv and "pbo" in cscv:
+        if cscv and cscv.get("status") == "ok" and "pbo" in cscv:
             lines.append(
                 f"- CSCV/PBO（S={cscv['S_blocks']}, purge={cscv['purge_bars_per_side']}）："
                 f"PBO={_fmt_pct(cscv['pbo'])}，OOS 中位排名={_fmt(cscv['median_oos_rank'], '.3f')}，"
                 f"OOS 亏损率={_fmt_pct(cscv['oos_loss_prob'])}，退化斜率={_fmt(cscv['degradation_slope'], '.3f')}"
             )
-        elif cscv and cscv.get("status") in ("unavailable", "skipped"):
+        elif cscv and cscv.get("status") in ("unavailable", "skipped", "not_applicable"):
             lines.append(f"- CSCV/PBO：不可用（{cscv.get('reason', '未满足计算条件')}）")
         lines.append(
-            f"- 平稳块自助法 & Hansen SPA（B={boot['n_boot']}, L={_fmt(boot['mean_block_len'], '.1f')}）："
-            f"HLZ t_HAC={_fmt(boot['t_hac'], '.2f')}，配对 p={_fmt(boot['p_excess_onesided'], '.4f')}；"
+            f"- 平稳块自助法 & Hansen SPA（B={boot.get('n_boot', 0)}, L={_fmt(boot.get('mean_block_len'), '.1f')}）："
+            f"HLZ t_HAC={_fmt(boot.get('t_hac'), '.2f')}，配对 p={_fmt(boot.get('p_excess_onesided'), '.4f')}；"
             f"SPA p_l/p_c/p_u={_fmt(spa.get('p_lower'), '.4f')}/{_fmt(spa.get('p_consistent'), '.4f')}/{_fmt(spa.get('p_upper'), '.4f')}，"
             f"White RC p={_fmt(spa.get('p_white_rc'), '.4f')}"
         )
@@ -373,18 +384,28 @@ def render_markdown(report: dict[str, Any]) -> str:
     if l6["signal"] != "unavailable":
         lines.extend(["", "## L6 交易摩擦扰动与跨领域零重调迁移", ""])
         fr = l6.get("friction_stress")
-        if fr and fr.get("status") == "ok":
+        if fr and fr.get("status") in ("ok", "partial"):
             lines.append(
                 f"- 摩擦压力：1x 指标={_fmt(fr['base_1x_metric'], '.4f')}，"
                 f"2x 留存比={_fmt_pct(fr.get('retention_at_2x'))}，"
                 f"盈亏平衡倍率={_fmt(fr.get('breakeven_multiplier'), '.2f')}x"
             )
+        elif fr and fr.get("status") == "insufficient_stress":
+            lines.append(
+                f"- 摩擦压力：压力证据不足（仅 1x 基线={_fmt(fr.get('base_1x_metric'), '.4f')}，缺少高于 1x 的观测）"
+            )
         elif fr and fr.get("reason"):
             lines.append(f"- 摩擦压力：不可用（{fr['reason']}）")
         tr = l6.get("cross_domain_transfer")
-        if tr and tr.get("status") == "ok":
+        if tr and tr.get("status") in ("ok", "partial"):
+            miss_note = (
+                f"，未知未触碰 {tr['unknown_untouched_count']} 个"
+                if tr.get("unknown_untouched_count", 0) > 0
+                else ""
+            )
             lines.append(
-                f"- 跨领域测谎仪（未触碰目标域 {tr['untouched_count']} 个）："
+                f"- 跨领域测谎仪（目标域 {tr.get('target_domain_count', tr['untouched_count'])} 个，"
+                f"已验证未触碰 {tr['untouched_count']} 个{miss_note}）："
                 f"中位迁移比 TR={_fmt(tr['median_transfer_ratio'], '.2f')}，"
                 f"正收益比例={_fmt_pct(tr['untouched_positive_rate'])}，"
                 f"跑赢基线比例={_fmt_pct(tr.get('untouched_beat_baseline_rate'))}，"
@@ -393,12 +414,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         elif tr and tr.get("reason"):
             lines.append(f"- 跨领域测谎仪：不可用（{tr['reason']}）")
 
-    lines.extend(["", "---", "_由 overfit-guard 生成；完整统计量、文献出处与局限见同批次 JSON 输出。_", ""])
+    lines.extend(["", "---", "_由 ethan-audit 生成；完整统计量、文献出处与局限见同批次 JSON 输出。_", ""])
     return "\n".join(lines)
 
 
-def embed_json(html_path: str | Path, script_id: str, payload_obj: dict[str, Any]) -> None:
-    """Replace contents of one <script type='application/json' id=...> block safely."""
+def prepare_embed_html(html_path: str | Path, script_id: str, payload_obj: dict[str, Any]) -> str:
+    """Validate target HTML and return updated text with strict JSON embedded."""
     path = Path(html_path)
     if not path.is_file():
         raise EmbedError(f"HTML file not found: {path}")
@@ -407,7 +428,11 @@ def embed_json(html_path: str | Path, script_id: str, payload_obj: dict[str, Any
     for match in _SCRIPT_RE.finditer(html):
         attrs: dict[str, str] = {}
         for attr in _ATTR_RE.finditer(match.group(1)):
-            val = attr.group(2) if attr.group(2) is not None else attr.group(3)
+            val = (
+                attr.group(2)
+                if attr.group(2) is not None
+                else (attr.group(3) if attr.group(3) is not None else attr.group(4))
+            )
             attrs[attr.group(1).lower()] = val
         if attrs.get("type", "").lower() == "application/json" and attrs.get("id") == script_id:
             matches.append((match.start(2), match.end(2)))
@@ -416,10 +441,16 @@ def embed_json(html_path: str | Path, script_id: str, payload_obj: dict[str, Any
     if len(matches) > 1:
         raise EmbedError(f"Multiple application/json script blocks with id={script_id!r} in {path}")
     start, end = matches[0]
-    payload = json.dumps(payload_obj, ensure_ascii=False, separators=(",", ":"))
+    payload = dump_strict_json(payload_obj, compact=True)
     payload = (
         payload.replace("</", "<\\/")
         .replace("\u2028", "\\u2028")
         .replace("\u2029", "\\u2029")
     )
-    path.write_text(html[:start] + "\n" + payload + "\n" + html[end:], encoding="utf-8")
+    return html[:start] + "\n" + payload + "\n" + html[end:]
+
+
+def embed_json(html_path: str | Path, script_id: str, payload_obj: dict[str, Any]) -> None:
+    """Atomically replace contents of one <script type='application/json' id=...> block safely."""
+    updated = prepare_embed_html(html_path, script_id, payload_obj)
+    atomic_write_text(Path(html_path), updated)

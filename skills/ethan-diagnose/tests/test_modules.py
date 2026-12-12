@@ -8,10 +8,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from io_loaders import BarSeries, FeatureTable, TradeRecord  # noqa: E402
-from module_meta import run_meta_labeling  # noqa: E402
-from modules_price import run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
-from modules_sequence import run_loss_clustering, run_whipsaw_attribution  # noqa: E402
+from ethan_diagnose.io_loaders import BarSeries, FeatureTable, TradeRecord  # noqa: E402
+from ethan_diagnose.module_meta import run_meta_labeling  # noqa: E402
+from ethan_diagnose.modules_price import run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
+from ethan_diagnose.modules_sequence import run_loss_clustering, run_whipsaw_attribution  # noqa: E402
 from trade_autopsy import _ANALYSIS_DEFAULTS, _THRESHOLD_DEFAULTS  # noqa: E402
 
 
@@ -110,8 +110,8 @@ class TestDiagnosticModules(unittest.TestCase):
         self.assertGreater(m2["by_rule"]["good_long"]["raw_edge_ratio"]["6h"], 2.0)
         self.assertLess(m2["by_rule"]["bad_short"]["raw_edge_ratio"]["6h"], 0.5)
 
-    def test_m4_cooldown_harmful_detection(self) -> None:
-        # Pattern: after 2 losses, next trade is a big winner (+5%) -> cooldown is harmful!
+    def test_m4_post_streak_expectancy_without_boolean_cooldown_veto(self) -> None:
+        # Pattern: after 2 losses, next trade is a big winner (+5%); descriptive observation only, no boolean veto
         trades = []
         t = 0.0
         for cycle in range(12):
@@ -120,7 +120,8 @@ class TestDiagnosticModules(unittest.TestCase):
                 t += 3600.0
         m4 = run_loss_clustering(trades, _ANALYSIS_DEFAULTS, _THRESHOLD_DEFAULTS)
         self.assertFalse(m4["significant_loss_clustering"])
-        self.assertTrue(m4["cooldown_likely_harmful"])
+        self.assertNotIn("cooldown_likely_harmful", m4)
+        self.assertTrue(m4["post_streak_observation"]["positive_post_streak2_expectancy"])
         self.assertGreater(
             m4["conditional_by_prior_loss_streak"]["2"]["mean_ret_pct"],
             m4["conditional_by_prior_loss_streak"]["0"]["mean_ret_pct"],

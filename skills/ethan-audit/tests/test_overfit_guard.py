@@ -18,7 +18,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import io_loaders  # noqa: E402
+from ethan_audit import io_loaders  # noqa: E402
 import overfit_guard  # noqa: E402
 
 
@@ -213,7 +213,12 @@ class TestOverfitGuardEndToEnd(unittest.TestCase):
                 encoding="utf-8",
             )
             tbl = io_loaders.load_trade_cycles(
-                {"baseline_file": "base_t.json", "candidate_file": "cand_t.json", "return_unit": "percent"},
+                {
+                    "baseline_file": "base_t.json",
+                    "candidate_file": "cand_t.json",
+                    "return_unit": "percent",
+                    "pairing_policy": "opportunity_union_zero",
+                },
                 root,
             )
             self.assertEqual((tbl.inner_shared, tbl.cand_only, tbl.base_only), (1, 1, 1))
