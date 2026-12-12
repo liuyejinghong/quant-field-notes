@@ -87,3 +87,5 @@ $$P(K, T) < D$$
 - [交易者的期权数学](../01-foundations/options-math.md)
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [铁鹰与日历价差策略](../02-strategies/options-volatility/options-iron-condor-and-calendar.md)
+- [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](../02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md)
+- [0DTE 卖波策略：半价差量纲、强平与左尾风险](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)

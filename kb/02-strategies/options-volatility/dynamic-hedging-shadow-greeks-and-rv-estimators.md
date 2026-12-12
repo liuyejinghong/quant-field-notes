@@ -181,4 +181,5 @@ $$\sigma^2_{\text{ann}} = \sigma^2_{\tau\text{-min}} \times \Big(252 \cdot \frac
 - [随机波动率：Heston / SABR 与校准](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [跨式与宽跨式交易](options-straddle-and-strangle.md)
+- [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [期权指派、钉扎风险与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)

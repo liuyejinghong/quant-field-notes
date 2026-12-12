@@ -101,4 +101,5 @@ VIX 衍生品的最终结算值（Special Opening Quotation，SOQ）与同日的
 - [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md)
 - [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)

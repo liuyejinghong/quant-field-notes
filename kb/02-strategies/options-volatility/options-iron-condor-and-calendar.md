@@ -71,6 +71,7 @@ $$\Pi_{\text{Calendar}} = V(S, K, T_2, \sigma_2) - V(S, K, T_1, \sigma_1)$$
 - [交易者的期权数学](../../01-foundations/options-math.md)
 - [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk 与 AM/PM 结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [备兑看涨、现金担保看跌、车轮策略与领口保护](covered-call-csp-wheel-and-collar-mechanics.md)
+- [0DTE 卖波策略：半价差量纲、强平与左尾风险](0dte-short-vol-strategies-frictions-and-tail-risks.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 
 > [!NOTE]

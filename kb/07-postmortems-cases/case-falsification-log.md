@@ -11,7 +11,8 @@ sources:
   - "raphaelbgr/falsification-log (https://github.com/raphaelbgr/falsification-log)"
   - "Practitioner methodology on structured Quant Failure Libraries (10-class failure taxonomy & executable regression gate patterns)"
   - "Practitioner case notes on FX/CFD broker client-agreement restrictions (profit revocation, account freeze, withdrawal disputes) — 未核实自述层，仅作反模式登记"
-updated: 2026-12-11
+  - "vilkovgr/0dte-strategies (MIT, https://github.com/vilkovgr/0dte-strategies — KNOWN-ISSUES.md & code/analysis/cost_units.py)"
+updated: 2026-12-12
 summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。"
 ---
 
@@ -84,6 +85,17 @@ FTX 型风险（交易平台破产、挪用客户资产）只覆盖了 Class #9 
 
 ---
 
+### 2.3 Class #5 交易成本量纲失控：只扣了 1/100 的半价差
+
+`vilkovgr/0dte-strategies` 的 `bas` 是全价差占标的的比例小数，`reth_und` 却以百分数记账。直接减 `bas / 2` 只扣约 0.022 bp，正确值约 2.2 bp。把错误成本翻倍做压力测试也抓不到这个量纲错误。
+
+**回归门禁**：以 `bas = 0.00044` 为测试输入，在加手续费前单独调用 `assert_percent_of_spot_scale()`，半价差守卫区间为 `[0.2 bp, 50 bp]`。
+
+- **应通过**：`bas / 2 * 100` 得到百分数值 `0.022`，即 2.2 bp。
+- **应拒绝**：漏乘 100 得到 `0.00022`，即 0.022 bp，须触发 `CostScaleError`。若先加量纲正确的 0.5 bp 手续费，错误合计 0.522 bp 反而落入区间。
+
+---
+
 ## 3. 失败资产化架构：从“事后叹气”到可执行回归测试
 
 单靠散文复盘无法阻断团队或 Agent 半年后重犯同样错误，生产级失败案例库应按三层资产维护：
@@ -110,6 +122,7 @@ FTX 型风险（交易平台破产、挪用客户资产）只覆盖了 Class #9 
 
 ## 关联卡片
 
+- [0DTE 卖波策略的半价差量纲与尾部风险](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [案例拆解：clee12111/polymarket-autopsy](case-polymarket-autopsy.md)

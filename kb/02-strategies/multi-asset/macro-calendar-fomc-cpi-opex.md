@@ -78,4 +78,5 @@ Ni-Pearson-Poteshman (2005) 实证证实，期权到期日标的价格显著向�
 - [期权偏度（Skew）与左尾对冲](../options-volatility/options-skew-and-tail-hedging.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](../crypto/crypto-liquidation-cascade-reversal.md)
 - [月末效应与养老金资金流日历异象](../equities/turn-of-the-month.md)
+- [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](../options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](../options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)

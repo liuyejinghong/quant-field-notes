@@ -155,4 +155,5 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 - [铁鹰与日历价差](options-iron-condor-and-calendar.md)
 - [动态对冲的影子希腊字母与已实现波动率估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)
 - [宏观日历、FOMC / CPI 与 OpEx](../multi-asset/macro-calendar-fomc-cpi-opex.md)
+- [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [随机波动率：Heston / SABR 与校准](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)

@@ -1,0 +1,184 @@
+---
+id: strat-spx-0dte-microstructure-and-dealer-hedging-flows
+title: "SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流"
+domain: 02-strategies
+subdomain: options-volatility
+kind: concept
+markets: [options, equities, futures]
+tags: [0dte, spx, options, gamma-exposure, dealer-flows, vix1d, microstructure, charm, vanna, vrp]
+evidence: empirical
+sources:
+  - "Cboe Global Indices, Cboe 1-Day Volatility Index (VIX1D) Methodology & SPX/SPXW Product Specifications"
+  - "Adams, Dim, Eraker, Fontaine, Ornthanalai & Vilkov (2026), Do S&P 500 Options Increase Market Volatility? Evidence from 0DTEs, Working Paper (SSRN 4692190)"
+  - "Amaya, Garcia-Ares, Pearson & Vasquez (2025), 0DTE Index Options and Market Volatility: How Large is Their Impact?, Working Paper (SSRN 5113405 / Cboe Research Grant)"
+  - "Brogaard, Han & Won (2023/2026), How Does Zero-Day-To-Expiry Options Trading Affect the Volatility of Underlying Assets?, Working Paper (SSRN 4426358)"
+  - "Almeida, Freire & Hizmeri (2025), 0DTE Asset Pricing, Working Paper"
+  - "Bandi, Fusari & Renò (2023/2024), 0DTE Option Pricing, Working Paper (SSRN 4503344, forthcoming Journal of Finance)"
+  - "itsfabtrading/Gex-Multi (Apache-2.0, https://github.com/itsfabtrading/Gex-Multi — gex_multi.py:215)"
+  - "Ni, Pearson & Poteshman (2005), JFE 78(1), 49-87"
+  - "Ni, Pearson, Poteshman & White (2021), RFS 34(4), 1952-1986"
+  - "Baltussen, Da, Lammers & Martens (2021), JFE 142(1), 377-403"
+updated: 2026-12-12
+summary: "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。"
+---
+
+# SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流
+
+> **核心判断**：有合约今天到期，与今天有大量新单成交，是两个不同的冲击。前者可带来正 Gamma 库存的逆向对冲，后者可能放大波动。即使临近到期，也不能从单项 Charm 或 VIX1D 的切换时点推出买卖方向。
+
+## 1. SPXW 0DTE 合约制度与 VIX1D 业务分钟时钟
+
+0DTE 指剩余期限为当天的期权，不要求当天才开仓。复原日内风险时，先选对结算序列，再取剩余时间。
+
+| 合约或日历 | 制度 | 对日内数据的影响 |
+| :--- | :--- | :--- |
+| SPXW Weeklys | PM 结算、欧式、现金结算，乘数 \$100 | 当天到期的序列于 16:00 ET 停盘；未到期序列交易至 16:15 ET |
+| 月度 SPX | AM 结算，采用开盘特别报价（SOQ） | 不可与当日 PM 序列拼成同一剩余期限 |
+| 到期日扩展 | 2022-05 补齐周二、周四到期，覆盖周一至周五 | 扩展前后，同一星期几是否有当日到期合约发生变化 |
+
+**指数时钟**：30 天 VIX 每年按 525,600 个日历分钟计；VIX1D 改用业务分钟。Cboe 的常规时段折算为每天 6.75 小时：
+
+$$
+M_{\mathrm{CM}}=405,\qquad M_{\mathrm{year}}=252\times405=102{,}060.
+$$
+
+把剩余业务分钟换算成年，以 102,060 作分母。405 是日尺度，不能据此把到期合约的交易截止推迟到 16:15 ET。
+
+**近端过渡**：以 16:00 ET 倒推，15:00 ET 整还剩 60 分钟。剩余业务分钟 **少于 60** 时，VIX1D 稳定近端方差估计，向下一到期序列过渡。
+这限制了极短期限下 $1/T$ 年化对近端报价误差的放大。指数调整权重时，当天到期合约仍在交易，库存风险并未消失。
+
+## 2. 到期奇异性与无分红 PDE 下的 Speed / Charm 抵消
+
+### 2.1 平值峰变高，固定虚值合约的敏感度反而消失
+
+设 $S$ 为标的价格，$K$ 为行权价，$t$ 为向前走的日历时间，$\tau=T-t$ 为剩余年数。以下取日内无连续分红、利率 $r$ 和波动率 $\sigma>0$ 固定的 BSM 欧式期权多头。
+
+当 $\tau\to0^+$ 且 $S=K$ 时，平值（ATM）主项为：
+
+$$
+\Gamma_{\mathrm{ATM}}\approx\frac{1}{S\sigma\sqrt{2\pi\tau}}\propto\tau^{-1/2},\qquad
+V_{\mathrm{ATM}}\propto\sqrt{\tau},\qquad
+\Theta_{\mathrm{ATM}}=\frac{\partial V}{\partial t}\bigg|_{S=K}\propto-\tau^{-1/2}.
+$$
+
+时间价值趋零与每单位时间损耗加速可以同时成立。剩余时间缩至原来的四分之一，平值 Gamma 的主项翻倍，时间价值主项减半。
+
+离开平值区，令 $k=[\ln(S/K)+(r+\sigma^2/2)\tau]/(\sigma\sqrt{\tau})$，则
+
+$$
+\Gamma=\frac{\phi(k)}{S\sigma\sqrt{\tau}},\qquad \phi(k)=\frac{\exp(-k^2/2)}{\sqrt{2\pi}}.
+$$
+
+固定 $K$ 且标的与行权价保持非零距离时，指数衰减压过根号分母，非平值（OTM 与 ITM）Gamma 均趋零。Delta 在行权价两侧二元化：看涨趋于 0 或 1，看跌趋于 −1 或 0。恰好平值不适用这个二分法。
+
+### 2.2 日历时间的符号与精确恒等式
+
+记 $\Delta=V_S$、$\Gamma=V_{SS}$、$\text{Speed}=V_{SSS}$。固定现价和波动率，本文的符号约定是：
+
+$$
+\text{Charm}_t\equiv\frac{\partial\Delta}{\partial t}=V_{St}=-\frac{\partial\Delta}{\partial\tau}.
+$$
+
+从日内无连续分红的定价方程出发：
+
+$$
+\tfrac12\sigma^2 S^2 V_{SS}+rS V_S+V_t-rV=0.
+$$
+
+对 $S$ 求偏导，乘积法则给出：
+
+$$
+\sigma^2 S\Gamma+\tfrac12\sigma^2 S^2\,\text{Speed}
++r\Delta+rS\Gamma+\frac{\partial\Delta}{\partial t}-r\Delta=0.
+$$
+
+两个利率乘 Delta 的项相消，留下的各项都是每单位时间的 Delta 变化率：
+
+$$
+\boxed{\tfrac12\sigma^2 S^2\,\text{Speed}+\frac{\partial\Delta}{\partial t}=-(\sigma^2+r)S\Gamma}.
+$$
+
+### 2.3 何时能抵消，何时需要额外对冲
+
+对 Delta 应用伊藤公式。在连续扩散、实际二次变差匹配隐含方差，即 $(dS)^2\approx\sigma^2 S^2dt$ 时，
+
+$$
+d\Delta=\Gamma\,dS+\tfrac12\text{Speed}\,(dS)^2+\text{Charm}_t\,dt
+\approx\Gamma\,[dS-(\sigma^2+r)S\,dt].
+$$
+
+在平值附近两侧，Speed 加权项和 Charm 各自可以很大，方向却相反。恒等式约束的是两项之和，**抵消后仍有 Gamma 漂移项**，也不要求每个行权价上两项都异号。
+对离散对冲，把实际价格变动的平方换成模型方差预算之前，先检查两个窗口：
+
+| 失衡窗口 | 哪一项变了 | 如何判断交易方向 |
+| :--- | :--- | :--- |
+| 低波钉扎，$\mathrm{RV}\ll\mathrm{IV}$ | 若一个调仓间隔内 $(\Delta S)^2\approx0$，Speed 的二阶贡献减弱，$\text{Charm}_t\,\Delta t$ 仍在 | 按多空和行权价加总 Delta 漂移，对冲交易取反向 |
+| 宏观事件落地后 IV Crush，$\Delta\sigma<0$ | 固定波动率的展开遗漏一阶项 $\text{Vanna}\,\Delta\sigma$，其中 $\text{Vanna}=\partial\Delta/\partial\sigma$ | 与价格和时间贡献一起重算；Vanna 的符号决定降波如何改变 Delta |
+
+若公告伴随跳价，应按新现价、剩余期限和 IV 重估整本 Delta，不能把局部展开当成跨跳跃的精确等式。
+
+**数值处理**：`itsfabtrading/Gex-Multi` 在 `gex_multi.py:215` 将零业务日的期限硬设为 `1/262` 年，避免平值奇异项支配汇总。这样也抹去了最后一段期限缩短带来的敏感度变化，不能代替 VIX1D 时钟。
+
+## 3. 做市商 Stale 与 New 0DTE 净 Gamma：降波还是增波
+
+### 3.1 先区分持仓与成交，再看对冲符号
+
+- **Stale 0DTE**：前序交易日已开仓，今天滚入到期的头寸。即使今天没有新成交，价格移动与时间流逝也会改变该库存的 Gamma。
+- **New 0DTE**：今天新开的当日到期头寸。成交量不带做市商净多空方向，不能把每笔成交都当成新增净库存。
+
+在同一时点、同一标的等价单位下，做市商净 Gamma 为两组带符号敞口之和。只看现价变化，保持 Delta 中性的对冲头寸调整约为 $-\Gamma_{\mathrm{net}}\,\Delta S$。
+
+| 先发生的价格变化 | 正净 Gamma | 负净 Gamma |
+| :--- | :--- | :--- |
+| 标的上涨 | 卖出对冲，缓冲上涨 | 买入对冲，追涨 |
+| 标的下跌 | 买入对冲，缓冲下跌 | 卖出对冲，追跌 |
+
+### 3.2 三个研究问题，三个不同的比较基准
+
+| 研究 | 识别变量或反事实 | 结果与解释 |
+| :--- | :--- | :--- |
+| Adams 等（2026） | 借周二、周四分批扩展，比较外生安排下有无 0DTE 到期 | 有到期时，标普 500 收益的 10 分钟 RV 平均低 **61 个年化基点**，约为基准样本均值的 7%；主要由正的 Stale 净 Gamma 驱动，伴随 E-mini 逆向订单流 |
+| Amaya 等（2025） | 用库存希腊字母构造做市商对冲的反事实 | 样本内平均冲击有限，负 Gamma 局部窗口仍可放大波动 |
+| Brogaard 等（2023/2026） | 用工具变量识别 0DTE 成交占比变化 | 占比上升对标的波动有正向影响，符合噪声交易放大的解释 |
+
+**库存渠道**问的是多出一批到期头寸后，旧仓再平衡如何吸收冲击。**流量渠道**问的是当日投机成交增加时，价格受到多大冲击，尤其应区分宏观公告和散户集中交易的窗口。
+两者可以在同一天并存：旧仓逆向对冲，新单冲击价格；若合计净 Gamma 转负，对冲也会顺势。成交占比上升本身不能证明库存已翻负。
+
+### 3.3 日内复盘时序（常规交易日，ET）
+
+| 时段 | 依次记录 | 要排除的误判 |
+| :--- | :--- | :--- |
+| 开盘前至开盘 | 标记当日到期序列，按开仓日拆出 Stale，按当前现价重估 | 前日未平仓量就是开盘做市商净头寸 |
+| 盘中及公告前后 | 先记成交方向和开平仓，再看现价、IV 与 E-mini 订单流 | 用公告后的 IV 回填公告前的对冲量 |
+| 约 15:00 后 | 近端少于 60 业务分钟，分别跟踪 VIX1D 过渡与实际期权链 | 指数切换等于做市商同时平仓 |
+| 最后 30 分钟 | 按当时净 Gamma 正负检查逆向或顺向反馈 | 仅凭到期日标签预判钉扎 |
+| 16:00 至 16:15 | 当日到期 SPXW 先停，未到期序列仍可交易至 16:15 | 用后续序列报价模拟到期腿成交 |
+
+**历史参照**：Ni 等（2005）记录的是个股到期钉扎；Ni 等（2021）研究净 Gamma 对次日波动及收益自相关的预测。Baltussen 等（2021）把尾盘最后 30 分钟动量放大与负 Gamma 对冲、杠杆 ETF 调仓联系起来。这些证据支持机制比较，不能替代 SPXW 的日内识别。
+
+## 4. 日内 U 型定价核、上行方差溢价与微笑定价边界
+
+**按收益状态切分**：Almeida、Freire 与 Hizmeri（2025）发现 0DTE 日内定价核呈非单调 U 型。横轴是标的收益状态，不是开盘到收盘的钟点。与主要补偿左尾崩跌的月度期权相比，日内大涨和大跌两端都有显著风险补偿。
+
+因此拆解方差风险溢价（VRP）时，应分别估计上行与下行方差的补偿。只看下跌保险会漏掉上行一侧；上行补偿也不等于预测现货将上涨。
+
+**按期限检验模型**：Bandi、Fusari 与 Renò（2023/2024）的局部时间渐近定价表明，慢变随机波动率模型不足以拟合陡峭的 0DTE 隐含波动率微笑。校准需要容纳瞬时杠杆效应、波动率之波动率与价格跳跃。
+
+两类证据回答不同问题：定价核描述哪些状态有风险补偿，微笑校准检验模型能否解释横截面报价。两者都没有替卖方扣掉跨价差成交和对冲滑点。
+
+## 5. 失效方式与反面证据
+
+1. **均值掩盖尾部**：正 Stale 净 Gamma 的样本均值不能约束另一日的净头寸。若负 Gamma 窗口出现顺势流，不能继续套用平均降波幅度。
+2. **库存不可见**：重建实时净仓依赖非公开的 Cboe Open-Close 带方向流量。免费日频 OI 只能生成假设情景，不能识别盘中新仓是否抵消旧仓。
+3. **孤立解释 Charm**：若未核对实际二次变差、IV 变化与带符号库存，就无法从尾盘时间流逝推出机械拉盘；单计 Charm 还会漏掉 Speed 抵消。
+4. **外推研究体制**：核心 0DTE 结果来自工作论文或待刊研究。到期安排、参与者结构或政策环境改变后应重新估计，历史反事实均值不是流动性冲击时的上界。
+
+## 关联卡片
+
+- [0DTE 卖波策略、交易摩擦与尾部风险](0dte-short-vol-strategies-frictions-and-tail-risks.md)
+- [波动率曲面、远期方差、VVIX 与做市商流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [动态对冲、影子希腊字母与已实现波动率估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)
+- [波动率风险溢价](volatility-risk-premium.md)
+- [无模型 VIX 计算与方差互换复制](vix-model-free-calculation.md)
+- [宏观日历、FOMC / CPI 与 OpEx](../multi-asset/macro-calendar-fomc-cpi-opex.md)
+- [期权行权、指派、Pin Risk 与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)

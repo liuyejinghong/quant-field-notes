@@ -872,7 +872,6 @@
     "wheel-strategy",
     "collar",
     "pmcc",
-    "0dte",
     "备兑看涨",
     "现金担保看跌",
     "车轮策略",
@@ -1646,5 +1645,14 @@
     "krd",
     "key-rate-duration",
     "关键利率久期"
+  ],
+  [
+    "0dte",
+    "zero-dte",
+    "spxw",
+    "vix1d",
+    "当日到期期权",
+    "零日到期期权",
+    "末日期权"
   ]
 ]
