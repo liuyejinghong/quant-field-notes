@@ -1,0 +1,47 @@
+name: Daily Patch Release
+
+on:
+  schedule:
+    # 23:55 Asia/Shanghai (UTC+8) every day
+    - cron: "55 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview next vX.Y.(Z+1) release notes without tagging or publishing"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-patch-release
+  cancel-in-progress: false
+
+jobs:
+  patch-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify KB gate and doctor before releasing
+        run: |
+          python3 scripts/kb.py gate --no-build
+          python3 scripts/kb.py doctor
+
+      - name: Aggregate daily commits and publish vX.Y.(Z+1) release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="--dry-run"
+          fi
+          python3 scripts/daily_patch_release.py $ARGS
