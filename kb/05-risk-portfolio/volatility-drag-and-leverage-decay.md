@@ -89,6 +89,8 @@ $$g_p = \sum_i w_i g_i + \frac{1}{2}\left(\sum_i w_i\sigma_i^2 - \sigma_p^2\righ
 ## 关联卡片
 
 - [凯利公式（以及为什么不该用全凯利）](kelly-criterion.md)
+- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](path-preserving-conditional-sizing.md)
+- [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)
 - [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
 - [马丁格尔、定投 DCA 与反马丁加仓](martingale-dca-anti-martingale-sizing.md)

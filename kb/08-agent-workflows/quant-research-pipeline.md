@@ -9,6 +9,7 @@ tags: [workflow, pipeline, spec, backtest, walk-forward, paper-trading, graduati
 evidence: practitioner
 sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "Practitioner / empirical research-hygiene synthesis (orthogonal diagnostic axes, fail-closed MTM reconciliation, data-touch accounting, and hash-bound blind review)"
 updated: 2026-12-12
 summary: "从松散交易想法到小资金实盘的 7 步闭环流程：假设规格化 → 文献转规则 → 诚实回测 → 滚动前推 → 独立挑刺评审 → 模拟盘带护栏验证 → 实盘复盘日志。"
 ---
@@ -68,6 +69,36 @@ flowchart LR
 
 ---
 
+## 打破“优化到极限”幻觉：五维换维诊断清单（practitioner/empirical）
+
+当策略在现有参数空间里反复微调阈值、叠加硬过滤仍无样本外增量时，研究员常误以为“策略已触及理论天花板”。实战中这往往不是 Alpha 耗尽，而是**困在单一优化轴的局部最优**。宣布策略饱和前，必须沿以下 5 条正交维度换维诊断：
+
+| 诊断维度 | 核心诊断动作 | 典型破局机会 |
+| :--- | :--- | :--- |
+| **1. 1× 裸仓剥离** | 先去掉杠杆与复利放大，在 `1×` 裸仓（含真实手续费与资金费）上拆解原生信号期望、胜率、盈亏比与波动率拖累 | 区分“原生信号已枯竭”与“过杠杆放大 $\frac{1}{2}L^2\sigma^2$ 拖累”（见[波动率拖累与杠杆衰减](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)） |
+| **2. 执行摩擦轴** | 将全部成交成本（Taker 费率、价差、滑点、资金费）从净收益中单独剥离，在同订单意图样本上评估受控被动执行 | 用低过拟合自由度的执行降摩擦替代高自由度调参（见[Maker-First 被动限价执行](../04-execution-microstructure/maker-first-and-adverse-selection.md)） |
+| **3. 零路径偏移条件缩仓** | 当单仓状态机中二元硬过滤因路径分叉失效时，改测仅调仓位不改路径的条件缩仓或最小名义占位单 | 精准截断低参与度/负期望子桶敞口而不破坏主状态机路径（见[零路径偏移条件缩仓](../05-risk-portfolio/path-preserving-conditional-sizing.md)） |
+| **4. 跨标的与组合宽度轴** | 停止在单标的上死抠小数位参数，评估同机制跨低相关标的或异构策略家族组合带来的有效宽度提升 | 通过降低组合方差直接抬高凯利安全杠杆与风险调整收益 |
+| **5. 亏损病因分桶归因** | 按行情体制、持仓时长、成交量分位、跳空与资金费分桶定位亏损来源，禁止黑箱全样本网格搜参 | 先用 [交易亏损病因体检](../03-backtesting-validation/trade-loss-forensics.md) 分清可修工程漏点与不可消除的策略风格税 |
+
+---
+
+## 研究防呆工程门禁：Fail-Closed 对账、触达域记账与三段命名盲审（practitioner/empirical）
+
+上述 7 步流程在高频迭代中容易被工具口径漂移和隐性样本污染击穿，需配齐三道硬性工程纪律：
+
+1. **Fail-Closed 统一逐分钟盯市（MTM）+ 资金费对账门禁**：
+   - 凡跨脚本、跨引擎（如主回测引擎 vs 独立验真脚本）评估或排序候选方案，必须统一到同一逐分钟（或同最细粒度）盯市净值口径，并全额计入交易手续费、滑点与资金费/融资成本。
+   - 门禁必须自动交叉核对逐笔已实现盈亏总和、资金费累计项与 MTM 曲线终点及最大回撤；一旦偏差超出预设数值容差，**硬失败阻断（Fail-Closed）**，严禁静默跳过或拿未对齐的近似指标继续选优。
+2. **触达域记账（Data-Touch Accounting）**：
+   - 维护显式的数据触达台账，严格区分**已触达发现域**（Discovery）、**内部验证域**（Validation）与**零触达盲测域**（Sealed Holdout / Untouched Assets）。
+   - 任何被探查画图、筛选失败思路或做过消融对照的时间窗与标的，必须立即登记为“已触达”并计入多重检验试验总数 $N_{\text{total}}$（见[6 层反过拟合审计](../03-backtesting-validation/overfitting-six-layer-audit.md)），严禁事后回填冒充未触碰样本外验证。
+3. **三段候选命名 + 哈希绑定异构盲审**：
+   - 候选方案按生命周期采用三段显式命名与状态隔离：**探索草案（Draft / Hypothesis）** → **冻结候选（Frozen Candidate，锁定规则代码与参数快照进入盲测）** → **准入版本（Promoted / Production）**，杜绝把仍在调参的草案直接当作准入候选评审。
+   - 进入第 5 步独立审查时，将规则规格、核心源码/配置与评估产物的**确定性内容哈希**（如 SHA-256 指纹）写入审稿输入清单，并交由**零写码上下文的独立审查者或异构模型**盲审，彻底阻断“审旧交新”与同一上下文确认偏差。
+
+---
+
 ## 模拟盘准出参考门禁与失效边界（工程操作纪律，非统计毕业定理）
 
 > 上线前需结合策略频率、持仓相关性与目标置信度事前写死准出契约；以下为低频/中频起步阶段常见的**工程底线参考**（不可误当统计显著性证明）：
@@ -87,5 +118,8 @@ flowchart LR
 - [AI 交易安全护栏原则](agent-trading-safety-guardrails.md)
 - [回测发车前检查清单](../03-backtesting-validation/preflight-checklist.md)
 - [6 层反过拟合统计审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
+- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](../05-risk-portfolio/path-preserving-conditional-sizing.md)
+- [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)
+- [Maker-First 被动限价执行与逆向选择控制](../04-execution-microstructure/maker-first-and-adverse-selection.md)
 - [RAG 与 LLM 在量化投研中的合规使用边界与反模式](rag-and-llm-in-quant-research.md)
 - [信息扩散与动量溢出：供应链、复杂集团、地理与共享分析师传导](../02-strategies/equities/information-diffusion-and-lead-lag-spillovers.md)

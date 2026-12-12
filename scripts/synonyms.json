@@ -1728,5 +1728,55 @@
     "tba",
     "dollar-roll",
     "美元展期"
+  ],
+  [
+    "conditional-sizing",
+    "path-divergence",
+    "path-preserving",
+    "placeholder-order",
+    "条件缩仓",
+    "零路径偏移",
+    "路径分叉",
+    "最小占位单",
+    "硬过滤反噬"
+  ],
+  [
+    "volume-confirmation",
+    "relative-volume",
+    "low-volume-desizing",
+    "volume-ratio",
+    "量价确认",
+    "缩量减仓",
+    "相对成交量",
+    "放量反转",
+    "放量延续"
+  ],
+  [
+    "stratified-permutation",
+    "conditional-permutation",
+    "exchangeability",
+    "条件分层置换",
+    "分层置换检验",
+    "可交换性"
+  ],
+  [
+    "partial-take-profit",
+    "breakeven-stop",
+    "disposition-effect",
+    "right-tail-tax",
+    "分批止盈",
+    "保本止损",
+    "处置效应",
+    "右尾税"
+  ],
+  [
+    "data-touch",
+    "fail-closed-mtm",
+    "local-optimum-breakout",
+    "触达域记账",
+    "逐分钟盯市",
+    "换维诊断",
+    "三段命名",
+    "哈希绑定盲审"
   ]
 ]

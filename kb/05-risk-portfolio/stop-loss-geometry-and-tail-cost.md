@@ -8,11 +8,12 @@ markets: [multi-asset, equities, futures, crypto-perp]
 tags: [stop-loss, atr, trailing-stop, time-stop, skewness, tail-risk]
 evidence: empirical
 sources:
-  - "Kaminski & Lo (2014), When Do Stop-Loss Rules Stop Losses?"
+  - "Kaminski, K. M., & Lo, A. W. (2014). When do stop-loss rules stop losses? Journal of Financial Markets, 18, 234–254."
+  - "Shefrin, H., & Statman, M. (1985). The Disposition to Sell Winners Too Early and Ride Losers Too Long: Theory and Evidence. The Journal of Finance, 40(3), 777–790."
   - "tradermonty/claude-trading-skills (MIT)"
   - "Robert Carver (2015), Systematic Trading"
   - "Osler, C. L. (2003). Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis. Journal of Finance, 58(5), 1791-1819."
-updated: 2026-12-11
+updated: 2026-12-12
 summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。"
 ---
 
@@ -51,7 +52,33 @@ summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成�
 
 ---
 
-## 4. 失效方式与局限边界
+## 4. 分批止盈、“首档微盈后保本回吐”心理错觉与右尾税悖论
+
+Kaminski & Lo (2014, *JFM*) 证明：在正漂移纯随机游走下二元止损规则必然降低期望收益（无漂移时期望为零、扣费后为负），在均值回归过程中损害更大，唯有当资产收益存在动量/趋势持续性时止损才可能产生正向止损溢价（stopping premium）。与“过窄止损损收益”对称的另一大实盘陷阱，则是**源于处置效应（Disposition Effect）的过早分批止盈与保本止损**——Shefrin & Statman (1985, *JF*) 指出，交易者天然倾向过早卖出盈利仓位以锁定微利、过久持有亏损仓位，这种行为偏误在系统化策略中常伪装成“首档微盈先落袋为安、剩余仓位止损上移至开仓成本（Breakeven Stop）”规则。
+
+### 右尾税悖论的精确分解（practitioner/empirical）
+
+设某趋势策略具备右偏收益分布，单笔硬止损幅度为 $d > 0$。若新增规则“当浮盈触及较小目标 $+r_{\text{tp}} > 0$ 时先平仓比例 $\alpha \in (0, 1)$，并将剩余 $1 - \alpha$ 仓位止损移至保本价 $0$”。在所有**事前触及过 $+r_{\text{tp}}$**（即最大有利偏移 $\text{MFE} \ge r_{\text{tp}}$）的交易中，结果分为三类（三类条件概率满足 $p_{\text{rev}} + p_{\text{shake}} + p_{\text{big}} = 1$）：
+
+- **真实反转回损单**（概率 $p_{\text{rev}}$）：原策略会回吐并打到 $-d$，新规则以 $+\alpha r_{\text{tp}}$ 离场（忽略跳空滑点），单笔挽回 $\alpha r_{\text{tp}} + d$；
+- **保本扫出单**（概率 $p_{\text{shake}}$）：原本会在回踩成本区后重启主升浪至均盈 $R_{\text{shake}}$，被保本止损提前洗出仅留 $\alpha r_{\text{tp}}$，单笔损失 $R_{\text{shake}} - \alpha r_{\text{tp}}$；
+- **幸存大趋势单**（概率 $p_{\text{big}}$）：即使未被保本扫出、最终跑出右尾大盈 $R_{\text{big}} \gg r_{\text{tp}}$，也因已提前卖掉 $\alpha$ 仓位而少赚了**右尾税** $\alpha(R_{\text{big}} - r_{\text{tp}})$。
+
+因此，条件于触及 $+r_{\text{tp}}$ 的单笔期望收益净变化为：
+
+$$\Delta \mathbb{E}[r \mid \text{MFE} \ge r_{\text{tp}}] = p_{\text{rev}}(\alpha r_{\text{tp}} + d) - p_{\text{shake}}(R_{\text{shake}} - \alpha r_{\text{tp}}) - p_{\text{big}}\,\alpha(R_{\text{big}} - r_{\text{tp}})$$
+
+在右偏趋势策略中，只要 $R_{\text{big}}$ 与 $R_{\text{shake}}$ 远大于 $r_{\text{tp}}$，后两项右尾税与洗出成本往往远超第一项保本挽回额。例如取 $d = r_{\text{tp}} = 2\%$、$\alpha = 0.5$、$R_{\text{shake}} = 8\%$、$R_{\text{big}} = 12\%$，且三类占比为 $p_{\text{rev}} = 0.30, p_{\text{shake}} = 0.30, p_{\text{big}} = 0.40$，则原条件期望为 $+6.6\%$，叠加分批止盈与保本止损后骤降至 $+3.4\%$（净损 $-3.2\%$）。
+
+### 条件结果事后倒推陷阱（Hindsight Conditional Fallacy）
+
+许多交易员之所以深信“微盈后保本一定赚钱”，是因为复盘时只抽查了**最终亏损且盘中曾浮盈**的交易子集（$\{\text{MFE} \ge r_{\text{tp}} \text{ 且 } \text{PnL} < 0\}$）。在这个事后按结果筛选的子集上，$p_{\text{rev}} = 1$、$p_{\text{shake}} = p_{\text{big}} = 0$，保本规则看起来像免费的 100% 救命稻草；但实盘规则必须在事前作用于**全部**跨过 $r_{\text{tp}}$ 的交易，同步向每一笔原本能覆盖十笔小亏的右尾大单征税。
+
+- **适用边界**：仅当策略收益分布本身呈**均值回归或强截尾特征**（大趋势概率极低、冲高回落概率极高），或降低单笔方差带来的复利波动率拖累减免足以覆盖算术期望牺牲时，分批止盈才可能产生正净收益；评估时必须对全量 $\{\text{MFE} \ge r_{\text{tp}}\}$ 样本做事前无偏对照。
+
+---
+
+## 5. 失效方式与局限边界
 
 1. **跳空穿价（Gap-Through）**：交易所停牌、重大宏观数据发布（如非农/CPI）或周末加密货币剧烈波动时，市价止损单会以远劣于触发价的价格成交，保护失效。
 2. **低流动性品种的滑点踩踏**：当大量趋势策略使用相近参数（如 20 日低点突破止损）时，触发止损会引发连锁卖单冲击，放大真实成交亏损。
@@ -64,6 +91,7 @@ summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成�
 ## 关联卡片
 
 - [仓位管理](kelly-criterion.md)
+- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](path-preserving-conditional-sizing.md)
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](drawdown-circuit-breakers-and-exit.md)
 - [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)

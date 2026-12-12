@@ -63,6 +63,7 @@ summary: "三栏位标签用动态波动率止盈/止损与最大持仓时间取
 
 ## 关联卡片
 
+- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](../05-risk-portfolio/path-preserving-conditional-sizing.md)
 - [样本唯一性与序列自助抽样](sample-weights-and-uniqueness.md)
 - [分数阶差分](fractional-differentiation.md)
 - [特征重要性 MDI/MDA/SFI](feature-importance-mdi-mda-sfi.md)

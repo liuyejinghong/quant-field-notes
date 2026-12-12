@@ -10,8 +10,9 @@ evidence: peer-reviewed
 sources:
   - "Halbert White (2000), A Reality Check for Data Snooping, Econometrica"
   - "Peter R. Hansen (2005), A Test for Superior Predictive Ability, JBES"
+  - "Ernst, M. D. (2004). Permutation Methods: A Basis for Exact Inference. Statistical Science, 19(4), 676–685."
   - "Timothy Masters, Permutation and Randomization Tests for Trading System Development"
-updated: 2026-12-11
+updated: 2026-12-12
 summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。"
 ---
 
@@ -59,7 +60,25 @@ summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；�
 
 ---
 
-## 5. 实战落地步骤
+## 5. 条件分层置换检验：验证条件缩仓排序力 vs 降杠杆幻觉
+
+在评估[零路径偏移条件缩仓](../05-risk-portfolio/path-preserving-conditional-sizing.md)规则时，策略保持完全相同的 $N$ 笔交易路径 $(r_1, \dots, r_N)$，仅对满足某条件的 $K$ 笔交易赋予缩仓系数 $m_i \in (0, 1)$，其余维持 $m_i = 1$。此时若直接拿缩仓后曲线与全仓 $m \equiv 1$ 曲线对比，会混入致命的**降杠杆幻觉**：只要原策略处于过杠杆或高波区间，哪怕完全随机挑 $K$ 笔缩仓，也能凭平均杠杆下降来减少波动率拖累与最大回撤。
+
+依据 Ernst (2004, *Statistical Science*) 关于精确置换推断的**可交换性（Exchangeability）与分层/区组内受限置换（Restricted Within-Stratum Permutation）** 原理，可构造专门检验“缩仓规则是否具备真实排序区分力”的条件反事实测试（*practitioner/empirical* 扩展）：
+
+1. **零假设 $H_0$**：在同质分层（如按自然年 × 标的、或按波动率/多空体制切分的区组 $S_1, \dots, S_G$）内部，条件系数 $\{m_i\}$ 与单笔收益 $\{r_i\}$ 满足可交换性——即缩仓信号不比同层内随机抽样同样笔数缩仓更有区分力。
+2. **分层内受限置换**：固定全部交易时间戳、方向与单笔收益率序列 $(r_1, \dots, r_N)$ 不变；在第 $b = 1, \dots, B$ 次置换中，仅在每个区组 $S_g$ 内部独立随机重排该层的系数多重集 $\{m_i : i \in S_g\}$，从而严格锁死每层的平均敞口、缩仓频率与静态降杠杆幅度。
+3. **有限样本精确经验 $p$ 值**：按置换后的系数重算目标统计量 $T^{(b)}$（如累计加性对数收益 $\sum_{i=1}^N \ln(1 + L m_{\pi_b(i)} r_i)$、夏普比或 Calmar 比率），与观测值 $T_{\text{obs}}$ 比较：
+   $$p = \frac{1 + \sum_{b=1}^{B} \mathbb{I}\!\left(T^{(b)} \ge T_{\text{obs}}\right)}{B + 1}$$
+   分子分母各加 `1` 保证有限次抽样下 $p \in [1/(B+1),\, 1]$，避免误报 $p = 0$。
+4. **使用前提与局限**：
+   - 仅适用于**零路径偏移**的仓位缩放规则；若二元硬过滤改变了成交笔数与持仓时段，对照组与实验组交易集不再对齐，直接打乱系数无效；
+   - 若缩仓触发高度聚集在某一极端熊市/低迷季度，而分层过粗（例如全样本仅 1 层），区组内可交换性假设被破坏，应缩小时间区组或改用块置换；
+   - 若缩仓门槛本身经过多参数网格寻优，单对胜出变体做分层置换仍未校正数据窥探，必须结合外层滚动前推或 [6 层反过拟合审计](overfitting-six-layer-audit.md) 的多重检验框架使用。
+
+---
+
+## 6. 实战落地步骤
 
 1. **仓位压测**：对回测交易明细做 $N=2,000$ 次蒙特卡洛重排，取 **99% 分位 MDD** 反推安全杠杆上限（如要求 $\text{MDD}_{99\%} \le 25\%$）。
 2. **零假设照妖镜**：对含多指标/复杂规则的策略，用对数收益率置换生成 200–500 条保留首尾涨跌幅与波动分布的伪 K 线，对每条伪数据完整重跑**包含寻优过程**的策略流水线，若原策略未能排进前 5%，即属伪发现。
@@ -77,6 +96,8 @@ summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；�
 ## 关联卡片
 
 - [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
+- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](../05-risk-portfolio/path-preserving-conditional-sizing.md)
+- [量价确认与缩量减仓：信息精度、流动性反转与无前视计算](../09-indicators-factors/volume-confirmation-and-low-volume-desizing.md)
 - [假设证伪日志与量化失败案例库](../07-postmortems-cases/case-falsification-log.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
