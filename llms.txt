@@ -38,7 +38,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [98]
+### 02-strategies — 策略家族百科 (Strategy Library) [102]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
@@ -98,6 +98,10 @@
 - [规模（小盘股溢价）](kb/02-strategies/equities/size-small-caps.md): 纯市值排序的小盘股溢价在 1981 年公开后已基本消失且高度集中于高成本微盘股与一月效应，唯有剔除垃圾股（控制质量）或叠加流动性筛选，规模因子才重新显现稳健溢价。
 - [月末效应](kb/02-strategies/equities/turn-of-the-month.md): 股市历史超额收益高度集中在每月最后一个交易日至下月前三个交易日（TOTM），源于养老金与薪资固定日程的机械性资金流入；其独立夏普难以支撑高杠杆单跑，主要价值在于机构大额调仓择时与现金闲置增益。
 - [价值（账面市值比）](kb/02-strategies/equities/value-book-to-market.md): 账面市值比捕捉低估值资产的风险与行为溢价，但传统 B/M 因无形资产费用化与价格滞后而弱化，实盘须用 PIT 财报、无形资本调整、行业中性与质量过滤。
+- [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](kb/02-strategies/fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md): 把提前偿付路径、OAS、TBA 交付选择和 Dollar Roll 隐含融资放进同一现金流账本，才能将 MBS 的票息收入与负凸性、CTD 和流动性风险分开。
+- [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](kb/02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md): 公司债因子先用 DTS 中性化和 IPCA 找横截面补偿，再用可借券、CDS 条款、回购和 TRACE 成交成本判断毛优势能否变成净收益。
+- [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](kb/02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md): 把 OIS 折现、期限投影、通胀指数与波动率报价拆成可对账现金流，才能判断负利差或 BEI 错价是否覆盖保证金与资本约束。
+- [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](kb/02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md): 用平滑曲线定位券级偏离，以 PCA 配平蝶式的水平与斜率风险，再用逐券回购和凸性损益检验收敛能否兑现。
 - [跨市场领先-滞后（Lead-Lag）套利与防御：价格发现层级、延迟悬崖与毒流博弈](kb/02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md): 同一资产在不同交易所存在毫秒至秒级价格发现滞后；进攻端靠 Taker 狙击慢盘口但受高费率墙、延迟悬崖与反毒流反制，更可持续的高阶用法是将其转为 0 费 Maker 的防御性公允价预言机。
 - [ETF 一二级市场套利与授权参与人（AP）申赎机制：公允净值、流动性错配与失效边界](kb/02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md): ETF 价格锚定底层一篮子资产依赖授权参与人（AP）在一级市场实物/现金申赎与二级市场做市对冲；但债券等流动性错配资产与跨境额度受限品种在极端压力下会出现巨幅折溢价，无 AP 通道的散户不可盲目做折溢价收敛。
 - [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md): 通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。

@@ -106,3 +106,7 @@ print(f"flattener={flattener_pnl:.2f}, conv_100bp={conv_pnl_100bp:.2f}")  # -140
 - [国债现券-期货基差与固收结构套利](../02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [随机波动率、Heston/SABR 与 QuantLib 固收定价](../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [VaR、CVaR 与极端压力测试](var-cvar-and-stress-testing.md)
+- [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](../02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md)
+- [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](../02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
+- [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](../02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md)
+- [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](../02-strategies/fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md)

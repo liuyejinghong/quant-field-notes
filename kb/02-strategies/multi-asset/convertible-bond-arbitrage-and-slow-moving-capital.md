@@ -192,3 +192,5 @@ if __name__ == "__main__":
 - [国债现券-期货基差与资金套利](treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利）](../../07-postmortems-cases/case-ltcm-1998.md)
 - [数字资产金库 mNAV 与稀释](../equities/digital-asset-treasury-mnav-and-dilution.md)
+- [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](../fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
+- [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](../fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md)

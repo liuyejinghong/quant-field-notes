@@ -94,3 +94,4 @@ LTCM 几乎全部资产依赖短期回购（Repo）和经纪商信用额度融�
 - [案例尸检：Amaranth 2006（天然气价差集中度灾难）](case-amaranth-2006.md)
 - [国债现券-期货基差与资金套利](../02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [可转债套利与慢速资本](../02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)
+- [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](../02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md)

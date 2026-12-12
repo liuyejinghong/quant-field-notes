@@ -94,3 +94,4 @@ $$r_{i,t}^{\text{resid}} = r_{i,t}^{\text{eq}} - \hat{\alpha}_i - \hat{\beta}_{i
 - [跨交易所 Lead-Lag 延迟套利](../market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [可转债套利与慢速资本](convertible-bond-arbitrage-and-slow-moving-capital.md)
 - [危机中的相关性趋 1 陷阱与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+- [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](../fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md)

@@ -199,3 +199,5 @@ if __name__ == "__main__":
 - [案例尸检：LTCM 1998（高杠杆收敛套利）](../../07-postmortems-cases/case-ltcm-1998.md)
 - [VaR、CVaR 与极端尾部压力测试](../../05-risk-portfolio/var-cvar-and-stress-testing.md)
 - [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](../equities/corporate-events-ma-rebalance-spinoff.md)
+- [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](../fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md)
+- [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](../fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
