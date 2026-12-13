@@ -88,3 +88,5 @@ summary: "梳理美股（美国司法辖区）实盘最常触发限仓、强平�
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线](../07-postmortems-cases/case-basket-options-tax-leverage-2014.md)
 - [期货与保证金仓位管理](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [公司事件驱动：并购套利、指数调仓与分拆](../02-strategies/equities/corporate-events-ma-rebalance-spinoff.md)
+- [美股融券做空微结构：Reg SHO、Short Rebate 与强制买回](us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md)
+- [主经纪商融资与组合保证金架构：Reg T / TIMS / SPAN 2、140% 再抵押与 Equity TRS](../05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)

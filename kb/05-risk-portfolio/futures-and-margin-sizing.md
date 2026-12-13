@@ -81,3 +81,5 @@ $$\Delta P_{\text{liq}} \approx \frac{E - N \cdot m}{N} = \frac{1}{\text{Effecti
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
 - [盈利提现纪律与场外本金隔离](profit-withdrawal-and-off-exchange-reserve.md)
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)
+- [主经纪商融资与组合保证金架构：Reg T / TIMS / SPAN 2、140% 再抵押与 Equity TRS](prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)
+- [案例尸检：大宗商品交割与逼空双极值（2020 WTI 负油价与 2022 LME 镍逼空撤单）](../07-postmortems-cases/case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022.md)

@@ -1909,5 +1909,56 @@
     "vcm",
     "最低上落价位",
     "碎股"
+  ],
+  [
+    "reg-sho",
+    "rule-204",
+    "locate",
+    "short-rebate",
+    "forced-buy-in",
+    "融券返息",
+    "强制买回",
+    "门槛证券"
+  ],
+  [
+    "payment-in-lieu",
+    "pil",
+    "1099-misc",
+    "替代股息",
+    "借券税负"
+  ],
+  [
+    "prime-brokerage",
+    "tims",
+    "span-2",
+    "rehypothecation",
+    "margin-lockup",
+    "主经纪商",
+    "组合保证金",
+    "再抵押"
+  ],
+  [
+    "total-return-swap",
+    "equity-trs",
+    "13f",
+    "总收益互换",
+    "隐匿杠杆"
+  ],
+  [
+    "archegos",
+    "dtl",
+    "days-to-liquidate",
+    "火售囚徒困境",
+    "清盘天数"
+  ],
+  [
+    "lme-nickel",
+    "trade-cancellation",
+    "trade-bust",
+    "negative-oil",
+    "原油宝",
+    "负油价",
+    "伦镍逼空",
+    "追溯撤单"
   ]
 ]

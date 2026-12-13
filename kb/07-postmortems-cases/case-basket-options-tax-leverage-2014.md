@@ -93,3 +93,5 @@ summary: "2014 年美国参议院 PSI 93 页报告一手披露 RenTech（Medalli
 - [案例尸检：2007 年 8 月量化地震（Quant Quake）](case-quant-quake-2007.md)
 - [波动率拖累与杠杆衰减](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](../06-research-systems/one-person-hedge-fund-economics-and-architecture.md)
+- [主经纪商融资与组合保证金架构：Reg T / TIMS / SPAN 2、140% 再抵押与 Equity TRS](../05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)
+- [案例尸检：Archegos 2021（TRS 隐匿杠杆、多 PB 信息盲区与投行大宗火售囚徒困境）](case-archegos-2021-trs-hidden-leverage-and-pb-fire-sale.md)

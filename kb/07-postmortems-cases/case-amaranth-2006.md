@@ -69,3 +69,5 @@ Brian Hunter 在 2005 年为基金贡献了超半数利润，导致公司风控�
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)
+- [案例尸检：大宗商品交割与逼空双极值（2020 WTI 负油价与 2022 LME 镍逼空撤单）](case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022.md)
+- [案例尸检：Archegos 2021（TRS 隐匿杠杆、多 PB 信息盲区与投行大宗火售囚徒困境）](case-archegos-2021-trs-hidden-leverage-and-pb-fire-sale.md)
