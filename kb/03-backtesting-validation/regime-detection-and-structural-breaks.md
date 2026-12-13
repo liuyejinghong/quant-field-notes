@@ -72,3 +72,4 @@ summary: "金融市场在低波牛市、高波震荡与危机崩盘之间切换�
 - [交易亏钱法医级诊断手册](trade-loss-forensics.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [回测指标体系深度解析](risk-adjusted-metrics-deep-dive.md)
+- [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](../01-foundations/online-learning-concept-drift-and-expert-aggregation.md)

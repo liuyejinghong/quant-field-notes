@@ -2,7 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（322 篇）
+## v1.3.0 · 2026-12-13（322 篇）
+
+- **维护**：全库周期性体检收口（322 篇，0 errors / 0 孤岛，链接边 `2325 → 2334`）：清理 7 处跨概念同义词串词、补强 6 张低入链卡双向互链、修复 Autocallable 对冲方向与离散度价差方向表述及 Chen–Zimmermann（2022）`0.88 / 82%` 口径对齐，并完成本地 `qmd` 孤儿向量压缩
 
 - **新增**：`ind-typed-gp-and-multiobjective-alpha-mining`、`ind-high-dimensional-financial-feature-extraction`、`sys-alpha-factory-factor-lifecycle-and-dynamic-weighting`、`sys-alpha-factory-institutions-and-open-source-benchmarks`（补齐公式化 Alpha 工厂全链路：强类型遗传规划 STGP/抗膨胀/NSGA-II 与 GP-LLM 源码审计、高频降频 $RSJ$/路径签名/MODWT 因果防泄露/跨资产图特征、六态因子生命周期/固定基线 CUSUM/动态合成过拟合边界、WorldQuant BRAIN/Paleologo 因子中台与 15 个高价值开源仓库许可证矩阵）
 - **优化**：`sys-open-source-quant-projects-landscape` 增补 PySR、路径签名/小波特征与 `OpenSourceAP/CrossSection`、`ReplicationCrisis` 学术复现基准指引

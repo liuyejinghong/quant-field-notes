@@ -28,7 +28,7 @@ summary: "卖出宽基指数波动率并按权买入成分股波动率，保持�
 
 一个市值加权股票指数的方差不仅取决于成分股各自的波动率，更高度取决于成分股之间的**两两相关性**。Driessen, Maenhout & Vilkov (2009) 发现，美股大盘指数期权的方差风险溢价远高于个股期权——核心驱动力并非个股自身波动被高估，而是市场为**相关性风险（Correlation Risk）** 支付了高昂溢价。
 
-- **宏观对冲买盘推高指数 IV**：机构投资者集中通过买入 SPX/SX5E 指数看跌期权来对冲全市场系统性暴跌，抬高了指数隐含波动率；与此同时，结构化产品（如 Autocallable）和备兑策略在个股端持续卖出期权，相对压低了个股隐含波动率。
+- **宏观对冲买盘推高指数 IV**：机构投资者集中通过买入 SPX/SX5E 指数看跌期权来对冲全市场系统性暴跌，抬高了指数隐含波动率；与此同时，备兑 / 收益类策略在个股端持续卖出期权、相对压低个股隐含波动率，而结构化产品（如 Autocallable）发行方的对冲方向随产品结构与 Vega Flip 状态切换——常规高于敲入位时多呈多头 Vega 并向市场供给波动率，而在 Vega Flip 触发时（见下文第 4 条指数端追买）或 2025–2026 年高存量个股/Worst-of 偏度对冲流下（见 [期权相对价值交易台闭环](relative-value-vol-trading-desk-workflow-and-sizing.md) §6）则转为净买入波动率。
 - **相关性均值与危机跳跃不对称**：常态市场中成分股受财报与行业分化驱动，已实现相关性显著低于危机水平（Driessen et al. 2009 S&P 100 样本均值约 $28.88\%$，日频范围约 $0.10\text{–}0.50$）；但投资者防范“危机发生时所有股票齐跌、相关性瞬间跃升至高位”，因此期权市场定价的隐含相关性（同期均值约 $46.68\%$）长期系统性高于随后实际相关性。
 
 ## 精确信号公式与数学定义
@@ -113,4 +113,4 @@ Driessen, Maenhout & Vilkov (2009) 在 1996–2003 年 S&P 100 成分股样本�
 
 ## 关联卡片
 
-[波动率风险溢价（卖出看跌期权）](volatility-risk-premium.md) · [Gamma 对冲（Gamma Scalping）](gamma-scalping.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md) · [VIX 期货基差](vix-futures-basis.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+[波动率风险溢价（卖出看跌期权）](volatility-risk-premium.md) · [Gamma 对冲（Gamma Scalping）](gamma-scalping.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md) · [VIX 期货基差](vix-futures-basis.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [期权相对价值交易台闭环](relative-value-vol-trading-desk-workflow-and-sizing.md)

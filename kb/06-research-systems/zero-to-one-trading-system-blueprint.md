@@ -143,3 +143,4 @@ Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](deterministic-event-replay-and-shadow-mirroring.md)
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](mock-venue-chaos-testing-and-invariant-assertions.md)
 - [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
+- [Jane Street 交易系统工程与增量计算 DAG：类型驱动边界、Incremental 稳定化、GC 尾延迟与反归纳市场观](jane-street-trading-systems-engineering-and-incremental-dag.md)

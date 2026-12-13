@@ -184,3 +184,4 @@ CI 侧可以固化为两条门禁：
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)：Discussion #5403 所涉引擎的同构设计背景。
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](event-sourced-double-entry-trading-ledger.md)：状态哈希与守恒校验在账本层的落地形态。
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)：回放与影子能力在交付阶段中的位置。
+- [Jane Street 交易系统工程与增量计算 DAG：类型驱动边界、Incremental 稳定化、GC 尾延迟与反归纳市场观](jane-street-trading-systems-engineering-and-incremental-dag.md)：类型驱动边界与确定性 Expect Tests 的工程范式对照。

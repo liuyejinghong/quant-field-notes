@@ -52,7 +52,7 @@ $$\sigma_{\text{CM}}^2(T^*)\, T^* = \sigma_1^2 T_1 + \frac{T^* - T_1}{T_2 - T_1}
 
 $$\text{VRP}_{\text{ratio}} = \frac{\sigma_{\text{IV}}}{\sigma_{\text{RV}}} - 1, \qquad \text{VRP}_{\text{spread}} = \sigma_{\text{IV}} - \sigma_{\text{RV}}, \qquad \text{Edge}_{\text{var}} = \sigma_{\text{IV}}^2 - \sigma_{\text{RV}}^2$$
 
-前两个是报价语言，第三个才是 Delta 对冲后的盈亏尺度：卖出跨式并对冲 Delta，期望毛收益正比于**方差差**，而不是波动率差或波动率比值。
+前两个是报价语言，第三个才是 Delta 对冲后的盈亏尺度：卖出跨式并对冲 Delta，期望毛收益正比于**方差差**，而不是波动率差或波动率比值（注：本卡按卖波视角记 $\text{Edge}_{\text{var}} = \sigma_{\text{IV}}^2 - \sigma_{\text{RV}}^2 > 0$，与 [波动率风险溢价](volatility-risk-premium.md) 沿用 Carr–Wu 买方口径记 $\text{VRP} = \text{RV}^2 - \text{IV}^2 < 0$ 符号相反、经济含义一致）。
 
 ---
 
@@ -124,7 +124,7 @@ $$f^* = \arg\max_{f \in [0, f_{\max}]} \mathbb{E}\left[\ln\left(1 + f\, R(\omega
 
 ## 6. 当代机构期权流：供给端如何改写"便宜"
 
-2025–2026 年离散度交易的困难，很大一部分不是模型问题，而是**供给结构变了**。公开行业分析（Bayes Group 2026 年 4 月，引用 BIS 与 J.P. Morgan 研究数据）给出的口径是：期权收益类 ETF 总规模约 1,300 亿美元量级（以 JEPI 等为代表），这些产品持续卖出指数看涨期权，系统性压低指数隐含波动率；同时结构化产品中的 Autocallables 通过发行方的对冲，持续买入个股期权、推高个股偏度与个股 IV。两端同时作用，传统离散度 Carry 赖以生存的"指数 IV 相对个股 IV 偏低"的价差被压缩。
+2025–2026 年离散度交易的困难，很大一部分不是模型问题，而是**供给结构变了**。公开行业分析（Bayes Group 2026 年 4 月，引用 BIS 与 J.P. Morgan 研究数据）给出的口径是：期权收益类 ETF 总规模约 1,300 亿美元量级（以 JEPI 等为代表），这些产品持续卖出指数看涨期权，系统性压低指数隐含波动率；同时在 2025–2026 年高存量个股 / Worst-of 结构化产品环境下，Autocallables 发行方的对冲流表现为净买入个股期权、推高个股偏度与个股 IV（发行方对冲方向随产品结构与 Vega Flip 状态切换，见 [离散度交易](dispersion-trading.md)）。两端同时作用，传统离散度 Carry 赖以生存的“指数 IV 相对个股 IV 偏高”的价差被压缩。
 
 这对交易台的含义是三层，而不是一句"容量下降"：
 

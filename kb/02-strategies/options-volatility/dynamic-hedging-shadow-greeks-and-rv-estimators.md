@@ -183,3 +183,4 @@ $$\sigma^2_{\text{ann}} = \sigma^2_{\tau\text{-min}} \times \Big(252 \cdot \frac
 - [跨式与宽跨式交易](options-straddle-and-strangle.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [期权指派、钉扎风险与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
+- [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](../../06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)

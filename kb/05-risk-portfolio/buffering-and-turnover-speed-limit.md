@@ -101,3 +101,4 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](mvo-shrinkage-and-black-litterman.md)
 - [仓位管理](kelly-criterion.md)
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
+- [资本效率叠加与再平衡择时运气：Return Stacking 融资门槛与错期叠层](return-stacking-portable-alpha-and-rebalance-timing-luck.md)
