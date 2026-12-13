@@ -160,3 +160,4 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](fixed-point-arithmetic-and-deterministic-rounding.md)
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](deterministic-event-replay-and-shadow-mirroring.md)
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](mock-venue-chaos-testing-and-invariant-assertions.md)
+- [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](post-trade-clearing-drop-copy-and-four-way-reconciliation.md)

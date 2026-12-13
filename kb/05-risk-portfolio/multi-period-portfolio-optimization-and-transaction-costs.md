@@ -137,3 +137,4 @@ DeMiguel、Martín-Utrera、Nogales 与 Uppal（2020，*Review of Financial Stud
 - [交易成本分析 TCA 四项拆解](../04-execution-microstructure/slippage-decomposition-tca.md)
 - [主动管理基本定律与有效下注宽度](fundamental-law-of-active-management-and-breadth.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
+- [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](../06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md)

@@ -98,3 +98,4 @@ snapshot = {
 - [面向 CEX 中低频研究的加密因子层设计](crypto-factor-layer.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](market-data-ingestion-lob-sync-and-trading-calendars.md)
+- [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](pit-feature-store-asof-join-and-scheduling-dag.md)

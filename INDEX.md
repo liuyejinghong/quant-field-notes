@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **304** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **308** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -19,15 +19,15 @@ python3 scripts/kb.py map
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 23 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 40 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 44 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 27 |
 
 ## 多维快速入口（按市场 / 类型）
 
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (210) · `futures` (146) · `crypto-perp` (145) · `multi-asset` (121) · `crypto-spot` (90) · `fx` (34) · `options` (30) · `commodities` (11) · `crypto` (11) · `defi` (9) · `fixed-income` (8) · `prediction-markets` (7)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (89) · `architecture` (45) · `indicator` (24) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (214) · `futures` (150) · `crypto-perp` (147) · `multi-asset` (124) · `crypto-spot` (90) · `fx` (34) · `options` (33) · `commodities` (11) · `crypto` (11) · `defi` (9) · `fixed-income` (8) · `prediction-markets` (7)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (89) · `architecture` (49) · `indicator` (24) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -271,6 +271,7 @@ python3 scripts/kb.py map
 | 卡片 | 子类 | 类型 | 证据等级 | 一句话核心判断 |
 | :--- | :--- | :--- | :--- | :--- |
 | [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md) | `accounting-ledger` | `architecture` | `practitioner` | 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。 |
+| [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md) | `accounting-ledger` | `architecture` | `practitioner` | 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。 |
 | [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md) | `architecture` | `architecture` | `practitioner` | AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。 |
 | [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md) | `architecture` | `architecture` | `empirical` | 拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。 |
 | [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](kb/06-research-systems/zero-to-one-trading-system-blueprint.md) | `architecture` | `architecture` | `practitioner` | 从零搭交易系统而不重造轮子，关键是把范围严格三分：交易所适配器、指标内核、统计检验、队列仿真一律复用；PIT 数据、逐笔历史、低抖动 VPS 值得买；只有目标仓位到订单意图的翻译、幂等查单、对账循环、保护单绑定、硬风控网关与审计台账必须自己写。 |
@@ -278,6 +279,7 @@ python3 scripts/kb.py map
 | [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](kb/06-research-systems/alternative-data-and-nlp-sentiment.md) | `data` | `architecture` | `peer-reviewed` | 另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。 |
 | [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](kb/06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md) | `data-engineering` | `architecture` | `peer-reviewed` | 历史回测天然享有全截面同时到齐的上帝视角，而实盘多标的推送必然乱序与迟到；必须基于事件时间 Watermark、完成屏障与不可变决策快照冻结截面，消除“历史排名 ≠ 实盘排名”的隐蔽失真。 |
 | [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md) | `data-engineering` | `architecture` | `practitioner` | 实盘行情接入的失败几乎都源于三件事：时间语义没固化、本地订单簿没做严格序列校验、在线与离线特征走了两套代码。三处都要用可复现的确定性契约把住。 |
+| [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md) | `data-engineering` | `architecture` | `practitioner` | 特征失真的根因不是算子写错，而是时间轴混淆：必须以 knowledge_ts <= decision_ts 加 TTL 截断定义唯一的 PIT 语义，并让调度由数据就绪而非挂钟驱动，回填只写新版本绝不覆盖历史分区。 |
 | [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md) | `data-engineering` | `architecture` | `practitioner` | Ticker 会退市复用、CUSIP/ISIN 会随公司行动变更，直接按代码拼接行情与基本面必然污染时间线；必须以永久内部主键（PERMNO/FIGI/自建 sec_id）配生效区间表构建时点证券主数据。 |
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
@@ -301,12 +303,14 @@ python3 scripts/kb.py map
 | [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md) | `modeling` | `concept` | `empirical` | 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。 |
 | [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md) | `multi-strategy` | `architecture` | `practitioner` | 多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。 |
 | [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](kb/06-research-systems/fixed-point-arithmetic-and-deterministic-rounding.md) | `numerical-kernel` | `architecture` | `practitioner` | 交易数值层的正确性不靠“小心处理浮点”，而靠三条结构约束：金额只走整数或十进制定点、乘除先加宽再回缩、每次取整的残差进独立方差科目。 |
+| [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](kb/06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md) | `portfolio-engineering` | `architecture` | `practitioner` | PMS 的核心不是解出 w*，而是把“求解失败”变成确定性降级路径、把“篮子下发”变成三资源原子预锁：求解器状态必须白名单校验并独立复验残差，硬约束绝不为凑可行解而松弛。 |
 | [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](kb/06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md) | `rate-limiting` | `architecture` | `practitioner` | 波动率飙升时先死的是 API 配额而不是保证金：FIFO 会让撤单排在开仓后面、多维耦合限制会让省 weight 的努力失效，唯一解是闭环校准限流器 + 独享撤单保留预算 + 四级降级阶梯。 |
 | [整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂](kb/06-research-systems/host-failover-dr-and-single-writer-guard.md) | `reliability` | `architecture` | `practitioner` | 给交易系统盲目加一台“心跳超时自动接管的热备机”往往比单机更危险——网络分区或 GC 停顿会触发双写脑裂、杠杆瞬间翻倍；单人/小团队应坚持单一执行实例与 Fencing Token / API Key 吊销隔离，明确 RTO/RPO 并定期演练整机丢失恢复。 |
 | [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](kb/06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md) | `reliability` | `architecture` | `peer-reviewed` | 孵化期的资金加码必须由执行层指标与序贯统计检验驱动，而不是由短期 Sharpe 驱动；人工干预则必须用双账本把“纯系统反事实”与“实际成交”分离，否则永远无法判断干预是护栏还是漏洞。 |
 | [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](kb/06-research-systems/trading-observability-alerting-and-dead-mans-switch.md) | `reliability` | `architecture` | `practitioner` | 交易系统的可观测性不是“多加几个 Grafana 面板”，而是要在交易所侧留下一个“我方还活着”的外部证明；告警则相反，必须靠分层、抖动抑制与抑制规则把噪声压到 P0 永远能被叫醒。 |
 | [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](kb/06-research-systems/mock-venue-chaos-testing-and-invariant-assertions.md) | `reliability-testing` | `architecture` | `practitioner` | 交易所 Testnet 与纸面账户结构上抓不到真实故障；只有把时钟、网络、磁盘换成种子化仿真的 Mock Venue，并对守恒、终态、对账与限额同时断言安全性与活性，事故才会变成可复现用例。 |
 | [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](kb/06-research-systems/pre-trade-risk-gateway-15c3-5-and-kill-switches.md) | `risk-gateway` | `architecture` | `practitioner` | 前置风控必须是策略之外、同步内联、失败即拒的确定性网关：参考价、价格箍、名义额、最坏情形仓位、reduce-only 五道硬校验，加上不依赖被杀进程的四级 Kill Switch。 |
+| [盘中实时组合风险引擎：双速增量 Greeks、二维压力网格与自动去杠杆防振荡](kb/06-research-systems/realtime-portfolio-risk-greeks-and-stress-streaming.md) | `risk-gateway` | `architecture` | `practitioner` | 全组合实时风险的瓶颈不是定价精度而是聚合时延：必须用毫秒级增量维护加二阶泰勒做快路径、秒级确定性 IV 反演与无套利曲面做慢路径，并让 NaN 与陈旧曲面在比较层直接熔断。 |
 | [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](kb/06-research-systems/trading-infrastructure-opsec-secrets-and-supply-chain.md) | `security` | `checklist` | `practitioner` | “禁止提币”只能防资金被转出，防不了资产在交易所内部被反向交易抽干；真正的交易 OpSec 是权限边界、机密隔离、跨 UID 签名器与依赖冷却四件事的叠加，缺一层就等于没有。 |
 | [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md) | `storage` | `architecture` | `practitioner` | 中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级 Tick/L2 分析选 ClickHouse 或 QuestDB；千万级窄表版本化存储则由 ArcticDB 胜任。 |
 | [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md) | `tooling` | `tooling` | `practitioner` | 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。 |

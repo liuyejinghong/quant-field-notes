@@ -245,3 +245,4 @@ stateDiagram-v2
 - [案例尸检：Knight Capital 2012（废弃开关复用与漏部署致 45 分钟亏 4.4 亿美元）](../07-postmortems-cases/case-knight-capital-2012.md)
 - [交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../05-risk-portfolio/futures-and-margin-sizing.md)
+- [盘中实时组合风险引擎：双速增量 Greeks、二维压力网格与自动去杠杆防振荡](realtime-portfolio-risk-greeks-and-stress-streaming.md)

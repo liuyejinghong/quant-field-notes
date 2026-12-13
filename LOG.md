@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成「量化交易系统工程收官篇（Wave H）」扩库、顶刊/监管/求解器与源码实读审计（`osqp/osqp` Apache-2.0、`oxfordcontrol/Clarabel.rs` Apache-2.0、`cvxgrp/cvxportfolio` GPL-3.0、`ccxt/ccxt` MIT、`ib-api-reloaded/ib_async` BSD-2-Clause），经 GLM-5.4 独立盲审与干净上下文复核清零全部 P0/P1（全库由 **304 张 → 308 张**，新增 `06-research-systems` 4 张正交架构卡、增量合入 1 张存量卡、完成 4 张关联卡双向互链并增补 4 组原子同义词）：
+  - `sys-pms-portfolio-rebalance-engine-and-solver-fallback`（新建）：OSQP/Clarabel/CVXPY/`cvxportfolio` 数值契约与 4 级确定性降级阶梯、三资源原子预锁（含乘数 $m_i$ 与逐券封顶名义额回流缩放 $\theta$）及篮子买卖进度同步门控。
+  - `sys-pit-feature-store-asof-join-and-scheduling-dag`（新建）：三时间轴双时态 PIT 语义、Polars/DuckDB（单不等式 ON + `CASE WHEN`/窗口 `QUALIFY`）/Feast（`filter_by_created_timestamp=True`）工程坑、数据就绪门禁、不可变版本回填与 UTC/交易所日历 DST 23h/25h 防线。
+  - `sys-post-trade-clearing-drop-copy-and-four-way-reconciliation`（新建）：SEC Rule 15c6-2 Final Rule（`Release No. 34-96930`）/DTCC T+1 19:00/21:00 ET/CNS/NDO/DDO 时间线、CME Drop Copy 4.0（2,500 条/1 在途/当周 48h 滚动窗）、OCC 调整合约交割篮子与 5 类 Break Taxonomy（B1–B5）自动分诊。
+  - `sys-realtime-portfolio-risk-greeks-and-stress-streaming`（新建）：快路径 $O(K)$ 增量与二阶交叉 Greeks 泰勒、慢路径 Jäckel *Let's Be Rational* + Gatheral-Jacquier SSVI 原子替换、IEEE-754 `NaN` 比较防静默放行（`!(val <= limit)`）、二维压力网格组合保证金估算与滞回带自动去杠杆。
+  - `sys-multi-venue-adapter-semantic-leaks-and-capability-matrix`（合入）：新增 `1.3` 零售与中小机构连接器暗坑（IBKR TWS API 双超速失败姿态 Error 100 三次断链 vs EReader 排队、1100/1101/1102 恢复语义、每日重启看门狗与 CCXT Pro `#26753`/`#14567` 同步失败内存泄漏与僵死订阅）。
+
 - **2026-12-13** `[expand]`：完成 5 份外部文档与开源仓库的 `ethan-scan` 三分流去噪、顶会/顶刊一手核验及 `3YI29/gex-key-levels`（MIT）源码实读（全库由 **303 张 → 304 张**，新增 1 张专卡、定点合入 3 张存量卡、完成 3 张关联卡双向互链并增补 2 组原子同义词，拒收 2 篇纯营销/非量化长文及 1 篇 AI 提示词营销流程外壳）：
   - `exec-combinatorial-prediction-market-arbitrage`（新建）：整合 Kroer–Dudík–Lahaie–Balakrishnan (2016 *ACM EC '16*) 边际多面体/IP Oracle/LMSR Bregman–KL 投影与 Frank–Wolfe 框架，以及 Saguillo et al. (2025 *AFT 2025* / `arXiv:2508.03474` 全文 HTML 核验) Polymarket 17.2K 条件/8,600 万笔委托/\$39.59M 提取分解（跨市场不足 0.25%、LLM 粗筛 1,576→13 精确率 <1%）；显式证伪社媒将 LMSR 嫁接至 CLOB、忽略 950 区块约 1 小时窗口/零费率口径及自造 $\sqrt{p}$ 凯利公式的三重误导。
   - `strat-macro-calendar-fomc-cpi-opex`（合入）：增补 Gorodnichenko, Pham & Talavera (2023 *AER* 113(2), 548–584) FOMC 发布会无稿问答音频声调实证（1 SD 正向声调对应标普 500 约一周驼峰式 +75 bps，债市反应弱）与小样本、盘中前视及后截断多模态 LLM 污染三重边界。

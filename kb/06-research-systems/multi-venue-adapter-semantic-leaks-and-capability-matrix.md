@@ -17,6 +17,9 @@ sources:
   - "Bybit v5 官方 API 文档：timeInForce=PostOnly（穿价自动取消）；positionIdx 编码持仓模式与方向（0 单向、1 对冲多头、2 对冲空头）；cancelType 区分 CancelByPrepareLiq / CancelByReduceOnly / CancelBySmp 等"
   - "Hyperliquid 官方 Developer Exchange Endpoint 文档：cloid 需 128 位 0x 前缀十六进制串；post-only 用 tif='Alo'（立即成交即取消）；现货资产 ID 为 10000 + index；订单状态含 marginCanceled；支持签名 expiresAfter 截止时间"
   - "笔数上限、预留缓冲比例、降级阈值等具体取值为从业者经验区间，须按场所实测调整"
+  - "Interactive Brokers 官方 TWS API 文档（Pacing Limitations、Order Limitations 与 Error Codes），https://www.interactivebrokers.com/docs/tws-api/：请求限速为 Max Market Data Lines / 2（默认 100 条行情线即 50 msg/s，IB Gateway FIX 为 250 msg/s）；超速在拒绝模式下触发 Error 100 且 3 次违约后终止会话，在自动 pacing 模式下由 EReader 线程排队拉高延迟；每账户单合约单边活跃挂单上限 20 笔；Error 1100 连接丢失、1101 恢复但行情数据丢失须重新订阅、1102 恢复且数据保留；网关存在每日强制重启周期"
+  - "ccxt/ccxt GitHub Issue #26753（open，watchOrderBook 内存泄漏）与 #14567（已关闭，KuCoin 在首次同步失败后无法重建 watchOrderBook），https://github.com/ccxt/ccxt/issues/26753"
+  - "ib-api-reloaded/ib_async（BSD-2-Clause），https://github.com/ib-api-reloaded/ib_async：社区异步封装中的限速队列、看门狗重启与重连后状态同步实现"
 updated: 2026-12-13
 summary: "统一封装必然泄露场所语义；可靠做法不是把差异抹平，而是把差异变成显式的能力契约——能在启动时清楚说出“这个场所不支持什么”，并为每个不支持项声明降级或拒绝启动。"
 ---
@@ -49,6 +52,21 @@ summary: "统一封装必然泄露场所语义；可靠做法不是把差异抹�
 机制值得单独记住：OKX v5 把常规单与算法/条件单的改单端点分开（常规走 `amend-order`，条件/触发单必须走独立的 `POST /api/v5/trade/amend-algos`）。统一封装的"改单"抽象把两者归成一个方法，导致触发价在报文**离开发送端之前就已被静默丢弃**（该 issue 在本地 Mock 节点上复现并抓取了畸形报文，实盘 OKX 返回码未在该 issue 中测试）。
 
 这类缺陷的核心教训是：**跨场所统一抽象最危险的失真往往发生在客户端序列化/路由阶段——场所专属关键字段在出网前就被静默丢弃或错配**，因此防线必须前移到类型系统与启动期能力握手，而不是事后寄望于场所报错。
+
+### 1.3 零售与中小机构连接器暗坑：IBKR TWS API 与 CCXT Pro
+
+前两节讲的是场所语义差异，本节讲的是**连接器自身就是风险源**。两者的事故形态不同：语义泄露让你发出错误的单，连接器缺陷让你在需要撤单时连不上、在需要看盘口时看到的是旧数据。
+
+**IBKR TWS API 的四条硬约束**（官方 Pacing Limitations、Order Limitations 与 Error Codes 文档）：
+
+1. **限速的两种失败姿态**。基础限速与单合约挂单上限的完整参数表见[交易所限频治理](exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)（默认 50 msg/s、IB Gateway FIX 250 msg/s、每账户单合约单边 20 笔活跃挂单）。连接器层的关键陷阱在于网关设置的二选一失败姿态：开启拒绝超速模式时返回 `Error 100`，**连续 3 次违约即被服务端强制断开 API 会话**；关闭拒绝模式走自动 pacing 时，请求在 `EReader` 线程内静默排队，导致下单与撤单延迟失去上界。两种失败在实盘都不可接受，因此适配层必须自带本地令牌桶并留余量（经验区间：上限的 70%–80%），把限速前移到本地而不是交给服务端惩罚或静默排队。
+2. **挂单配额的语义错配**。超过每账户单合约单边 20 笔挂单上限后，分层挂单与多档冰山会在场所侧触发拒单；若适配层未区分"挂单配额拒单"与"风控拒单"，策略状态机会做出错误重试或误判风控触发。
+3. **三种恢复语义必须分开处理**。`Error 1100` 为连接丢失；`1101` 为连接恢复但**行情数据丢失、必须重新订阅**；`1102` 为恢复且数据保留。把 1101 当 1102 处理，结果是系统认为自己在看盘口而实际订阅为空——这是这类连接器最典型的生产事故形态。
+4. **每日强制重启**。网关需要周期性重启与重认证，因此交易日内的断连属于计划内事件，不是异常。必须外置独立看门狗进程（社区常用 `ib_async` 这类 BSD-2-Clause 异步封装，其工程价值就在于限速队列、看门狗拉起与重连后状态同步），并在每次重启后执行全量对账：挂单、持仓、账户额度逐项与本地账本比对，而不是假设会自动补齐。
+
+**CCXT Pro 的两类结构性缺陷**：`watchOrderBook()` 的同步失败路径上，Issue #26753（当前仍 open）记录的是内存泄漏，Issue #14567（已关闭，但保留了失效模式）记录的是首次同步失败后无法重建订阅。机理与第 1.2 节同构——**重连路径上的状态没有被完整清理**：旧客户端未销毁、新客户端已开始写入同一份盘口缓存、订阅 Future 永久挂起。对风控而言最坏的结果不是进程崩溃，而是盘口看起来正常却停在几分钟前。
+
+因此工程红线是两句：**核心高频盘口直连交易所原生协议，并对每条行情流实施 Stale Quote 心跳熔断；CCXT 只用于中低频研究、非关键 REST 元数据与辅助通道**。判据不是封装是否流行，而是三问：是否在关键路径上、失效后能否在秒级被检测到、检测到之后有没有确定的降级动作。
 
 ---
 
@@ -208,3 +226,4 @@ flowchart TD
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)
 - [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](fixed-point-arithmetic-and-deterministic-rounding.md)
+- [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)

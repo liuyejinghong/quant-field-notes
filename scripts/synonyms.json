@@ -2122,5 +2122,41 @@
     "put-wall",
     "伽马敞口",
     "零伽马"
+  ],
+  [
+    "osqp",
+    "clarabel",
+    "cvxpy",
+    "solver-fallback",
+    "rebalance-engine",
+    "组合再平衡",
+    "求解器降级"
+  ],
+  [
+    "feature-store",
+    "asof-join",
+    "pit-join",
+    "backfill",
+    "特征库",
+    "回填污染",
+    "双时态特征"
+  ],
+  [
+    "drop-copy",
+    "affirmation",
+    "cns",
+    "break-management",
+    "盘后清算",
+    "四方对账",
+    "差异分诊"
+  ],
+  [
+    "ssvi",
+    "stress-ladder",
+    "lets-be-rational",
+    "auto-deleveraging",
+    "压力网格",
+    "自动去杠杆",
+    "隐含波动率反演"
   ]
 ]

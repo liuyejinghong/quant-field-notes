@@ -2,7 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（303 篇）
+## Unreleased · 2026-12-13（308 篇）
+
+- **新增**：`sys-pms-portfolio-rebalance-engine-and-solver-fallback`、`sys-pit-feature-store-asof-join-and-scheduling-dag`、`sys-post-trade-clearing-drop-copy-and-four-way-reconciliation`、`sys-realtime-portfolio-risk-greeks-and-stress-streaming`（完成交易系统工程上下游收官：补齐 PMS 求解器四级降级与三资源原子预锁、双时态 Feature Store PIT As-Of Join 与 DST 调度防线、T+1 四方清算与 Drop Copy 自动分诊、盘中双速增量实时风险/Greeks 与滞回带自动去杠杆）
+- **优化**：`sys-multi-venue-adapter-semantic-leaks-and-capability-matrix` 增补 IBKR TWS API 双超速失败姿态/1100–1102 恢复语义与 CCXT Pro 盘口同步暗坑
+- **新增**：`exec-combinatorial-prediction-market-arbitrage`（组合预测市场边际多面体、Bregman 投影与 Polymarket 链上实证纠偏），同步优化 `strat-macro-calendar-fomc-cpi-opex`、`strat-0dte-short-vol-strategies-frictions-and-tail-risks` 与 `sys-open-source-quant-projects-landscape`
 
 - **新增**：`sys-deterministic-event-replay-and-shadow-mirroring`、`sys-mock-venue-chaos-testing-and-invariant-assertions`、`sys-wire-protocols-fix-sbe-itch-and-latency-tuning-roi`（补齐比特级确定性事件回放与影子意图差分、12 类交易所毒药混沌测试与 DST 安全/活性不变量断言、FIX/SBE/ITCH-OUCH 线协议会话恢复与四级低延迟调优 ROI 边界）
 
