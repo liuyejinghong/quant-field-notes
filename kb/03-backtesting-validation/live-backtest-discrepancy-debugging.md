@@ -76,3 +76,4 @@ summary: "实盘与回测不一致时，应按时间对齐、数据同源、订�
 - [交易成本分析 TCA 四项拆解](../04-execution-microstructure/slippage-decomposition-tca.md)
 - [高频回测中的概率队列位置与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md)
 - [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](../06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md)
+- [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](../06-research-systems/deterministic-event-replay-and-shadow-mirroring.md)

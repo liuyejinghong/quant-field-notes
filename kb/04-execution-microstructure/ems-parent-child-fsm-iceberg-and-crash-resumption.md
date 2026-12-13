@@ -269,3 +269,4 @@ stateDiagram-v2
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](../06-research-systems/live-oms-reconciliation-and-recovery.md)
 - [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](../06-research-systems/pre-trade-risk-gateway-15c3-5-and-kill-switches.md)
 - [多交易所统一抽象层的语义泄露与能力矩阵架构](../06-research-systems/multi-venue-adapter-semantic-leaks-and-capability-matrix.md)
+- [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](../06-research-systems/mock-venue-chaos-testing-and-invariant-assertions.md)

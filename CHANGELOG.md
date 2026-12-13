@@ -2,7 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（300 篇）
+## Unreleased · 2026-12-13（303 篇）
+
+- **新增**：`sys-deterministic-event-replay-and-shadow-mirroring`、`sys-mock-venue-chaos-testing-and-invariant-assertions`、`sys-wire-protocols-fix-sbe-itch-and-latency-tuning-roi`（补齐比特级确定性事件回放与影子意图差分、12 类交易所毒药混沌测试与 DST 安全/活性不变量断言、FIX/SBE/ITCH-OUCH 线协议会话恢复与四级低延迟调优 ROI 边界）
 
 - **新增**：`sys-event-sourced-double-entry-trading-ledger`、`risk-real-time-pnl-cost-basis-and-multi-currency-fx-attribution`、`sys-fixed-point-arithmetic-and-deterministic-rounding`（全库达 **300 篇**里程碑：补齐事件溯源不可变复式总账与双时态/TigerBeetle-PostgreSQL 落地、盘中实时 PnL/穿零翻仓/多币种 FX 归因与外币融资自然对冲、定点数值精度溢出证明与方向性保守取整/`RoundingVariance` 记账）
 

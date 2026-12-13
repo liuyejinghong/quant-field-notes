@@ -2062,5 +2062,46 @@
     "decimal64",
     "定点数",
     "银行家舍入"
+  ],
+  [
+    "deterministic-replay",
+    "shadow-mirroring",
+    "intent-diff",
+    "time-travel-debugging",
+    "aeron",
+    "chronicle-queue",
+    "lmax",
+    "确定性回放",
+    "影子镜像",
+    "时间旅行调试"
+  ],
+  [
+    "chaos-testing",
+    "mock-venue",
+    "deterministic-simulation",
+    "vopr",
+    "fault-injection",
+    "sigkill",
+    "混沌测试",
+    "故障注入",
+    "确定性仿真"
+  ],
+  [
+    "fix-protocol",
+    "fixp",
+    "itch",
+    "ouch",
+    "soupbintcp",
+    "线缆协议",
+    "序列号恢复"
+  ],
+  [
+    "tcp-nodelay",
+    "kernel-bypass",
+    "openonload",
+    "dpdk",
+    "isolcpus",
+    "nohz-full",
+    "内核旁路"
   ]
 ]

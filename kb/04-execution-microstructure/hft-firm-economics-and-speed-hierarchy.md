@@ -110,3 +110,4 @@ summary: "HFT 的钱来自三条互不相同的腿——被动做市价差、跨
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](avellaneda-stoikov-and-glft-mm.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步与幂等状态机](../06-research-systems/low-latency-cpp-rust-quant-basics.md)
+- [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](../06-research-systems/wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
