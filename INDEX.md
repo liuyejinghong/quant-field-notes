@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **311** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **315** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,19 +15,19 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 23 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 105 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 106 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 23 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 45 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 24 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 47 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 28 |
 
 ## 多维快速入口（按市场 / 类型）
 
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (217) · `futures` (153) · `crypto-perp` (150) · `multi-asset` (127) · `crypto-spot` (90) · `options` (34) · `fx` (34) · `commodities` (11) · `crypto` (11) · `defi` (9) · `fixed-income` (8) · `prediction-markets` (7)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (91) · `architecture` (50) · `indicator` (24) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (220) · `futures` (157) · `crypto-perp` (150) · `multi-asset` (131) · `crypto-spot` (90) · `options` (37) · `fx` (35) · `commodities` (11) · `crypto` (11) · `fixed-income` (9) · `defi` (9) · `prediction-markets` (7)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (93) · `architecture` (52) · `indicator` (24) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -163,6 +163,7 @@ python3 scripts/kb.py map
 | [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md) | `options-volatility` | `strategy` | `practitioner` | 铁鹰价差通过买入外翼封顶裸卖宽跨式的尾部风险，而日历价差则通过近远月错配直接交易波动率期限结构的斜率回归。 |
 | [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md) | `options-volatility` | `strategy` | `peer-reviewed` | 波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。 |
 | [跨式 Straddle 与宽跨式 Strangle 波动率交易](kb/02-strategies/options-volatility/options-straddle-and-strangle.md) | `options-volatility` | `strategy` | `practitioner` | 跨式与宽跨式通过同时买卖同到期日的 Call 与 Put 纯粹押注波动率高低，盈利取决于已实现波动与隐含波动率的差值。 |
+| [期权相对价值交易台闭环：跨截面 VRP 漏斗、非线性定仓与机构流拥挤边界](kb/02-strategies/options-volatility/relative-value-vol-trading-desk-workflow-and-sizing.md) | `options-volatility` | `concept` | `practitioner` | 交易台相对价值不是找最高 IV，而是统一 VRP 风险尺度：相同 +20% 比值溢价下，等 Vega 卖低波毛边际仅高波 1/5，等 Theta 加张则承担 5 倍 Vega 与 25 倍 Gamma 跳空；定仓须用偏态对数效用并跟踪机构供给拥挤。 |
 | [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md) | `options-volatility` | `concept` | `empirical` | 滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。 |
 | [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md) | `options-volatility` | `strategy` | `peer-reviewed` | 交易 VIX 期货期限结构相对现货 VIX 的升贴水基差，升水时做空近月期货并用股指期货对冲股票 Beta 收割正展期收益，倒挂时反手做多；最大致命伤是波动率单日翻倍引发的强平与流动性断层。 |
 | [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md) | `options-volatility` | `concept` | `peer-reviewed` | VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。 |
@@ -258,6 +259,7 @@ python3 scripts/kb.py map
 | [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 优化器输出的连续目标权重无法直接下单；逐标的朴素四舍五入在小资金或高单手名义额下会破坏现金/保证金上限并制造严重净敞口漂移，必须按离散整手、最低佣金与敞口容差做联合取整与残差审计。 |
 | [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 信息比率由预测精度（IC）、约束传递系数（TC）与独立下注宽度（√BR）共同决定；但现实中标的横截面相关性、信号自相关、IC 时变策略风险与交易成本会迅速击穿理论上的 √N 放大幻觉。 |
 | [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。 |
+| [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md) | `portfolio-construction` | `concept` | `empirical` | 同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。 |
 | [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](kb/05-risk-portfolio/path-preserving-conditional-sizing.md) | `position-sizing` | `concept` | `practitioner` | 在单仓位或反手互斥状态机中，二元硬过滤删信号会触发路径分叉与混杂归因；改用零路径偏移的条件缩仓或固定最小名义占位单，可在锁死交易路径的同时精准剥离低质风险敞口。 |
 | [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) | `risk-control` | `checklist` | `practitioner` | 净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。 |
 | [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md) | `sizing` | `concept` | `practitioner` | Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。 |
@@ -281,6 +283,7 @@ python3 scripts/kb.py map
 | [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](kb/06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md) | `data-engineering` | `architecture` | `peer-reviewed` | 历史回测天然享有全截面同时到齐的上帝视角，而实盘多标的推送必然乱序与迟到；必须基于事件时间 Watermark、完成屏障与不可变决策快照冻结截面，消除“历史排名 ≠ 实盘排名”的隐蔽失真。 |
 | [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md) | `data-engineering` | `architecture` | `practitioner` | 实盘行情接入的失败几乎都源于三件事：时间语义没固化、本地订单簿没做严格序列校验、在线与离线特征走了两套代码。三处都要用可复现的确定性契约把住。 |
 | [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md) | `data-engineering` | `architecture` | `practitioner` | 特征失真的根因不是算子写错，而是时间轴混淆：必须以 knowledge_ts <= decision_ts 加 TTL 截断定义唯一的 PIT 语义，并让调度由数据就绪而非挂钟驱动，回填只写新版本绝不覆盖历史分区。 |
+| [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md) | `data-engineering` | `architecture` | `practitioner` | 宏观回测的前视不在信号里，而在数据版本里：必须用 X(t_obs, t_pub) 双时态矩阵按实际发布时刻截断，再做顺序标准化；即便完全 PIT，2000 年至今仅约 2–3 个利率周期，低频小样本仍会吃掉高维模型的自由度。 |
 | [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md) | `data-engineering` | `architecture` | `practitioner` | Ticker 会退市复用、CUSIP/ISIN 会随公司行动变更，直接按代码拼接行情与基本面必然污染时间线；必须以永久内部主键（PERMNO/FIGI/自建 sec_id）配生效区间表构建时点证券主数据。 |
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
@@ -299,6 +302,7 @@ python3 scripts/kb.py map
 | [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](kb/06-research-systems/nautilus-trader-architecture.md) | `frameworks` | `architecture` | `practitioner` | NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。 |
 | [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md) | `frameworks` | `architecture` | `practitioner` | PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。 |
 | [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md) | `frameworks` | `architecture` | `practitioner` | Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操作系统；迁移到加密市场应借其分层研究链路、Score 评价体系与滚动实验纪律，而绝不照搬其股票默认标签与 Alpha158 配置。 |
+| [Jane Street 工程范式：类型边界、Incremental DAG 与尾延迟/测试纪律](kb/06-research-systems/jane-street-trading-systems-engineering-and-incremental-dag.md) | `institutional-architecture` | `architecture` | `practitioner` | 四套可跨语言迁移的硬工程原则：用和类型与穷尽匹配删掉非法状态、用带 cutoff/coalescing 的增量 DAG 删掉重复计算、用切片 GC 与栈分配压平尾延迟、用行为快照与混沌测试锁住回归；但 DAG 一旦用于有状态事件流即静默丢事件。 |
 | [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md) | `institutional-architecture` | `architecture` | `practitioner` | 系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。 |
 | [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md) | `ml-microstructure` | `architecture` | `peer-reviewed` | 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–70% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。 |
 | [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md) | `modeling` | `architecture` | `peer-reviewed` | RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。 |

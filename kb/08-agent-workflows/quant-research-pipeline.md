@@ -10,7 +10,9 @@ evidence: practitioner
 sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "Practitioner / empirical research-hygiene synthesis (orthogonal diagnostic axes, fail-closed MTM reconciliation, data-touch accounting, and hash-bound blind review)"
-updated: 2026-12-12
+  - "Kris Longmore / RobotWealth (2025-02-11), Assessing Market Effects: Monte Carlo Tests in Excel（以无参数蒙特卡洛置换检验剥离偶然性，并提示 i.i.d. 假设受自相关破坏）, https://robotwealth.com/whats-the-chance-that-a-market-effect-is-real-monte-carlo-permutation-tests-in-excel/"
+  - "Kris Longmore / RobotWealth (2024-04), RW Pro Weekly Update: Crypto Carry Strategy Review（会员区内容未核验实盘净值；仅采纳公开摘要中“统计显著”与“扣费可执行”两道独立筛查原则）, https://robotwealth.com/rw-pro-weekly-update-5-april-2024-crypto-carry-strategy-review/"
+updated: 2026-12-13
 summary: "从松散交易想法到小资金实盘的 7 步闭环流程：假设规格化 → 文献转规则 → 诚实回测 → 滚动前推 → 独立挑刺评审 → 模拟盘带护栏验证 → 实盘复盘日志。"
 ---
 
@@ -54,6 +56,15 @@ flowchart LR
 - 信号严格仅用当期可得信息，下一根 K 线成交（`lag >= 1`）；
 - 先在纯随机噪声/合成数据上跑通（好策略在随机噪声上绝不应表现出色，若出色立刻查未来函数）；
 - 同时输出毛收益与净收益、全样本与留出样本、$t$ 统计量、最大回撤、换手率与 2× 成本压测。
+
+### 上引擎前的两道独立闸门：置换检验与扣费可执行性（RobotWealth 实践）
+
+中小资金最常见的浪费，是先花两个月搭回测引擎，再用它去证伪一个本可以在一个下午用几十行脚本筛掉的效应。RobotWealth 的公开做法是把筛选拆成**两道必须分开评估的闸门**：
+
+- **闸门一，统计显著**：对简单市场效应（如日历/周内效应、永续资金费率套息）做无参数蒙特卡洛置换检验——把信号标签在时间轴上随机重排若干次，得到“纯运气”的收益分布，再看真实序列落在哪个分位。它不依赖正态假设与夏普标准误，也不需要完整引擎；但原文明确警示，基础随机重排假设收益近似 i.i.d.，存在显著自相关时须改用块自助法（Block Bootstrap）而非逐点洗牌，参见[蒙特卡洛路径重排、块自助法与 White 现实检验](../03-backtesting-validation/monte-carlo-and-permutation-tests.md)。
+- **闸门二，扣费可执行**：显著性通过后，单独施加真实手续费、资金费、价差与最小下单量，检查扣费后是否仍有正期望、以及效应是否随公开与拥挤而衰减。
+
+两道闸门不能合并成“净收益显著”一个问题：闸门一失败意味着想法本身没有信息量，应换假设；闸门二失败意味着市场已把效应套利掉或摩擦吃光，应换标的、换频率或换执行方式。混在一起评估，会让两类完全不同的病因互相掩盖，最后只剩“这个策略不行”这种无法行动的结论。
 
 ### 第 4 步：滚动前推与多维稳健性（Walk-Forward & Robustness）
 只用历史窗口选参数、严格应用到下一段未见窗口并拼接样本外曲线；同步做参数邻域高原检验、分年度切片、离群剔除与未触碰跨标的盲测。

@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成「顶级实战派人物与机构精华收割（Wave J）」扩库、顶刊/技术博客核验与源码实读（`janestreet/incremental` MIT、`macrosynergy/macrosynergy` BSD-3-Clause），经 GLM-5.4 盲审与干净上下文 BSM 数值复审清零全部 P1（全库由 **311 张 → 315 张**，新增 4 张正交深度卡、合入 RobotWealth 实践至 `wf-quant-research-pipeline`、完成 4 张关联卡双向互链并增补 4 组原子同义词）：
+  - `sys-jane-street-trading-systems-engineering-and-incremental-dag`（新建）：跨语言类型驱动边界（和类型+穷尽匹配）、实读 `janestreet/incremental`（`stabilize` 高度桶/cutoff/coalescing/`depend_on` 环检测）与 `Flex Model` 有状态事件流静默丢数边界、Major GC 切片（尾延迟降约 3 倍）/`local`+`shareable`、Expect Tests/Iron/夜间混沌测试与反归纳市场观。
+  - `strat-relative-value-vol-trading-desk-workflow-and-sizing`（新建）：Sinclair Edge 分类学与偏态分布对数效用定仓、Whalley-Wilmott（绝对/相对风险厌恶 $W^{1/3}$ 亚线性标度）与 Zakamouline 混合成本带宽、Moontower 30 日总方差插值与严格 BSM PDE 区分等 Vega（方差边际 1/5）vs 等 Theta（毛收益 1:1 但 5× Vega / 25× Gamma 跳空 / 5× 价差）、远期方差正交性与 Skew Knows、及 2025–2026 Option-Income ETF/Autocallable 拥挤与 QVR 媒体二手清盘案例边界。
+  - `risk-return-stacking-portable-alpha-and-rebalance-timing-luck`（新建）：Return Stacking 净收益/融资抵消/Hurdle Rate 与降波充分条件 $\rho_{co} < -\frac{w\sigma_o}{2\sigma_c}$ 及 2022–2024 体制边界、Rebalance Timing Luck（Hoffstein et al. 2019/2020 & Braun et al. 2023 *JAI* 292 bps / >400 bps TE）有限样本恒等式、$K$ 批次错期叠层方差压缩与中小资金最低佣金/整手/洗售破坏。
+  - `sys-pit-macro-quantamental-state-variables-jpmaqs`（新建）：宏观修订/基准年/季调前视机理、双时态 Vintage 矩阵 $X(t_{\text{obs}}, t_{\text{pub}})$ 与顺序标准化、实读 `macrosynergy/macrosynergy` 8 子包及 `make_zn_scores` 默认 `iis=True` 首年窗口内回填坑（严格无前视须 `iis=False`）、5 个免费 Power Factors vs 商业订阅边界与低频小样本周期限制。
+  - `wf-quant-research-pipeline`（合入）：增补 RobotWealth（2025-02-11）上引擎前两道独立闸门（无参数置换检验含 i.i.d./自相关警示 + 扣费可执行性筛查）。
+
 - **2026-12-13** `[expand]`：完成「量化机器学习与多因子深水区（Wave I）」扩库、顶刊/顶会文献核验与源码实读（`AI4Finance-Foundation/FinRL` MIT、`jpmorganchase/abides-jpmc-public` BSD-3-Clause 已归档只读、`online-ml/river` BSD-3-Clause、`scikit-learn-contrib/MAPIE` BSD-3-Clause），经 GLM-5.4 盲审与干净上下文复审全绿清零（全库由 **308 张 → 311 张**，新增 3 张正交深度卡、完成 3 张关联卡双向互链并增补 3 组原子同义词）：
   - `sys-rl-for-execution-market-making-and-portfolio-control`（新建）：拆单/做市/Deep Hedging 三类 MDP 对照、Offline RL（CQL/IQL）防外推方程、实读 FinRL 仅含线性比例费与 `hmax`/`turbulence_threshold` 对比 ABIDES 多代理 LOB、Reward Hacking 与样本效率/非平稳悖论。
   - `found-online-learning-concept-drift-and-expert-aggregation`（新建）：指数遗忘 RLS（Sherman-Morrison、记忆长度 $L_\lambda$ vs Kish、协方差风积与正则/泄漏修法）、OGD/FTRL-Proximal、Hedge/Fixed-Share 复活时间尺度、OLMAR/PAMR 扣费证伪、ADWIN/Page-Hinkley/KSWIN 与 GARCH 自相关假阳性标定。

@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（311 篇）
+## Unreleased · 2026-12-13（315 篇）
+
+- **新增**：`sys-jane-street-trading-systems-engineering-and-incremental-dag`、`strat-relative-value-vol-trading-desk-workflow-and-sizing`、`risk-return-stacking-portable-alpha-and-rebalance-timing-luck`、`sys-pit-macro-quantamental-state-variables-jpmaqs`（收割顶级机构与实战派精华：Jane Street 跨语言类型边界与 Incremental DAG 事件流失效界、期权交易台等 Vega/等 Theta 精确 BSM 区分与非线性定仓、Return Stacking 融资门槛与 Rebalance Timing Luck 错期叠层、Macrosynergy/JPMaQS 双时态宏观状态变量与 `iis=False` 冷启动防线）
+- **优化**：`wf-quant-research-pipeline` 增补 RobotWealth 上引擎前“置换检验 + 扣费可执行”两道快筛闸门
 
 - **新增**：`sys-rl-for-execution-market-making-and-portfolio-control`、`found-online-learning-concept-drift-and-expert-aggregation`、`ind-ranking-losses-conformal-prediction-and-factor-crowding`（补齐量化 ML 与多因子深水区：RL 拆单/做市/Deep Hedging 与 CQL/IQL 离线边界、遗忘因子 RLS/FTRL/Fixed-Share/ADWIN 在线自适应与 GARCH 假阳性、截面排序损失/ACI-EnbPI 共形缩仓/Löwdin 对称正交与因子拥挤/Factor Timing 边界）
 

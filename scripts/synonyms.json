@@ -2188,5 +2188,41 @@
     "symmetric-orthogonalization",
     "对称正交",
     "因子拥挤"
+  ],
+  [
+    "incremental-computation",
+    "expect-tests",
+    "self-adjusting",
+    "anti-inductive",
+    "增量计算",
+    "行为快照",
+    "反归纳"
+  ],
+  [
+    "theta-neutral",
+    "whalley-wilmott",
+    "moontower",
+    "constant-maturity",
+    "方差边际",
+    "恒定期限",
+    "期权定仓"
+  ],
+  [
+    "return-stacking",
+    "portable-alpha",
+    "rebalance-timing-luck",
+    "tranching",
+    "再平衡择时运气",
+    "错期叠层",
+    "资本效率叠加"
+  ],
+  [
+    "jpmaqs",
+    "vintage",
+    "sequential-normalization",
+    "macro-quantamental",
+    "宏观时点",
+    "顺序标准化",
+    "历史版本矩阵"
   ]
 ]

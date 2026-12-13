@@ -86,3 +86,4 @@ Jane Street 在其技术博客（*Real World Machine Learning*、*Flex Model*）
 - [ML4T 机器学习交易全链路架构](ml4t-end-to-end-pipeline.md)
 - [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md)
 - [零到一交易系统装配蓝图](zero-to-one-trading-system-blueprint.md)
+- [Jane Street 工程范式：类型边界、Incremental DAG 与尾延迟/测试纪律](jane-street-trading-systems-engineering-and-incremental-dag.md)
