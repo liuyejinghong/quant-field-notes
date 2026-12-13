@@ -262,3 +262,4 @@ def ohlc_features(df: pd.DataFrame) -> pd.DataFrame:
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](alpha158-and-expression-engines.md)
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](technical-indicator-computation-pitfalls.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
+- [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)

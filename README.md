@@ -1,7 +1,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
 **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**  
-由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **315 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **318 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -188,7 +188,7 @@ python3 scripts/kb.py lint --strict
 
 ---
 
-## 九大知识主题（315 篇）
+## 九大知识主题（318 篇）
 
 > 想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
@@ -202,7 +202,7 @@ python3 scripts/kb.py lint --strict
 | **量化系统与架构** | 零到一系统蓝图、证券主数据与历史身份映射（PERMNO/FIGI/代码复用）、实时行情接入/L2 订单簿重建/交易日历与特征同源、跨标的实时截面冻结与 Watermark、实盘 OMS 对账恢复、内联事前风控网关（15c3-5/在途预扣/四级 Kill Switch）、多策略虚拟子账本与内部净额化/反逆向选择转移定价、交易所网关限频治理与 P0 预留撤单优先队列、多交易所统一抽象层语义泄露与显式能力矩阵、事件溯源不可变复式交易总账（双时态/红字冲正/TigerBeetle vs PostgreSQL）、定点数值精度与确定性取整（float64 失效/int64-int128 升宽溢出/方向性舍入/RoundingVariance）、确定性事件回放与影子镜像（五类非确定性根因/四支柱/意图差分）、Mock 交易所混沌测试与不变量断言（十二类毒药注入/DST/安全与活性对偶）、FIX/SBE/ITCH-OUCH 线协议恢复与四级低延迟网络调优 ROI、整机级灾备演练与单一执行实例防脑裂（RTO/RPO/Fencing Token）、策略四阶段孵化/序贯衰减检验（SPRT/CUSUM）与人工干预双账本、实盘可观测性/防疲劳告警与交易所死人开关（CoD）、交易基础设施安全（OpSec/机密隔离/供应链防盗）、PMS 组合再平衡与求解器降级、双时态 Feature Store/DAG、盘后 T+1 四方清算对账、盘中实时风险与 Greeks 流式引擎、强化学习拆单/做市/深度对冲与离线 RL 边界、Jane Street 工程范式与 Incremental DAG、宏观时点状态变量（JPMaQS）、Pod Shop vs Single Book 机构架构、GitHub 开源全景、国内期货 CTA 与 QMT/miniQMT 券商终端、Passivbot/Nautilus/HftBacktest/LEAN 与一人对冲基金 | 47 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
 | **真实暴雷与实证复盘** | Knight Capital、LTCM、Volmageddon XIV、2010 闪崩、2014 一篮子期权监管复盘、Archegos 2021（TRS 隐匿杠杆与多 PB 火售）、2020 WTI 负油价与 2022 LME 镍逼空撤单、加密 3·12/FTX、2024 日元套息、2025 JELLY 预言机与 10·11 USDe 级联、公开实盘亏损复盘与 A 股异象复现审计 | 21 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |
 | **AI 辅助研究工作流** | 7 步量化研究流水线、独立挑刺审查清单、实盘安全护栏、数据质量 SOP 与变更控制规范 | 10 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/08-agent-workflows/) |
-| **技术指标与因子库** | WQ101/Alpha158、因子预处理/再标准化/中性化流水线、公式化因子自动挖掘（GP/RL/LLM）、截面排序损失/共形预测/因子拥挤对称正交、量价确认与缩量减仓、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、江恩摆动图、日本蜡烛图形态跨市场实证与 TA-Lib 源码排雷、足迹图与网红指标排雷 | 28 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
+| **技术指标与因子库** | WQ101/Alpha158、因子预处理/再标准化/中性化流水线、公式化因子自动挖掘（GP/RL/LLM）、截面排序损失/共形预测/因子拥挤对称正交、量价确认与缩量减仓、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、江恩摆动图、缠论六级递归状态机与重绘审计、威科夫三大定律与无前视事件重构、艾略特波浪与斐波那契不可证伪性证伪、日本蜡烛图形态跨市场实证与 TA-Lib 源码排雷、足迹图与网红指标排雷 | 31 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
 
 ---
 

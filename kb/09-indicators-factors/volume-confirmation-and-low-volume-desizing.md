@@ -105,3 +105,4 @@ $$R_t^{\text{inc}} = \frac{V_t}{\overline{V}_t^{\text{inc}}} = \frac{W \cdot V_t
 - [技术指标常见计算陷阱与失真排雷](technical-indicator-computation-pitfalls.md)
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](../03-backtesting-validation/monte-carlo-and-permutation-tests.md)
 - [布林带与肯特纳通道挤压](bollinger-and-keltner-squeeze.md)
+- [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](wyckoff-methodology-quantitative-formalization.md)

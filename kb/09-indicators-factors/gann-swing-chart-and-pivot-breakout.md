@@ -158,3 +158,5 @@ def gann_swing_causal(high: np.ndarray, low: np.ndarray, k: int = 3):
 - [加密货币趋势跟踪](../02-strategies/crypto/crypto-trend-following.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [波动率拖累与杠杆衰减](../05-risk-portfolio/volatility-drag-and-leverage-decay.md)
+- [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](chan-theory-formalization-and-repainting-audit.md)
+- [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)
