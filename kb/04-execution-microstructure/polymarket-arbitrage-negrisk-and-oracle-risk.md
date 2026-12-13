@@ -154,6 +154,7 @@ $$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
 ## 关联卡片
 
 - [预测市场微结构与错价套利](prediction-markets.md)
+- [组合预测市场套利：边际多面体、Bregman 投影与 Polymarket 链上实证纠偏](combinatorial-prediction-market-arbitrage.md)
 - [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)
 - [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [跨市场领先-滞后套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)

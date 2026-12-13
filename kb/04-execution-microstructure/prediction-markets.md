@@ -92,6 +92,7 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
 - [流动性做市模型：Avellaneda-Stoikov 与 GLFT](avellaneda-stoikov-and-glft-mm.md)
 - [链上数据与 PIT 实证边界](onchain-data.md)
 - [Polymarket 套利实战：NegRisk 多结局、py-clob-client 陷阱与跨平台 / UMA 风险](polymarket-arbitrage-negrisk-and-oracle-risk.md)
+- [组合预测市场套利：边际多面体、Bregman 投影与 Polymarket 链上实证纠偏](combinatorial-prediction-market-arbitrage.md)
 - [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)
 - [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [Polymarket 实盘解剖案例](../07-postmortems-cases/case-polymarket-autopsy.md)

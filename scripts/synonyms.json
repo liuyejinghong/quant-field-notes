@@ -2103,5 +2103,24 @@
     "isolcpus",
     "nohz-full",
     "内核旁路"
+  ],
+  [
+    "marginal-polytope",
+    "bregman-projection",
+    "frank-wolfe",
+    "combinatorial-arbitrage",
+    "边际多面体",
+    "Bregman投影",
+    "组合套利"
+  ],
+  [
+    "gex",
+    "gamma-exposure",
+    "gamma-flip",
+    "zero-gamma",
+    "call-wall",
+    "put-wall",
+    "伽马敞口",
+    "零伽马"
   ]
 ]

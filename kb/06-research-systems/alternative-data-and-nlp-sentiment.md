@@ -117,3 +117,4 @@ Zhu (2019, *Review of Financial Studies*) 研究卫星与交易类另类数据�
 - [量化模型选型：树模型 vs Transformer vs 线性模型在低信噪比下的表现](transformer-vs-tabular-in-quant.md)
 - [LLM 与检索增强（RAG）在投研中的正确定位与幻觉陷阱](../08-agent-workflows/rag-and-llm-in-quant-research.md)
 - [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](../02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md)
+- [宏观日历与期权结构事件：Pre-FOMC 漂移、发布会声调情绪、CPI/NFP 与 OpEx 钉扎](../02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md)

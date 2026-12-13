@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成 5 份外部文档与开源仓库的 `ethan-scan` 三分流去噪、顶会/顶刊一手核验及 `3YI29/gex-key-levels`（MIT）源码实读（全库由 **303 张 → 304 张**，新增 1 张专卡、定点合入 3 张存量卡、完成 3 张关联卡双向互链并增补 2 组原子同义词，拒收 2 篇纯营销/非量化长文及 1 篇 AI 提示词营销流程外壳）：
+  - `exec-combinatorial-prediction-market-arbitrage`（新建）：整合 Kroer–Dudík–Lahaie–Balakrishnan (2016 *ACM EC '16*) 边际多面体/IP Oracle/LMSR Bregman–KL 投影与 Frank–Wolfe 框架，以及 Saguillo et al. (2025 *AFT 2025* / `arXiv:2508.03474` 全文 HTML 核验) Polymarket 17.2K 条件/8,600 万笔委托/\$39.59M 提取分解（跨市场不足 0.25%、LLM 粗筛 1,576→13 精确率 <1%）；显式证伪社媒将 LMSR 嫁接至 CLOB、忽略 950 区块约 1 小时窗口/零费率口径及自造 $\sqrt{p}$ 凯利公式的三重误导。
+  - `strat-macro-calendar-fomc-cpi-opex`（合入）：增补 Gorodnichenko, Pham & Talavera (2023 *AER* 113(2), 548–584) FOMC 发布会无稿问答音频声调实证（1 SD 正向声调对应标普 500 约一周驼峰式 +75 bps，债市反应弱）与小样本、盘中前视及后截断多模态 LLM 污染三重边界。
+  - `strat-0dte-short-vol-strategies-frictions-and-tail-risks`（合入）：实读 `3YI29/gex-key-levels`（`gex/model.py::flip_nearby/scope`、`config.example.json`），拆解逐行权价穿零线性插值与全组合重定价 Zero-Gamma 的数理反例及 `max_expirations=8`/`dividend_yield=0` 截断。
+  - `sys-open-source-quant-projects-landscape`（合入）：登记 `3YI29/gex-key-levels`（MIT）桌面端看盘侧车，记录其盘外 CME 期货锚定映射与零 API Key FINRA/CFTC 拥挤度采集范式及不可作交易信号的边界。
+
 - **2026-12-13** `[expand]`：完成「交易系统工程可靠性与连接底座：确定性事件回放与影子镜像、Mock 交易所混沌测试与不变量断言、FIX/SBE/ITCH-OUCH 线协议与四级低延迟调优 ROI（Wave G）」扩库、顶会论文/交易所协议/Linux 内核一手核验及 `Binance fix-api.md` / `TigerBeetle VOPR` / `NautilusTrader #5403` 实读（全库由 **300 张 → 303 张**，新增 `06-research-systems` 3 张正交原子卡、完成 6 张存量关联卡双向互链并增补 4 组原子同义词）：
   - `sys-deterministic-event-replay-and-shadow-mirroring`（新建）：五类非确定性根因（隐式时钟/多线程竞态/`PYTHONHASHSEED` 与 Rust `RandomState`/外部 PRNG/异步回调与浮点 FMA）、纯状态机四支柱（LMAX/Aeron 单线程内核、可注入时钟、`ingress_seq` 原始 WAL 与 Chronicle Queue 非 NFS 边界、确定性容器/定点/PRNG）、无状态意图差分 vs 闭环反事实影子盘（含 Maker 严格穿透下界）及实读 `NautilusTrader #5403` 突发行情 30.6ms→490–590ms 唤醒失真边界。
   - `sys-mock-venue-chaos-testing-and-invariant-assertions`（新建）：官方 Testnet 四类结构性盲区、十二类交易所毒药故障注入矩阵（504 `-1007` 幽灵成交、`35=9/102=0` Cancel-Fill Race、WS 半开假死、乱序/重复 `43=Y`、503/429、非请求 ADL、盘口倒挂、时钟跳变、粉尘拒单死循环、三瞬间 `SIGKILL`、非对称分区）、FoundationDB SIGMOD 2021 / TigerBeetle VOPR 单线程固定种子 DST 架构（保留真实编解码在帧边界注入）及 `INV-1..INV-6` 五桶对齐不变量与安全/活性对偶边界。

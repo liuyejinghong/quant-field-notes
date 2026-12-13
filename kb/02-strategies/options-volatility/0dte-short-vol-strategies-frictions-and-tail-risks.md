@@ -15,8 +15,9 @@ sources:
   - "OCC Exercise-by-Exception & 17:30 ET Contra-Exercise"
   - "Adams, Dim, Eraker, Fontaine, Ornthanalai & Vilkov (2026), Do S&P 500 Options Increase Market Volatility? Evidence from 0DTEs, Working Paper (SSRN 4692190)"
   - "itsfabtrading/Gex-Multi (Apache-2.0, https://github.com/itsfabtrading/Gex-Multi — gex_multi.py:215 & gamma_exposure.py)"
+  - "3YI29/gex-key-levels (MIT, https://github.com/3YI29/gex-key-levels — gex/model.py::{black_scholes_gamma, flip_nearby, scope}, gex/providers/yahoo.py, gex/index_futures.py, config.example.json)"
   - "Almeida, Freire & Hizmeri (2025), 0DTE Asset Pricing, Working Paper"
-updated: 2026-12-12
+updated: 2026-12-13
 summary: "0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。"
 ---
 
@@ -138,6 +139,8 @@ $$
 | 跨品种账本 | 单链无法观察其他头寸抵消了多少风险 | 将 ES、SPY 对冲及离散度组合列为待核敞口，不把单链总额当成必经某一市场的订单量 |
 
 **期限还被截断**：`gex_multi.py:215` 对 `_bd == 0` 的合约把 `_dte_yr` 设为 `1.0 / 262`，以压制平值 Gamma 临近到期的发散。即使现价实时更新，模型期限也不会随当天剩余分钟递减。不能据此断言某行权价必然钉住收盘价。
+
+**逐行权价穿零插值 vs 组合重定价 Zero-Gamma（`3YI29/gex-key-levels` 源码审计）**：另一类常见桌面端开源 GEX 看板（如 MIT 许可的 `3YI29/gex-key-levels`，接非官方 `yfinance` 期权链本地算 Black–Scholes Gamma）在 `gex/model.py::scope` 沿用硬编码 `+1` Call / `-1` Put 符号与 `S^2 * 0.01 / 1e6` 口径，并在 `config.example.json` 默认截断 `max_expirations = 8`、`dividend_yield = 0.0`（忽略股息折现）且以 `365` 日历天计算年化期限。更隐蔽的算法差异在 **Gamma Flip** 定义：`gex/model.py::flip_nearby` 搜索排序后**相邻行权价净 GEX 柱状条从负变正**（$v_1 < 0 < v_2$）的位置并做线性插值 $K_1 - v_1(K_2 - K_1)/(v_2 - v_1)$，而不是把全部持仓在假想标的价 $S'$ 上重算 Black–Scholes Gamma 后求解全组合零点 $\sum_i \mathrm{GEX}_i(S') = 0$。数值反例：若 $K_1 = 95$ 柱为 `-$10M`、$K_2 = 100$ 柱为 `+$10M`、$K_3 = 105$ 柱为 `+$50M`，逐行权价插值会给出 `97.5`，但当标的移至 `97.5` 时，$K_2$ 与 $K_3$ 共同贡献的正 Gamma 仍令全组合净 Gamma 显著为正；该估算同样只适合作为结构参考，不可当作精确翻转触发线。
 
 ## 5. 失效方式与反面证据
 

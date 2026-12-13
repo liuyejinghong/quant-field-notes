@@ -12,7 +12,8 @@ sources:
   - "Savor, P., & Wilson, M. (2013), How Much Do Investors Care About Macroeconomic Risk?, JFQA"
   - "Ben Dor, A., & Rosa, C. (2019), The Pre-FOMC Drift Post-Publication Attenuation Studies"
   - "Ni, S. X., Pearson, N. D., & Poteshman, A. M. (2005), Stock Price Clustering on Option Expiration Dates, JFE"
-updated: 2026-12-11
+  - "Gorodnichenko, Y., Pham, T., & Talavera, O. (2023), The Voice of Monetary Policy, American Economic Review, 113(2), 548–584"
+updated: 2026-12-13
 summary: "宏观日历与期权到期构成跨资产波动率锚点：Pre-FOMC 漂移发表后已明显衰减；CPI/NFP 的核心定价博弈在隐含波动幅与事后 IV Crush；OpEx 做市商正负 Gamma 墙会显著扭曲事件前后的日内路径。"
 ---
 
@@ -27,6 +28,7 @@ summary: "宏观日历与期权到期构成跨资产波动率锚点：Pre-FOMC �
 - **学术发现（Lucca & Moench, 2015）**：1994–2011 年间，标普 500 指数全年超额收益中高达约 80% 竟然集中发生在每年仅 8 次的 **FOMC 利率决议公布前 24 小时**（`T-1 14:00 ET -> T 14:00 ET`），而国债和外汇并无类似单边事前漂移。
 - **样本外衰减现实（Ben Dor & Rosa 等后续研究）**：论文广为传播且算法资金涌入后，无条件机械在 FOMC 前 24 小时做多股指的超额收益已大幅收窄甚至在紧缩周期失效。
 - **现代条件过滤**：若仍参与宏观公告日风险溢价（Savor & Wilson, 2013），必须结合**VIX 期限结构是否倒挂、利率预期分歧度与债市波动**（MOVE 指数）做条件筛选，绝不按静态日历无脑满仓。
+- **FOMC 发布会问答音频声调（非文本沟通通道）**：Gorodnichenko, Pham & Talavera (2023, *AER* 113(2), 548–584) 利用深度学习分析 2011 年至 2019 年 7 月美联储主席（Bernanke、Yellen、Powell）在 FOMC 会后发布会**无稿问答（Q&A）环节**的语音情绪（每场约 19 段回答，时长多在 1–3 分钟、跨度由 10 秒至 5 分钟以上）。在控制利率政策决议与书面文本情绪后，主席声调每正向提高 **1 个标准差**，标普 500 收益在随后约一周内呈驼峰式上升约 **75 bps**（量级可比于 1 个标准差的前瞻指引冲击），而债市对声调线索反应明显更弱。但实盘转化面临三重硬约束：① 2011–2019 年发布会有效事件样本极小，对多模态音频模型或 LLM 调参极易过拟合；② 用整场发布会平均声调回测在开场时点建仓构成盘中前视泄露，实盘须严格按流式片段时间戳对齐且受换届后个人语调风格漂移影响；③ 直接拿 2019 年后预训练的多模态大模型给历史发布会打分存在预训练记忆污染（见[LLM 与投研前视去污染卡](../../08-agent-workflows/rag-and-llm-in-quant-research.md)）。
 
 ---
 
@@ -80,3 +82,5 @@ Ni-Pearson-Poteshman (2005) 实证证实，期权到期日标的价格显著向�
 - [月末效应与养老金资金流日历异象](../equities/turn-of-the-month.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](../options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](../options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [另类数据与金融文本情绪：对齐陷阱与 Alpha 衰减](../../06-research-systems/alternative-data-and-nlp-sentiment.md)
+- [LLM 与检索增强（RAG）在投研中的正确定位与幻觉陷阱](../../08-agent-workflows/rag-and-llm-in-quant-research.md)

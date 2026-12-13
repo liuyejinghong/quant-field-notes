@@ -21,7 +21,8 @@ sources:
   - "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)"
   - "qusong0627/QuantMind（AGPL-3.0，2,091 stars as of 2026-12-12）源码审计：docker-compose.yml、alphaagent/components/workflow/alphaagent_loop.py、backend/services/engine/alpha_agent/factor_materialize_gate.py、backend/services/mcp/{tools/__init__.py,auth.py}、backend/services/api/routers/qwenpaw_proxy.py、backend/services/trade_shared/trade_config.py、backend/services/live_trading/services/{broker_client.py,qmt_exec_client.py}、backend/services/simulation/services/execution_engine.py"
   - "himself65/finance-skills（MIT，3,674 stars as of 2026-12-12）源码审计：opencli-plugins/{hyperliquid/lib/{api,funding}.js,tradingview/lib/{cdp,cookies,scanner}.js}、plugins/data-providers/{mcp.json,skills/tradingview-mcp/SKILL.md,skills/fintel-data/SKILL.md}、plugins/market-analysis/skills/{options-payoff/references/bs_code.md,sepa-strategy/SKILL.md}"
-updated: 2026-12-12
+  - "3YI29/gex-key-levels（MIT，26 stars as of 2026-12-13）源码审计：config.example.json、gex/{model,presentation,index_futures,crowding}.py、gex/providers/yahoo.py"
+updated: 2026-12-13
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
 
@@ -43,6 +44,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`dgunning/edgartools`** | Python | 免费结构化解析美股 SEC EDGAR 申报文件（10-K/10-Q/8-K/13F/Form 4）直接输出 DataFrame。 | 美股事件驱动与基本面研究性价比最高的免费数据入口。 |
 | **`ProsusAI/finbert`** | Python | 金融语料微调的情感分类开源基线，常配合 `Kipperlenny/sec-8k-event-study` 做公告文本事件研究。 | 适合初筛公告/新闻情绪，须严守公开发布时间戳对齐防前视泄露。 |
 | **`himself65/finance-skills`** | JS / Markdown | 面向编码代理的只读金融研究技能包（MIT，★3.7k，共 26 个 `SKILL.md` 覆盖数据采集、市场分析（含期权收益图/SEPA 等）与社媒阅读），仅 `opencli-plugins/hyperliquid` 与 `tradingview` 含本地 JS CLI 与单测；前者严格只调公开只读 `POST /info` 且按各所 `fundingIntervalHours` 年化资金费率，明确不触碰 `/exchange`。 | **纯 `🟢 Read-Only` 投研侧车，无本地回测、定价或执行引擎**：① 其余 24 个技能均无本地代码实现，多为 Markdown SOP（如 `options-payoff/references/bs_code.md` 仅提供供模型嵌网页的欧式无股息 $q = 0$ 平波动率 BS 片段且 `T = dte / 365`，不含美式提前行权与波动率曲面；`fintel-data` 须自备付费 `FINTEL_API_KEY`）；② `tradingview-reader` 经本地桌面端 CDP `Storage.getCookies` 抓取浏览器登录态 Cookie 以绕过 CORS，存在调试端口与会话凭据暴露面，见[AI 交易安全护栏](../08-agent-workflows/agent-trading-safety-guardrails.md)；③ `tradingview-mcp` 经 `uvx` 拉取第三方 `atilaahmettaner/tradingview-mcp`，其 `SKILL.md` 明示期权链无 Greeks、`smart_money_analysis` 仅为 Yahoo OHLCV 公式代理且默认 `exchange` 为 `EGX`。 |
+| **`3YI29/gex-key-levels`** | Python | 零 API Key 的美股/指数期权 GEX 与拥挤度桌面看盘侧车（MIT，Python 3.11+ Tkinter，含单测）：用非官方 `yfinance` 期权链本地计算 Black–Scholes Gamma（带 1.25s 限频与 429 冷却）；`index_futures.py` 将盘外 SPX/NDX 映射到当季 CME `ES`/`NQ` 合约 15:55 五分钟收盘锚点（$S_{\text{cash}}\cdot F_{\text{latest}}/F_{\text{ref}}$）；`crowding.py` 免 Key 聚合官方 FINRA `regShoDaily` 场外做空成交量、`consolidatedShortInterest` 与 CFTC TFF（`gpe5-46if`，ES/NQ 52 周净仓分位）并带本地 TTL 缓存。 | **仅作结构参考与数据采集范式，不可作交易信号源**：① `model.py::scope` 硬编码 `+1` Call / `-1` Put 静态符号，个股期权常与真实做市商库存反向；② `flip_nearby` 为逐行权价正负穿越线性插值，非全组合重定价 Zero-Gamma，且默认截断 `max_expirations = 8`、`dividend_yield = 0.0`（见[0DTE 卖波与 GEX 失真卡](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)）；③ FINRA 日频做空成交量反映场外做市/流转流量，不等同于净空头持仓。 |
 
 ---
 
