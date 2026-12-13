@@ -128,5 +128,7 @@ Alertmanager 默认 `group_wait: 30s`、`group_interval: 5m`、`repeat_interval:
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](./live-oms-reconciliation-and-recovery.md)
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](./trading-infrastructure-opsec-secrets-and-supply-chain.md)
+- [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](./pre-trade-risk-gateway-15c3-5-and-kill-switches.md)
+- [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](./exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](../05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md)

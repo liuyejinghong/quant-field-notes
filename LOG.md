@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成「多策略量化交易中台架构：事前风控网关、虚拟子账本与内部净额化、自成交防范（STP/SMP）及网关限频调度（Wave D）」扩库、监管与跨场所 API 一手规格核验及 `NautilusTrader` / `QuantConnect/Lean` 源码实读（全库由 **290 张 → 294 张**，新增 4 张正交原子卡、完成 6 张存量关联卡双向互链并增补 4 组原子同义词）：
+  - `sys-pre-trade-risk-gateway-15c3-5-and-kill-switches`（新建）：SEC Rule `15c3-5`（`17 CFR § 240.15c3-5`、`Release No. 34-63241` 及做市商报价覆盖 FAQ）与 FIA 2024 蓝本、五道内联确定性硬校验（新鲜度 Fail-Closed、双向胖手指价格箍、名义与深度上限、最坏在途挂单仓位/保证金预扣、严格 `reduceOnly` 与死循环/OTR 熔断）、`NautilusTrader`（`crates/risk/src/engine/mod.rs`、`TradingState`、PR `#5184`/`#4761`）vs `LEAN` 双层对照及四级 Kill Switch 状态机。
+  - `sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting`（新建）：多策略共享物理净仓下的原生止损冲突反例、含残差袖套 `s=0` 的双层账本守恒律、Pro-Rata 与最大余数法成交/费用分摊、带符号永续资金费穿透核算与非对称借券费制度、内部净额化成本节省与快慢策略反逆向选择转移定价（同频分层/延迟盯市价/双账本）、Target-to-Delta 聚合与投资顾问法 `Section 206(3)` / `Rule 17a-7` 跨基金红线。
+  - `exec-self-trade-prevention-stp-smp-and-wash-trade-compliance`（新建）：`CEA § 4c(a)`、`CME Rule 534` 与 `FINRA Rule 5210 .02` 洗售红线、本地防交叉竞态盲区、CME/NASDAQ/NYSE/Binance/OKX/Bybit/Coinbase 七场所原生 STP/SMP 字段与状态矩阵（含 `EXPIRED_IN_MATCH`、`availableQty = origQty - executedQty - preventedQuantity`、OKX `50016`）、策略组合选型及防 STP 无限重发死循环状态机。
+  - `sys-exchange-rate-limit-governance-token-buckets-and-priority-queuing`（新建）：Binance/OKX/Bybit/Hyperliquid/CME MEP/IBKR 六场所限频与效率惩罚规格、窗口绑定响应头悲观向上闭环校准与单调时钟防边界突发、硬预留 `P0` 顶部 20% 撤单配额桶的四级优先队列（含 `P2` 原地覆写与策略级 WFQ）、四阶优雅降级阶梯及禁用 HTTP 自动重试防 `429→418/403` 封禁。
+
 - **2026-12-13** `[expand]`：完成「机构融券做空、主经纪商（PB）组合保证金/TRS 架构与三大经典结构性暴雷尸检（2 张案例卡，C 路线）」扩库、一手监管/司法档案核验与 `QuantLib` 源码实读（全库由 **286 张 → 290 张**，新增 4 张正交原子卡、完成 6 张存量关联卡双向互链并增补 6 组原子同义词）：
   - `exec-us-stock-loan-reg-sho-rebate-and-buy-in-mechanics`（新建）：SEC Reg SHO 与 2024-05-28 `T+1` 改革后 Rule 204 强平日历（`T+2`/`T+4`/`T+35`）、Threshold List 5/13 交收日规则、D'Avolio (2002) GC 91% (17 bps) vs Special 9% (4.30%) 实证、Engelberg et al. (2018) 与 Schultz (2024) 召回/逼空风险、102% 抵押现金返息与 `Price × Fee` 27× 乘数效应、合成空头隐含借券费与 $S_t q_{\text{borrow}} > K r_f$ 美式提前指派、IRS Form 1099-MISC Box 8 PIL 17.0 个百分点税差。
   - `risk-prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs`（新建）：Reg T (50%/25%/30%) vs Portfolio Margin (FINRA 4210(g) / OCC TIMS `±15%`/`±10%`/`+6%/-8%`) vs CME SPAN 2 HVaR 与广义保证金方程、SEC Rule 15c3-3 `140%` 再抵押上限 vs 英国法 Title Transfer（2008 LBIE vs LBI）、Margin Lock-up 破裂与多 PB 碎片化/Cross-Default、Equity TRS 现金流与 `QuantLib` `EquityTotalReturnSwap` 实读、SEC `33-11253` 与 2025 `Rule 10B-1` 撤回。

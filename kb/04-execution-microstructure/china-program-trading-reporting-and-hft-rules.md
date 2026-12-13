@@ -119,6 +119,8 @@ $$\max_{t}\left(N^{\text{ord}}_t + N^{\text{cxl}}_t\right) \ge 300 \qquad \text{
 - [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)
 - [QMT / miniQMT（xtquant）券商终端量化平台](../06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md)
 - [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](us-equities-account-margin-settlement-and-luld-rules.md)
+- [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](self-trade-prevention-stp-smp-and-wash-trade-compliance.md)
+- [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](../06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)
 - [实盘 OMS 对账与恢复](../06-research-systems/live-oms-reconciliation-and-recovery.md)
 - [实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)

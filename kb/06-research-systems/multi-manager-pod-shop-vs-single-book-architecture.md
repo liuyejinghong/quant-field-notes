@@ -84,4 +84,5 @@ Jane Street 在其技术博客（*Real World Machine Learning*、*Flex Model*）
 - [案例尸检：2007 年 8 月量化地震（Quant Quake）](../07-postmortems-cases/case-quant-quake-2007.md)
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线（RenTech 参议院调查）](../07-postmortems-cases/case-basket-options-tax-leverage-2014.md)
 - [ML4T 机器学习交易全链路架构](ml4t-end-to-end-pipeline.md)
+- [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md)
 - [零到一交易系统装配蓝图](zero-to-one-trading-system-blueprint.md)

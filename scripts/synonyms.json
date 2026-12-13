@@ -1960,5 +1960,44 @@
     "负油价",
     "伦镍逼空",
     "追溯撤单"
+  ],
+  [
+    "15c3-5",
+    "pre-trade-risk",
+    "risk-gateway",
+    "fat-finger",
+    "事前风控",
+    "事前风控网关",
+    "胖手指",
+    "胖手指价格带"
+  ],
+  [
+    "virtual-subaccounts",
+    "internal-netting",
+    "sleeve-ledger",
+    "虚拟子账本",
+    "虚拟子账户",
+    "内部净额化",
+    "内部交叉撮合"
+  ],
+  [
+    "self-trade-prevention",
+    "stp",
+    "smp",
+    "aiq",
+    "wash-trade",
+    "自成交",
+    "自成交预防",
+    "洗售交易"
+  ],
+  [
+    "rate-limiting",
+    "token-bucket",
+    "priority-queue",
+    "cancel-budget",
+    "限频",
+    "令牌桶",
+    "优先队列",
+    "撤单配额"
   ]
 ]
