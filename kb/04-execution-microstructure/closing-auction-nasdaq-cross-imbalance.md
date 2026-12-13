@@ -86,3 +86,4 @@ $$\Delta_{\text{auction}} = \frac{\text{near\_price} - \text{ref\_price}}{\text{
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)
 - [母单冲击动力学：传播子模型、潜在订单簿（LLOB）与大样本慢衰减实证](metaorder-propagator-latent-liquidity-impact-decay.md)
 - [盘口队列优先权、微价格与撮合机制](lob-queue-priority-and-microprice.md)
+- [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)

@@ -194,3 +194,4 @@ if __name__ == "__main__":
 - [数字资产金库 mNAV 与稀释](../equities/digital-asset-treasury-mnav-and-dilution.md)
 - [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](../fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
 - [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](../fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md)
+- [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](china-convertible-bonds-clauses-double-low-and-credit-risk.md)

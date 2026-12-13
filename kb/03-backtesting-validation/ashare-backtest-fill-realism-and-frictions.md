@@ -12,7 +12,8 @@ sources:
   - "印花税自 2023-08-28 起减半至 0.05%（卖出单边）与中国证券登记结算有限责任公司过户费 0.001%（双边）公开口径"
   - "vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：vnpy_xt/xt_datafeed.py::query_tick_history、get_local_data（fill_data、front_ratio、时间戳与日线丢弃逻辑）；公开 xtquant SDK（get_market_data、get_financial_data、is_suspended_stock、UpStopPrice / DownStopPrice 字段）"
   - "microsoft/qlib (MIT) — qlib/contrib/data/handler.py 缺省标签 Ref($close,-2)/Ref($close,-1)-1"
-updated: 2026-12-11
+  - "上交所、深交所《可转换公司债券交易实施细则》（2022-08-01 起施行）：T+0、免印花税、上市首日连续竞价 -43.3% / +57.3% 有效申报范围及次日起 ±20% 涨跌幅"
+updated: 2026-12-13
 summary: "A 股回测失真来自在填充 K 线、涨跌停封板与价格笼子外成交，以及当日买入当日卖出、按报告期使用财报和超低佣金零滑点；修复顺序是可交易性掩码 → 时点对齐 → T+1 状态机与费率，最后才是信号。"
 ---
 
@@ -35,7 +36,7 @@ summary: "A 股回测失真来自在填充 K 线、涨跌停封板与价格笼�
 | 北交所价格笼子 | 连续竞价限价申报的价格相对基准价格不得超过 ±5%，超范围的限价单为废单 | 激进限价单不会"排队等待"而是直接被拒；回测里按废单处理 |
 | 北交所投资者适当性 | 申请开通权限前 20 个交易日日均资产不低于 50 万元，且具备 2 年以上证券交易经验 | 决定策略能否参与北交所；回测里当作准入过滤而不是信号 |
 
-其他板块风险警示股票的幅度、新股上市初期的无涨跌幅安排各有细则，以交易所现行规则为准，不要用单一阈值覆盖全市场。
+其他板块风险警示股票的幅度、新股上市初期的无涨跌幅安排各有细则，以交易所现行规则为准，不要用单一阈值覆盖全市场。**可转债适用独立的 `T+0`、免印花税、上市首日连续竞价 `-43.3% / +57.3%` 有效申报范围及次日起 `±20%` 涨跌幅规则**，详见[A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](../02-strategies/multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md)。
 
 ---
 
@@ -112,3 +113,6 @@ sellable  =  昨日收盘持仓 - 未成交卖单冻结
 - [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)
 - [调仓缓冲区 No-Trade Band 与交易成本"限速规则"](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
 - [隔夜收益、隔夜漂移消失实证与日内突破时段互补](../02-strategies/equities/overnight-vs-intraday.md)
+- [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](../02-strategies/multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md)
+- [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](../02-strategies/multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md)
+- [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)

@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **282** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **286** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,9 +15,9 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 22 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 102 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 105 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 31 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 32 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 21 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 31 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 19 |
@@ -26,8 +26,8 @@ python3 scripts/kb.py map
 
 ## 多维快速入口（按市场 / 类型）
 
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (190) · `crypto-perp` (133) · `futures` (131) · `multi-asset` (114) · `crypto-spot` (76) · `fx` (33) · `options` (27) · `crypto` (11) · `commodities` (10) · `fixed-income` (7) · `defi` (7) · `prediction-markets` (6)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (93) · `concept` (85) · `architecture` (32) · `indicator` (24) · `case-study` (19) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (194) · `crypto-perp` (133) · `futures` (132) · `multi-asset` (114) · `crypto-spot` (76) · `fx` (33) · `options` (28) · `crypto` (11) · `commodities` (10) · `fixed-income` (8) · `defi` (7) · `prediction-markets` (6)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (86) · `architecture` (32) · `indicator` (24) · `case-study` (19) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -125,11 +125,14 @@ python3 scripts/kb.py map
 | [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](kb/02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md) | `fixed-income` | `strategy` | `peer-reviewed` | 公司债因子先用 DTS 中性化和 IPCA 找横截面补偿，再用可借券、CDS 条款、回购和 TRACE 成交成本判断毛优势能否变成净收益。 |
 | [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](kb/02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md) | `fixed-income` | `strategy` | `peer-reviewed` | 把 OIS 折现、期限投影、通胀指数与波动率报价拆成可对账现金流，才能判断负利差或 BEI 错价是否覆盖保证金与资本约束。 |
 | [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](kb/02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md) | `fixed-income` | `strategy` | `peer-reviewed` | 用平滑曲线定位券级偏离，以 PCA 配平蝶式的水平与斜率风险，再用逐券回购和凸性损益检验收敛能否兑现。 |
+| [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](kb/02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md) | `market-microstructure` | `strategy` | `practitioner` | A 股 ETF 套利的边界不在溢价率而在 PCF：现金替代标志决定谁承担成分股买不到的成本，15 秒 IOPV 的现金项只是预估，真实结算是 T+1 公布的现金差额；LOF 再叠加深市双登记系统与限购，100 元申购遇 5 元最低佣金即 5% 瞬时损耗。 |
 | [跨市场领先-滞后（Lead-Lag）套利与防御：价格发现层级、延迟悬崖与毒流博弈](kb/02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md) | `market-microstructure` | `strategy` | `empirical` | 同一资产在不同交易所存在毫秒至秒级价格发现滞后；进攻端靠 Taker 狙击慢盘口但受高费率墙、延迟悬崖与反毒流反制，更可持续的高阶用法是将其转为 0 费 Maker 的防御性公允价预言机。 |
 | [ETF 一二级市场套利与授权参与人（AP）申赎机制：公允净值、流动性错配与失效边界](kb/02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md) | `market-microstructure` | `strategy` | `peer-reviewed` | ETF 价格锚定底层一篮子资产依赖授权参与人（AP）在一级市场实物/现金申赎与二级市场做市对冲；但债券等流动性错配资产与跨境额度受限品种在极端压力下会出现巨幅折溢价，无 AP 通道的散户不可盲目做折溢价收敛。 |
 | [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md) | `market-microstructure` | `strategy` | `peer-reviewed` | 通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。 |
 | [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md) | `market-microstructure` | `strategy` | `empirical` | 系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。 |
 | [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](kb/02-strategies/market-microstructure/prediction-market-clob-market-making.md) | `market-microstructure` | `strategy` | `practitioner` | 预测市场做市是 Yes/No/USDC 三资产有界区间库存问题：规则含 p(1-p) 分类费率与奖励评分；A-S 在边界失效，源码审计揭示 poly-market-maker 重复报价、bs-p 填充项分母错写 k、poly-maker 奖励带压制毒性防守。 |
+| [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](kb/02-strategies/multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md) | `multi-asset` | `strategy` | `practitioner` | 股指期货基差 ≈ 资金成本 − 分红 − 对冲压力三者的合成；滚贴水指增的真实超额必须对全收益指数核算，忽略分红项会产生约等于股息率的虚假 alpha，忽略保证金闲置现金与日内误触平今 10 倍手续费则会把它吃回去。 |
+| [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](kb/02-strategies/multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md) | `multi-asset` | `strategy` | `empirical` | A 股可转债是 T+0、免印花税、±20% 涨跌幅的条款博弈品种；双低 = 价格 + 100×转股溢价率，其价格敏感度 1+100/CV 在低价券上放大到 2–3 倍，越便宜越危险，必须叠加四道信用排除门槛才可用。 |
 | [可转债套利与慢速资本（TF 分解、Delta 中性 Carry 与套利崩溃）](kb/02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) | `multi-asset` | `strategy` | `peer-reviewed` | 可转债套利的多头是含信用风险的混合证券、空头是股票与借券：TF 分解把债底按 r+s 贴现、转股价值按 r 贴现，收益来自票息加返息减融资与借券费的正负 carry、Gamma 凸性与便宜度收敛；致命处在融资 haircut 骤升时慢速资本来不及进场，价差可持续数月。 |
 | [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md) | `multi-asset` | `strategy` | `peer-reviewed` | 同一企业的股票、公司债与 CDS 是同一资产的不同索取权，却由高度割裂的交易群体定价；股票特质动量向高收益/投资级公司债缓慢溢出，而银行贷后知情流推动 CDS 利差在重大信用恶化前显著领先股票下跌。 |
 | [跨资产套息与全球套息因子（Cross-Asset Carry / GCAR）](kb/02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md) | `multi-asset` | `strategy` | `peer-reviewed` | 用“价格不变时还能拿到多少收益”这一无模型定义统一股票、债券、商品、外汇、信用与期权的 carry，做多高套息、做空负套息并按波动率加权合成全球套息因子；单资产夏普约 0.5–0.9，组合层越过 1.0，代价是危机中的跨资产同步回撤。 |
@@ -215,6 +218,7 @@ python3 scripts/kb.py map
 | [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md) | `market-rules` | `concept` | `practitioner` | 程序化交易须先报告后交易、重大变更即报；高频交易按单账户申报加撤单每秒 ≥300 笔或单日 ≥20,000 笔认定，附带额外报告、更严监控与差异化收费；四类异常行为应在下单通道上用双窗口限流器事前拦截。 |
 | [税务批次（Tax Lots）、成本基础与券商年结对账规范](kb/04-execution-microstructure/tax-lots-cost-basis-and-broker-reconciliation.md) | `market-rules` | `checklist` | `practitioner` | 高换手与跨年实盘若缺少独立税务批次台账，极易在年结时与券商 1099-B 或分红预扣产生巨额差异；本卡梳理分辖区规则要点、FIFO 与特定批次成本基数核算、公司行动分摊及 5 项必查对账清单。 |
 | [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md) | `market-rules` | `concept` | `practitioner` | 梳理美股（美国司法辖区）实盘最常触发限仓、强平与税务亏损的五大制度：T+1 与 GFV、FINRA 4210 废除 25,000 美元 PDT 门槛（券商迁移过渡期至 2027-10-20）、Reg T 与组合保证金、MWCB/LULD 熔断及 61 天洗售与增发稀释。 |
+| [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](kb/04-execution-microstructure/hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md) | `market-structure` | `concept` | `practitioner` | 港股量化的成本与风险结构由三件事决定：牛熊证 MCE 在标的触及收回价时强制收回且残值按观察期极值结算、CAS 第二阶段价限是 16:06 盘口区间而非固定百分比、正股往返法定规费 21.7 bps 是 ETF 与牛熊证 1.7 bps 的 12.8 倍。 |
 | [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md) | `onchain` | `concept` | `peer-reviewed` | 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。 |
 | [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md) | `onchain` | `concept` | `practitioner` | 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。 |
 | [预测市场微结构与错价套利](kb/04-execution-microstructure/prediction-markets.md) | `onchain` | `concept` | `empirical` | 预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。 |

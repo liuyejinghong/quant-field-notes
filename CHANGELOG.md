@@ -2,9 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-12（282 篇）
+## Unreleased · 2026-12-13（286 篇）
 
+- **新增**：`strat-china-convertible-bonds-clauses-double-low-and-credit-risk`、`strat-cffex-index-futures-discount-dividend-and-roll-enhancement`、`strat-china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage`、`exec-hkex-microstructure-cbbc-mce-cas-and-trading-frictions`（补齐 A 股可转债条款博弈与违约排雷、中金所股指期货贴水与滚贴水核算、沪深 ETF PCF / LOF-QDII 限购套利及港股牛熊证 MCE / CAS / 价位表新规）
 - **新增**：`sys-market-data-ingestion-lob-sync-and-calendars`、`sys-strategy-incubation-decay-and-override-accounting`、`sys-trading-observability-alerting-and-dms`、`sys-trading-infrastructure-opsec-and-supply-chain`（补齐 0→1 实盘工程、策略孵化、监控告警/死人开关与基础设施安全）
+- **优化**：`bt-ashare-backtest-fill-realism-and-frictions` 补齐可转债独立 `T+0` / 零印花税 / 价格笼子外链指针
 - **工具**：`ethan-audit` 与 `ethan-diagnose` 升级至 v0.3.1，收紧样本外损失门禁、多周期覆盖与 33 项边界加固；新增每日聚合自动发版工作流（`vX.Y.Z+1`）
 
 ## v1.2.0 · 2026-12-12（278 篇）

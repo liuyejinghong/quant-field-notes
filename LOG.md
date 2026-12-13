@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成「中国本土与港股实战量化赛道（B 路线）」扩库、沪深/中金所/港交所一手规则核验与 4 仓 `gh api` 源码审计（全库由 **282 张 → 286 张**，新增 4 张正交原子卡、定向合入 `bt-ashare-backtest-fill-realism-and-frictions`、完成 6 张存量关联卡双向互链并增补 6 组原子同义词）：
+  - `strat-china-convertible-bonds-clauses-double-low-and-credit-risk`（新建）：2022-08-01 可转债新规微结构（`T+0`/免印花税/首日连续竞价 `+57.3%/-43.3%` 废单与 `±20%/±30%` 临停/次日起 `±20%`/`Z` 标识与 3 日纯转股窗）、2025 上交所 12 号/深交所 15 号强赎不赎回 3 个月冷却期与下修 2/3 回避表决及法定 vs 契约底线、Zhu–Chen–Langrené (2026 *JCAM* Vol. 494) PPDE 锚点、双低四项偏导拆解与负溢价 `T+1` 陷阱、2024 搜特/蓝盾/岭南/鸿达/广汇违约尸检与四道信用排除门槛、`akshare/bond/bond_zh_cov.py` 实读边界。
+  - `strat-cffex-index-futures-discount-dividend-and-roll-enhancement`（新建）：中金所 `IH/IF/IC/IM` 合约与 2023-03-20 平今 10 倍费率及逐笔“先平当日新开仓、再平历史仓”核算规则、`vnpy_ctp` 投机标志硬编码实读、指数点位分红量纲 $\Delta S_j = S_t w_j D_j / P_j$ 滚存剥离、年化基差三分分解与对标全收益指数（`H00016`/`H00300`/`H00905`/`H00852`）净超额方程、Yang et al. (2025 *JFM* 45(12)) ETF 期权 PCD 边界与 Shi & Gong (2023) 风险溢出锚点。
+  - `strat-china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage`（新建）：沪深 ETF PCF 四类现金替代标志（禁止/允许/必须/退补）及沪深跨市场差异、15 秒 IOPV 预估现金 vs `T+1` 现金差额、8% 权重股三连板致 `+0.80%` 翻亏 `-1.85%` 算术陷阱、深市 LOF 双登记系统（证券登记 vs TA）与 `T+2/T+3` 交收、“一拖六”登记上限 vs 券商挂接收缩、证监会外扣法收益方程及百元限购遇 5 元最低卖出佣金 `-5%` 双杀。
+  - `exec-hkex-microstructure-cbbc-mce-cas-and-trading-frictions`（新建）：港交所牛熊证全时段 MCE（含标的 CAS 触发与 Post-MCE 强制撤单）、Category N/R 残值与顺延至紧接下一交易时段的观察期（午市/CAS 触发延至次日 12:00）、发行商观察期平仓反身性与跳空穿仓缺口风险、CAS 四阶段（5 快照中位数、`±5%`、`16:06 [最高买价, 最低卖价]` 纠偏 `±2%` 误传、卖空 `>= P_ref` ALO 锁死空集）、POS/VCM/碎股拒单、正股 21.7 bps vs ETF/CBBC 1.7 bps（12.8×）费率断层、2025-08-04 / 2026-08-03 阶梯价位表两阶段改革及 `FutunnOpen/py-futu-api` 源码实读。
+  - `bt-ashare-backtest-fill-realism-and-frictions`（合入）：补充可转债独立规则外链注记与双向互链。
+
 - **2026-12-12** `[expand]`：完成「0→1 量化实盘工程、策略孵化、可观测性与基础设施 OpSec（A 路线）」扩库、交易所官方规格核验与 8 仓 `gh api` 源码审计（全库由 **278 张 → 282 张**，新增 `06-research-systems` 4 张正交原子卡、完成 7 张存量关联卡双向互链并增补 10 组原子同义词）：
   - `sys-market-data-ingestion-lob-sync-and-calendars`（新建）：时间五元组契约、欧美 DST 错位周、CME 17:00 CT 与 `vnpy_ctp` 大商所夜盘 `ActionDay` 实读、NYSE 2025-01-09 临时休市与 `exchange_calendars/us_holidays.py:376`、跨所 L2 订单簿状态机与 `hftbacktest` `pu != prev_u` 注释缺口实读、IIR 预热截断闭式与在线离线同源。
   - `sys-strategy-incubation-decay-and-override-accounting`（新建）：Shadow/Paper/Canary/Scaling 四阶段门禁、Lo (2002) 与 Bailey–López de Prado (2012) PSR/MinTRL 对比 Canary 滑点功效样本量、Wald (1945) SPRT / Page (1954) CUSUM 在线衰减与贝叶斯收缩定仓、Dietvorst et al. (2015) 算法厌恶与 Harvey et al. (2017) HFR 9,137 基金口径及人工干预双账本。

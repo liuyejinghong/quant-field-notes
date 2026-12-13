@@ -120,3 +120,6 @@ $$\frac{\Delta E}{E} = L \cdot \frac{\Delta V}{V}, \qquad L \approx \frac{1}{0.2
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
 - [期货主力合约换月规则、复权方法与展期成本陷阱](../commodities/futures-roll-and-continuous-contracts.md)
 - [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](../../06-research-systems/one-person-hedge-fund-economics-and-architecture.md)
+- [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](../multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md)
+- [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](../multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md)
+- [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)

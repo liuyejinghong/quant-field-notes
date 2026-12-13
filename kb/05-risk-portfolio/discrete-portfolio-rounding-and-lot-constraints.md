@@ -110,3 +110,4 @@ print("joint:", audit_discrete_portfolio(targets, [100, 200, -100, -200], prices
 - [交易缓冲区与换手速度限制](buffering-and-turnover-speed-limit.md)
 - [期货与永续合约保证金仓位计算](futures-and-margin-sizing.md)
 - [滑点分解与交易成本分析（TCA）](../04-execution-microstructure/slippage-decomposition-tca.md)
+- [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](../04-execution-microstructure/hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)

@@ -93,3 +93,5 @@ Haddad, Moreira & Muir（2021，*RFS*）研究了 2020 年 3 月新冠流动性�
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](../../04-execution-microstructure/slippage-decomposition-tca.md)
 - [美股订单路由、Wholesaler 内部化与 PFOF](../../04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md)
 - [数字资产财库（DAT）币股 mNAV 溢价与稀释博弈](../equities/digital-asset-treasury-mnav-and-dilution.md)
+- [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
+- [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](../../04-execution-microstructure/hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)
