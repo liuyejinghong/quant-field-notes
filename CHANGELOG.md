@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（294 篇）
+## Unreleased · 2026-12-13（297 篇）
 
+- **新增**：`exec-ems-parent-child-fsm-iceberg-and-crash-resumption`、`exec-multi-venue-sor-latency-equalization-and-collateral-routing`、`sys-multi-venue-adapter-semantic-leaks-and-capability-matrix`（补齐 EMS 母子单零超额成交状态机/冰山单/崩溃断点续传、跨场所智能路由 SOR 延迟均衡化与抵押品影子成本、多交易所统一抽象层八维语义泄露与显式能力矩阵）
 - **新增**：`sys-pre-trade-risk-gateway-15c3-5-and-kill-switches`、`sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting`、`exec-self-trade-prevention-stp-smp-and-wash-trade-compliance`、`sys-exchange-rate-limit-governance-token-buckets-and-priority-queuing`（补齐多策略中台事前硬风控网关与四级 Kill Switch、虚拟子账本与内部净额化归因、跨场所原生 STP/SMP 与洗售合规、网关闭环限频与 P0 预留撤单优先队列）
 - **新增**：`exec-us-stock-loan-reg-sho-rebate-and-buy-in-mechanics`、`risk-prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs`、`case-archegos-2021-trs-hidden-leverage-and-pb-fire-sale`、`case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022`（补齐美股融券 Reg SHO `T+1` 强平与负返息、主经纪商组合保证金 TIMS/SPAN 2 与 140% 再抵押/TRS、Archegos 2021 与 WTI 负油价/LME 镍逼空撤单尸检）
 - **新增**：`strat-china-convertible-bonds-clauses-double-low-and-credit-risk`、`strat-cffex-index-futures-discount-dividend-and-roll-enhancement`、`strat-china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage`、`exec-hkex-microstructure-cbbc-mce-cas-and-trading-frictions`（补齐 A 股可转债条款博弈与违约排雷、中金所股指期货贴水与滚贴水核算、沪深 ETF PCF / LOF-QDII 限购套利及港股牛熊证 MCE / CAS / 价位表新规）

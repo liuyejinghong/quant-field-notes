@@ -139,5 +139,6 @@ $$
 - [美股账户、结算、保证金与熔断制度实务](us-equities-account-margin-settlement-and-luld-rules.md)
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](multi-venue-sor-latency-equalization-and-collateral-routing.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](latency-arbitrage-races-and-market-design.md)
 - [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](hft-firm-economics-and-speed-hierarchy.md)

@@ -1999,5 +1999,33 @@
     "令牌桶",
     "优先队列",
     "撤单配额"
+  ],
+  [
+    "ems",
+    "parent-child-orders",
+    "iceberg",
+    "crash-recovery",
+    "母子单",
+    "冰山单",
+    "断点续传",
+    "执行引擎"
+  ],
+  [
+    "smart-order-routing",
+    "sor",
+    "latency-equalization",
+    "ghost-liquidity",
+    "reg-nms",
+    "智能路由",
+    "延迟均衡化",
+    "幽灵流动性"
+  ],
+  [
+    "exchange-adapter",
+    "leaky-abstraction",
+    "capability-matrix",
+    "语义泄露",
+    "能力矩阵",
+    "场所适配器"
   ]
 ]

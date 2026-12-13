@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成「量化执行引擎（EMS）母子单状态机、跨场所智能订单路由（SOR）与多交易所抽象层语义泄露防坑（Wave E）」扩库、顶刊/专利/SEC Reg NMS 与跨场所 API 一手核验及 `ccxt` / `NautilusTrader` 真实 Issue 实读（全库由 **294 张 → 297 张**，新增 3 张正交原子卡、完成 6 张存量关联卡双向互链并增补 3 组原子同义词）：
+  - `exec-ems-parent-child-fsm-iceberg-and-crash-resumption`（新建）：Van Kervel & Menkveld (2019 *JF*) 顺风交易实证、严格零超额成交五桶守恒不变量与 `CancelReject` / STP 双分支分流防双释放、追单三重熔断（次数/停留/到达价滑点与三上界追赶封顶）、CME `Tag 1138` / NASDAQ `Rule 4703` / Binance `ICEBERG_PARTS` / Deribit 隐藏部按 Taker 收费对照与客户端随机化合成冰山单，以及 Pre-Dispatch WAL + 墓碑表崩溃断点续传。
+  - `exec-multi-venue-sor-latency-equalization-and-collateral-routing`（新建）：Make-Take vs Inverted 费率与 Markout 修正合并簿、Cont & Kukanov (2017 *QF*) 期望成交量口径凸路由配置、Van Kervel (2015 *RFS*) 幽灵流动性与 RBC THOR (`US9940670B2`) 错峰发包延迟均衡化及高抖动公网失效边界、SEC Reg NMS `Rule 611` / `611(b)(5)` ISO / `611(b)(8)` 1 秒闪烁报价例外与 NASDAQ `MinQty` 防试探，以及加密分立保证金池的增量保证金抵押品影子成本路由目标函数。
+  - `sys-multi-venue-adapter-semantic-leaks-and-capability-matrix`（新建）：实读 `ccxt #31450`（Hyperliquid `expiresAfter` 缺失）与 `NautilusTrader #5275`（OKX 条件单误发至 `amend-order` 丢触发价），全景拆解八维跨所语义泄露（Deribit/Cboe `PostOnly` 滑价、`ReduceOnly` 与 Hedge Mode `-1106`/`-2022`、原生保优 `Amend` vs `Cancel-Replace`、`clOrdId`/`cloid` 编码冲突、终态原因码坍缩、`ctVal` 面值与现货买入基础币计佣粉尘、`workingType` 触发口径），给出显式边界表 + `VenueCapabilityDescriptor` + 启动期 Fail-Fast 契约握手三层架构。
+
 - **2026-12-13** `[expand]`：完成「多策略量化交易中台架构：事前风控网关、虚拟子账本与内部净额化、自成交防范（STP/SMP）及网关限频调度（Wave D）」扩库、监管与跨场所 API 一手规格核验及 `NautilusTrader` / `QuantConnect/Lean` 源码实读（全库由 **290 张 → 294 张**，新增 4 张正交原子卡、完成 6 张存量关联卡双向互链并增补 4 组原子同义词）：
   - `sys-pre-trade-risk-gateway-15c3-5-and-kill-switches`（新建）：SEC Rule `15c3-5`（`17 CFR § 240.15c3-5`、`Release No. 34-63241` 及做市商报价覆盖 FAQ）与 FIA 2024 蓝本、五道内联确定性硬校验（新鲜度 Fail-Closed、双向胖手指价格箍、名义与深度上限、最坏在途挂单仓位/保证金预扣、严格 `reduceOnly` 与死循环/OTR 熔断）、`NautilusTrader`（`crates/risk/src/engine/mod.rs`、`TradingState`、PR `#5184`/`#4761`）vs `LEAN` 双层对照及四级 Kill Switch 状态机。
   - `sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting`（新建）：多策略共享物理净仓下的原生止损冲突反例、含残差袖套 `s=0` 的双层账本守恒律、Pro-Rata 与最大余数法成交/费用分摊、带符号永续资金费穿透核算与非对称借券费制度、内部净额化成本节省与快慢策略反逆向选择转移定价（同频分层/延迟盯市价/双账本）、Target-to-Delta 聚合与投资顾问法 `Section 206(3)` / `Rule 17a-7` 跨基金红线。

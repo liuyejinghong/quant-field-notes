@@ -145,6 +145,8 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md)
 - [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](../04-execution-microstructure/self-trade-prevention-stp-smp-and-wash-trade-compliance.md)
 - [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)
+- [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](../04-execution-microstructure/ems-parent-child-fsm-iceberg-and-crash-resumption.md)
+- [多交易所统一抽象层的语义泄露与能力矩阵架构](multi-venue-adapter-semantic-leaks-and-capability-matrix.md)
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](low-latency-cpp-rust-quant-basics.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道装配表与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂](host-failover-dr-and-single-writer-guard.md)

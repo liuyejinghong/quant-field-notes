@@ -70,5 +70,6 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 
 - [VWAP、Anchored VWAP 与机构成交基准偏离](../09-indicators-factors/vwap-and-anchored-vwap.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 与平方根冲击定律](market-impact-kyle-amihud-sqrt.md)
-- [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
-- [Maker-First 被动执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](slippage-decomposition-tca.md)
+- [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
+- [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](ems-parent-child-fsm-iceberg-and-crash-resumption.md)

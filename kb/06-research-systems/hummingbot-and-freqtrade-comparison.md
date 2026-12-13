@@ -84,5 +84,6 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [马丁格尔、定投 DCA 与反马丁加仓](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)
 - [Passivbot 架构审计](passivbot-architecture.md)
+- [多交易所统一抽象层的语义泄露与能力矩阵架构](multi-venue-adapter-semantic-leaks-and-capability-matrix.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
