@@ -14,7 +14,7 @@
 - [sources/README.md](sources/README.md): External source registry and licenses.
 
 ## Knowledge Domains
-### 01-foundations — 数理基础与术语 (Foundations & Glossary) [22]
+### 01-foundations — 数理基础与术语 (Foundations & Glossary) [23]
 - [术语表](kb/01-foundations/glossary.md): 用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。
 - [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md): 金融机器学习的核心瓶颈不是模型表达能力，而是极低信噪比、非平稳性与标签重叠泄露；胜负取决于正则化、Purged/Embargoed 验证与扣费后净夏普，而非训练准确率。
 - [交易者的期权数学](kb/01-foundations/options-math.md): 期权本质是对未来已实现波动率与分布偏度的定价合约；掌握看涨看跌平价、Black-Scholes 希腊字母及 Gamma-Theta 动态对冲盈亏方程，才能把波动率差价转化为稳定策略。
@@ -25,6 +25,7 @@
 - [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md): 金融特征高度共线会导致严重替代效应，稀释单个特征的树分裂权重；MDA 必须在样本外计算，而聚类特征重要性通过先分组再打乱解决共线性稀释问题。
 - [分数阶差分：在平稳性与历史记忆之间寻找平衡](kb/01-foundations/fractional-differentiation.md): 传统一阶整数差分虽能使价格序列平稳，却彻底抹去了长期支撑阻力与趋势记忆；固定窗口分数阶差分通过寻找最小平稳阶数 d*，同时保留最大历史记忆。
 - [信息驱动 K 线：成交量柱、成交额柱、Tick 不平衡柱 TIB 对比时间柱](kb/01-foundations/information-driven-bars.md): 时间柱按物理时钟等距采样，导致冷清时段过采样而剧烈行情欠采样；成交额柱与信息不平衡柱按市场信息流速率采样，能显著恢复收益正态性与同方差性。
+- [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](kb/01-foundations/online-learning-concept-drift-and-expert-aggregation.md): 在线学习的收益来自单步适应，代价是把方差与换手一并放大；遗忘因子、混合地板与漂移阈值三个旋钮决定了它是稳健自适应还是噪声放大器。
 - [重叠标签并发度、样本唯一性与序列自助抽样](kb/01-foundations/sample-weights-and-uniqueness.md): 金融标签跨越多个连续时间步且彼此重叠，违反了经典 ML 的 IID 假设；通过并发度加权与序列自助抽样（Sequential Bootstrap）可防止高度冗余样本主导模型训练。
 - [三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架](kb/01-foundations/triple-barrier-and-meta-labeling.md): 三栏位标签用动态波动率止盈/止损与最大持仓时间取代固定周期收益率标签；元标签则把方向预测与仓位大小（是否过滤该信号）解耦为两阶段模型。
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md): 突破 BSM 常数波动率假设必须引入随机波动率（Heston）与微笑参数化（SABR），但两者在工程落地中分别面临复对数分支割线跳跃（Little Heston Trap）与深度虚值负概率密度陷阱；拆解维护 26 年的开源标准库 QuantLib 的核心定价解耦架构与使用边界。
@@ -230,7 +231,7 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [44]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [45]
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md): 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md): 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。
 - [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md): AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。
@@ -261,6 +262,7 @@
 - [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md): Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操作系统；迁移到加密市场应借其分层研究链路、Score 评价体系与滚动实验纪律，而绝不照搬其股票默认标签与 Alpha158 配置。
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md): 系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。
 - [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md): 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–70% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。
+- [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md): RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。
 - [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md): 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。
 - [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md): 多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。
 - [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](kb/06-research-systems/fixed-point-arithmetic-and-deterministic-rounding.md): 交易数值层的正确性不靠“小心处理浮点”，而靠三条结构约束：金额只走整数或十进制定点、乘除先加宽再回缩、每次取整的残差进独立方差科目。
@@ -311,10 +313,11 @@
 - [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md): 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [27]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [28]
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md): Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md): 因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。
 - [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](kb/09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md): 公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。
+- [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](kb/09-indicators-factors/ranking-losses-conformal-prediction-and-factor-crowding.md): 截面预测的损失函数、区间的不确定性校准与因子的共线处理是三件独立的事；把它们混成一个端到端目标，是宽截面过拟合的主要来源。
 - [WorldQuant Alpha101 公式化因子体系、算子排雷与衰减规律](kb/09-indicators-factors/worldquant-101-alphas.md): WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md): Heikin-Ashi 与 Renko 通过平滑或等幅离散重采样过滤噪声，但在合成 Bar 上直接按合成开盘/收盘价撮合回测会产生严重脱离真实盘口的虚假高夏普幻觉。
 - [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md): 将数字信号处理（巴特沃斯低通、高通去趋势与希尔伯特相位自适应）引入金融序列降噪；核心优势是极低群延迟与抗混叠，核心失效点在于金融周期非平稳漂移。

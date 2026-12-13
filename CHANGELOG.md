@@ -2,7 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（308 篇）
+## Unreleased · 2026-12-13（311 篇）
+
+- **新增**：`sys-rl-for-execution-market-making-and-portfolio-control`、`found-online-learning-concept-drift-and-expert-aggregation`、`ind-ranking-losses-conformal-prediction-and-factor-crowding`（补齐量化 ML 与多因子深水区：RL 拆单/做市/Deep Hedging 与 CQL/IQL 离线边界、遗忘因子 RLS/FTRL/Fixed-Share/ADWIN 在线自适应与 GARCH 假阳性、截面排序损失/ACI-EnbPI 共形缩仓/Löwdin 对称正交与因子拥挤/Factor Timing 边界）
 
 - **新增**：`sys-pms-portfolio-rebalance-engine-and-solver-fallback`、`sys-pit-feature-store-asof-join-and-scheduling-dag`、`sys-post-trade-clearing-drop-copy-and-four-way-reconciliation`、`sys-realtime-portfolio-risk-greeks-and-stress-streaming`（完成交易系统工程上下游收官：补齐 PMS 求解器四级降级与三资源原子预锁、双时态 Feature Store PIT As-Of Join 与 DST 调度防线、T+1 四方清算与 Drop Copy 自动分诊、盘中双速增量实时风险/Greeks 与滞回带自动去杠杆）
 - **优化**：`sys-multi-venue-adapter-semantic-leaks-and-capability-matrix` 增补 IBKR TWS API 双超速失败姿态/1100–1102 恢复语义与 CCXT Pro 盘口同步暗坑

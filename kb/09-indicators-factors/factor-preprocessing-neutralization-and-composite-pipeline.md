@@ -105,3 +105,4 @@ $$\text{IC}_t = \rho_S\left(\mathbf{f}_t,\ \mathbf{r}_{t \to t+k}\right), \qquad
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
 - [案例拆解：A 股异象复现](../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
+- [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](ranking-losses-conformal-prediction-and-factor-crowding.md)

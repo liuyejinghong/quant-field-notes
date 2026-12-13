@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-13** `[expand]`：完成「量化机器学习与多因子深水区（Wave I）」扩库、顶刊/顶会文献核验与源码实读（`AI4Finance-Foundation/FinRL` MIT、`jpmorganchase/abides-jpmc-public` BSD-3-Clause 已归档只读、`online-ml/river` BSD-3-Clause、`scikit-learn-contrib/MAPIE` BSD-3-Clause），经 GLM-5.4 盲审与干净上下文复审全绿清零（全库由 **308 张 → 311 张**，新增 3 张正交深度卡、完成 3 张关联卡双向互链并增补 3 组原子同义词）：
+  - `sys-rl-for-execution-market-making-and-portfolio-control`（新建）：拆单/做市/Deep Hedging 三类 MDP 对照、Offline RL（CQL/IQL）防外推方程、实读 FinRL 仅含线性比例费与 `hmax`/`turbulence_threshold` 对比 ABIDES 多代理 LOB、Reward Hacking 与样本效率/非平稳悖论。
+  - `found-online-learning-concept-drift-and-expert-aggregation`（新建）：指数遗忘 RLS（Sherman-Morrison、记忆长度 $L_\lambda$ vs Kish、协方差风积与正则/泄漏修法）、OGD/FTRL-Proximal、Hedge/Fixed-Share 复活时间尺度、OLMAR/PAMR 扣费证伪、ADWIN/Page-Hinkley/KSWIN 与 GARCH 自相关假阳性标定。
+  - `ind-ranking-losses-conformal-prediction-and-factor-crowding`（新建）：MSE 错配与 RankNet/LambdaRank/ListNet/可微 IC/端到端夏普损失边界、非交换时序共形预测 ACI（望远镜界与 $h$ 步延迟对齐）与 EnbPI（MAPIE `TimeSeriesRegressor` / `adapt_conformal_inference()`）、Lou & Polk Comomentum、Löwdin 对称正交 $F S^{-1/2}$（顺序不变/最小 Frobenius 偏离/共线噪声放大）及 Asness et al. Factor Timing 样本外边界。
+
 - **2026-12-13** `[expand]`：完成「量化交易系统工程收官篇（Wave H）」扩库、顶刊/监管/求解器与源码实读审计（`osqp/osqp` Apache-2.0、`oxfordcontrol/Clarabel.rs` Apache-2.0、`cvxgrp/cvxportfolio` GPL-3.0、`ccxt/ccxt` MIT、`ib-api-reloaded/ib_async` BSD-2-Clause），经 GLM-5.4 独立盲审与干净上下文复核清零全部 P0/P1（全库由 **304 张 → 308 张**，新增 `06-research-systems` 4 张正交架构卡、增量合入 1 张存量卡、完成 4 张关联卡双向互链并增补 4 组原子同义词）：
   - `sys-pms-portfolio-rebalance-engine-and-solver-fallback`（新建）：OSQP/Clarabel/CVXPY/`cvxportfolio` 数值契约与 4 级确定性降级阶梯、三资源原子预锁（含乘数 $m_i$ 与逐券封顶名义额回流缩放 $\theta$）及篮子买卖进度同步门控。
   - `sys-pit-feature-store-asof-join-and-scheduling-dag`（新建）：三时间轴双时态 PIT 语义、Polars/DuckDB（单不等式 ON + `CASE WHEN`/窗口 `QUALIFY`）/Feast（`filter_by_created_timestamp=True`）工程坑、数据就绪门禁、不可变版本回填与 UTC/交易所日历 DST 23h/25h 防线。

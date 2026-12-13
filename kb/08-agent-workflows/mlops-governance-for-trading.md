@@ -68,3 +68,4 @@ summary: "量化 ML 模型在实盘比传统规则策略更容易静默退化：
 - [过拟合审计与六层统计检测](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [行情与因子数据入库前的 8 项质量审计 SOP](data-quality-audit-sop.md)
 - [实盘策略升级、参数热切换与灰度回滚变更规范](production-strategy-change-control.md)
+- [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](../01-foundations/online-learning-concept-drift-and-expert-aggregation.md)

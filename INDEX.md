@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **308** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **311** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -14,20 +14,20 @@ python3 scripts/kb.py map
 
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
-| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 22 |
+| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 23 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 105 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 23 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 44 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 45 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 27 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 28 |
 
 ## 多维快速入口（按市场 / 类型）
 
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (214) · `futures` (150) · `crypto-perp` (147) · `multi-asset` (124) · `crypto-spot` (90) · `fx` (34) · `options` (33) · `commodities` (11) · `crypto` (11) · `defi` (9) · `fixed-income` (8) · `prediction-markets` (7)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (89) · `architecture` (49) · `indicator` (24) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (217) · `futures` (153) · `crypto-perp` (150) · `multi-asset` (127) · `crypto-spot` (90) · `options` (34) · `fx` (34) · `commodities` (11) · `crypto` (11) · `defi` (9) · `fixed-income` (8) · `prediction-markets` (7)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`strategy` (96) · `concept` (91) · `architecture` (50) · `indicator` (24) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -44,6 +44,7 @@ python3 scripts/kb.py map
 | [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md) | `afml` | `concept` | `peer-reviewed` | 金融特征高度共线会导致严重替代效应，稀释单个特征的树分裂权重；MDA 必须在样本外计算，而聚类特征重要性通过先分组再打乱解决共线性稀释问题。 |
 | [分数阶差分：在平稳性与历史记忆之间寻找平衡](kb/01-foundations/fractional-differentiation.md) | `afml` | `concept` | `peer-reviewed` | 传统一阶整数差分虽能使价格序列平稳，却彻底抹去了长期支撑阻力与趋势记忆；固定窗口分数阶差分通过寻找最小平稳阶数 d*，同时保留最大历史记忆。 |
 | [信息驱动 K 线：成交量柱、成交额柱、Tick 不平衡柱 TIB 对比时间柱](kb/01-foundations/information-driven-bars.md) | `afml` | `concept` | `peer-reviewed` | 时间柱按物理时钟等距采样，导致冷清时段过采样而剧烈行情欠采样；成交额柱与信息不平衡柱按市场信息流速率采样，能显著恢复收益正态性与同方差性。 |
+| [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](kb/01-foundations/online-learning-concept-drift-and-expert-aggregation.md) | `afml` | `concept` | `peer-reviewed` | 在线学习的收益来自单步适应，代价是把方差与换手一并放大；遗忘因子、混合地板与漂移阈值三个旋钮决定了它是稳健自适应还是噪声放大器。 |
 | [重叠标签并发度、样本唯一性与序列自助抽样](kb/01-foundations/sample-weights-and-uniqueness.md) | `afml` | `concept` | `peer-reviewed` | 金融标签跨越多个连续时间步且彼此重叠，违反了经典 ML 的 IID 假设；通过并发度加权与序列自助抽样（Sequential Bootstrap）可防止高度冗余样本主导模型训练。 |
 | [三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架](kb/01-foundations/triple-barrier-and-meta-labeling.md) | `afml` | `concept` | `peer-reviewed` | 三栏位标签用动态波动率止盈/止损与最大持仓时间取代固定周期收益率标签；元标签则把方向预测与仓位大小（是否过滤该信号）解耦为两阶段模型。 |
 | [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md) | `derivatives-pricing` | `concept` | `peer-reviewed` | 突破 BSM 常数波动率假设必须引入随机波动率（Heston）与微笑参数化（SABR），但两者在工程落地中分别面临复对数分支割线跳跃（Little Heston Trap）与深度虚值负概率密度陷阱；拆解维护 26 年的开源标准库 QuantLib 的核心定价解耦架构与使用边界。 |
@@ -300,6 +301,7 @@ python3 scripts/kb.py map
 | [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md) | `frameworks` | `architecture` | `practitioner` | Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操作系统；迁移到加密市场应借其分层研究链路、Score 评价体系与滚动实验纪律，而绝不照搬其股票默认标签与 Alpha158 配置。 |
 | [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md) | `institutional-architecture` | `architecture` | `practitioner` | 系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。 |
 | [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md) | `ml-microstructure` | `architecture` | `peer-reviewed` | 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–70% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。 |
+| [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md) | `modeling` | `architecture` | `peer-reviewed` | RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。 |
 | [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md) | `modeling` | `concept` | `empirical` | 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。 |
 | [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md) | `multi-strategy` | `architecture` | `practitioner` | 多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。 |
 | [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](kb/06-research-systems/fixed-point-arithmetic-and-deterministic-rounding.md) | `numerical-kernel` | `architecture` | `practitioner` | 交易数值层的正确性不靠“小心处理浮点”，而靠三条结构约束：金额只走整数或十进制定点、乘除先加宽再回缩、每次取整的残差进独立方差科目。 |
@@ -366,6 +368,7 @@ python3 scripts/kb.py map
 | [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md) | `alpha-factors` | `indicator` | `empirical` | Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。 |
 | [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md) | `alpha-factors` | `concept` | `practitioner` | 因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。 |
 | [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](kb/09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md) | `alpha-factors` | `pitfall` | `practitioner` | 公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。 |
+| [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](kb/09-indicators-factors/ranking-losses-conformal-prediction-and-factor-crowding.md) | `alpha-factors` | `concept` | `peer-reviewed` | 截面预测的损失函数、区间的不确定性校准与因子的共线处理是三件独立的事；把它们混成一个端到端目标，是宽截面过拟合的主要来源。 |
 | [WorldQuant Alpha101 公式化因子体系、算子排雷与衰减规律](kb/09-indicators-factors/worldquant-101-alphas.md) | `alpha-factors` | `indicator` | `peer-reviewed` | WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。 |
 | [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md) | `bars` | `indicator` | `empirical` | Heikin-Ashi 与 Renko 通过平滑或等幅离散重采样过滤噪声，但在合成 Bar 上直接按合成开盘/收盘价撮合回测会产生严重脱离真实盘口的虚假高夏普幻觉。 |
 | [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md) | `dsp-filters` | `indicator` | `practitioner` | 将数字信号处理（巴特沃斯低通、高通去趋势与希尔伯特相位自适应）引入金融序列降噪；核心优势是极低群延迟与抗混叠，核心失效点在于金融周期非平稳漂移。 |

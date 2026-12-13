@@ -140,3 +140,4 @@ $$
 - [GitHub 量化交易高含金量开源生态全景](../06-research-systems/open-source-quant-projects-landscape.md)
 - [Barra/Toraniko 多因子风险模型](barra-style-factors.md)
 - [12 个回测陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
+- [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](../06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)

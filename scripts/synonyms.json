@@ -2158,5 +2158,35 @@
     "压力网格",
     "自动去杠杆",
     "隐含波动率反演"
+  ],
+  [
+    "offline-rl",
+    "deep-hedging",
+    "reward-hacking",
+    "abides",
+    "cql",
+    "iql",
+    "深度对冲",
+    "离线强化学习"
+  ],
+  [
+    "online-learning",
+    "forgetting-factor",
+    "adwin",
+    "page-hinkley",
+    "fixed-share",
+    "olmar",
+    "概念漂移",
+    "专家聚合"
+  ],
+  [
+    "learning-to-rank",
+    "lambdarank",
+    "listnet",
+    "enbpi",
+    "comomentum",
+    "symmetric-orthogonalization",
+    "对称正交",
+    "因子拥挤"
   ]
 ]
