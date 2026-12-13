@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（318 篇）
+## Unreleased · 2026-12-13（322 篇）
+
+- **新增**：`ind-typed-gp-and-multiobjective-alpha-mining`、`ind-high-dimensional-financial-feature-extraction`、`sys-alpha-factory-factor-lifecycle-and-dynamic-weighting`、`sys-alpha-factory-institutions-and-open-source-benchmarks`（补齐公式化 Alpha 工厂全链路：强类型遗传规划 STGP/抗膨胀/NSGA-II 与 GP-LLM 源码审计、高频降频 $RSJ$/路径签名/MODWT 因果防泄露/跨资产图特征、六态因子生命周期/固定基线 CUSUM/动态合成过拟合边界、WorldQuant BRAIN/Paleologo 因子中台与 15 个高价值开源仓库许可证矩阵）
+- **优化**：`sys-open-source-quant-projects-landscape` 增补 PySR、路径签名/小波特征与 `OpenSourceAP/CrossSection`、`ReplicationCrisis` 学术复现基准指引
 
 - **新增**：`ind-chan-theory-formalization-and-repainting-audit`、`ind-wyckoff-methodology-quantitative-formalization`、`ind-elliott-wave-and-fibonacci-empirical-falsification`（补齐主观价格行为三大流派量化形式化与去魅：缠论六级递归状态机/确认滞后 R 倍数坍缩/开源 `chan.py` & `czsc` 实读与前缀不变性、威科夫三大定律与 Amihud/CGW/Llorente/Osler 2003–2005 微结构锚定及 Phase 事后贴标隔离、艾略特波浪四重自由度不可证伪性与斐波那契覆盖率幻觉/反面方法学警示）
 

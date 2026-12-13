@@ -194,3 +194,4 @@ $$
 - [实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](../03-backtesting-validation/walk-forward-and-cpcv.md)
 - [案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)
+- [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](alpha-factory-factor-lifecycle-and-dynamic-weighting.md)

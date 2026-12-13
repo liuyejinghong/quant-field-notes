@@ -2254,5 +2254,39 @@
     "波浪理论",
     "斐波那契回撤",
     "数浪"
+  ],
+  [
+    "stgp",
+    "strongly-typed-gp",
+    "nsga-ii",
+    "bloat-control",
+    "tarpeian",
+    "pysr",
+    "deap",
+    "强类型遗传规划",
+    "抗树膨胀",
+    "多目标演化"
+  ],
+  [
+    "path-signature",
+    "rough-path",
+    "modwt",
+    "realized-semivariance",
+    "rsj",
+    "tsfresh",
+    "catch22",
+    "路径签名",
+    "因果小波",
+    "已实现半方差"
+  ],
+  [
+    "alpha-factory",
+    "factor-lifecycle",
+    "worldquant-brain",
+    "replication-crisis",
+    "alpha工厂",
+    "因子生命周期",
+    "因子池治理",
+    "开源因子基准"
   ]
 ]
