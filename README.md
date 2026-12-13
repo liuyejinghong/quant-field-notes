@@ -7,7 +7,7 @@
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
 > - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
-[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
+[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [更新日志](CHANGELOG.md) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 

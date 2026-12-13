@@ -1,0 +1,27 @@
+# 更新日志（Changelog）
+
+面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
+
+## Unreleased · 2026-12-12（282 篇）
+
+- **新增**：`sys-market-data-ingestion-lob-sync-and-calendars`、`sys-strategy-incubation-decay-and-override-accounting`、`sys-trading-observability-alerting-and-dms`、`sys-trading-infrastructure-opsec-and-supply-chain`（补齐 0→1 实盘工程、策略孵化、监控告警/死人开关与基础设施安全）
+- **工具**：`ethan-audit` 与 `ethan-diagnose` 升级至 v0.3.1，收紧样本外损失门禁、多周期覆盖与 33 项边界加固；新增每日聚合自动发版工作流（`vX.Y.Z+1`）
+
+## v1.2.0 · 2026-12-12（278 篇）
+
+- **新增**：正式设立**固定收益**策略子域，新增 `strat-treasury-yield-curve-pca-butterflies-repo-specialness`、`strat-irs-multicurve-ois-negative-swap-spreads-tips`、`strat-corporate-bond-factors-cds-negative-basis-otc`、`strat-agency-mbs-negative-convexity-prepayment-oas-tba`；新增 SPX 0DTE 双卡（`strat-spx-0dte-microstructure-and-dealer-hedging-flows`、`strat-0dte-short-vol-strategies-frictions-and-tail-risks`）与通用方法论双卡（`risk-path-preserving-conditional-sizing`、`ind-volume-confirmation-and-low-volume-desizing`）
+- **优化**：定向合入 `risk-stop-loss-geometry-and-tail-cost`、`wf-quant-research-pipeline`、`bt-monte-carlo-and-permutation-tests`、`case-falsification-log`、`sys-open-source-quant-projects-landscape` 与 `wf-agent-trading-safety-guardrails`（含开源仓源码实读审计）
+- **维护**：全库体检修复 4 处跨卡公式与口径偏差、闭环 7 处单向断链，消除 `SoFR` 与利率 `SOFR` 同形撞词
+
+## v1.1.0 · 2026-12-12（270 篇）
+
+- **新增**：补齐 7 张实盘高频盲区专卡（`risk-cash-flow-and-nav-accounting-twr-mwr`、`risk-discrete-portfolio-rounding-and-lot-constraints`、`risk-fixed-income-risk-units-dv01-krd-convexity`、`exec-tax-lots-cost-basis-and-broker-reconciliation`、`sys-security-master-and-historical-identifiers`、`sys-cross-sectional-realtime-snapshot-and-watermark`、`sys-host-failover-dr-and-single-writer-guard`）及蜡烛图形态实证卡（`ind-japanese-candlestick-patterns-empirical`）
+- **合并**：将 3 张重叠架构薄卡合并收口至 `sys-zero-to-one-trading-system-blueprint`
+- **优化**：纠偏 14 张存量卡的事实、公式与证据分级，清零全部 11 条缺失效边界告警
+- **工具**：修复 `ethan-audit`（防伪造 OOS / 对称收益单位）与 `ethan-diagnose`（精确二分图对账）P0 缺陷；`kb.py` 新增希腊符号归一化、上下文预算与 H3 章节抽读
+
+## v1.0.0 · 2026-12-11（265 篇）
+
+- **新增**：完成七大机构量化流派深度扫库，覆盖 HFT/做市（`exec-latency-arbitrage-races-and-market-design`、`exec-hft-firm-economics-and-speed-hierarchy`）、统计套利/市场中性（`risk-multi-period-portfolio-optimization-and-transaction-costs`、`strat-market-neutral-factor-neutralization-and-idiosyncratic-sizing`）、CTA 趋势凸性（`strat-trend-convexity-variance-and-saturation`、`strat-cta-schools-pure-trend-vs-alternative-markets`）、系统宏观与跨资产套息（`strat-cross-asset-carry-global-carry-factor`、`strat-systematic-global-macro-macro-momentum`）、波动率曲面与动态对冲（`strat-dynamic-hedging-shadow-greeks-rv-estimators`、`strat-vol-surface-rv-forward-vol-vvix-dealer-flows`）、国债基差与可转债套利（`strat-treasury-cash-futures-basis-fi-arbitrage`、`strat-convertible-bond-arbitrage-slow-moving-capital`）及横截面 ML 与因果因子（`strat-ml-empirical-asset-pricing-cross-sectional`、`found-causal-factor-investing-debiased-ml`）
+- **架构**：4 个实战 Skill 统一收口为 `ethan-*` 个人套件（`ask-ethan`、`ethan-scan`、`ethan-audit`、`ethan-diagnose`），新增无状态全库体检 `kb.py doctor` 与统一发版门禁 `kb.py gate`
+- **维护**：完成首轮全库跨卡矛盾清洗、消除 0 入链孤岛与同义词跨组重叠
