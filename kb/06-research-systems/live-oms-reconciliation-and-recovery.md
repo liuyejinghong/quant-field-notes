@@ -156,3 +156,5 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [GitHub 量化交易高含金量开源生态全景与选型指南](open-source-quant-projects-landscape.md)
 - [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](trading-observability-alerting-and-dead-mans-switch.md)
 - [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](trading-infrastructure-opsec-secrets-and-supply-chain.md)
+- [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](event-sourced-double-entry-trading-ledger.md)
+- [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](fixed-point-arithmetic-and-deterministic-rounding.md)

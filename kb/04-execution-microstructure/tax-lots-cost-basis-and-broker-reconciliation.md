@@ -78,3 +78,5 @@ summary: "高换手与跨年实盘若缺少独立税务批次台账，极易在�
 - [时点数据（PIT）、公司行动与复权陷阱](../03-backtesting-validation/point-in-time-and-corporate-actions.md)
 - [现金流口径下的净值会计：TWR、MWR 与份额化 NAV](../05-risk-portfolio/cash-flow-and-nav-accounting-twr-mwr.md)
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线](../07-postmortems-cases/case-basket-options-tax-leverage-2014.md)
+- [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](../05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)
+- [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](../06-research-systems/event-sourced-double-entry-trading-ledger.md)

@@ -207,3 +207,4 @@ flowchart TD
 - [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](../04-execution-microstructure/self-trade-prevention-stp-smp-and-wash-trade-compliance.md)
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)
+- [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](fixed-point-arithmetic-and-deterministic-rounding.md)

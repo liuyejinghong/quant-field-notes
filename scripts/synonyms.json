@@ -2027,5 +2027,40 @@
     "语义泄露",
     "能力矩阵",
     "场所适配器"
+  ],
+  [
+    "double-entry",
+    "event-sourcing",
+    "bitemporal",
+    "reversing-entry",
+    "tigerbeetle",
+    "复式记账",
+    "事件溯源",
+    "双时态",
+    "红字冲正"
+  ],
+  [
+    "position-flip",
+    "wac",
+    "intraday-mtm",
+    "fx-attribution",
+    "ias-21",
+    "asc-830",
+    "穿零翻仓",
+    "加权移动平均",
+    "日内盯市",
+    "多币种折算"
+  ],
+  [
+    "fixed-point",
+    "ieee-754",
+    "float64",
+    "bankers-rounding",
+    "rounding-variance",
+    "rust-decimal",
+    "fix-sbe",
+    "decimal64",
+    "定点数",
+    "银行家舍入"
   ]
 ]

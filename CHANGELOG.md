@@ -2,7 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-13（297 篇）
+## Unreleased · 2026-12-13（300 篇）
+
+- **新增**：`sys-event-sourced-double-entry-trading-ledger`、`risk-real-time-pnl-cost-basis-and-multi-currency-fx-attribution`、`sys-fixed-point-arithmetic-and-deterministic-rounding`（全库达 **300 篇**里程碑：补齐事件溯源不可变复式总账与双时态/TigerBeetle-PostgreSQL 落地、盘中实时 PnL/穿零翻仓/多币种 FX 归因与外币融资自然对冲、定点数值精度溢出证明与方向性保守取整/`RoundingVariance` 记账）
 
 - **新增**：`exec-ems-parent-child-fsm-iceberg-and-crash-resumption`、`exec-multi-venue-sor-latency-equalization-and-collateral-routing`、`sys-multi-venue-adapter-semantic-leaks-and-capability-matrix`（补齐 EMS 母子单零超额成交状态机/冰山单/崩溃断点续传、跨场所智能路由 SOR 延迟均衡化与抵押品影子成本、多交易所统一抽象层八维语义泄露与显式能力矩阵）
 - **新增**：`sys-pre-trade-risk-gateway-15c3-5-and-kill-switches`、`sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting`、`exec-self-trade-prevention-stp-smp-and-wash-trade-compliance`、`sys-exchange-rate-limit-governance-token-buckets-and-priority-queuing`（补齐多策略中台事前硬风控网关与四级 Kill Switch、虚拟子账本与内部净额化归因、跨场所原生 STP/SMP 与洗售合规、网关闭环限频与 P0 预留撤单优先队列）

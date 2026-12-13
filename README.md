@@ -1,7 +1,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
 **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**  
-由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **297 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **300 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -188,7 +188,7 @@ python3 scripts/kb.py lint --strict
 
 ---
 
-## 九大知识主题（297 篇）
+## 九大知识主题（300 篇）
 
 > 想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
@@ -198,8 +198,8 @@ python3 scripts/kb.py lint --strict
 | **策略家族百科** | 股票（含横截面 ML 资产定价/零基准 $R^2$/IPCA/深度 SDF、EMN 因子中性化与特质定仓、并购分段 Beta 与断点回归指数重构、信息扩散/动量溢出、Lazy Prices、DAT 币股与 A 股量化图谱）、固定收益（含国债曲线 NS/NSS 与 PCA 蝶式/Repo Specialness、IRS 多曲线/负互换利差/TIPS/Swaption 立方体、公司债 DTS/IPCA 因子/CDS 负基差/TRACE 危机反转、Agency MBS 负凸性/OAS/UMBS TBA 与 Dollar Roll）、多资产（含国债现券-期货基差与 CIP/TIPS 固收结构套利、欧美可转债套利与 A 股可转债条款博弈/双低/信用排雷、中金所股指期货贴水分解与滚贴水指增、跨资产套息与全球套息因子、系统宏观与宏观动量、风险平价股债相关性、CTA 架构与趋势凸性）、商品、外汇（含 CIP 交叉货币基差、东京 Gotobi / ECB / 伦敦 WMR 定盘微结构）、加密（含永续无套利定价与 RMA、新闻延迟交易、美股/RWA 永续套利与 Perp DEX 积分磨损）、期权（含 SPX 0DTE 微结构/VIX1D/做市商 Stale vs New 净 Gamma 与卖波摩擦尸检、动态对冲影子希腊字母/Vanna-Volga/RV 估计器、波动率曲面远期方差/VVIX/做市商 Gamma 流、备兑/车轮与期权→现货传导）、盘口微结构（含欧美 ETF 申赎与 A 股 ETF PCF 现金替代/LOF-QDII 限购套利）与预测市场 105 篇策略拆解 | 105 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/02-strategies/) |
 | **回测验证与反过拟合** | 12 大回测陷阱、事件研究（CAR/BHAR/聚簇检验）、VectorBT / TradingView Pine Script 撮合与重绘陷阱、A 股回测撮合真实度（T+1/分板涨跌停/费率）、六层反过拟合审计与亏损病因体检、回测路径函数型回归（FoSR / SoFR） | 19 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/03-backtesting-validation/) |
 | **执行微结构与盘口** | 交易者三分法与零和对手方经济学（Harris）、Maker-First 降费、Markout 审计、延迟套利竞赛（CLOB 租金、批次拍卖 / Speed Bump / D-Limit）与 HFT 公司收入三分法、执行引擎 EMS 母子单状态机/原生与合成冰山单/崩溃断点续传、跨场所智能订单路由 SOR（费率修正合并簿/延迟均衡化/Reg NMS ISO 与加密抵押品影子成本）、永续资金费/标记价/ADL 引擎、做市商借币期权条款、Vol/OI-PoR 与对手方冻结审计、CFM 母单传播子与衰减、NASDAQ 收盘竞价、港股微结构（CBBC 强制收回与残值/CAS 两阶段价限/POS/VCM/印花税矩阵/价位表改革）、美股 T+1/PDT/LULD/Rule 605/PFOF 与融券做空微结构（Reg SHO T+1 强平日历/Short Rebate/Recall/PIL 税差）、自成交预防（STP/SMP）与洗售合规跨场所规格、税务批次与券商年结对账（1099-B/8949/W-8BEN/1256）、Polymarket 套利、零费率做市、A-S/GLFT 与链上安全/LVR/MEV、A 股程序化交易报告 | 36 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/04-execution-microstructure/) |
-| **风控与仓位组合** | 凯利公式、波动率拖累与再平衡溢价、单仓位零路径偏移条件缩仓与最小占位单、资金流与份额化净值会计（TWR/MWR/Modified Dietz）、主动管理基本定律（IC/TC/有效宽度）、多期凸优化与交易净额化（Gârleanu–Pedersen / Boyd MPC / cvxportfolio）、离散整手组合取整与最低佣金约束、固收风险单位（DV01/KRD/凸性残差）、主经纪商融资与组合保证金架构（Reg T / OCC TIMS / CME SPAN 2 / 140% 再抵押红线 / Lock-up / Equity TRS）、马丁格尔 / DCA / 反马丁与浮盈滚仓、盈利提现与场外隔离、资金体量杠杆阶梯与跟单逆向选择、回撤熔断、止损几何、HRP/NCO、MVO 收缩与 CFM 随机矩阵 RMT/RIE 协方差去噪 | 22 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/05-risk-portfolio/) |
-| **量化系统与架构** | 零到一系统蓝图、证券主数据与历史身份映射（PERMNO/FIGI/代码复用）、实时行情接入/L2 订单簿重建/交易日历与特征同源、跨标的实时截面冻结与 Watermark、实盘 OMS 对账恢复、内联事前风控网关（15c3-5/在途预扣/四级 Kill Switch）、多策略虚拟子账本与内部净额化/反逆向选择转移定价、交易所网关限频治理与 P0 预留撤单优先队列、多交易所统一抽象层语义泄露与显式能力矩阵、整机级灾备演练与单一执行实例防脑裂（RTO/RPO/Fencing Token）、策略四阶段孵化/序贯衰减检验（SPRT/CUSUM）与人工干预双账本、实盘可观测性/防疲劳告警与交易所死人开关（CoD）、交易基础设施安全（OpSec/机密隔离/供应链防盗）、Pod Shop vs Single Book 机构架构、GitHub 开源全景、国内期货 CTA 与 QMT/miniQMT 券商终端、Passivbot/Nautilus/HftBacktest/LEAN 与一人对冲基金 | 35 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
+| **风控与仓位组合** | 凯利公式、波动率拖累与再平衡溢价、单仓位零路径偏移条件缩仓与最小占位单、资金流与份额化净值会计（TWR/MWR/Modified Dietz）、实时 PnL 状态机与多币种 FX 归因（WAC/FIFO/穿零翻仓/日切 MTM/外币融资自然对冲）、主动管理基本定律（IC/TC/有效宽度）、多期凸优化与交易净额化（Gârleanu–Pedersen / Boyd MPC / cvxportfolio）、离散整手组合取整与最低佣金约束、固收风险单位（DV01/KRD/凸性残差）、主经纪商融资与组合保证金架构（Reg T / OCC TIMS / CME SPAN 2 / 140% 再抵押红线 / Lock-up / Equity TRS）、马丁格尔 / DCA / 反马丁与浮盈滚仓、盈利提现与场外隔离、资金体量杠杆阶梯与跟单逆向选择、回撤熔断、止损几何、HRP/NCO、MVO 收缩与 CFM 随机矩阵 RMT/RIE 协方差去噪 | 23 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/05-risk-portfolio/) |
+| **量化系统与架构** | 零到一系统蓝图、证券主数据与历史身份映射（PERMNO/FIGI/代码复用）、实时行情接入/L2 订单簿重建/交易日历与特征同源、跨标的实时截面冻结与 Watermark、实盘 OMS 对账恢复、内联事前风控网关（15c3-5/在途预扣/四级 Kill Switch）、多策略虚拟子账本与内部净额化/反逆向选择转移定价、交易所网关限频治理与 P0 预留撤单优先队列、多交易所统一抽象层语义泄露与显式能力矩阵、事件溯源不可变复式交易总账（双时态/红字冲正/TigerBeetle vs PostgreSQL）、定点数值精度与确定性取整（float64 失效/int64-int128 升宽溢出/方向性舍入/RoundingVariance）、整机级灾备演练与单一执行实例防脑裂（RTO/RPO/Fencing Token）、策略四阶段孵化/序贯衰减检验（SPRT/CUSUM）与人工干预双账本、实盘可观测性/防疲劳告警与交易所死人开关（CoD）、交易基础设施安全（OpSec/机密隔离/供应链防盗）、Pod Shop vs Single Book 机构架构、GitHub 开源全景、国内期货 CTA 与 QMT/miniQMT 券商终端、Passivbot/Nautilus/HftBacktest/LEAN 与一人对冲基金 | 37 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
 | **真实暴雷与实证复盘** | Knight Capital、LTCM、Volmageddon XIV、2010 闪崩、2014 一篮子期权监管复盘、Archegos 2021（TRS 隐匿杠杆与多 PB 火售）、2020 WTI 负油价与 2022 LME 镍逼空撤单、加密 3·12/FTX、2024 日元套息、2025 JELLY 预言机与 10·11 USDe 级联、公开实盘亏损复盘与 A 股异象复现审计 | 21 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |
 | **AI 辅助研究工作流** | 7 步量化研究流水线、独立挑刺审查清单、实盘安全护栏、数据质量 SOP 与变更控制规范 | 10 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/08-agent-workflows/) |
 | **技术指标与因子库** | WQ101/Alpha158、因子预处理/再标准化/中性化流水线、公式化因子自动挖掘（GP/RL/LLM）、量价确认与缩量减仓、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、江恩摆动图、日本蜡烛图形态跨市场实证与 TA-Lib 源码排雷、足迹图与网红指标排雷 | 27 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |

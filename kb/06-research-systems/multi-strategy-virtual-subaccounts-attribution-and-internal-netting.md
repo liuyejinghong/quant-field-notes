@@ -267,3 +267,5 @@ $$\Delta q_{s,i}^{\text{ADL}} = -\sigma\,\frac{\max(\sigma\, q_{s,i},\, 0)}{\sum
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)
 - [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](../05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../05-risk-portfolio/futures-and-margin-sizing.md)
+- [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](event-sourced-double-entry-trading-ledger.md)
+- [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](../05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)

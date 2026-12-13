@@ -217,3 +217,5 @@ print([round(x, 4) for x in series], round(series[-1] / series[0] - 1, 6))
 - [波动率拖累与杠杆衰减](volatility-drag-and-leverage-decay.md)：几何收益与算术收益的差，与 TWR/MWR 的口径差是两条独立的“平均值陷阱”。
 - [回撤熔断与退出](drawdown-circuit-breakers-and-exit.md)：熔断触发的降杠杆若伴随资金划转，会同时改变 TWR 分母与 MWR 现金流序列。
 - [交易亏损取证](../03-backtesting-validation/trade-loss-forensics.md)：把账面亏损拆到“策略亏”还是“申赎时点亏”，需要这套现金流口径作为前置。
+- [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](../06-research-systems/event-sourced-double-entry-trading-ledger.md)：为份额化 NAV 提供不可变、逐币种借贷平衡的底层现金与权益底账。
+- [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)：承接组合级净值会计向下钻取至逐笔实时已实现/未实现盈亏与多币种 FX 归因。
