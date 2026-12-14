@@ -398,8 +398,9 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
     idx_lines.extend(
         [
             "",
-            "## 多维快速入口（按市场 / 类型）",
+            "## 多维快速入口（按流派 / 市场 / 类型）",
             "",
+            "- **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）",
             "- **按市场过滤**（`python3 scripts/kb.py query \"<关键词>\" --market <market>`）："
             + " · ".join(f"`{m}` ({cnt})" for m, cnt in market_counts.most_common(12)),
             "- **按类型过滤**（`python3 scripts/kb.py query \"<关键词>\" --kind <kind>`）："
@@ -439,6 +440,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
         "- [README.md](README.md): Repository overview, license attribution, and installation.",
         "- [SCHEMA.md](SCHEMA.md): Card frontmatter schema, evidence levels, and ingestion workflow.",
         "- [INDEX.md](INDEX.md): Full human-readable categorized catalog.",
+        "- [STYLES.md](STYLES.md): Quant style & engineering playbooks (9 curated cross-domain learning and execution tracks).",
         "- [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md): Primary cross-agent skill (Ask Ethan) for on-demand retrieval, single-card ingestion, and suite routing.",
         "- [skills/ethan-scan/SKILL.md](skills/ethan-scan/SKILL.md): Portable 3-stage domain sweep, GitHub source-code audit, and batch curation skill.",
         "- [skills/ethan-audit/SKILL.md](skills/ethan-audit/SKILL.md): 6-layer pure-stdlib backtest overfitting audit (DSR/PBO/SPA, parameter plateau, friction & cross-domain transfer).",

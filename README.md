@@ -7,7 +7,7 @@
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
 > - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
-[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [更新日志](CHANGELOG.md) · [完整目录](INDEX.md) · [Agent 路由地图](llms.txt) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
+[在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [更新日志](CHANGELOG.md) · [完整目录](INDEX.md) · [流派地图](STYLES.md) · [Agent 路由地图](llms.txt) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 
@@ -190,7 +190,7 @@ python3 scripts/kb.py lint --strict
 
 ## 九大知识主题（323 篇）
 
-> 想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
+> **双视图导航**：下表按**研发职能层**正交分类（适合按阶段查漏与 AI 精准检索）；若想按**量化流派**（系统工程 / 多因子 EMN / 指标工具箱 / 统套事件 / CTA 宏观 / 做市执行 / 期权波动率 / 加密与预测市场 / 固收利率）端到端精读，请直达 **[量化流派与实战路线图（STYLES.md）](STYLES.md)**。想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
 | 主题版块 | 核心内容 | 篇数 | 在线阅读 |
 | :--- | :--- | ---: | :--- |

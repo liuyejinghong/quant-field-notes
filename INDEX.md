@@ -24,8 +24,9 @@ python3 scripts/kb.py map
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 33 |
 
-## 多维快速入口（按市场 / 类型）
+## 多维快速入口（按流派 / 市场 / 类型）
 
+- **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
 - **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (228) · `futures` (165) · `crypto-perp` (157) · `multi-asset` (135) · `crypto-spot` (91) · `options` (37) · `fx` (37) · `commodities` (11) · `crypto` (11) · `fixed-income` (9) · `defi` (9) · `prediction-markets` (7)
 - **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (97) · `strategy` (96) · `architecture` (53) · `indicator` (27) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
 

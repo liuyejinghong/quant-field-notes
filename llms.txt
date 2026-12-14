@@ -7,6 +7,7 @@
 - [README.md](README.md): Repository overview, license attribution, and installation.
 - [SCHEMA.md](SCHEMA.md): Card frontmatter schema, evidence levels, and ingestion workflow.
 - [INDEX.md](INDEX.md): Full human-readable categorized catalog.
+- [STYLES.md](STYLES.md): Quant style & engineering playbooks (9 curated cross-domain learning and execution tracks).
 - [skills/ask-ethan/SKILL.md](skills/ask-ethan/SKILL.md): Primary cross-agent skill (Ask Ethan) for on-demand retrieval, single-card ingestion, and suite routing.
 - [skills/ethan-scan/SKILL.md](skills/ethan-scan/SKILL.md): Portable 3-stage domain sweep, GitHub source-code audit, and batch curation skill.
 - [skills/ethan-audit/SKILL.md](skills/ethan-audit/SKILL.md): 6-layer pure-stdlib backtest overfitting audit (DSR/PBO/SPA, parameter plateau, friction & cross-domain transfer).

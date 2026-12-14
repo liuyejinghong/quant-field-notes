@@ -318,6 +318,19 @@ class TestKnowledgeBase(unittest.TestCase):
             self.assertIn("FakePaper (2024) [CHECK-ANCHOR]", out)
             self.assertIn("GhostAuthor (2021) [CHECK-ANCHOR]", out)
 
+    def test_styles_roadmap_integrity(self) -> None:
+        import re
+
+        styles_fp = REPO_ROOT / "STYLES.md"
+        self.assertTrue(styles_fp.exists(), "STYLES.md must exist at repo root")
+        text = styles_fp.read_text(encoding="utf-8")
+        tracks = re.findall(r'^<a id="track-\d+-[a-z-]+"></a>$', text, re.M)
+        self.assertGreaterEqual(len(tracks), 9, f"Expected >= 9 tracks, got {len(tracks)}")
+        kb_links = sorted(set(re.findall(r"\((kb/[^)#]+\.md)\)", text)))
+        self.assertGreaterEqual(len(kb_links), 150, f"Expected >= 150 unique KB links, got {len(kb_links)}")
+        missing = [rel for rel in kb_links if not (REPO_ROOT / rel).exists()]
+        self.assertEqual(missing, [], f"Broken KB links in STYLES.md: {missing}")
+
 
 if __name__ == "__main__":
     unittest.main()
