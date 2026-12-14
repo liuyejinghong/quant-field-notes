@@ -5,15 +5,19 @@ domain: 09-indicators-factors
 subdomain: pitfalls
 kind: concept
 markets: [equities, futures, crypto-perp, crypto-spot, multi-asset]
-tags: [indicators, signal-scaling, multicollinearity, regime-blending, absorption-ratio, ta-lib, talipp, streaming]
+tags: [indicators, signal-scaling, multicollinearity, regime-blending, absorption-ratio, vix-basis, credit-spread, ta-lib, talipp, streaming]
 evidence: peer-reviewed
 sources:
   - "Kritzman, Li, Page & Rigobon (2011), Principal Components as a Measure of Systemic Risk, Journal of Portfolio Management 37(4), 112-126"
-  - "TA-Lib/ta-lib (BSD-3-Clause, src/ta_func/ta_EMA.c:185,279,445)"
-  - "nardew/talipp (MIT, talipp/indicators/EMA.py)"
-  - "greyblake/ta-rs (MIT) & pola-rs/polars (MIT) repository status audits"
+  - "Simon & Campasano (2014), The VIX Futures Basis: Evidence and Trading Strategies, Journal of Derivatives 21(3), 54-69"
+  - "Gilchrist & Zakrajšek (2012), Credit Spreads and Business Cycle Fluctuations, American Economic Review 102(4), 1692-1720 (GZ spread / excess bond premium)"
+  - "TA-Lib/ta-lib (BSD-3-Clause, include/ta_defs.h L172-176,L257-258; src/ta_func/ta_EMA.c L69,L131; ta_RSI.c L80,L166-224; ta_DEMA.c L70-73; true streaming TA_EMA_OpenImpl/Update/Peek/Close)"
+  - "TA-Lib/ta-lib-python (BSD-2-Clause, talib/stream.py, talib/_stream.pxi: O(1) closed-bar stream handles delegating to C TA_*_Open/Update/Peek)"
+  - "nardew/talipp (MIT, talipp/indicators/EMA.py L36-42; ZLEMA.py L31-48; Indicator.py L222-248)"
+  - "greyblake/ta-rs (MIT, src/indicators/exponential_moving_average.rs L72-138; relative_strength_index.rs L78-140)"
+  - "pola-rs/polars (MIT, crates/polars-compute/src/ewm/options.rs L18-28; ewm/mean.rs L56-87)"
 updated: 2026-12-14
-summary: "技术指标本身不是交易策略，只是无量纲特征提取器：正确用法是放弃二值金叉、改做因果连续标准化与饱和压缩，按正交功能槽去共线性剪枝，并用平滑状态门控与 Kritzman 吸收率等跨市场开关控制杠杆；同时必须对齐 TA-Lib、talipp 与 pandas 的 EMA 种子与预热差异。"
+summary: "技术指标是无量纲特征提取器而非策略：放弃二值金叉，改做因果连续标准化与饱和压缩，按正交功能槽去共线，用吸收率、VIX 期货基差与 GZ 信用溢价做平滑门控；跨库必须对齐种子与平滑核差异。"
 ---
 
 # 技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关
@@ -51,7 +55,7 @@ summary: "技术指标本身不是交易策略，只是无量纲特征提取器�
 | **③ 波动率刻度** | 负责仓位缩放与止损距离 | ATR、Yang-Zhang / Garman-Klass、HAR-RV | 波动率本身不是方向信号 |
 | **④ 趋势纯度门控** | 区分趋势市与震荡市 | ADX、Kaufman 效率比 ER、Hurst | 只做权重调节器，不直接开仓 |
 | **⑤ 量价与盘口确认** | 识别流动性缩量与主动吸收 | 异常缩量减仓、VWAP 偏离、多档 OFI | 不可将低质量单所 CVD 当全局真相 |
-| **⑥ 跨市场体制开关** | 预警系统性风险与相关性趋 1 | Kritzman 吸收率、VIX/VIX3M 期限结构、信用利差 | 仅用于全局降杠杆，不做精准抄底逃顶 |
+| **⑥ 跨市场体制开关** | 预警系统性风险与相关性趋 1 | Kritzman 吸收率、VIX 期货基差、GZ 超额债券溢价 | 仅用于全局降杠杆，不做精准抄底逃顶 |
 
 ---
 
@@ -65,25 +69,31 @@ $$f_{\text{blend}, t} = w_t \cdot f_{\text{trend}, t} + (1 - w_t) \cdot f_{\text
 
 其中 $w_t$ 的变化速度必须慢于底层信号（经过平滑或滞后确认），避免状态权重自身变成新的高频噪声源。
 
-### 3.2 跨市场系统性风险开关：Kritzman 吸收率与期限结构
+### 3.2 跨市场系统性风险开关：吸收率、VIX 期货基差与信用溢价
 
 - **吸收率（Absorption Ratio, AR）**：Kritzman, Li, Page & Rigobon (2011, *JPM* 37(4), pp. 112–126) 将 $N$ 个资产收益率协方差矩阵中，前固定个数 $n$ 个主成分（特征向量）所解释的总方差占比定义为吸收率：
   $$\text{AR} = \frac{\sum_{i=1}^{n} \sigma_{E_i}^2}{\sum_{j=1}^{N} \sigma_{A_j}^2}$$
-  其中 $\sigma_{E_i}^2$ 为第 $i$ 个特征向量的方差，$\sigma_{A_j}^2$ 为第 $j$ 个资产的方差。当 $\text{AR}$ 显著飙升时，意味着市场内部高度紧耦合、分散化失效、局部冲击极易演变为跨资产系统性暴跌。Kritzman 等人实证表明，吸收率的急剧跃升经常领先于重大市场回撤与金融动荡，适合作为多策略组合的**全局降杠杆风险开关**。
-- **辅助跨市场开关**：股票与多资产组合可配合隐含波动率期限斜率（如 `VIX / VIX3M` 倒挂预警短期恐慌）与高收益信用利差扩大，作为风险预算缩放信号；但在将其接入实盘前，必须确认门控信号与标的处于无前视的同一交易日历时钟。
+  其中 $\sigma_{E_i}^2$ 为第 $i$ 个特征向量的方差，$\sigma_{A_j}^2$ 为第 $j$ 个资产的方差。当 $\text{AR}$ 显著飙升时，意味着市场内部高度紧耦合、分散化失效、局部冲击极易演变为跨资产系统性暴跌，适合作为多策略组合的**全局降杠杆开关**。窗口长度与主成分个数 $n$ 必须在样本外标定，不能对照历史危机图事后凑参数。
+- **VIX 期货基差（波动率风险溢价的定价层）**：Simon & Campasano (2014, *JOD* 21(3), pp. 54–69) 研究 VIX 期货相对 VIX 现货的基差结构与系统化交易策略：曲线处于正向升水（contango）时，基差隐含波动率风险溢价，而曲线倒挂（backwardation）常与风险冲击伴生。工程含义：可将基差用作**风险预算缩放系数**（contango 阶段维持正常风险上限，转 backwardation 时收紧降档），而非盲目逆势抄底的择时触发器。
+- **GZ 信用利差与超额债券溢价（EBP）**：Gilchrist & Zakrajšek (2012, *AER* 102(4), pp. 1692–1720) 的核心是从个券信用利差中剥离可被违约风险解释的部分，剩下的**超额债券溢价**（EBP）才承载对经济活动与资产价格的预测信息。工程含义：拿原始高收益利差当门控，会把“违约预期上升”与“风险厌恶上升”混为一谈；美联储官网（Favara–Gilchrist–Lewis–Zakrajšek FEDS Notes）与 FRED（`EXJPRESM`）已公开月度 EBP 序列，可直接用于月度低频门控；仅当需要自建日频或定制化 EBP 时才需授权个券报价数据，若改用日频 HY OAS / CDX 基差替代则须显式标注“代理变量 ≠ EBP 本体”并注意滞后/发布时点对齐。
+- **叠加规则**：多个开关只能做**最小值合成**（任一开关触发即降档），不可相乘叠加，否则相关性趋 1 时多个信号同向会把“降档”直接变成“清仓”；归档时还必须确认门控信号与标的处于无前视的同一交易日历时钟。
 
 ---
 
 ## 4. 指标库源码横评：批处理与流式 $O(1)$ 一致性排雷
 
-研究端常用 `TA-Lib` 或 `pandas`，实盘端常用流式增量库（如 `talipp` 或自研 Rust/Python 状态机）。源码实读揭示了三处极易造成“回测与实盘信号漂移”的底层差异：
+研究端常用 `TA-Lib` 或 `polars`，实盘端常用流式增量库（如 `talipp` 或自研 Rust/Python 状态机）。源码实读揭示了以下核心底层差异，极易造成“回测与实盘信号漂移”：
 
-| 库 / 实现 | 协议与维护状态（2026-12 核验） | EMA 初始化与更新机制（源码实证） | 工程注意点 |
+| 库 / 实现 | 协议与维护状态（2026-12 核验） | EMA/RSI 初始化与更新机制（源码实证） | 工程注意点 |
 | :--- | :--- | :--- | :--- |
-| **`TA-Lib/ta-lib`** | BSD-3-Clause（活跃维护） | `src/ta_func/ta_EMA.c:185, 279, 445`：默认以**前 $N$ 根的 SMA** 作为初值 `prevMA`，再用 `fma(emaBeta, prevMA, optInK_1 * x)` 递推，并支持 `TA_GLOBALS_UNSTABLE` 扩展预热期；2026 年新增 `TA_EMAVariation_FIRST_BAR_SEED`（`#622`）可选首根种子 | 改变数据起始截断点会因指数衰减记忆改变前段值；必须显式喂足预热历史（通常 $\ge 5N\text{–}10N$） |
-| **`nardew/talipp`** | MIT（轻量 Python 流式库） | `talipp/indicators/EMA.py`：前 $N-1$ 根返回 `None`，第 $N$ 根精确用 SMA `sum(input_values[-period:]) / period` 初始化，之后按 `mult = 2.0 / (period + 1.0)` 做 $O(1)$ 增量递推 | 天然与 TA-Lib 默认 SMA 种子一致；适合作为轻量化实盘流式参考实现 |
-| **`pandas.Series.ewm`** | BSD-3-Clause | 默认 `adjust=True` 为非递推加权均值（历史权重随样本推进动态变）；即使设 `adjust=False`，默认仍以**第 0 根原始价格**为种子，而非 $N$ 根 SMA | 直接拿 `ewm(span=N).mean()` 对照 TA-Lib 或 `talipp` 必然在前段产生偏差；须手动 SMA 起种并对齐 `min_periods` |
-| **供应链风险警示** | `twopirllc/pandas-ta` GitHub 仓库已 404；`greyblake/ta-rs`（MIT）自 2024-07 后未更新；`pola-rs/polars`（MIT）活跃 | — | 生产交易系统切忌直接强绑定停更或失踪的第三方指标包装库；核心少量指标建议自维护可验证纯函数，并与流式版跑差分单测 |
+| **`TA-Lib/ta-lib`** | BSD-3-Clause（活跃维护）；**MetaStock 兼容变体已于 0.8.1 移除**，`TA_COMPATIBILITY_METASTOCK` 仅作为编译期兼容选项保留（`include/ta_defs.h` L172–176） | `src/ta_func/ta_EMA.c`：`TA_EMA_Lookback = period-1 + unstable`，`unstable` 默认 0（C 整数除法 `AUTO_PREC_4` 为 `(10*p+1)/2`、`AUTO_PREC_8` 为 `(19*p+1)/2`，L69）；默认以前 $N$ 根 SMA 起种，随后按 $\beta=(p-1)/(p+1)$、$k=2/(p+1)$ 递推（L131）；枚举 `SMA_SEED=0`（默认）/ `FIRST_BAR_SEED=1`（L257–258）。RSI 用真正的 Wilder 平滑（$\times (p-1)/p$ → 加增量 → $\times 1/p$，L166–224，lookback $= p + \text{unstable}$） | C 层提供真流式状态机 `TA_EMA_OpenImpl / Update / Peek / Close`（L325/541/554/572）；必须喂足预热历史，否则起始截断点因指数衰减记忆改变前段值 |
+| **`talib.stream`（ta-lib-python）** | BSD-2-Clause（官方 Python 绑定） | `talib/stream.py` 为**真 $O(1)$ 逐根闭合句柄**（不是整段重算），动态绑定 C 层 `TA_*_Stream` 状态机；提供 `update / peek / copy / advance` | 与 Function API 逐位一致，例外是 Apple Silicon 上 SIN/EXP/LN 等超越函数可能末位不同；句柄不可 pickle，bar 内反复 `update` 会过度推进递推步数（预览请用 `peek`） |
+| **`nardew/talipp`** | MIT（轻量 Python 流式库） | `talipp/indicators/EMA.py`：恰有 $N$ 个有效值才返回 SMA 种子，否则按 $k=2/(p+1)$ 递推；`ZLEMA.py`：$\text{lag}=\text{round}((p-1)/2)$，向 EMA 喂 $x_t + (x_t - x_{t-\text{lag}})$ | 与 TA-Lib 默认 SMA 种子同构；但 `Indicator.purge_oldest(size)` 需显式调用才会截断 `input_values/output_values` 并递归转发子指标，否则内存只增不减 |
+| **`greyblake/ta-rs`** | MIT（2024-07 后未更新） | EMA：首个 `next()` 直接 `current = input`（首 bar 种子，无 SMA 预热、无 lookback），此后 $k=2/(p+1)$；`period == 0` 报 `InvalidParameter`，`Default` 为 EMA(9)。**RSI 的上/下平均复用同一 EMA（$k=2/(p+1)$），不是 Wilder 的 $1/p$ 平滑**；`is_new` 分支将 up/down 置 0.1 避免除零（首 bar 输出 50） | 与 TA-Lib 的 Wilder RSI 不是同一个指标（平滑半衰期不同），跨库对照会得系统性偏差；输入无 NaN/Inf 过滤 |
+| **`polars` 的 `ewm_mean`** | MIT（活跃） | `EWMOptions::default = \{alpha: 0.5, adjust: true, bias: false, min_samples: 1, ignore_nulls: true\}`（`crates/polars-compute/src/ewm/options.rs` L18–28）；要求 $\alpha \in [0,1]$；`adjust=true` 时新值权重 1（加权均值、权重累积），`adjust=false` 时才为 $\alpha$ 递归 | 默认既是加权均值又用 0.5 平滑；不能用“默认参数”把它当 EMA 等价物；`ignore_nulls=true` 时 null 不进状态，与 TA-Lib 的 NaN 语义不同 |
+| **供应链风险警示** | `twopirllc/pandas-ta` 的 GitHub 仓库 API 返回 404（当前不可达，原因未核）；`greyblake/ta-rs` 自 2024-07 后未更新；`pola-rs/polars` 活跃 | — | 生产系统不要强绑定停更或失踪的第三方包装库；少量核心指标自维护可验证纯函数，并与流式版跑差分单测 |
+
+逐库逐指纹的完整审计（ZigZag 重绘、talipp 内存回收、polars 默认值、ta-rs RSI 平滑差异）见 [指标库流式一致性与数值审计](indicator-libraries-streaming-parity-and-numerical-audit.md)。
 
 ---
 
@@ -92,6 +102,7 @@ $$f_{\text{blend}, t} = w_t \cdot f_{\text{trend}, t} + (1 - w_t) \cdot f_{\text
 1. **滚动标准化窗口引发的体制钝化**：若标准化窗口 $W$ 过短，单边大趋势会被滚动均值吸收，导致趋势中段信号被压缩回零；若 $W$ 过长，则对波动率突发翻倍反应迟钝。应将特征标准化窗口与策略目标持仓周期解耦，并在多套窗口上检验参数高原。
 2. **过度追求跨指标正交化导致可解释性丧失**：对一堆无经济直觉的指标做 PCA 旋转后，成分权重会随样本窗剧烈翻转（特征向量符号翻转与旋转不稳定），样本外稳定性往往不如直接按功能槽精选 3–5 个低相关基础指标。
 3. **状态门控过度拟合历史危机**：用事后已知的危机日期反复微调吸收率或 VIX 阈值，极易变成只记住 2008 与 2020 的过拟合开关，在慢熊或滞胀型回撤中失效甚至反复割肉。
+4. **跨库 RSI 互换导致的静默漂移**：拿 `ta-rs` 的 RSI（EMA 平滑）去对 `TA-Lib` 的 RSI（Wilder 平滑）做“一致性”验收，要么误报不一致、要么把两套半衰期混进同一信号；流式句柄（`talib.stream`）与批处理 API 也不能只在样本尾部对比，必须从首根预热开始逐 bar 比对。
 
 ---
 
@@ -102,4 +113,5 @@ $$f_{\text{blend}, t} = w_t \cdot f_{\text{trend}, t} + (1 - w_t) \cdot f_{\text
 - [ADX/DMI、考夫曼效率比 ER 与趋势强度度量](adx-dmi-and-trend-efficiency.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](../05-risk-portfolio/carver-forecast-scaling-and-idm.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+- [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](indicator-libraries-streaming-parity-and-numerical-audit.md)
 - [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)

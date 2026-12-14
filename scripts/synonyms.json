@@ -2358,5 +2358,37 @@
     "聚宽",
     "米筐",
     "发明者量化"
+  ],
+  [
+    "odd-lot",
+    "tender-offer",
+    "rule-13e4",
+    "sc-to-i",
+    "零股要约",
+    "要约收购套利"
+  ],
+  [
+    "confidence-sequence",
+    "always-valid",
+    "quickcheck",
+    "任意停时",
+    "置信序列",
+    "偷看p值"
+  ],
+  [
+    "brinson",
+    "performance-attribution",
+    "custom-factor-attribution",
+    "事后归因",
+    "业绩归因",
+    "brinson分解"
+  ],
+  [
+    "ta-rs",
+    "polars-ewm",
+    "talib-stream",
+    "pandas-ta",
+    "批流一致",
+    "流式一致性"
   ]
 ]

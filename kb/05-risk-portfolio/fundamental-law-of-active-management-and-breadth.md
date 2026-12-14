@@ -118,3 +118,4 @@ $$\text{IR}_{\text{period}} \approx \frac{\overline{\text{IC}}}{\text{std}(\text
 - [Markout 曲线与逆向选择实证审计](../04-execution-microstructure/markout-and-adverse-selection-audit.md)
 - [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](../04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金与市场设计响应谱](../04-execution-microstructure/latency-arbitrage-races-and-market-design.md)
+- [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](ex-post-performance-and-factor-attribution-brinson-barra.md)

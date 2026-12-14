@@ -5,14 +5,15 @@ domain: 06-research-systems
 subdomain: execution-frameworks
 kind: architecture
 markets: [equities, futures, crypto-perp, crypto-spot, multi-asset]
-tags: [architecture, hexagonal, isomorphism, clock-alignment, ibkr, ccxt, backpressure, websocket]
+tags: [architecture, hexagonal, isomorphism, clock-alignment, ibkr, ccxt, backpressure, websocket, graceful-drain]
 evidence: practitioner
 sources:
   - "Interactive Brokers TWS API Official Documentation (Pacing Violations, Daily Restart, Paper Trading Limitations)"
   - "ib-api-reloaded/ib_async (BSD-2-Clause, ib_async/ib.py:519,767)"
   - "ccxt/ccxt (MIT, python/ccxt/base/exchange.py:117,6858,6872)"
+  - "Binance Spot API Official Documentation, WebSocket Streams (24h connection lifetime, serverShutdown event, 20s server ping / 1min pong window with payload echo) and REST Error Codes (-1007 TIMEOUT)"
 updated: 2026-12-14
-summary: "一人量化不一定要扛重型框架，但必须用六边形端口适配（Clock/Feed/Broker/Store）保证回测与实盘共享同一策略与特征核心；实盘最隐蔽的偏差来自多周期 K 线闭合竞态、背压失控、IBKR 每日强制重启与 CCXT 非方向性精度舍入。"
+summary: "一人量化不一定要扛重型框架，但必须用六边形端口（Clock/Feed/Broker/Store）保证回测与实盘共享同一确定性核心；实盘偏差主要来自 K 线闭合竞态、背压失控、WS 心跳契约与超时终态未知、以及非方向性精度舍入。"
 ---
 
 # 轻量级回测-实盘同构架构、多周期 K 线闭合竞态与券商 API 实盘陷阱
@@ -69,9 +70,21 @@ summary: "一人量化不一定要扛重型框架，但必须用六边形端口�
 ## 3. 配置版本、参数谱系与在线状态迁移
 
 - **参数与代码强谱系（Lineage Binding）**：将 `git_sha` 与参数配置文件哈希（`config_hash`）拼成短前缀写入 `client_order_id` 或本地订单台账，确保事后亏损归因能精确区分“哪一版代码 + 哪套参数”产生了该笔成交。
-- **有状态策略的升级迁移（Graceful Drain vs Schema Migration）**：
-  - 凡修改止损状态机、网格间距或仓位状态结构时，严禁直接原地热覆盖正在运行的状态文件；
-  - 优先采用 **优雅排空（Graceful Drain）**：旧版本切入 `reduce_only` 只平不开，新版本在隔离虚拟子账本或新标的上接管；若必须原地接管，必须为持久化状态显式写 `schema_version` 与确定性迁移脚本，并在回放测试中验证旧快照加载零异常。
+
+### 3.1 升级状态机：`RUNNING(v1) → DRAINING → CHECKPOINT → MIGRATE → RECONCILE → RUNNING(v2)`
+
+凡修改止损状态机、网格间距或仓位状态结构，严禁直接原地热覆盖正在运行的状态文件。正确做法是把升级实现为**单向、可回滚、每步有机器可判闸门**的六态状态机（每个迁移只允许前进一格，禁止跳步或并行）：
+
+| 状态 | 进入条件 | 允许动作 | 退出闸门（机器可判） | 失败回滚 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`RUNNING(v1)`** | 正常交易期 | 全量下单（开 + 平） | 收到升级指令：立即冻结**新开仓意图生成** | — |
+| **`DRAINING`** | 新开仓已冻结 | 仅 `reduce_only` 平仓、撤单、维持交易所原生保护单 | 普通挂单清空 ∧ 在途回执归零 ∧（**持仓归零**，或仅保留已绑定交易所原生止损单并入账的受控仓位）∧ 与交易所快照一致 | 超过预设排空时限（如 $2\times$ 历史平均平仓耗时）则中止升级，回落 `RUNNING(v1)` |
+| **`CHECKPOINT(schema_ver)`** | 排空完成 | 停机、单写者落快照（若留仓须保留交易所原生保护单在途） | 快照含 `schema_version`、持仓、在途保护单 ID、策略状态哈希，且校验值写入成功 | 写盘或校验失败即停在此态，不进入 `MIGRATE` |
+| **`MIGRATE`** | 快照通过校验 | 离线跑确定性迁移脚本 | 迁移后快照通过 v2 校验器 ∧ 回放旧快照零异常 ∧ 迁移幂等（重跑结果一致） | 迁移异常 → 用原快照回滚至 `RUNNING(v1)` |
+| **`RECONCILE`** | 迁移完成 | 只读对账 | 交易所持仓 / 保护单 / `reduce_only` 标记与 v2 账本逐项一致（留仓场景须确认保护单仍在交易所生效） | 不一致即挂起人工介入，**严禁**在此态直接恢复开仓 |
+| **`RUNNING(v2)`** | 对账一致 | 全量下单 | — | — |
+
+贯穿全机的硬不变量：**同一账户同一时刻只允许一个账本写者（single-writer）**；`schema_version` 单调不跳版；`DRAINING` 与 `RECONCILE` 两个态都不得产生任何增加净风险的订单。若新版本需要并行试跑，用隔离虚拟子账本或新标的接管，而不是双写同一账本。
 
 ---
 
@@ -90,11 +103,34 @@ summary: "一人量化不一定要扛重型框架，但必须用六边形端口�
    - 源码实读 `ib_async/ib.py:519, 767`：`IB.RequestTimeout` 默认值为 `0`，传入 `util.run(awaitable, timeout=self.RequestTimeout)`。在网络黑洞或 TWS 重启瞬间，未显式设置正数超时的同步阻塞调用会永久卡死主循环。
 4. **纸盘撮合不可外推实盘**：IBKR 官方明确说明 Paper Trading 运行于模拟撮合引擎，按最优流动性假设成交，无法复现真实滑点、排队优先级与隐藏流动性。
 
-### 4.2 `ccxt`（加密货币统一封装）
+### 4.2 Binance Spot WebSocket 与 REST：连接寿命、心跳契约与终态未知
+
+依据 Binance Spot 官方 WebSocket Streams 与 REST 错误码文档：
+
+1. **24 小时连接寿命上限与 `serverShutdown` 事件**：依据官方 WebSocket Streams 文档，单条连接最长存活 **24 小时**（到期服务端断开）；此外，当服务端因维护或缩容即将停机时，会下发 `serverShutdown` 通知事件（两者为独立机制，不可假设每次 24 小时到期都必有预告）。因此“等断线异常再重连”的被动策略必然丢事件；适配器必须把连接建立时间写进元数据，在满 24 小时前主动滚动重连，同时监听 `serverShutdown` 提前切流，并用 REST 快照 + 增量补洞填平切换间隙。
+2. **心跳是“回显契约”而非“保活广播”**：服务端每 **20 秒** 主动发 ping，客户端须在 **1 分钟**内回 pong 且**回显该 ping 的 payload**；主动发送的、与 ping 无关的 pong 不能续命。据此，“我们每 15s 主动发个 pong”这类实现会被静默断开——保活逻辑必须由 **收帧驱动**（收到 ping 才回显），而不是定时器驱动。
+3. **REST `-1007 TIMEOUT` 是终态未知，不是失败**：官方错误码文档明确说明 `-1007 TIMEOUT`（等待后端响应超时）的含义为 `Send status unknown; execution status unknown`。此时订单可能已入撮合，把它当失败重试会直接造出重复成交/反向超卖；唯一正确处置是冻结该 `clientOrderId`、走查询/对账路径，由交易所状态机裁决（详见 [实盘 OMS 对账与恢复](live-oms-reconciliation-and-recovery.md)）。
+4. **不得外推**：以上三条仅在该 Spot WS/REST 文档范围内成立，不能套用到期货 WS、其它交易所或其它错误码族；接入新场所必须重新核对其心跳与超时语义。
+
+### 4.3 方向性精度舍入矩阵（Directional Rounding）
+
+统一执行壳必须把“目标数量/价格 → 交易所网格”的映射写成按订单语义分派的显式函数，绝不允许调用库的单一 `round/truncate` 默认值：
+
+| 订单语义 | 数量取整 | 价格取整 | 若取反方向的真实后果 |
+| :--- | :--- | :--- | :--- |
+| **开仓（增加风险）** | **Floor**（向零截断到 `stepSize` 整数倍） | — | Ceil 会超出目标名义预算，且可能因超出可用保证金被拒单 |
+| **限价买单** | 同上 | **Floor**（向下） | Ceil 可能击穿卖一，Maker 单变 Taker 吃单，成本模型整体失真 |
+| **限价卖单** | 同上 | **Ceil**（向上） | Floor 可能击穿买一，同样 Maker 变 Taker |
+| **`reduce_only` 平仓** | **精确等于**剩余持仓量 $\lvert q_{\text{position}} \rvert$（既非 Floor 也非 Ceil） | 按买卖方向同上 | Floor 会留下反向 dust 敞口（等于没平干净）；Ceil 会被拒单，或在未正确带 `reduce_only` 时反向开仓 |
+| **保护性止损（市价/触发单）** | 同 `reduce_only` 行 | 触发价按保护方向取更早触发一侧（多头止损取 **Ceil**、空头止损取 **Floor**）；若用限价止损，委托价按可成交方向放宽 | 数量偏差或触发价反向取整会让“止损”退化为部分止损或延迟触发，尾部风险敞口被系统性低估 |
+
+**Check 0（方向自检）**：目标价 `100.007`、最小变动 `0.01`。买单 Floor 得 `100.00`（$≤$ 目标，仍可能挂在卖一下方）；若用 Ceil 得 `100.01`（$>$ 目标，可能已成交在卖一）。数值单调性直接证明“买 Floor / 卖 Ceil”才是保护 Maker 属性的一侧。**推论**：因为平仓量必须精确可表示，开仓量必须先用 Floor 落到 `stepSize` 网格上，否则“精确平仓”这一步在数学上无解——这是“开仓 Floor”优先于其它规则的真正原因。
+
+### 4.4 `ccxt`（加密货币统一封装）
 
 源码实读 `ccxt/ccxt`（MIT，`python/ccxt/base/exchange.py:117, 6858, 6872`）：
 
-1. **价格非方向性舍入风险**：`price_to_precision()` 内部采用 **`ROUND`（四舍五入）**，而 `amount_to_precision()` 采用 **`TRUNCATE`（向零截断）**。对于 Maker-First 限价挂单或价格保护上限，买单向上四舍五入可能意外击穿卖一变为 Taker 吃单，卖单向下四舍五入亦然；工程上必须按买卖方向显式向下/向上取整（买价 Floor、卖价 Ceil）后再传给交易所。
+1. **价格非方向性舍入风险**：`price_to_precision()` 内部采用 **`ROUND`（四舍五入）**，而 `amount_to_precision()` 采用 **`TRUNCATE`（向零截断）**。对于 Maker-First 限价挂单或价格保护上限，买单向上四舍五入可能意外击穿卖一变为 Taker 吃单，卖单向下四舍五入亦然；工程上必须按 §4.3 矩阵显式分派方向（买价 Floor、卖价 Ceil、平仓量精确等于剩余持仓）。
 2. **极小数量/价格归零异常**：两个函数在格式化结果等于 `'0'` 时会抛出 `InvalidOrder`（缺失精度定义时抛 `BadSymbol`），小资金扫尾平仓（Dust Position）若不提前对照交易所 `minNotional` / `stepSize` 过滤，极易触发重试死循环。
 3. **限频与半开 TCP（Half-Open WebSocket）**：`enableRateLimit` 默认 `True`（`exchange.py:117`）仅做客户端粗粒度节流，无法感知多进程共享同一 API Key 的权重消耗；WebSocket 在 NAT 超时或交易所静默断流时常不触发底层 EOF，必须叠加**应用层心跳超时检测**（例如超过 $N$ 秒无任何行情或 Pong 消息即主动重连并触发一次 REST 对账）。
 
@@ -105,6 +141,9 @@ summary: "一人量化不一定要扛重型框架，但必须用六边形端口�
 1. **“轻量同构”退化为隐蔽分支地狱**：若在策略核心内部写满 `if is_live: ... else: ...`，同构保证立即失效；任何实盘特有逻辑（如重连、限频、精度、保护单补挂）必须彻底外移到适配器层。
 2. **自聚合 K 线与交易所官方 K 线微小漂移**：交易所官方 K 线可能包含特定场外/强平/拍卖成交过滤规则，本地逐笔聚合的最高/最低价偶尔差 1–2 个 Tick，触发临界突破信号不一致；须定期记录自聚合 bar 与交易所闭盘快照的差值审计日志。
 3. **只靠纸盘跑通就上大资金**：IBKR 与多数加密 Testnet 撮合逻辑与实盘队列和延迟截然不同，纸盘只验证 API 协议连通与状态机不崩溃，绝不验证策略真实净期望。
+4. **把“已发出”当“已完成”（终态未知黑洞）**：只要适配层把超时/断连当作“失败”，上层重试逻辑就会造出重复成交；反之把超时当作“成功”则会在未成交时重复建仓。唯一安全姿态是显式引入第三种终态 `UNKNOWN`，由对账状态机收敛到确定状态，绝不允许业务层直接消费它。
+5. **心跳保活幻觉**：定时器驱动的“主动 pong”看起来连接健康，实际不满足服务端的回显契约，断线会被推迟发现到下一次发单失败；保活必须以收帧驱动且与“超过 $N$ 秒无帧即主动重连”的看门狗叠加。
+6. **升级跨态跳步**：把 `MIGRATE` 与 `RECONCILE` 合并，或在 `DRAINING` 未清空挂单时就落快照，等价于在两个不一致的账本上叠加新版本逻辑，事后亏损无法归因到具体版本。
 
 ---
 

@@ -97,3 +97,4 @@ $$p_{\text{break}}^{(\tau)} = \frac{P_{\text{offer}} - P_t e^{r\tau}}{P_{\text{o
 - [VaR、CVaR 与极端尾部压力测试](../../05-risk-portfolio/var-cvar-and-stress-testing.md)
 - [国债现券-期货基差与资金套利](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)
+- [零股要约收购套利：Rule 13e-4 的优先配售缝隙与 99 股容量硬顶](odd-lot-tender-offer-arbitrage-and-rule-13e4.md)

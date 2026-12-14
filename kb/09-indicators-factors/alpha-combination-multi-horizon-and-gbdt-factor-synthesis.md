@@ -8,12 +8,14 @@ markets: [equities, futures, crypto-perp, multi-asset]
 tags: [alpha-combination, lowdin, orthogonalization, multi-horizon, alpha-decay, lightgbm, lambdarank, attribution, transfer-coefficient]
 evidence: peer-reviewed
 sources:
-  - "DeMiguel, Garlappi & Uppal (2009), Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?, Review of Financial Studies"
-  - "Klein & Chow (2013), Orthogonalized factors and systematic risk decomposition; Löwdin (1950); Meucci (2009), Managing Diversification"
-  - "Kelly & Pruitt (2013), Market Expectations in the Cross-Section of Present Values, Journal of Finance (PLS)"
+  - "DeMiguel, Garlappi & Uppal (2009), Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?, Review of Financial Studies 22(5), 1915-1953"
+  - "Klein & Chow (2013), Orthogonalized factors and systematic risk decomposition, Quarterly Review of Economics and Finance 53(2), 175-187; Löwdin (1950), symmetric orthogonalization"
+  - "Meucci (2009), Managing Diversification, Risk 22(5), 74-79 (effective number of bets)"
+  - "Kelly & Pruitt (2013), Market Expectations in the Cross-Section of Present Values, Journal of Finance 68(5), 1721-1756 (three-pass PLS)"
   - "Gârleanu & Pedersen (2013), Dynamic Trading with Predictable Returns and Transaction Costs, Journal of Finance 68(6), 2309-2340"
-  - "Poh, Lim, Zohren & Roberts (2021), Building Cross-Sectional Systematic Strategies by Learning to Rank, JFDS; Bruch (2021), WWW (rank_xendcg); Lin, Su & Yang (2026), LambdaRankIC"
-  - "Brinson, Hood & Beebower (1986), Determinants of Portfolio Performance, FAJ 42(4), 39-44; Clarke, de Silva & Thorley (2002), Portfolio Constraints and the Fundamental Law of Active Management, FAJ 58(5), 48-66"
+  - "Poh, Lim, Zohren & Roberts (2021), Building Cross-Sectional Systematic Strategies by Learning to Rank, Journal of Financial Data Science 3(2), 70-86; Bruch (2021), WWW '21, 118-126 (rank_xendcg); Lin, Su & Yang (2026), arXiv:2605.00501"
+  - "lightgbm-org/LightGBM (MIT, src/objective/rank_objective.hpp L139-145 LambdarankNDCG with lambdarank_norm / lambdarank_truncation_level; L385 RankXENDCG)"
+  - "Brinson, Hood & Beebower (1986), Determinants of Portfolio Performance, Financial Analysts Journal 42(4), 39-44; Clarke, de Silva & Thorley (2002), Portfolio Constraints and the Fundamental Law of Active Management, Financial Analysts Journal 58(5), 48-66"
 updated: 2026-12-14
 summary: "单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICIR 与 PLS 间权衡估计误差，用 Löwdin 对称正交去顺序依赖，按 Gârleanu–Pedersen 对齐快慢衰减，以 GBDT 排序目标对齐 Rank IC，并用 TC 核算转化漏损。"
 ---
@@ -30,12 +32,19 @@ summary: "单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICI
 
 | 合成方法 | 核心机制 | 优势 | 核心陷阱 / 失效点 |
 | :--- | :--- | :--- | :--- |
-| **等权合成（$1/K$）** | $w_k = 1/K$ | 零自由度、极强样本外抗过拟合（呼应 DeMiguel, Garlappi & Uppal, 2009 *RFS* 关于估计误差压倒样本最优的经典结论） | 无法区分强弱因子；若因子库里塞入 10 个高度相关的动量变体，等权会隐蔽地给动量分配 10 倍权重 |
+| **等权合成（$1/K$）** | $w_k = 1/K$ | 零自由度、极强样本外抗过拟合 | 无法区分强弱因子；若因子库里塞入 10 个高度相关的动量变体，等权会隐蔽地给动量分配 10 倍权重 |
 | **层级聚类去冗余 + 簇内等权** | 先按因子相关性聚类，再簇间等权/风险平价、簇内均分 | 兼具 $1/K$ 的低估计误差与抗共线性堆砌能力；不需协方差矩阵求逆 | 聚类划分在临界相关性附近可能随滚动窗口跳变 |
 | **滚动 IC / ICIR 加权** | $w \propto \Sigma_{\text{IC}}^{-1} \overline{\text{IC}}$（最大化历史信息比率） | 理论上最大化组合 IR，自动降权失效因子并扣除相关性 | 历史 IC 均值与协方差矩阵极不稳定；无强正则（如 Ridge / Ledoit–Wolf 收缩）的裸 ICIR 优化极易极端集中并追高杀低 |
-| **偏最小二乘（PLS）** | 提取同时最大化与未来收益协方差及自身方差的潜变量（Kelly & Pruitt, 2013 *JF*） | 比无监督 PCA 更适合低信噪比金融预测（PCA 丢弃的低方差主成分可能恰含强 Alpha） | 潜变量数量 $m$（通常取 1–3）必须严格样本外交叉验证，过多成分会迅速退化为过拟合 OLS |
+| **偏最小二乘（PLS）** | 提取同时最大化与未来收益协方差及自身方差的潜变量（Kelly & Pruitt, 2013, *JF* 68(5), pp. 1721–1756） | 比无监督 PCA 更适合低信噪比金融预测（PCA 丢弃的低方差主成分可能恰含强 Alpha） | 潜变量数量 $m$（通常取 1–3）必须严格样本外交叉验证，过多成分会迅速退化为过拟合 OLS |
 
-### 1.1 正交化铁律：用 Löwdin 对称正交取代 Gram–Schmidt
+### 1.1 $1/K$ 到底需要多少样本才能被击败？
+
+DeMiguel, Garlappi & Uppal (2009, *RFS* 22(5), pp. 1915–1953) 横向对比 **14 个估计型组合模型 × 7 个数据集**，结论是它们普遍赢不了零估计的 $1/N$。其中对工程最有用的两个数字是**所需样本长度**：在 25 个资产上，要让样本外夏普稳定击败 $1/N$，大致需要 **~3,000 个月**（约 250 年）的数据；在 50 个资产上则需 **~6,000 个月**（约 500 年）。这两个尺度本身就是最冷酷的现实检验：
+
+- 任何声称“我的 ICIR 最优化组合样本外胜等权”的结论，必须先问清：资产数是多少、有效样本是多少个月？在 50 只资产的截面上，10 年（120 个月）样本连 $1/N$ 的估计误差黑洞都没爬出去；
+- 这也解释了为何因子合成层的正确默认值是 **$1/K$ 或聚类等权**：它们不是“便宜的偷懒”，而是唯一不消耗样本自由度的合法基准。
+
+### 1.2 正交化铁律：用 Löwdin 对称正交取代 Gram–Schmidt
 
 - **Gram–Schmidt / Cholesky 陷阱**：顺序回归残差化高度依赖因子排列顺序——把因子 A 排第一、因子 B 对 A 取残差，与把 B 排第一、A 对 B 取残差，会得到截然不同的经济含义与组合权重。
 - **Löwdin 对称正交（Klein & Chow, 2013; Löwdin, 1950）**：设原始标准化因子矩阵的协方差（或相关）矩阵为 $M = U D U^\top$，则对称正交变换为：
@@ -107,6 +116,7 @@ Gârleanu & Pedersen (2013, *JF* 68(6), pp. 2309–2340) 在二次交易成本�
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](factor-preprocessing-neutralization-and-composite-pipeline.md)
 - [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](ranking-losses-conformal-prediction-and-factor-crowding.md)
 - [Barra/Toraniko 多因子风险模型：风格因子与中性化](barra-style-factors.md)
+- [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](../05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md)
 - [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](../06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md)
 - [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](../05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md)
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)

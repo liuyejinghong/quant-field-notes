@@ -90,7 +90,7 @@
 **解决的核心问题**：如何系统化构造、挖掘、预处理、中性化与动态合成 Alpha 因子，在严格控制风格暴露、换手成本与借券约束的前提下，构建高信息比率的截面多空或指增组合。
 
 ### 2.1 理论与机器学习防泄露底座
-- [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md)
+- [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md) · [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](kb/05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md)
 - [交易者的概率论](kb/01-foundations/probability.md) · [交易者的统计学](kb/01-foundations/statistics.md) · [交易者的时间序列](kb/01-foundations/time-series.md) · [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md)
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](kb/01-foundations/causal-factor-investing-and-debiased-ml.md)
 - [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md)
@@ -142,7 +142,7 @@
 **解决的核心问题**：先扫清技术指标里的重绘、合成 K 线和不可证伪玄学，再按“趋势 / 波动率 / 震荡 / 量价 / 订单流 / 状态门控”六个正交槽位正确装配指标工具层。
 
 ### 3.1 指标避雷与祛魅（先读再写一行指标代码）
-- [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) · [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md)
+- [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) · [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](kb/09-indicators-factors/indicator-libraries-streaming-parity-and-numerical-audit.md) · [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md)
 - [高发网红与伪科学指标避雷审计：ZigZag、TD 九转、谐波形态、零延迟均线与枢轴点实证边界](kb/09-indicators-factors/retail-trap-indicators-audit-zigzag-td-harmonics.md)
 - [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](kb/03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md)
@@ -197,7 +197,7 @@
 
 ### 4.3 公司行为、信息扩散与另类文本事件
 - [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](kb/03-backtesting-validation/event-study-methodology-and-pitfalls.md)
-- [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](kb/02-strategies/equities/corporate-events-ma-rebalance-spinoff.md)
+- [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](kb/02-strategies/equities/corporate-events-ma-rebalance-spinoff.md) · [零股要约收购套利：Rule 13e-4 的优先配售缝隙与 99 股容量硬顶](kb/02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md)
 - [财报公布后漂移（PEAD）](kb/02-strategies/equities/post-earnings-drift.md) · [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md)
 - [法定披露事件：SEC Form 4 内部人集群买入、13D 举牌、8-K 与股票回购甄别](kb/02-strategies/equities/regulatory-filings-insider-and-buybacks.md)
 - [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md)
