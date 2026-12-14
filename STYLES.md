@@ -34,12 +34,12 @@
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md)
 
 ### 1.2 数据底座、存储与 PIT 时点契约
-- [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md)
+- [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md) · [行情数据过滤链 L0–L3 与 SIP/直连经济学：Non-Display 费率、DBN 字节布局与加密数据的历史缺口](kb/06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md)
 - [行情与因子数据入库前的 8 项质量审计 SOP](kb/08-agent-workflows/data-quality-audit-sop.md)
 - [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md)
-- [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md)
+- [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md) · [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](kb/06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md) · [采集侧容量、内核丢包四层模型、NVMe 耐久与 PTP 时钟同步：从峰值带宽到微秒时间基准](kb/06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md)
 - [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md)
-- [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md)
+- [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md) · [分层行情存储 TCO 与下游利用流水线：从 kdb+tick 蓝图到 Hot/Warm/Cold/Frozen 四层开源栈](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md)
 
 ### 1.3 回测验证、统计测谎与亏损归因
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md)
@@ -283,6 +283,7 @@
 
 ### 6.4 高频仿真、低延迟工程、合规与尸检
 - [高频回测中的概率队列位置与双边延迟建模](kb/04-execution-microstructure/queue-position-and-latency-modeling.md) · [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](kb/06-research-systems/hftbacktest-architecture.md)
+- [行情数据过滤链 L0–L3 与 SIP/直连经济学](kb/06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md) · [7×24 行情采集与录制架构与开源采集器源码审计](kb/06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md) · [采集侧容量、内核丢包四层模型与 PTP 时钟同步](kb/06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md) · [分层行情存储 TCO 与下游利用流水线](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md)
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) · [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](kb/06-research-systems/wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
 - [Jane Street 工程范式：类型边界、Incremental DAG 与尾延迟/测试纪律](kb/06-research-systems/jane-street-trading-systems-engineering-and-incremental-dag.md)
 - [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](kb/04-execution-microstructure/self-trade-prevention-stp-smp-and-wash-trade-compliance.md) · [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)

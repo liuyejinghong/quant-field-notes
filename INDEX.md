@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **333** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **337** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -19,7 +19,7 @@ python3 scripts/kb.py map
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 20 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 25 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 53 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 57 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 37 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (237) · `futures` (172) · `crypto-perp` (164) · `multi-asset` (142) · `crypto-spot` (96) · `options` (38) · `fx` (38) · `commodities` (11) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (101) · `strategy` (97) · `architecture` (56) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (12) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (241) · `futures` (175) · `crypto-perp` (165) · `multi-asset` (143) · `crypto-spot` (99) · `options` (41) · `fx` (38) · `commodities` (11) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (101) · `strategy` (97) · `architecture` (60) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (12) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -311,8 +311,11 @@ python3 scripts/kb.py map
 | [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](kb/06-research-systems/nautilus-trader-architecture.md) | `frameworks` | `architecture` | `practitioner` | NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。 |
 | [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md) | `frameworks` | `architecture` | `practitioner` | PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。 |
 | [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md) | `frameworks` | `architecture` | `practitioner` | Qlib 不是实盘执行引擎，而是面向 AI/ML 的量化研究操作系统；迁移到加密市场应借其分层研究链路、Score 评价体系与滚动实验纪律，而绝不照搬其股票默认标签与 Alpha158 配置。 |
+| [采集侧容量、内核丢包四层模型、NVMe 耐久与 PTP 时钟同步：从峰值带宽到微秒时间基准](kb/06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md) | `infrastructure` | `architecture` | `practitioner` | 采集容量必须按突发链路需求定网卡与内核队列、按日均字节定存储：OPRA 官方估算带宽需求 37.3 Gbps（实测微突发超 50 Gbps），而日均压缩 PCAP 仅约 7–8 TB，两者相差近两个数量级；丢包是四层独立的静默事件，时间基准则是微结构结论可信度的真正上限。 |
 | [Jane Street 工程范式：类型边界、Incremental DAG 与尾延迟/测试纪律](kb/06-research-systems/jane-street-trading-systems-engineering-and-incremental-dag.md) | `institutional-architecture` | `architecture` | `practitioner` | 四套可跨语言迁移的硬工程原则：用和类型与穷尽匹配删掉非法状态、用带 cutoff/coalescing 的增量 DAG 删掉重复计算、用切片 GC 与栈分配压平尾延迟、用行为快照与混沌测试锁住回归；但 DAG 一旦用于有状态事件流即静默丢事件。 |
 | [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md) | `institutional-architecture` | `architecture` | `practitioner` | 系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。 |
+| [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](kb/06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md) | `market-data` | `architecture` | `practitioner` | 录制器的唯一职责是把网卡收到的字节带时间戳原样落盘，解析推迟到离线；开源采集器普遍在背压上是无界的（unbounded channel 或全局单例回调），因此生产环境必须自己加有界环、看门狗与重叠重连状态机。 |
+| [行情数据过滤链 L0–L3 与 SIP/直连经济学：Non-Display 费率、DBN 字节布局与加密数据的历史缺口](kb/06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md) | `market-data` | `architecture` | `peer-reviewed` | 数据层级的每一级都在用延迟换带宽：SIP 与直连 NBBO 实测差约 1.5 ms、报价上报延迟 1.13 ms，但按 SIP 吃单者的均值优势只有每股 0.0002 美元；真正的门槛是 Non-Display 许可费与端口费，而加密端根本买不到逐事件 L2 增量历史。 |
 | [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md) | `ml-microstructure` | `architecture` | `peer-reviewed` | 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–70% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。 |
 | [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md) | `modeling` | `architecture` | `peer-reviewed` | RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。 |
 | [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](kb/06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md) | `modeling` | `concept` | `empirical` | 零样本时间序列基础模型（Chronos/TimesFM）在低信噪比金融超额收益上普遍不敌强基线；在已实现波动率这类正值长记忆序列上，作为一类仍难整体战胜 Log-HAR，须靠增量微调或与计量模型等权融合，并严控缩放截断、对称漂移与预训练时间污染。 |
@@ -328,6 +331,7 @@ python3 scripts/kb.py map
 | [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](kb/06-research-systems/pre-trade-risk-gateway-15c3-5-and-kill-switches.md) | `risk-gateway` | `architecture` | `practitioner` | 前置风控必须是策略之外、同步内联、失败即拒的确定性网关：参考价、价格箍、名义额、最坏情形仓位、reduce-only 五道硬校验，加上不依赖被杀进程的四级 Kill Switch。 |
 | [盘中实时组合风险引擎：双速增量 Greeks、二维压力网格与自动去杠杆防振荡](kb/06-research-systems/realtime-portfolio-risk-greeks-and-stress-streaming.md) | `risk-gateway` | `architecture` | `practitioner` | 全组合实时风险的瓶颈不是定价精度而是聚合时延：必须用毫秒级增量维护加二阶泰勒做快路径、秒级确定性 IV 反演与无套利曲面做慢路径，并让 NaN 与陈旧曲面在比较层直接熔断。 |
 | [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](kb/06-research-systems/trading-infrastructure-opsec-secrets-and-supply-chain.md) | `security` | `checklist` | `practitioner` | “禁止提币”只能防资金被转出，防不了资产在交易所内部被反向交易抽干；真正的交易 OpSec 是权限边界、机密隔离、跨 UID 签名器与依赖冷却四件事的叠加，缺一层就等于没有。 |
+| [分层行情存储 TCO 与下游利用流水线：从 kdb+tick 蓝图到 Hot/Warm/Cold/Frozen 四层开源栈](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md) | `storage` | `architecture` | `practitioner` | 分层存储的成本结构由取回与出网主导而非存储单价：同一份 20 TB 行情，us-east-1 Standard 加一次月出网约 632 美元，R2 约 300 美元，B2 约 139 美元；但原始帧一旦丢弃，任何后续修正都无法重建。 |
 | [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md) | `storage` | `architecture` | `practitioner` | 中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级 Tick/L2 分析选 ClickHouse 或 QuestDB；千万级窄表版本化存储则由 ArcticDB 胜任。 |
 | [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md) | `tooling` | `tooling` | `practitioner` | 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。 |
 

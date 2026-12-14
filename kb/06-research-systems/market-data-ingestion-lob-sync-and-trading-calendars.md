@@ -166,3 +166,5 @@ $$K_{\min}(\alpha, \varepsilon) = \left\lceil \frac{\ln \varepsilon}{\ln(1-\alph
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](./hftbacktest-architecture.md)
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](./china-futures-cta-engineering-vnpy.md)
 - [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](./timeseries-storage-parquet-duckdb-clickhouse.md)
+- [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](./hft-market-data-capture-recorder-and-open-source-collectors.md)
+- [采集侧容量、内核丢包四层模型、NVMe 耐久与 PTP 时钟同步](./hft-capture-capacity-network-hardware-and-clock-sync.md)

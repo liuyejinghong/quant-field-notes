@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.1 · 2026-12-15（337 篇）
+
+- **新增**：`sys-hft-market-data-hierarchy-sip-direct-feeds-and-source-economics`、`sys-hft-market-data-capture-recorder-and-open-source-collectors`、`sys-hft-capture-capacity-network-hardware-and-clock-sync`、`sys-tiered-market-data-storage-tco-and-utilization-pipeline`（补齐 HFT 市场数据全栈盲区：L0–L3 过滤链与 SIP/直连及 Non-Display 费率经济学、Raw-First 7×24 录盘与 6 大开源采集器源码/许可证审计、采集侧微突发/Linux 四层 RX 丢包/NVMe 耐久与 PTP 时钟同步、kdb+tick 蓝本到 Hot/Warm/Cold/Frozen 四层开源栈与 S3/R2/B2 对象存储 TCO 模型及下游利用流水线）
+- **优化**：`sys-timeseries-storage-parquet-duckdb-clickhouse`（深化 QuestDB O3 乱序重写与分裂预算、ClickHouse 链式 CODEC 与 Parquet `DELTA_BINARY_PACKED`/`LZ4_RAW` 引擎级机制）
+
 ## v1.4.0 · 2026-12-14（333 篇）
 
 - **架构**：上线 **双视图导航**——新增 [量化流派与实战路线图（STYLES.md）](STYLES.md)（按 9 大量化流派串联全库 100% 卡片，并接入在线站首页与顶栏导航），不破坏底层职能目录与 URL

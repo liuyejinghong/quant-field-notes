@@ -2390,5 +2390,46 @@
     "pandas-ta",
     "批流一致",
     "流式一致性"
+  ],
+  [
+    "sip",
+    "direct-feed",
+    "non-display-fee",
+    "opra",
+    "合并行情",
+    "直连行情",
+    "非展示费"
+  ],
+  [
+    "raw-first",
+    "cryptofeed",
+    "tardis-machine",
+    "dbn",
+    "databento-dbn",
+    "market-data-capture",
+    "行情录盘",
+    "行情采集器",
+    "开源采集器"
+  ],
+  [
+    "microburst",
+    "rx-ring",
+    "rx_missed_errors",
+    "dwpd",
+    "linuxptp",
+    "phc2sys",
+    "微突发",
+    "微爆发",
+    "硬件时间戳"
+  ],
+  [
+    "tiered-storage",
+    "tickerplant",
+    "cloudflare-r2",
+    "backblaze-b2",
+    "分级存储",
+    "冷存",
+    "热存",
+    "热温冷存储"
   ]
 ]

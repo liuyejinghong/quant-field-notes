@@ -232,3 +232,4 @@ CPU 隔离的现代做法是 `cgroup v2 cpuset` 的隔离分区，而非仅依�
 - [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)：Drop Copy 与交易通道限频预算的分配方式。
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)：会话层丢失如何表现为回测与实盘的成交差异。
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)：协议与延迟投入在交付阶段中的排序。
+- [采集侧容量、内核丢包四层模型、NVMe 耐久与 PTP 时钟同步](hft-capture-capacity-network-hardware-and-clock-sync.md)：与本文下单侧调优互补的行情接收/采集侧容量、丢包与时钟基线。
