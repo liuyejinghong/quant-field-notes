@@ -14,7 +14,8 @@ sources:
   - "hello245m/free-stockdb (MIT; `cpp/src/server.cpp`、`cpp/src/updater.cpp`、`sync_url.txt` 源码审计)"
   - "迅投 xtquant.xtdata / xttrader 公开 SDK 签名与 vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：get_market_data(fill_data, dividend_type)、get_financial_data(report_type)、xt_gateway.py、xt_datafeed.py"
   - "theBigGavin/marketingdashboard (MIT) 源码审计：`server/mcp-server.cjs`（免费爬虫型行情大屏 MCP 的静默口径降级与过期缓存反例）"
-updated: 2026-12-11
+  - "AlphaPilot Data Catalog / Docs / Terms / Playbooks（`alphapilot.tech/{data,docs,terms,playbooks}`，截至 2026-12-14 公开 48 表 Schema 与样本行实读）及 `AlphaPilotHQ/alphapilot-plugin`（GitHub `license=null`，仅核查远程 MCP 接入配置）"
+updated: 2026-12-14
 summary: "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。"
 ---
 
@@ -45,6 +46,15 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 | **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比 | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异 |
 | **CCXT（100+ 交易所统一接口）** | 开源免费 | 实时/历史 K 线、盘口、资金费率与下单执行 | 各交易所 REST 历史深度有限、时间戳单位与 `isBuyerMaker` 语义存在差异 |
 | **DefiLlama / CoinGecko / 链上 RPC** | 免费层 / 付费 | TVL、稳定币净流入、DEX 池子与协议收入 | 链上钱包标签常为事后标注；需警惕非交易性内部转账污染 |
+
+### 跨市场免费聚合平台与远程 MCP 数据源（以 `alphapilot.tech/data` 实测为例）
+
+新一代 AI 量化平台开始以“研究数据免费 + 远程 HTTP MCP 拉取”形式提供多市场清洗表（截至 2026-12-14 实读 `alphapilot.tech/data` 共公开 **48 张表**，覆盖宏观 `macro/1d/us` 与 12 期限美债 `treasury/1d/us`、加密 Binance/Hyperliquid 1h/1d K 线与含 `interval_hours` 的资金费率/OI/多空比/协议收入、美股 1d 与含盘前盘后夜盘的 1h K 线及 SEC 原始申报、A 股 2015 起含退市股日线与主要指数每日历史成分股、以及港股日线与财报/除权，经远程 HTTP MCP `https://api.alphapilot.tech/mcp` OAuth 登录接入本地编码代理）。此类多市场免费聚合源极适合早期原型验证，但实测暴露四类结构性边界，接入前必须逐项核验：
+
+1. **同平台异构 PIT 与退市覆盖不对称**：同一目录内不同市场的历史完整性差异极大——例如 `kline/1d/cn` 明确声明含退市股（`delisted stocks included`）且 `index_members/cn` 提供 `start`/`end` 历史成分股区间，而同平台的 `kline/1d/us` 与 `kline/1d/hk` 未声明退市覆盖、`index_members/us` 仅含 `['index', 'symbol']` 当前快照、`metrics_ttm/{us,cn,hk}` 为当日截面快照、港股财报公开样本行出现 `acceptedDate == filingDate == date` 零滞后塌缩（逐项 PIT 排雷见[时点数据与复权卡](../03-backtesting-validation/point-in-time-and-corporate-actions.md)）。
+2. **跨交易所历史起点错位**：同属加密模块，`funding/1h/binance` 显式带动态 `interval_hours`（样本行如 `4` 小时）且始于 `2020-01`，但 `kline/1h/hyperliquid` 与 `kline/1h/hyperliquid-spot` 仅始于 `2025-03`（`kline/1d/hyperliquid` 始于 `2023`，`funding/1h/hyperliquid` 始于 `2023-05`）；若把 2020–2024 年基于 Binance 数据的回测直接映射到 Hyperliquid 实盘，等于跨越了原生盘口与流动性空白期。
+3. **托管沙盒计费额度耦合实盘敞口**：其官方文档（`/docs`）明示沙盒按分钟计费（实盘 1h 周期约 4 credits/天，当前实盘执行对接 Hyperliquid），且“**额度耗尽后停止对话与研究，运行中的实盘策略会保留现有持仓并停止做任何新决策**”——计费余额不足会演变为“停风控不停仓位”的裸露状态，严禁把托管云沙盒的计费周期耦合进实盘止损链路。
+4. **条款与许可证红线**：平台服务条款（`/terms`）仅授予个人或内部业务使用的有限可撤销许可，**禁止未经书面同意复制、转售、再分发或自动抓取**，且对数据准确性与完整性免责；配套仓库 `AlphaPilotHQ/alphapilot-plugin` 未声明开源许可证（`license=null`），仅含远程 MCP 配置清单而无本地可审计计算代码；平台策略广场（`/playbooks`）展示的高收益回测亦未披露全量试验池 $N_{\text{total}}$，不可当作样本外证据直接跟单。
 
 ---
 

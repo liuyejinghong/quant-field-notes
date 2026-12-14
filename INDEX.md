@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **322** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **323** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -19,15 +19,15 @@ python3 scripts/kb.py map
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 24 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 49 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 50 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 33 |
 
 ## 多维快速入口（按市场 / 类型）
 
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (227) · `futures` (164) · `crypto-perp` (157) · `multi-asset` (134) · `crypto-spot` (90) · `options` (37) · `fx` (36) · `commodities` (11) · `crypto` (11) · `fixed-income` (9) · `defi` (9) · `prediction-markets` (7)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (96) · `strategy` (96) · `architecture` (53) · `indicator` (27) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (228) · `futures` (165) · `crypto-perp` (157) · `multi-asset` (135) · `crypto-spot` (91) · `options` (37) · `fx` (37) · `commodities` (11) · `crypto` (11) · `fixed-income` (9) · `defi` (9) · `prediction-markets` (7)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (97) · `strategy` (96) · `architecture` (53) · `indicator` (27) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -308,6 +308,7 @@ python3 scripts/kb.py map
 | [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md) | `institutional-architecture` | `architecture` | `practitioner` | 系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。 |
 | [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md) | `ml-microstructure` | `architecture` | `peer-reviewed` | 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–70% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。 |
 | [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md) | `modeling` | `architecture` | `peer-reviewed` | RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。 |
+| [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](kb/06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md) | `modeling` | `concept` | `empirical` | 零样本时间序列基础模型（Chronos/TimesFM）在低信噪比金融超额收益上普遍不敌强基线；在已实现波动率这类正值长记忆序列上，作为一类仍难整体战胜 Log-HAR，须靠增量微调或与计量模型等权融合，并严控缩放截断、对称漂移与预训练时间污染。 |
 | [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md) | `modeling` | `concept` | `empirical` | 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。 |
 | [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md) | `multi-strategy` | `architecture` | `practitioner` | 多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。 |
 | [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](kb/06-research-systems/fixed-point-arithmetic-and-deterministic-rounding.md) | `numerical-kernel` | `architecture` | `practitioner` | 交易数值层的正确性不靠“小心处理浮点”，而靠三条结构约束：金额只走整数或十进制定点、乘除先加宽再回缩、每次取整的残差进独立方差科目。 |

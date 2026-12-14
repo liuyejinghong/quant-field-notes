@@ -12,7 +12,9 @@ sources:
   - "AI4Finance-Foundation/FinRL-Trading (Apache-2.0; `src/trading/alpaca_manager.py`、`src/trading/trade_executor.py` 源码审计，仅作反面案例)"
   - "qusong0627/QuantMind (AGPL-3.0; `backend/services/mcp/tools/__init__.py`、`backend/services/trade_shared/trade_config.py`、`backend/services/live_trading/services/broker_client.py` 源码审计)"
   - "himself65/finance-skills (MIT; `opencli-plugins/hyperliquid/lib/api.js`、`opencli-plugins/tradingview/lib/cookies.js` 源码审计)"
-updated: 2026-12-12
+  - "alpacahq/alpaca-mcp-server (MIT, v2.4.1; `src/alpaca_mcp_server/{server,security,toolsets,tool_registry,overrides,market_data_overrides,cli,readme_docs}.py` 源码审计)"
+  - "Interactive Brokers Official MCP Documentation (`interactivebrokers.com` / `ibkrguides.com`: `mcp-public` 端点、Review & Approve 与现金 AI Partition 隔离机制)"
+updated: 2026-12-14
 summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。"
 ---
 
@@ -46,6 +48,29 @@ summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的
 - **🟢 Read-Only（只读）**：仅获取行情、财报、链上数据或只读持仓快照。注意“无下单接口”不等于“零凭据风险”：例如 `himself65/finance-skills` 中 `opencli-plugins/hyperliquid` 仅调用公开只读 `POST /info` 且明确不触碰 `/exchange`，属于标准只读侧车；但同仓 `opencli-plugins/tradingview/lib/cookies.js` 通过本地桌面端 CDP `Storage.getCookies` 抓取浏览器登录态 Cookie 直连扫描接口以绕过 CORS——此类开启调试端口并读取会话 Cookie 的“只读”采集器，必须与主浏览器及实盘资金账户物理隔离。
 - **🟡 Paper-First（仅模拟）**：支持模拟盘发单与组合仿真，无法触达真实资金。
 - **🔴 Can Trade Live（可实盘）**：具备真实下单/改仓能力——挂载前必须先通过上述全部 7 条硬护栏测试。
+
+---
+
+## 官方券商 MCP 实证对照：软信封护栏 vs 账户侧物理分区
+
+随着主流券商推出官方 MCP Server，“让 Agent 通过 MCP 直接查账与下单”成为常见叙事，但一手源码审计与券商规则对照表明，**MCP 协议本身不提供确定性交易风控**：
+
+1. **开源本地券商 MCP 审计（`alpacahq/alpaca-mcp-server` v2.4.1，MIT）**：
+   - **已做到的工程防线**：`security.py::TrustBoundaryMiddleware` 把全部工具输出包进 `_alpaca_mcp_security` 信任边界信封（区分 `api_structured` 与 `external_text`，对 `get_news` 和文档工具打上防提示注入警告）；`cli.py` 在 `streamable-http`/`sse` 模式下默认绑定 `127.0.0.1` 并启用 `host_origin_protection=True`（SSE 附加严格 `HostOriginGuardMiddleware`）；`overrides.py::_post_order` 显式捕获 `httpx.ReadTimeout`（30 秒）并提示调用方先查在途单勿盲目重试。
+   - **仍缺失的硬护栏（切勿直接裸连实盘）**：
+     - **默认全量挂载与权限混装**：未配置 `ALPACA_TOOLSETS` 时，`_parse_toolsets()` 返回 `None` 并一次性加载全部 11 组工具（64 个 OpenAPI 操作含 6 个历史行情覆写 + 3 个下单覆写 + 5 个文档工具，共 72 个工具），使高注入风险的 `get_news`（`external_text`）与 `place_stock_order` / `place_crypto_order` / `place_option_order` / `close_all_positions` / `update_account_config` / `create_locate` 共处于同一上下文；`TrustBoundaryMiddleware` 属于软提示词信封，无法在代码层硬阻断间接提示注入触发写操作；
+     - **下单层无前置风控且默认市价单**：三项下单覆写均默认 `type="market"`，包装层无单笔名义额上限、无数量上限、无标的清单、无日内亏损熔断；`client_order_id` 仅为可选参数（`Optional[str] = None`）而非强制自动生成，模型漏传时遇超时仍存在重复下单风险；
+     - **实盘开关 fail-open 与行情默认未复权**：`server.py::_get_trading_base_url()` 使用 `os.environ.get("ALPACA_PAPER_TRADE", "true").lower() in ("true", "1", "yes")`（未调用 `.strip()`），任何拼写误差或多余空白都会静默切向 `https://api.alpaca.markets` 实盘端点；`market_data_overrides.py::get_stock_bars` 默认 `adjustment="raw"`，直接做收益计算会引入除权除息跳空误判。
+2. **托管券商 MCP 的账户侧物理隔离范式（Interactive Brokers 官方 MCP）**：
+   - IBKR 托管端点（`https://api.ibkr.com/v1/api/mcp-public`）在券商侧将写权限拆分为两档：**Review & Approve**（Agent 仅起草委托单，必须人工确认放行）与 **Autonomous Trading**（限定在独立出资的现金 **AI Partition** 内运行，仅限合格个人非融资账户，允许股票/ETF/上市期权的基础订单类型，在券商侧硬性禁用仙股、卖空、碎股与依赖保证金的复杂期权策略，且可在 Client Portal 随时撤销授权）。
+3. **落地铁律**：若在工作流中接入本地开源券商 MCP，研究阶段必须通过环境变量白名单（`ALPACA_TOOLSETS` 按工具组粒度过滤）**彻底剔除含写操作的工具组（`trading`、`account`、`locates` 及 `watchlists`）**，将外部文本/新闻抓取与任何可下单会话物理拆分为独立进程与凭证；任何实盘自动写操作必须落在券商物理现金分区或独立确定性前置风控网关之后，绝不依赖 MCP 输出信封里的警告文本兜底。
+
+---
+
+## 失效方式与边界
+
+- **把“工具输出防注入信封”误当权限隔离**：只要同一 Agent 会话同时持有外部不可信文本工具（如新闻/网页/文档）与资金写工具，间接提示注入的风险面就依然存在，唯有在工具挂载层做物理拆分才能根除。
+- **把模拟盘默认开关当绝对保险**：若环境变量解析呈 fail-open（仅白名单匹配才走模拟盘，其余全部落入实盘），且运行环境中恰好注入了实盘 API 密钥，一次配置拼写错误即可触发真实发单；密钥本身必须按模拟/实盘彻底隔离。
 
 ---
 

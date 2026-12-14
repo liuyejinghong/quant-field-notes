@@ -2284,5 +2284,26 @@
     "因子生命周期",
     "因子池治理",
     "开源因子基准"
+  ],
+  [
+    "tsfm",
+    "chronos",
+    "chronos-2",
+    "timesfm",
+    "time-series-foundation-model",
+    "时间序列基础模型"
+  ],
+  [
+    "alpaca-mcp",
+    "broker-mcp",
+    "ai-partition",
+    "trust-boundary-middleware",
+    "券商mcp"
+  ],
+  [
+    "pseudo-pit",
+    "filing-date-lag",
+    "伪公告日",
+    "伪pit"
   ]
 ]

@@ -71,3 +71,4 @@ $$RV_{t+1}^{(d)} = c + \beta_d\,RV_t^{(d)} + \beta_w\,RV_t^{(w)} + \beta_m\,RV_t
 - [极值理论与 Copula](extreme-value-theory-and-copulas.md)
 - [时间序列基础](time-series.md)
 - [CBOE 无模型 VIX 计算](../02-strategies/options-volatility/vix-model-free-calculation.md)
+- [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](../06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md)

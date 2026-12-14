@@ -2,6 +2,16 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-14** `[expand]`：完成 `alphapilot.tech/data`（48 张跨 5 市场公开数据表）、`/docs`、`/terms` 与 `AlphaPilotHQ/alphapilot-plugin`（`license=null`）的 `ethan-scan` 三分流审计，拒收缺 $N_{\text{total}}$ 的 302 篇 Playbooks 营销回测展示及商业平台独立薄卡（全库维持 **323 张**，定点合入 2 张主卡并增补 1 组原子同义词）：
+  - `sys-data-sources-and-brokers`（合入）：新增跨市场免费聚合 + 远程 HTTP MCP 数据源边界（48 表 5 市场覆盖、退市与 Hyperliquid `2025-03` 历史起点不对称、托管沙盒额度耗尽留仓停决策运营风险及服务条款/无许可插件红线）。
+  - `bt-point-in-time-and-corporate-actions`（合入）：新增“同平台异构 PIT 与伪公告日”实证反例（`index_members/cn` 区间 vs `index_members/us` 2 列快照、`metrics_ttm` 当日快照、港股 `income/hk` & `balance/hk` 样本行 `acceptedDate == filingDate == date` 零滞后塌缩与 `shares/us` `counted`/`available` 跨表语义反转）及入库前滞后分布检验条款。
+
+- **2026-12-14** `[expand]`：完成外部社媒材料（`RuuOnChain` 七层量化栈图谱与 `XiangFuTV` 五模型返佣帖）的 `ethan-scan` 三分流去噪、arXiv 文献一手核验及三仓库 `gh api` 源码实读（`amazon-science/chronos-forecasting` Apache-2.0、`google-research/timesfm` Apache-2.0、`alpacahq/alpaca-mcp-server` MIT v2.4.1），拒收 5 模型重复科普帖及 PyPI 全行业下载量热度外推（全库由 **322 张 → 323 张**，新建 1 张 TSFM 专卡、合入 3 张存量卡、完成 2 张关联卡双向互链并增补 2 组原子同义词）：
+  - `sys-time-series-foundation-models-chronos-timesfm`（新建）：补齐时间序列基础模型零覆盖盲区，实读 `MeanScaleUniformBins` 均绝对值缩放/分箱截断与 TimesFM 2.5 `force_flip_invariance`/`infer_is_positive`/`fix_quantile_crossing`/`linear_interpolation` 源码机制，并汇总全球日频超额收益（Rahimikia et al. 2025）与 VOLARE 已实现波动率（Brini 2026 / Goel et al. 2025）双轨实证与失效边界。
+  - `sys-open-source-quant-projects-landscape`（合入）：第 5 节登记 `alpacahq/alpaca-mcp-server`（MIT v2.4.1）源码审计边界，第 7 节补充全行业 PyPI 月下载量 ≠ 量化实盘采用率的选型基数误区。
+  - `wf-agent-trading-safety-guardrails`（合入）：增补官方券商 MCP 实证对照（Alpaca MCP 软信封/默认 72 工具混装/市价单无风控/fail-open 模拟盘开关 vs IBKR 物理现金 `AI Partition`）。
+  - `sys-ai-agent-quant-boundaries`（合入）：新增 `2.1` 澄清 MCP 属于受控工具总线而非绕开确定性风控网关的“自主执行顶层”。
+
 - **2026-12-13** `[maintain]`：执行 `v1.3.0` 发版前周期性全库体检与整理（Phase 0 冻结基线 → `GLM-5.4` 99 轮全库跨卡语义盲审 → B1/B3/B4 分批修复 → Phase 3 独立复核清零 2 项 P1 → Web 预处理 0 错回归）：卡片总数 `322 → 322`、内部链接边 `2325 → 2334`（+9，补强 6 张 Wave I/J 低入链卡双向互链）、孤岛 `0 → 0`、同义词 `264 组 / 1762 词 → 264 组 / 1758 词`（清理 7 处跨概念串词：`清算`→`破产清算`、删除 markout 组 `asof`、`加权移动平均`→`加权平均成本`、删除预测市场组 `clob`、`usdc`→`usdc-m`、删除 SSVI 组 `auto-deleveraging`/`自动去杠杆`、`limit`→`limit-order`，6 组串词检索回归全部首位命中）、doctor 告警 `122 → 118`（0 errors）；修复 2 项跨卡事实与口径冲突（`dispersion-trading` 与 `relative-value-vol-trading-desk-workflow-and-sizing` 的 Autocallable 对冲方向与离散度“指数 IV 相对个股 IV 偏高”笔误 + VRP 买/卖方符号互注；`alpha-factory-institutions-and-open-source-benchmarks` 对齐 Chen & Zimmermann 2022 终版 `0.88 / 82%`），完成本地 `qmd cleanup` 孤儿向量压缩并发布 `v1.3.0`。
 
 - **2026-12-13** `[expand]`：完成「公式化 Alpha 工厂专题：强类型遗传规划、高维特征提取、因子池治理与机构/开源基准全景（Wave L）」扩库、顶刊/专著核验与 15 个高价值开源仓库 `gh api` 逐行源码及许可证审计（`DEAP/deap` LGPL-3.0、`astroautomata/PySR` & `SymbolicRegression.jl` Apache-2.0、`trevorstephens/gplearn` BSD-3-Clause、`DulyHao/AlphaForge` / `RndmVariableQ/AlphaAgent` / `bkelly-lab/ReplicationCrisis` 无 LICENSE 只可读码、`dhj74/AlphaEval` MIT、`bottler/iisignature` MIT、`datasig-ac-uk/RoughPy` BSD-3-Clause、`patrick-kidger/signatory` Apache-2.0 停更、`PyWavelets/pywt` MIT、`blue-yonder/tsfresh` MIT、`DynamicsAndNeuralSystems/pycatch22` GPL-3.0、`OpenSourceAP/CrossSection` GPL-2.0），经 `GLM-5.4` + Clean-Room 双重独立盲审清零全部 P0/P1/P2（全库由 **318 张 → 322 张**，新增 4 张正交深度卡、增量更新 `sys-open-source-quant-projects-landscape`、完成 3 张关联卡双向互链并增补 3 组原子同义词）：

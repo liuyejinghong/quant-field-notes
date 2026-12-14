@@ -12,7 +12,8 @@ sources:
   - "Shumway (1997), The Delisting Bias in CRSP Data, Journal of Finance"
   - "tradermonty/claude-trading-skills (MIT)"
   - "hello245m/free-stockdb (MIT; `pybao/stock_sdk.py::_apply_fq_in_memory` 源码审计)"
-updated: 2026-12-10
+  - "AlphaPilot Data Catalog（`alphapilot.tech/data`，截至 2026-12-14 公开 48 表 Schema 与样本行实读：同平台真/伪 PIT 对照反例）"
+updated: 2026-12-14
 summary: "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。"
 ---
 
@@ -29,6 +30,10 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
   1. **发布滞后（Reporting Lag）缺失**：Q4 财报虽然周期截止 12 月 31 日，但实际要到次年 2–3 月才披露。直接按财报期对齐等于提前 60 天偷看业绩。
   2. **财报重述（Restatement）**：普通行情终端往往只保留经过审计修正后的最终版本；PIT 数据库保留每次修正的快照历史，确保回测看到的是当时市场真正看到的数字。
   3. **指数成分股回溯（Index Membership Lookahead）**：用“今天”的标普 500 或沪深 300 名单去回测 10 年前，天然剔除了所有后来破产或被踢出的失败公司（幸存者偏差）。
+  4. **同平台异构 PIT 与“伪公告日”塌缩（跨市场聚合源高频暗坑）**：切忌因同一数据平台的部分表满足 PIT 就假定全目录均满足 PIT。以公开多市场聚合目录 `alphapilot.tech/data`（48 表样本实读）为例，同一平台内同时存在三类高危混装：
+     - **真历史成分股 vs 当前快照混装**：`index_members/cn` 提供 4 列 `['index', 'symbol', 'start', 'end']` 历史区间（如 `csi1000` 成分股起止日），而同目录 `index_members/us` 仅有 `['index', 'symbol']` 2 列且无起止日期；`metrics_ttm/us`（单日 `date`、标明 as of today）与 `metrics_ttm/{cn,hk}`（102 列无日期列、标明最新估值指标）均为当前截面快照，若不看 Schema 直接拼入历史回测即成全样本前视泄露；
+     - **伪公告日零滞后塌缩（`filingDate == period_end`）**：同目录 `financials/us` 具备 SEC 精确到秒的 `available` 时间戳与 `accn`/`form`、`financials/cn` 明确分离报告期 `end` 与公告日 `announced`（如 `2025-12-31` 对应 `2026-03-21`）；但港股 `income/hk` 与 `balance/hk` 虽带有 `acceptedDate` 和 `filingDate` 两列，公开预览的 5 组样本行（`0035.HK`、`0052.HK`、`0057.HK`、`0129.HK`、`0150.HK`）全部塌缩为 `acceptedDate = '2026-09-30 00:00:00'`、`date = '2026-09-30'`、`filingDate = '2026-09-30'`。盲信列名写 `as_of >= filingDate` 会让回测静默提前 1–3 个月偷看财报；
+     - **同名列跨表语义反转（`counted` vs `available`）**：同目录 `shares/us`（`source = 'fmp'`）公开样本行将 2015–2016 年历史 `available` 与统一近期日期 `counted = '2026-12-10'`（疑似快照/覆写基准日）并列，与 `share_classes/us` 中 `counted` 早于 SEC `available` 的顺序完全相反，未逐表核对即混用两列会直接倒置时间轴。
 
 ---
 
@@ -54,7 +59,7 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
 
 ## 4. 实战检查清单
 
-- [ ] 基本面与链上指标全部绑定 `available_at`（发布时间戳），严禁按 `period_end` 对齐。
+- [ ] 基本面与链上指标全部绑定 `available_at`（发布时间戳），严禁按 `period_end` 对齐；**入库前必须抽样核验 `filingDate - period_end > 0` 的经验分布**，若大量记录滞后为 0 天（伪公告日塌缩），须按该市场法定最晚披露期加保守安全缓冲或改换真 PIT 源。
 - [ ] 股票/指数宇宙使用动态历史成分股快照（`constituents_as_of(date)`），包含所有已退市标的。
 - [ ] 价格过滤条件（如最小股价、最小市值）使用**未复权历史真实价格**；收益率、技术指标与回撤计算使用含股息总收益复权序列。
 - [ ] 退市事件设定显式兜底清算规则（如美股 OTC 折价惩罚或归零处理）。

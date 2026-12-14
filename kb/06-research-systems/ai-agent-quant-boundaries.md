@@ -10,7 +10,8 @@ evidence: practitioner
 sources:
   - "Practitioner architecture guide for AI-assisted crypto quant systems"
   - "vnpy/vnpy_xt (MIT, v1.4.7) — vnpy_xt/xt_gateway.py 源码审计（回报过滤、市价回报丢弃、撤单映射与 T+1 可卖量）"
-updated: 2026-12-11
+  - "alpacahq/alpaca-mcp-server (MIT, v2.4.1) 源码审计与 Interactive Brokers 官方 MCP（AI Partition）对比"
+updated: 2026-12-14
 summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。"
 ---
 
@@ -38,6 +39,15 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 - **观测与审计**：结构化只追加成交/订单日志 + 轻量指标告警 + 每日对账；
 - **部署**：单机 VPS + Docker Compose（克制过早引入微服务、Kafka、K8s）；
 - **AI 接入层**：仅挂载只读数据/报告查询工具与离线研究脚本，严格遵守 [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)。
+
+---
+
+## 2.1 MCP 不是“自主执行顶层”，而是受控工具总线
+
+社区常把“数据 → 数学 → 模型 → 回测 → 组合 → 执行”之上再叠一层 **MCP / AI Agents** 描绘成新的“量化栈顶层”。这一分层视角仅在**研究编排、持仓诊断与人工审批草稿**层面成立，一旦延伸为“让 Agent 经 MCP 直接掌管实盘执行”，就会反向击穿最关键的确定性控制面：
+
+- **工具总线 ≠ 风控网关**：MCP 解决的是 LLM 调用异构工具的协议统一问题，本身不包含 15c3-5 级单笔名义限额、胖手指价格箍、幂等 `client_order_id` 强制与在途对账循环（源码实证见 `alpacahq/alpaca-mcp-server` v2.4.1 在[安全护栏卡](../08-agent-workflows/agent-trading-safety-guardrails.md)的逐行审计）。
+- **权限按会话物理拆分**：研究与新闻检索 Agent 只挂载只读 MCP 子集；若需利用券商 MCP 辅助交易，优先走人工确认模式（如 IBKR Review & Approve）或将自主额度锁死在独立的物理现金分区 / 确定性前置风控网关之后，绝不把 `external_text` 检索工具与无护栏实盘下单工具装进同一 Agent 上下文。
 
 ---
 
