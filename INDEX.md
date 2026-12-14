@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **323** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **330** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -16,19 +16,19 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 23 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 106 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 19 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 20 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 24 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 50 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 53 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 33 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 36 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (228) · `futures` (165) · `crypto-perp` (157) · `multi-asset` (135) · `crypto-spot` (91) · `options` (37) · `fx` (37) · `commodities` (11) · `crypto` (11) · `fixed-income` (9) · `defi` (9) · `prediction-markets` (7)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (97) · `strategy` (96) · `architecture` (53) · `indicator` (27) · `case-study` (21) · `checklist` (16) · `pitfall` (11) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (235) · `futures` (172) · `crypto-perp` (164) · `multi-asset` (141) · `crypto-spot` (96) · `options` (38) · `fx` (38) · `commodities` (11) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (100) · `strategy` (96) · `architecture` (55) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (12) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -193,6 +193,7 @@ python3 scripts/kb.py map
 | [市场体制识别与结构断点检验：HMM、CUSUM 与波动率分层](kb/03-backtesting-validation/regime-detection-and-structural-breaks.md) | `regimes` | `concept` | `peer-reviewed` | 金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。 |
 | [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](kb/03-backtesting-validation/event-study-methodology-and-pitfalls.md) | `statistical-tests` | `pitfall` | `peer-reviewed` | 把常规回测直接套在事件驱动策略上极易制造虚假高 t 值；标准事件研究必须严格区分估计窗与事件窗、用 CAR/BHAR 剥离市场 Beta、用日历时间组合或 Kolari-Pynnönen 修正横截面事件聚簇，并把信号时间戳精确钉死在公开接收秒级。 |
 | [合成金融数据、噪声照妖镜与极端压力情景](kb/03-backtesting-validation/synthetic-data-and-stress-scenarios.md) | `stress-test` | `concept` | `peer-reviewed` | 真实历史只有一次样本实现且可能缺失极端黑天鹅；通过合成受控人工序列检验策略逻辑、注入厚尾/闪崩压力情景与纯噪声照妖镜，可在实盘前暴露策略盲区。 |
+| [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](kb/03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md) | `validation` | `checklist` | `peer-reviewed` | 构建量化系统后不能只靠“看几条回测曲线”验收：必须把前缀截断防前视单测、Hypothesis 性质与双实现差分测试、TOST 统计等价性检验（拒绝把 p>0.05 当无差异）及多策略危机组合压测固化进 CI 门禁。 |
 | [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md) | `validation` | `concept` | `peer-reviewed` | 单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。 |
 | [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md) | `validation` | `concept` | `peer-reviewed` | 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。 |
 
@@ -279,6 +280,7 @@ python3 scripts/kb.py map
 | [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](kb/06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md) | `alpha-factory` | `concept` | `peer-reviewed` | 因子池治理的难点不是挖因子而是处决因子：六态状态机把叙事变成门禁，CUSUM 只做复审触发器不做一键清仓，动态合成的每一次权重更新都在消耗样本外的自由度。 |
 | [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](kb/06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md) | `alpha-factory` | `architecture` | `empirical` | 机构 Alpha 工厂的本质是把弱信号装配线、因子风险中台与可审计的复现基准叠在一起；照抄参数而不建风险模型，是把工厂的三根支柱拆成三张海报。 |
 | [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md) | `architecture` | `architecture` | `practitioner` | AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。 |
+| [夹缝市场理论：机构容量约束、资金规模递减效应与一人量化的 10k–500k 美元结构性甜蜜区](kb/06-research-systems/capacity-constrained-niche-markets-and-small-capital-edge.md) | `architecture` | `concept` | `peer-reviewed` | 大资金不是一人量化的对手而是天然屏障：学术实证一致证实主动管理存在显著的规模报酬递减与流动性冲击约束，机构因最小票面、合规审计与固定人力成本无法进入仅容数万至数十万美元的细分缝隙；但“夹缝”绝非免费午餐，必须剔除逆向选择、高费率与对手方归零陷阱。 |
 | [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md) | `architecture` | `architecture` | `empirical` | 拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。 |
 | [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](kb/06-research-systems/zero-to-one-trading-system-blueprint.md) | `architecture` | `architecture` | `practitioner` | 从零搭交易系统而不重造轮子，关键是把范围严格三分：交易所适配器、指标内核、统计检验、队列仿真一律复用；PIT 数据、逐笔历史、低抖动 VPS 值得买；只有目标仓位到订单意图的翻译、幂等查单、对账循环、保护单绑定、硬风控网关与审计台账必须自己写。 |
 | [RD-Agent 与量化研究自动化层的定位边界](kb/06-research-systems/rd-agent-and-research-automation.md) | `automation` | `architecture` | `practitioner` | RD-Agent 不是直接接交易所的交易机器人，而是围绕“提假设→写代码→跑实验→看反馈→迭代”构建的研发自动化层；它必须架在诚实回测与严格反过拟合门禁之上。 |
@@ -288,8 +290,10 @@ python3 scripts/kb.py map
 | [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md) | `data-engineering` | `architecture` | `practitioner` | 特征失真的根因不是算子写错，而是时间轴混淆：必须以 knowledge_ts <= decision_ts 加 TTL 截断定义唯一的 PIT 语义，并让调度由数据就绪而非挂钟驱动，回填只写新版本绝不覆盖历史分区。 |
 | [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md) | `data-engineering` | `architecture` | `practitioner` | 宏观回测的前视不在信号里，而在数据版本里：必须用 X(t_obs, t_pub) 双时态矩阵按实际发布时刻截断，再做顺序标准化；即便完全 PIT，2000 年至今仅约 2–3 个利率周期，低频小样本仍会吃掉高维模型的自由度。 |
 | [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md) | `data-engineering` | `architecture` | `practitioner` | Ticker 会退市复用、CUSIP/ISIN 会随公司行动变更，直接按代码拼接行情与基本面必然污染时间线；必须以永久内部主键（PERMNO/FIGI/自建 sec_id）配生效区间表构建时点证券主数据。 |
+| [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](kb/06-research-systems/global-and-china-quant-research-portals-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 国内外量化网站良莠不齐：真正高信噪比的信息源按“一线机构白皮书 → 学术转化与聚合站 → 工作流工程社区 → 云端/本地实盘平台”四层分工；任何社区高赞高夏普策略帖都默认按样本内过拟合与缺失摩擦处置，只能偷机制思路、绝不照抄参数。 |
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
+| [轻量级回测-实盘同构架构、多周期 K 线闭合竞态与券商 API 实盘陷阱](kb/06-research-systems/backtest-live-isomorphism-and-clock-alignment.md) | `execution-frameworks` | `architecture` | `practitioner` | 一人量化不一定要扛重型框架，但必须用六边形端口适配（Clock/Feed/Broker/Store）保证回测与实盘共享同一策略与特征核心；实盘最隐蔽的偏差来自多周期 K 线闭合竞态、背压失控、IBKR 每日强制重启与 CCXT 非方向性精度舍入。 |
 | [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md) | `execution-frameworks` | `architecture` | `practitioner` | vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate→BacktestingEngine→CTP），但其回测将线性年化命名为 CAGR、240 天年化收益却用 252 天算下行风险，且模板手数与 ±5 偏移忽略波动率与 pricetick。 |
 | [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](kb/06-research-systems/deterministic-event-replay-and-shadow-mirroring.md) | `execution-frameworks` | `architecture` | `practitioner` | 回放能复现事故靠的不是同一份策略代码，而是单线程核心、可注入时钟、入站先序 WAL 与确定性容器四支柱；影子的价值在意图差分，不在影子 PnL。 |
 | [LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦](kb/06-research-systems/lean-engine-architecture.md) | `execution-frameworks` | `architecture` | `practitioner` | LEAN 五阶段框架把信号、权重、下单与风控解耦，但撮合保真度受限于各资产 FillModel+FeeModel，且实盘连接器与历史数据不在主仓库，自托管维护成本显著高于 README 宣称。 |
@@ -373,6 +377,7 @@ python3 scripts/kb.py map
 
 | 卡片 | 子类 | 类型 | 证据等级 | 一句话核心判断 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](kb/09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md) | `alpha-factors` | `concept` | `peer-reviewed` | 单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICIR 与 PLS 间权衡估计误差，用 Löwdin 对称正交去顺序依赖，按 Gârleanu–Pedersen 对齐快慢衰减，以 GBDT 排序目标对齐 Rank IC，并用 TC 核算转化漏损。 |
 | [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md) | `alpha-factors` | `indicator` | `empirical` | Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。 |
 | [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md) | `alpha-factors` | `concept` | `practitioner` | 因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。 |
 | [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](kb/09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md) | `alpha-factors` | `pitfall` | `practitioner` | 公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。 |
@@ -390,6 +395,8 @@ python3 scripts/kb.py map
 | [成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构](kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md) | `order-flow` | `indicator` | `practitioner` | 按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。 |
 | [MACD、PPO 与动量震荡指标 Awesome Oscillator](kb/09-indicators-factors/macd-and-awesome-oscillator.md) | `oscillators` | `indicator` | `practitioner` | MACD 本质是双均线差值的二阶导数（动量加速度），PPO 通过百分比化解决跨资产/跨年代不可比问题；单靠金叉死叉在震荡市磨损严重。 |
 | [经典 RSI、2 周期 Connors RSI 与日内位置指标 IBS](kb/09-indicators-factors/rsi-connors-and-ibs.md) | `oscillators` | `indicator` | `empirical` | 对比 14 周期经典 RSI、超短周期 RSI(2)/Connors RSI 与无参数 IBS；短周期震荡指标在均值回归中显著优于长周期 RSI(14)，但必须配合大趋势过滤以防接飞刀。 |
+| [高发网红与伪科学指标避雷审计：ZigZag、TD 九转、谐波形态、零延迟均线与枢轴点实证边界](kb/09-indicators-factors/retail-trap-indicators-audit-zigzag-td-harmonics.md) | `pitfalls` | `pitfall` | `practitioner` | 系统审计图表社区最高频踩坑的五类指标：ZigZag/分形天生重绘、TD 九转与计数存在事后取消/回溯标注陷阱、谐波形态（Gartley 等）样本稀少且受容差自由度污染、DEMA/TEMA/ZLEMA 减滞必然换来过冲与震荡打脸、传统枢轴点与同类震荡族存在严重共线与零净边际风险。 |
+| [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md) | `pitfalls` | `concept` | `peer-reviewed` | 技术指标本身不是交易策略，只是无量纲特征提取器：正确用法是放弃二值金叉、改做因果连续标准化与饱和压缩，按正交功能槽去共线性剪枝，并用平滑状态门控与 Kritzman 吸收率等跨市场开关控制杠杆；同时必须对齐 TA-Lib、talipp 与 pandas 的 EMA 种子与预热差异。 |
 | [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) | `pitfalls` | `pitfall` | `empirical` | 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。 |
 | [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md) | `positioning` | `indicator` | `empirical` | 利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。 |
 | [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](kb/09-indicators-factors/chan-theory-formalization-and-repainting-audit.md) | `price-action` | `indicator` | `heuristic` | 缠论可写成六级递归几何状态机，但分型、笔、线段、中枢与买卖点都带确认滞后；把静态回溯端点当成交价会白送反弹并压扁止损，开源实现的虚笔弹出与虚线段回滚正是重绘的工程证据。 |

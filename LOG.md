@@ -2,6 +2,15 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-14** `[expand]`：完成四大核心主轴（系统构建同构与 API 陷阱、代码防前视/性质测试与 TOST 等价验收、技术指标装配法与网红指标避雷、Alpha 因子合成/多期限衰减/GBDT 截面排序与归因）叠加「夹缝市场理论」与「国内外量化研究平台图谱」的 `ethan-scan` 端到端扩库及多仓库源码审计（`ib_async`、`ccxt`、`TA-Lib`、`talipp`、`Hypothesis`，全库由 **323 张 → 330 张**，同步接入 `STYLES.md` 保持 100% 覆盖并增补 6 组原子同义词）：
+  - `sys-backtest-live-isomorphism-and-clock-alignment`（新建）：六边形 `Clock/Feed/Broker/Store` 轻量同构、多周期 K 线闭合竞态与背压合并、配置谱系/状态迁移，以及 IBKR 限频/每日重启、`ib_async` 默认无超时与 `ccxt` `ROUND`/`TRUNCATE` 源码陷阱。
+  - `bt-automated-leakage-property-and-paper-live-testing`（新建）：前缀截断不变性与未来投毒防前视单测、Hypothesis 性质测试与批处理/流式差分测试、Schuirmann/Lakens TOST 纸盘-实盘统计等价检验与多策略相关性压测。
+  - `ind-signal-engineering-and-regime-blending`（新建）：技术指标连续标准化与饱和压缩、六正交功能槽去共线性、平滑状态门控、Kritzman (2011) 吸收率跨市场开关与 `TA-Lib`/`talipp`/`pandas` EMA 种子源码对照及 `pandas-ta` 供应链风险。
+  - `ind-retail-trap-indicators-audit-zigzag-td-harmonics`（新建）：ZigZag/分形重绘、TD 九转/13 计数事后擦除陷阱、谐波形态样本与容差自由度证伪、DEMA/TEMA/ZLEMA 减滞过冲物理权衡与 5 分钟排雷 SOP。
+  - `ind-alpha-combination-multi-horizon-and-gbdt-factor-synthesis`（新建）：$1/K$ vs 聚类 vs ICIR vs PLS、Löwdin 对称正交与 ENB、Gârleanu–Pedersen 多期限衰减耦合、LightGBM `lambdarank`/`rank_xendcg` 截面合成、窄截面加密/期货中性化与 Brinson/TC 事后归因。
+  - `sys-capacity-constrained-niche-markets-and-small-capital-edge`（新建）：夹缝市场理论顶刊实证底座（Berk–Green / Chen et al. / Naik et al. / Teo / Pástor–Stambaugh–Taylor / Novy-Marx–Velikov）、四道机构隔离墙、10k–500k 美元真实缝隙图谱与五类“伪夹缝”剧毒陷阱。
+  - `sys-global-and-china-quant-research-portals-landscape`（新建）：海外四层研究与平台图谱（AQR/Man/CFM/Quantpedia/QuantConnect/Robot Wealth/Quantocracy 等）与国内五大平台（聚宽/米筐/FMZ/BigQuant/掘金）对比及去噪过滤四铁律。
+
 - **2026-12-14** `[expand]`：完成 `alphapilot.tech/data`（48 张跨 5 市场公开数据表）、`/docs`、`/terms` 与 `AlphaPilotHQ/alphapilot-plugin`（`license=null`）的 `ethan-scan` 三分流审计，拒收缺 $N_{\text{total}}$ 的 302 篇 Playbooks 营销回测展示及商业平台独立薄卡（全库维持 **323 张**，定点合入 2 张主卡并增补 1 组原子同义词）：
   - `sys-data-sources-and-brokers`（合入）：新增跨市场免费聚合 + 远程 HTTP MCP 数据源边界（48 表 5 市场覆盖、退市与 Hyperliquid `2025-03` 历史起点不对称、托管沙盒额度耗尽留仓停决策运营风险及服务条款/无许可插件红线）。
   - `bt-point-in-time-and-corporate-actions`（合入）：新增“同平台异构 PIT 与伪公告日”实证反例（`index_members/cn` 区间 vs `index_members/us` 2 列快照、`metrics_ttm` 当日快照、港股 `income/hk` & `balance/hk` 样本行 `acceptedDate == filingDate == date` 零滞后塌缩与 `shares/us` `counted`/`available` 跨表语义反转）及入库前滞后分布检验条款。

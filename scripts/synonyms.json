@@ -2305,5 +2305,58 @@
     "filing-date-lag",
     "伪公告日",
     "伪pit"
+  ],
+  [
+    "hexagonal",
+    "ports-and-adapters",
+    "bar-close-race",
+    "ib_async",
+    "同构架构",
+    "闭合竞态"
+  ],
+  [
+    "prefix-invariance",
+    "property-based-testing",
+    "tost",
+    "equivalence-testing",
+    "前缀截断",
+    "性质测试",
+    "统计等价检验"
+  ],
+  [
+    "absorption-ratio",
+    "talipp",
+    "regime-blending",
+    "吸收率",
+    "状态门控",
+    "流式指标"
+  ],
+  [
+    "zigzag",
+    "td-sequential",
+    "harmonic-patterns",
+    "zlema",
+    "迪马克九转",
+    "谐波形态",
+    "零延迟均线"
+  ],
+  [
+    "niche-markets",
+    "diseconomies-of-scale",
+    "small-capital-edge",
+    "夹缝市场",
+    "规模报酬递减",
+    "小资金甜蜜区"
+  ],
+  [
+    "quantpedia",
+    "quantocracy",
+    "joinquant",
+    "ricequant",
+    "bigquant",
+    "myquant",
+    "聚宽",
+    "米筐",
+    "发明者量化"
   ]
 ]

@@ -144,3 +144,6 @@ Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](mock-venue-chaos-testing-and-invariant-assertions.md)
 - [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
 - [Jane Street 交易系统工程与增量计算 DAG：类型驱动边界、Incremental 稳定化、GC 尾延迟与反归纳市场观](jane-street-trading-systems-engineering-and-incremental-dag.md)
+- [轻量级回测-实盘同构架构、多周期 K 线闭合竞态与券商 API 实盘陷阱](backtest-live-isomorphism-and-clock-alignment.md)
+- [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)
+- [夹缝市场理论：机构容量约束、资金规模递减效应与一人量化的 10k–500k 美元结构性甜蜜区](capacity-constrained-niche-markets-and-small-capital-edge.md)

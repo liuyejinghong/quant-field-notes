@@ -182,3 +182,4 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](alpha-factory-factor-lifecycle-and-dynamic-weighting.md)
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](alpha-factory-institutions-and-open-source-benchmarks.md)
 - [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](time-series-foundation-models-chronos-timesfm-in-quant.md)
+- [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](global-and-china-quant-research-portals-landscape.md)

@@ -106,3 +106,4 @@ $$\text{IC}_t = \rho_S\left(\mathbf{f}_t,\ \mathbf{r}_{t \to t+k}\right), \qquad
 - [案例拆解：A 股异象复现](../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
 - [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](ranking-losses-conformal-prediction-and-factor-crowding.md)
+- [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)
