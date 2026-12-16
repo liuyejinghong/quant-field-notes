@@ -152,3 +152,4 @@ summary: "撮合引擎三代演进的主线是把持久化从请求日志改为�
 - [行情与交易线协议：FIX、SBE、ITCH 与延迟优化 ROI](wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
 - [事件溯源与复式记账交易账本](event-sourced-double-entry-trading-ledger.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
+- [撮合引擎高可用复制与订单簿内存结构：Raft 共识热备、无锁环形缓冲与缓存行隔离](matching-engine-ha-replication-and-orderbook-structures.md)

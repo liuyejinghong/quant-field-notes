@@ -2,6 +2,14 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-16** `[expand]`：完成 **Wave O（5 大纵深盲区专题扩库）** 一手文献核验与 6 仓源码/许可证审计（`real-logic/aeron`、`LMAX-Exchange/disruptor`、`mzheravin/exchange-core`、`getzep/graphiti` 均为 Apache-2.0；`microsoft/RD-Agent` MIT；`RndmVariableQ/AlphaAgent` `license=null` 零代码摘录），全库由 **338 张 → 343 张**，`STYLES.md` 保持 100% 覆盖，补齐 5 张关联卡双向互链并增补 5 组原子同义词：
+  - `sys-matching-engine-ha-replication-and-orderbook-structures`（新建）：Raft 复制状态机与 `aeron-cluster` 会话/日志复制、`LMAX Disruptor` 缓存行填充与 `RingBuffer` 2 的幂位掩码、`exchange-core` 两阶段流水线与 `OrderBookDirectImpl`（ART+哈希+侵入式 FIFO+对象池）及订单簿结构横向权衡。
+  - `exec-builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks`（新建）：Hyperliquid HIP-3 500k HYPE 质押/183 天锁定/销毁式罚没、`perpDeploy`（`setOracle` 2.5s/10×/1% 钳位、`haltTrading` 强平结算、`hip3LiquidatorTransfer`）、`externalPerpPx` >50% 审查、全仓 Backstop Liquidator vs 逐仓 ADL 瀑布，以及启发式 Top-$K$ 深度偏斜与退出冲击门禁。
+  - `bt-llm-backtest-temporal-contamination-and-pit-evaluation`（新建）：LLM 参数记忆时间污染与反事实不可识别（Lopez-Lira et al. 2025 `arXiv:2504.14765` 伪截止 97.6%/98.0% vs 真截止后 40%）、Glasserman & Lin (2023) 干扰效应对照、Zep (`arXiv:2501.13956`) & `getzep/graphiti` 双时态边模型 `as_of` 检索与 4 道严格 PIT 评估门禁。
+  - `exec-ashare-limit-up-magnet-effect-queue-and-dragon-tiger`（新建）：Subrahmanyam (1994) 与 Cho et al. (2003) 磁吸效应、Chen et al. (2019 *JoE* + `PriceLimit.pdf`) 沪深全样本收盘涨停次日 `+2.44%` 及深交所账户级大户推板/次日派发与中长期反转、5% ST 制度切换反转放大 `17.4%`、封板排队成交条件化逆向选择，以及沪深龙虎榜披露口径与 Zhai et al. (2020) 关注度负向预测实证。
+  - `ind-llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr`（新建）：AlphaAgent (KDD 2025 `arXiv:2502.16789`) AST 原创性/一致性/复杂度正则、R&D-Agent-Quant (NeurIPS 2025 `arXiv:2505.15155`) 与 `microsoft/RD-Agent` `IC_max < 0.99` 去重边界，以及序贯在线 FDR（Javanmard & Montanari 2018 `LORD1` 与 Ramdas et al. 2018 `SAFFRON` $\alpha$-wealth 预算控制）。
+  - `sys-open-source-quant-projects-landscape`（合入）：增补 `getzep/graphiti`、`real-logic/aeron`、`LMAX-Exchange/disruptor`、`mzheravin/exchange-core` 四个 Apache-2.0 仓库源码审计登记。
+
 - **2026-12-16** `[expand]`：完成 10 份外部技术/社媒材料的 `kb-scan` 全量三分流去噪与 15 个 GitHub 仓库（13 个入库审计：`haipome/{exchange_server,sdec,hijson,asnw}`、`viabtc/viabtc_exchange_server`、`roan-maverick/tradingview-indicator-for-ai-agents`、`Hithink-Tech-Org/Financial-API`、`financial-datasets/mcp-server`、`LLMQuant/quant-mind`、`0xemmkty/QuantMuse`、`Y-Research-SBU/QuantHarness`、`QuantaAlpha/QuantaAlpha`、`PandaAI-Tech/panda_quantflow` + 2 个源码复核拒收：`shawnancy/us-dip-backtest`、`swen-chan/trader-trainer`）源码/许可证审计；全库由 **337 张 → 338 张**，`STYLES.md` 保持 100% 覆盖，补齐 4 张关联卡双向互链并增补 2 组原子同义词：
   - `sys-exchange-matching-engine-architecture`（新建）：撮合引擎三代演进（单线程 `operlog` → 多线程按 `user_id` 分片与状态变更 `binlog` → 按市场分片写线程、1ms 组提交与 `barrier fork` 快照）、跨线程 `free()` glibc arena 锁与 `jemalloc` 缓解、`ut_rwlock`/`ut_dict_mt`、`sdec` 16 字节定点数与 `hijson`/`asnw` 边界，及默认无 `fsync`/非生产 demo/`license=null` 隔离。
   - `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（合入）：新增 Hyperliquid HIP-3 第三方部署永续规则（50 万 HYPE 质押 183 天、独立保证金与订单簿、部署者预言机与 `haltTrading`/罚没分档）及 `xyz:EWY-USDC` 挂墙锁价与负费率退出真空单帖观察案例。

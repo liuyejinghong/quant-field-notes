@@ -146,3 +146,4 @@ $$
 - [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](../06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)
 - [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](typed-gp-and-multiobjective-alpha-mining.md)
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](../06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md)
+- [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR：AlphaAgent、R&D-Agent-Quant 与 LORD / SAFFRON](llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)

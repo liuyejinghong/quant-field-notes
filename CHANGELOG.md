@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.3 · 2026-12-16（343 篇）
+
+- **新增**：`sys-matching-engine-ha-replication-and-orderbook-structures`、`exec-builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks`、`bt-llm-backtest-temporal-contamination-and-pit-evaluation`、`exec-ashare-limit-up-magnet-effect-queue-and-dragon-tiger`、`ind-llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr`（Wave O 五大纵深盲区：撮合引擎 Raft 复制与订单簿内存结构、HIP-3 第三方部署永续 DEX 质押罚没与 Backstop/ADL 风险、LLM 回测参数记忆时间污染与双时态知识图谱 PIT 评估、A 股涨停磁吸/封板排队逆向选择与龙虎榜披露实证、LLM 演化因子 AST 去重与序贯在线 FDR `LORD`/`SAFFRON`）
+- **优化**：`sys-open-source-quant-projects-landscape`（登记 `real-logic/aeron`、`LMAX-Exchange/disruptor`、`mzheravin/exchange-core`、`getzep/graphiti` 四个 Apache-2.0 仓源码审计）
+
 ## v1.4.2 · 2026-12-16（338 篇）
 
 - **新增**：`sys-exchange-matching-engine-architecture`（补齐交易所撮合引擎架构演进专卡：单线程 `operlog` → 状态变更 `binlog` → 按市场分片写线程、1ms 组提交与 `barrier fork` 快照，含 `jemalloc`/缓存局部性/`sdec` 定点低分配内核与默认无 `fsync` 边界）

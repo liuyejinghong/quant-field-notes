@@ -116,3 +116,4 @@ sellable  =  昨日收盘持仓 - 未成交卖单冻结
 - [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](../02-strategies/multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md)
 - [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](../02-strategies/multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md)
 - [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
+- [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](../04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)

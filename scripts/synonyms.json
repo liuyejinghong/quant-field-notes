@@ -2447,5 +2447,47 @@
     "builder-deployed",
     "第三方部署永续",
     "挂墙锁价"
+  ],
+  [
+    "aeron-cluster",
+    "lmax-disruptor",
+    "exchange-core",
+    "复制状态机",
+    "订单簿数据结构"
+  ],
+  [
+    "backstop-liquidator",
+    "externalperppx",
+    "halttrading",
+    "兜底清算人"
+  ],
+  [
+    "temporal-contamination",
+    "memorization-problem",
+    "graphiti",
+    "bi-temporal-kg",
+    "时间污染",
+    "参数记忆",
+    "双时态知识图谱"
+  ],
+  [
+    "magnet-effect",
+    "dragon-tiger-list",
+    "limit-up-queue",
+    "磁吸效应",
+    "龙虎榜",
+    "打板",
+    "炸板",
+    "封板排队"
+  ],
+  [
+    "online-fdr",
+    "alpha-investing",
+    "saffron",
+    "alphaagent",
+    "rd-agent-quant",
+    "在线fdr",
+    "ast去重",
+    "多重检验失忆"
   ]
 ]

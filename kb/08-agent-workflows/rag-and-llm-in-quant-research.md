@@ -132,3 +132,4 @@ Sarkar & Vafa (2024) 从另一个角度提供预训练语言模型存在前视�
 - [AI Agent 量化知识库渐进式披露架构](agent-knowledge-base-progressive-disclosure.md)
 - [另类数据与金融文本情绪：对齐陷阱与 Alpha 衰减](../06-research-systems/alternative-data-and-nlp-sentiment.md)
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](../01-foundations/causal-factor-investing-and-debiased-ml.md)
+- [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)

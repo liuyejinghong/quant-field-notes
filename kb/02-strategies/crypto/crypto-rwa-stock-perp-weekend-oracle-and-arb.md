@@ -170,3 +170,4 @@ Hyperliquid HIP-3 允许第三方质押后部署永续市场，其官方架构�
 - [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](../../04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../../05-risk-portfolio/futures-and-margin-sizing.md)
 - [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](../../04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md)
+- [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL 流动性风险](../../04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)
