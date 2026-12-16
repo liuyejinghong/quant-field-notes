@@ -15,7 +15,9 @@ sources:
   - "迅投 xtquant.xtdata / xttrader 公开 SDK 签名与 vnpy/vnpy_xt (MIT, v1.4.7) 源码审计：get_market_data(fill_data, dividend_type)、get_financial_data(report_type)、xt_gateway.py、xt_datafeed.py"
   - "theBigGavin/marketingdashboard (MIT) 源码审计：`server/mcp-server.cjs`（免费爬虫型行情大屏 MCP 的静默口径降级与过期缓存反例）"
   - "AlphaPilot Data Catalog / Docs / Terms / Playbooks（`alphapilot.tech/{data,docs,terms,playbooks}`，截至 2026-12-14 公开 48 表 Schema 与样本行实读）及 `AlphaPilotHQ/alphapilot-plugin`（GitHub `license=null`，仅核查远程 MCP 接入配置）"
-updated: 2026-12-14
+  - "Hithink-Tech-Org/Financial-API（MIT, Copyright 2026 HiThink-Tech）审计：LICENSE、README.md、.env.example、skills/hithink-finance-mcp/references/authentication.md、docs/api/a-share/prices.md"
+  - "financial-datasets/mcp-server（MIT, Copyright 2025 Financial Datasets）源码审计：LICENSE、server.py、pyproject.toml"
+updated: 2026-12-16
 summary: "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。"
 ---
 
@@ -55,6 +57,13 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 2. **跨交易所历史起点错位**：同属加密模块，`funding/1h/binance` 显式带动态 `interval_hours`（样本行如 `4` 小时）且始于 `2020-01`，但 `kline/1h/hyperliquid` 与 `kline/1h/hyperliquid-spot` 仅始于 `2025-03`（`kline/1d/hyperliquid` 始于 `2023`，`funding/1h/hyperliquid` 始于 `2023-05`）；若把 2020–2024 年基于 Binance 数据的回测直接映射到 Hyperliquid 实盘，等于跨越了原生盘口与流动性空白期。
 3. **托管沙盒计费额度耦合实盘敞口**：其官方文档（`/docs`）明示沙盒按分钟计费（实盘 1h 周期约 4 credits/天，当前实盘执行对接 Hyperliquid），且“**额度耗尽后停止对话与研究，运行中的实盘策略会保留现有持仓并停止做任何新决策**”——计费余额不足会演变为“停风控不停仓位”的裸露状态，严禁把托管云沙盒的计费周期耦合进实盘止损链路。
 4. **条款与许可证红线**：平台服务条款（`/terms`）仅授予个人或内部业务使用的有限可撤销许可，**禁止未经书面同意复制、转售、再分发或自动抓取**，且对数据准确性与完整性免责；配套仓库 `AlphaPilotHQ/alphapilot-plugin` 未声明开源许可证（`license=null`），仅含远程 MCP 配置清单而无本地可审计计算代码；平台策略广场（`/playbooks`）展示的高收益回测亦未披露全量试验池 $N_{\text{total}}$，不可当作样本外证据直接跟单。
+
+### 官方商业 API 与 MCP 数据源（2026-12 源码审计）
+
+| 来源 | 许可与接入 | 覆盖与边界 |
+|---|---|---|
+| **`Hithink-Tech-Org/Financial-API`（同花顺官方）** | MIT；托管于 `fuyao.aicubes.cn`（管理页 `fuyao.aicubes.cn/admin`）；REST/MCP 用 `X-api-key`（环境变量 `HITHINK_FINANCE_API_KEY`），CLI/插件支持同花顺账号 OAuth；仓库含 Python SDK、本地 DuckDB `marketdb`、Node CLI 与 Agent Skills | 覆盖 A 股行情/K 线/复权因子/财报/估值/涨跌停池/炸板/连板/龙虎榜、指数板块、公募基金、公开期货期权、港股新股与资讯；**官方 README 明确不含分钟 K、tick、L2、港美股、宏观与新闻原文**；权限与频率以账号授权为准，免费额度与限流阈值未核实，不可按免费无限量假设 |
+| **`financial-datasets/mcp-server`** | MIT；基于 FastMCP，封装商业接口 `https://api.financialdatasets.ai`（可选 `FINANCIAL_DATASETS_API_KEY`）；`make_request` 每次新建 `httpx.AsyncClient`（`timeout=30.0`），异常被捕获后直接返回 `{"Error": ...}` | 已读 `server.py` 工具涵盖三大财报（利润表/资产负债表/现金流量表）、当前/历史股价、公司新闻、加密 ticker 与加密价格；调用方必须校验返回键名，否则易把错误文本喂给下游；上游定价、PIT 与复权规则不在客户端仓库可审范围 |
 
 ---
 

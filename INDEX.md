@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **337** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **338** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -19,7 +19,7 @@ python3 scripts/kb.py map
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 20 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 37 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 25 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 57 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 58 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 37 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (241) · `futures` (175) · `crypto-perp` (165) · `multi-asset` (143) · `crypto-spot` (99) · `options` (41) · `fx` (38) · `commodities` (11) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (101) · `strategy` (97) · `architecture` (60) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (12) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (242) · `futures` (176) · `crypto-perp` (166) · `multi-asset` (143) · `crypto-spot` (100) · `options` (41) · `fx` (38) · `commodities` (11) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (101) · `strategy` (97) · `architecture` (61) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (12) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -295,6 +295,7 @@ python3 scripts/kb.py map
 | [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](kb/06-research-systems/global-and-china-quant-research-portals-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 国内外量化网站良莠不齐：真正高信噪比的信息源按“一线机构白皮书 → 学术转化与聚合站 → 工作流工程社区 → 云端/本地实盘平台”四层分工；任何社区高赞高夏普策略帖都默认按样本内过拟合与缺失摩擦处置，只能偷机制思路、绝不照抄参数。 |
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
+| [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](kb/06-research-systems/exchange-matching-engine-architecture.md) | `execution-architecture` | `architecture` | `practitioner` | 撮合引擎三代演进的主线是把持久化从请求日志改为状态变化 binlog、把写线程从按用户分片改为按市场分片，并用组提交、barrier fork 快照与定点内核压缩热路径；压测数字均为作者自报闭环口径，默认无 fsync 仍是持久性硬边界。 |
 | [轻量级回测-实盘同构架构、多周期 K 线闭合竞态与券商 API 实盘陷阱](kb/06-research-systems/backtest-live-isomorphism-and-clock-alignment.md) | `execution-frameworks` | `architecture` | `practitioner` | 一人量化不一定要扛重型框架，但必须用六边形端口（Clock/Feed/Broker/Store）保证回测与实盘共享同一确定性核心；实盘偏差主要来自 K 线闭合竞态、背压失控、WS 心跳契约与超时终态未知、以及非方向性精度舍入。 |
 | [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md) | `execution-frameworks` | `architecture` | `practitioner` | vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate→BacktestingEngine→CTP），但其回测将线性年化命名为 CAGR、240 天年化收益却用 252 天算下行风险，且模板手数与 ±5 偏移忽略波动率与 pricetick。 |
 | [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](kb/06-research-systems/deterministic-event-replay-and-shadow-mirroring.md) | `execution-frameworks` | `architecture` | `practitioner` | 回放能复现事故靠的不是同一份策略代码，而是单线程核心、可注入时钟、入站先序 WAL 与确定性容器四支柱；影子的价值在意图差分，不在影子 PnL。 |

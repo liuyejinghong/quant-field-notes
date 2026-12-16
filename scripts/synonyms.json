@@ -2431,5 +2431,21 @@
     "冷存",
     "热存",
     "热温冷存储"
+  ],
+  [
+    "matching-engine",
+    "operlog",
+    "binlog",
+    "group-commit",
+    "futex-rwlock",
+    "撮合引擎",
+    "组提交",
+    "状态变更日志"
+  ],
+  [
+    "hip-3",
+    "builder-deployed",
+    "第三方部署永续",
+    "挂墙锁价"
   ]
 ]

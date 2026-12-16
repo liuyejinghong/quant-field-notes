@@ -12,7 +12,8 @@ sources:
   - "Alorse/pinescript-strategies（gh api 核对：仓库无 LICENSE 文件，package.json 声明 MIT，GitHub 许可证字段为空；仅引用 BACKTEST.md、scripts/backtest.mjs、scripts/lib/pine-when-transform.mjs 与 data/backtest-results.json 的统计，零代码摘录）"
   - "LuxAlgo/PineTS（AGPL-3.0）— 外部 Pine 运行时，仅作转译器版本差异说明"
   - "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)；README 一致性基准为厂商自报"
-updated: 2026-12-11
+  - "roan-maverick/tradingview-indicator-for-ai-agents（MIT, Copyright 2026 roan-maverick）源码审计：LICENSE、ai-agent-lens.pine、README.md、agent/AGENT_PROMPT.md"
+updated: 2026-12-16
 summary: "Strategy Tester 的漂亮曲线常由撮合器默认假设制造：4 tick 合成路径裁定同根止盈止损先后、不偏移的高周期请求搭配 lookahead_on 把未来收盘注入历史、Heikin-Ashi 合成价成交、成交后重算偷看收盘；迁移前须逐项核销。"
 ---
 
@@ -118,6 +119,17 @@ if signal
 - **生态边界与署名义务**：运行时本身是 Apache-2.0 开源，但 `pyne compile` 把 `.pine` 自动编译成 `@pyne` 模块要调用外部 PyneSys API（`PyneComp`，需要 `PYNESYS_API_KEY`），手工改写则完全免费。`NOTICE` §4(d) 要求衍生产品或服务对用户可见地标注 “Powered by PyneSys” 署名。
 - **一致性基准是厂商自报**：README（`wild.pynesys.io` 快照 2026-12-11）称其把 1,424 个已发布 TradingView 脚本（v1–v6，经 PyneComp 转换）跑出 1,924 个可比输出、194M 个绘图值与 TradingView 逐位一致、595,866 笔策略交易的时序一致。**这组数字是厂商自报、非独立审计**；测量该语料时的 `PYNE_ALLOW_LOOKAHEAD` 取值并未披露，因此不能同时主张“与 TradingView 逐位一致”与“对泄漏脚本已关闭 lookahead”——两者只能取其一，自证只能靠同一语料上的差分重放。
 
+### 5.2 AI 信号桥接脚本源码审计案例（ai-agent-lens.pine）
+
+`roan-maverick/tradingview-indicator-for-ai-agents`（MIT）把 Pine 指标输出成 JSON 供 LLM 读取；`ai-agent-lens.pine` 为 Pine v6，同时已核实的防重绘写法是：`request.security(..., [1], lookahead=barmerge.lookahead_on)` 获取日线 PDH/PDL 与 HTF，信号以 `barstate.isconfirmed` 门控，alert 在 `barstate.islast` 且 `freq_once_per_bar_close` 触发；`agent/AGENT_PROMPT.md` 明确 “You never place orders. I decide.” 并校验 `schema=ai-agent-lens/v1`，属于只读分析提示层。
+
+但逐行审计 `ai-agent-lens.pine` 发现 4 处信号/记账陷阱：
+
+1. **无量品种仍得 6 分**：`relVol = volAvg > 0 ? volume / volAvg : na`；当 `na(relVol)` 时，`lVol` / `sVol` 的 `bullBar` / `bearBar` 分支仍给 +6 分，无量品种也会拿到量能分数。
+2. **中性 HTF 因子仍得 10/20 分**：`htfValid = false` 时 `htfBias = 0`，但 `lHtf` / `sHtf` 对 0 仍给 10 分；图表周期不小于 HTF 时，所谓中性因子实际上白送 10/20 分。
+3. **T1 后止损不移保本且无摩擦**：`TARGET_1_HIT` 后只改状态、不清仓，`tStop` 从不移动，后续止损仍按原始 ATR 止损；入场价取确认 bar 的 `close`，且没有手续费与滑点模型。
+4. **JSON 裸拼接未转义动态字符串**：`f_packet()` 用字符串拼接 JSON，只有 `f_num(na)` 转成 `"null"`，`symbol` / `timeframe` / `htf` 等动态字符串未做 JSON 转义。此项为**静态代码风险**（未见具体导致解析失败的 ticker 实例），不能声称已在实盘复现。
+
 ---
 
 ## 6. 迁移边界与上线前 6 条生产门禁
@@ -140,3 +152,4 @@ if signal
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](../09-indicators-factors/technical-indicator-computation-pitfalls.md)
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](../09-indicators-factors/heikin-ashi-and-renko-bars.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
+- [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)

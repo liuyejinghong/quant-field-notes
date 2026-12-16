@@ -126,3 +126,4 @@ SBE 是交易所二进制协议的事实标准，其 C++ 代码生成器（`sbe-
 - [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖与赢家通吃的延迟排名](../04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](deterministic-event-replay-and-shadow-mirroring.md)
 - [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
+- [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](exchange-matching-engine-architecture.md)

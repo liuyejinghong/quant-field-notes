@@ -220,3 +220,4 @@ flowchart TD
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](./event-sourced-double-entry-trading-ledger.md)
 - [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](../05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md)
 - [多交易所统一抽象层的语义泄露与能力矩阵架构](./multi-venue-adapter-semantic-leaks-and-capability-matrix.md)
+- [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](./exchange-matching-engine-architecture.md)

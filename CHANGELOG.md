@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.2 · 2026-12-16（338 篇）
+
+- **新增**：`sys-exchange-matching-engine-architecture`（补齐交易所撮合引擎架构演进专卡：单线程 `operlog` → 状态变更 `binlog` → 按市场分片写线程、1ms 组提交与 `barrier fork` 快照，含 `jemalloc`/缓存局部性/`sdec` 定点低分配内核与默认无 `fsync` 边界）
+- **优化**：`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（补齐 Hyperliquid HIP-3 第三方部署规则与挂墙锁价退出陷阱）、`bt-tradingview-pinescript-backtest-and-repaint-pitfalls`（`ai-agent-lens.pine` 4 处源码陷阱）、`sys-data-sources-and-brokers`（同花顺 `Financial-API` 与 `financial-datasets/mcp-server` 审计）、`sys-open-source-quant-projects-landscape` 与 `ind-formulaic-alpha-mining-gp-rl-pitfalls`（`quant-mind`、`QuantMuse`、`QuantHarness`、`QuantaAlpha`、`panda_quantflow` 源码审计）
+
 ## v1.4.1 · 2026-12-15（337 篇）
 
 - **新增**：`sys-hft-market-data-hierarchy-sip-direct-feeds-and-source-economics`、`sys-hft-market-data-capture-recorder-and-open-source-collectors`、`sys-hft-capture-capacity-network-hardware-and-clock-sync`、`sys-tiered-market-data-storage-tco-and-utilization-pipeline`（补齐 HFT 市场数据全栈盲区：L0–L3 过滤链与 SIP/直连及 Non-Display 费率经济学、Raw-First 7×24 录盘与 6 大开源采集器源码/许可证审计、采集侧微突发/Linux 四层 RX 丢包/NVMe 耐久与 PTP 时钟同步、kdb+tick 蓝本到 Hot/Warm/Cold/Frozen 四层开源栈与 S3/R2/B2 对象存储 TCO 模型及下游利用流水线）

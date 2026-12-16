@@ -80,3 +80,4 @@ summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的
 - [AI Agent 加密量化技术栈与确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
+- [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)

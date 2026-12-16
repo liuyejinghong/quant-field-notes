@@ -2,6 +2,14 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-16** `[expand]`：完成 10 份外部技术/社媒材料的 `kb-scan` 全量三分流去噪与 15 个 GitHub 仓库（13 个入库审计：`haipome/{exchange_server,sdec,hijson,asnw}`、`viabtc/viabtc_exchange_server`、`roan-maverick/tradingview-indicator-for-ai-agents`、`Hithink-Tech-Org/Financial-API`、`financial-datasets/mcp-server`、`LLMQuant/quant-mind`、`0xemmkty/QuantMuse`、`Y-Research-SBU/QuantHarness`、`QuantaAlpha/QuantaAlpha`、`PandaAI-Tech/panda_quantflow` + 2 个源码复核拒收：`shawnancy/us-dip-backtest`、`swen-chan/trader-trainer`）源码/许可证审计；全库由 **337 张 → 338 张**，`STYLES.md` 保持 100% 覆盖，补齐 4 张关联卡双向互链并增补 2 组原子同义词：
+  - `sys-exchange-matching-engine-architecture`（新建）：撮合引擎三代演进（单线程 `operlog` → 多线程按 `user_id` 分片与状态变更 `binlog` → 按市场分片写线程、1ms 组提交与 `barrier fork` 快照）、跨线程 `free()` glibc arena 锁与 `jemalloc` 缓解、`ut_rwlock`/`ut_dict_mt`、`sdec` 16 字节定点数与 `hijson`/`asnw` 边界，及默认无 `fsync`/非生产 demo/`license=null` 隔离。
+  - `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（合入）：新增 Hyperliquid HIP-3 第三方部署永续规则（50 万 HYPE 质押 183 天、独立保证金与订单簿、部署者预言机与 `haltTrading`/罚没分档）及 `xyz:EWY-USDC` 挂墙锁价与负费率退出真空单帖观察案例。
+  - `bt-tradingview-pinescript-backtest-and-repaint-pitfalls`（合入）：新增 `roan-maverick/tradingview-indicator-for-ai-agents`（`ai-agent-lens.pine`）防重绘验证与 4 处源码级信号/记账/JSON 拼接陷阱审计。
+  - `sys-data-sources-and-brokers`（合入）：增补同花顺官方 `Hithink-Tech-Org/Financial-API` 与商业接口薄封装 `financial-datasets/mcp-server` 的鉴权、数据边界与异常处理审计。
+  - `sys-open-source-quant-projects-landscape`（合入）：第 1 节登记 `LLMQuant/quant-mind`（区分已收录 `qusong0627/QuantMind`），第 7 节增补 `QuantMuse`、`QuantHarness`、`QuantaAlpha`（`license=null`）与 `panda_quantflow`（AGPL-3.0）源码避坑实证。
+  - `ind-formulaic-alpha-mining-gp-rl-pitfalls`（合入）：增补 `QuantaAlpha/QuantaAlpha`（`license=null` 零代码摘录）LLM+演化挖掘核心循环行为审计（`RankIC` 排序、`consistency_enabled: false`、已读核心文件未见换手惩罚与 DSR/PBO 门禁）。
+
 - **2026-12-15** `[expand]`：完成 **Wave N：HFT 行情采集基础设施与分级存储全栈补齐**（一手学术/交易所/Linux/AWS/对象存储规范核验 + 9 仓源码审计：`nkaz001/hftbacktest`、`bmoscon/cryptofeed`、`tardis-dev/tardis-machine`、`crypto-crawler/crypto-crawler-rs`、`barter-rs/barter-rs`、`databento/dbn`、`questdb/questdb`、`ClickHouse/ClickHouse`、`richardcochran/linuxptp`，全库由 **333 张 → 337 张**，`STYLES.md` 保持 100% 覆盖并增补 4 组原子同义词）：
   - `sys-hft-market-data-hierarchy-sip-direct-feeds-and-source-economics`（新建）：L0–L3 信息过滤链、Ding-Hanna-Hendershott (2014 *Financial Review*) & Bartlett-McCrary (2019 *JFM*) SIP 延迟实证、Nasdaq PHLX Equity 7 Non-Display 许可与端口费、Databento DBN v3 vs v4 记录布局、Binance Spot SBE 流规范及 `data.binance.vision` 缺 `diffDepth` 与 Tardis.dev 采集节点时间戳边界。
   - `sys-hft-market-data-capture-recorder-and-open-source-collectors`（新建）：Raw-First 不可变帧与 Ring Buffer 容量方程、CME MDP 3.0 A/B 仲裁与冗余 WS 仲裁、Binance 24h 重叠滚动重连状态机与静默看门狗、Linux `SO_TIMESTAMPING` 互斥规则与 `AF_XDP` 边界，以及 6 大开源采集器源码/许可证审计（含 `cryptofeed` AGPL-3.0 + Section 7(b) 署名红线、`hftbacktest` 死代码退避/无界通道/gzip/丢弃二进制帧与 `barter-rs` `mpsc_unbounded()`）。
