@@ -161,6 +161,7 @@ $$K_{\min}(\alpha, \varepsilon) = \left\lceil \frac{\ln \varepsilon}{\ln(1-\alph
 ## 关联卡片
 
 - [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](./cross-sectional-realtime-snapshot-and-watermark.md)
+- [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](./mtf-resampling-causality-trading-calendars-and-dst.md)
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](../09-indicators-factors/technical-indicator-computation-pitfalls.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](./hftbacktest-architecture.md)

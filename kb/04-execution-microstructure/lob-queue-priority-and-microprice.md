@@ -69,3 +69,4 @@ summary: "限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
+- [整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰减与 OI 分解](round-number-clustering-and-breakout-orderflow-discrimination.md)

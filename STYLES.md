@@ -38,7 +38,7 @@
 - [行情与因子数据入库前的 8 项质量审计 SOP](kb/08-agent-workflows/data-quality-audit-sop.md)
 - [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md)
 - [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md) · [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](kb/06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md) · [采集侧容量、内核丢包四层模型、NVMe 耐久与 PTP 时钟同步：从峰值带宽到微秒时间基准](kb/06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md)
-- [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md)
+- [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md) · [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](kb/06-research-systems/mtf-resampling-causality-trading-calendars-and-dst.md)
 - [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md) · [分层行情存储 TCO 与下游利用流水线：从 kdb+tick 蓝图到 Hot/Warm/Cold/Frozen 四层开源栈](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md)
 
 ### 1.3 回测验证、统计测谎与亏损归因
@@ -168,7 +168,7 @@
 ### 3.4 典型规则化日内 / 波段策略与风控纪律
 - [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](kb/02-strategies/equities/opening-range-breakout.md) · [Concretum Noise Area 与指数日内动量（IMOM）](kb/02-strategies/equities/concretum-noise-area-intraday-momentum.md) · [隔夜收益、隔夜漂移消失实证与日内突破时段互补](kb/02-strategies/equities/overnight-vs-intraday.md) · [月末效应](kb/02-strategies/equities/turn-of-the-month.md)
 - [2 周期 RSI 与趋势过滤超短线均值回归](kb/02-strategies/equities/connors-rsi2-mean-reversion.md) · [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md)
-- [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md) · [R-Breaker 日内突破与反转策略](kb/02-strategies/multi-asset/r-breaker.md) · [伦敦开盘区间突破与跨时区流动性释放](kb/02-strategies/currencies/london-session-breakout.md)
+- [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md) · [R-Breaker 日内突破与反转策略](kb/02-strategies/multi-asset/r-breaker.md) · [伦敦开盘区间突破与跨时区流动性释放](kb/02-strategies/currencies/london-session-breakout.md) · [跨资产日内季节性、宏观公告盘口抽离与周末跳空边界](kb/02-strategies/multi-asset/intraday-seasonality-macro-withdrawal-and-weekend-gaps.md)
 - [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md) · [抛物线暴涨衰竭做空策略与逼空风控红线](kb/02-strategies/equities/parabolic-short-exhaustion.md)
 - [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](kb/05-risk-portfolio/path-preserving-conditional-sizing.md) · [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) · [马丁格尔、定投 DCA 与反马丁加仓：有限资金破产数学与生产去毒化](kb/05-risk-portfolio/martingale-dca-anti-martingale-sizing.md) · [交易前纪律门禁与仓位检查表](kb/08-agent-workflows/pre-trade-discipline-gate.md)
 - [案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）](kb/07-postmortems-cases/case-forex-postmortem.md)
@@ -261,7 +261,7 @@
 - [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](kb/04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md)
 - [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖、永久/暂时价格分离与赢家通吃的延迟排名](kb/04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](kb/04-execution-microstructure/latency-arbitrage-races-and-market-design.md)
-- [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](kb/04-execution-microstructure/lob-queue-priority-and-microprice.md)
+- [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](kb/04-execution-microstructure/lob-queue-priority-and-microprice.md) · [整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰减与 OI 分解](kb/04-execution-microstructure/round-number-clustering-and-breakout-orderflow-discrimination.md)
 - [信息驱动 K 线：成交量柱、成交额柱、Tick 不平衡柱 TIB 对比时间柱](kb/01-foundations/information-driven-bars.md)
 
 ### 6.2 做市报价、毒流监测与冲击动力学
@@ -279,7 +279,7 @@
 - [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](kb/04-execution-microstructure/multi-venue-sor-latency-equalization-and-collateral-routing.md)
 - [跨市场领先-滞后（Lead-Lag）套利与防御：价格发现层级、延迟悬崖与毒流博弈](kb/02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md) · [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](kb/04-execution-microstructure/retail-zero-fee-market-making.md)
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md)
-- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](kb/04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md) · [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](kb/04-execution-microstructure/hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)
+- [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](kb/04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md) · [OTC 外汇微结构：Last Look 期权、聚合器泄漏与做市商内部化](kb/04-execution-microstructure/otc-fx-microstructure-last-look-and-internalization.md) · [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](kb/04-execution-microstructure/hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)
 
 ### 6.4 高频仿真、低延迟工程、合规与尸检
 - [高频回测中的概率队列位置与双边延迟建模](kb/04-execution-microstructure/queue-position-and-latency-modeling.md) · [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](kb/06-research-systems/hftbacktest-architecture.md)

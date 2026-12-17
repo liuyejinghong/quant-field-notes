@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.5 · 2026-12-17（347 篇）
+
+- **新增**：`exec-otc-fx-microstructure-last-look-and-internalization`、`strat-intraday-seasonality-macro-withdrawal-and-weekend-gaps`、`sys-mtf-resampling-causality-trading-calendars-and-dst`、`exec-round-number-clustering-and-breakout-orderflow-discrimination`（Wave P 四大纵深盲区：OTC 外汇 Last Look 期权/聚合器扫单泄漏与做市商内部化、定时宏观公告盘口抽离/跨资产日内节律与周末跳空边界、多周期重采样因果契约/全球交易日历库源码审计与 DST/POSIX 时区防线、整数关口聚类实证与真假突破四维订单流/OI 强平判别）
+- **优化**：`sys-open-source-quant-projects-landscape`（登记 `gerrymanoim/exchange_calendars` 与 `rsheftel/pandas_market_calendars` 源码审计，并附 `quantopian/trading_calendars` 已停更警示），同步补齐 5 张关联卡双向互链
+
 ## v1.4.4 · 2026-12-17（343 篇）
 
 - **优化**：`ind-smart-money-concepts-fvg-ob`（全量升级为 ICT/SMC 七阶段量化形式化与证伪主卡：30 余术语压缩为 5 个基础原语、PD Array/OTE 覆盖率膨胀与 Tsinaslanidis 2022 实证质疑、Killzone/Silver Bullet/DST 纽约时区与 Andersen–Bollerslev 1998 / Ranaldo 2009 / Breedon–Ranaldo 2013 时段微结构、以及 `smc.py` v0.0.27 与 `forever-model` 逐函数前视重绘/删除止损历史审计），同步补齐 `strat-london-session-breakout` 与 `ind-elliott-wave-and-fibonacci-empirical-falsification` 双向互链

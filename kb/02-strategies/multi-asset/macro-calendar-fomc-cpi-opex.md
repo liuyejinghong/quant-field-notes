@@ -73,6 +73,7 @@ Ni-Pearson-Poteshman (2005) 实证证实，期权到期日标的价格显著向�
 ## 关联卡片
 
 - [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md)
+- [跨资产日内季节性、宏观公告盘口抽离与周末跳空边界](intraday-seasonality-macro-withdrawal-and-weekend-gaps.md)
 - [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](../currencies/fx-benchmark-fixings-gotobi-and-wmr.md)
 - [期权跨式、宽跨式与波动率风险溢价（VRP）](../options-volatility/options-straddle-and-strangle.md)
 - [Gamma Scalping 动态对冲与实现波动率交易](../options-volatility/gamma-scalping.md)

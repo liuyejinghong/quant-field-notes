@@ -30,7 +30,10 @@ sources:
   - "real-logic/aeron (Apache-2.0) 源码审计：aeron-cluster/src/main/java/io/aeron/cluster/{ConsensusModuleAgent,Election,LogPublisher,ClusterSession,ConsensusModule}.java"
   - "LMAX-Exchange/disruptor (Apache-2.0) 源码审计：com.lmax.disruptor/{Sequence,RingBuffer,SingleProducerSequencer,Sequencer,BusySpinWaitStrategy}.java"
   - "mzheravin/exchange-core (Apache-2.0) 源码审计：exchange.core2/core/{orderbook/OrderBookDirectImpl,orderbook/OrderBookNaiveImpl,orderbook/OrdersBucketNaive,pipeline/DisruptorExchangePipeline,pipeline/LhsPad,processors/SharedPool}.java"
-updated: 2026-12-16
+  - "gerrymanoim/exchange_calendars（Apache-2.0，HEAD eb6e13dbd430）源码审计：exchange_calendar.py、exchange_calendar_{xnys,cmes,xshg,xhkg}.py（side 默认 left、adhoc_holidays、session/break 时段与早收）"
+  - "rsheftel/pandas_market_calendars（MIT，HEAD 4d7203ee8f94）源码审计：market_calendar.py、calendar_utils.py、calendars/{nyse,forex}.py（schedule 默认值、open_close_map、date_range/date_range_htf、ForexExchangeCalendar）"
+  - "quantopian/trading_calendars（Apache-2.0，HEAD 19c4b677f131 @ 2021-01-20，pushed 2023-07-17，archived=false）仓库元数据与 README 审计：README 自述 unmaintained"
+updated: 2026-12-17
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
 
@@ -55,6 +58,10 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`LLMQuant/quant-mind`** | Python | 面向论文/新闻/财报的结构化、类型化知识 ETL 与带时间戳引用的 RAG 层（MIT；与已收录的 `qusong0627/QuantMind` AGPL-3.0 是不同仓库），`quantmind/` 含 configs/etl/flows/knowledge/library/mind/preprocess/rag/utils；README 自述稿件被 NeurIPS 2025 GenAI in Finance Workshop 接收。 | **不是因子挖掘引擎，也不是实盘执行引擎**：只做知识工程与检索推理底座；未实读核心算法/评测代码，不评价其检索或预测胜率。 |
 | **`getzep/graphiti`** | Python | Zep 底层双时态知识图谱引擎（Apache-2.0）：`EntityEdge` 用 `valid_at`/`invalid_at` 表示事件有效时间、`created_at`/`expired_at` 表示摄取事务时间，通过失效旧边而不是删除来保留历史，支持按 `as_of` 过滤检索。 | **仅作 PIT 外部记忆基础设施，不是交易系统**：双时态边界只约束检索层，不消除 LLM 参数记忆或幻觉；Zep 的通用对话记忆基准不等于金融预测胜率，见 [LLM 回测时间污染卡](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)。 |
 | **`3YI29/gex-key-levels`** | Python | 零 API Key 的美股/指数期权 GEX 与拥挤度桌面看盘侧车（MIT，Python 3.11+ Tkinter，含单测）：用非官方 `yfinance` 期权链本地计算 Black–Scholes Gamma（带 1.25s 限频与 429 冷却）；`index_futures.py` 将盘外 SPX/NDX 映射到当季 CME `ES`/`NQ` 合约 15:55 五分钟收盘锚点（$S_{\text{cash}}\cdot F_{\text{latest}}/F_{\text{ref}}$）；`crowding.py` 免 Key 聚合官方 FINRA `regShoDaily` 场外做空成交量、`consolidatedShortInterest` 与 CFTC TFF（`gpe5-46if`，ES/NQ 52 周净仓分位）并带本地 TTL 缓存。 | **仅作结构参考与数据采集范式，不可作交易信号源**：① `model.py::scope` 硬编码 `+1` Call / `-1` Put 静态符号，个股期权常与真实做市商库存反向；② `flip_nearby` 为逐行权价正负穿越线性插值，非全组合重定价 Zero-Gamma，且默认截断 `max_expirations = 8`、`dividend_yield = 0.0`（见[0DTE 卖波与 GEX 失真卡](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)）；③ FINRA 日频做空成交量反映场外做市/流转流量，不等同于净空头持仓。 |
+| **`gerrymanoim/exchange_calendars`** | Python | Apache-2.0 交易所日历库（HEAD `eb6e13dbd430`，活跃社区维护）：`side` 默认 `'left'`（开盘与 `break_start` 计入、收盘与 `break_end` 不计）；`adhoc_holidays` 覆盖 9/11、Sandy 与国丧休市；XNYS/CMES/XSHG/XHKG 的 session、breaks 与常规早收。 | 仅提供日历规则，不替代实时行情；临时休市与硬编码节假日（XSHG 1999–2026）须版本化热更新，见[多周期重采样因果契约、全球交易日历与时区/DST 工程防线](mtf-resampling-causality-trading-calendars-and-dst.md)。 |
+| **`rsheftel/pandas_market_calendars`** | Python | MIT 交易日历库（HEAD `4d7203ee8f94`）：`schedule` 默认 `tz=UTC`、`start=market_open`、`end=market_close`、`force_special_times=True`、`interruptions=False`；`open_close_map` 支持 NYSE `pre` 04:00 / `post` 20:00 ET，`date_range`/`date_range_htf` 默认 `closed='right'`，含 `ForexExchangeCalendar`（17:00 NY，周日 17:00 ET 开盘）。 | 与 `exchange_calendars` 混用需对齐 `side='left'` 与 `closed='right'` 的 1 分钟端点差；`date_range` 与 `date_range_htf` 不是同一 API。 |
+
+> **已停更警示**：`quantopian/trading_calendars`（Apache-2.0）虽 `archived=false`，但 README 自述 unmaintained、HEAD 停在 2021-01-20（`19c4b677f131`），不应作为新项目依赖，优先选上述两个活跃维护库。
 
 ---
 
@@ -197,3 +204,4 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](alpha-factory-institutions-and-open-source-benchmarks.md)
 - [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](time-series-foundation-models-chronos-timesfm-in-quant.md)
 - [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](global-and-china-quant-research-portals-landscape.md)
+- [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](mtf-resampling-causality-trading-calendars-and-dst.md)

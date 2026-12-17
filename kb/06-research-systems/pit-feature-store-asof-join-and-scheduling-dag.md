@@ -175,6 +175,7 @@ Airflow 官方文档在 Time Zones 章节明确了三条调度机制：内部与
 - [时点数据 PIT、拆股分红复权与退市偏差](../03-backtesting-validation/point-in-time-and-corporate-actions.md)
 - [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](cross-sectional-realtime-snapshot-and-watermark.md)
 - [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](market-data-ingestion-lob-sync-and-trading-calendars.md)
+- [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](mtf-resampling-causality-trading-calendars-and-dst.md)
 - [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](security-master-and-historical-identifiers.md)
 - [行情与因子数据入库前的 8 项质量审计 SOP](../08-agent-workflows/data-quality-audit-sop.md)
 - [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](pms-portfolio-rebalance-engine-and-solver-fallback.md)

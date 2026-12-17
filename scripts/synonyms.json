@@ -2500,5 +2500,39 @@
     "在线fdr",
     "ast去重",
     "多重检验失忆"
+  ],
+  [
+    "last-look",
+    "fx-global-code",
+    "fx-internalization",
+    "aggregator-sweep",
+    "最后一眼",
+    "外汇内部化"
+  ],
+  [
+    "weekend-gap",
+    "liquidity-withdrawal",
+    "intraday-seasonality",
+    "周末跳空",
+    "公告盘口抽离",
+    "日内季节性"
+  ],
+  [
+    "mtf-resampling",
+    "pandas-resample",
+    "pandas-market-calendars",
+    "etc-gmt",
+    "多周期重采样",
+    "前缀不变性",
+    "夏令时错位"
+  ],
+  [
+    "round-numbers",
+    "price-clustering",
+    "orderbook-replenishment",
+    "breakout-orderflow",
+    "整数关口聚类",
+    "盘口补单率",
+    "真假突破"
   ]
 ]

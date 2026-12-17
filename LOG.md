@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-17** `[expand]`：完成 **Wave P（OTC 外汇微结构、跨资产日内/跳空、MTF 重采样/交易日历/DST 与整数关口突破盘口辨别 4 大盲区专题）** 一手顶刊核验与 4 仓源码/协议实读（`gerrymanoim/exchange_calendars` Apache-2.0、`rsheftel/pandas_market_calendars` MIT、`quantopian/trading_calendars` Apache-2.0 停更警示、`eggert/tz` `etcetera` 与本地 `pandas 2.3.3` 探针），全库由 **343 张 → 347 张**，`STYLES.md` 保持 100% 覆盖，补齐 5 张关联卡双向互链并新增 4 组原子同义词：
+  - `exec-otc-fx-microstructure-last-look-and-internalization`（新建）：OTC 外汇 75+ 场所碎片化拓扑（Schrimpf & Sushko 2019 BIS、BIS Paper No. 13、Evans & Lyons 2002）、Last Look 持有窗口非对称期权与对称尾部截断辨析（Oomen 2017b、Cartea et al. 2019、GFXC Principle 17）、聚合器扫单足迹泄漏（Oomen 2017a）与电子做市商内部化时间尺度（Butz & Oomen 2019）及拒单调整有效成本 TCA。
+  - `strat-intraday-seasonality-macro-withdrawal-and-weekend-gaps`（新建）：定时宏观公告标准化意外、公告前盘口深度抽离预测跳跃（Andersen et al. 2003/2007、Jiang et al. 2011 *JFQA*）、EBS 多峰节律与本土时段订单流（Ito & Hashimoto 2006、Breedon & Ranaldo 2013）、前 ETF BTC 日内短期负自相关（De Nicola 2021 *Ledger*）及 FX 周末极值跳空反转与信息延续边界（Dao et al. 2016）。
+  - `sys-mtf-resampling-causality-trading-calendars-and-dst`（新建）：HTF→LTF 因果可用约束与 `pandas 2.3.3` `resample` 分叉默认值、`merge_asof` 边界与前缀不变性验收、`exchange_calendars`（`side='left'`）vs `pandas_market_calendars`（`closed='right'`）源码级对比、`trading_calendars` 停更警示及美英春 2–3 周/秋 1 周 DST 错位与 POSIX `Etc/GMT` 符号反转防线。
+  - `exec-round-number-clustering-and-breakout-orderflow-discrimination`（新建）：Harris (1991)、Bhattacharya et al. (2012 *MS*)、Kuo et al. (2015 *RFS*) 跨市场整数聚类与左位效应实证，以及基于 Biais et al. (1995)、Large (2007)、Cont et al. (2014) 与单边合约口径 OI 恒等式的突破瞬间四维可观测盘口判别矩阵。
+  - `sys-open-source-quant-projects-landscape`（合入）：§1 行情接入与数据管道层增补 `exchange_calendars` 与 `pandas_market_calendars`，并附 `quantopian/trading_calendars` 已停更警示。
+
 - **2026-12-17** `[enrich]`：以 ICT 七阶段 33 集课程大纲为完整性触发，完成同行评审时段/斐波那契微结构锚点核验与 2 仓源码/许可实读（`joshyattridge/smart-money-concepts` MIT commit `1b62fd6` `smc.py` v0.0.27；`cantolab/forever-model` commit `5a41211` `license=null` 零代码摘录），合入深化唯一主卡（全库维持 **343 张**），补齐双向互链并扩充 ICT 检索同义词：
   - `ind-smart-money-concepts-fvg-ob`（合入深化，88 → 227 行）：30 余个 ICT 术语压缩为 5 个基础原语；PD Array 区带覆盖率并集上界/独立命中基准与 Tsinaslanidis et al. (2022) OTE/区带宽度幻觉实证质疑；Killzones/Silver Bullet/Judas Swing/NWOG 纽约时区表、美英春 2–3 周/秋 1 周 DST 错位与 Andersen & Bollerslev (1998) / Ranaldo (2009) / Breedon & Ranaldo (2013) 时段微结构证据；`smc.py` 8 函数前视/全局极差/`Etc/GMT` 符号反转与 `forever-model` 未偏移序列 `lookahead_on`/`discardInvalid` 审计；因果 Python 参考片段与 5 类失效边界。
   - `strat-london-session-breakout` & `ind-elliott-wave-and-fibonacci-empirical-falsification`（双向互链）：补充 Judas Swing 与 ICT Killzones `America/New_York` DST 漂移交叉说明，并补齐斐波那契证伪卡回链。
