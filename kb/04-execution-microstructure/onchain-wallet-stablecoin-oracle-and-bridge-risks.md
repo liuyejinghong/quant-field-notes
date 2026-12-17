@@ -11,7 +11,7 @@ sources:
   - "Ethereum EIP-2612 (Permit Extension for EIP-20 Signed Approvals) & EIP-712 Typed Structured Data"
   - "Federal Reserve & Circle Disclosures on March 2023 Silicon Valley Bank (SVB) USDC Depeg ($3.3B reserves, $0.87 low)"
   - "Arbitrum & Optimism Official Architecture Docs (Sequencer Liveness & L1 Forced Inclusion / Escape Hatch)"
-updated: 2026-12-10
+updated: 2026-12-17
 summary: "链上量化与 DeFi 交易的最大本金损失往往来自底层基建而非策略亏损：系统梳理 EIP-2612 离线签名授权钓鱼、稳定币黑名单冻结与脱锚、预言机陈旧/操纵、L2 排序器停机强制逃生舱、跨链桥信任模型及蜜罐代币排雷清单。"
 ---
 
@@ -51,6 +51,7 @@ summary: "链上量化与 DeFi 交易的最大本金损失往往来自底层基�
 1. **报价陈旧（Price Staleness）**：行情剧烈波动或 L2 排序器拥堵期间，预言机心跳未能及时上链更新，调用方未校验 `block.timestamp - updatedAt <= maxStaleness` 导致按过期旧价成交或错误清算。
 2. **精度错配（Decimal Mismatch）**：不同代币（USDC 6 位、WBTC 8 位、ETH 18 位）与不同预言机 Feed（8 位 vs 18 位）混算时少除/多乘 $10^k$，瞬间放大 100 万倍造成合约被掏空。
 3. **单池现货价操纵 vs TWAP 滞后**：直接读取单个低流动性 AMM 池瞬时储备比作价格源，可被**闪电贷（Flash Loan）** 在同一笔原子交易内零本金砸穿价格触发错误清算；而改用长窗口 TWAP 虽防闪电贷，却在真实闪崩时严重滞后产生坏账。
+   还要区分**合约汇率预言机**与**市场价预言机**：Aave 的 CAPO 读取 wstETH/stETH 等合约汇率并用 `snapshotRatio`、`maxYearlyRatioGrowthPercent` 限制年化涨幅，可防汇率 donations/通胀借空，但不反映二级市场脱锚与信用折价，且对参数与时间戳错配敏感——2026-03-10 Aave CAPO 配置错配使 wstETH 有效汇率虚降约 2.85%，导致约 10,938 wstETH 被误清算（官方称无坏账）。完整利率曲线、清算激励、循环贷爆仓几何与事故复盘见 [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)。
 
 ---
 
@@ -89,3 +90,4 @@ summary: "链上量化与 DeFi 交易的最大本金损失往往来自底层基�
 - [案例尸检：2022 FTX 崩盘与交易所对手方风险](../07-postmortems-cases/case-ftx-2022-counterparty-risk.md)
 - [AI 交易安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](../06-research-systems/trading-infrastructure-opsec-secrets-and-supply-chain.md)
+- [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)

@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.9 · 2026-12-17（366 篇）
+
+- **新增**：`found-local-rough-and-local-stochastic-volatility`、`strat-autocallable-snowball-dealer-hedging-and-crashes`、`exec-leveraged-etf-rebalancing-flows-and-inelastic-markets`、`exec-defi-lending-microstructure-irm-liquidations-looping-and-bad-debt`（Wave S 四大空白专题：Dupire 局部波动率/粗糙波动率与 LSV 曲面动态、Autocallable/雪球障碍对冲流与韩/欧/中三市场踩踏、美股杠杆/单股杠杆 ETF 尾盘机械再平衡流与非弹性市场乘数边界、DeFi 借贷微结构及 Aave v3/Morpho Blue 合约源码与循环贷坏账实证）
+- **优化**：同步补齐 8 张波动率、期指贴水、收盘竞价、复利损耗与链上安全/MEV 存量卡双向互链
+
 ## v1.4.8 · 2026-12-17（362 篇）
 
 - **新增**：`exec-transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage`、`risk-cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock`（补齐 Obizhaeva–Wang 瞬时冲击弹性/Gatheral NDA 两组必要条件/AFS 一般形状显式解，以及组合保险 CPPI/OBPI/TIPP 封顶与未封顶穿底阈值、Cont–Tankov 跳跃尾部与 Cash-Lock 现金锁定）

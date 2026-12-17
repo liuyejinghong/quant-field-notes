@@ -13,7 +13,7 @@ sources:
   - "Hansjörg Albrecher, Philipp Mayer, Wim Schoutens & Jurgen Tistaert (2007), The Little Heston Trap, Wilmott Magazine"
   - "Jim Gatheral (2006), The Volatility Surface: A Practitioner's Guide; Leif Andersen & Mark Lake (2018), Robust High-Precision Option Pricing by Fourier Transforms (SSRN 3231626)"
   - "lballabio/QuantLib (Modified BSD 3-Clause, 7.9k★) source audit: ql/instrument.hpp, ql/patterns/lazyobject.hpp, ql/models/equity/hestonmodel.hpp, ql/pricingengines/vanilla/analytichestonengine.hpp, ql/termstructures/volatility/sabr.hpp"
-updated: 2026-12-10
+updated: 2026-12-17
 summary: "突破 BSM 常数波动率假设必须引入随机波动率（Heston）与微笑参数化（SABR），但两者在工程落地中分别面临复对数分支割线跳跃（Little Heston Trap）与深度虚值负概率密度陷阱；拆解维护 26 年的开源标准库 QuantLib 的核心定价解耦架构与使用边界。"
 ---
 
@@ -77,7 +77,7 @@ $$dF_t = \alpha_t F_t^\beta \, dW_t^1, \qquad d\alpha_t = \nu \alpha_t \, dW_t^2
 ## 失效方式与反面证据
 
 1. **校准病态与参数漂移（Calibration Instability）**：Heston 的 5 个参数之间存在强共线性（特别是 $\kappa$ 与 $\theta$、$\sigma_v$ 与 $\rho$）；在流动性稀疏的加密期权或深度虚值美股期权链上直接做无正则化最小二乘校准，相邻两天参数会剧烈跳变，导致模型推导的 Vega/Vanna 对冲比率剧烈抖动、产生无效换手。
-2. **用单因子随机波动率硬拟合极短期（0DTE / 1–7 天）陡峭偏斜**：连续路径扩散模型（包括标准 Heston）无法生成极短期期权的剧烈陡峭偏斜，强行拟合会逼出离谱的高 $\sigma_v$（如 $> 200\%$）；极短期期权必须引入**价格跳跃（Bates 模型）** 或 **粗糙波动率（Rough Volatility）**。
+2. **用单因子随机波动率硬拟合极短期（0DTE / 1–7 天）陡峭偏斜**：连续路径扩散模型（包括标准 Heston）无法生成极短期期权的剧烈陡峭偏斜，强行拟合会逼出离谱的高 $\sigma_v$（如 $> 200\%$）；极短期期权必须引入**价格跳跃（Bates 模型）** 或 **粗糙波动率（Rough Volatility）**。更具体地说，经典 SV 的短端 ATM 偏斜在 $\tau\to0$ 趋于常数，而粗糙波动率按 $\tau^{H-1/2}$ 幂律变化（$H\approx0.1$ 时指数约 $-0.4$）；同时 Dupire 局部波动率虽能拟合静态微笑，却在远期微笑动态上出现 wrong-way 偏误，LSV 杠杆函数在翼部条件方差趋零时还可能爆破。详见 [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](local-rough-and-local-stochastic-volatility.md)。
 3. **把模型 Greeks 当作真实对冲比率**：若底层波动率曲面本身存在静态套利（日历价差或蝶式价差违背无套利条件），任何基于该曲面求导得到的 Gamma / Vanna / Volga 都会在极端行情下失效。
 
 ---
@@ -92,3 +92,4 @@ $$dF_t = \alpha_t F_t^\beta \, dW_t^1, \qquad d\alpha_t = \nu \alpha_t \, dW_t^2
 - [动态对冲的影子希腊字母与 RV 估计器](../02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](../02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](../02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
+- [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](local-rough-and-local-stochastic-volatility.md)

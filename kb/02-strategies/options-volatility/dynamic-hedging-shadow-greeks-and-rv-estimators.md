@@ -15,7 +15,7 @@ sources:
   - "Yang, D. & Zhang, Q. (2000). Drift-Independent Volatility Estimation Based on High, Low, Open, and Close Prices. Journal of Business, 73(3), 477-491."
   - "Taleb, N. N. (1997). Dynamic Hedging: Managing Vanilla and Exotic Options. Wiley."
   - "Sinclair, E. (2013). Volatility Trading (2nd ed.). Wiley."
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "BSM 的 Delta 只在连续对冲与恒定波动率下正确：真实曲面的粘性行权价机制、Vanna/Volga 交叉敞口与离散对冲误差共同决定对冲比率，估计器必须与再平衡频率同档。"
 ---
 
@@ -161,6 +161,7 @@ $$\sigma^2_{\text{ann}} = \sigma^2_{\tau\text{-min}} \times \Big(252 \cdot \frac
 - **估计器错配制造假 edge**：用日频 YZ 去评估 5 分钟再平衡的 Gamma 收益，会把隔夜跳空与盘中路径混为一谈，导致 RV 基准与日内 Theta 归属错配，产生“账面有 edge、实盘不存在”的假阳性。
 - **影子 Delta 的数据成本陷阱**：需要全链中间价与稳定行权价网格；用延迟快照或单边买价报价，会把 $\mathrm{d}\sigma/\mathrm{d}S$ 估成纯噪声，修正项反而放大对冲误差。
 - **Volga 符号与翼部敞口错配**：误把“Vega 处处凸”当默认事实，会错估平值-远期（微负 Volga）与虚值翼部（强正 Volga）的对冲配比，例如用空头虚值翼部去对冲 ATM Vega 却忽略翼部空头在波动率跳升时的负 Volga 加速亏损。
+- **局部波动率的微笑动态偏误与 RV 估计器噪声**：Dupire 局部波动率在静态拟合上完美，却预测现货上涨时固定行权价 IV 下行（wrong-way smile dynamics），使 $\partial_S\sigma_{\mathrm{imp}}$ 的符号与市场粘性行权价/粘性 Delta 机制相反；另外 P 测度高频 RV 的粗糙 Hurst 估计可能来自估计误差（含微结构噪声），不能与 Q 测度短端期权偏斜证据混为一谈。模型动态与测度边界见 [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](../../01-foundations/local-rough-and-local-stochastic-volatility.md) 中对 P 测度高频 RV 估计噪声与 Q 测度短端偏斜的测度区分。
 
 ## 缩写与术语对照
 
@@ -184,3 +185,4 @@ $$\sigma^2_{\text{ann}} = \sigma^2_{\tau\text{-min}} \times \Big(252 \cdot \frac
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [期权指派、钉扎风险与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](../../06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)
+- [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](../../01-foundations/local-rough-and-local-stochastic-volatility.md)

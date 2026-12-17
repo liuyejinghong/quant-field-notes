@@ -11,7 +11,7 @@ sources:
   - "Flashbots / MEV-Boost Proposer-Builder Separation (PBS) architecture"
   - "Phil Daian et al. (2020), Flash Boys 2.0, IEEE S&P"
   - "Empirical DEX-CEX arbitrage & toxic flow studies"
-updated: 2026-12-10
+updated: 2026-12-17
 summary: "链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。"
 ---
 
@@ -46,6 +46,7 @@ summary: "链上公共内存池的交易排序透明性催生了三明治抢跑�
    - 必须把**失败成本（Gas 费或 Revert 损失）** 与 **Builder 竞价抽成（通常高达毛利的 80%–95%）** 计入预期净利；
    - 防范 **CEX 腿在途对冲滑点**：DEX 上链确认存在区块延迟，一旦发生链上重组（Reorg）或 CEX 瞬间撤单，会暴露出裸露单边仓位。
 4. **交易回执与状态验证**：发送私有 Bundle 后必须显式跟踪目标区块号与状态回执，超时未上链立即撤销并重算报价，绝不让过期价格的签名长期暴露。
+5. **清算 Flashloan 与 Builder 贿赂收入来源**：链上借贷清算可通过原子闪电贷在同一交易内偿还债务并扣押抵押，再用 DEX 卖出抵押；Lehar & Parlour (2022/2023) 的样本记录到单笔清算向矿工支付 0.85 ETH Gas、净利 0.45 ETH（约 \$878.76），同一清算人当日另清算 42 笔贷款——Gas 与 Builder 贿赂是清算利润 $\Pi_{\text{liq}}=\Delta D\cdot b-\mathrm{Impact}_{\text{DEX}}(\Delta D(1+b))-G_{\text{base}}-\mathrm{Bribe}_{\text{MEV}}$ 的直接扣减项，若为负则清算停滞并积累坏账。详见 [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)。
 
 ---
 
@@ -67,3 +68,4 @@ summary: "链上公共内存池的交易排序透明性催生了三明治抢跑�
 - [链上数据与指标分析](onchain-data.md)
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
+- [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)

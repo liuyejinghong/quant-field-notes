@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **362** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **366** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -14,10 +14,10 @@ python3 scripts/kb.py map
 
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
-| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 23 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 111 |
+| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 112 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 21 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 51 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 53 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 27 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 60 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (256) · `futures` (191) · `crypto-perp` (181) · `multi-asset` (149) · `crypto-spot` (106) · `options` (44) · `fx` (38) · `commodities` (16) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (118) · `strategy` (101) · `architecture` (63) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (13) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (259) · `futures` (192) · `crypto-perp` (182) · `multi-asset` (149) · `crypto-spot` (107) · `options` (46) · `fx` (38) · `commodities` (16) · `crypto` (12) · `defi` (11) · `fixed-income` (9) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (122) · `strategy` (101) · `architecture` (63) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (13) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -48,6 +48,7 @@ python3 scripts/kb.py map
 | [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](kb/01-foundations/online-learning-concept-drift-and-expert-aggregation.md) | `afml` | `concept` | `peer-reviewed` | 在线学习的收益来自单步适应，代价是把方差与换手一并放大；遗忘因子、混合地板与漂移阈值三个旋钮决定了它是稳健自适应还是噪声放大器。 |
 | [重叠标签并发度、样本唯一性与序列自助抽样](kb/01-foundations/sample-weights-and-uniqueness.md) | `afml` | `concept` | `peer-reviewed` | 金融标签跨越多个连续时间步且彼此重叠，违反了经典 ML 的 IID 假设；通过并发度加权与序列自助抽样（Sequential Bootstrap）可防止高度冗余样本主导模型训练。 |
 | [三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架](kb/01-foundations/triple-barrier-and-meta-labeling.md) | `afml` | `concept` | `peer-reviewed` | 三栏位标签用动态波动率止盈/止损与最大持仓时间取代固定周期收益率标签；元标签则把方向预测与仓位大小（是否过滤该信号）解耦为两阶段模型。 |
+| [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](kb/01-foundations/local-rough-and-local-stochastic-volatility.md) | `derivatives-pricing` | `concept` | `peer-reviewed` | Dupire 局部波动率能完美拟合静态微笑，却因 wrong-way 微笑动态与有限一维边际匹配在障碍、远期起始与自动赎回上失效；rough volatility 用短端偏斜幂律补上动态，但 H 估计、分数阶求解与 LSV 杠杆函数爆破都必须设边界。 |
 | [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md) | `derivatives-pricing` | `concept` | `peer-reviewed` | 突破 BSM 常数波动率假设必须引入随机波动率（Heston）与微笑参数化（SABR），但两者在工程落地中分别面临复对数分支割线跳跃（Little Heston Trap）与深度虚值负概率密度陷阱；拆解维护 26 年的开源标准库 QuantLib 的核心定价解耦架构与使用边界。 |
 | [卡尔曼滤波与状态空间模型在动态参数估计中的应用](kb/01-foundations/kalman-filter-state-space.md) | `filtering` | `concept` | `peer-reviewed` | 卡尔曼滤波将时变对冲比率或潜变量建模为不可观测状态，通过预测—更新两步递推实现无回望窗口、无未来函数的在线最优线性估计。 |
 | [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md) | `stochastic` | `concept` | `peer-reviewed` | 伊藤引理因布朗运动的非零二次变差产生额外的二阶凸性项，这既是几何布朗运动对数收益产生波动率拖拽的根源，也是期权 Gamma 定价的数学基石。 |
@@ -160,6 +161,7 @@ python3 scripts/kb.py map
 | [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md) | `multi-asset` | `strategy` | `peer-reviewed` | 在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。 |
 | [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md) | `multi-asset` | `strategy` | `peer-reviewed` | 利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。 |
 | [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md) | `options-volatility` | `strategy` | `empirical` | 0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。 |
+| [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md) | `options-volatility` | `concept` | `peer-reviewed` | 自动赎回与雪球发行人的经济头寸是 long DIP 减条件票息；障碍附近 DOP 消失、超调 Delta 回归与集中平多期货会把敲入事件放大为跨市场贴水踩踏，同时远期股息敞口在股息取消潮中二次冲击对冲账本。 |
 | [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) | `options-volatility` | `strategy` | `peer-reviewed` | 由看涨-看跌平价可知，同到期同行权价的备兑看涨（Covered Call）与现金担保看跌（CSP）风险收益完全等价，车轮策略并非无风险收租机器；AQR 实证将其拆解为权益风险溢价、波动率风险溢价及占总风险约 25% 却几乎零补偿的朴素反转赌注。 |
 | [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) | `options-volatility` | `strategy` | `practitioner` | 币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现 S/(S) 非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。 |
 | [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) | `options-volatility` | `strategy` | `peer-reviewed` | 卖出宽基指数波动率并按权买入成分股波动率，保持整体 Vega/Delta 近似中性以收割指数隐含相关性持续高于实际相关性的相关性风险溢价；属于多腿高摩擦专业交易台策略，核心风险是危机期相关性趋近 1。 |
@@ -210,6 +212,7 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | :--- | :--- |
 | [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md) | `ashare-microstructure` | `concept` | `peer-reviewed` | A 股涨停不是稳定动量：磁吸效应放大波动，打板资金在涨停日推板、次日向散户派发，而封板排队让能成交的样本天然偏向弱板，龙虎榜只是盘后披露而非次日确定性信号。 |
 | [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md) | `auctions` | `concept` | `practitioner` | 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。 |
+| [杠杆 / 反向 ETF 尾盘再平衡流、跨资产耦合增益与非弹性市场边界](kb/04-execution-microstructure/leveraged-etf-rebalancing-flows-and-inelastic-markets.md) | `auctions` | `concept` | `peer-reviewed` | 杠杆与反向 ETF 的日度再平衡流同为 A(x²-x)r 且同向叠加而非抵消；申赎与阳光交易会削弱冲击，单股 2x 产品把风险集中到浅拍卖与隐藏 swap 成本，而宏观 IMH 乘数不可套用于分钟级尾盘流。 |
 | [中国商品期货专属微结构与交易制度：平今锁仓经济学、单边大保证金、扩板三板强减与交割月清零](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md) | `china-futures-institutional` | `concept` | `empirical` | 中国商品期货的独特摩擦不在 alpha 而在制度：平今惩罚费率催生锁仓盈亏平衡、单边大保证金改变隔夜成本、连续单边市扩板与三板强减截断趋势右尾、自然人交割月清零与夜盘错位跳空共同重写执行与风控边界。 |
 | [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md) | `counterparty-risk` | `concept` | `practitioner` | 成交量可零成本刷，未平仓合约每张都锁真实保证金；用日均量/核心储备与未平仓名义/核心储备两把尺子，以链上全额锁仓平台为基准识别刷量与储备口径粉饰；盈利后的冻结、回滚与和解是更直接的对手方风险。 |
 | [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](kb/04-execution-microstructure/perp-mechanics-mark-adl-margin.md) | `crypto-perp` | `concept` | `practitioner` | 永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。 |
@@ -241,6 +244,7 @@ python3 scripts/kb.py map
 | [倒挂费率场所（Inverted Venues）、复杂订单类型与队列经济学](kb/04-execution-microstructure/inverted-venues-complex-order-types-and-queue-economics.md) | `market-structure` | `concept` | `empirical` | 1 美分法定网格把美股流动性竞争变成队列配给；Inverted 场所用吃单返佣换取跨所队首，2027-11 前 30 mils 上限与 1 美分网格仍有效；复杂订单类型与加密 CEX 各有优先权陷阱。 |
 | [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](kb/04-execution-microstructure/pro-rata-matching-overquoting-and-queue-games.md) | `matching-mechanisms` | `concept` | `empirical` | Pro-Rata 把同价位成交份额从排队位置改为挂单占比，诱发超额挂单与慢撤单逆向选择；CME Algorithm K 的 Split、FIFO Exception 与 Leveling 决定实际分配和风险上界。 |
 | [隐含订单与多腿订单簿微结构：CME 隐含引擎、美股期权 COB 与加密组合簿](kb/04-execution-microstructure/implied-orders-and-multi-leg-orderbook-microstructure.md) | `multi-leg-orderbook` | `concept` | `empirical` | CME 隐含订单把单腿流动性派生为多腿深度，但无时间优先且会瞬间蒸发；美股期权 COB 按交易所分裂为 Pro-Rata 与 Time Priority；加密组合簿则是无隐含注入的独立原子 CLOB。 |
+| [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](kb/04-execution-microstructure/defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md) | `onchain` | `concept` | `empirical` | DeFi 借贷的风险不在静态 LTV 数字，而在利率曲线拐点、利用率锁死、健康因子与清算激励的耦合；E-Mode 循环贷把脱锚容忍度压到约 3.5%，预言机/清算冲击则决定坏账由孤立市场存款人还是跨市场承担。 |
 | [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md) | `onchain` | `concept` | `peer-reviewed` | 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。 |
 | [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md) | `onchain` | `concept` | `practitioner` | 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。 |
 | [预测市场微结构与错价套利](kb/04-execution-microstructure/prediction-markets.md) | `onchain` | `concept` | `empirical` | 预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。 |

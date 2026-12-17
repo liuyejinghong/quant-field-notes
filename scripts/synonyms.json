@@ -2655,5 +2655,47 @@
     "组合保险",
     "现金锁定",
     "穿底风险"
+  ],
+  [
+    "rough-volatility",
+    "rbergomi",
+    "rheston",
+    "dupire",
+    "local-volatility",
+    "lsv",
+    "粗糙波动率",
+    "局部波动率",
+    "局部随机波动率"
+  ],
+  [
+    "barrier-shift",
+    "knock-in",
+    "knock-out",
+    "els",
+    "自动赎回",
+    "敲入",
+    "敲出"
+  ],
+  [
+    "letf",
+    "leveraged-etf",
+    "single-stock-etf",
+    "inelastic-markets",
+    "giv",
+    "杠杆etf",
+    "单股杠杆etf",
+    "非弹性市场"
+  ],
+  [
+    "morpho",
+    "aave",
+    "adaptive-curve-irm",
+    "lltv",
+    "capo",
+    "health-factor",
+    "e-mode",
+    "循环贷",
+    "健康因子",
+    "拐点利率"
   ]
 ]

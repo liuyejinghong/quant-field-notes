@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Nasdaq Trader Official Specification: Nasdaq Closing Cross & Net Order Imbalance Indicator (NOII / NOIView / TotalView-ITCH)"
   - "Optiver — Trading at the Close (Kaggle Market Microstructure Benchmark)"
-updated: 2026-12-10
+updated: 2026-12-17
 summary: "美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。"
 ---
 
@@ -67,6 +67,7 @@ $$\Delta_{\text{auction}} = \frac{\text{near\_price} - \text{ref\_price}}{\text{
 1. **被动流动性提供（承接机构失衡）**：当大额非知情指数调仓（如季度末、MSCI / Russell 成分调整日）导致单边 MOC 失衡时，做市商通过提交反向 **Imbalance-Only（IO）订单** 或在连续盘口提前建仓并在收盘竞价对冲，赚取收盘价偏离公允价值的流动性溢价（常见表现为收盘瞬间冲高/砸低，次日开盘部分均值回归）。
 2. **大额机构执行的收盘拆单择时**：若机构需要按接近收盘价执行大单，监测 15:50 后的 NOII 可避免与巨额同向 MOC 失衡正面对撞；逆向失衡日反而可借收盘竞价零冲击完成换手。
 3. **日线回测的收盘价真实性**：很多日线策略假设“15:59:59 看到收盘价并在同一收盘价成交”，实质上完全忽略了 MOC 截止时间（NASDAQ 常规 MOC 截止于 **15:55 ET**，之后仅允许特定条件单与 IO 单）——15:55 之后才生成的信号**不可能再通过标准 MOC 按 NOCP 成交**。
+4. **杠杆 / 反向 ETF 与 TRS 的机械 MOC 流**：杠杆与反向 ETF 为维持日度倍数必须在收盘附近再平衡，Cheng & Madhavan (2009) 给出其净交易额为 $A_{t_n}(x^2-x)r$（$x$ 为承诺日杠杆、$r$ 为当日收益），且反向 $-1\times$ 与正向 $+2\times$、反向 $-2\times$ 与正向 $+3\times$ 的系数分别同为 2 与 6，二者同向叠加而非抵消。这类可预测流会直接体现在 15:50–16:00 的 NOII 失衡与 MOC 成交量中，完整推导、申赎抵消与跨资产耦合见 [杠杆 / 反向 ETF 尾盘再平衡流与跨资产耦合增益](leveraged-etf-rebalancing-flows-and-inelastic-markets.md)。
 
 ---
 
@@ -87,3 +88,4 @@ $$\Delta_{\text{auction}} = \frac{\text{near\_price} - \text{ref\_price}}{\text{
 - [母单冲击动力学：传播子模型、潜在订单簿（LLOB）与大样本慢衰减实证](metaorder-propagator-latent-liquidity-impact-decay.md)
 - [盘口队列优先权、微价格与撮合机制](lob-queue-priority-and-microprice.md)
 - [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)
+- [杠杆 / 反向 ETF 尾盘再平衡流、跨资产耦合增益与非弹性市场边界](leveraged-etf-rebalancing-flows-and-inelastic-markets.md)

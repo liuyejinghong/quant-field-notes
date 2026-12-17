@@ -14,7 +14,7 @@ sources:
   - "Park, Y.-H. (2015). The Effects of Asymmetric Volatility and Jumps on the Pricing of VIX Derivatives. Federal Reserve Board, Finance and Economics Discussion Series."
   - "Abdelmessih, K. (moontower.ai). Forward Volatility and Variance-Time Frameworks (practitioner notes)."
   - "Eifert, B. / QVR Advisors. Structured Products, Overwrite Supply and Tail-Hedging Monetization (practitioner notes)."
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。"
 ---
 
@@ -114,7 +114,7 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 
 以下为从业者定性框架（`practitioner` 口径，Benn Eifert / QVR Advisors 实务笔记）：
 
-- **Autocallable（自动赎回/雪球结构）**：发行方在敲入障碍附近对冲其空头 Gamma 与障碍 Vega。障碍附近的 **Vega Flip** 使对冲比率的符号发生翻转，发行方在下行中被迫追加波动率对冲，形成“跌 → 对冲卖压 → IV 上行 → 再平衡”的反馈；票息、障碍水平与观察频率决定翻转点位置。
+- **Autocallable（自动赎回/雪球结构）**：发行方在敲入障碍附近对冲其 Gamma 与障碍 Vega。障碍附近的 **Vega Flip** 使对冲比率的符号发生翻转，发行方在下行中被迫追加波动率对冲，放大波动率反馈；票息、障碍水平与观察频率决定翻转点位置。交易商经济头寸可写成 $V_D\approx N\,\mathrm{DIP}(K=S_0,B_{\mathrm{KI}})-N\,\mathrm{PV}(\text{conditional coupons})$，由障碍平价 $\mathrm{DIP}=\mathrm{Put}-\mathrm{DOP}$ 得到等价做多 Put、做空 DOP 的敞口；逼近敲入障碍 $B_{\mathrm{KI}}^+$ 平滑区交易商因 `+Put - DOP` 呈强正 Gamma、越跌越买期货支撑价格；击穿敲入瞬间 DOP 归零、Delta 向上跳变形成离散负 Gamma 尖峰，交易商一次性集中卖出超额多头期货放大跌势。Barrier Shift 超复制、Vega/Vanna/Volga 随 KO/KI 位置的非线性翻转与远期股息敞口见 [自动赎回 / 雪球交易商对冲与跨市场踩踏](autocallable-snowball-dealer-hedging-and-crashes.md)。
 - **系统化备兑（Overwrite ETF、Buy-Write 指数）**：持续卖出近月 Call 构成**结构性供给**，压制上方偏度与近月 IV；到期集中展期制造 Call 翼的周期性便宜。
 - **与偏度交易的关系**：偏度不只反映风险中性分布形状，还受供给结构影响——“偏度贵”可能只是备兑供给暂时不足，因此偏度均值回归策略需以**供给存量**作为条件变量（见 [波动率偏度与尾部保护](options-skew-and-tail-hedging.md)）。
 - **可证伪边界**：缺乏公开逐笔持仓与条款库时，上述机制均属定性推断而非可精确量化的回归模型。
@@ -157,3 +157,4 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 - [宏观日历、FOMC / CPI 与 OpEx](../multi-asset/macro-calendar-fomc-cpi-opex.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [随机波动率：Heston / SABR 与校准](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
+- [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](autocallable-snowball-dealer-hedging-and-crashes.md)

@@ -14,7 +14,7 @@ sources:
   - "Yang, H., et al. (2025). The \"T+1\" Trading Rule and Put-Call Disparity in China. The Journal of Futures Markets, 45(12), 2314–2331. DOI: 10.1002/fut.70039"
   - "Shi, K., & Gong, J. (2023). The influence of the spillover between futures and spot markets on hedging policy: evidence from Chinese stock markets. Frontiers in Physics. DOI: 10.3389/fphy.2023.1293182"
   - "vnpy/vnpy_ctp (MIT), vnpy_ctp/gateway/ctp_gateway.py：开平仓与投机套保标志映射"
-updated: 2026-12-13
+updated: 2026-12-17
 summary: "股指期货基差 ≈ 资金成本 − 分红 − 对冲压力三者的合成；滚贴水指增的真实超额必须对全收益指数核算，忽略分红项会产生约等于股息率的虚假 alpha，忽略保证金闲置现金与日内误触平今 10 倍手续费则会把它吃回去。"
 ---
 
@@ -171,8 +171,9 @@ $$
 4. **对价格指数算超额（幽灵 alpha）**：直接高估一个完整股息率（$d_{t,T}^{\text{ann}}$），且这个“alpha”与贴水深浅无关、与选股无关，纯粹是基准定义错误。
 5. **保证金口径漏算**：$m$ 部分现金被冻结且通常无息；当 $r_{\text{cash}}$ 与 $r_f$ 的差额被忽略时，如上节示例（$-0.216\%$ vs $-1.624\%$）同一策略的净超额可相差约 **1.4 个百分点**——大于多数期货择时信号的真实边际。
 6. **贴水爆发期的保证金挤压**：贴水快速加深往往与指数下跌同时发生（对冲需求激增），此时多头浮亏与保证金追缴同向叠加。2024 年一季度 IC/IM 深度贴水与中性产品去杠杆的传导链见[中国量化策略图谱](../equities/china-quant-strategy-landscape-and-industry-evolution.md)，本卡不重复其数字。
-7. **平今 10 倍对日内策略的隐性否决**：2.53 bps / 次的往返成本意味着日内信号必须先证明毛边际超过这个门槛，否则"高频择时 + 期货"在成本后恒为负。
-8. **本卡边界**：各合约逐日基差与分红金额、指数股息率的当期具体数值、套保持仓限额与套保额度审批口径，均未在卡内核验，不写入。
+7. **场外雪球敲入的 Delta/Gamma 传导**：场外雪球敲入会把对冲盘的 Delta 与 Gamma 压力传导到 IC/IM 贴水：DOP 项在逼近敲入区制造强正 Gamma 与 Delta 超调，击穿敲入瞬间 DOP 归零引发离散跳变并集中平仓卖出超额多头期货，放大贴水与成交。具体头寸映射、Barrier Shift 与 2024 年 1 月敲入估算见 [自动赎回 / 雪球交易商对冲与跨市场踩踏](../options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md)。
+8. **平今 10 倍对日内策略的隐性否决**：2.53 bps / 次的往返成本意味着日内信号必须先证明毛边际超过这个门槛，否则"高频择时 + 期货"在成本后恒为负。
+9. **本卡边界**：各合约逐日基差与分红金额、指数股息率的当期具体数值、套保持仓限额与套保额度审批口径，均未在卡内核验，不写入。
 
 ---
 
@@ -187,3 +188,4 @@ $$
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](../../06-research-systems/china-futures-cta-engineering-vnpy.md)
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+- [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](../options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md)
