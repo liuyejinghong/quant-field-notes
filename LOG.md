@@ -2,6 +2,15 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-17** `[expand]`：完成 **Wave Q（HFT 深水区 7 篇：Pro-Rata/隐含多腿簿、多资产与期权自动做市、美股倒挂场所/复杂单/暗池与加密 RFQ、高频操纵防御与加密刷量红线）** 4 槽 Stage 0 并发预研与一手文献/交易所规则交叉核验，全库由 **347 张 → 354 张**，`STYLES.md` 保持 100% 覆盖，补齐 5 张存量卡双向互链与增量注记，并新增 5 组原子同义词：
+  - `exec-pro-rata-matching-overquoting-and-queue-games`（新建）：CME Algorithm K 7 步分配（TOP/LMM/Split 向上取整/Pro-Rata 向下取整与 `PR_min`/Leveling/Residual FIFO 与 `M >= Q` FIFO Exception 冰山穿透）、Field & Large (2008) 静态超额挂单博弈与 Guilbaud & Pham (2012) 一跳市场市价止损随机控制。
+  - `exec-implied-orders-and-multi-leg-orderbook-microstructure`（新建）：CME Globex Implied-In/Out 与 8 级隐含源优先序/价格改善归属分叉、美股期权 COB（Cboe C1 4 腿拆腿上限与 COA、PHLX Pro-Rata+Customer Priority vs ISE/MRX Time Priority）及加密独立原子组合簿（Deribit Combos Mark Price 均分腿价与期货价差 Maker 返佣归零、OKX Nitro Spreads、Bybit Spread Trading）。
+  - `exec-multi-asset-market-making-cross-skew-and-hedging`（新建）：Guéant (2017) & Bergault–Guéant (2021) 多资产协方差交叉偏斜、Barzykin–Bergault–Guéant (2023) 纯内部化带 vs 外部 Taker 对冲切换边界、美股 ES→SPY→行业 ETF 公允价传导及加密永续资金费率漂移入价与 Deribit `X:PM` 同标的净额/跨资产不抵扣红线。
+  - `exec-automated-option-market-making-svi-mass-quote-mmp`（新建）：Gatheral & Jacquier (2014) 无套利 SSVI 曲面条件、组合 Delta/Vega/Gamma 整链偏斜、Deribit JSON-RPC 100 双边 vs Starbase 15 组 44B Mass Quote 协议差异及 MMP 成交瞬间快照 Greeks 对存量 Gamma 漂移的盲区。
+  - `exec-inverted-venues-complex-order-types-and-queue-economics`（新建）：Reg NMS 1 美分网格下的 Maker-Taker vs Inverted 队列优先权均衡、SEC Rule 610(c)/612（`34-101070`→`34-105656` 延期至 2027-11 及 Rule 611 废除评估）现状、Cboe Display Price Sliding/Reserve 补单降级、IEX D-Peg+QII（`34-103318`）与加密 CEX `GTX`/原生冰山/VIP 负 Maker Rebate 对照。
+  - `exec-dark-pools-ats-pinging-and-crypto-rfq-adverse-selection`（新建）：美股场外 50.6% vs ATS 暗池 9.5% 口径纠偏、Zhu (2014)/Buti (2017)/Menkveld (2017) 啄食顺序与暗池期望净节省/未成交追价公式、MAQ + Form ATS-N 防 Ping 探测及 Deribit Block RFQ 无方向询价/`taker_rating` 分子反钓鱼惩罚与最长 8 小时延迟披露。
+  - `exec-spoofing-layering-quote-stuffing-and-defense`（新建）：Dodd-Frank §747 / CME Rule 575 与 Coscia/JPMorgan/Tower 执法微结构足迹、OTR/FRD/$\Delta t_{\text{caf}}$/防幌骗加权 OBI/Quote Stuffing 清空时间与 Cartea–Jaimungal–Wang (2020) 博弈不等式、合法做市合规留痕协议及加密刷量（Cong et al. 2023 / Aloosh & Li 2024）与永续跨所指数单点操纵防线。
+
 - **2026-12-17** `[expand]`：完成 **Wave P（OTC 外汇微结构、跨资产日内/跳空、MTF 重采样/交易日历/DST 与整数关口突破盘口辨别 4 大盲区专题）** 一手顶刊核验与 4 仓源码/协议实读（`gerrymanoim/exchange_calendars` Apache-2.0、`rsheftel/pandas_market_calendars` MIT、`quantopian/trading_calendars` Apache-2.0 停更警示、`eggert/tz` `etcetera` 与本地 `pandas 2.3.3` 探针），全库由 **343 张 → 347 张**，`STYLES.md` 保持 100% 覆盖，补齐 5 张关联卡双向互链并新增 4 组原子同义词：
   - `exec-otc-fx-microstructure-last-look-and-internalization`（新建）：OTC 外汇 75+ 场所碎片化拓扑（Schrimpf & Sushko 2019 BIS、BIS Paper No. 13、Evans & Lyons 2002）、Last Look 持有窗口非对称期权与对称尾部截断辨析（Oomen 2017b、Cartea et al. 2019、GFXC Principle 17）、聚合器扫单足迹泄漏（Oomen 2017a）与电子做市商内部化时间尺度（Butz & Oomen 2019）及拒单调整有效成本 TCA。
   - `strat-intraday-seasonality-macro-withdrawal-and-weekend-gaps`（新建）：定时宏观公告标准化意外、公告前盘口深度抽离预测跳跃（Andersen et al. 2003/2007、Jiang et al. 2011 *JFQA*）、EBS 多峰节律与本土时段订单流（Ito & Hashimoto 2006、Breedon & Ranaldo 2013）、前 ETF BTC 日内短期负自相关（De Nicola 2021 *Ledger*）及 FX 周末极值跳空反转与信息延续边界（Dao et al. 2016）。

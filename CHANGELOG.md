@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.6 · 2026-12-17（354 篇）
+
+- **新增**：`exec-pro-rata-matching-overquoting-and-queue-games`、`exec-implied-orders-and-multi-leg-orderbook-microstructure`、`exec-multi-asset-market-making-cross-skew-and-hedging`、`exec-automated-option-market-making-svi-mass-quote-mmp`、`exec-inverted-venues-complex-order-types-and-queue-economics`、`exec-dark-pools-ats-pinging-and-crypto-rfq-adverse-selection`、`exec-spoofing-layering-quote-stuffing-and-defense`（Wave Q HFT 深水区 7 篇：CME Pro-Rata/Algorithm K 队列博弈、隐含订单与美股期权 COB/加密组合簿、多资产协同做市与交叉对冲、期权自动做市 OMM/SSVI/MMP、倒挂费率场所与美股/加密复杂单、暗池 ATS/Ping 防御与加密 Block RFQ、高频操纵检测/合法做市留痕与加密刷量/指数操纵红线）
+- **优化**：同步补齐 `exec-lob-queue-priority-and-microprice`、`exec-queue-position-and-latency-modeling`、`exec-us-equity-order-routing-pfof-and-internalization`、`case-flash-crash-2010`、`ind-multilevel-ofi-hawkes-and-queue-reactive` 双向互链与监管/研究增量注记
+
 ## v1.4.5 · 2026-12-17（347 篇）
 
 - **新增**：`exec-otc-fx-microstructure-last-look-and-internalization`、`strat-intraday-seasonality-macro-withdrawal-and-weekend-gaps`、`sys-mtf-resampling-causality-trading-calendars-and-dst`、`exec-round-number-clustering-and-breakout-orderflow-discrimination`（Wave P 四大纵深盲区：OTC 外汇 Last Look 期权/聚合器扫单泄漏与做市商内部化、定时宏观公告盘口抽离/跨资产日内节律与周末跳空边界、多周期重采样因果契约/全球交易日历库源码审计与 DST/POSIX 时区防线、整数关口聚类实证与真假突破四维订单流/OI 强平判别）

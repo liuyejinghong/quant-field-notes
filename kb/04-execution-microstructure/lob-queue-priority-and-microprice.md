@@ -55,7 +55,7 @@ summary: "限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）
 
 ## 失效方式与常见陷阱
 
-- **在 Pro-Rata 市场沿用 FIFO 挂单逻辑**：只挂自己想成交的小单，结果在巨量虚单挤压下几乎永远拿不到成交额。
+- **在 Pro-Rata 市场沿用 FIFO 挂单逻辑**：只挂自己想成交的小单，结果在巨量虚单挤压下几乎永远拿不到成交额（完整 CME Algorithm K 7 步分配、超额挂单博弈与 FIFO Exception 穿透冰山单规则见 [Pro-Rata 撮合与超额挂单博弈](pro-rata-matching-overquoting-and-queue-games.md)）。
 - **在极薄盘口直接用原始 $Q_b/Q_a$ 算 Microprice**：山寨币或盘前时段一档只有零星散单，一笔普通撤单就会让加权价剧烈抖动，引发做市商自我踩踏。
 - **忽视隐藏单（Iceberg Orders）对可见深度的干扰**：盘口一档只显示 10 手，实际背后藏着 500 手冰山买单，导致纯靠可见深度算出的 OBI 严重失真。
 - **跨交易所混用队列位置直觉**：部分场外或混合撮合场所支持内部撮合优先（Internalization），盘口可见深度并不代表真实成交先后顺序。
@@ -70,3 +70,6 @@ summary: "限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰减与 OI 分解](round-number-clustering-and-breakout-orderflow-discrimination.md)
+- [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](pro-rata-matching-overquoting-and-queue-games.md)
+- [隐含订单与多腿订单簿微结构：CME 隐含引擎、美股期权 COB 与加密组合簿](implied-orders-and-multi-leg-orderbook-microstructure.md)
+- [高频市场操纵的微观足迹与防御：Spoofing、Layering、Quote Stuffing、Momentum Ignition 及加密跨市场红线](spoofing-layering-quote-stuffing-and-defense.md)

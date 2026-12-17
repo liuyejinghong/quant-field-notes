@@ -10,7 +10,8 @@ evidence: empirical
 sources:
   - "CFTC & SEC Joint Staff Report (2010): Findings Regarding the Market Events of May 6, 2010"
   - "Kirilenko, A. et al. (2017): The Flash Crash: High-Frequency Trading in an Electronic Market (Journal of Finance)"
-updated: 2026-12-10
+  - "Aldrich, E. M., Grundfest, J., & Laughlin, G. (2016): The Flash Crash: A New Deconstruction (SSRN 2721922)"
+updated: 2026-12-17
 summary: "2010 年 5 月 6 日，某基金用无价格限制的成交量比例算法抛售 41 亿美元 E-mini 标普期货，引发做市商库存饱和撤单与跨市场传导，道指在 20 分钟内暴跌近千点并出现 1 美分成交荒诞报价。"
 ---
 
@@ -48,8 +49,8 @@ summary: "2010 年 5 月 6 日，某基金用无价格限制的成交量比例�
 ### 2.3 电子做市商没有义务在极端时刻维持深度
 电子做市商并非传统场内指定做市商（Specialist），没有兜底义务。当外部单向毒性流（Toxic Flow）激增时，做市商最优反应是瞬间撤单或把报价挂到极端价位（如 1 美分 Stub Quote），导致大量依赖“市价止损单”的散户与量化策略在荒诞价格上被强行成交。
 
-### 2.4 交易所异常成交撤销规则（Broken Trade Rules）事后重塑
-事故后 SEC 与交易所推出单股熔断（LULD）并取消“Stub Quote”；但即使在现代市场中，跨品种瞬时流动性真空依然周期性重演，策略必须自带防呆保护。
+### 2.4 交易所异常成交撤销规则（Broken Trade Rules）与事后分层幌骗争议
+事故后 SEC 与交易所推出单股熔断（LULD）并取消“Stub Quote”；但即使在现代市场中，跨品种瞬时流动性真空依然周期性重演，策略必须自带防呆保护。此外，事后监管起诉了交易员 Navinder Sarao 在 E-mini S&P 500 上的分层幌骗（Layering）行为；学术界对此存在因果权重争议——Aldrich, Grundfest & Laughlin（2016，SSRN 2721922）的逐笔盘口重建显示当日卖方失衡集中在第 4–7 档并指出其并非本次闪崩的唯一 “but-for” 主因，而 CFTC/SEC（2010）联合报告的核心归因仍是无价限 POV 卖单算法与做市商库存撤离的负反馈（详见 [高频市场操纵的微观足迹与防御](../04-execution-microstructure/spoofing-layering-quote-stuffing-and-defense.md)）。
 
 ---
 
@@ -68,3 +69,4 @@ summary: "2010 年 5 月 6 日，某基金用无价格限制的成交量比例�
 - [Maker 优先、逆向选择与盘口微结构](../04-execution-microstructure/maker-first-and-adverse-selection.md)
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：加密 3/12 与 5/19 连环清算](case-crypto-312-and-519-cascades.md)
+- [高频市场操纵的微观足迹与防御：Spoofing、Layering、Quote Stuffing、Momentum Ignition 及加密跨市场红线](../04-execution-microstructure/spoofing-layering-quote-stuffing-and-defense.md)

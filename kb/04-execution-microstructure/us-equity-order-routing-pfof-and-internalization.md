@@ -7,7 +7,7 @@ kind: concept
 markets: [equities]
 tags: [order-routing, pfof, wholesaler, internalization, make-take, rule-605, rule-606, effective-spread, price-improvement, sub-penny, bjzz]
 evidence: peer-reviewed
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "零佣金不等于零成本：零售单被批发商以次美分内部化通常可获 NBBO 内侧价格改善（E/Q < 1），但跨券商来回执行损耗仍相差近 6.5 倍，叠加 Make-Take 返佣路由冲突与 BJZZ 方向误判，必须用 Rule 605/606 实测审计。"
 sources:
   - "Schwarz, C., Barber, B. M., Huang, X., Jorion, P., & Odean, T. (2025). The 'Actual Retail Price' of Equity Trades. Journal of Finance, 80(5)."
@@ -17,6 +17,7 @@ sources:
   - "Barber, B. M., Huang, X., Jorion, P., Odean, T., & Schwarz, C. (2024). A (Sub)penny for Your Thoughts: Tracking Retail Investor Activity in TAQ. Journal of Finance."
   - "SEC Rule 605 (2024 Amendments, Regulation NMS) & SEC Rule 606 / Rule 612 (Sub-Penny Rule)"
   - "SEC Order Approving the IEX D-Limit Order Type (2020) & Citadel Securities LLC v. SEC, U.S. Court of Appeals for the D.C. Circuit (July 2022)"
+  - "SEC Release Nos. 34-101070 (2024-09-18) & 34-105656 (2026-06-11, Rule 610(c)/612 compliance extended to Nov 2027); Cboe Global Markets, Inc. v. SEC, No. 24-1350 (D.C. Cir. 2025-10-14)"
 ---
 
 # 美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计
@@ -119,6 +120,7 @@ $$
 - **Crumbling Quote Signal（CQS）+ D-Limit**：CQS 预测某个报价是否处于「即将失效」状态（大概率在极短时间内被信息性成交打穿），信号触发时 D-Limit 订单自动按新的保护价重新定价，而不是按已陈旧的限价被动成交。D-Limit 于 2020 年获 SEC 批准，并在 *Citadel Securities LLC v. SEC*（D.C. Cir.，2022 年 7 月）判决中获得维持——这一监管确定性是它区别于绝大多数市场设计提案的关键。
 - **边界必须写明**：speed bump 只保护**经过本场所撮合**的那部分订单。若某标的的绝大部分主动流仍在其他连续场所，本场所的做市报价依旧会被跨场所抢跑打穿，因此「上了 speed bump 就安全」是错的。它能降低被抢跑的频率，但不消除跨场所延迟套利——租金定义与设计对比见 [延迟套利竞赛与市场设计](latency-arbitrage-races-and-market-design.md)。
 - **对做市商的实际含义**：在本场所挂单相当于获得一层「不会被跨场所抢跑」的局部保险，但也意味着放弃其他场所的价格发现与流量；这也是 Rule 605 统计必须按场所分桶、不能汇总成一个数的原因。
+- **监管动态补充（Rule 610(c) / 612 与倒挂场所）**：SEC 于 2024-09 通过将 Access Fee Cap 从 30 mils 下调至 10 mils 及半美分报价规则（`34-101070`），经 D.C. 巡回法院 2025-10 维持后，SEC 于 2026-06（`34-105656`）将合规日延期至 **2027 年 11 月首个交易日** 并同期提出评估废除 Rule 611；2027-11 前 Maker-Taker 与 Inverted 场所队列博弈（含 Battalio, Corwin & Jennings 2016 路由冲突实证）及 ATS 暗池与 Wholesaler 份额切分详见下联两卡。
 
 ---
 
@@ -142,3 +144,5 @@ $$
 - [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](multi-venue-sor-latency-equalization-and-collateral-routing.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](latency-arbitrage-races-and-market-design.md)
 - [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](hft-firm-economics-and-speed-hierarchy.md)
+- [倒挂费率场所（Inverted Venues）、复杂订单类型与队列经济学](inverted-venues-complex-order-types-and-queue-economics.md)
+- [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md)

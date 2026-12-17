@@ -73,6 +73,7 @@ Huang-Lehalle-Rosenbaum (2015) 指出，订单簿中**挂单、撤单与成交�
 - **把多档深度当成真实意愿（冰山单与隐藏单盲区）**：在允许隐藏单/冰山单的传统股期或部分 CEX 中，公开 L2 深度不包含隐性流动性，MLOFI 在冰山单密集吸收区会持续给出假反转或假突破信号。
 - **时间粒度错配**：MLOFI 与 Stoikov 微价格的预测半衰期通常只有 **几十毫秒到数秒**，硬拉到 5 分钟或 1 小时 K 线上当因子，信号早已被完全稀释。
 - **Hawkes 核函数非平稳**：日内开盘/收盘、宏观数据发布与加密资金费率结算前后，基线到达率 $\mu(t)$ 剧烈跳变；若不先剔除日内季节性（Seasonality），会把正常的开盘放量误判为 $n \to 1$ 闪崩预警。
+- **远档瞬时大单假象（Spoofing / Layering 污染）**：原始多档 OBI/MLOFI 对闪烁假单敏感，实盘应按挂单存活时间与距最优价档位衰减加权去毒，详见 [高频市场操纵的微观足迹与防御](../04-execution-microstructure/spoofing-layering-quote-stuffing-and-defense.md)。
 
 ---
 
@@ -83,3 +84,4 @@ Huang-Lehalle-Rosenbaum (2015) 指出，订单簿中**挂单、撤单与成交�
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](../04-execution-microstructure/vpin-and-order-flow-toxicity.md)
 - [高频回测中的概率队列位置与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md)
 - [深度学习限价订单簿预测（DeepLOB / TLOB）与实盘落地边界](../06-research-systems/deep-lob-and-transformer-microstructure.md)
+- [高频市场操纵的微观足迹与防御：Spoofing、Layering、Quote Stuffing、Momentum Ignition 及加密跨市场红线](../04-execution-microstructure/spoofing-layering-quote-stuffing-and-defense.md)

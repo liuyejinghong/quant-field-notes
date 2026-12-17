@@ -71,6 +71,7 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - **忽略撤单失败回执（Unknown / Too Late to Cancel）**：实盘中订单已成交但撤单回报晚到，若状态机未处理好并发竞态，会误以为挂单已撤而重复开仓。
 - **对 Taker 策略套用“与信号无关的固定滑点”**：固定滑点假设盈亏单承受同等执行摩擦，掩盖了“好单成交失败、坏单全额接盘”的选择性逆向偏差，对 OBI / Lead-Lag / 跨所套利尤为致命。
 - **忽视交易所撮合引擎的限频与撮合排队拥堵**：极端行情下 API 请求延迟会从日常 5ms 骤升至 500ms+，常数延迟模型无法覆盖尾部风险。
+- **在 Pro-Rata 市场误套 FIFO 队列位置衰减模型**：CME STIR/期权等 Pro-Rata 产品的成交份额由同价位挂单量占比而非排队前序量决定，详见 [Pro-Rata 撮合与超额挂单博弈](pro-rata-matching-overquoting-and-queue-games.md)。
 
 ---
 
@@ -84,3 +85,5 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与市场设计响应谱](latency-arbitrage-races-and-market-design.md)
 - [HFT 公司经济学与速度层级：速度层级如何解释跨公司业绩分散](hft-firm-economics-and-speed-hierarchy.md)
+- [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](pro-rata-matching-overquoting-and-queue-games.md)
+- [倒挂费率场所（Inverted Venues）、复杂订单类型与队列经济学](inverted-venues-complex-order-types-and-queue-economics.md)

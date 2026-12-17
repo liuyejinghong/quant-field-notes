@@ -2534,5 +2534,56 @@
     "整数关口聚类",
     "盘口补单率",
     "真假突破"
+  ],
+  [
+    "pro-rata",
+    "overquoting",
+    "fifo-exception",
+    "algorithm-k",
+    "leveling",
+    "超额挂单",
+    "按比例撮合"
+  ],
+  [
+    "implied-orders",
+    "combo-book",
+    "complex-order-book",
+    "nitro-spreads",
+    "deribit-combos",
+    "隐含订单",
+    "多腿组合簿",
+    "拆腿风险"
+  ],
+  [
+    "multi-asset-mm",
+    "cross-inventory-skew",
+    "mass-quote",
+    "mmp",
+    "auto-quoter",
+    "多资产做市",
+    "交叉库存偏斜",
+    "期权做市保护"
+  ],
+  [
+    "inverted-venue",
+    "taker-maker",
+    "price-sliding",
+    "d-peg",
+    "dark-pool",
+    "block-rfq",
+    "taker-rating",
+    "倒挂费率",
+    "暗池"
+  ],
+  [
+    "layering",
+    "quote-stuffing",
+    "momentum-ignition",
+    "cme-rule-575",
+    "wash-trading",
+    "分层诱单",
+    "报单塞盘",
+    "动量点燃",
+    "刷量"
   ]
 ]
