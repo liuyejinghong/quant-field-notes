@@ -40,13 +40,15 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [108]
+### 02-strategies — 策略家族百科 (Strategy Library) [111]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
+- [硬商品物理季节性检验、Full Carry 跨期/蝶式价差与美股商品传导边界](kb/02-strategies/commodities/commodity-seasonality-calendar-butterfly-and-equity-transmission.md): 硬商品季节性早已被远期曲线提前定价，裸做日历月胜率低；跨期价差的核心是 Full Carry 有界亏损与低库存 Backwardation 无上限尾部的不对称，商品 ETF 与上游股票不能等价替代底层期货。
 - [商品偏度因子（负偏度溢价）](kb/02-strategies/commodities/commodity-skewness.md): 在商品期货横截面上按过去 12 个月日收益偏度排序，做多最负偏度商品、做空最正偏度（彩票型）商品；作为与动量和套息低相关的分散化卫星因子有效，但单因子估计噪声极高且易受供给暴涨逼空反噬。
 - [商品套息（期限结构 / Carry）](kb/02-strategies/commodities/commodity-term-structure.md): 根据商品期货期限曲线斜率做多现货升水（Backwardation）品种、做空期货升水（Contango）品种，收割库存短缺驱动的便利收益率与套保压力溢价；需严防季节性曲线失真与深度升水突然反转逼空。
 - [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md): 期货合约有到期日，拼接连续序列时必须区分配对换月规则与 Panama 价差复权/比例复权，否则会引入虚假跳空或负价格失真。
+- [商品基本面量化：仓储理论、显性库存与 LME 仓单、EIA/WASDE 官方报告 PIT 预期差](kb/02-strategies/commodities/quantamental-inventories-eia-wasde-lme-and-pit-surprises.md): 商品基本面量化的硬核不是猜库存方向，而是把仓储无套利恒等式、显性仓单制度与官方供需报告的首次发布时点变成可复现状态变量：低库存抬升便利收益凸性，EIA/WASDE 须拆解首次预期差与后续修订，LME 仓单必须叠加排队规则与库外库存盲区解读。
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md): 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。
 - [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。
 - [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md): 网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。
@@ -125,6 +127,7 @@
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补](kb/02-strategies/multi-asset/managed-futures-cta-architecture.md): CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。
 - [R-Breaker 日内突破与反转策略](kb/02-strategies/multi-asset/r-breaker.md): 基于前一周期高低收计算 6 条关键价格线，将趋势突破（空仓入场）与两步确认反转（持仓遇极端区回落）结合的经典日内策略，但高换手极度依赖低手续费执行。
 - [风险平价（Risk Parity / Equal Risk Contribution）](kb/02-strategies/multi-asset/risk-parity.md): 令股票、名义债券、通胀挂钩债与商品等大类资产对组合总方差的边际风险贡献相等，并辅以适度杠杆锚定目标波动率；本质是对杠杆厌恶溢价与全天候宏观分散化的系统收割，但极度脆弱于高通胀加息引发的股债同跌。
+- [短周期 CTA、STTI 与反趋势策略谱系：速度–换手成本悬崖、信号衰减与偏度对冲](kb/02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md): 短周期 CTA 的核心矛盾不是信号不够快，而是持仓周期 H 缩短时换手成本与信号信噪比同时恶化：STTI 的 <10 日与机构口中 4 周 Fast Trend 不是同一频段，反趋势腿可平滑震荡却以负偏度威胁危机保护，必须靠硬止损与严格风险预算约束。
 - [系统宏观与宏观动量（Systematic Global Macro / Macro Momentum）](kb/02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md): 用商业周期（增长与通胀）、国际贸易、货币政策与风险情绪四个宏观主题替代价格趋势，在四类资产上同时建多空与方向性组合；与趋势跟踪相关性约 0.4、与分散风格溢价约 0.2，尾部互补，但全部业绩为假设性毛收益且事后偏差显著。
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md): 对股指、债券、外汇与商品数十个独立期货市场按自身过去 1–12 个月超额收益符号做多或做空，并以近期波动率倒数缩放单品种风险；提供极具价值的“危机 Alpha”微笑曲线，但无趋势震荡期可连续多年跑输。
 - [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](kb/02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md): 现券-期货基差把交付期权价格、回购融资成本与 CTD 选择压缩进净基差与 IRR 两个数字；裸基差收益 100 天常不足 50bp，必须靠 17 倍级金融杠杆放大，代价是回购展期风险叠加期货追加保证金的流动性螺旋。
@@ -173,13 +176,15 @@
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md): 单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
-### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [48]
+### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [50]
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md): A 股涨停不是稳定动量：磁吸效应放大波动，打板资金在涨停日推板、次日向散户派发，而封板排队让能成交的样本天然偏向弱板，龙虎榜只是盘后披露而非次日确定性信号。
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md): 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。
+- [中国商品期货专属微结构与交易制度：平今锁仓经济学、单边大保证金、扩板三板强减与交割月清零](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md): 中国商品期货的独特摩擦不在 alpha 而在制度：平今惩罚费率催生锁仓盈亏平衡、单边大保证金改变隔夜成本、连续单边市扩板与三板强减截断趋势右尾、自然人交割月清零与夜盘错位跳空共同重写执行与风控边界。
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md): 成交量可零成本刷，未平仓合约每张都锁真实保证金；用日均量/核心储备与未平仓名义/核心储备两把尺子，以链上全额锁仓平台为基准识别刷量与储备口径粉饰；盈利后的冻结、回滚与和解是更直接的对手方风险。
 - [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](kb/04-execution-microstructure/perp-mechanics-mark-adl-margin.md): 永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。
 - [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](kb/04-execution-microstructure/dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md): 美股场外成交 50.6% 中仅 18.7% 在 ATS（约全市场 9.5%）；暗池路由净节省取决于暗池成交概率与未成交追价漂移的权衡，防 Ping 靠 MAQ 与对手方分层；加密 Deribit Block RFQ 用无方向询价与 taker_rating 反钓鱼。
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md): 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。
+- [CTA 拥挤调仓足迹、换月冲击与执行跨度：波动率误差、信号翻转和平方根冲击权衡](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md): CTA 拥挤执行不是笼统的抢跑：换手来自波动率估计误差与信号翻转双源，波动率飙升日常叠加全市场同向减仓；可预测换月在高流动性旗舰品种未必可抢跑，薄盘口才是踩踏现场，执行跨度须按平方根冲击与 Alpha 衰减权衡。
 - [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](kb/04-execution-microstructure/ems-parent-child-fsm-iceberg-and-crash-resumption.md): 母单轨迹是连续函数，真实执行是离散异步报文；只有把数量守恒做成不变量、撤单未确认就不释放量、剩余量仅在终态归还，并叠加追赶封顶与恢复门禁，超额成交、追赶海啸与重启孤儿单才能在结构上被排除。
 - [Maker-First 被动限价执行与逆向选择控制](kb/04-execution-microstructure/maker-first-and-adverse-selection.md): 对中高换手策略，将开仓与计划止盈由市价 Taker 切换为受控的 Maker-First 被动限价，可通过降费与少跨价差改善净收益，但须对未成交机会成本与逆向选择做配对回放验证，且保护性止损严禁改被动单。
 - [CEX 交易费率优化与交易对选择策略](kb/04-execution-microstructure/cex-fees-and-symbol-selection.md): 高换手加密策略中手续费与滑点常吃掉过半毛利；选对低费率计价币对（如 USDC 永续）、叠加平台币折扣与 Maker-First 限价执行，并严格权衡盘口深度与逆向选择，是最直接的零过拟合增厚。
@@ -223,7 +228,7 @@
 - [美股融券做空微结构：Reg SHO（T+1 强平日历）、Short Rebate 负返息、Recall 强制买回与合成做空 / PIL 边界](kb/04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md): 做空成本不是单一年化费率，而是「借券费 × 盯市市值」与「法定强平日历 × Recall」两段非线性叠加；T+1 生效后所有 S+k 型 Rule 204 死线整体前移一个营业日。
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [25]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [26]
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md): 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md): 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md): 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。
@@ -236,6 +241,7 @@
 - [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](kb/05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md): Brinson 三分解是不会错的恒等式，会错的是把它当能力归因；主动收益要能被事前风险因子解释，并用 TC 平方显式扣掉约束摩擦。
 - [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](kb/05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md): 实时 PnL 的全部正确性集中在两处：成本法只决定已实现与浮动的切分而不决定总额，以及任何穿越零仓的成交换手必须原子拆成平仓腿与开仓腿。
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md): 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。
+- [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md): CTA 名义品种数不等于有效独立押注数：单因子冲击令 PCA 熵 ENB 坍塌、相关性骤升；标的层波动率缩放须配合带符号相关性因子或双速协方差包络，无约束动态速度择时样本外跑输静态等权（Pure Trend）。
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md): HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md): MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。
 - [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md): 优化器输出的连续目标权重无法直接下单；逐标的朴素四舍五入在小资金或高单手名义额下会破坏现金/保证金上限并制造严重净敞口漂移，必须按离散整手、最低佣金与敞口容差做联合取整与残差审计。

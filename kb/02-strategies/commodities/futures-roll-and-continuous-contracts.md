@@ -11,7 +11,7 @@ sources:
   - "Carver, R. (2015). *Systematic Trading.* Harriman House (Chapter 3 & Appendix on Futures Stitching)."
   - "QuantStart / Sierra Chart Documentation. *Continuous Futures Contracts & Back-Adjustment Methods.*"
   - "pst-group/pysystemtrade: sysobjects/adjusted_prices.py (GPL-3.0)"
-updated: 2026-12-10
+updated: 2026-12-17
 summary: "期货合约有到期日，拼接连续序列时必须区分配对换月规则与 Panama 价差复权/比例复权，否则会引入虚假跳空或负价格失真。"
 ---
 
@@ -68,7 +68,7 @@ $$R_{\text{total}} = R_{\text{spot\_change}} + R_{\text{roll\_yield}}$$
 
 ## 关联卡片
 
-[海龟交易法则：唐奇安通道突破与 ATR 风险单位](../multi-asset/turtle-donchian-breakout.md) · [EWMAC 多速度均线差趋势预测](../multi-asset/ewmac-trend-forecast.md) · [商品期限结构套利](commodity-term-structure.md) · [商品基差动量](commodity-basis-momentum.md)
+[中国商品期货专属微结构与交易制度](../../04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md) · [硬商品物理季节性、Full Carry 跨期/蝶式价差与美股商品传导边界](commodity-seasonality-calendar-butterfly-and-equity-transmission.md) · [CTA 拥挤调仓足迹、换月冲击与执行跨度](../../04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](../multi-asset/turtle-donchian-breakout.md) · [EWMAC 多速度均线差趋势预测](../multi-asset/ewmac-trend-forecast.md) · [商品期限结构套利](commodity-term-structure.md) · [商品基差动量](commodity-basis-momentum.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。任何期货策略上线前，必须确认信号序列与 PnL 归因均使用未受“虚拟跳空”污染的拼接规则。

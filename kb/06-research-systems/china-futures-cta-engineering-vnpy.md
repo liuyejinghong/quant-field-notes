@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "vnpy/vnpy_ctastrategy (MIT), vnpy_ctastrategy/backtesting.py::{BacktestingEngine.__init__, calculate_statistics L410-453, L1250-1272}、vnpy_ctastrategy/strategies/atr_rsi_strategy.py::AtrRsiStrategy 源码审计（gh api, 2026-12-10）"
   - "Practitioner field notes on China futures production engineering（主力换月、夜盘、涨跌停、CTP 流控；本卡未核对交易所规则原文，按 practitioner 口径）"
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate→BacktestingEngine→CTP），但其回测将线性年化命名为 CAGR、240 天年化收益却用 252 天算下行风险，且模板手数与 ±5 偏移忽略波动率与 pricetick。"
 ---
 
@@ -129,6 +129,7 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate�
 
 ## 关联卡片
 
+- [中国商品期货专属微结构与交易制度：平今锁仓、单边大保证金、夜盘盲区与三板强减](../04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md)
 - [管理期货 CTA 基金层架构：多资产 × 多速度 × 波动率目标 × Carry 互补](../02-strategies/multi-asset/managed-futures-cta-architecture.md)
 - [期货主力合约换月规则、复权方法与展期成本陷阱](../02-strategies/commodities/futures-roll-and-continuous-contracts.md)
 - [Dual Thrust 日内区间突破策略](../02-strategies/multi-asset/dual-thrust.md)

@@ -229,25 +229,25 @@
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补](kb/02-strategies/multi-asset/managed-futures-cta-architecture.md)
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场，与最大夏普/最大危机凸性的取舍](kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md)
-- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md)
-- [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md)
+- [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md)
+- [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md) · [CTA 拥挤调仓足迹、换月冲击与执行跨度](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md)
 
 ### 5.2 核心趋势、宏观与跨资产配置策略
-- [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md) · [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md)
+- [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md) · [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) · [短周期 CTA、STTI 与反趋势策略谱系](kb/02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md)
 - [跨资产套息与全球套息因子（Cross-Asset Carry / GCAR）](kb/02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md) · [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md)
 - [系统宏观与宏观动量（Systematic Global Macro / Macro Momentum）](kb/02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md) · [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md)
 - [风险平价（Risk Parity / Equal Risk Contribution）](kb/02-strategies/multi-asset/risk-parity.md) · [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md)
 - [双动量](kb/02-strategies/multi-asset/dual-momentum.md) · [趋势过滤资产配置（10 个月均线）](kb/02-strategies/multi-asset/trend-filter-asset-allocation.md) · [宏观日历与期权结构事件：Pre-FOMC 漂移衰减、CPI/NFP 波动率塌缩与 OpEx 钉扎](kb/02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md)
 
 ### 5.3 商品与外汇专属因子
-- [商品套息（期限结构 / Carry）](kb/02-strategies/commodities/commodity-term-structure.md) · [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md) · [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md) · [商品偏度因子（负偏度溢价）](kb/02-strategies/commodities/commodity-skewness.md)
+- [商品套息（期限结构 / Carry）](kb/02-strategies/commodities/commodity-term-structure.md) · [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md) · [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md) · [商品偏度因子（负偏度溢价）](kb/02-strategies/commodities/commodity-skewness.md) · [商品基本面量化：仓储理论、显性仓单与 EIA/WASDE PIT 预期差](kb/02-strategies/commodities/quantamental-inventories-eia-wasde-lme-and-pit-surprises.md) · [硬商品物理季节性、Full Carry 跨期/蝶式价差与美股商品传导边界](kb/02-strategies/commodities/commodity-seasonality-calendar-butterfly-and-equity-transmission.md)
 - [外汇套息与美元套息（FX Carry & Dollar Carry）](kb/02-strategies/currencies/fx-carry.md) · [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md) · [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](kb/02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md)
 
 ### 5.4 仓位分配、开源框架与必读尸检
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) · [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md)
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md) · [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md)
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md) · [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md)
-- [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md) · [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md)
+- [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md) · [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md) · [中国商品期货专属微结构与交易制度：平今锁仓、单边大保证金、夜盘盲区与三板强减](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md)
 - [案例尸检：2024 日元套息平仓冲击（跨资产负偏度策略的同步流动性抽离）](kb/07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [案例尸检：大宗商品交割与逼空双极值（2020 WTI 负油价与 2022 LME 镍逼空撤单）](kb/07-postmortems-cases/case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022.md)
 
 ---

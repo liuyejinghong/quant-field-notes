@@ -11,7 +11,7 @@ sources:
   - "Dao, T.-L., Nguyen, T.-T., Deremble, C., Lempérière, Y., Bouchaud, J.-P. & Potters, M. (2017). *Tail Protection for Long Investors: Trend Convexity at Work.* Journal of Investment Strategies, 7(1), 61-84 (arXiv:1607.02410)."
   - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
   - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。"
 ---
 
@@ -163,6 +163,8 @@ Lempérière et al. (2014) 提出第二重检验：这条收益是否真的长�
 
 ## 关联卡片
 
+- [短周期 CTA、STTI 与反趋势策略谱系](short-term-cta-stti-and-counter-trend.md)
+- [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](../../05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md)
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补](managed-futures-cta-architecture.md)
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)

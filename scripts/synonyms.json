@@ -2585,5 +2585,56 @@
     "报单塞盘",
     "动量点燃",
     "刷量"
+  ],
+  [
+    "close-today",
+    "lock-position",
+    "one-sided-margin",
+    "forced-position-reduction",
+    "平今",
+    "平昨",
+    "锁仓",
+    "单边大保证金",
+    "三板强减"
+  ],
+  [
+    "stti",
+    "short-term-cta",
+    "counter-trend",
+    "nr4",
+    "nr7",
+    "短周期cta",
+    "反趋势"
+  ],
+  [
+    "wasde",
+    "wpsr",
+    "wngsr",
+    "on-warrant",
+    "cancelled-warrants",
+    "lilo",
+    "qbrc",
+    "注册仓单",
+    "注销仓单",
+    "便利收益"
+  ],
+  [
+    "full-carry",
+    "widowmaker",
+    "tas",
+    "trading-at-settlement",
+    "蝶式价差",
+    "全持有成本",
+    "季节性价差"
+  ],
+  [
+    "enb",
+    "effective-number-of-bets",
+    "minimum-torsion",
+    "goldman-roll",
+    "roll-congestion",
+    "有效独立押注数",
+    "最小扭转",
+    "换月拥挤"
   ]
 ]

@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.7 · 2026-12-17（360 篇）
+
+- **新增**：`exec-china-commodity-futures-microstructure-and-institutional-rules`、`strat-short-term-cta-stti-and-counter-trend`、`strat-quantamental-inventories-eia-wasde-lme-and-pit-surprises`、`strat-commodity-seasonality-calendar-butterfly-and-equity-transmission`、`risk-cta-dynamic-correlation-enb-and-speed-allocation`、`exec-cta-crowding-rebalancing-footprint-and-roll-congestion`（Wave R CTA 深水区 6 篇：中国商品期货平今锁仓/单边大保证金/夜盘盲区/三板强减、短周期 CTA/STTI 成本悬崖与反趋势偏度边界、商品基本面仓储理论/LME 仓单与 EIA/WASDE 双时态 PIT 预期差、硬商品物理季节性/Full Carry 跨期蝶式价差与美股商品传导边界、CTA 组合动态相关性/ENB/趋势速度杠铃定理与加密下行 BTC-Beta 上限、CTA 拥挤调仓足迹/可预测换月韧性反证与平方根冲击执行跨度）
+- **优化**：同步补齐 `sys-china-futures-cta-vnpy`、`strat-managed-futures-cta-architecture`、`strat-trend-convexity-variance-and-saturation`、`strat-commodity-term-structure`、`strat-futures-roll-and-continuous-contracts`、`strat-crypto-trend-following` 6 张存量卡双向互链
+
 ## v1.4.6 · 2026-12-17（354 篇）
 
 - **新增**：`exec-pro-rata-matching-overquoting-and-queue-games`、`exec-implied-orders-and-multi-leg-orderbook-microstructure`、`exec-multi-asset-market-making-cross-skew-and-hedging`、`exec-automated-option-market-making-svi-mass-quote-mmp`、`exec-inverted-venues-complex-order-types-and-queue-economics`、`exec-dark-pools-ats-pinging-and-crypto-rfq-adverse-selection`、`exec-spoofing-layering-quote-stuffing-and-defense`（Wave Q HFT 深水区 7 篇：CME Pro-Rata/Algorithm K 队列博弈、隐含订单与美股期权 COB/加密组合簿、多资产协同做市与交叉对冲、期权自动做市 OMM/SSVI/MMP、倒挂费率场所与美股/加密复杂单、暗池 ATS/Ping 防御与加密 Block RFQ、高频操纵检测/合法做市留痕与加密刷量/指数操纵红线）

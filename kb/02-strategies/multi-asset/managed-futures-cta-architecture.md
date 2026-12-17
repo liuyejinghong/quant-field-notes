@@ -18,7 +18,7 @@ sources:
   - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
   - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
   - "Greyserman, A. & Kaminski, K. (2014). *Trend Following with Managed Futures: The Search for Crisis Alpha.* Wiley."
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。"
 ---
 
@@ -176,6 +176,9 @@ Lempérière et al. (2014) 用 $n=5$ 月的 EMA 偏离信号在 1960–2013 年�
 
 ## 关联卡片
 
+- [短周期 CTA、STTI 与反趋势策略谱系](short-term-cta-stti-and-counter-trend.md)
+- [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](../../05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md)
+- [CTA 拥挤调仓足迹、换月冲击与执行跨度](../../04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md)
 - [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md)
 - [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md)
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](trend-following-convexity-variance-and-signal-saturation.md)
