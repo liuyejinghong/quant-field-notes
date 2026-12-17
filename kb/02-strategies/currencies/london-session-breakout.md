@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Breedon, F. & Ranaldo, A. (2013). *Intraday Patterns in FX Returns and Order Flow.* Journal of Money, Credit and Banking."
   - "je-suis-tm/quant-trading: London Breakout backtest.py (Apache-2.0)"
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "利用亚洲盘低波动窄幅箱体与伦敦开盘（08:00 London）机构订单集中释放的结构断层，捕捉早盘单边突破。"
 ---
 
@@ -59,14 +59,14 @@ $$H_{\text{asia}} = \max_{t \in \text{Asia}} High_t, \quad L_{\text{asia}} = \mi
 
 ## 失效方式与反面证据
 
-- **伦敦早盘假突破与双向洗盘**：在 `08:00` 开盘前后流动性切换阶段，价格刺破亚洲盘高低点后既可能触发正反馈级联顺势延续（见 [ICT/SMC 量化形式化与止损级联边界](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)），也可能在实需流不足时迅速折返箱体形成假突破；缺乏真实订单流过滤时极易被双向止损打脸。
-- **夏令时切换错位**：若回测或实盘未同步处理伦敦（BST/GMT）与纽约（EDT/EST）夏令时切换的 1–2 周错位窗口，箱体截取时间偏移 1 小时将直接破坏信号统计显著性。
+- **伦敦早盘假突破与双向洗盘**：在 `08:00` 开盘前后流动性切换阶段，价格刺破亚洲盘高低点后既可能触发正反馈级联顺势延续（见 [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)），也可能在实需流不足时迅速折返箱体形成假突破（即 ICT 叙事中的 **Judas Swing**）；缺乏真实订单流过滤时极易被双向止损打脸。
+- **夏令时切换错位**：若回测或实盘未同步处理伦敦（BST/GMT）与纽约（EDT/EST）夏令时切换的错位窗口（春季约 2–3 周、秋季恰 1 周），箱体截取时间偏移 1 小时将直接破坏信号统计显著性；若进一步套用 ICT Killzones（按 `America/New_York` 本地时间定义），硬编码固定 UTC 窗口还会额外引入冬令时（约 4 个月）期间 1 小时的系统性漂移。
 - **高息差与央行干预逆风**：当市场处于主要央行（如 BoE、ECB）口头干预或重大宏观事件前夕，早盘流动性极度谨慎，突破后往往迅速回落。
 - **点差扩大与滑点侵蚀**：08:00 整点切换期部分零售/ECN 平台流动性短暂抽离，Buy/Sell Stop 止损挂单成交滑点常吃掉相当比例的日内期望收益。
 
 ## 关联卡片
 
-[FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [货币动量](currency-momentum.md) · [外汇套息交易](fx-carry.md) · [开盘区间突破 ORB](../equities/opening-range-breakout.md) · [Dual Thrust 日内区间突破](../multi-asset/dual-thrust.md) · [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)
+[FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [货币动量](currency-momentum.md) · [外汇套息交易](fx-carry.md) · [开盘区间突破 ORB](../equities/opening-range-breakout.md) · [Dual Thrust 日内区间突破](../multi-asset/dual-thrust.md) · [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。外汇日内突破必须使用含真实 Bid/Ask 点差与夏令时对齐的历史数据检验。

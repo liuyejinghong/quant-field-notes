@@ -135,6 +135,7 @@ $DD_t$ 是距 $N$ 日高点的回撤比例，$Z_t$ 分子分母同为无量纲�
 - [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](wyckoff-methodology-quantitative-formalization.md)
 - [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)
 - [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](gann-swing-chart-and-pivot-breakout.md)
+- [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](smart-money-concepts-fvg-ob.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [过拟合的六层审计](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [回测核心评估指标体系与解读陷阱](../03-backtesting-validation/backtest-metrics.md)

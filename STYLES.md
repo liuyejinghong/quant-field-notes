@@ -162,7 +162,7 @@
 - [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](kb/09-indicators-factors/wyckoff-methodology-quantitative-formalization.md)
 - [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](kb/09-indicators-factors/gann-swing-chart-and-pivot-breakout.md)
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](kb/09-indicators-factors/chan-theory-formalization-and-repainting-audit.md)
-- [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md)
+- [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md)
 - [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](kb/09-indicators-factors/cvd-and-order-flow-delta.md) · [成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构](kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md)
 
 ### 3.4 典型规则化日内 / 波段策略与风控纪律

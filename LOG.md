@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-17** `[enrich]`：以 ICT 七阶段 33 集课程大纲为完整性触发，完成同行评审时段/斐波那契微结构锚点核验与 2 仓源码/许可实读（`joshyattridge/smart-money-concepts` MIT commit `1b62fd6` `smc.py` v0.0.27；`cantolab/forever-model` commit `5a41211` `license=null` 零代码摘录），合入深化唯一主卡（全库维持 **343 张**），补齐双向互链并扩充 ICT 检索同义词：
+  - `ind-smart-money-concepts-fvg-ob`（合入深化，88 → 227 行）：30 余个 ICT 术语压缩为 5 个基础原语；PD Array 区带覆盖率并集上界/独立命中基准与 Tsinaslanidis et al. (2022) OTE/区带宽度幻觉实证质疑；Killzones/Silver Bullet/Judas Swing/NWOG 纽约时区表、美英春 2–3 周/秋 1 周 DST 错位与 Andersen & Bollerslev (1998) / Ranaldo (2009) / Breedon & Ranaldo (2013) 时段微结构证据；`smc.py` 8 函数前视/全局极差/`Etc/GMT` 符号反转与 `forever-model` 未偏移序列 `lookahead_on`/`discardInvalid` 审计；因果 Python 参考片段与 5 类失效边界。
+  - `strat-london-session-breakout` & `ind-elliott-wave-and-fibonacci-empirical-falsification`（双向互链）：补充 Judas Swing 与 ICT Killzones `America/New_York` DST 漂移交叉说明，并补齐斐波那契证伪卡回链。
+
 - **2026-12-16** `[expand]`：完成 **Wave O（5 大纵深盲区专题扩库）** 一手文献核验与 6 仓源码/许可证审计（`real-logic/aeron`、`LMAX-Exchange/disruptor`、`mzheravin/exchange-core`、`getzep/graphiti` 均为 Apache-2.0；`microsoft/RD-Agent` MIT；`RndmVariableQ/AlphaAgent` `license=null` 零代码摘录），全库由 **338 张 → 343 张**，`STYLES.md` 保持 100% 覆盖，补齐 5 张关联卡双向互链并增补 5 组原子同义词：
   - `sys-matching-engine-ha-replication-and-orderbook-structures`（新建）：Raft 复制状态机与 `aeron-cluster` 会话/日志复制、`LMAX Disruptor` 缓存行填充与 `RingBuffer` 2 的幂位掩码、`exchange-core` 两阶段流水线与 `OrderBookDirectImpl`（ART+哈希+侵入式 FIFO+对象池）及订单簿结构横向权衡。
   - `exec-builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks`（新建）：Hyperliquid HIP-3 500k HYPE 质押/183 天锁定/销毁式罚没、`perpDeploy`（`setOracle` 2.5s/10×/1% 钳位、`haltTrading` 强平结算、`hip3LiquidatorTransfer`）、`externalPerpPx` >50% 审查、全仓 Backstop Liquidator vs 逐仓 ADL 瀑布，以及启发式 Top-$K$ 深度偏斜与退出冲击门禁。
