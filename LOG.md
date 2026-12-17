@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-17** `[expand]`：补齐瞬时冲击最优执行与组合保险尾部风控 2 张零覆盖顶刊卡（全库由 **360 张 → 362 张**，`STYLES.md` 保持 100% 覆盖），同步补齐 6 张存量卡双向互链、新增 2 组原子同义词，并加固 `scripts/kb.py` 展示公式块（`$$` 尾收行）对 CommonMark 粗体扫描的状态机防线与 `tests/test_kb.py` 回归单测：
+  - `exec-transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage`（新建）：Obizhaeva & Wang (2013) 指数韧性三段最优解（含退化极限与期望成本公式）、Gatheral (2010) 两组 NDA 必要条件（$\gamma+\delta \ge 1$ 与大单尾部 $\gamma \ge \gamma^* = 2-\log_2 3 \approx 0.415$）及 Alfonsi–Fruth–Schied (2010) 一般形状函数与两种线性指数韧性模式显式解。
+  - `risk-cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock`（新建）：Black & Jones (1987) / Black & Perold (1992) CPPI $E_t=\max(0,\min(mC_t, L_{\max}V_t))$ 与封顶/未封顶精确穿底阈值、Cont & Tankov (2009) Proposition 1 连续再平衡跳跃穿底概率、OBPI vs CPPI 路径依赖对比、TIPP（Estep & Kritzman 1988）棘轮重置与现金锁定，及 1987（Brady 1988 / Rubinstein 1988）与加密 7×24 跳跃尾部边界。
+
 - **2026-12-17** `[expand]`：完成 **Wave R（CTA 深水区 6 篇：中国商品期货制度微结构、短周期 STTI 与反趋势、商品基本面库存与 EIA/WASDE/LME 仓单、硬商品季节性与跨期/蝶式及美股商品传导、CTA 动态相关性/ENB/趋势速度配置、CTA 拥挤调仓足迹与换月冲击）** 4 槽 Stage 0 并发预研与一手学术/交易所/官方机构核验，全库由 **354 张 → 360 张**，`STYLES.md` 保持 100% 覆盖，补齐 6 张存量卡双向互链并新增 5 组原子同义词：
   - `exec-china-commodity-futures-microstructure-and-institutional-rules`（新建）：SHFE/INE vs DCE/CZCE/GFEX 平今/平昨报单语义、锁仓免平今双腿解锁全价差损益边界、单向大边保证金跨月口径与交割窗口失效、夜盘 23:00/01:00/02:30 停盘跳空盲区、自然人交割月清零与各所 D1/D2 扩板及 D3/D4 强减规则分叉，并对比 CME Dynamic Circuit Breakers 与加密永续 ADL 截尾机制。
   - `strat-short-term-cta-stti-and-counter-trend`（新建）：SG STTI（`<10 日`、12M 波动率加权）vs Man AHL 周级 Very Fast 术语边界、跨市场往返持仓周期 2× 换手成本悬崖方程（`/ES` 252 日 0.5 bps vs `BTCUSDT` 365 日 5 bps 拖拽拆解）、Quantica (2023Q2) 1 日 vs 100 日夏普衰减一半来自成本一半来自 SNR、Boyarchenko et al. (2023) ES 收盘前 `15:15–16:15 ET` 隔夜反转与 Pruitt (2026-07-31) `@NQ.D` NR4/NR7 过滤证伪，以及反趋势腿 $z_{\mathrm{stop}}$ 硬截断与偏度经济学。

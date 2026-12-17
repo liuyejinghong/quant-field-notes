@@ -14,7 +14,7 @@ sources:
   - "Białkowski, J., Darolles, S. & Le Fol, G. (2008), Improving VWAP Strategies: A Dynamic Volume Approach, Journal of Banking & Finance, 32(9), 1709–1722"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Empirical institutional execution algorithms"
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。"
 ---
 
@@ -74,3 +74,4 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
 - [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](ems-parent-child-fsm-iceberg-and-crash-resumption.md)
 - [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](../06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)
+- [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md)

@@ -13,7 +13,7 @@ sources:
   - "Harvey, C. R., Hoyle, E., Rattray, S., Sargaison, M., Taylor, D. & van Hemert, O. (2019). *The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?* Journal of Portfolio Management / SSRN 3383173 (Man Institute)."
   - "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。"
 ---
 
@@ -105,4 +105,4 @@ $$w_{\text{static}} = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{\t
 
 ## 关联卡片
 
-[趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md) · [12 个回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md)
+[趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md) · [12 个回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md) · [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)

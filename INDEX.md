@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **360** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **362** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -17,8 +17,8 @@ python3 scripts/kb.py map
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 23 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 111 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 21 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 50 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 26 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 51 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 27 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 60 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (254) · `futures` (190) · `crypto-perp` (179) · `multi-asset` (148) · `crypto-spot` (106) · `options` (44) · `fx` (38) · `commodities` (16) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (116) · `strategy` (101) · `architecture` (63) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (13) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (256) · `futures` (191) · `crypto-perp` (181) · `multi-asset` (149) · `crypto-spot` (106) · `options` (44) · `fx` (38) · `commodities` (16) · `crypto` (11) · `defi` (10) · `fixed-income` (9) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (118) · `strategy` (101) · `architecture` (63) · `indicator` (27) · `case-study` (21) · `checklist` (17) · `pitfall` (13) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -218,6 +218,7 @@ python3 scripts/kb.py map
 | [CTA 拥挤调仓足迹、换月冲击与执行跨度：波动率误差、信号翻转和平方根冲击权衡](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md) | `execution` | `concept` | `empirical` | CTA 拥挤执行不是笼统的抢跑：换手来自波动率估计误差与信号翻转双源，波动率飙升日常叠加全市场同向减仓；可预测换月在高流动性旗舰品种未必可抢跑，薄盘口才是踩踏现场，执行跨度须按平方根冲击与 Alpha 衰减权衡。 |
 | [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](kb/04-execution-microstructure/ems-parent-child-fsm-iceberg-and-crash-resumption.md) | `execution` | `architecture` | `practitioner` | 母单轨迹是连续函数，真实执行是离散异步报文；只有把数量守恒做成不变量、撤单未确认就不释放量、剩余量仅在终态归还，并叠加追赶封顶与恢复门禁，超额成交、追赶海啸与重启孤儿单才能在结构上被排除。 |
 | [Maker-First 被动限价执行与逆向选择控制](kb/04-execution-microstructure/maker-first-and-adverse-selection.md) | `execution` | `concept` | `practitioner` | 对中高换手策略，将开仓与计划止盈由市价 Taker 切换为受控的 Maker-First 被动限价，可通过降费与少跨价差改善净收益，但须对未成交机会成本与逆向选择做配对回放验证，且保护性止损严禁改被动单。 |
+| [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](kb/04-execution-microstructure/transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md) | `execution` | `concept` | `peer-reviewed` | 瞬态冲击按韧性速度衰减，使最优执行在指数韧性下呈“期初块+恒定速率+期末块”，并随韧性快慢在双边块与 TWAP 间切换；凹冲击配幂律核须同时满足 Gatheral NDA 的 gamma+delta>=1 与 gamma>=0.415 必要条件，且一般订单簿形状对最优策略影响很小。 |
 | [CEX 交易费率优化与交易对选择策略](kb/04-execution-microstructure/cex-fees-and-symbol-selection.md) | `fees` | `concept` | `practitioner` | 高换手加密策略中手续费与滑点常吃掉过半毛利；选对低费率计价币对（如 USDC 永续）、叠加平台币折扣与 Maker-First 限价执行，并严格权衡盘口深度与逆向选择，是最直接的零过拟合增厚。 |
 | [OTC 外汇微结构：Last Look 期权、聚合器泄漏与做市商内部化](kb/04-execution-microstructure/otc-fx-microstructure-last-look-and-internalization.md) | `fx-microstructure` | `concept` | `peer-reviewed` | OTC 外汇碎片化于 75+ 场所：Last Look 是持有窗口拒单期权，聚合器扫单会泄漏足迹并引发赢家诅咒，做市商在客户流内部化与主场所外部化间权衡。 |
 | [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖、永久/暂时价格分离与赢家通吃的延迟排名](kb/04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md) | `hft-economics` | `concept` | `peer-reviewed` | HFT 的钱来自三条互不相同的腿——被动做市价差、跨场所延迟套利、短周期方向性 alpha；单户解剖显示价差捕获可能与库存亏损互相抵消，而相对延迟排名以赢家通吃的方式解释跨公司业绩分散。 |
@@ -284,6 +285,7 @@ python3 scripts/kb.py map
 | [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。 |
 | [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md) | `portfolio-construction` | `concept` | `empirical` | 同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。 |
 | [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](kb/05-risk-portfolio/path-preserving-conditional-sizing.md) | `position-sizing` | `concept` | `practitioner` | 在单仓位或反手互斥状态机中，二元硬过滤删信号会触发路径分叉与混杂归因；改用零路径偏移的条件缩仓或固定最小名义占位单，可在锁死交易路径的同时精准剥离低质风险敞口。 |
+| [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](kb/05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md) | `risk` | `concept` | `peer-reviewed` | CPPI 在连续扩散下理论不触底，但跳空达到 1/m 即缓冲垫归零进入 Cash-Lock、超过 1/m 才严格穿底；TIPP 棘轮在震荡中压缩缓冲垫，OBPI 路径无关却受期权成本与对手方约束。 |
 | [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) | `risk-control` | `checklist` | `practitioner` | 净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。 |
 | [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md) | `sizing` | `concept` | `practitioner` | Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。 |
 | [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md) | `sizing` | `concept` | `practitioner` | 杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。 |

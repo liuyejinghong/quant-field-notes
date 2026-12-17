@@ -176,7 +176,7 @@
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md): 单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
-### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [50]
+### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [51]
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md): A 股涨停不是稳定动量：磁吸效应放大波动，打板资金在涨停日推板、次日向散户派发，而封板排队让能成交的样本天然偏向弱板，龙虎榜只是盘后披露而非次日确定性信号。
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md): 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。
 - [中国商品期货专属微结构与交易制度：平今锁仓经济学、单边大保证金、扩板三板强减与交割月清零](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md): 中国商品期货的独特摩擦不在 alpha 而在制度：平今惩罚费率催生锁仓盈亏平衡、单边大保证金改变隔夜成本、连续单边市扩板与三板强减截断趋势右尾、自然人交割月清零与夜盘错位跳空共同重写执行与风控边界。
@@ -187,6 +187,7 @@
 - [CTA 拥挤调仓足迹、换月冲击与执行跨度：波动率误差、信号翻转和平方根冲击权衡](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md): CTA 拥挤执行不是笼统的抢跑：换手来自波动率估计误差与信号翻转双源，波动率飙升日常叠加全市场同向减仓；可预测换月在高流动性旗舰品种未必可抢跑，薄盘口才是踩踏现场，执行跨度须按平方根冲击与 Alpha 衰减权衡。
 - [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](kb/04-execution-microstructure/ems-parent-child-fsm-iceberg-and-crash-resumption.md): 母单轨迹是连续函数，真实执行是离散异步报文；只有把数量守恒做成不变量、撤单未确认就不释放量、剩余量仅在终态归还，并叠加追赶封顶与恢复门禁，超额成交、追赶海啸与重启孤儿单才能在结构上被排除。
 - [Maker-First 被动限价执行与逆向选择控制](kb/04-execution-microstructure/maker-first-and-adverse-selection.md): 对中高换手策略，将开仓与计划止盈由市价 Taker 切换为受控的 Maker-First 被动限价，可通过降费与少跨价差改善净收益，但须对未成交机会成本与逆向选择做配对回放验证，且保护性止损严禁改被动单。
+- [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](kb/04-execution-microstructure/transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md): 瞬态冲击按韧性速度衰减，使最优执行在指数韧性下呈“期初块+恒定速率+期末块”，并随韧性快慢在双边块与 TWAP 间切换；凹冲击配幂律核须同时满足 Gatheral NDA 的 gamma+delta>=1 与 gamma>=0.415 必要条件，且一般订单簿形状对最优策略影响很小。
 - [CEX 交易费率优化与交易对选择策略](kb/04-execution-microstructure/cex-fees-and-symbol-selection.md): 高换手加密策略中手续费与滑点常吃掉过半毛利；选对低费率计价币对（如 USDC 永续）、叠加平台币折扣与 Maker-First 限价执行，并严格权衡盘口深度与逆向选择，是最直接的零过拟合增厚。
 - [OTC 外汇微结构：Last Look 期权、聚合器泄漏与做市商内部化](kb/04-execution-microstructure/otc-fx-microstructure-last-look-and-internalization.md): OTC 外汇碎片化于 75+ 场所：Last Look 是持有窗口拒单期权，聚合器扫单会泄漏足迹并引发赢家诅咒，做市商在客户流内部化与主场所外部化间权衡。
 - [HFT 公司经济学与速度层级：收入三分法、单户 P&L 解剖、永久/暂时价格分离与赢家通吃的延迟排名](kb/04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md): HFT 的钱来自三条互不相同的腿——被动做市价差、跨场所延迟套利、短周期方向性 alpha；单户解剖显示价差捕获可能与库存亏损互相抵消，而相对延迟排名以赢家通吃的方式解释跨公司业绩分散。
@@ -228,7 +229,7 @@
 - [美股融券做空微结构：Reg SHO（T+1 强平日历）、Short Rebate 负返息、Recall 强制买回与合成做空 / PIL 边界](kb/04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md): 做空成本不是单一年化费率，而是「借券费 × 盯市市值」与「法定强平日历 × Recall」两段非线性叠加；T+1 生效后所有 S+k 型 Rule 204 死线整体前移一个营业日。
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [26]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [27]
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md): 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md): 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md): 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。
@@ -249,6 +250,7 @@
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md): 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md): 同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。
 - [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](kb/05-risk-portfolio/path-preserving-conditional-sizing.md): 在单仓位或反手互斥状态机中，二元硬过滤删信号会触发路径分叉与混杂归因；改用零路径偏移的条件缩仓或固定最小名义占位单，可在锁死交易路径的同时精准剥离低质风险敞口。
+- [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](kb/05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md): CPPI 在连续扩散下理论不触底，但跳空达到 1/m 即缓冲垫归零进入 Cash-Lock、超过 1/m 才严格穿底；TIPP 棘轮在震荡中压缩缓冲垫，OBPI 路径无关却受期权成本与对手方约束。
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md): 净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md): Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md): 杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。

@@ -14,7 +14,7 @@ sources:
   - "Michael Benzaquen & Jean-Philippe Bouchaud (2018), Market impact with multi-timescale liquidity, Quantitative Finance (arXiv:1710.03734)"
   - "Bence Tóth, Zoltán Eisler & Jean-Philippe Bouchaud (2016), The square-root impact law also holds for option markets, Wilmott 85, 70-73 (arXiv:1602.03043); & (2017), The short-term price impact of trades is universal (arXiv:1702.08029)"
   - "Frédéric Bucci, Michael Benzaquen, Fabrizio Lillo & Jean-Philippe Bouchaud (2019), Slow decay of impact in equity markets: insights from the ANcerno database, Market Microstructure and Liquidity (arXiv:1901.05332)"
-updated: 2026-12-10
+updated: 2026-12-17
 summary: "大额机构母单拆分产生的长记忆订单流与价格近似鞅性质之间存在尖锐矛盾；CFM 传播子模型与线性潜在订单簿（LLOB）证明平方根冲击是微结构自然涌现，永久冲击与成交量线性且速率无关，而 ANcerno 超过 800 万笔机构母单揭示冲击呈极慢幂律衰减，约 50 天才收敛至首日冲击的一半。"
 ---
 
@@ -95,3 +95,4 @@ Bucci, Benzaquen, Lillo & Bouchaud (2019) 对 **ANcerno 数据库超过 800 万�
 - [交易成本分析 TCA 四项拆解](slippage-decomposition-tca.md)
 - [Markout 分析与逆向选择审计](markout-and-adverse-selection-audit.md)
 - [调仓缓冲区 No-Trade Band 与交易成本限速规则](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+- [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md)

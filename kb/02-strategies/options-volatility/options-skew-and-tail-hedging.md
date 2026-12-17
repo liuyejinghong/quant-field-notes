@@ -12,7 +12,7 @@ sources:
   - "Bates, D. S. (1996). Jumps and Stochastic Volatility. Review of Financial Studies."
   - "Bhansali, V. (2014). *Tail Risk Hedging*."
   - "Eifert, B. / QVR Advisors. Tail-Hedging Monetization and Structural Volatility Flows (practitioner notes)."
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。"
 ---
 
@@ -85,3 +85,4 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](option-to-stock-information-diffusion.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)
+- [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)

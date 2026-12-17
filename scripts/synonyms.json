@@ -2636,5 +2636,24 @@
     "有效独立押注数",
     "最小扭转",
     "换月拥挤"
+  ],
+  [
+    "obizhaeva-wang",
+    "transient-impact",
+    "no-dynamic-arbitrage",
+    "price-manipulation",
+    "瞬时冲击",
+    "无动态套利",
+    "订单簿韧性"
+  ],
+  [
+    "cppi",
+    "obpi",
+    "tipp",
+    "cash-lock",
+    "portfolio-insurance",
+    "组合保险",
+    "现金锁定",
+    "穿底风险"
   ]
 ]

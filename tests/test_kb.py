@@ -331,6 +331,40 @@ class TestKnowledgeBase(unittest.TestCase):
         missing = [rel for rel in kb_links if not (REPO_ROOT / rel).exists()]
         self.assertEqual(missing, [], f"Broken KB links in STYLES.md: {missing}")
 
+    def test_lint_bold_check_after_single_and_trailing_display_math(self) -> None:
+        import contextlib, io
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "kb" / "05-risk-portfolio").mkdir(parents=True)
+            card = tmp / "kb" / "05-risk-portfolio" / "math-bold-test.md"
+            card.write_text(
+                "---\n"
+                "id: risk-math-bold-test\n"
+                'title: "Math Bold Test"\n'
+                "domain: 05-risk-portfolio\n"
+                "kind: concept\n"
+                "tags: [risk, cppi, test]\n"
+                "evidence: peer-reviewed\n"
+                "sources:\n"
+                '  - "Black & Jones (1987)"\n'
+                "updated: 2026-12-17\n"
+                'summary: "Regression test ensuring bold hygiene runs after single-line and trailing-$$ display math blocks."\n'
+                "---\n\n"
+                "# Math Bold Test\n\n"
+                "## 失效方式与反面证据\n\n"
+                "$$E_t = \\max(0, m C_t)$$\n\n"
+                "$$\n"
+                "x = 1 + 2$$\n\n"
+                "这里触发**错误粗体（测试）**abc 应该被检出。\n",
+                encoding="utf-8",
+            )
+            buf = io.StringIO()
+            with contextlib.redirect_stderr(buf):
+                rc = kb.cmd_lint(strict=True, files=["kb/05-risk-portfolio/math-bold-test.md"], root=tmp)
+            self.assertEqual(rc, 1)
+            self.assertIn("CommonMark right-flanking bold bug", buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

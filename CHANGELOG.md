@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.4.8 · 2026-12-17（362 篇）
+
+- **新增**：`exec-transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage`、`risk-cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock`（补齐 Obizhaeva–Wang 瞬时冲击弹性/Gatheral NDA 两组必要条件/AFS 一般形状显式解，以及组合保险 CPPI/OBPI/TIPP 封顶与未封顶穿底阈值、Cont–Tankov 跳跃尾部与 Cash-Lock 现金锁定）
+- **优化**：同步补齐 6 张执行与风控存量卡双向互链；加固 `scripts/kb.py` 多行 `$$` 尾收公式块后的 CommonMark 粗体扫描状态机并补充单元测试
+
 ## v1.4.7 · 2026-12-17（360 篇）
 
 - **新增**：`exec-china-commodity-futures-microstructure-and-institutional-rules`、`strat-short-term-cta-stti-and-counter-trend`、`strat-quantamental-inventories-eia-wasde-lme-and-pit-surprises`、`strat-commodity-seasonality-calendar-butterfly-and-equity-transmission`、`risk-cta-dynamic-correlation-enb-and-speed-allocation`、`exec-cta-crowding-rebalancing-footprint-and-roll-congestion`（Wave R CTA 深水区 6 篇：中国商品期货平今锁仓/单边大保证金/夜盘盲区/三板强减、短周期 CTA/STTI 成本悬崖与反趋势偏度边界、商品基本面仓储理论/LME 仓单与 EIA/WASDE 双时态 PIT 预期差、硬商品物理季节性/Full Carry 跨期蝶式价差与美股商品传导边界、CTA 组合动态相关性/ENB/趋势速度杠铃定理与加密下行 BTC-Beta 上限、CTA 拥挤调仓足迹/可预测换月韧性反证与平方根冲击执行跨度）

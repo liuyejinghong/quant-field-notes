@@ -170,7 +170,7 @@
 - [2 周期 RSI 与趋势过滤超短线均值回归](kb/02-strategies/equities/connors-rsi2-mean-reversion.md) · [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md)
 - [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md) · [R-Breaker 日内突破与反转策略](kb/02-strategies/multi-asset/r-breaker.md) · [伦敦开盘区间突破与跨时区流动性释放](kb/02-strategies/currencies/london-session-breakout.md) · [跨资产日内季节性、宏观公告盘口抽离与周末跳空边界](kb/02-strategies/multi-asset/intraday-seasonality-macro-withdrawal-and-weekend-gaps.md)
 - [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md) · [抛物线暴涨衰竭做空策略与逼空风控红线](kb/02-strategies/equities/parabolic-short-exhaustion.md)
-- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](kb/05-risk-portfolio/path-preserving-conditional-sizing.md) · [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) · [马丁格尔、定投 DCA 与反马丁加仓：有限资金破产数学与生产去毒化](kb/05-risk-portfolio/martingale-dca-anti-martingale-sizing.md) · [交易前纪律门禁与仓位检查表](kb/08-agent-workflows/pre-trade-discipline-gate.md)
+- [单仓位状态机的零路径偏移条件缩仓与最小名义占位单](kb/05-risk-portfolio/path-preserving-conditional-sizing.md) · [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) · [组合保险（CPPI / OBPI / TIPP）：Gap Risk 穿底、Cash-Lock 现金锁定与跨市场跳跃尾部](kb/05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md) · [马丁格尔、定投 DCA 与反马丁加仓：有限资金破产数学与生产去毒化](kb/05-risk-portfolio/martingale-dca-anti-martingale-sizing.md) · [交易前纪律门禁与仓位检查表](kb/08-agent-workflows/pre-trade-discipline-gate.md)
 - [案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）](kb/07-postmortems-cases/case-forex-postmortem.md)
 
 ---
@@ -270,7 +270,7 @@
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md)
 - [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md) · [进阶盘口微结构指标：多档 OFI（MLOFI）、Hawkes 自激过程与 Queue-Reactive 模型](kb/09-indicators-factors/multilevel-ofi-hawkes-and-queue-reactive.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](kb/04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)
-- [母单冲击动力学：传播子模型、潜在订单簿（LLOB）与大样本慢衰减实证](kb/04-execution-microstructure/metaorder-propagator-latent-liquidity-impact-decay.md)
+- [母单冲击动力学：传播子模型、潜在订单簿（LLOB）与大样本慢衰减实证](kb/04-execution-microstructure/metaorder-propagator-latent-liquidity-impact-decay.md) · [瞬时冲击弹性与无动态套利执行：Obizhaeva–Wang 模型、Gatheral NDA 条件与 AFS 形状扩展](kb/04-execution-microstructure/transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md)
 - [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md) · [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)
 
 ### 6.3 最优执行、路由与跨市场微结构实务

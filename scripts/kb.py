@@ -957,10 +957,12 @@ def run_lint(
                 continue
             if in_md_code:
                 continue
-            if st.startswith("$$"):
-                if st == "$$" or st.count("$$") == 1:
+            if "$$" in st:
+                was_in_math = in_md_math
+                if st.count("$$") % 2 == 1:
                     in_md_math = not in_md_math
-                continue
+                if was_in_math or in_md_math or st.startswith("$$"):
+                    continue
             if in_md_math:
                 continue
             for m in re.finditer(r"\*\*((?:[^*\n]|\*(?!\*))+?)\*\*", raw_line):

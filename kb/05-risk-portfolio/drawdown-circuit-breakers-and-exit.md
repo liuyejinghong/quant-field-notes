@@ -12,7 +12,7 @@ sources:
   - "Robert Carver (2015), Systematic Trading"
   - "Howard Bandy, Quantitative Trading Systems"
   - "suoha888/Trader-Archives (MIT) — thankucrypto (@thankUcrypto) post-scaling drawdown causes; 17zxhold (@17zxhold) forced-interruption practice; coolish (@coolish) stake-expiry heuristic (heuristic)"
-updated: 2026-12-11
+updated: 2026-12-17
 summary: "净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。"
 ---
 
@@ -110,3 +110,4 @@ $$r_{\text{recover}} = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}$$
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)
 - [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](../06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md)
 - [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](../06-research-systems/trading-observability-alerting-and-dead-mans-switch.md)
+- [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)
