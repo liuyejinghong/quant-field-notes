@@ -106,3 +106,4 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
 - [行情数据过滤链 L0–L3 与 SIP/直连经济学：Non-Display 费率、DBN 字节布局与加密数据的历史缺口](hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md)
 - [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](hft-market-data-capture-recorder-and-open-source-collectors.md)
+- [国内外量化研究与策略平台情报图谱](global-and-china-quant-research-portals-landscape.md)

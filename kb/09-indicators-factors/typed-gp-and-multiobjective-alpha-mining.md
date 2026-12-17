@@ -195,3 +195,4 @@ LLM-GP 混合的价值与代价都在同一处：LLM 提供经济学假设、把
 - [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](../06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md)
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](../06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
+- [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR](llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)

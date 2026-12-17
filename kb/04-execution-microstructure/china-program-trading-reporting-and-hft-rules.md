@@ -126,3 +126,4 @@ $$\max_{t}\left(N^{\text{ord}}_t + N^{\text{cxl}}_t\right) \ge 300 \qquad \text{
 - [实盘策略升级、参数热切换与灰度回滚变更规范](../08-agent-workflows/production-strategy-change-control.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [交易前纪律门禁与仓位检查表](../08-agent-workflows/pre-trade-discipline-gate.md)
+- [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)

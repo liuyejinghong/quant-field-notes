@@ -129,3 +129,4 @@ $$E_t^{\text{PIT}} = \left\{ e \;\middle|\; \text{created\_at}(e) \le t,\ \text{
 - [6 层反过拟合审计框架](overfitting-six-layer-audit.md)
 - [RAG 与 LLM 在量化投研中的合规使用边界与反模式](../08-agent-workflows/rag-and-llm-in-quant-research.md)
 - [PIT 特征存储：as-of join 与调度 DAG](../06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md)
+- [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR](../09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)

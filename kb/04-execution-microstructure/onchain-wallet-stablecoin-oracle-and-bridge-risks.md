@@ -91,3 +91,4 @@ summary: "链上量化与 DeFi 交易的最大本金损失往往来自底层基�
 - [AI 交易安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [交易基础设施安全（OpSec）：API 权限边界、机密隔离与供应链防盗](../06-research-systems/trading-infrastructure-opsec-secrets-and-supply-chain.md)
 - [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)
+- [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)

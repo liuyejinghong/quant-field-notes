@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: data-engineering
 kind: architecture
 markets: [equities, futures, currencies, crypto-perp]
-tags: [mtf-resampling, lookahead-bias, pandas-resample, merge-asof, trading-calendars, dst-pitfall, timezone, exchange-calendars]
+tags: [mtf-resampling, lookahead-bias, pandas-resample, merge-asof, trading-calendar, dst-pitfall, timezone, exchange-calendars]
 evidence: practitioner
 sources:
   - "gerrymanoim/exchange_calendars（Apache-2.0，HEAD eb6e13dbd430ab3dfc9770d19a419defa99b626f @ 2026-11-29）源码审计：exchange_calendar.py、exchange_calendar_{xnys,cmes,xshg,xhkg}.py"

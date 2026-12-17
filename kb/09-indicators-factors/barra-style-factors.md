@@ -78,3 +78,4 @@ $$\sum_{k=1}^{K} w_k^{\text{cap}} f_{k,t}^{\text{ind}} = 0$$
 - [加密截面因子](../02-strategies/crypto/crypto-cross-sectional-factors.md)
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](factor-preprocessing-neutralization-and-composite-pipeline.md)
 - [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](../05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md)
+- [Alpha 因子合成全链路：加权去冗余、多期限衰减、GBDT 与归因](alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)

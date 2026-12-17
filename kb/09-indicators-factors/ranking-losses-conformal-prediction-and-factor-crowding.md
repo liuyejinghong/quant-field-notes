@@ -229,3 +229,4 @@ $$
 - [Barra/Toraniko 多因子风险模型：风格因子与中性化](barra-style-factors.md)
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](../05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](../05-risk-portfolio/var-cvar-and-stress-testing.md)
+- [Alpha 因子合成全链路：加权去冗余、多期限衰减、GBDT 与归因](alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)

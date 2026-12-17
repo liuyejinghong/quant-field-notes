@@ -11,7 +11,7 @@ sources:
   - "Deribit Options Documentation & Pricing Specification"
   - "Clark, I. J. (2011). *Foreign Exchange Option Pricing*."
 updated: 2026-12-10
-summary: "币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现 S/(S) 非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。"
+summary: "币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。"
 ---
 
 # 币本位反向期权 Inverse Options 的非线性 Delta 与损益结构

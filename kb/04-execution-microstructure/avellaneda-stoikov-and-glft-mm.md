@@ -105,3 +105,4 @@ $$\delta^{b,a}_* \;\approx\; \underbrace{\frac{1}{k}}_{\text{base liquidity}} \;
 - [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](trader-taxonomy-zero-sum-and-dealer-spread-economics.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与市场设计响应谱](latency-arbitrage-races-and-market-design.md)
 - [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](hft-firm-economics-and-speed-hierarchy.md)
+- [深度学习限价订单簿预测（DeepLOB / TLOB）与实盘落地边界](../06-research-systems/deep-lob-and-transformer-microstructure.md)

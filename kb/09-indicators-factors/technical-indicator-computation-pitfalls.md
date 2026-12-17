@@ -76,3 +76,4 @@ def assert_no_repainting(compute_fn, df, check_idx: int, tol: float = 1e-9):
 - [TradingView Pine Script 回测真实度陷阱与重绘矩阵](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
 - [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)
 - [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](indicator-libraries-streaming-parity-and-numerical-audit.md)
+- [MACD、PPO 与动量震荡指标 Awesome Oscillator](macd-and-awesome-oscillator.md)

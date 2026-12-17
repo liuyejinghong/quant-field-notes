@@ -2,6 +2,13 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.5.0 · 2026-12-17（366 篇）
+
+- **全库体检与图谱加固**：针对 `v1.3.0→v1.4.9` 累积新增的 44 篇新卡与全库 366 篇卡片执行周期性结构整理，为全部 10 张单入链弱连接卡与近期专题对补齐 33 条双向互链（全库内链 `2,754 → 2,787`，0 孤岛）
+- **检索同义词与元数据卫生**：清理 `scripts/synonyms.json` 18 个高频泛词并互斥拆分 3 组混装主题桶（`309 组 2,081 词 → 313 组 2,063 词`，`doctor` 告警 `151 → 114`）；消除唯一近重复标签（`trading-calendars → trading-calendar`），修复 `sys-deep-lob-and-transformer-microstructure` 与 `strat-crypto-inverse-options` 摘要偏差
+- **跨卡数值纠偏**：统一 `case-volmageddon-xiv-2018` 与 `strat-vix-futures-basis` 对 2018-02-05 XIV 盘后收盘指示性净值跌幅的双基准口径（较当日 16:00 常规收盘约 \$99 跌约 95.7% 至 \$4.22，较前日收盘 \$115.55 跌超 96%）
+- **向量索引压缩**：同步执行 `qmd update && qmd embed && qmd cleanup`，回收累积孤儿向量分片
+
 ## v1.4.9 · 2026-12-17（366 篇）
 
 - **新增**：`found-local-rough-and-local-stochastic-volatility`、`strat-autocallable-snowball-dealer-hedging-and-crashes`、`exec-leveraged-etf-rebalancing-flows-and-inelastic-markets`、`exec-defi-lending-microstructure-irm-liquidations-looping-and-bad-debt`（Wave S 四大空白专题：Dupire 局部波动率/粗糙波动率与 LSV 曲面动态、Autocallable/雪球障碍对冲流与韩/欧/中三市场踩踏、美股杠杆/单股杠杆 ETF 尾盘机械再平衡流与非弹性市场乘数边界、DeFi 借贷微结构及 Aave v3/Morpho Blue 合约源码与循环贷坏账实证）

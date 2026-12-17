@@ -147,3 +147,4 @@ Phase 3 的两条演练是整条路线里最常被跳过、又最接近真实事
 - [轻量级回测-实盘同构架构、多周期 K 线闭合竞态与券商 API 实盘陷阱](backtest-live-isomorphism-and-clock-alignment.md)
 - [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)
 - [夹缝市场理论：机构容量约束、资金规模递减效应与一人量化的 10k–500k 美元结构性甜蜜区](capacity-constrained-niche-markets-and-small-capital-edge.md)
+- [国内外量化研究与策略平台情报图谱](global-and-china-quant-research-portals-landscape.md)

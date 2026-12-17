@@ -86,3 +86,4 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)
 - [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)
+- [币本位反向期权：非线性 Delta 与损益结构](crypto-inverse-options.md)

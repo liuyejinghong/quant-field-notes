@@ -91,3 +91,4 @@ def safe_fractional_kelly(mu_ann, sigma_ann, n_years, fraction=0.35, max_leverag
 - [相关性崩溃与分散化失效](correlation-breakdown-and-diversification.md)
 - [马丁格尔、定投 DCA 与反马丁加仓（马丁格尔 = 反凯利）](martingale-dca-anti-martingale-sizing.md)
 - [交易者的概率论](../01-foundations/probability.md)
+- [量化核心术语表](../01-foundations/glossary.md)

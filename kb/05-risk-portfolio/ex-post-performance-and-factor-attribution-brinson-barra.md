@@ -150,3 +150,4 @@ Menchero & Poduri (2008) 的方案是把策略专属（custom）因子纳入 Bar
 - [实时 PnL、成本基准与多币种 FX 归因](real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)：账户层 PnL 归因与组合层业绩归因的衔接
 - [收益叠加、便携 Alpha 与再平衡时点运气](return-stacking-portable-alpha-and-rebalance-timing-luck.md)：归因残差里“时点运气”这一项的处理
 - [风险调整指标的深度解读](../03-backtesting-validation/risk-adjusted-metrics-deep-dive.md)：IR、夏普与方差口径的可比性
+- [Alpha 因子合成全链路：加权去冗余、多期限衰减、GBDT 与归因](../09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)

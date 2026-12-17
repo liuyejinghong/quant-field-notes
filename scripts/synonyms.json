@@ -199,13 +199,10 @@
   ],
   [
     "options",
-    "gamma",
     "vrp",
-    "vix",
     "期权",
     "隐含波动率",
-    "波动率溢价",
-    "离散度"
+    "波动率溢价"
   ],
   [
     "skew",
@@ -258,16 +255,12 @@
     "position",
     "sizing",
     "仓位",
-    "仓位管理",
-    "杠杆"
+    "仓位管理"
   ],
   [
     "portfolio",
     "parity",
-    "组合",
-    "风险平价",
-    "分散",
-    "相关性"
+    "风险平价"
   ],
   [
     "ablation",
@@ -284,9 +277,7 @@
   ],
   [
     "r-breaker",
-    "rbreaker",
-    "突破",
-    "日内"
+    "rbreaker"
   ],
   [
     "alpha158",
@@ -377,12 +368,8 @@
   [
     "lob",
     "queue",
-    "latency",
-    "hft",
     "订单簿",
     "队列",
-    "延迟",
-    "做市",
     "glft",
     "avellaneda"
   ],
@@ -442,8 +429,6 @@
     "volmageddon",
     "xiv",
     "ftx",
-    "崩盘",
-    "暴雷",
     "破产清算"
   ],
   [
@@ -453,9 +438,11 @@
   ],
   [
     "breadth",
-    "cot",
     "市场广度",
-    "派发日",
+    "派发日"
+  ],
+  [
+    "cot",
     "持仓报告"
   ],
   [
@@ -562,11 +549,8 @@
     "cpi",
     "nfp",
     "opex",
-    "iv-crush",
-    "钉扎",
     "波动率塌缩",
-    "宏观日历",
-    "gamma墙"
+    "宏观日历"
   ],
   [
     "token-unlock",
@@ -962,9 +946,13 @@
     "dma",
     "多空收益互换",
     "雪球",
-    "snowball",
+    "snowball"
+  ],
+  [
     "微盘",
-    "microcap",
+    "microcap"
+  ],
+  [
     "指数增强",
     "index-enhancement",
     "china-quant"
@@ -1414,8 +1402,10 @@
     "dealer-gamma",
     "gamma-imbalance",
     "vega-flip",
+    "做市商gamma"
+  ],
+  [
     "autocallable",
-    "做市商gamma",
     "雪球敲入",
     "尾盘动量"
   ],

@@ -89,3 +89,4 @@ summary: "Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
 - [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)
 - [案例尸检：2007 年 8 月量化地震（拥挤多因子策略的连环去杠杆踩踏）](case-quant-quake-2007.md)
+- [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](../04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)

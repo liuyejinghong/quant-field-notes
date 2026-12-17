@@ -70,3 +70,4 @@ $$\text{Expectancy} = P_{\text{win}} \cdot \overline{W} - (1 - P_{\text{win}}) \
 - [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
 - [交易亏钱法医级诊断手册](trade-loss-forensics.md)
 - [蒙特卡洛路径重排与白氏现实检验](monte-carlo-and-permutation-tests.md)
+- [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)

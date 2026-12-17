@@ -127,3 +127,4 @@ Frazzini, Israel & Moskowitz (2018, SSRN 3229719) 用 AQR **19 年、21 个发�
 - [零股要约收购套利与 Rule 13e-4 豁免：99 股硬顶的容量型制度缝隙](../02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md)
 - [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](../04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md)
+- [国内外量化研究与策略平台情报图谱](global-and-china-quant-research-portals-landscape.md)

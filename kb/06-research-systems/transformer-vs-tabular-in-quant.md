@@ -82,3 +82,4 @@ $$\text{SR}_{\text{net}} \approx \text{IC} \cdot \sqrt{\text{BR}} - \frac{2 \cdo
 - [“复杂性的美德”争议：过参数化岭回归与样本外崩塌实证](../07-postmortems-cases/case-virtue-of-complexity-debate.md)
 - [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](../02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md)
 - [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](time-series-foundation-models-chronos-timesfm-in-quant.md)
+- [深度学习限价订单簿预测（DeepLOB / TLOB）与实盘落地边界](deep-lob-and-transformer-microstructure.md)

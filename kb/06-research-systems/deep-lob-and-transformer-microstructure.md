@@ -13,7 +13,7 @@ sources:
   - "Wallbridge, J. (2020), Transformers for Limit Order Books (TransLOB)"
   - "Nagy, P. et al. (2025), LOB-Bench: Benchmarking Generative and Predictive Limit Order Book Models"
 updated: 2026-12-10
-summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–70% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。"
+summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–75% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。"
 ---
 
 # 深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界

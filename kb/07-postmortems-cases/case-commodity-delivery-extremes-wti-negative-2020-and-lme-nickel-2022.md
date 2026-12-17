@@ -151,3 +151,5 @@ $$
 - [期货与保证金仓位管理](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [VaR、CVaR 与压力测试](../05-risk-portfolio/var-cvar-and-stress-testing.md)
 - [案例尸检：2024 日元套息交易平仓](case-carry-trade-unwind-yen-2024.md)
+- [商品基本面量化：仓储理论、显性库存与 EIA/WASDE 预期差](../02-strategies/commodities/quantamental-inventories-eia-wasde-lme-and-pit-surprises.md)
+- [硬商品物理季节性检验、Full Carry 跨期/蝶式价差与美股传导边界](../02-strategies/commodities/commodity-seasonality-calendar-butterfly-and-equity-transmission.md)

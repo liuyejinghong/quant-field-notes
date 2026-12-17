@@ -87,3 +87,4 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - [HFT 公司经济学与速度层级：速度层级如何解释跨公司业绩分散](hft-firm-economics-and-speed-hierarchy.md)
 - [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](pro-rata-matching-overquoting-and-queue-games.md)
 - [倒挂费率场所（Inverted Venues）、复杂订单类型与队列经济学](inverted-venues-complex-order-types-and-queue-economics.md)
+- [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)

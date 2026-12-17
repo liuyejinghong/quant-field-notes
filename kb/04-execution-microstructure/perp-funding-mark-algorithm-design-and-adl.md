@@ -157,3 +157,4 @@ $$\text{PNL\%} = \frac{\text{Unrealized PnL}}{\lvert \text{Position Notional} \r
 - [案例尸检：加密 3/12 与 5/19 连环清算（宕机、API 限频与跨所脱锚下的风控失效）](../07-postmortems-cases/case-crypto-312-and-519-cascades.md)
 - [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](../02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md)
 - [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
+- [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)
