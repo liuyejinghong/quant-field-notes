@@ -174,3 +174,5 @@ Bouchaud (2022) 从潜在订单簿/订单驱动微结构解释 IMH：区分临�
 - [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](../02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [币股（DAT / Digital Asset Treasury）：mNAV 溢价与稀释飞轮](../02-strategies/equities/digital-asset-treasury-mnav-and-dilution.md)
 - [母单冲击动力学：传播子模型、潜在订单簿与慢衰减实证](metaorder-propagator-latent-liquidity-impact-decay.md)
+- [跨族群规则化资金流同步耦合与联合去杠杆反应函数](systematic-cohorts-coupled-flows-and-deleveraging.md)
+- [被动指数重构、需求弹性与现代对手方实证账本](passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md)

@@ -12,7 +12,10 @@ sources:
   - "Hasbrouck, J. (1995), One Security, Many Markets: Determining the Contributions to Price Discovery, Journal of Finance"
   - "Crypto Cross-Exchange Lead-Lag & RWA Perpetual DEX Microstructure Empirical Observations (2024–2026)"
   - "Cartea, Á., & Jaimungal, S. (2016), Incorporating Order-Flow into Optimal Execution"
-updated: 2026-12-10
+  - "OKX Trading Server Migration Announcement (Hong Kong → Tokyo, updated 2026-06-12)；Tardis.dev OKX 文档（2026-08-04 起位于 AWS ap-northeast-1）"
+  - "Bybit Official Migration Announcement (2026-11-12 08:00 UTC, AWS ap-southeast-1 → ap-northeast-1)；Tardis.dev Bybit 文档"
+  - "AWS ap-northeast-1（apne1-az4）2025-04-15 电力中断与 Binance/KuCoin/MEXC 服务异常公告"
+updated: 2026-12-19
 summary: "同一资产在不同交易所存在毫秒至秒级价格发现滞后；进攻端靠 Taker 狙击慢盘口但受高费率墙、延迟悬崖与反毒流反制，更可持续的高阶用法是将其转为 0 费 Maker 的防御性公允价预言机。"
 ---
 
@@ -31,6 +34,17 @@ summary: "同一资产在不同交易所存在毫秒至秒级价格发现滞后�
 | **Nasdaq / CME 美股与期货主盘** | 链上 24/5 美股/商品永续 DEX（RWA Perp） | `50ms – 2s` | 链上预言机/撮合确认慢、传统行情接入链路长、做市商资金浅 |
 | **Binance 现货 / USDT-M 永续** | 二线 CEX、USDC 永续、链上 CLOB DEX | `10ms – 300ms` | 物理机房跨区传播、二线盘口做市商队列刷新慢 |
 | **ETF / 指数期货（如 `QQQ` / `ES`）** | 成分股及衍生品次级盘口 | `1ms – 50ms` | 宏观与指数买盘先打穿期货/ETF，再通过套利盘传导至个股 |
+
+### 1.1 2026 加密三大所东京（ap-northeast-1）同城收敛与云单区尾部风险
+
+| 交易所 | 既有部署 / 迁移路径 | 关键时点与拓扑 | 微结构含义 |
+| :--- | :--- | :--- | :--- |
+| **Binance** | 核心基础设施长期依托 AWS 东京 `ap-northeast-1` | 行业延迟探测与 2025-04-15 AWS 故障公告共同指向东京区域部署，且存在特定可用区故障暴露 | 第一梯队价格发现主场原已落在东京 |
+| **OKX** | 阿里云香港 → AWS 东京 `ap-northeast-1` | 官方 2026-06-12 更新将原定 2026-06 底改期至 2026-07 底，零停机且 API 路径不变；Tardis.dev 记录自 **2026-08-04** 起位于东京 | 退出跨海香港—东京链路，加入同城延迟竞争 |
+| **Bybit** | AWS 新加坡 `ap-southeast-1` → AWS 东京 `ap-northeast-1` | **2026-11-12 08:00 UTC**（17:00 JST）起无停机迁移，主撮合与交易后端位于 `apne1-az4`、配套 `apne1-az2`；同时提供单 AZ `primary-ws`（`apne1-az4`，Pro 3 / MM2 及以上）与跨 AZ `MMWS`（`apne1-az2` + `apne1-az4`，Pro 2 及以上）；API 路径不变 | 头部三所核心撮合趋于同城化 |
+
+- **领滞租金重新定价**：三大所核心撮合从跨海（如香港/新加坡 ↔ 东京）收敛到东京同城后，跨海物理传播差大幅压缩，**纯粹依赖跨海专线垄断的领先-滞后租金空间明显收窄**；竞争转向同城单 AZ/跨 AZ 拓扑、节点内微秒级处理、场所选择与费率层级。这不意味着护城河归零：非东京场所、链上 DEX、跨 AZ 延迟差与不同主机网络路径仍保留结构性差异（且迁移宣称的延迟改善口径取决于起点与 AZ 拓扑，不可泛化为普适 RTT 降幅）。
+- **集中化反向尾部风险**：三大所同区收敛放大了**单云区域或单可用区故障时跨所对冲同时失效**的相关性。2025-04-15 AWS 东京 `apne1-az4` 主备电力中断导致部分 EC2 实例网络故障，Binance 出现部分订单成功/失败并暂停提币（短时暂停后恢复），KuCoin、MEXC 亦受波及——当多个主力场所共宿同一区域同一 AZ 时，“对冲腿在另一场所”不再自动等价于地理分散。
 
 ---
 

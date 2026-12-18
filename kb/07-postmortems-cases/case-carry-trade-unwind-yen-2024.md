@@ -10,7 +10,8 @@ evidence: empirical
 sources:
   - "BIS Bulletin No. 90 (2024): The Market Turbulence and Carry Trade Unwind of August 2024"
   - "Brunnermeier, M., Nagel, S. & Pedersen, L. H. (2008): Carry Trades and Currency Crashes"
-updated: 2026-12-10
+  - "Todorov, K. & Vilkov, G. (2024-10-29): Anatomy of the VIX spike in August 2024, BIS Bulletin No. 95 (bis.org)"
+updated: 2026-12-19
 summary: "2024 年 8 月初日本央行意外加息叠加美国非农走弱，触发全球数千亿美元日元套息交易同步平仓：USD/JPY 急跌 12%、日经 225 单日暴跌 12.4%、VIX 盘中飙升至 65。"
 ---
 
@@ -53,6 +54,9 @@ summary: "2024 年 8 月初日本央行意外加息叠加美国非农走弱，�
 ### 2.4 跨时区保证金追缴与被动强平传导
 亚洲时段日经与外汇的剧烈波动率先触发欧洲及北美账户的日内追保，迫使跨国多资产组合在美股开盘前即开始抛售流动性最好的美股指期货与科技股。
 
+### 2.5 报价机制放大的 VIX 失真（BIS Bulletin No. 95）
+Todorov & Vilkov（2024-10-29，BIS Bulletin No. 95）剖析 2024-08-05 盘前 VIX 飙升约 **`180%`** 逼近 `66` 的创纪录尖峰：由于 VIX 基于期权**买卖中价**（mid-quotes）而非实际成交价计算，盘前薄流动性下做市商拉阔虚值 Put 买卖价差机械推高了读数，常规交易流动性回归后迅速回落；该报告同时指出 VIX ETF 与分散度交易不太可能是本次尖峰的主因。
+
 ---
 
 ## 3. 可迁移的工程与风控铁律
@@ -70,3 +74,4 @@ summary: "2024 年 8 月初日本央行意外加息叠加美国非农走弱，�
 - [案例尸检：2018 波动率末日 XIV 归零](case-volmageddon-xiv-2018.md)
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](case-ltcm-1998.md)
 - [案例尸检：2009 动量崩盘与动态波动率缩放补救](case-momentum-crash-2009.md)
+- [跨族群规则化资金流同步耦合与联合去杠杆反应函数](../04-execution-microstructure/systematic-cohorts-coupled-flows-and-deleveraging.md)

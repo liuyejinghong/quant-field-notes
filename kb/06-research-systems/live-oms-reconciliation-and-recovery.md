@@ -13,7 +13,7 @@ sources:
   - "freqtrade/freqtrade (GPL-3.0, stable): freqtrade/freqtradebot.py::cleanup L229-262、startup_update_open_orders L573-618、handle_insufficient_funds L661-685、handle_onexchange_order L687-760、create_stoploss_order L1601-1630、handle_stoploss_on_exchange L1637-1685、manage_trade_stoploss_orders L1693-1731、handle_trailing_stoploss_on_exchange L1734、manage_open_orders L1772-1803；freqtrade/persistence/migrations.py::set_sqlite_to_wal L351-355"
   - "pst-group/pysystemtrade (GPL-3.0, master): sysexecution/stack_handler/fills.py::process_fills_stack L23-381、stack_handler/checks.py::stackHandlerChecks L12-79、stack_handler/create_broker_orders_from_contract_orders.py::preprocess_contract_order L83-115、sysproduction/run_stack_handler.py L17-25、stack_handler/balance_trades.py::create_balance_trade L16-47"
   - "vnpy/vnpy (MIT): vnpy/trader/engine.py::OmsEngine L375-622；vnpy/vnpy_ctastrategy (MIT): vnpy_ctastrategy/engine.py L77/L103-110/L196-221/L693-699/L735-753/L846-861、template.py::get_variables L76-83 与 active_orderids L398/L485/L507"
-updated: 2026-12-10
+updated: 2026-12-19
 summary: "本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。"
 ---
 
@@ -138,6 +138,7 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 ## 关联卡片
 
 - [NautilusTrader 架构评析：Rust 核心 + Python 绑定与回测实盘同构设计](nautilus-trader-architecture.md)
+- [AlephTX/aleph-tx 架构审计：跨语言共享内存 Seqlock、消费型 Typestate OMS 与封存评估网关](aleph-tx-architecture.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](pysystemtrade-architecture.md)
 - [加密开源执行框架对比：Freqtrade 方向性 CTA vs Hummingbot 做市与套利](hummingbot-and-freqtrade-comparison.md)
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](china-futures-cta-engineering-vnpy.md)

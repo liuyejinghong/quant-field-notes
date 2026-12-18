@@ -33,7 +33,8 @@ sources:
   - "gerrymanoim/exchange_calendars（Apache-2.0，HEAD eb6e13dbd430）源码审计：exchange_calendar.py、exchange_calendar_{xnys,cmes,xshg,xhkg}.py（side 默认 left、adhoc_holidays、session/break 时段与早收）"
   - "rsheftel/pandas_market_calendars（MIT，HEAD 4d7203ee8f94）源码审计：market_calendar.py、calendar_utils.py、calendars/{nyse,forex}.py（schedule 默认值、open_close_map、date_range/date_range_htf、ForexExchangeCalendar）"
   - "quantopian/trading_calendars（Apache-2.0，HEAD 19c4b677f131 @ 2021-01-20，pushed 2023-07-17，archived=false）仓库元数据与 README 审计：README 自述 unmaintained"
-updated: 2026-12-17
+  - "AlephTX/aleph-tx (MIT, HEAD cd33f7b42b304f88eb435a42f3fc4f71fe6deff1, 77 stars as of 2026-12-19) 源码审计：feeder/shm/matrix.go、crates/aleph-abi/src/{bbo,events}.rs、crates/aleph-shm/src/seqlock.rs、crates/aleph-exec/src/{typestate,oms/mod}.rs、src/bin/lighter_inventory_mm.rs、docs/CROSS_VENUE.md、src/runtime/venue_port_live_bulk.rs、scripts/{aleph_sealed_eval_gateway,aleph_quant_mcp}.py"
+updated: 2026-12-19
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
 
@@ -132,6 +133,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 | **`real-logic/aeron`** | Java / C++ | Apache-2.0 低延迟消息传输与 `aeron-cluster` 共识模块；`ConsensusModuleAgent`（`leadershipTermId`、`commitPosition`、`rankedPositions`、心跳超时）、`Election` 状态机与 `LogPublisher` 把会话事件和业务消息写入带任期的复制日志，实现确定性复制状态机。 | **不是策略引擎或交易所撮合内核**：只提供传输、日志复制与会话生命周期基础件；多数派复制延迟受网络 RTT 约束，不保证零丢单切换，见 [撮合引擎高可用复制与订单簿内存结构卡](matching-engine-ha-replication-and-orderbook-structures.md)。 |
 | **`LMAX-Exchange/disruptor`** | Java | Apache-2.0 无锁环形缓冲基础库：`Sequence` 用 `LhsPadding`/`Value`/`RhsPadding` 填充字段并配 `VarHandle` 做 volatile/CAS；`RingBufferFields` 要求容量为 2 的幂并用 `sequence & indexMask` 寻址；`SingleProducerSequencer` 通过 `wrapPoint` 与 `gatingSequences` 防覆盖，`BusySpinWaitStrategy` 以 `dependentSequence.get()` 与 `Thread.onSpinWait()` 忙等。 | **进程内并发传输库，不含撮合或风控业务**：忙等会独占物理核，填充隔离不替代整体数据结构布局；2 的幂容量是硬约束，适用边界见 [撮合引擎高可用复制与订单簿内存结构卡](matching-engine-ha-replication-and-orderbook-structures.md)。 |
 | **`mzheravin/exchange-core`** | Java | Apache-2.0 撮合内核参考实现：`DisruptorExchangePipeline` 串联 `GroupingProcessor`、并行 journaling / `RiskEngine` R1、`MatchingEngine`、`RiskEngine` R2 与 `ResultsHandler`；`OrderBookDirectImpl` 用 `LongAdaptiveRadixTreeMap<Bucket>` 维护价位桶、`UuidObjectHashtable<DirectOrder>` 维护订单索引、侵入式链表维护同价 FIFO，`LhsPad` 以 128 字节隔离相邻缓存行预取，`SharedPool` 复用 `MatcherTradeEvent` 链。 | **架构学习与撮合语义参考，不是开箱实盘系统**：源码机制不代表生产吞吐或延迟指标；订单簿与锁/复制策略需按自身市场与故障模型验证，见 [撮合引擎高可用复制与订单簿内存结构卡](matching-engine-ha-replication-and-orderbook-structures.md)。 |
+| **`AlephTX/aleph-tx`** | Go + Rust + Python | MIT 多所永续执行与研究基础设施（HEAD `cd33f7b`，77★，2026-02 创建）：Go/Rust 共享内存 64B cache-line ABI 与两级退避 Seqlock；消费型 Typestate 订单管线 + 线性 RAII `ReleaseGuard`/`AtomicU64` 账本 + `UnifiedOms` `PendingFillCoverage` 最坏敞口守恒；流动性域与风险域分离（`allow_shared_risk_domain`、Robinhood Chain `466324`）；`flock` 单次封存评估网关与恰好 8 工具的纯 stdlib 只读审计 MCP。 | 工程原语可复用但仓库年轻（77★），非开箱盈利或实盘背书；部分 runner（`lighter_inventory_mm.rs`）仍走独立 `OrderTracker`，存在 `disarm_guard()`/`release_terminal()` 与淘汰即放行逃生舱；`CROSS_VENUE.md` 将 BULK 标为只读而 `venue_port_live_bulk.rs` 已实装适配器；仅部分 runner 统一 OMS、回放受 L2 队列假设限制，`/var/lib/aleph-vault` 未外部审计。详见 [AlephTX 架构审计卡](aleph-tx-architecture.md)。 |
 
 ---
 
@@ -183,6 +185,7 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [Passivbot 架构审计：Rust 核心 DCA 机器人与回测真实度边界](passivbot-architecture.md)
 - [NautilusTrader 架构评析：Rust 核心 + Python 接口的高保真事件驱动底座](nautilus-trader-architecture.md)
+- [AlephTX 架构审计：Go+Rust 共享内存 Seqlock、Typestate OMS 与封存评估网关](aleph-tx-architecture.md)
 - [LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦](lean-engine-architecture.md)
 - [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](../03-backtesting-validation/vectorbt-simulation-assumptions.md)
 - [Qlib 方法论深度评析与加密市场迁移指南](qlib-methodology-and-crypto-migration.md)

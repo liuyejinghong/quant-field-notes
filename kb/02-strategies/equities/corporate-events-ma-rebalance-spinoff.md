@@ -14,7 +14,8 @@ sources:
   - "Van Tassel, P. (2018), Market-Implied Merger Arbitrage Risk from Option Volatility Smiles"
   - "Chen, H., Noronha, G., & Singal, V. (2004), The Price Response to S&P 500 Index Additions and Deletions: Evidence of Asymmetry and a New Explanation, Journal of Finance, 59(4), 1901-1930"
   - "Chang, Y.-C., Hong, H., & Liskovich, I. (2015), Regression Discontinuity and the Price Effects of Stock Market Indexing, Review of Financial Studies, 28(1), 212-246"
-updated: 2026-12-11
+  - "FTSE Russell / LSEG (2026), Russell US Indexes Semi-Annual Reconstitution Schedule & June 2026 Close (lseg.com / ftserussell.com)"
+updated: 2026-12-19
 summary: "三大经典公司行为套利分化显著：并购套利本质是卖出虚值看跌期权的极端负偏态；S&P 500 指数纳入效应已因提前抢跑近乎归零；公司分拆的制度性强制抛售仍是中小资金最有韧性的结构缝隙。"
 ---
 
@@ -68,7 +69,7 @@ $$p_{\text{break}}^{(\tau)} = \frac{P_{\text{offer}} - P_t e^{r\tau}}{P_{\text{o
 
 **从不对称到机械对称：断点回归的证据演进**。上表与更早文献的分歧，很大程度上来自识别方式而非样本差异。Chen, Noronha & Singal (2004) 用公告前后的事件窗口得到**不对称**结论：纳入 S&P 500 带来永久性上涨，而剔除带来的下跌在公告后逐步消失；他们用投资者认知假说来解释这种不对称——纳入扩大了股票的可见度与投资者基数，剔除只是让可见度回落到原有水平，并不摧毁基本面。Chang, Hong & Liskovich (2015) 换用断点回归（RDD，Regression Discontinuity Design）：以 Russell 1000 / Russell 2000 的市值断点为工具，断点两侧公司的基本面几乎连续、指数归属却发生跳变，因此可以把被动买盘从公司质量中干净地剥离。他们的结论是对称的机械性价格压力——断点两侧的估值在重构日前后反向跳变，说明纯粹的指数资金流本身就能制造价格效应，而不需要基本面变化作中介。
 
-三段证据共同勾勒出指数效应的结构演变：S&P 500 这类高关注度“公告即可交易”的纳入超额已被提前抢跑压缩至统计归零；在 Chang, Hong & Liskovich (2015) 样本期内，Russell 1000/2000 规则断点上的机械资金流压力仍显著存在，但其在更近期的样本外衰减程度与容量边界仍须结合最新调仓冲击数据独立验证。
+三段证据共同勾勒出指数效应的结构演变：S&P 500 这类高关注度“公告即可交易”的纳入超额已被提前抢跑压缩至统计归零；在 Chang, Hong & Liskovich (2015) 样本期内，Russell 1000/2000 规则断点上的机械资金流压力仍显著存在，但其在更近期的样本外衰减程度与容量边界仍须结合最新调仓冲击数据独立验证。**制度更新（2026）**：FTSE Russell 已于 2026 年将美股指数由年度重构正式改制为 **6 月与 12 月半年度重构**（2026-06-26 收盘重构成交 `$553.9B`），完整时间轴、Nasdaq-100 特别调仓与被动化弹性账本详见 [被动指数重构、需求弹性与现代对手方实证账本](../../04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md)。
 
 ---
 
@@ -98,3 +99,4 @@ $$p_{\text{break}}^{(\tau)} = \frac{P_{\text{offer}} - P_t e^{r\tau}}{P_{\text{o
 - [国债现券-期货基差与资金套利](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)
 - [零股要约收购套利：Rule 13e-4 的优先配售缝隙与 99 股容量硬顶](odd-lot-tender-offer-arbitrage-and-rule-13e4.md)
+- [被动指数重构、需求弹性与现代对手方实证账本](../../04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md)

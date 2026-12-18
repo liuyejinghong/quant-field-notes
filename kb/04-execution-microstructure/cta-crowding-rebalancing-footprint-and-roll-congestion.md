@@ -179,3 +179,4 @@ $$\frac{C_{\mathrm{imp}}(T_{\mathrm{exec}})}{2T_{\mathrm{exec}}} = \frac{\ln 2}{
 - [短周期 CTA、STTI 与反趋势策略谱系](../02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md)
 - [管理期货 CTA 基金层架构](../02-strategies/multi-asset/managed-futures-cta-architecture.md)
 - [回测引擎真实度 6 大通用失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [跨族群规则化资金流同步耦合与联合去杠杆反应函数](systematic-cohorts-coupled-flows-and-deleveraging.md)

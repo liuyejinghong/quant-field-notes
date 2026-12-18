@@ -11,7 +11,7 @@ sources:
   - "Faith, C. (2007). *Way of the Turtle: The Secret Methods that Turned Ordinary People into Legendary Traders.* McGraw-Hill."
   - "Donchian, R. D. (1960). *High Finance in Copper.* Financial Analysts Journal."
   - "ringoshinnytech/tqsdk-strategies (GitHub open-source reference)"
-updated: 2026-12-10
+updated: 2026-12-19
 summary: "以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。"
 ---
 
@@ -65,10 +65,11 @@ $$\text{Unit} = \left\lfloor \frac{0.01 \times \text{Equity}}{N_t \times \text{D
 - **宽幅震荡市连续止损（Whipsaw）**：在宏观无主线的高波动震荡期（如 2015–2016 年部分大宗商品），频繁触发入场并被 $2N$ 止损，产生持续“锯齿型”回撤。
 - **隔夜跳空穿价风险**：若品种遭遇涨跌停封板或重大突发新闻跳空，实际成交价可能远差于 $2N$ 止损线，单笔亏损远超预设的 $2\%$ 净值预算。
 - **金字塔加仓的尾部反噬**：4 Units 满仓后若遭遇 V 型反转，即便止损随之上移，回吐利润与冲击成本仍十分剧烈。
+- **加密永续合约迁移陷阱：资金费率逆风与滚动流动性截断**：把海龟突破照搬到加密永续时，单品种多头突破在牛市拥挤期往往持续支付正向资金费率（carry drag），拉长水下时间；机械扩展到全市场尾部小币种又会引入插针假突破与高度同涨同跌的相关性伪分散。在等权、等方差与平均两两相关性近似下，加密截面的有效独立下注宽度受公式 $\text{BR}_{\text{eff}} = N / (1 + (N - 1)\bar{\rho})$ 约束，因此应优先用按时点（PIT）滚动成交额排名截断流动性池（并将当时在池、后来退市的合约纳入历史池以防幸存者偏差），同时严格保留原版同方向相关性组不超过 6 Units 的上限。
 
 ## 关联卡片
 
-[时间序列动量（趋势跟踪）](time-series-momentum.md) · [EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md) · [Dual Thrust 日内区间突破](dual-thrust.md) · [波动率管理组合](volatility-targeting.md) · [期货换月与连续合约复权](../commodities/futures-roll-and-continuous-contracts.md)
+[时间序列动量（趋势跟踪）](time-series-momentum.md) · [EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md) · [Dual Thrust 日内区间突破](dual-thrust.md) · [波动率管理组合](volatility-targeting.md) · [期货换月与连续合约复权](../commodities/futures-roll-and-continuous-contracts.md) · [主动管理基本定律与有效下注宽度](../../05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md) · [资金费率套息 / 期现基差](../crypto/funding-rate-basis.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。历史回测不代表未来收益。

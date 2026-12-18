@@ -13,7 +13,8 @@ sources:
   - "Harvey, C. R., Hoyle, E., Rattray, S., Sargaison, M., Taylor, D. & van Hemert, O. (2019). *The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?* Journal of Portfolio Management / SSRN 3383173 (Man Institute)."
   - "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-17
+  - "Salt Financial (2025-06). *Intraday Volatility Control in Tumultuous Markets.* (saltfinancial.com)"
+updated: 2026-12-19
 summary: "利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。"
 ---
 
@@ -95,6 +96,7 @@ $$w_{\text{static}} = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{\t
 1. **低波平静期的突袭式黑天鹅闪崩（1987 年黑色星期一、2018 年 2 月、2020 年 2 月下旬）**：崩盘前夜市场往往极度平静，波动率目标模型已将敞口推升至 $w_{\max}$（如 $1.5\times$）；突发单日 $-8\%$ 至 $-20\%$ 闪崩时，模型以最大杠杆硬接第一波重锤，随后才因波动率飙升被迫在低位砍仓。
 2. **高波见底后的 V 型暴力反弹踏空（2020 年 4 月、2009 年 4 月）**：市场刚经历极端崩盘后，20 日滚动波动率仍停留在 $50\%\text{–}80\%$ 的历史高位，策略被迫将股票仓位压死在 $15\%\text{–}25\%$；若央行紧急救市触发迅速 V 型反弹，组合严重踏空修复行情，拉长回撤修复周期。
 3. **系统性踩踏与顺周期放大效应**：随着数千亿美元养老金、风险平价基金与险资变额年金采用同质化波动率目标规则，市场单日下跌推高已实现波动率后，会触发机械式集中抛售进一步砸盘，形成内生负反馈并抬高实际平仓滑点。
+4. **2025 年 4 月关税冲击与 V 型反弹反例（对称波动率踏空）**：Salt Financial (2025-06，策略指数/回测研究，不视为全行业真实成交统计) 记录 2025-04-02 关税抛售时 SPY 22 日历史波动率（HV）为 `20.3%`，随后 2025-04-09 宣布 90 天暂停关税后单日暴涨 **`+10.5%`**；因对称波动率不区分涨跌方向，巨量上涨同样把 HV 推升至 `30%–50%` 区间，迫使波动率控制策略维持低杠杆并大幅跑输反弹基准（跨族群联动机制见 [跨族群规则化资金流同步耦合](../../04-execution-microstructure/systematic-cohorts-coupled-flows-and-deleveraging.md)）。
 
 ## 原始研究与文献
 
@@ -102,7 +104,8 @@ $$w_{\text{static}} = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{\t
 - Harvey, C. R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & van Hemert, O. (2018). *The Impact of Volatility Targeting.* Journal of Portfolio Management, 45(1), 14-33.
 - Harvey, C. R., Hoyle, E., Rattray, S., Sargaison, M., Taylor, D. & van Hemert, O. (2019). *The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?* SSRN 3383173.
 - Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1), 95-117.
+- Salt Financial (2025-06). *Intraday Volatility Control in Tumultuous Markets.* (saltfinancial.com).
 
 ## 关联卡片
 
-[趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md) · [12 个回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md) · [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md) · [量化核心术语表](../../01-foundations/glossary.md)
+[趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md) · [12 个回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md) · [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md) · [量化核心术语表](../../01-foundations/glossary.md) · [跨族群规则化资金流同步耦合](../../04-execution-microstructure/systematic-cohorts-coupled-flows-and-deleveraging.md) · [固定权重机构月末/季末再平衡流](fixed-weight-rebalancing-tdf-and-pension-flows.md)

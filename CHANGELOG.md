@@ -2,6 +2,12 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.5.1 · 2026-12-19（372 篇）
+
+- **新增（`sys-aleph-tx-architecture`）**：实读 `AlephTX/aleph-tx`（MIT，`HEAD cd33f7b`）源码，提炼 Go+Rust 64B Seqlock ABI 与两级退避、消费型 Typestate + RAII `ReleaseGuard`、`UnifiedOms` 最坏敞口守恒、`Liquidity/Risk Domain` 隔离与 `flock` 单次封存评估网关 / 8 工具纯 stdlib 只读审计 MCP
+- **新增（约束驱动机械资金流专题 5 篇）**：`exec-systematic-cohorts-coupled-flows-and-deleveraging`、`exec-dealer-inventory-identification-gex-vanna-charm`、`strat-systematic-option-supply-jheqx-collar-and-covered-call-etfs`、`strat-fixed-weight-rebalancing-tdf-and-pension-flows`、`exec-passive-indexing-reconstitution-elasticity-and-counterparty-ledger`
+- **优化与合入**：补入 2026 年 OKX/Bybit 迁入 AWS 东京（`ap-northeast-1`）与 2025-04-15 单区宕机风险至 `strat-cross-venue-lead-lag-arbitrage`；补入加密永续资金费率逆风与滚动流动性池至 `strat-turtle-donchian-breakout`；精选合入 4 条闭式/工程原语至 `wf-rag-and-llm-in-quant-research`；同步更新 `sys-open-source-quant-projects-landscape`、`sys-live-oms-reconciliation-and-recovery` 及 8 张机械资金流相关存量卡互链
+
 ## v1.5.0 · 2026-12-17（366 篇）
 
 - **全库体检与图谱加固**：针对 `v1.3.0→v1.4.9` 累积新增的 44 篇新卡与全库 366 篇卡片执行周期性结构整理，为全部 10 张单入链弱连接卡与近期专题对补齐 33 条双向互链（全库内链 `2,754 → 2,787`，0 孤岛）

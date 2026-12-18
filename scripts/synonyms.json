@@ -2687,5 +2687,33 @@
     "循环贷",
     "健康因子",
     "拐点利率"
+  ],
+  [
+    "vol-control",
+    "systematic-flows",
+    "trigger-table",
+    "波动率控制",
+    "去杠杆共振",
+    "触发价位表"
+  ],
+  [
+    "dealer-inventory",
+    "open-close",
+    "signed-flow",
+    "做市商持仓"
+  ],
+  [
+    "jheqx",
+    "collar-roll",
+    "buffer-etf",
+    "领口展期",
+    "缓冲etf"
+  ],
+  [
+    "russell-reconstitution",
+    "target-date-funds",
+    "index-reconstitution",
+    "半年度重构",
+    "目标日期基金"
   ]
 ]

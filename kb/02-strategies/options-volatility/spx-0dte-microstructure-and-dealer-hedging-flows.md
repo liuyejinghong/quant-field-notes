@@ -182,3 +182,5 @@ $$
 - [无模型 VIX 计算与方差互换复制](vix-model-free-calculation.md)
 - [宏观日历、FOMC / CPI 与 OpEx](../multi-asset/macro-calendar-fomc-cpi-opex.md)
 - [期权行权、指派、Pin Risk 与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
+- [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](../../04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md)
+- [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
