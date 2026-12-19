@@ -121,6 +121,7 @@ Maker-Only 跨所对冲（post-only 开仓 + 主所市价对冲 + post-only 平�
 
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](crypto-cross-exchange-funding-arb.md)
 - [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](../../04-execution-microstructure/retail-zero-fee-market-making.md)
+- [Perp DEX 做市微结构：费率/延迟二元权衡、防毒流排序与拥塞配额博弈](../../04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md)
 - [CEX 交易费率优化与交易对选择策略](../../04-execution-microstructure/cex-fees-and-symbol-selection.md)
 - [跨市场领先-滞后（Lead-Lag）套利与防御：价格发现层级、延迟悬崖与毒流博弈](../market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](crypto-grid-trading.md)

@@ -12,7 +12,8 @@ sources:
   - "Cartea, Á., Jaimungal, S., & Penalva, J. (2015), Algorithmic and High-Frequency Trading, Cambridge University Press"
   - "Oxford-Man Institute Empirical Studies on Passive Fill Probability vs. Post-Fill Returns in Perpetual Swaps"
   - "QuestDB & ClickHouse Post-Trade Markout ASOF JOIN Engineering Patterns"
-updated: 2026-12-12
+  - "External Public On-Chain Perp DEX Market-Making Ledger Observation (Anonymized, 4.5-day / 6,200+ fills sample)"
+updated: 2026-12-19
 summary: "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。"
 ---
 
@@ -60,7 +61,17 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 
 ---
 
-## 4. 工程落地：构建生产级 Markout 审计管道
+## 4. 反直觉实证模式：「高胜率但毛亏」的链上做市账本解剖
+
+> **样本口径声明**：以下数据来自**外部公开链上账本观测（严格脱敏单户样本，非跨周期普适均值）**——账户本金约 `$1k`、连续运行 4.5 天、`6,200+` 笔成交、名义成交额约 `$1.68M`、Maker 占比 `84%–99.8%`（运行于付费加速档：`0.4 bps` Maker / `2.8 bps` Taker）。该账本浓缩了小资金高频做市中最具欺骗性的三类逆向选择形态：
+
+1. **「高胜率、负毛利」的典型毒流指纹**：该账户在 `BTC` 某段 `113` 笔成交样本中（`99.1%` Maker、中位持仓仅 `10s`），**平仓回合胜率高达 `75.6%`，但扣费前毛盈亏仍为负（`-0.21 bps`/成交额）**。病因正是典型的负偏态“小赚大亏”：绝大多数噪音流成交只赚取微薄半价差，而不到四分之一被知情脉冲打穿的逆向成交，在 10 秒内造成的单笔亏损足以吞噬前面全部盈利——这直接证伪了“胜率高 = 报价健康”的直觉。
+2. **品种毛利分化与付费加速档费率截断**：同一套做市逻辑在 `US100` / `QQQ` / `XAU` 等有外部传统主盘锚定、链上专业 MM 竞争相对较弱的品种上，能录得微弱正毛捕捉（约 `+0.21 ~ +0.40 bps`/成交额）；但在付费加速档 `0.4 bps`/边的 Maker 费率下，正毛利仍被手续费完全吃穿。能否盈利不仅取决于是否跑出正 Markout，更取决于毛捕捉能否跨过“换取快撤单所支付的费率地板”（详见 [Perp DEX 做市微结构](perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md)）。
+3. **Taker 尾部事故主导账本亏损**：整份账本中仅占约 `16%` 成交额的 Taker 强平/去库存操作，贡献了**全部毛亏与近六成手续费**（其中包含单小时 `SOL` 放量 `$134k` 的异常吃单事故）。在 Markout 与损益审计中，必须将**被动 Maker 账本**与**主动 Taker 应急去库存账本**物理拆离：否则一次失控的 Taker 强平循环或异常放量，会同时淹没策略在正常时段的真实报价质量与真正的风控死穴。
+
+---
+
+## 5. 工程落地：构建生产级 Markout 审计管道
 
 1. **必须用原生主动成交标志，禁用启发式猜方向**：
    - 在加密与衍生品交易所中，务必记录交易所原生推送的 `is_buyer_maker` / 主动方字段；使用 Lee-Ready 或 Tick Rule 推断方向在高频波动期会产生 10%–25% 的符号误判，足以扭曲整条 Markout 曲线。
@@ -71,7 +82,7 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 
 ---
 
-## 5. 失效方式与常见陷阱
+## 6. 失效方式与常见陷阱
 
 - **用本地慢盘口 `Mid-Price` 算 Markout 造成自欺**：在小所或链上 DEX 上，成交后 500ms 本地盘口还没来得及跟跌，表面看 Markout 为正；一旦对齐高流动性主场（如币安现货/永续）的同步中间价，才发现成交瞬间就已经亏了 2 bps。
 - **忽略撤单失败（Cancel-Reject）的幸存偏差**：盘口剧烈跳动时，你发出撤单但因网络抖动被拒绝而被动成交的那批单子，往往贡献了全场最毒的负 Markout，必须在审计中单独标红归类。
@@ -84,6 +95,7 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 - [高频回测中的概率队列位置与双边延迟建模（含 Taker 成交条件化逆向选择）](queue-position-and-latency-modeling.md)
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)
 - [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](retail-zero-fee-market-making.md)
+- [Perp DEX 做市微结构：费率/延迟二元权衡、防毒流排序与拥塞配额博弈](perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [跨市场领先-滞后（Lead-Lag）套利与防御](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [滑点分解与交易成本分析（TCA）](slippage-decomposition-tca.md)

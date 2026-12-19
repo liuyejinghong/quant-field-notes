@@ -82,6 +82,7 @@ summary: "同一资产在不同交易所存在毫秒至秒级价格发现滞后�
 ## 关联卡片
 
 - [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](../../04-execution-microstructure/retail-zero-fee-market-making.md)
+- [Perp DEX 做市微结构：费率/延迟二元权衡、防毒流排序与拥塞配额博弈](../../04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md)
 - [Markout 曲线与逆向选择实证审计](../../04-execution-microstructure/markout-and-adverse-selection-audit.md)
 - [订单流 / 订单簿失衡（OFI 与 OBI）](order-book-imbalance.md)
 - [高频回测中的概率队列位置与双边延迟建模](../../04-execution-microstructure/queue-position-and-latency-modeling.md)

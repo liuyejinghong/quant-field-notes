@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-19** `[expand]`：完成 Perp DEX 做市微结构定向一手核查与增补（Lighter / Hyperliquid / Paradex / dYdX v4 截至 2026-12 官方文档；全库由 **372 张 → 373 张**，`STYLES.md` 保持 100% 覆盖）：
+  - `exec-perp-dex-market-making-microstructure-and-fee-latency-tradeoff`（新建）：系统梳理 Lighter（`Standard` / `Plus` / `Advanced` 与 LIT 质押/Fee Credits、非对称 300ms/140ms Speed Bump、Volume Quota）、Hyperliquid（14 日加权量与现货 2×、0 Maker 与 0.5%–3.0% 负返佣门槛、HYPE 质押折扣、Cancel-First + ALO 优先、Order Priority 0–8 bps≈45ms/bp 与 ALO 400ms 尾窗、Gossip Priority 3 分钟荷兰拍≈20ms/档、成交额配额与拥塞按 Maker 份额分块空间）及 Paradex（Retail 0/0 + 300ms 双向减速带 + RPI 流隔离）/ dYdX v4 横评，界定小资金 vs 专业 MM 及 BTC/SOL vs RWA 品种可行性边界。
+  - `exec-retail-zero-fee-market-making`（修正）：纠偏第 1 节表格将 Lighter 标准账户误作无延迟代价 0/0 基准的问题，补入 `Standard`（300ms 撤单减速带）vs `Advanced`（0ms 撤单但 0.4/2.8 bps 费率）二元权衡与交叉引用。
+  - `exec-markout-and-adverse-selection-audit`（合入）：新增脱敏外部公开链上做市账本逆向选择诊断（BTC 高胜率 75.6% 仍负毛利 `-0.21 bps`、US100/QQQ/XAU 微弱正毛利被 0.4 bps Maker 费截断、~16% Taker 尾部事故主导亏损与近六成手续费），同步补齐 3 张存量卡双向互链。
+
 - **2026-12-19** `[expand]`：完成约束驱动机械资金流生态专题 `/ethan-scan`（3 轨 `ethan-stage0` 并行调研 + 联网一手复核 + `gh api` 源码审计；全库由 **367 张 → 372 张**，`STYLES.md` 保持 100% 覆盖），新增 5 张正交主卡并落实 8 处存量卡增量合入与互链：
   - `exec-systematic-cohorts-coupled-flows-and-deleveraging`（新建）：跨族群（CTA / Vol-Control / Risk Parity / LETF / 做市商 / 固定权重再平衡）统一反应函数与执行时钟、波动率低起点非线性去杠杆（精确式 vs 线性近似）、耦合放大系数、2020-03/2024-08/2025-04 案例及卖方触发价位表失真解剖。
   - `exec-dealer-inventory-identification-gex-vanna-charm`（新建）：带符号库存 Delta 对冲流分解（含虚值 Put Vanna 符号数值校验）、`GEX_1%` / Zero-Gamma Flip、Signed Open-Close vs Total OI 启发式、`rs-monographs/0dte-options-gex-python` 与 `itsfabtrading/Gex-Multi` 源码审计、2021 GME SEC 报告与学界争议及 Vanna/Charm 边界。
