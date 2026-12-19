@@ -189,3 +189,4 @@ $$
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](../../06-research-systems/china-futures-cta-engineering-vnpy.md)
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
 - [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](../options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md)
+- [指数期现无套利带、ADR/DLC 跨时区偏离与高频 StatArb 的 Epps 失真](index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect.md)

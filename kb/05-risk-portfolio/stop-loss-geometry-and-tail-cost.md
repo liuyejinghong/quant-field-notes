@@ -96,3 +96,4 @@ $$\Delta \mathbb{E}[r \mid \text{MFE} \ge r_{\text{tp}}] = p_{\text{rev}}(\alpha
 - [回撤与崩盘：回撤数学与恢复代价](drawdown-circuit-breakers-and-exit.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
 - [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](../09-indicators-factors/smart-money-concepts-fvg-ob.md)
+- [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](intraday-prop-risk-dll-flat-overnight-and-session-gating.md)

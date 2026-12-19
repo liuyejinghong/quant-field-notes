@@ -79,3 +79,5 @@ Israelov & Nielsen (2015, *Financial Analysts Journal*) 拆解了 CBOE S&P 500 B
 - [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk 与 AM/PM 结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [交易者的期权数学](../../01-foundations/options-math.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [期权无套利平价深水区：Conversion/Reversal、Jelly Roll、Dividend Play 与 Box 融资](options-parity-conversion-jelly-roll-dividend-play-and-box-financing.md)
+- [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)

@@ -178,3 +178,5 @@ $$
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../09-indicators-factors/smart-money-concepts-fvg-ob.md)
 - [暗池（ATS）与加密 Block RFQ 微结构](dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md)
+- [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md)
+- [做市引擎在线校准、队列价值与内部化带：强度拟合、改单迟滞与跨所对冲](mm-online-calibration-queue-value-and-internalization.md)

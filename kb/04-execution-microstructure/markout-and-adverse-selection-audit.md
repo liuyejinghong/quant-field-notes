@@ -102,3 +102,4 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](trader-taxonomy-zero-sum-and-dealer-spread-economics.md)
 - [深度学习限价订单簿预测（DeepLOB / TLOB）与实盘落地边界](../06-research-systems/deep-lob-and-transformer-microstructure.md)
+- [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md)

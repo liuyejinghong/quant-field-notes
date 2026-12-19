@@ -13,7 +13,7 @@ sources:
   - "Limkriangkrai, M., Chai, D. & Zheng, X. (2023), Market intraday momentum: APAC evidence, Pacific-Basin Finance Journal, Vol. 80, 102086"
   - "Mesfin, M. (2026), Structural Limits of OHLCV-Based Intraday Momentum Signals in MNQ Futures: A Systematic Falsification Study, arXiv:2605.04004 (preprint, not peer reviewed), https://arxiv.org/abs/2605.04004"
 updated: 2026-12-19
-summary: "Gao et al. (2018) 首半小时收益正向预测尾盘半小时收益，高波、高量与衰退日更强；但该效应在亚太不普遍、COVID 期间减弱，纯 OHLCV 规则在期货前推检验中多数未过摩擦与稳定性门槛，不可跨市场跨年照搬。"
+summary: "Gao et al. (2018) 首半小时收益正向预测尾盘半小时收益，高波、高量与衰退日更强；但该效应在亚太不普遍、亚太在 COVID 期间减弱（美国仍稳健），纯 OHLCV 规则在期货前推检验中多数未过摩擦与稳定性门槛，不可跨市场跨年照搬。"
 ---
 
 # 市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推边界

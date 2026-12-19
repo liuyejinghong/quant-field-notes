@@ -119,3 +119,4 @@ $$L_{\max} = \frac{R}{d_{\text{stop}}}, \qquad d_{\text{stop}} \geq k \cdot \sig
 - [加密货币趋势跟踪](../02-strategies/crypto/crypto-trend-following.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](../04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md)
 - [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
+- [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](intraday-prop-risk-dll-flat-overnight-and-session-gating.md)

@@ -127,3 +127,4 @@ SBE 是交易所二进制协议的事实标准，其 C++ 代码生成器（`sbe-
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](deterministic-event-replay-and-shadow-mirroring.md)
 - [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md)
 - [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](exchange-matching-engine-architecture.md)
+- [AlephTX/aleph-tx 架构审计：跨语言共享内存 Seqlock、消费型 Typestate OMS 与封存评估网关](aleph-tx-architecture.md)

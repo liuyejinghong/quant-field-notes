@@ -104,3 +104,4 @@ $$
 - [固定权重机构月末/季末再平衡流：目标日期基金（TDF）与养老金逆向对冲](../02-strategies/multi-asset/fixed-weight-rebalancing-tdf-and-pension-flows.md)
 - [夹缝市场理论：机构容量约束、资金规模递减效应与一人量化甜蜜区](../06-research-systems/capacity-constrained-niche-markets-and-small-capital-edge.md)
 - [美股订单路由、Wholesaler 内部化与 PFOF](us-equity-order-routing-pfof-and-internalization.md)
+- [ETF 一二级市场套利与授权参与人（AP）申赎机制：公允净值、流动性错配与失效边界](../02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md)

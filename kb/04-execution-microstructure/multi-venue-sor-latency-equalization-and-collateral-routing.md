@@ -300,3 +300,5 @@ flowchart TD
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](../02-strategies/crypto/crypto-cross-exchange-funding-arb.md)
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](slippage-decomposition-tca.md)
 - [多交易所统一抽象层的语义泄露与能力矩阵架构](../06-research-systems/multi-venue-adapter-semantic-leaks-and-capability-matrix.md)
+- [非对称减速带（Asymmetric Speed Bump）微观结构均衡、幽灵流动性与跨所负外部性](asymmetric-speed-bumps-and-fragmented-liquidity-externalities.md)
+- [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md)

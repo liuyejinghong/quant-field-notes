@@ -88,3 +88,5 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](pro-rata-matching-overquoting-and-queue-games.md)
 - [倒挂费率场所（Inverted Venues）、复杂订单类型与队列经济学](inverted-venues-complex-order-types-and-queue-economics.md)
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)
+- [做市引擎在线校准、队列价值与内部化带：强度拟合、改单迟滞与跨所对冲](mm-online-calibration-queue-value-and-internalization.md)
+- [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](l3-mbo-iceberg-detection-and-passive-absorption.md)

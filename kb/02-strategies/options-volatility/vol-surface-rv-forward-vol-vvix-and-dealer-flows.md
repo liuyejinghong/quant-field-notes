@@ -158,3 +158,4 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [随机波动率：Heston / SABR 与校准](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](autocallable-snowball-dealer-hedging-and-crashes.md)
+- [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)

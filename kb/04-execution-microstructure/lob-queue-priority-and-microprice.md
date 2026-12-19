@@ -73,3 +73,5 @@ summary: "限价订单簿通过价格-时间（FIFO）或按比例（Pro-Rata）
 - [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](pro-rata-matching-overquoting-and-queue-games.md)
 - [隐含订单与多腿订单簿微结构：CME 隐含引擎、美股期权 COB 与加密组合簿](implied-orders-and-multi-leg-orderbook-microstructure.md)
 - [高频市场操纵的微观足迹与防御：Spoofing、Layering、Quote Stuffing、Momentum Ignition 及加密跨市场红线](spoofing-layering-quote-stuffing-and-defense.md)
+- [做市引擎在线校准、队列价值与内部化带：强度拟合、改单迟滞与跨所对冲](mm-online-calibration-queue-value-and-internalization.md)
+- [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](l3-mbo-iceberg-detection-and-passive-absorption.md)

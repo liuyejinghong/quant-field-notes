@@ -56,7 +56,7 @@ Hyperliquid 最高杠杆区间为 `3–40×`，维持保证金率 MM 等于最�
 
 $$\text{liq}_{\text{price}} = P - \text{side}\cdot\frac{M_{\text{avail}}}{Q\cdot(1 - l\cdot\text{side})},\qquad l = \frac{1}{\text{MAINTENANCE}_{\text{LEVERAGE}}}$$
 
-其中 $P$ 为当前标记价；$\text{side} = +1$（多）或 $-1$（空）；$M_{\text{avail}} = \text{account\_value} - \text{MM}_{\text{required}}$（全仓）或 $\text{isolated\_margin} - \text{MM}_{\text{required}}$（逐仓）；$Q$ 为仓位规模；$l = 1/\text{MAINTENANCE\_LEVERAGE}$，由清算价所在保证金档位的维持保证金率决定，全仓模式下与用户自选杠杆无关。杠杆越高时，强平价离当前价越近主要通过**更小的 $M_{\text{avail}}$** 实现；在固定 $M_{\text{avail}}$ 下，更小的 $l$ 会使多头的 $1 - l$ 增大、从而把强平价推近（`1 - l` 增大），但会使空头的 $1 + l$ 减小、从而把强平价推远（`1 + l` 减小）。标记价一旦受现货源或盘口状态影响发生跳变，强平价会同步被推近。
+其中 $P$ 为当前标记价；$\text{side} = +1$（多）或 $-1$（空）；$M_{\text{avail}} = \text{account\_value} - \text{MM}_{\text{required}}$（全仓）或 $\text{isolated\_margin} - \text{MM}_{\text{required}}$（逐仓）；$Q$ 为仓位规模；$l = 1/\text{MAINTENANCE\_LEVERAGE}$，由清算价所在保证金档位的维持保证金率决定，全仓模式下与用户自选杠杆无关。杠杆越高时，强平价离当前价越近主要通过**更小的 $M_{\text{avail}}$** 实现；在固定 $M_{\text{avail}}$ 下，更小的 $l$ 会使多头的 $1 - l$ 增大、从而把强平价推近，但会使空头的 $1 + l$ 减小、从而把强平价推远。标记价一旦受现货源或盘口状态影响发生跳变，强平价会同步被推近。
 
 ### 2.2 两阶段清算：先砸盘口，再转交 HLP
 

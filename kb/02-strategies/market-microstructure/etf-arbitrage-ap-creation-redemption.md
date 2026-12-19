@@ -95,3 +95,5 @@ Haddad, Moreira & Muir（2021，*RFS*）研究了 2020 年 3 月新冠流动性�
 - [数字资产财库（DAT）币股 mNAV 溢价与稀释博弈](../equities/digital-asset-treasury-mnav-and-dilution.md)
 - [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
 - [港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶段价限与阶梯价位表新规](../../04-execution-microstructure/hkex-microstructure-cbbc-mce-cas-and-trading-frictions.md)
+- [指数期现无套利带、ADR/DLC 跨时区偏离与高频 StatArb 的 Epps 失真](../multi-asset/index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect.md)
+- [被动指数重构、需求弹性与现代对手方实证账本：量化到底在赚谁的钱](../../04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md)

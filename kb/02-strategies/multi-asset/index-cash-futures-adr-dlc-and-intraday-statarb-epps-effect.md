@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
 markets: [equities, futures, crypto-perp]
-tags: [index-arbitrage, cash-futures-basis, adr, dual-listed, epps-effect, hayashi-yoshida, statistical-arbitrage, microstructure]
+tags: [index-arbitrage, cash-futures-basis, adr, dual-listed, epps-effect, hayashi-yoshida, stat-arb, microstructure]
 evidence: peer-reviewed
 sources:
   - "MacKinlay, A. C. & Ramaswamy, K. (1988), Index-Futures Arbitrage and the Behavior of Stock Index Futures Prices, The Review of Financial Studies, 1(2), 137-158, https://academic.oup.com/rfs/article-abstract/1/2/137/1618108"

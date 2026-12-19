@@ -186,3 +186,4 @@ CI 侧可以固化为两条门禁：
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)：回放与影子能力在交付阶段中的位置。
 - [Jane Street 交易系统工程与增量计算 DAG：类型驱动边界、Incremental 稳定化、GC 尾延迟与反归纳市场观](jane-street-trading-systems-engineering-and-incremental-dag.md)：类型驱动边界与确定性 Expect Tests 的工程范式对照。
 - [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](exchange-matching-engine-architecture.md)：交易所端 `operlog` 重放局限与状态变更 `binlog` 组提交恢复架构对照。
+- [AlephTX/aleph-tx 架构审计：跨语言共享内存 Seqlock、消费型 Typestate OMS 与封存评估网关](aleph-tx-architecture.md)：多语言共享内存 Seqlock、确定性消费型 Typestate OMS 与封存评估网关的工程实现对照。

@@ -86,7 +86,7 @@ $$\text{Net} = s - n \times c$$
 
 ### 3.2 大宗永续的展期规则
 
-链上 WTI 永续的指数按每日 20% 权重从近月滚向次月合约。当 5 月 WTI 为 \$112、6 月为 \$98 时，指数每天机械下降约 \$2.8，这一漂移会直接进入资金费率的计算——**持仓期间指数的“无信息漂移”会伪装成费率收益或成本**，做资费对冲时必须把展期项单独剥离。
+历史上链上 WTI 永续曾按每日 20% 权重滚仓；截至 2026-10-22 `WTI/NATGAS/XCU` 已转 RedStone 定价，当前线性滚仓示例仅对 `BRENTOIL/GASOIL` 成立。当 5 月 WTI 为 \$112、6 月为 \$98 时，指数每天机械下降约 \$2.8，这一漂移会直接进入资金费率的计算——**持仓期间指数的“无信息漂移”会伪装成费率收益或成本**，做资费对冲时必须把展期项单独剥离。
 
 ### 3.3 盘前合约的 Rebase 门槛
 
@@ -171,3 +171,4 @@ Hyperliquid HIP-3 允许第三方质押后部署永续市场，其官方架构�
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../../05-risk-portfolio/futures-and-margin-sizing.md)
 - [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](../../04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md)
 - [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL 流动性风险](../../04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)
+- [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](../../04-execution-microstructure/rwa-24x7-perp-market-making-and-cross-world-hedging.md)

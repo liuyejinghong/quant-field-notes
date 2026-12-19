@@ -2,9 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## v1.5.2 · 2026-12-19（387 篇）
+## v1.6.0 · 2026-12-19（387 篇）
 
-- **新增（Wave V 日内交易、套利与主动做市深水区 8 篇）**：`exec-mm-online-calibration-queue-value-and-internalization`、`exec-rfq-dealer-pricing-engine-hit-ratio-and-winners-curse`、`exec-multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage`、`strat-options-parity-conversion-jelly-roll-dividend-play-and-box-financing`、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`、`strat-market-intraday-momentum-first-to-last-half-hour`、`exec-l3-mbo-iceberg-detection-and-passive-absorption`、`risk-intraday-prop-risk-dll-flat-overnight-and-session-gating`
+- **全库周期性体检与图谱加固**：针对 `v1.5.0→v1.6.0` 累积新增的 21 篇新卡与全库 387 篇卡片完成结构整理，清零全部 `in=1` 弱连接卡并补齐 29 条双向互链（全库内链 `2,967 → 2,996`，0 孤岛）；清理 `scripts/synonyms.json` 6 个跨义/泛词（`doctor` 告警 `115 → 104`），归一 3 处语义近重复标签，修正 `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb` WTI 滚仓跨卡口径与 3 处 Wave U 遗留微瑕，同步压缩本地 `qmd` 向量索引回收孤儿分片
+- **新增（Wave V 日内交易、高频套利与主动做市深水区 8 篇）**：`exec-mm-online-calibration-queue-value-and-internalization`、`exec-rfq-dealer-pricing-engine-hit-ratio-and-winners-curse`、`exec-multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage`、`strat-options-parity-conversion-jelly-roll-dividend-play-and-box-financing`、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`、`strat-market-intraday-momentum-first-to-last-half-hour`、`exec-l3-mbo-iceberg-detection-and-passive-absorption`、`risk-intraday-prop-risk-dll-flat-overnight-and-session-gating`
 - **新增（Wave U + Perp DEX 微结构 7 篇）**：`exec-perp-dex-market-making-microstructure-and-fee-latency-tradeoff`、`exec-perp-dex-protocol-vaults-hlp-llp-megavault-gmx`、`exec-crypto-rpi-orderflow-segmentation-and-anti-toxic-design`、`exec-asymmetric-speed-bumps-and-fragmented-liquidity-externalities`、`exec-rwa-24x7-perp-market-making-and-cross-world-hedging`、`exec-onchain-clob-architectures-consensus-zk-verifiable-and-fba`、`exec-onchain-clob-validator-mev-and-l1-escape-hatch-mechanics`
 - **优化与合入**：修正 `exec-retail-zero-fee-market-making` 的 Lighter 减速带权衡；补齐 `ind-volume-profile-and-footprint-microstructure`、`ind-cvd-and-order-flow-delta`、`strat-crypto-liquidation-cascade-reversal`、`exec-avellaneda-stoikov-and-glft-mm`、`exec-dark-pools-ats-pinging-and-crypto-rfq-adverse-selection`、`exec-markout-and-adverse-selection-audit`、`case-2025-jelly-oracle-and-usde-collateral-cascade` 与 `exec-mm-token-loan-call-option-and-operator-terms` 增量锚点及双向互链
 

@@ -159,3 +159,4 @@ $$
 - [主经纪商融资与组合保证金架构：Reg T / TIMS / SPAN 2、140% 再抵押与 Equity TRS](../05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)
 - [案例尸检：Archegos 2021（TRS 隐匿杠杆与多 PB 火售）](../07-postmortems-cases/case-archegos-2021-trs-hidden-leverage-and-pb-fire-sale.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根定律](market-impact-kyle-amihud-sqrt.md)
+- [期权无套利平价深水区：Conversion/Reversal、Jelly Roll、Dividend Play 与 Box 融资](../02-strategies/options-volatility/options-parity-conversion-jelly-roll-dividend-play-and-box-financing.md)

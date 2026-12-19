@@ -204,3 +204,4 @@ Coinbase Markets Trading Rules、OKX Singapore 风险披露与 Bybit 条款均�
 - [A 股程序化交易报告与高频交易规则](china-program-trading-reporting-and-hft-rules.md)
 - [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md)
 - [确定性事件回放与影子镜像](../06-research-systems/deterministic-event-replay-and-shadow-mirroring.md)
+- [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](l3-mbo-iceberg-detection-and-passive-absorption.md)

@@ -5,7 +5,7 @@ domain: 04-execution-microstructure
 subdomain: market-making
 kind: concept
 markets: [crypto-perp, crypto-spot]
-tags: [rpi, orderflow-segmentation, retail-price-improvement, hyperliquid, bybit, okx, paradex, bitget, toxic-flow]
+tags: [rpi, orderflow-segmentation, hyperliquid, bybit, okx, paradex, bitget, toxic-flow]
 evidence: empirical
 sources:
   - "Bybit Help Center — Retail Price Improvement (RPI) Order (https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order, 2026-07-30 扩展公告)"

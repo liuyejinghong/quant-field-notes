@@ -96,3 +96,4 @@ summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；�
 - [伦敦开盘区间突破](../currencies/london-session-breakout.md)
 - [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md)
 - [回测引擎真实度 6 大失真陷阱](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推边界](../multi-asset/market-intraday-momentum-first-to-last-half-hour.md)

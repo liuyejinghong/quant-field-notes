@@ -174,3 +174,4 @@ Dao, McGroarty & Urquhart (2016, *Journal of Multinational Financial Management*
 - [OTC 外汇微结构：Last Look 期权、聚合器泄漏与做市商内部化](../../04-execution-microstructure/otc-fx-microstructure-last-look-and-internalization.md)
 - [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](../../06-research-systems/mtf-resampling-causality-trading-calendars-and-dst.md)
 - [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)
+- [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](../../04-execution-microstructure/rwa-24x7-perp-market-making-and-cross-world-hedging.md)
