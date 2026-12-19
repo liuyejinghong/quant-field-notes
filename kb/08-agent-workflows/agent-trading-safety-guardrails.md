@@ -14,7 +14,8 @@ sources:
   - "himself65/finance-skills (MIT; `opencli-plugins/hyperliquid/lib/api.js`、`opencli-plugins/tradingview/lib/cookies.js` 源码审计)"
   - "alpacahq/alpaca-mcp-server (MIT, v2.4.1; `src/alpaca_mcp_server/{server,security,toolsets,tool_registry,overrides,market_data_overrides,cli,readme_docs}.py` 源码审计)"
   - "Interactive Brokers Official MCP Documentation (`interactivebrokers.com` / `ibkrguides.com`: `mcp-public` 端点、Review & Approve 与现金 AI Partition 隔离机制)"
-updated: 2026-12-14
+  - "FMZ Digest 11106, 把熬鹰战法拆成AI状态机，实盘跑了两天聊聊这套框架 (2026-12-04), ianzeng123, https://www.fmz.com/digest-topic/11106（作者 2 天模拟盘架构演示，不构成业绩证据）"
+updated: 2026-12-19
 summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。"
 ---
 
@@ -64,6 +65,18 @@ summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的
 2. **托管券商 MCP 的账户侧物理隔离范式（Interactive Brokers 官方 MCP）**：
    - IBKR 托管端点（`https://api.ibkr.com/v1/api/mcp-public`）在券商侧将写权限拆分为两档：**Review & Approve**（Agent 仅起草委托单，必须人工确认放行）与 **Autonomous Trading**（限定在独立出资的现金 **AI Partition** 内运行，仅限合格个人非融资账户，允许股票/ETF/上市期权的基础订单类型，在券商侧硬性禁用仙股、卖空、碎股与依赖保证金的复杂期权策略，且可在 Client Portal 随时撤销授权）。
 3. **落地铁律**：若在工作流中接入本地开源券商 MCP，研究阶段必须通过环境变量白名单（`ALPACA_TOOLSETS` 按工具组粒度过滤）**彻底剔除含写操作的工具组（`trading`、`account`、`locates` 及 `watchlists`）**，将外部文本/新闻抓取与任何可下单会话物理拆分为独立进程与凭证；任何实盘自动写操作必须落在券商物理现金分区或独立确定性前置风控网关之后，绝不依赖 MCP 输出信封里的警告文本兜底。
+
+---
+
+## 事件驱动 AI 状态机 + 确定性风控外壳（FMZ 11106）
+
+FMZ 11106（作者 ianzeng123，2026-12-04）把主观“熬鹰”交易流程拆成事件驱动状态机：新闻与盘面异动先经本地清洗与路由，大模型只负责推演方向与理由，仓位、止损和下单全部锁在确定性代码层。
+
+- **消息分层与观察哨只做路由**：接入实时新闻、宏观快讯/财经日历与每 15 秒全市场永续异动扫描；本地按编号去重、丢弃超过 30 分钟的旧闻，并用实体词典映射到对应合约。热池（上限 8 个）负责当前活跃事件，冷池（40 槽位）保存被标记为 `structural` 或 `sector` 的中长期苗头最长 48 小时，独立苗头观察哨提供 12 个名额、最长保留 36 小时。这些池子与哨位只决定“哪些消息送审、何时唤醒”，不是下单信号。
+- **AI 只输出候选与理由**：每次送审附带多周期 K 线计算出的价格位置（如 4 小时/48 小时区间百分位与 1 小时平均振幅），但大模型只产出方向候选（做多/做空/观望）、触发确认位与逻辑失效位及文字理由；系统允许其把跨板块联想标的写入 `discovered_symbols` 再补采数据二次研判，但**不授予直接下单权**。
+- **入场前的确定性硬门禁**：真实下单前代码逐项校验白名单标的池、盘口点差（原文阈值 `0.30%` 超限拦截）、短线偏离度（超过 `6%` 禁止追高），再按总权益 `3%` 最大止损预算、最小止损距离 `0.3%` 叠加手续费缓冲、单笔名义敞口上限与可用保证金计算下单量，越界或算量不达门槛即拒单。
+- **成交后核对与原生条件止损**：市价单发出后严格核对 `DealAmount` 真实成交量并校验成交滑点未穿破止损，随后立刻调用交易所原生条件单接口挂上按 `TickSize` 取整的条件止损（`CreateConditionOrder`），并做全量持仓对账兜底。（注：延伸至生产级护栏，遵循本卡原则 3，当订单未确认、回执异常或状态不明时亦须 fail-closed 暂停后续动作并核对真实仓位；原文未单列该分支。）
+- **样本量声明**：作者于 12 月 2 日起在币安 U 本位永续模拟盘（初始 10000 U）裸跑两天多，仅 3 笔成交（两赚一亏，最大回撤 `0.41%`）。**2 天模拟盘运行仅作架构演示，不构成业绩证据**。
 
 ---
 

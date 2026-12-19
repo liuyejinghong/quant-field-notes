@@ -11,7 +11,9 @@ sources:
   - "Grinsztajn, L., Oyallon, E., & Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? NeurIPS."
   - "Zeng, A., et al. (2023). Are Transformers Effective for Time Series Forecasting? AAAI."
   - "Gu, S., Kelly, B., & Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. Review of Financial Studies."
-updated: 2026-12-10
+  - "Google Research (2026). TabFM: Tabular Foundation Model (arXiv:2609.37959; https://github.com/google-research/tabfm, Apache-2.0 源码 / tabfm-non-commercial-v1.0 权重)"
+  - "FMZ Digest 10981, 如果你学得够慢，那么你什么也不用学——TabFM 预测框架应用于量化领域的实践 (2026-07-10), ianzeng123, https://www.fmz.com/digest-topic/10981（作者工程初试，无完整样本外对比）"
+updated: 2026-12-19
 summary: "低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。"
 ---
 
@@ -63,6 +65,28 @@ $$\text{SR}_{\text{net}} \approx \text{IC} \cdot \sqrt{\text{BR}} - \frac{2 \cdo
 
 - **基线顺序不可跳过**：先跑通零 ML 规则或 Ridge 线性基线 → 浅层强正则 GBDT（LightGBM/CatBoost）→ 轻量 GRU/TCN；每升一档复杂度，必须在严格 Purged/Embargoed CV 与**扣费净夏普**上显著超越前档；
 - **把 $80\%$ 算力花在特征、标签与执行真实度上**：改进样本权重、标签周期、行业/波动中性化与 Maker-First 成本控制，回报远高于替换骨干神经网络。
+
+## 表格基础模型（TabFM）在金融时序中的零样本初试与边界（FMZ 10981）
+
+与“为每个数据集重训一个大模型”不同，Google Research 的 TabFM 把表格监督学习重构成上下文学习（ICL）：推理时不更新任务参数，而是把带标签的历史样本作为上下文，一次性前向输出新样本的类别概率或回归值。
+
+### 一手仓库与技术报告口径（`google-research/tabfm` / `arXiv:2609.37959`）
+
+- **模型规模与预训练数据**：按 Google Research 技术报告与官方博客口径，TabFM 是 **400M 参数**的表格基础模型，训练数据全部来自结构因果模型（SCM）动态生成的合成表格，而非真实业务表；源码以 Apache-2.0 发布，但默认预训练权重另受 `tabfm-non-commercial-v1.0`（**non-commercial, non-production**，非商业且非生产用途）许可约束。
+- **接口与后端**：提供 scikit-learn 风格的 `TabFMClassifier` / `TabFMRegressor`；同时支持 JAX（`flax.nnx`）与 PyTorch 后端，要求 **Python ≥ 3.11**。`fit()` 主要完成编码、尺度处理与上下文准备，并不在当前数据集上重训预训练参数；按 Hugging Face 权重目录与 FMZ 作者实测，JAX 分类检查点约 6 GB 量级。
+- **零样本不等于免验证**：官方定位是 zero-shot 表格预测，适合混合数值/类别列的通用表格任务；其归纳偏置并不天然包含时间顺序。
+
+### FMZ 10981 的工程实践
+
+- **把 OHLCV 窗口展平成 lag 列**：每个窗口取最近 `window` 根已完成 K 线，每根保留 Open/High/Low/Close/Volume 五字段，生成 `lag_1_close`、`lag_1_volume` 等列；`window=15` 时一行 75 字段，`window=24` 时一行 120 字段。样本按从新到旧排列，预测目标严格对齐到窗口之后的一根 K 线，并先剔除尚未收盘的当前 K 线。
+- **锚定最新收盘价与窗口均量缩放**：为消除 BTC 从 30,000 涨到 100,000 的绝对价位漂移，每行以预测目标前一根收盘价作为锚点，OHLC 转为相对锚点的变化比例，成交量除以当前窗口平均成交量；不计算 RSI、MACD、均线等人工指标。
+- **三分类标签**：以目标 K 线收盘价相对前一根收盘价的收益率与阈值 `threshold` 比较，划分为 `up` / `flat` / `down`；阈值决定 flat 占比，过低会把噪声标成涨跌，过高则几乎全落入 flat。
+- **时间结构靠列位置人工表达**：`lag_1` 永远代表最近一根 K 线，时间关系完全由列位置定义，并非原生时序架构（如 TimesFM 直接读取连续时间序列）；本质是先人工把时序转成表格分类，再交给表格基础模型。
+- **只适合低频**：JAX 初始化、权重读取与编译使首次推理明显慢于 LightGBM/XGBoost/线性模型；原文示例仅在策略启动时跑一次、之后每个自然小时更新一次，不适用于逐 tick、秒级或盘口级预测。
+
+### 实证边界
+
+原文明确说明：该实验**尚未做完整样本外检验**，也没有与传统技术指标、LightGBM、XGBoost 或专用时间序列模型系统对比，因此**不能证明 TabFM 能稳定预测市场或优于树模型**。它展示的只是“减少人工特征工程、把窗口内完整量价结构交给基础模型”的流程可行性；窗口长度、K 线周期、标签阈值、上下文样本数与扣除手续费滑点后的净收益，仍需独立滚动验证。把零样本表格基础模型直接当作时序预测优势，或据此跳过树模型基线，都是过度外推。
 
 ## 失效方式与反面证据
 

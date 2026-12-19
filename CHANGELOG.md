@@ -5,7 +5,7 @@
 ## Unreleased · 2026-12-19（393 篇）
 
 - **新增（FMZ 文库精选深挖 6 篇）**：`strat-boros-funding-rate-spread-hedging`、`strat-crypto-options-four-dimensional-selector`、`strat-zero-space-matrix-statistical-arbitrage`、`exec-onchain-backrun-and-1inch-limit-order-arbitrage`、`strat-24h-rollout-display-window-effect`、`strat-apff-adaptive-perpetual-factor-factory`
-- **优化与合入**：补齐 `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（特别除息/Pre-IPO Rebase/EWY 三腿）、`strat-crypto-grid-trading`（盯市权益分数凯利预算）、`strat-crypto-token-unlocks-delistings-governance`（下架永续空头网格）、`exec-polymarket-arbitrage-negrisk-and-oracle-risk`、`exec-prediction-markets`、`strat-order-book-imbalance`、`exec-uniswap-v3-lvr-and-jit` 与 `found-online-learning-concept-drift-and-expert-aggregation` 实战边界及 5 处双向互链
+- **优化与合入**：补齐 `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（特别除息/Pre-IPO Rebase/EWY 三腿）、`strat-crypto-grid-trading`（盯市权益分数凯利预算）、`strat-crypto-token-unlocks-delistings-governance`（下架永续空头网格）、`exec-polymarket-arbitrage-negrisk-and-oracle-risk`、`exec-prediction-markets`、`strat-order-book-imbalance`、`exec-uniswap-v3-lvr-and-jit`、`found-online-learning-concept-drift-and-expert-aggregation`、`strat-funding-rate-basis`、`sys-hftbacktest-architecture`、`sys-transformer-vs-tabular-in-quant`（含 Google Research TabFM 400M）、`wf-agent-trading-safety-guardrails` 与 `strat-crypto-new-listing-momentum-and-short` 实战边界及 5 处双向互链
 
 ## v1.6.0 · 2026-12-19（387 篇）
 
