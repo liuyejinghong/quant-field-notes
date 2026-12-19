@@ -113,6 +113,8 @@ IEX 走的是与 FBA 完全不同的路线——**不改连续撮合主规则，
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [Markout 曲线与逆向选择实证审计](markout-and-adverse-selection-audit.md)
 - [Perp DEX 做市微结构：费率/延迟二元权衡、防毒流排序与拥塞配额博弈](perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md)
+- [非对称减速带（Asymmetric Speed Bump）微观结构均衡、幽灵流动性与跨所负外部性](asymmetric-speed-bumps-and-fragmented-liquidity-externalities.md)
+- [新一代链上 CLOB 架构横评：BFT 链上撮合、ABCI++ Memclob、ZK 可验证执行与链上 FBA](onchain-clob-architectures-consensus-zk-verifiable-and-fba.md)
 - [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](trader-taxonomy-zero-sum-and-dealer-spread-economics.md)
 - [MEV、PBS 与订单流保护：区块排序权市场与链上抢跑](mev-pbs-and-orderflow-protection.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](avellaneda-stoikov-and-glft-mm.md)

@@ -2,6 +2,15 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-19** `[expand]`：完成 **Wave U（Perp DEX 生态、订单流分层 RPI、非对称 Speed Bump、24×7 RWA 永续做市与链上 CLOB/MEV 架构专题）** 4 槽 GeminiDock 并发预研 + Stage 1 一手官方文档/arXiv/GitHub SPDX 核验 + DeepSeek `max` 撰卡与异构独立复核（全库由 **373 张 → 379 张**，`STYLES.md` 保持 100% 覆盖），新增 6 张正交主卡并落实 2 处存量合入与双向互链：
+  - `exec-perp-dex-protocol-vaults-hlp-llp-megavault-gmx`（新建）：Hyperliquid HLP（`>$100k` 20% 阶梯/30s 冷却、`<2/3 MM` 兜底接管）、Lighter LLP、dYdX MegaVault 与 GMX V2 GM 池收益分解、清算时序与负和自爆边界。
+  - `exec-crypto-rpi-orderflow-segmentation-and-anti-toxic-design`（新建）：Bybit / OKX / Paradex / Bitget 四所 RPI 双轨隔离盘口规则矩阵（含 Bitget API 可见不可吃污染与 OKX `rpiTakerAccess` 静默失权）及 Hyperliquid `Standard` 账户限定与 `CoreWriter` 静默降权红线。
+  - `exec-asymmetric-speed-bumps-and-fragmented-liquidity-externalities`（新建）：Chen et al. (2017 TSX Alpha `2/3` Quote Fade 与外部点差恶化)、Khapko & Zoican (2021 *JFM* 对称 0% vs 非对称 20%)、Brolley & Cimon (2020 *JFQA*) 与 SEC `34-88261` 否决 Cboe EDGA 4ms 减速带。
+  - `exec-rwa-24x7-perp-market-making-and-cross-world-hedging`（新建）：Lighter RWA 内部 EMA（Index $\tau=30\text{ min}$ / Mark $\tau=2\text{ min}$、`2026-07-10` 移除 31 主流 RWA 价格钳位、BRENTOIL/GASOIL 23:59 London 5 日线性滚仓 vs WTI/NATGAS/XCU 迁 RedStone、公司行动提前退市强结）、Blue Ocean ATS 2024-08-05 撤单事故、Seo et al. (2026 `arXiv:2608.09188`) 闭窗循环锚定与 TradFi↔链上单腿爆仓边界。
+  - `exec-onchain-clob-architectures-consensus-zk-verifiable-and-fba`（新建）：HyperCore / dYdX v4 ABCI++ Memclob / ZK-CLOB（Lighter / Paradex S-two / EdgeX / Bullet / Hibachi）与 Injective FBA 四大架构范式横评及 ZK 有效性证明能力边界。
+  - `exec-onchain-clob-validator-mev-and-l1-escape-hatch-mechanics`（新建）：dYdX v4 MEV 委员会 2024–2025 实证审计（三类工程假阳性与 v9.0 Designated Proposer Set）、HyperCore 排序防线与 L1 Escape Hatch 冻结窗口永续敞口成本。
+  - `case-2025-jelly-oracle-and-usde-collateral-cascade` & `exec-mm-token-loan-call-option-and-operator-terms`（合入）：补录 2025-03 ETH “Great Whale Slap” 与 2025-11 POPCAT 假买墙自爆事件，以及 Retainer / Loan+Option / 绩效分成三模式对照、Flow Traders 审计基准与 CEX↔Perp DEX 桥接资金效率瓶颈。
+
 - **2026-12-19** `[expand]`：完成 Perp DEX 做市微结构定向一手核查与增补（Lighter / Hyperliquid / Paradex / dYdX v4 截至 2026-12 官方文档；全库由 **372 张 → 373 张**，`STYLES.md` 保持 100% 覆盖）：
   - `exec-perp-dex-market-making-microstructure-and-fee-latency-tradeoff`（新建）：系统梳理 Lighter（`Standard` / `Plus` / `Advanced` 与 LIT 质押/Fee Credits、非对称 300ms/140ms Speed Bump、Volume Quota）、Hyperliquid（14 日加权量与现货 2×、0 Maker 与 0.5%–3.0% 负返佣门槛、HYPE 质押折扣、Cancel-First + ALO 优先、Order Priority 0–8 bps≈45ms/bp 与 ALO 400ms 尾窗、Gossip Priority 3 分钟荷兰拍≈20ms/档、成交额配额与拥塞按 Maker 份额分块空间）及 Paradex（Retail 0/0 + 300ms 双向减速带 + RPI 流隔离）/ dYdX v4 横评，界定小资金 vs 专业 MM 及 BTC/SOL vs RWA 品种可行性边界。
   - `exec-retail-zero-fee-market-making`（修正）：纠偏第 1 节表格将 Lighter 标准账户误作无延迟代价 0/0 基准的问题，补入 `Standard`（300ms 撤单减速带）vs `Advanced`（0ms 撤单但 0.4/2.8 bps 费率）二元权衡与交叉引用。

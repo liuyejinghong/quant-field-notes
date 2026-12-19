@@ -142,4 +142,6 @@ $$P_{\text{exec}}^{\text{bid}}(Q) = \frac{Q}{\sum_{i=1}^{K} a_i / p_i^{\text{bid
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
 - [链上钱包、稳定币、预言机与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
 - [加密 RWA 股票永续：周末预言机、跨所基差与套利风险](../02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md)
+- [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](rwa-24x7-perp-market-making-and-cross-world-hedging.md)
+- [Perp DEX 协议级被动做市与清算国库：HLP、LLP、MegaVault 与 GMX V2 收益分解及坏账边界](perp-dex-protocol-vaults-hlp-llp-megavault-gmx.md)
 - [加密跨交易所资金费率套利](../02-strategies/crypto/crypto-cross-exchange-funding-arb.md)
