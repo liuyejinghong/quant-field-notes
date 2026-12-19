@@ -123,3 +123,4 @@ $$\frac{\Delta E}{E} = L \cdot \frac{\Delta V}{V}, \qquad L \approx \frac{1}{0.2
 - [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](../multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md)
 - [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](../multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md)
 - [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
+- [A 股北向资金与两融因子的 2024 披露断档、做空约束八步收紧与因子退役](../../09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md)

@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-19** `[expand]`：完成 **A 股因子挖掘拓展扫库（`Elio_Cao` 因子实务 + 2 路 Gemini Stage 0 预研 + Plan A++ 全流程）**（全库由 **396 张 → 400 张**，`STYLES.md` 保持 100% 覆盖），新增 4 张正交主卡并完成 7 处存量精准合入与 10 处双向互链：
+  - `factor-gtja-alpha191-benchmark-and-operator-pitfalls`（新建）：国泰君安 2017 短周期 191 因子基准、`SMA`/`WMA`/`DECAYLINEAR`/`SUMAC`/`RANK` 算子语义对拍（含 `nori735/qweave` MIT 源码与 DolphinDB 文档口径差异）、Alpha143 `>=` 与 `qweave` `gt` 平盘清零分歧及跨库复现边界。
+  - `factor-synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt`（新建）：AlphaGen (KDD 2023)、AlphaQCM (ICML 2025, PMLR 267；官方实现 `ZhuZhouFan/AlphaQCM`，MIT，树内 vendored 上游 `ICT-FinD-Lab/alphagen` 为 `license=null`)、AlphaForge (AAAI 2025) 与 IDEA Research Alpha-GPT 1.0/2.0 谱系对照，及社区同名仓库（`wzl0809/AlphaGPT` 专有 `.pyd` 与 `silent_uploader`/`apikey_store` OpSec 警示、`aqbor888/AlphaGPT` Apache-2.0 加密 meme + REINFORCE 与未审计压缩包警示、`imbue-bit/AlphaGPT` 等仅 API 元数据）源码审计辨析。
+  - `factor-ashare-northbound-margin-factors-and-2024-regime-breaks`（新建）：HKEX `2024-05-13` / `2024-08-19` 北向披露两阶段断档（`CT/038/24`、`CT/110/24`、`MDD/24/233`、`MDD/24/482`）、NBER w35095 假外资反证（via the program round-tripping）、`2023-10` 至 `2024-07` 融券与转融通八步收紧时间线（含战配上市后前 5 交易日非约定申报出借上限）及做空约束多空非对称分解。
+  - `bt-ashare-pit-slow-variables-industry-and-universe-pitfalls`（新建）：申万 2014→2021（28→31 一级行业）双时态中性化、上交所 2026-04 上市规则法定披露期限（5.2.2/5.1.1/5.1.6/5.1.8）、PE 排序与数据商口径三类陷阱（定义域内 `1/PE ≡ EPS/P ≡ EP`）及 EP 连续变换、Qlib `PitNormalize` 自然日 +45 回退且年度 +90 仅独立调用可达、akshare 最新指数快照边界。
+  - 7 处存量合入与 10 处双向互链：`formulaic-alpha-mining-gp-rl-pitfalls.md`、`worldquant-101-alphas.md`、`factor-preprocessing-neutralization-and-composite-pipeline.md`、`buffering-and-turnover-speed-limit.md`、`point-in-time-and-corporate-actions.md`、`data-sources-and-brokers.md`、`open-source-quant-projects-landscape.md`（同步 PE/EP 数学表述、Qlib PIT 采集器边界与 AlphaQCM/同名仓 OpSec 记录）。
+
 - **2026-12-19** `[expand]`：完成 **Databento Blog（16 篇）+ Flashbots Writings（10 篇）精选微结构与链上排序扫库（Plan A++ 全流程）**（全库由 **393 张 → 396 张**，`STYLES.md` 保持 100% 覆盖），26 篇一手长文经去重分流为 3 张高密度新卡 + 9 张存量工程/微结构卡精准增补 + 1 篇摘要跳过，并补齐 8 处双向互链：
   - `exec-us-equities-23-5-overnight-market-structure`（新建）：2026-12-06 五家 NMS 交易所（Nasdaq/Arca/EDGX/MEMX/24X）23/5 隔夜时段、Rule 611 缺口、静态 ±20% LULD 带、SIP/TRF 滚动与 Form T/U、Blue Ocean ATS 暂停期并行与数据归一化迁移风险。
   - `exec-mev-supply-chain-ofa-and-scaling-limits`（新建）：五角色 MEV 供应链、独占订单流（EOF）与显式/隐式 OFA、2023-11 以太坊四层顺序拍卖集中度实证、L2 Spam 拍卖 6× 费用错配与 ~650× 效率缺口、冲突图并行区块构建与跨域 MEV 合谋激励。

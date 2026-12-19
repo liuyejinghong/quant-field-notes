@@ -161,3 +161,4 @@ Jensen、Kelly 与 Pedersen（2023，*Journal of Finance* 78(5), 2465–2518）�
 - [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](../05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md)
 - [6 层反过拟合与跨标的零重调审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md)
+- [2023–2025 协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](../09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md)

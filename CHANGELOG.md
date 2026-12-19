@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-19（396 篇）
+## Unreleased · 2026-12-19（400 篇）
+
+- **新增（A 股因子基准、协同 RL/Alpha-GPT 谱系与 2024 制度断档/PIT 慢变量 4 篇）**：`factor-gtja-alpha191-benchmark-and-operator-pitfalls`（Alpha143 `>=` 与 `qweave` `gt` 平盘清零分歧）、`factor-synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt`（AlphaQCM 官方实现 `ZhuZhouFan/AlphaQCM` MIT 与 vendored 上游许可边界、同名仓及 OpSec 警示）、`factor-ashare-northbound-margin-factors-and-2024-regime-breaks`（via the program round-tripping、战配上市后前 5 交易日出借窗口）、`bt-ashare-pit-slow-variables-industry-and-universe-pitfalls`（PE 排序/口径三类陷阱与 `1/PE≡EPS/P≡EP`、Qlib `PitNormalize` 自然日 +45 回退且年度 +90 仅独立调用可达）
+- **优化与合入（7 篇增量合入 + 10 篇双向互链）**：补齐 `factor-formulaic-alpha-mining-gp-rl-pitfalls`（AlphaQCM/AlphaForge 谱系指针）、`factor-worldquant-101-alphas`（WQ101/Alpha158/GTJA191 跨基准对照）、`factor-preprocessing-neutralization-and-composite-pipeline`（PE 排序/口径三类陷阱与 EP 连续变换、A 股经验量级与六项自查/候选记账）、`risk-buffering-and-turnover-speed-limit`（30/80 排名缓冲带与单边/往返换手粗账纠错）、`bt-point-in-time-and-corporate-actions`（A 股慢变量、PE/EP 口径与 Qlib PIT 边界指针）、`sys-data-sources-and-brokers`（akshare 北向/指数快照与 Qlib PIT 自然日回退）及 `sys-open-source-quant-projects-landscape`（`nori735/qweave`、`ZhuZhouFan/AlphaQCM` 与同名 AlphaGPT 仓库审计警示）
 
 - **新增（Databento + Flashbots 微结构与链上排序 3 篇）**：`exec-us-equities-23-5-overnight-market-structure`、`exec-mev-supply-chain-ofa-and-scaling-limits`、`exec-onchain-ordering-fcfs-fhe-tee`
 - **优化与合入（Databento 工程与撮合实证 9 篇）**：补齐 `exec-pro-rata-matching-overquoting-and-queue-games`（CME 算法家族份额与 TOP/Split/Leveling）、`exec-self-trade-prevention-stp-smp-and-wash-trade-compliance`（SMP 微结构信号与原子撤单）、`exec-queue-position-and-latency-modeling`（队尾撤单偏置与 MBP-10 删失）、`exec-latency-arbitrage-races-and-market-design`（CME Aurora 托管拓扑与 287 µs 光纤）、`sys-hft-market-data-hierarchy-sip-direct-feeds-and-source-economics`（SIP vs 直连与 MBO 七用途）、`sys-hft-capture-capacity-network-hardware-and-clock-sync`（OPRA 96 通道 50Gbps 微突发）、`sys-hft-market-data-capture-recorder-and-open-source-collectors`（Normalized 失真与 Raw PCAP）、`sys-low-latency-cpp-rust-quant-basics`（14M msg/s 下 C++23 vs Rust 分工）与 `sys-backtest-live-isomorphism-and-clock-alignment`（统一零拷贝 Market Replay）及 8 处双向互链

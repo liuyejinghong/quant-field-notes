@@ -117,3 +117,5 @@ sellable  =  昨日收盘持仓 - 未成交卖单冻结
 - [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](../02-strategies/multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md)
 - [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](../04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
+- [A 股北向资金与两融因子的 2024 披露断档、做空约束八步收紧与因子退役](../09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md)

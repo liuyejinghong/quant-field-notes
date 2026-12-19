@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **396** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **400** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -16,19 +16,19 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 122 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 21 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 22 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 71 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 28 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 61 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 38 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 41 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (274) · `crypto-perp` (203) · `futures` (200) · `multi-asset` (152) · `crypto-spot` (116) · `options` (51) · `fx` (40) · `commodities` (17) · `defi` (14) · `crypto` (12) · `fixed-income` (11) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (141) · `strategy` (107) · `architecture` (66) · `indicator` (27) · `case-study` (22) · `checklist` (17) · `pitfall` (14) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (278) · `crypto-perp` (203) · `futures` (200) · `multi-asset` (152) · `crypto-spot` (116) · `options` (51) · `fx` (40) · `commodities` (17) · `defi` (14) · `crypto` (12) · `fixed-income` (11) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (142) · `strategy` (107) · `architecture` (66) · `indicator` (28) · `case-study` (22) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -196,6 +196,7 @@ python3 scripts/kb.py map
 | [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md) | `—` | `concept` | `practitioner` | 单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。 |
 | [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md) | `—` | `checklist` | `practitioner` | 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。 |
 | [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md) | `—` | `pitfall` | `practitioner` | 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。 |
+| [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](kb/03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md) | `data-hygiene` | `pitfall` | `practitioner` | A 股最隐蔽的前视不在算子而在慢变量：用 2021 申万表回填 2014–2020、按报告期取财报、用最新指数成分或当前 ST 名称倒推历史；必须双时态行业映射、ann_date as-of、历史成分与状态表，并正确区分 PE 排序陷阱与 EP 口径。 |
 | [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md) | `data-hygiene` | `pitfall` | `empirical` | 非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。 |
 | [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) | `engine-design` | `architecture` | `practitioner` | 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。 |
 | [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](kb/03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md) | `engine-realism` | `pitfall` | `practitioner` | A 股回测失真来自在填充 K 线、涨跌停封板与价格笼子外成交，以及当日买入当日卖出、按报告期使用财报和超低佣金零滑点；修复顺序是可交易性掩码 → 时点对齐 → T+1 状态机与费率，最后才是信号。 |
@@ -441,6 +442,9 @@ python3 scripts/kb.py map
 
 | 卡片 | 子类 | 类型 | 证据等级 | 一句话核心判断 |
 | :--- | :--- | :--- | :--- | :--- |
+| [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md) | `alpha-factors` | `pitfall` | `practitioner` | 2024-05-13 与 2024-08-19 两阶段改制按现行规则取消北向实时与每日净买入/托管持股明细，截至审计日未恢复；2023-10 至 2024-07 八步收紧暂停转融券并提高融券保证金，跨断档拼接或零成本做空 Bottom Decile 的回测均失真。 |
+| [GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界](kb/09-indicators-factors/gtja-alpha191-benchmark-and-operator-pitfalls.md) | `alpha-factors` | `indicator` | `practitioner` | GTJA Alpha191 是 2017-06-15 发布的 A 股短周期价量因子基准；复现失真首先来自 SMA、WMA、DECAYLINEAR 与 SUMAC 的算子口径差异而非因子衰减，跨库必须逐项数值对拍并重做成本口径。 |
+| [协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](kb/09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md) | `alpha-factors` | `concept` | `peer-reviewed` | 2023–2025 Alpha 挖掘谱系的分水岭是奖励与分工：AlphaGen 用下游组合增量、AlphaQCM 用分布 RL 与 QCM 方差探索、AlphaForge 两阶段解耦、Alpha-GPT 是人机交互 LLM 框架；论文 IC 非净收益，同名社区仓不可混同。 |
 | [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](kb/09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md) | `alpha-factors` | `concept` | `peer-reviewed` | 单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICIR 与 PLS 间权衡估计误差，用 Löwdin 对称正交去顺序依赖，按 Gârleanu–Pedersen 对齐快慢衰减，以 GBDT 排序目标对齐 Rank IC，并用 TC 核算转化漏损。 |
 | [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md) | `alpha-factors` | `indicator` | `empirical` | Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。 |
 | [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md) | `alpha-factors` | `concept` | `practitioner` | 因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。 |

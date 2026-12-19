@@ -17,7 +17,8 @@ sources:
   - "AlphaPilot Data Catalog / Docs / Terms / Playbooks（`alphapilot.tech/{data,docs,terms,playbooks}`，截至 2026-12-14 公开 48 表 Schema 与样本行实读）及 `AlphaPilotHQ/alphapilot-plugin`（GitHub `license=null`，仅核查远程 MCP 接入配置）"
   - "Hithink-Tech-Org/Financial-API（MIT, Copyright 2026 HiThink-Tech）审计：LICENSE、README.md、.env.example、skills/hithink-finance-mcp/references/authentication.md、docs/api/a-share/prices.md"
   - "financial-datasets/mcp-server（MIT, Copyright 2025 Financial Datasets）源码审计：LICENSE、server.py、pyproject.toml"
-updated: 2026-12-16
+  - "akfamily/akshare (MIT) 与 microsoft/qlib (MIT) 源码审计：stock_hsgt_em.py、index/index_cons.py、stock/research/stock_industry_sw.py、scripts/data_collector/pit/{collector.py,README.md}（详见 ashare-northbound-margin-factors-and-2024-regime-breaks.md 与 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）"
+updated: "2026-12-19"
 summary: "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。"
 ---
 
@@ -39,6 +40,8 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 | **Ken French / AQR / Open Source Asset Pricing** | 免费（`OpenSourceAP/CrossSection` GPL-2.0） | 1926 年起学术因子与 Chen & Zimmermann (2022) 复现的 **319 个**美股横截面特征（原显著 161 个中 `98%` 复现 $t > 1.96$，复现与原 $t$ 值回归斜率 `0.88`、$R^2=82\%$） | 适合做“剥离已知风格因子后是否真有 Alpha”的回归基准；注意复现数据偏重学术样本内构建，实盘须补流动性与做空成本约束 |
 | **`hello245m/free-stockdb`（A 股快照镜像）** | 免费（MIT 壳） | A 股日线 / 分钟线与复权因子的本地 LevelDB 快照，经 `manifest.txt` 增量同步 | **上游行情商未披露**（仓库 `sync_url.txt` 只有注释示例），Python 查询引擎闭源 `stockdb.pyd`；退市 / 幸存者处理与复权因子生成均不在仓库，**不可审计**；本地 HTTP 服务无鉴权、`CORS *` 且 `cmd=set` 可写库 |
 | **迅投 `xtquant.xtdata`（券商终端行情）** | 随券商终端开通 | 沪深北股票的 K 线 / tick 与财务数据，先 `download_history_data` 落地再查询 | **缺省填充**：`fill_data=True` 把停牌或缺数日填成前收盘价加零成交量的假 K 线；`dividend_type` 缺省不复权；财务数据缺省按报告期而非公告期（前视）；客户端仅 Windows，逐项拆解见[QMT / miniQMT 卡](qmt-xtquant-broker-terminal-quant-platform.md) |
+| **`akfamily/akshare`（A 股免费接口聚合）** | 免费（MIT） | 日线 / 财务 / 指数与部分资金面接口的免费聚合 | 北向每日持股明细自 2024-08-19 起停更（代码仅对部分持股函数报错，部分日频/分时接口仍未加断档守卫）；指数成分与权重接口仅返回最新快照；`stock_industry_clf_hist_sw` 读取 SwClass2021 文件且历史覆盖未验证；详见[A 股北向与两融制度断档卡](../09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md)与[A 股 PIT 慢变量卡](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md) |
+| **`microsoft/qlib` PIT 采集器（数据脚本）** | 免费（MIT） | 基于 baostock 的季度 PIT 财务采集与归一化 | `PitNormalize.normalize()` 在缺 `pubDate` 时按自然日 +45 回退且未调用交易日历；`PitCollector.get_data()` 仅接受 `quarterly`，年度 +90 天分支仅在单独调用 `PitNormalize` 时可达，年度累计数据可能提前进入回测；`qlib/data/pit.py` 只做观察时点折叠，不替代真实公告日数据，详见[A 股 PIT 慢变量卡](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md) |
 | **FRED / ALFRED** | 免费 | 80 万+ 宏观经济与利率序列 | **常规 FRED 会事后修订初值**；历史回测必须用 **ALFRED** 获取当时点发布值（PIT） |
 
 ### 加密货币与衍生品
@@ -107,3 +110,5 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 - [行情数据过滤链 L0–L3 与 SIP/直连经济学：Non-Display 费率、DBN 字节布局与加密数据的历史缺口](hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md)
 - [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](hft-market-data-capture-recorder-and-open-source-collectors.md)
 - [国内外量化研究与策略平台情报图谱](global-and-china-quant-research-portals-landscape.md)
+- [A 股北向资金与两融因子的 2024 披露断档、做空约束八步收紧与因子退役](../09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)

@@ -12,7 +12,8 @@ sources:
   - "trevorstephens/gplearn — 遗传规划符号回归通用基线（仅作方法学参照，本卡不引用其代码细节）"
   - "Kakushadze, Z. (2016), 101 Formulaic Alphas — 算子全集与公式语法的对照基准"
   - "QuantaAlpha/QuantaAlpha（GitHub, license=null，仓库无 LICENSE 文件）行为审计：README、configs/experiment.yaml、configs/backtest.yaml、quantaalpha/pipeline/evolution/{trajectory,controller,factor_mining}.py、quantaalpha/factors/{feedback.py,coder/evaluators.py}（仅作行为审计，零代码摘录）"
-updated: 2026-12-16
+  - "Zhu, Z. & Zhu, K. (2025), AlphaQCM: Alpha Discovery in Finance with Distributional Reinforcement Learning, ICML 2025, PMLR 267:80463–80479；Shi, H. et al. (2025), AlphaForge, AAAI 2025, 39(12), 12524–12532, DOI 10.1609/aaai.v39i12.33365（谱系指针，机制与来源核验见 synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md）"
+updated: "2026-12-19"
 summary: "公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。"
 ---
 
@@ -31,6 +32,11 @@ summary: "公式化因子挖掘器只会最大化你写下的奖励函数：alph
 | **LLM 表达式闭环** | RD-Agent 类研究 Agent，见[RD-Agent 卡](../06-research-systems/rd-agent-and-research-automation.md) | LLM 提假设 → 写表达式 → 回测反馈 → 迭代 | 反馈指标诱导作弊（钻回测口径漏洞）、试验计数无人登记 |
 
 三者的共同点：**挖掘器负责搜索，验证必须由独立门禁完成**。gplearn 是面向表格特征的通用符号回归工具，没有时序 / 截面算子与成本模型，只能作为 GP 挖掘的方法学起点；本卡所有代码级结论均来自对 alphagen master 分支的读码审计（该分支已含 `dso/`、`alphagen_llm/`，超出论文版范围，本卡未审）。
+
+**2023–2025 谱系指针**：后续工作分别修补上述三类失真，论文机制、venue、数据集与同名仓库辨析见[协同式 RL、动态组合与人机交互 Alpha 挖掘谱系卡](synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md)，本卡不重复 alphagen 源码细节：
+
+- **AlphaQCM（ICML 2025）**：用分布强化学习建模非平稳与奖励稀疏的 Alpha 发现 MDP，以 QCM 从可能有偏的分位数估计学习方差作为探索引导；
+- **AlphaForge（AAAI 2025）**：把大规模因子挖掘与动态选择 / 组合拆成两阶段，避免单一标量奖励同时承担探索与组合优化。
 
 **QuantaAlpha/QuantaAlpha 源码行为审计**（`license=null`，仅作行为审计、零代码摘录）：该仓采用 propose / construct / calculate / backtest / feedback 演化循环，默认配置基于 Qlib `csi300`，区间 2016–2025，训练 2016–2020 / 验证 2021 / 测试 2022–2025，特征与标签做 `CSRankNorm`；以 `RankIC` 作主排序指标与父代选择依据，默认 `consistency_enabled: false`。在已读的核心演化与评估文件中未见换手惩罚、DSR/PBO 或全量试验计数门禁（未穷尽全仓，不能声称全仓绝无多重检验代码）；仓库无 LICENSE 文件，不可再分发或商用。
 

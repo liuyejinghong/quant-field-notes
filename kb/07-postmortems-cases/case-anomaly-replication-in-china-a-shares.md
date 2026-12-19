@@ -90,3 +90,5 @@ summary: "Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股
 - [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](../02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md)
 - [案例尸检：2007 年 8 月量化地震（拥挤多因子策略的连环去杠杆踩踏）](case-quant-quake-2007.md)
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](../04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)
+- [A 股北向资金与两融因子的 2024 披露断档、做空约束八步收紧与因子退役](../09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)

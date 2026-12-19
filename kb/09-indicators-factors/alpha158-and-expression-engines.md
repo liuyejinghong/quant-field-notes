@@ -89,3 +89,4 @@ Alpha158 的 158 维特征在表达式层面已经去量纲，所以推理端什
 - [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)
 - [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](typed-gp-and-multiobjective-alpha-mining.md)
 - [超越日频 OHLCV 的高维金融特征提取：高频降频聚合、路径签名、因果小波与跨资产图溢出](high-dimensional-financial-feature-extraction.md)
+- [GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界](gtja-alpha191-benchmark-and-operator-pitfalls.md)

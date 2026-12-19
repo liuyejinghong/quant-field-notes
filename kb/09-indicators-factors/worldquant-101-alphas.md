@@ -12,7 +12,8 @@ sources:
   - "STHSF/alpha101 (MIT, ★190, 2019-06 停更) — 两阶段截面与时序 Alpha101 工程拆解（src/factor_util.py 算子审计）"
   - "yli188/WorldQuant_alpha101_code (★887, 2019-03 停更) — 最高星 Python 复现，仅作反面教材读码（101Alpha_code_1.py 算子审计）"
   - "Menooker/KunQuant (Apache-2.0) — 向量化 SIMD/GPU 表达式计算引擎"
-updated: 2026-12-11
+  - "国泰君安证券金融工程团队 (2017-06-15)《基于短周期价量特征的多因子选股体系——数量化专题之九十三》与 microsoft/qlib Alpha158 基准（跨基准对照转引，页码与算子口径见 gtja-alpha191-benchmark-and-operator-pitfalls.md 与 alpha158-and-expression-engines.md）"
+updated: "2026-12-19"
 summary: "WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。"
 ---
 
@@ -96,6 +97,17 @@ def decay_linear_na(df, d):   # 线性衰减，前 d-1 期保持 NaN，绝不 bf
 - **换手惩罚与缓冲带**：直接按每日全截面排序调仓换手过高，实盘常加入目标权重缓冲带（如仅当新旧目标仓位偏离超过 `15%` 时调仓）或对因子做指数平滑（`decay_linear`）。
 - **A 股分板涨跌停**：回测的 `limit_threshold` 不能统一取 `0.095` 一类的单一值——对 ±20% 板块的标的会在未触板时误判为不可成交；应按标的所属板块取阈值，并把连板期间 `ts_argmax` / `delta` 类公式的输出标记为不可交易，而不是从样本中直接删除。分板阈值（含北交所 ±30%）、集合竞价不可撤、T+1 与法定费率的完整撮合清单见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)。
 
+### 跨基准对照：WQ101、Alpha158 与 GTJA191
+
+| 维度 | WorldQuant Alpha101 | Qlib Alpha158 | GTJA Alpha191 |
+| :--- | :--- | :--- | :--- |
+| 市场与来源 | 全球股票横截面，Kakushadze (2016) 公开 101 公式 | 与市场无关的 Qlib 标准量价特征集 | A 股，国泰君安 2017-06-15 研报 191 公式 |
+| 周期与结构 | 短周期均值回归，论文口径平均持仓约 0.6–6.4 天 | K 线形态加 5/10/20/30/60 日滚动特征，标签为 T+1 收盘到 T+2 收盘 | 短周期日频量价，部分因子需指数开收盘或 `MKT/SMB/HML` 输入 |
+| 算子命名与口径 | `rank / scale / ts_rank / decay_linear / indneutralize` | `KMID / KLEN / ROC / MA / STD / BETA / RANK` 等特征名 | `SMA / WMA / DECAYLINEAR / SUMAC / RANK / TSRANK`，递归与权重口径自成一套 |
+| 换手特征 | 原生换手极高（从业者经验值：日均单边常达 40%–100%+），高度依赖缓冲带与衰减平滑 | 换手取决于模型与调仓频率，特征本身已去量纲 | 短周期价量因子天然高换手，成本口径须单独核算 |
+
+**不可跨库直接映射**：三套基准的算子命名与口径各自独立，连同 GTJA191 的 `SMA`、`WMA`、`DECAYLINEAR`、`SUMAC`、`RANK/TSRANK` 语义差异在内，必须逐算子数值对拍后再比较因子表现，详见[GTJA Alpha191 短周期因子基准与算子口径陷阱卡](gtja-alpha191-benchmark-and-operator-pitfalls.md)与[Qlib Alpha158 表达式引擎卡](alpha158-and-expression-engines.md)。三套基准共用的时点行业/成分与财报对齐问题见[A 股 PIT 慢变量与股票池状态表](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)。
+
 ### 跨市场边界：A 股与 24/7 加密
 
 论文给出的持仓期与相关性数字来自作者自身的回测口径，迁移时公式语法可以照抄，但交易规则决定了哪些算子还有意义。以下是从业者工程共识，不含实证 IC 数字：
@@ -115,7 +127,7 @@ def decay_linear_na(df, d):   # 线性衰减，前 d-1 期保持 NaN，绝不 bf
 
 ## 4. 失效方式与反面证据
 
-- **高换手摩擦击穿**：Alpha101 原生换手率极高（日均单边换手常达 40%–100%+），在普通 Taker 费率或高冲击成本下，交易费用可直接吞噬全部毛收益。
+- **高换手摩擦击穿**：Alpha101 原生换手率极高（从业者经验值：日均单边换手常达 40%–100%+），在普通 Taker 费率或高冲击成本下，交易费用可直接吞噬全部毛收益。
 - **公开拥挤衰减**：自 2016 年论文公开以来，原始公式（如 Alpha#1、Alpha#6、Alpha#12）在主流股票池的样本外 IC 已显著衰减甚至转负，仅作为表达式挖掘的基准对照（Baseline）与算子模板。
 - **VWAP 不可交易幻觉**：部分公式直接用当期 `vwap` 与 `close` 差值做信号并在同根 K 线收盘成交，若未区分执行窗口与信号窗口，会引入隐性前视偏差。
 - **复现层的隐性偏差**：最高星复现把 `rank` 写成时序秩、`scale` 用全样本和、`decay_linear` 先 `bfill`，三者都会在回测里制造“看起来有效”的前视收益；拿这类实现去评估“Alpha101 是否衰减”得到的结论无效，必须先用 §2 审计表逐算子对拍 pandas 参考实现。
@@ -131,3 +143,5 @@ def decay_linear_na(df, d):   # 线性衰减，前 d-1 期保持 NaN，绝不 bf
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [GitHub 量化开源生态全景](../06-research-systems/open-source-quant-projects-landscape.md)
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
+- [GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界](gtja-alpha191-benchmark-and-operator-pitfalls.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)

@@ -132,3 +132,4 @@ Ramdas, Zrnic, Wainwright & Jordan (2018, *ICML* PMLR 80, 4286–4294) 提出 SA
 - [6 层反过拟合审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)
 - [RD-Agent 与量化研究自动化层的定位边界](../06-research-systems/rd-agent-and-research-automation.md)
+- [2023–2025 协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md)

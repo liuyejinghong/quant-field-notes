@@ -13,7 +13,8 @@ sources:
   - "Markowitz & van Dijk (2003), Single-Period Mean-Variance Analysis in a Changing World"
   - "Gârleanu, N. & Pedersen, L. H. (2013), Dynamic Trading with Predictable Returns and Transaction Costs, Journal of Finance 68(6), 2309–2340"
   - "A 股法定费率口径（印花税 2023-08-28 起减半至 0.05% 卖出单边、过户费 0.001% 双边），见 bt-ashare-backtest-fill-realism-and-frictions"
-updated: 2026-12-11
+  - "Elio｜量化交易实战 (@Elio_Cao) (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（排名缓冲带 30/80 与换手粗账均为从业者经验法则 / 作者算术，非实证）"
+updated: "2026-12-19"
 summary: "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。"
 ---
 
@@ -53,6 +54,10 @@ $$
 1. **按组合标准仓位比例**（PySystemTrade 常用）：取平均绝对仓位（Position at Forecast=10）的 **10%** 作为半宽 $B_t = 0.10 \times |P_{\text{avg}}|$。
 2. **按交易成本动态标定**：交易成本（点差 + 手续费 + 滑点）越高、资产波动率越低，理论最优的无交易区间 $B_t$ 应越宽（与 $(\text{Cost} / \sigma^2)^{1/3}$ 成正比）。
 
+### A 股排名缓冲带实例（practitioner heuristic）
+
+股票多头组合可以把连续分位映射到持仓名单并加惰性区间：买入只取排名前 30，已有持仓跌出前 80 才卖出，第 31–80 名的中间地带不动。这一 30/80 规则来自从业者文章（Elio_Cao，2026-12-19），属于经验法则而非实证结论；它通过中间惰性区间削减换手，作者称 IC 损失通常很小，但未经严格样本外检验，落地时应作为可调参数独立测试。
+
 ---
 
 ## 2. 交易成本“限速规则”（Speed Limit）
@@ -72,6 +77,13 @@ $$\text{Cost}_{\text{SR}} = \text{Turnover}_{\text{annual}} \times \text{OneWayC
 $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWayCost}}$$
 
 它只依赖算术，不确定的只有预算 $B_{\text{annual}}$ 的取值，所以标 heuristic。举例（算术，非实证）：预算 $B_{\text{annual}} = 2\%$ 时，若单边成本只有 A 股法定下限约 2.6 个基点（卖出印花税 0.05% 加过户费 0.001%，买入仅过户费 0.001%，买卖平均），年换手上限约 77 倍；加入佣金与滑点后单边成本到 10 / 20 / 50 个基点，上限降到 20 / 10 / 4 倍。法定费率与生效日期见[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)。
+
+**换手粗账纠错（单边 vs 往返口径）**：设每周调仓、单边周换手 50%，一年按 52 周计，年单边换手为 $0.5 \times 52 = 26$ 倍。年成本拖累的正确恒等式是“年单边换手 × 单边成本”：
+
+- 若 0.2% 是**往返成本**（买卖合计，即单边成本 0.1%），年拖累为 $26 \times 0.1\% = 2.6\%$，而不是把 26 倍单边换手直接乘 0.2% 得到的 5.2%；
+- $26 \times 0.2\% = 5.2\%$ 对应的是**单边成本 0.2%**（往返 0.4%）；若坚持 0.2% 往返成本口径，要得到 5.2% 的年拖累需要 52 倍年单边换手。
+
+因此引用“5% 以上成本吃掉 15% 毛超额三分之一”一类粗账时必须先声明单边还是往返口径，并与[A 股回测撮合真实度卡](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)中的法定费率与冲击假设对齐。
 
 ---
 
@@ -102,3 +114,4 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 - [仓位管理](kelly-criterion.md)
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资门槛与错期叠层](return-stacking-portable-alpha-and-rebalance-timing-luck.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)

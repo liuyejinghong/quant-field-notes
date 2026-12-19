@@ -11,7 +11,8 @@ sources:
   - "microsoft/qlib (MIT) 源码审计：qlib/data/dataset/processor.py（RobustZScoreNorm、ZScoreNorm、CSZScoreNorm、ProcessInf、Fillna）、qlib/utils/data.py::robust_zscore、qlib/contrib/data/handler.py（Alpha360 / Alpha158 缺省处理器与标签）、qlib/workflow/record_temp.py::SigAnaRecord、examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml"
   - "stefan-jansen/alphalens-reloaded (Apache-2.0) 源码审计：src/alphalens/performance.py（factor_information_coefficient、factor_weights、quantile_turnover、factor_rank_autocorrelation）、src/alphalens/utils.py（get_clean_factor_and_forward_returns 缺省参数）"
   - "MSCI Barra CNE5 Risk Model Methodology（风格因子标准化流水线，经 barra-style-factors 卡转引）"
-updated: 2026-12-11
+  - "Elio｜量化交易实战 (@Elio_Cao) (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（从业者经验法则，非同行评审；PE 负值处理、RankIC 经验量级与六项自查）"
+updated: "2026-12-19"
 summary: "因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。"
 ---
 
@@ -40,6 +41,7 @@ summary: "因子从原始值到权重的流水线顺序固定：无穷处理 →
 1. **填充 0 的位置**：`Fillna(0)` 只有在标准化之后才表示"中性"。Qlib 的 Alpha360 推理处理器顺序是 `ProcessInf → ZScoreNorm → Fillna`，所以 0 是均值；若对原始因子值填 0（例如把缺失的账面市值比填成 0），等于给这些股票一个"极端便宜"或"毫无价值"的信号。原始值的缺失应使用行业中位数，或保留 NaN 并在组合层剔除。
 2. **无穷不是中性**：`ProcessInf` 把 ±inf 换成逐期列均值。对于比率型因子（分母接近 0 时爆到无穷），这个替换把"数据质量问题"变成了"平均水平的因子值"，而且均值本身被同一截面的偏态决定。更稳妥的做法是把 ±inf 视为缺失，走上一条的缺失处理。
 3. **先截断再中性化**：去极值必须在中性化回归之前，否则单只极端股票主导回归斜率，残差在其他股票上系统性偏移。Barra 式四步流水线（去极值 → 市值加权零均值 → 单位标准差 → 缺失填充）与本卡顺序一致，细节见[Barra/Toraniko 多因子风险模型卡](barra-style-factors.md)。
+4. **比率因子奇点（PE → EP）**：按带符号定义 $\mathrm{PE}=P/\mathrm{EPS}$，在其定义域 $\mathrm{EPS}\ne0$ 内 $1/\mathrm{PE}\equiv\mathrm{EPS}/P\equiv\mathrm{EP}$，并不会凭空产生符号翻转。真正的风险是：① 直接对 PE 本身排序、去极值或标准化（$\mathrm{EPS}\to0^\pm$ 时 PE 发散至 $\pm\infty$）；② 数据商对亏损股用 `|EPS|` 计算或将负 PE 置空，导致 $1/\mathrm{PE}\ne\mathrm{EP}$；③ 亏损公司与盈利公司的经济含义需分层处理。$\mathrm{EP}=\mathrm{Earnings}_{TTM}/\mathrm{MCap}=\mathrm{EPS}/P$ 在 EPS 趋近 $0^\pm$ 时连续趋于 0，但仍需对 MCap 为 0 或极小的样本做分母保护。TTM 与公告日对齐细节见[A 股 PIT 慢变量与股票池状态表](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)。
 
 ---
 
@@ -69,6 +71,7 @@ $$\text{IC}_t = \rho_S\left(\mathbf{f}_t,\ \mathbf{r}_{t \to t+k}\right), \qquad
 - AlphaLens 的 `factor_information_coefficient` 是逐期 Spearman 相关（可先分组去均值）；`SigAnaRecord` 里 `IC = ic.mean()`、`ICIR = ic.mean() / ic.std()`，另有 Rank IC 与 Rank ICIR，均未年化（代码里有年化系数 `ann_scaler = 252`，但 ICIR 没有乘它）。跨频率比较 ICIR 必须先统一年化口径：日频 ICIR 乘 $\sqrt{252}$、月频乘 $\sqrt{12}$。
 - AlphaLens 的缺省参数会改变结论：`filter_zscore = 20` 在文档里自注含前视（用全样本分位数过滤），`max_loss = 0.35`，远期收益由 `returns.shift(-period)` 生成，缺省 `periods = (1, 5, 10)`；`factor_weights` 逐期去均值后除以绝对值之和（总杠杆为 1）；`quantile_turnover` 是分档成员中上一期不在档的比例；`factor_rank_autocorrelation` 是秩透视表与其 `shift(period)` 的逐期相关。
 - 业界口头的"IC 0.03 / 0.05 可用、ICIR 0.5 / 0.7 优秀"没有文献与样本外依据，只能当启发式。有依据的门槛在统计检验：逐期 IC 序列的 $t > 2$ 是单次检验，在因子池里搜出来的因子沿用 $t > 3$ 与 DSR，见[交易者的统计学](../01-foundations/statistics.md)。
+- 另一组从业者文章给出的 A 股经验量级是日频或周频量价因子 RankIC 均值稳定在 0.02–0.05 已算不错、ICIR 0.3 以上值得继续看，并称 RankIC 达到 0.15 应先怀疑数据泄漏（Elio_Cao，2026-12-19；practitioner heuristic）。它与上一条口头门槛并列，均非同行评审依据，只能作初筛参考，最终仍须用逐期 IC 序列的 $t$ 统计量与 DSR/PBO 复核，不能当作准入硬门槛。
 
 ---
 
@@ -80,6 +83,17 @@ $$\text{IC}_t = \rho_S\left(\mathbf{f}_t,\ \mathbf{r}_{t \to t+k}\right), \qquad
 4. 体检报告至少包含：逐期 IC 分布、ICIR（注明频率）、分档单调性、分档换手、因子秩自相关；
 5. 多因子合成前先做相关性分析与正交化，合成后对规模、价值、行业暴露做回归检查；
 6. 每增加一个候选变体都计入试验次数，按[6 层反过拟合审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)处理。
+
+### 候选因子准入六项自查与候选记账
+
+以下六项来自从业者文章（Elio_Cao，2026-12-19），属于 practitioner heuristic 的候选因子准入门槛，不是同行评审规则；细则与 A 股口径见[A 股 PIT 慢变量卡](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)：
+
+1. **IC**：RankIC 均值、ICIR 与分年度稳定性，参考量级见 §4，但必须服从 $t$ 统计量与 DSR；
+2. **分组单调性与流动性**：分档收益是否单调、最高组是否有足够流动性，不能只看多空两端；
+3. **中性化残差 IC**：行业与市值中性化后残差 IC 不应归零，归零说明收益来自风格暴露；
+4. **换手 × 成本**：用正确的单边 / 往返口径估算年化成本拖累，方法见[换手缓冲与交易限速卡](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)；
+5. **样本外一次检验**：保留一份未查看的测试区间，一旦查看即计入试验次数；
+6. **候选记账**：记录所有候选与参数组合，失败、被拒与被淘汰的表达式同样计入试验总数 $N$，并接入 DSR/PBO 与[公式化因子挖掘陷阱卡](formulaic-alpha-mining-gp-rl-pitfalls.md)。
 
 ---
 
@@ -107,3 +121,4 @@ $$\text{IC}_t = \rho_S\left(\mathbf{f}_t,\ \mathbf{r}_{t \to t+k}\right), \qquad
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
 - [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](ranking-losses-conformal-prediction-and-factor-crowding.md)
 - [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)

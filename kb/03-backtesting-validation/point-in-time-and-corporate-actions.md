@@ -13,7 +13,8 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "hello245m/free-stockdb (MIT; `pybao/stock_sdk.py::_apply_fq_in_memory` 源码审计)"
   - "AlphaPilot Data Catalog（`alphapilot.tech/data`，截至 2026-12-14 公开 48 表 Schema 与样本行实读：同平台真/伪 PIT 对照反例）"
-updated: 2026-12-14
+  - "A 股慢变量细则转引：中证网 (2021-12-22)、东方财富财富号 (2022-02-14)、《上海证券交易所股票上市规则（2026年4月修订）》（上证发〔2026〕42号）、microsoft/qlib、akfamily/akshare（来源等级与源码行号见 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）"
+updated: "2026-12-19"
 summary: "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。"
 ---
 
@@ -34,6 +35,8 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
      - **真历史成分股 vs 当前快照混装**：`index_members/cn` 提供 4 列 `['index', 'symbol', 'start', 'end']` 历史区间（如 `csi1000` 成分股起止日），而同目录 `index_members/us` 仅有 `['index', 'symbol']` 2 列且无起止日期；`metrics_ttm/us`（单日 `date`、标明 as of today）与 `metrics_ttm/{cn,hk}`（102 列无日期列、标明最新估值指标）均为当前截面快照，若不看 Schema 直接拼入历史回测即成全样本前视泄露；
      - **伪公告日零滞后塌缩（`filingDate == period_end`）**：同目录 `financials/us` 具备 SEC 精确到秒的 `available` 时间戳与 `accn`/`form`、`financials/cn` 明确分离报告期 `end` 与公告日 `announced`（如 `2025-12-31` 对应 `2026-03-21`）；但港股 `income/hk` 与 `balance/hk` 虽带有 `acceptedDate` 和 `filingDate` 两列，公开预览的 5 组样本行（`0035.HK`、`0052.HK`、`0057.HK`、`0129.HK`、`0150.HK`）全部塌缩为 `acceptedDate = '2026-09-30 00:00:00'`、`date = '2026-09-30'`、`filingDate = '2026-09-30'`。盲信列名写 `as_of >= filingDate` 会让回测静默提前 1–3 个月偷看财报；
      - **同名列跨表语义反转（`counted` vs `available`）**：同目录 `shares/us`（`source = 'fmp'`）公开样本行将 2015–2016 年历史 `available` 与统一近期日期 `counted = '2026-12-10'`（疑似快照/覆写基准日）并列，与 `share_classes/us` 中 `counted` 早于 SEC `available` 的顺序完全相反，未逐表核对即混用两列会直接倒置时间轴。
+
+- **A 股慢变量与股票池状态表（专项指针）**：除财报公告日外，A 股还须按当时生效状态处理申万 2021 行业分类切换（2021-07-30 发布、2021-12-13 推出 2021 版行业指数）、SSE 2026-04-24 修订版法定披露期限（5.2.2 等条款）、Qlib PIT 采集器在 `PitNormalize.normalize()` 中缺 `pubDate` 时按自然日 +45 回退且未调用交易日历，`PitCollector.get_data()` 仅接受 `quarterly`，年度 +90 分支仅在单独调用 `PitNormalize` 时可达，以及 akshare 指数成分 / 权重接口仅返回最新快照。细则、来源等级与双时态 / 股票池掩码见[A 股 PIT 慢变量与股票池状态表](ashare-pit-slow-variables-industry-and-universe-pitfalls.md)，本卡不重复。
 
 ---
 
@@ -81,3 +84,4 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
 - [实盘与回测偏差的系统排查手册](live-backtest-discrepancy-debugging.md)
 - [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](../06-research-systems/security-master-and-historical-identifiers.md)
 - [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](../06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md)
+- [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
