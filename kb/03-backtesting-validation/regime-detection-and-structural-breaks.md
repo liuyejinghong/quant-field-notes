@@ -11,7 +11,8 @@ sources:
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning (Ch. 17)"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "James D. Hamilton (1989), A New Approach to the Economic Analysis of Nonstationary Time Series, Econometrica"
-updated: 2026-12-10
+  - "Carver, R. (2026-06), Breaking Badly: finding structural breaks in parameter estimates, qoppac, https://qoppac.blogspot.com/2026/06/breaking-badly-finding-structural.html"
+updated: "2026-12-19"
 summary: "金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。"
 ---
 
@@ -51,6 +52,23 @@ summary: "金融市场在低波牛市、高波震荡与危机崩盘之间切换�
 
 ---
 
+## 4. 在线监控仪表盘关键阈值
+
+- **滚动波动率比值**：$\text{RV}_{7\text{d}} / \text{RV}_{60\text{d}} > 1.8$ 视为波动率急剧扩张警报；
+- **吸收率（Absorption Ratio）**：第一主成分解释方差占比骤升超过历史 90 分位，提示跨资产系统性风险主导。
+
+---
+
+## 5. 递归 t 检验断点算法：命中率与不可识别边界（practitioner）
+
+Carver 给出一个用于检测参数估计失效的从业者算法（作者自述回测，非同行评审）：前侧子样本从第 1 年起逐步加长（从第 1 年对第 2–50 年、第 1–2 年对第 3–50 年递归切分），断点后保留用于估计的数据不少于 5 年；用等波动近似下的双侧 t 检验比较两段子样本均值/SR，找到断点后丢弃断点前数据并从断点后重启。
+
+- **断点命中率**：1% 临界值下，约 13% 的“品种 × 规则”配对至少出现 1 个断点（1.8% 两个、0.4% 三个、10 个配对四个、2 个配对五个）；10% 临界值下刚超过一半的配对至少出现 1 个断点。
+- **样本外优化无稳健增益**：8 种 IS/OOS 设定中，7 种“无断点”模型最优或与最优无显著差异，仅 1 种更差（30y/5y 设定下不采用断点更差）；10% 临界值的断点模型在 4 种设定中最优，但差异普遍很小。
+- **A-B-A 不可识别**：递归切分只找第一个均值断点，无法识别“断点后又回到原体制”的 A-B-A 反转；临界值本身也是元参数，不能把 1% 或 10% 当普适阈值。
+
+该算法与 True Backtesting 的组合估计流程见 [True Backtesting 与组合估计](true-backtesting-and-portfolio-estimation.md)。
+
 ## 失效方式与常见陷阱
 
 - **用 `hmmlearn` 对全历史样本 `fit_predict`**：这是最隐蔽的未来函数之一，模型用 2024 年的数据学到了 2020 年的状态划分。
@@ -59,17 +77,11 @@ summary: "金融市场在低波牛市、高波震荡与危机崩盘之间切换�
 
 ---
 
-## 4. 在线监控仪表盘关键阈值
-
-- **滚动波动率比值**：$\text{RV}_{7\text{d}} / \text{RV}_{60\text{d}} > 1.8$ 视为波动率急剧扩张警报；
-- **吸收率（Absorption Ratio）**：第一主成分解释方差占比骤升超过历史 90 分位，提示跨资产系统性风险主导。
-
----
-
 ## 关联卡片
 
 - [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
 - [交易亏钱法医级诊断手册](trade-loss-forensics.md)
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](true-backtesting-and-portfolio-estimation.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [回测指标体系深度解析](risk-adjusted-metrics-deep-dive.md)
 - [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](../01-foundations/online-learning-concept-drift-and-expert-aggregation.md)

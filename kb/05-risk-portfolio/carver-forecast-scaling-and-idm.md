@@ -90,3 +90,5 @@ $$\text{Position}_{j,t} = \frac{\text{Capital} \times \sigma_{\text{target}}}{\t
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
+- [True Backtesting 与组合估计](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
+- [概率凯利、定期提款与偏度定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)

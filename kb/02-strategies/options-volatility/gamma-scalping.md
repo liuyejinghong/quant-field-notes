@@ -11,7 +11,10 @@ sources:
   - "rolling-panda-san/notebooks (MIT)"
   - "Sinclair, E. (2013). *Volatility Trading*."
   - "Carr, P. & Madan, D. (2001). Optimal Positioning in Derivative Securities."
-updated: 2026-12-10
+  - "Abdelmessih, K. (2026-04-19), The bias of hedging on implied delta, Moontower Meta, https://moontowermeta.com/the-bias-of-hedging-on-implied-delta/"
+  - "Ahmad & Wilmott (2005), Which Free Lunch Would You Like Today, Sir?, Wilmott Magazine, Nov, 64-79"
+  - "Maymin, P. (2012), Financial Hacking, World Scientific"
+updated: "2026-12-19"
 summary: "Gamma Scalping 通过对多头期权持续进行 Delta 中性再平衡，把标的日内震荡低买高卖转化为现金流，以覆盖 Theta 租金并赚取 RV 与 IV 之差。"
 ---
 
@@ -58,6 +61,13 @@ $$\mathrm{d}\Pi \approx \frac{1}{2}\Gamma\,S^2\left(\sigma_{\text{RV}}^2 - \sigm
      $$\text{Total PnL} \approx \underbrace{\text{Scalp PnL} + \Theta \Delta t}_{\text{Gamma-Theta 净套利}} + \underbrace{\text{Vega}\cdot\Delta\sigma_{\text{IV}}}_{\text{隐含波动率重估}} - \underbrace{\text{TxCost}}_{\text{对冲摩擦}}$$
    - 只有持续跟踪这四项的累计比值，才能分辨盈利究竟来自真实的已实现波动率边缘，还是偶然碰上 Vega 上涨。
 
+## 隐含 Delta vs 模型 Delta 对冲、合成复制与离散噪声（practitioner）
+
+- **按哪种 Delta 对冲**：用隐含曲面 Delta 还是波动率预测/模型 Delta 对冲，PnL 对已实现波动的正斜率方向仍在，但都会增加一道噪声。作者经验是短期限更偏模型 Delta（系转述 Maymin (2012) 的论证）、长期限更偏市场/隐含 Delta，常见折中是 50/50 各半。
+- **对冲 Delta 轻重的非对称性**：买入 OTM call 后，若按偏轻的隐含 Delta 对冲，等于在波动率观点上 doubling down——趋势行情多赚、震荡行情少赚；若按较重模型 Delta 对冲则相反。
+- **合成 call 复制与拥挤失效**：不买期权而按 Delta 动态复制 call（涨时加仓、跌时减仓）本质上支付的是来回再平衡交易成本之和，即分期支付的权利金；跳空缺口无法用连续调仓复制。组合保险式的同质化动态对冲在拥挤踩踏中失效，机制见 [组合保险的 Gap Risk 与 Cash-Lock](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)。
+- **离散对冲噪声量级**：作者转述 Maymin (2012)《Financial Hacking》的经验说法：1 年期期权按日频对冲，对冲残差噪声约等于 1 个波动率点；离散对冲残差标准差按 $1/\sqrt{N}$ 缩放，频率增至 4 倍只把风险减半。这是转述的从业者量级，不是定理或精确公式；不同波动率 Delta 对冲下 P&L 期望与方差的闭式分析见 Ahmad & Wilmott (2005, Wilmott Magazine Nov, 64–79)《Which Free Lunch Would You Like Today, Sir?》。
+
 ## 失效方式与常见误区
 
 - **对冲过频导致摩擦吞噬全部 Gamma 利润**：在震荡幅度小于交易成本的窄幅区间频繁调仓，会把本应赚取的二阶凸性收益变成纯粹的手续费亏损。
@@ -67,4 +77,4 @@ $$\mathrm{d}\Pi \approx \frac{1}{2}\Gamma\,S^2\left(\sigma_{\text{RV}}^2 - \sigm
 
 ## 关联卡片
 
-- [跨式与宽跨式交易](options-straddle-and-strangle.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) · [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md) · [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md) · [交易者的期权数学](../../01-foundations/options-math.md) · [币本位反向期权：非线性 Delta 与损益结构](crypto-inverse-options.md)
+- [跨式与宽跨式交易](options-straddle-and-strangle.md) · [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) · [随机微积分核心](../../01-foundations/stochastic-calculus-ito-gbm.md) · [GARCH 与 HAR-RV](../../01-foundations/garch-and-har-rv-volatility.md) · [交易者的期权数学](../../01-foundations/options-math.md) · [币本位反向期权：非线性 Delta 与损益结构](crypto-inverse-options.md) · [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)

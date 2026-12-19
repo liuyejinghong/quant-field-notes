@@ -14,7 +14,9 @@ sources:
   - "Park, Y.-H. (2015). The Effects of Asymmetric Volatility and Jumps on the Pricing of VIX Derivatives. Federal Reserve Board, Finance and Economics Discussion Series."
   - "Abdelmessih, K. (moontower.ai). Forward Volatility and Variance-Time Frameworks (practitioner notes)."
   - "Eifert, B. / QVR Advisors. Structured Products, Overwrite Supply and Tail-Hedging Monetization (practitioner notes)."
-updated: 2026-12-17
+  - "Abdelmessih, K. (2025-02-06), How an option trader extracts earnings from a vol term structure, Moontower Meta, https://moontowermeta.com/how-an-option-trader-extracts-earnings-from-a-vol-term-structure/"
+  - "Abdelmessih, K. (2025-04-13), The inverted term structure trap, Moontower Meta, https://moontowermeta.com/the-inverted-term-structure-trap/"
+updated: "2026-12-19"
 summary: "曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。"
 ---
 
@@ -80,6 +82,13 @@ def extract_event_vol(t_total: float, iv_total: float, tau_event: float, iv_base
     evt_var = (t_total * iv_total**2 - (t_total - tau_event) * iv_base**2) / tau_event
     return None if evt_var < 0.0 else math.sqrt(evt_var)
 ```
+
+### 事件方差清洗的应用注记（practitioner）
+
+- **事件方差占比可很高**：在一个 40 个交易日、常规日波动约 24%、IV 36% 的算例中，若第 35 日有财报，事件日年化波动约 171%，单个事件约占 40 日总方差的 57%；只看一条 36% 的 IV 无法判断曲线是否贵。
+- **多事件与跨期归属**：FOMC、CPI、就业与财报可在同一到期窗口叠加；若财报在某个到期之后发生，会被下一个到期捕获，反解事件方差前必须锁定事件日期与盘前/盘后归属。
+- **日历锯齿**：按 365 天建模会在周五/周一附近产生锯齿，需统一到方差时间口径再比较。
+- **清洗能翻转表面形状**：专业的事件清洗可能把表面期限结构从“倒挂”看成“正挂”（或反之），所以曲线形状本身不是独立交易信号；清洗方法、Shadow Theta 与期货期权跨期口径见 [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)。
 
 ## VVIX 与波动率之波动率风险溢价
 
@@ -159,4 +168,5 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 - [随机波动率：Heston / SABR 与校准](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](autocallable-snowball-dealer-hedging-and-crashes.md)
 - [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
+- [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 - [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](./crypto-options-four-dimensional-selector.md)：把曲面、偏度与期限信号落到具体合约选择层的四维筛选与情景重定价。

@@ -13,7 +13,10 @@ sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization"
   - "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/risks.py 源码审计（FactorModelCovariance：低秩因子 + 对角残差）"
-updated: 2026-12-11
+  - "Carver, R. (2026-06), Rolling, rolling, rolling: updating statistical estimates, qoppac, https://qoppac.blogspot.com/2026/06/rolling-rolling-rolling-updating.html"
+  - "Carver, R. (2026-06), Honey I shrunk the weights (instead of the inputs!), qoppac, https://qoppac.blogspot.com/2026/06/honey-i-shrunk-weights-instead-of-inputs.html"
+  - "Carver, R. (2026-11), Optimisation with costs and summary, qoppac, https://qoppac.blogspot.com/2026/11/optimisation-with-costs-oh-please.html"
+updated: "2026-12-19"
 summary: "MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。"
 ---
 
@@ -42,6 +45,12 @@ $$\hat{\Sigma} = (1 - \delta) S + \delta F, \quad \delta \in [0, 1]$$
 - **非线性收缩（Nonlinear Shrinkage / RMT 去噪）**：结合随机矩阵理论（Marchenko-Pastur 特征值截断），仅对噪声区间特征值做压缩，保留真实市场/行业特征值。
 
 ---
+
+## 2.5 输入层收缩：SR/相关矩阵 vs 协方差（practitioner）
+
+Carver 的收缩作用在**优化输入**而非协方差特征值：对毛夏普比率 SR 与相关矩阵做向保守值的收缩（作者常用 SR 收缩 0.5、相关收缩 0.75，样本不足 5 年时更保守），再扣减交易成本，最后喂给非负权重 MVO。它与 Ledoit-Wolf 协方差收缩解决的是不同层的病态——前者压小分子（预期收益）与相关结构的高估，后者压小 $\Sigma^{-1}$ 的特征值噪声，两者可以叠加而不是替代。
+
+同一系列还测过一个负结果：6 种等权权重平均组合 + 9 种单一输入收缩共 15 个候选（基于真实期货数据的随机 9 规则组合）各自优化后，平均权重组合并没有稳定优于“直接对输入做中等收缩”；中段行（如 SR 0.5 / 相关 0.5 附近）通常在样本外中位数上表现最好。作者自述这是真实期货数据上的随机组合实验，非同行评审，不能把 0.5/0.75 当作通用常数；完整展开见 [True Backtesting 与组合估计](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)。
 
 ## 3. Black-Litterman 模型：贝叶斯观点融合
 
@@ -86,3 +95,4 @@ BL 模型不直接预测绝对收益 $\mu$，而是从**市场均衡先验**出�
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](var-cvar-and-stress-testing.md)
 - [仓位管理](kelly-criterion.md)
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)

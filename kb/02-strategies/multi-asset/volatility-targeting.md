@@ -14,7 +14,8 @@ sources:
   - "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020). *On the Performance of Volatility-Managed Portfolios.* Journal of Financial Economics, 138(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "Salt Financial (2025-06). *Intraday Volatility Control in Tumultuous Markets.* (saltfinancial.com)"
-updated: 2026-12-19
+  - "Carver, R. (2025-11), Is predicting vol better worth the effort and does the VIX help?, qoppac, https://qoppac.blogspot.com/2025/11/is-predicting-vol-better-worth-effort.html"
+updated: "2026-12-19"
 summary: "利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。"
 ---
 
@@ -91,6 +92,21 @@ $$w_{\text{static}} = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{\t
 
 其中 $\hat{\sigma}_{\text{index}}$ 为全样本一次性估计（口径与 $\hat{\sigma}_{t-1}$ 对齐、不随 $t$ 更新），$1 - w_{\text{static}}$ 的余量在 $w_{\text{static}} \le 1$ 时赚取 $r_f$、在 $w_{\text{static}} > 1$ 时按 $r_f + s_{\text{borrow}}$ 融资，与上文杠杆收益公式的符号约定一致（若触及上限 $w_{\max}$，静态基线与动态策略的已实现波动率将不再严格相等）。取 $\sigma_{\text{target}} = 10\%$、$\hat{\sigma}_{\text{index}} = 20\%$ 得 $w_{\text{static}} = 0.5$：当 $0 < w_{\text{static}} \le 1$（或 $w_{\text{static}} > 1$ 且 $s_{\text{borrow}} = 0$）、并按超额收益 $r_t - r_{f,t}$ 口径计算夏普时，$r_{\text{static},t} - r_{f,t} = w_{\text{static}}\,(r_t - r_{f,t})$，静态组合的夏普比率与指数完全相同；若改用“总收益减平均无风险利率”的口径，则还须 $r_{f,t}$ 在持有期内近似为常数，否则现金腿自身的方差不随 $w_{\text{static}}$ 缩放，夏普不再不变。超额收益与单期波动率随 $w_{\text{static}}$ 线性缩放；最大回撤只在单期或不复利口径下严格线性，复利口径下为 $DD(w_{\text{static}}) \ge w_{\text{static}} \cdot DD(1)$ 的一阶近似（例如连续两期各跌 $10\%$，$w_{\text{static}} = 0.5$ 时回撤 $9.75\%$ 而非 $9.5\%$）。于是拿波动率目标化的**最大回撤 / 尾部损失**直接对标未缩放的 100% 指数，会把**静态降杠杆**记成**动态择时**的功劳；必须拆成“VT − 同波动率静态混合”（纯动态择时增量）与“同波动率静态混合 − 100% 指数”（纯静态降杠杆效应）两段分别报告。
 
+## 波动率预测输入基准：更准的波动率预测值多少（practitioner）
+
+Carver 在 100 个流动性期货、4 条信号（40% Carry，EWMAC16/32/64 各 20%）上测试不同波动率预测输入的组合 SR（作者自述模拟，非实盘、非同行评审）：
+
+| 波动率输入 | 组合 SR（作者自述） |
+| :--- | :--- |
+| 无限窗口历史波动率 | 0.76 |
+| 25 日 SMA | 1.03 |
+| 36 日 EWM span（同等半衰期） | 1.06 |
+| 完美先见（不可实现） | 1.24 |
+
+- 对 1 个月后波动率，最优简单回看窗约 25 个交易日，报告 $R^2>0.30$；预测 365 日后波动率时最优窗口约 40–100 日。
+- 把 VIX 加入未来波动率回归：历史波动率系数约 0.71、VIX 系数约 0.14——VIX 更多是在跟随已发生的波动率尖峰，而不是独立预测未来波动；波动率风险溢价 2008 年后变大、近年收窄。
+- 含义不是“完美先见可达”，而是 EWM/SMA 这类低参数估计已能拿到大部分可预测性；该表是作者自述的单因子模拟，不含组合层收缩与交易成本，不能直接当作实盘业绩预期。
+
 ## 失效方式与反面证据
 
 1. **低波平静期的突袭式黑天鹅闪崩（1987 年黑色星期一、2018 年 2 月、2020 年 2 月下旬）**：崩盘前夜市场往往极度平静，波动率目标模型已将敞口推升至 $w_{\max}$（如 $1.5\times$）；突发单日 $-8\%$ 至 $-20\%$ 闪崩时，模型以最大杠杆硬接第一波重锤，随后才因波动率飙升被迫在低位砍仓。
@@ -109,3 +125,6 @@ $$w_{\text{static}} = \min\!\left(\frac{\sigma_{\text{target}}}{\hat{\sigma}_{\t
 ## 关联卡片
 
 [趋势跟踪的凸性引擎](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [风险平价](risk-parity.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [GARCH 与 HAR-RV 波动率预测](../../01-foundations/garch-and-har-rv-volatility.md) · [12 个回测陷阱](../../03-backtesting-validation/twelve-backtest-pitfalls.md) · [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md) · [量化核心术语表](../../01-foundations/glossary.md) · [跨族群规则化资金流同步耦合](../../04-execution-microstructure/systematic-cohorts-coupled-flows-and-deleveraging.md) · [固定权重机构月末/季末再平衡流](fixed-weight-rebalancing-tdf-and-pension-flows.md)
+
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
+- [概率凯利、定期提款与偏度/左尾风险定价](../../05-risk-portfolio/probabilistic-kelly-withdrawals-and-skew-pricing.md)

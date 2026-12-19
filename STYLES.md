@@ -47,7 +47,7 @@
 - [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) · [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md)
 - [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md)
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md)
-- [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md)
+- [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md) · [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](kb/03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md)
 - [合成金融数据、噪声照妖镜与极端压力情景](kb/03-backtesting-validation/synthetic-data-and-stress-scenarios.md)
 - [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md) · [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md) · [回测路径的函数型数据分析：FoSR / Scalar-on-Function 回归、参考相对曲线与开源实现对照](kb/03-backtesting-validation/functional-data-analysis-backtest-paths.md)
@@ -244,7 +244,7 @@
 - [外汇套息与美元套息（FX Carry & Dollar Carry）](kb/02-strategies/currencies/fx-carry.md) · [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md) · [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](kb/02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md)
 
 ### 5.4 仓位分配、开源框架与必读尸检
-- [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) · [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md)
+- [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) · [概率凯利、定期提款与偏度/左尾风险定价](kb/05-risk-portfolio/probabilistic-kelly-withdrawals-and-skew-pricing.md) · [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md)
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md) · [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md)
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md) · [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md) · [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md) · [中国商品期货专属微结构与交易制度：平今锁仓、单边大保证金、夜盘盲区与三板强减](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md)
@@ -300,7 +300,7 @@
 - [交易者的期权数学](kb/01-foundations/options-math.md) · [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md)
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md) · [局部波动率、粗糙波动率与局部随机波动率（LSV）曲面动态](kb/01-foundations/local-rough-and-local-stochastic-volatility.md)
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md) · [分位数回归与 CAViaR：Pinball 损失、动态 VaR、分位交叉修正与 (VaR, ES) 联合评分](kb/01-foundations/quantile-regression-caviar-and-tail-modeling.md)
-- [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md) · [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md) · [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](kb/02-strategies/options-volatility/vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 
 ### 7.2 波动率策略谱系与交易台闭环
 - [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md) · [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md)
@@ -308,7 +308,7 @@
 - [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md) · [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) · [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md)
 - [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) · [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) · [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](kb/02-strategies/options-volatility/crypto-options-four-dimensional-selector.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md) · [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md) · [自动赎回与雪球结构化产品（Autocallable / Snowball）：交易商障碍对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md) · [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](kb/04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md) · [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF](kb/02-strategies/options-volatility/systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
-- [动态对冲的影子希腊字母：曲面动态、Vanna-Volga 与已实现波动率估计器](kb/02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [期权相对价值交易台闭环：跨截面 VRP 漏斗、非线性定仓与机构流拥挤边界](kb/02-strategies/options-volatility/relative-value-vol-trading-desk-workflow-and-sizing.md) · [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md)
+- [动态对冲的影子希腊字母：曲面动态、Vanna-Volga 与已实现波动率估计器](kb/02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [期权定仓、情景尾部对冲与保险成本包络](kb/02-strategies/options-volatility/option-sizing-tail-hedge-and-hedging-cost.md) · [期权相对价值交易台闭环：跨截面 VRP 漏斗、非线性定仓与机构流拥挤边界](kb/02-strategies/options-volatility/relative-value-vol-trading-desk-workflow-and-sizing.md) · [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md)
 
 ### 7.3 实盘清算、实时风险引擎与必读尸检
 - [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk、AM/PM 结算与 Box Spread](kb/04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md) · [期权无套利平价深水区：Conversion/Reversal、Jelly Roll、除息提前行权博弈与 Box Spread 融资](kb/02-strategies/options-volatility/options-parity-conversion-jelly-roll-dividend-play-and-box-financing.md)

@@ -15,7 +15,9 @@ sources:
   - "Yang, D. & Zhang, Q. (2000). Drift-Independent Volatility Estimation Based on High, Low, Open, and Close Prices. Journal of Business, 73(3), 477-491."
   - "Taleb, N. N. (1997). Dynamic Hedging: Managing Vanilla and Exotic Options. Wiley."
   - "Sinclair, E. (2013). Volatility Trading (2nd ed.). Wiley."
-updated: 2026-12-17
+  - "Abdelmessih, K. (2026-08-20), Using tick data for spot-vol correlations, Moontower Meta, https://moontowermeta.com/using-tick-data-for-spot-vol-correlations/"
+  - "Abdelmessih, K. (2026-02-19), Embedding spot-vol correlation in option deltas, Moontower Meta, https://moontowermeta.com/embedding-spot-vol-correlation-in-option-deltas/"
+updated: "2026-12-19"
 summary: "BSM 的 Delta 只在连续对冲与恒定波动率下正确：真实曲面的粘性行权价机制、Vanna/Volga 交叉敞口与离散对冲误差共同决定对冲比率，估计器必须与再平衡频率同档。"
 ---
 
@@ -62,6 +64,18 @@ $$\frac{\mathrm{d}\sigma_{\text{imp}}}{\mathrm{d}S} = \frac{\sigma_{\text{imp}}}
 方向结论在实盘最关键：在经验股指或局部波动率机制下，现货与波动率呈强负相关（$\mathrm{d}\sigma/\mathrm{d}S < 0$），而 $\mathcal{V}_{\text{BS}} > 0$，故 $\Delta_{\text{MV}} < \Delta_{\text{BS}}$——**看涨期权用合约 Delta 会过度对冲，看跌期权（$\Delta < 0$）绝对值偏小、对冲不足**；且暴跌时杠杆效应增强，$\mathrm{d}\sigma/\mathrm{d}S$ 往往更负。
 
 **实务对冲中的影子希腊字母视角（从业者框架，Taleb 1997）**：在真实曲面与路径依赖结构下，静态按固定 BSM 参数求偏导得到的“账面希腊字母”并不等于组合的实际风险敞口；必须沿**可观测的曲面联动位移**重新估算总敏感度（全导数 $\mathrm{d}V/\mathrm{d}S$）。最小方差 Delta 正是这一思路在欧式期权线性微笑位移下的标准实现；对于障碍期权或极端斜率变化，还需进一步纳入偏度与高阶交叉希腊字母的联动重估。
+
+## 现货-行权价波动率 Beta：方向性 Delta Lean 与 5 分钟估计（practitioner）
+
+从业者把曲面联动简化为“现货变动 → 行权价 IV 斜率”的局部 beta（Moontower Meta，作者自述口径，非同行评审）：
+
+- **Delta lean 公式**：若波动率随现货的相对变化弹性为 $\beta$（$\Delta\sigma/\sigma \approx \beta\,\Delta S/S$），为保持波动率敞口中性需要的现货对冲为
+  $$\text{lean} = -\text{vega}\cdot \sigma \cdot \beta$$
+  按该文口径，vega 以每 1 个波动率点计价、$\sigma$ 用波动率点数（40 vol 记为 40），lean 直接得到美元 Delta 名义敞口。例：多头 1,000 vega、40 vol、$\beta=1$ 时应做空约 \$40,000 名义现货；空头 vega 则符号反转。$\beta$ 是局部状态参数，不是常数。
+- **Whentech 的 vol slope 路径**：历史做法直接把 ATM vol 沿 moneyness 设一条斜率（例如斜率 $-1.0$ 时，现货涨 1% 波动率降 1%，ATM 跨式近似 $0.8 S\sigma\sqrt{T}$ 的价值近似恒定，使有效 Delta 中性（把预期 Vega P&L 折入 Delta））；斜率越陡，有效 Delta 越偏。作者示例：SPY ATM IV 12.4%、31 DTE，斜率 $-5$ 可把 695 call 的 BS delta 从 0.507 拉到约 0.44。VXX/SPY 过去一年 beta 约 $-3.25$；1 个月滚动 beta 映射出的 vol slope 约 $-1.5$ 到 $-5$（依赖各行权价 IV 等比例变动与 VXX≈ATM vol 简化），说明这类斜率并非任意假设，但只在该样本窗口内成立。
+- **5 分钟数据估计配方**：取最近 ATM 行权价的 OTM IV、5–15 分钟间隔，仅保留现货移动**大于**该间隔半个预期波动的样本（剔除现货几乎不动的区间，减少变量误差衰减）；5 分钟门控 $=0.5\times(\sigma_{\text{annual}}/16)/\sqrt{78}$（等价 $0.5\,\sigma_{\text{annual}}/\sqrt{252\times78}$，SPY 约 5–6 bps，SLV 16 bps，USO 18 bps），按涨跌拆成两个半 beta，再用 5,000 对 bootstrap 给置信区间。作者两段各两周样本：SPY $\beta=-2.66$（95% CI $[-5.15,-0.30]$）、GLD $+1.35$、SLV $+1.44$、USO $+0.81$；其中 GLD 上涨态 $+2.7$/下跌态 $-0.1$，SLV 上涨态 $+4.9$/下跌态 $+0.9$。把两态混成一个 pooled beta 会平均掉状态差异而产生偏误。
+
+该视角与 Vanna/Volga 修正互补；曲面期限结构和事件清洗口径见 [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)，期权定仓含义见 [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)。
 
 ## Vanna / Volga / Charm 的精确闭式与符号陷阱
 
@@ -186,3 +200,5 @@ $$\sigma^2_{\text{ann}} = \sigma^2_{\tau\text{-min}} \times \Big(252 \cdot \frac
 - [期权指派、钉扎风险与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](../../06-research-systems/rl-for-execution-market-making-and-portfolio-control.md)
 - [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](../../01-foundations/local-rough-and-local-stochastic-volatility.md)
+- [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)
+- [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)

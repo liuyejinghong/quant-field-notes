@@ -12,7 +12,9 @@ sources:
   - "Bates, D. S. (1996). Jumps and Stochastic Volatility. Review of Financial Studies."
   - "Bhansali, V. (2014). *Tail Risk Hedging*."
   - "Eifert, B. / QVR Advisors. Tail-Hedging Monetization and Structural Volatility Flows (practitioner notes)."
-updated: 2026-12-17
+  - "Abdelmessih, K. (2026-07-05), Delta-hedged risk reversals, Moontower Meta, https://moontowermeta.com/delta-hedged-risk-reversals/"
+  - "Abdelmessih, K. (2026-11-29), Vol affects the strike, not the payoff, Moontower Meta, https://moontowermeta.com/vol-affects-the-strike-not-the-payoff/"
+updated: "2026-12-19"
 summary: "波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。"
 ---
 
@@ -66,6 +68,13 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - **成本-凸性前沿（SPX Put vs VIX Call）**：同等预算下，SPX 虚值 Put 依赖“现货下跌 + IV 上升 + Skew 陡峭”三重共振且自带负 Delta；VIX Call 主要押注波动率飙升而无直接现货 Delta 敞口，两者风险来源不同、不可简单互替，机构组合常拆为现货保护腿与波动率凸性腿协同配置。
 - **供给端扭曲对 Skew 的影响**：结构化 Autocallable 在敲入障碍附近的 Vega Flip 与系统化备兑（Overwrite ETF）的持续 Call 卖出分别在下翼与上翼制造周期性供需失衡，隐含偏度包含结构性供给成分——在缺乏公开逐笔持仓与条款库时虽难以精确量化，偏度均值回归策略仍应将其作为定性条件变量（详见 [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)）。
 
+## Delta 对冲风险反转的“错觉”与 1SD 赔付口径（practitioner）
+
+- **等距行权价不等于等 Delta**：USO（约 3 个月）140c/100p 中 call IV 约 94%、delta 0.47，put IV 约 83%、delta 0.27；按日 Delta 对冲后单笔亏超 \$4.50。改用 Delta 匹配的 190c（IV 约 101%）对 100p，收权利金 2.17，仍亏 1.29。SPY 720/650 风险反转收约 \$2.75，标的收盘价保持在 675–700 区间，按日 Delta 对冲仍亏约 \$0.25。两例说明在波动率空间里等距行权价并不等 Delta，“收权利金”不等于免费钱；均为单笔案例、非统计检验。
+- **波动率只决定行权价，不决定 1SD 赔付**：无 skew 时，30 天 1SD 移动在 17 vol 约 4.8%、在 86 vol 约 25%，但越界概率恒为 15.9%、对应赔付约 5.3:1。只有 skew 改变赔付：低波指数/大票 put skew 往往更陡；波动率升高时 put skew 趋于走平，使 put spread 更贵、赔率下降。作者转述 Options Almanac 数据（约 55,000 个价差、1,600 个标的、2022 年以来）：call 赔付在各波动率桶间几乎不动，put 赔付仅因 skew 温和变化；数据集未完整列出，不能外推为恒定规律。
+
+定仓与尾部保险成本含义见 [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)。
+
 ## 失效方式与常见误区
 
 - **慢熊阴跌（Slow Grind Down）**：如果市场以每天 -0.3% 的低波动节奏缓慢阴跌数月，IV 不升反降且不触发深度 OTM Put 行权价，尾部保护不仅无法对冲现货回撤，还会持续付出 Theta 租金。
@@ -85,5 +94,7 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](option-to-stock-information-diffusion.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md)
+- [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 - [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)
 - [币本位反向期权：非线性 Delta 与损益结构](crypto-inverse-options.md)
+- [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)

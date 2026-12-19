@@ -14,6 +14,7 @@ sources:
   - "Gârleanu, N. & Pedersen, L. H. (2013), Dynamic Trading with Predictable Returns and Transaction Costs, Journal of Finance 68(6), 2309–2340"
   - "A 股法定费率口径（印花税 2023-08-28 起减半至 0.05% 卖出单边、过户费 0.001% 双边），见 bt-ashare-backtest-fill-realism-and-frictions"
   - "Elio｜量化交易实战 (@Elio_Cao) (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（排名缓冲带 30/80 与换手粗账均为从业者经验法则 / 作者算术，非实证）"
+  - "Carver, R. (2026-11), Optimisation with costs and summary, qoppac, https://qoppac.blogspot.com/2026/11/optimisation-with-costs-oh-please.html"
 updated: "2026-12-19"
 summary: "调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。"
 ---
@@ -87,6 +88,10 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 
 ---
 
+### Carver 成本感知优化栈（practitioner）
+
+在 Carver 的含成本优化栈中（作者自述口径，默认值非普适常数）：规则层剔除年成本 SR 超过 0.13 的规则；优化/动态配置层把成本 SR 上限压到 0.01，当前成本 SR 大于 0.01 的品种不纳入动态优化。品种权重用同一套成本/收缩流程（先对毛 SR 与相关矩阵收缩、再扣自身成本）但不做跨品种池化；聚类目标约 6 组，并用反向权重（reverse-weights）包装。外层为 30 年先扩展后滚动窗，作者另荐 40 年 EMA（等价约 28 年 SMA）。完整流程见 [True Backtesting 与组合估计](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)。
+
 ## 3. 工程取舍与适用场景
 
 | 机制 | 解决的问题 | 典型代价 | 适用场景 |
@@ -115,3 +120,4 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](../03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md)
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资门槛与错期叠层](return-stacking-portable-alpha-and-rebalance-timing-luck.md)
 - [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)

@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-19（400 篇）
+## Unreleased · 2026-12-19（404 篇）
+
+- **新增（Robert Carver + Moontower Meta S 级精选 4 篇）**：`bt-true-backtesting-and-portfolio-estimation`、`strat-option-sizing-tail-hedge-and-hedging-cost`、`strat-vol-term-structure-events-shadow-theta-and-futures-gamma`、`risk-probabilistic-kelly-withdrawals-and-skew-pricing`
+- **优化与合入（14 篇增量合入 + 7 篇双向互链）**：补齐 `bt-walk-forward-and-cpcv`、`bt-regime-detection-and-structural-breaks`、`risk-mvo-shrinkage-and-black-litterman`、`risk-buffering-and-turnover-speed-limit`、`strat-volatility-targeting`、`strat-cta-schools-pure-trend-vs-diversified-and-alternative-markets`、`risk-cta-dynamic-correlation-enb-and-speed-allocation`、`strat-dynamic-hedging-shadow-greeks-and-rv-estimators`、`strat-gamma-scalping`、`strat-options-skew-and-tail-hedging`、`strat-vol-surface-rv-forward-vol-vvix-and-dealer-flows`、`strat-options-iron-condor-and-calendar`、`risk-kelly-criterion` 与 `risk-profit-withdrawal-and-off-exchange-reserve`（全量标注 `practitioner` 实证口径）
 
 - **新增（A 股因子基准、协同 RL/Alpha-GPT 谱系与 2024 制度断档/PIT 慢变量 4 篇）**：`factor-gtja-alpha191-benchmark-and-operator-pitfalls`（Alpha143 `>=` 与 `qweave` `gt` 平盘清零分歧）、`factor-synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt`（AlphaQCM 官方实现 `ZhuZhouFan/AlphaQCM` MIT 与 vendored 上游许可边界、同名仓及 OpSec 警示）、`factor-ashare-northbound-margin-factors-and-2024-regime-breaks`（via the program round-tripping、战配上市后前 5 交易日出借窗口）、`bt-ashare-pit-slow-variables-industry-and-universe-pitfalls`（PE 排序/口径三类陷阱与 `1/PE≡EPS/P≡EP`、Qlib `PitNormalize` 自然日 +45 回退且年度 +90 仅独立调用可达）
 - **优化与合入（7 篇增量合入 + 10 篇双向互链）**：补齐 `factor-formulaic-alpha-mining-gp-rl-pitfalls`（AlphaQCM/AlphaForge 谱系指针）、`factor-worldquant-101-alphas`（WQ101/Alpha158/GTJA191 跨基准对照）、`factor-preprocessing-neutralization-and-composite-pipeline`（PE 排序/口径三类陷阱与 EP 连续变换、A 股经验量级与六项自查/候选记账）、`risk-buffering-and-turnover-speed-limit`（30/80 排名缓冲带与单边/往返换手粗账纠错）、`bt-point-in-time-and-corporate-actions`（A 股慢变量、PE/EP 口径与 Qlib PIT 边界指针）、`sys-data-sources-and-brokers`（akshare 北向/指数快照与 Qlib PIT 自然日回退）及 `sys-open-source-quant-projects-landscape`（`nori735/qweave`、`ZhuZhouFan/AlphaQCM` 与同名 AlphaGPT 仓库审计警示）

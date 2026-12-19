@@ -11,7 +11,9 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "je-suis-tm/quant-trading (Apache-2.0)"
   - "Sinclair, E. (2013). *Volatility Trading*."
-updated: 2026-12-10
+  - "Abdelmessih, K. (2025-09-11), Shadow theta, Moontower Meta, https://moontowermeta.com/shadow-theta/"
+  - "Abdelmessih, K. (2025-04-13), The inverted term structure trap, Moontower Meta, https://moontowermeta.com/the-inverted-term-structure-trap/"
+updated: "2026-12-19"
 summary: "铁鹰价差通过买入外翼封顶裸卖宽跨式的尾部风险，而日历价差则通过近远月错配直接交易波动率期限结构的斜率回归。"
 ---
 
@@ -46,13 +48,20 @@ $$\Pi_{\text{Calendar}} = V(S, K, T_2, \sigma_2) - V(S, K, T_1, \sigma_1)$$
    - **提前平仓纪律**：盈利达最大收益的 50% 或到期前 21 天平仓，避免最后两周「Pin Risk（钉住风险）」和负 Gamma 急剧恶化。
 2. **Calendar Spread 的期限结构择时**：
    - **正常 Contango（远月 IV > 近月 IV）**：买入 Calendar 成本偏高但 Theta 稳健，适合预期低波动横盘。
-   - **倒挂 Backwardation（近月 IV 远高于远月 IV，如财报或恐慌期）**：卖出昂贵的近月期权、买入相对便宜的远月期权，在事件落地或恐慌消退、期限结构恢复正常 Contango 时平仓，同时赚取 Theta 收敛与斜率回归。
+   - **倒挂 Backwardation（近月 IV 远高于远月 IV，如财报或恐慌期）**：卖出昂贵的近月期权、买入相对便宜的远月期权，在事件落地或恐慌消退、期限结构恢复正常 Contango 时平仓，同时赚取 Theta 收敛与斜率回归。倒挂形态必须先经事件方差清洗，清洗后仍倒挂才适用本交易配方。
 3. **两种策略核心风险暴露对比**：
 
 | 策略类型 | 净 Theta | 净 Vega | 净 Gamma | 最大收益条件 | 最怕行情 |
 |---|---|---|---|---|---|
 | **Short Iron Condor** | 正 | 负 | 负 | 标的稳在 $K_2$ 与 $K_3$ 之间 | 单边大涨或暴跌穿翼 |
 | **Long Calendar Spread** | 正（近月衰减更快） | 正（远月主导） | 负（近月主导） | 标的停在 $K$ 附近且远月 IV 抬升 | 标的剧烈偏离 $K$ 或整体 IV 崩塌 |
+
+## Shadow Theta、20/40 DTE 模拟与倒挂陷阱（practitioner）
+
+- **Shadow theta**：日历价差的真实 Theta 不只是两条腿的 BS Theta 之差；远月 IV 随时间向近月 rolldown/rollup 还会贡献一项 vega 路径损益（shadow theta）。当远月 IV 高于近月并随时间收敛时，做多日历的远月腿会额外损耗；反之，当远月 IV 低于近月并随时间上行（roll up）时，远月多头 Vega 贡献正 shadow P&L。
+- **20/40 DTE 风格化模拟**：作者 20 DTE 短腿、40 DTE 长腿平值 call 日历模拟显示，远月陡度 +10% 时 rolldown 成本可使近月 +15% VRP 的日历从平坦期的 SR 约 0.66 翻转为约 −0.26、胜率 44%；参数与成本说明见 [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md) 与 [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)。
+- **临近到期美元 Gamma 主导**：最后 1–3 天的美元 Gamma 极高，单日路径可主导整个月的 P&L，不能只看月初理论 Theta。
+- **倒挂形状不是独立信号**：曲线倒挂本身不构成交易；先问价格里已计入什么、是否存在被迫的非经济流，再找相对错价。作者强调清洗后期限结构可能翻转，判断口径见 [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)。
 
 ## 失效方式与常见误区
 
@@ -73,6 +82,8 @@ $$\Pi_{\text{Calendar}} = V(S, K, T_2, \sigma_2) - V(S, K, T_1, \sigma_1)$$
 - [备兑看涨、现金担保看跌、车轮策略与领口保护](covered-call-csp-wheel-and-collar-mechanics.md)
 - [0DTE 卖波策略：半价差量纲、强平与左尾风险](0dte-short-vol-strategies-frictions-and-tail-risks.md)
 - [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
+- [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)
+- [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)
 
 > [!NOTE]
 > 实盘中 Iron Condor 与 Calendar Spread 的保证金效率差异很大：Iron Condor 属于有限风险组合（保证金近似等于单侧翼宽 $W - N_{\text{credit}}$），而 Calendar Spread 在近月到期时可能因保证金规则切换导致临时保证金骤增。

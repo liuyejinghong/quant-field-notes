@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-19** `[expand]`：完成 **Wave 2：Robert Carver's Blog（14 篇）+ Moontower Meta（14 篇）S 级精选扫库（Plan A++ 全流程）**（全库由 **400 张 → 404 张**，`STYLES.md` 保持 100% 覆盖），28 篇一手长文经去重分流为 4 张高密度新卡 + 14 张存量精准合入 + 7 处双向互链 + 2 篇重复/薄文拒收：
+  - `bt-true-backtesting-and-portfolio-estimation`（新建）：True Backtesting 三类拟合与对称/只写协议、输入收缩 vs 权重平均负结果、214 品种跨品种池化估计、递归 t 检验结构断点与 EWM 滚动估计、含成本优化栈与左尾分位目标。
+  - `strat-option-sizing-tail-hedge-and-hedging-cost`（新建）：方向性期权定仓（Delta 等价 vs 风险预算及领口平价）、Rewind 情景尾部对冲与 XLE 代理基差检查、固定 3% 权利金 SPX Put 含波动率拖累的成本包络思想实验。
+  - `strat-vol-term-structure-events-shadow-theta-and-futures-gamma`（新建）：事件方差剥离与 365 日历锯齿清洗、Shadow Theta（远月 IV 回落 Vega 损益）与倒挂期限结构陷阱、商品期货期权跨期 `h²` Gamma 缩放（纠偏 `h/h²` 标签与 `35.6× vs 46.5×` 算术）。
+  - `risk-probabilistic-kelly-withdrawals-and-skew-pricing`（新建）：概率凯利分位点选择、定期提款对最优杠杆不变性与安全提款率压制、以及合成混合高斯下偏度与左尾风险价格。
+  - 14 处存量精准合入与 7 处双向互链：覆盖 CTA 趋势退化归因、低流动性期货溢价反证、期货 PCA、波动率预测与 VIX 回归、5 分钟 spot-vol beta 估计配方、隐含 Delta 对冲偏差矩阵与 Delta-hedged Risk Reversal 错觉。
+
 - **2026-12-19** `[expand]`：完成 **A 股因子挖掘拓展扫库（`Elio_Cao` 因子实务 + 2 路 Gemini Stage 0 预研 + Plan A++ 全流程）**（全库由 **396 张 → 400 张**，`STYLES.md` 保持 100% 覆盖），新增 4 张正交主卡并完成 7 处存量精准合入与 10 处双向互链：
   - `factor-gtja-alpha191-benchmark-and-operator-pitfalls`（新建）：国泰君安 2017 短周期 191 因子基准、`SMA`/`WMA`/`DECAYLINEAR`/`SUMAC`/`RANK` 算子语义对拍（含 `nori735/qweave` MIT 源码与 DolphinDB 文档口径差异）、Alpha143 `>=` 与 `qweave` `gt` 平盘清零分歧及跨库复现边界。
   - `factor-synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt`（新建）：AlphaGen (KDD 2023)、AlphaQCM (ICML 2025, PMLR 267；官方实现 `ZhuZhouFan/AlphaQCM`，MIT，树内 vendored 上游 `ICT-FinD-Lab/alphagen` 为 `license=null`)、AlphaForge (AAAI 2025) 与 IDEA Research Alpha-GPT 1.0/2.0 谱系对照，及社区同名仓库（`wzl0809/AlphaGPT` 专有 `.pyd` 与 `silent_uploader`/`apikey_store` OpSec 警示、`aqbor888/AlphaGPT` Apache-2.0 加密 meme + REINFORCE 与未审计压缩包警示、`imbue-bit/AlphaGPT` 等仅 API 元数据）源码审计辨析。

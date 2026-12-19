@@ -13,7 +13,9 @@ sources:
   - "Etienne, A., Ohana, J.-J. et al. (2025), Revisiting the Structure of Trend Premia: When Diversification Hides Redundancy, arXiv:2510.23150v2, https://arxiv.org/html/2510.23150v2"
   - "Mackic, A. / Man AHL (2023-01), The Need for Speed in Trend-Following Strategies"
   - "Goodall, R. & Kissko, L. / Man AHL (2023-04), Trend-following: Rolling with the Punches"
-updated: 2026-12-17
+  - "Carver, R. (2025-07), PCA analysis of Futures returns part 1, qoppac, https://qoppac.blogspot.com/2025/07/pca-analysis-of-futures-returns-for-fun.html"
+  - "Carver, R. (2025-09), PCA analysis of Futures returns part 2, qoppac, https://qoppac.blogspot.com/2025/09/pca-analysis-of-futures-returns-for-fun.html"
+updated: "2026-12-19"
 summary: "CTA 名义品种数不等于有效独立押注数：单因子冲击令 PCA 熵 ENB 坍塌、相关性骤升；标的层波动率缩放须配合带符号相关性因子或双速协方差包络，无约束动态速度择时样本外跑输静态等权（Pure Trend）。"
 ---
 
@@ -146,7 +148,18 @@ $$r_{i,t} = \beta_{i,t}\,r_{\mathrm{BTC},t} + \varepsilon_{i,t}$$
 
 ---
 
-## 6. 失效方式与实践边界
+## 6. 期货 PCA 与 alpha 持续性检验（practitioner）
+
+Carver 在 100 个流动性期货（尽量回溯到 1970 年，日频、收益先做波动率标准化）上做 1 年滚动 PCA（作者自述研究，非同行评审）：
+
+- **主导因子占比**：近年 PC1 解释约 18–20% 方差，PC2 约 10–12.5%；作为对照，美股 PC1 约 50%、美债约 70%，说明期货市场因子结构远比单一股市/债市分散。因子标签会漂移且符号翻转；PC1 大致是含欧洲偏置的股票 beta，PC2 偏多美债/空能源，解读只能当作者标注。
+- **正 alpha 持续性很弱**：月度 alpha 回归的 OLS $R^2=0.006$；单品种中位 SR 约 0.10，100 品种 alpha 组合 SR 约 0.84（作者自述，原文未做成本分析）。
+- **分散化与增益有限**：EWMAC16,64 SR 约 1.08，与 alpha 组合相关性约 0.3；把 10% 权重配置给 alpha 可把 SR 从 1.08 提到 1.12。最佳 1PC alpha 模型单独 SR 约 1.02，与趋势联合约 1.13；作者评价增益偏小且实施费工。
+- **残差均值回归失败**：基于 3PC、1 年回看的残差模型，把 22 日累计残差取反后 SR 约 −0.04，符号相反，持有期拉长更差；符号翻转本身在回归 beta/alpha/残差里会抵消。
+
+本段证据边界：作者自述的 100 个流动性期货样本、作者口径的 PCA/残差构造与未计成本，非同行评审，不能外推到其他市场或成本口径。
+
+## 7. 失效方式与实践边界
 
 1. **滚动相关性滞后于 T+0 跳空**：2023-03 SVB 冲击中，2 年期美债收益率创 1987 年以来最大单日跌幅、SG Trend 创 2000 年以来第二差 5 日回撤，而 60–120 日滚动协方差在跳空瞬间尚未反应；$CF(\bar\rho_t)$ 无法事前降杠杆，必须叠加板块/PCA-1/因子硬上限与事件窗前馈降仓。
 2. **过度压缩组合风险会阉割危机 Alpha**：在 2008、2020 式危机初期，相关性飙升与趋势加速同时发生，极短窗相关性缩放会机械砍掉趋势仓位，削弱正偏度保护；缩放参数必须与危机凸性目标联合校准。
@@ -180,3 +193,4 @@ $$r_{i,t} = \beta_{i,t}\,r_{\mathrm{BTC},t} + \varepsilon_{i,t}$$
 - [RMT Marchenko-Pastur 与 RIE 协方差去噪](rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [期货与永续合约保证金仓位计算](futures-and-margin-sizing.md)
 - [硬商品季节性、Full Carry 跨期/蝶式价差与美股商品传导边界](../02-strategies/commodities/commodity-seasonality-calendar-butterfly-and-equity-transmission.md)
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)

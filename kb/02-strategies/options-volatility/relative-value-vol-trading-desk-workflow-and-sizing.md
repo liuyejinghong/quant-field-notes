@@ -160,3 +160,5 @@ $$f^* = \arg\max_{f \in [0, f_{\max}]} \mathbb{E}\left[\ln\left(1 + f\, R(\omega
 - [备兑看涨、现金担保看跌与领口机制](covered-call-csp-wheel-and-collar-mechanics.md)
 - [凯利准则与分数凯利](../../05-risk-portfolio/kelly-criterion.md)
 - [VaR、CVaR 与压力测试](../../05-risk-portfolio/var-cvar-and-stress-testing.md)
+- [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)
+- [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)

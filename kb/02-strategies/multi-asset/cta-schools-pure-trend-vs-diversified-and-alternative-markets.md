@@ -12,7 +12,9 @@ sources:
   - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
   - "Kaufman, P. J. (1995). *Smarter Trading.* McGraw-Hill."
   - "Clenow, A. F. (2013). *Following the Trend.* Wiley."
-updated: 2026-12-11
+  - "Carver, R. (2025-10), Is degradation of trend following a cohort effect, instrument decay, or environment?, qoppac, https://qoppac.blogspot.com/2025/10/is-degradation-of-trend-following.html"
+  - "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html"
+updated: "2026-12-19"
 summary: "CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。"
 ---
 
@@ -81,6 +83,15 @@ Perry Kaufman 的效率比 / KAMA 与 Clenow 的公开方法论把经典趋势�
 
 因此独立建设者的现实目标是“在小池子上把纯趋势做对”——速度分档、成本缓冲、风险预算，而不是模仿多策略机构的收益结构。
 
+## 5. 趋势退化归因与低流动性期货（practitioner）
+
+以下数字来自 Carver 的作者自述回测/样本分析，非同行评审：
+
+- **趋势长期退化**：回测从 1972 年的 11 个品种（7 农产品、2 外汇、2 金属）起步，如今常用流动性品种约百余个。作者转述 AFTS 的口径：1970 年代非复利累计收益超过 500%，随后三个十年各超过 200%，2010 年后平均收益大约减半。跨 EWMAC 2,8 到 64,256 的 cohort 检验未见 cohort 效应支持，只有个别证据指向品种衰减（1991 cohort 仅约 7 个品种，存疑）；总体更像环境效应加噪声。Carry 略偏向品种衰减。作者仍选择继续跑多品种、多因子，押注环境会回归。
+- **低流动性期货没有明显稳健溢价**：205 个期货、约 12 年成交量数据（2013 年起），以 EWMAC16,64 在扣成本前 SR 观测；流动性度量为 30 日均成交量（百万美元年化风险单位，取对数）。按该度量分组后，低于 \$1m/日的组扣成本后 SR 相对其余品种的差值：中位约 +0.04、均值 +0.12，统计上不显著；成本随流动性下降而上升，约到 \$20m/日 后趋平。低成交量与高成交量组 IDM 几乎无差（等权 2.30 vs 2.28，手工权重 2.10 vs 2.14）。因此 alt-CTA 的优势更可能来自非期货市场/分散化或运气，而不是“低流动性期货趋势更好”；被引用 alt 基金近 5 年跟踪记录也并不突出。
+
+本段证据边界：单一速度（EWMAC16,64）、税前/抽样买卖价差成本口径、样本内估计的 IDM；作者自述研究，非同行评审。
+
 ## 失效方式与反面证据
 
 1. **把低胜率当缺陷去修**：为了提高胜率而加固定止盈或均值回归过滤，都会直接削弱正偏度。用胜率或短周期卡玛比率筛选趋势系统，容易系统性筛出已经向收敛型退化的版本。
@@ -101,3 +112,4 @@ Perry Kaufman 的效率比 / KAMA 与 Clenow 的公开方法论把经典趋势�
 - [Rob Carver 信号标准化、封顶与 FDM/IDM 框架](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)
 - [风险平价（Risk Parity / Equal Risk Contribution）](risk-parity.md)
 - [波动率管理组合](volatility-targeting.md)
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)

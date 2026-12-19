@@ -9,7 +9,8 @@ tags: [profit-withdrawal, off-exchange-reserve, risk-management, survivorship-bi
 evidence: practitioner
 sources:
   - "suoha888/Trader-Archives (MIT) — cross-trader risk consensus (thankucrypto, laoemo ledger, 17zxhold, 0xmagnolia, kuigas, wallstreet0name, xiaomu, coolish, 0xcryptowizard)"
-updated: 2026-12-12
+  - "Carver, R. (2024-12), Probabilistic Kelly with regular withdrawals, qoppac（2016 起草、2024-12 发布）, https://qoppac.blogspot.com/2016/03/taking-income-from-your-trading-account.html"
+updated: "2026-12-19"
 summary: "高杠杆下满仓复利的终点是零：一次穿仓、一次交易所暴雷或一次情绪失控就清空此前全部收益。把“交易所账面数字”换成不可回撤的场外净值，靠的是战役完结定比提现、场内余额硬上限与场外储备 ≥ 场内风险金三条机械规则。"
 ---
 
@@ -92,6 +93,15 @@ $$\text{可提金额} = \max\!\left(0,\ E - \max\!\left(M_{\text{init}} + B_{\te
 
 ---
 
+## 概率提款率基准（practitioner）
+
+Carver 在 30 年、保持初始资本不变的假设下，用高斯蒙特卡洛估算年度提款率（作者自述、固定分布，非同行评审；无税、无交易费用为编者补充的边界）：
+
+- SR 0.5、无风险利率 5% 时：提款率 10% 分位约 9%（约等于 4% + rf），中位约 18%；
+- 无风险利率 0% 时：10% 分位约 3.6%，中位约 12%。
+
+作者本人的保守口径取 SR 0.5、10% 分位、5% rf，对应约 4% + rf ≈ 9%；并提醒负偏度会降低最优杠杆与安全提款率。该表是特定假设下的个人校准，不是通用退休提款率；完整推导见 [概率凯利、定期提款与偏度/左尾风险定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)。
+
 ## 失效方式与反面证据
 
 1. **提现不创造正期望**：负期望策略提现只是“缓慢失血 + 少亏一点”，没有任何规则能替代策略本身的期望值。
@@ -114,3 +124,4 @@ $$\text{可提金额} = \max\!\left(0,\ E - \max\!\left(M_{\text{init}} + B_{\te
 - [案例尸检：FTX 2022 暴雷（对手方风险）](../07-postmortems-cases/case-ftx-2022-counterparty-risk.md)
 - [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](../04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md)
+- [概率凯利、定期提款与偏度/左尾风险定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)

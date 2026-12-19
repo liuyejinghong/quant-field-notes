@@ -10,7 +10,10 @@ sources:
   - "Kelly, J. L. (1956). A New Interpretation of Information Rate. Bell System Technical Journal."
   - "Thorp, E. O. (2006). The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market. Handbook of Asset and Liability Management."
   - "MacLean, L. C., Thorp, E. O., & Ziemba, W. T. (2011). The Kelly Capital Growth Investment Criterion. World Scientific."
-updated: 2026-12-10
+  - "Carver, R. (2026-11), Why optimising for the left tail of outcomes is like playing chess, qoppac, https://qoppac.blogspot.com/2026/11/why-optimising-for-left-tail-of.html"
+  - "Carver, R. (2025-02), How much should we get paid for skew risk?, qoppac, https://qoppac.blogspot.com/2025/02/how-much-should-we-get-paid-for-skew.html"
+  - "Carver, R. (2024-12), Probabilistic Kelly with regular withdrawals, qoppac（2016 起草、2024-12 发布）, https://qoppac.blogspot.com/2016/03/taking-income-from-your-trading-account.html"
+updated: "2026-12-19"
 summary: "凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。"
 ---
 
@@ -74,6 +77,15 @@ def safe_fractional_kelly(mu_ann, sigma_ann, n_years, fraction=0.35, max_leverag
     return min(fraction * kelly_shrunk, max_leverage)
 ```
 
+## 概率凯利、偏度定价与提款（practitioner）
+
+Carver 把凯利目标从“最大化中位终值”推广为“最大化指定分布分位点”，并讨论偏度与提款（作者自述合成高斯/混合高斯与蒙特卡洛，非同行评审）：
+
+- **分位点框架**：最大化中位终值即经典 Kelly；最大化 1% 极左尾接近极端 minmax 思路（作者类比象棋/博弈论），而 10%–25% 左尾是作者更偏好的实务区间；1% 极左尾的 bootstrap 估计已超出可靠范围。
+- **偏度风险的价格是二阶小量**：在有杠杆的高斯世界，标准差风险的价格为零（只看 SR 即可）；引入偏度后，5 单位偏度在 Kelly 投资者、SR≈0.52 时只值不到 3bp SR，高 SR 时最多约 6bp SR。传统趋势“+0.5 偏度换 −0.30 SR”被作者称“约贵 50 倍”；原文量纲存在歧义（按 0.30 SR = 3,000bp 折算应约为 5,000 倍），详见 [概率凯利、定期提款与偏度/左尾风险定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)。
+- **最优杠杆随偏度变化**：偏度会小幅改变最优杠杆（低 SR 约从 2.7 到 3.7、高 SR 约从 4.2 到 5.6；10% 分位投资者高 SR 约 1.7 到 2.8），但幅度远不足以合理化牺牲大量 SR。
+- **定期提款不改变最优杠杆**：确定性情形下最优杠杆与提款率无关（SR 0.5、5% rf、10 年时提款约 18% 仍可保本，20% 则任何杠杆都不保本）；概率提款会显著压低可持续提款率，基准表见 [概率凯利、定期提款与偏度定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)。
+
 ## 失效方式与反面证据
 
 1. **样本内夏普高估导致的隐性「超双倍凯利」**：回测因为数据窥探算出 $\widehat{\text{SR}} = 1.6$，团队谨慎地用了「半凯利」；但实盘真实夏普只有 $0.35$，名义上的 $0.5 \times f^*_{\text{hat}}$ 实际等于真实世界的 $2.3 \times f^*_{\text{true}}$，复利增长率直接翻负并持续失血。
@@ -92,3 +104,4 @@ def safe_fractional_kelly(mu_ann, sigma_ann, n_years, fraction=0.35, max_leverag
 - [马丁格尔、定投 DCA 与反马丁加仓（马丁格尔 = 反凯利）](martingale-dca-anti-martingale-sizing.md)
 - [交易者的概率论](../01-foundations/probability.md)
 - [量化核心术语表](../01-foundations/glossary.md)
+- [概率凯利、定期提款与偏度/左尾风险定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)

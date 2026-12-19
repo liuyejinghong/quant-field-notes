@@ -11,7 +11,8 @@ sources:
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning (Ch. 7 & Ch. 12)"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "rolling-panda-san/notebooks (MIT)"
-updated: 2026-12-10
+  - "Carver, R. (2026-11), Introducing True Backtesting, qoppac, https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html"
+updated: "2026-12-19"
 summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。"
 ---
 
@@ -56,6 +57,15 @@ summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动�
 
 ---
 
+## 5. True Backtesting：对称化 + 只写协议（practitioner）
+
+Carver 把过拟合来源拆成显式、隐性与默会三层（定义见 [True Backtesting 与组合估计](true-backtesting-and-portfolio-estimation.md)），并给出 WFO/CPCV 之外的一套从业者协议（作者自述口径，非同行评审）：
+
+- **对称回测**：在每个滚动窗口内，若某规则变体扣成本前 P&L 为负，就翻转其预测方向；再做非负权重 MVO，最后把被翻转过的权重乘回 $-1$。这样“只往有利方向挑规则”的**默会拟合（tacit）** 被压掉，但会引入大量亏损变体、拖长学习期。
+- **只写不删（write-only）**：回测里只新增规则、不因业绩差而删除规则，好坏只通过权重表达，避免“看到结果再杀规则”。
+- **SP500 示例**：EWMAC 取 $X,Y\in\{2,4,8,16,32,64,128,256\}$ 且 $Y>X$ 共 28 组配对，最终有 8 组权重为负；Carry 最终权重约 6%，按协议保留而非剔除。
+- **用途边界**：True Backtest 只给“过去真实可实现业绩”和“当前最终权重下的期望最优策略”；最优杠杆、可支付交易成本的 P&L 与预期回撤必须取自 True Backtest，绝不得取自样本内回测；换手率、收益偏度等行为特征需另跑固定最终权重的样本内回测，但那次回测不能当作业绩评价。
+
 ## 失效方式与常见陷阱
 
 - **忽略持仓周期设 Embargo**：只按 1 根 K 线做 purge，但策略持仓长达 20 根 K 线，标签尾部依然泄漏。
@@ -70,3 +80,4 @@ summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动�
 - [12 个回测陷阱](twelve-backtest-pitfalls.md)
 - [蒙特卡洛路径重排与白氏现实检验](monte-carlo-and-permutation-tests.md)
 - [回测发车前检查清单](preflight-checklist.md)
+- [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](true-backtesting-and-portfolio-estimation.md)
