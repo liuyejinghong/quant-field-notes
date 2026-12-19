@@ -12,7 +12,8 @@ sources:
   - "Moallemi & Yuan (2017), A Model of Queue Position Valuation in a Limit Order Book"
   - "Cont, Stoikov & Talreja (2010), A Stochastic Model for Order Book Dynamics"
   - "Albers, J., Cucuringu, M., Howison, S. & Shestopaloff, A. Y. (2025). *The good, the bad, and latency: exploratory trading on Bybit and Binance.* Quantitative Finance, 25(6), 919–947. DOI: 10.1080/14697688.2025.2515933."
-updated: 2026-12-10
+  - "Databento Blog (2025-02-26), Getting queue position from L2 and order book data, https://databento.com/blog/getting-queue-position-from-l2-and-order-book-data"
+updated: 2026-12-19
 summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰减与双边延迟分布防幻影成交；主动吃单（Taker）同样受延迟下的成交条件化逆向选择支配——盈利单高概率失败或滑点恶化、亏损单几乎必成交，静态滑点回测会系统性高估 PnL 22%–34%。"
 ---
 
@@ -31,6 +32,22 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
    - **Risk-Averse（最保守，推荐基线）**：假设所有撤单都发生在你**后面**（你前面的人永不撤单），直到 $Q_{\text{behind}} = 0$ 才开始扣减 $Q_{\text{front}}$；
    - **Proportional（按比例）**：按前后挂单量比例扣减，即 $\Delta Q_{\text{front}} = \Delta Q \cdot \frac{Q_{\text{front}}}{Q_{\text{front}} + Q_{\text{behind}}}$；
    - **Power / Log-Weighted（幂函数加权）**：实证表明越靠近队尾的新单撤单率远高于队头长单，可用 $w(x) = x^\alpha$ 加权调整，更贴近实盘。
+
+### 1.1 参数化前方撤单概率 p(x) 与 L2 平台的乐观偏差
+
+Databento 2025-02-26 教程把队列位置估计写成参数化模型：设挂单位于该价位队列的归一化位置 $x\in[0,1]$（$x=0$ 为队头，$x=1$ 为队尾），$p(x)$ 为下一次撤单/减量发生在你前方（因而扣减 $Q_{\text{front}}$）的概率。两个边界条件平凡：刚入队尾 $p(1)=1$（所有撤单/减量必在前方），已在队头 $p(0)=0$（所有撤单/减量必在后方）；中间用单调函数连接。朴素均匀模型取 $p(x)=x$，但市场直觉认为撤单偏向队尾——那里成交概率低、订单价值低。
+
+原文将偏置参数化为 $-1<k\le 0$：$k=0$ 对应无偏的 $p(x)=x$，越负偏置越强。Databento 教程页以 `apply_bias(u, k) = u^{1+k}`（$u\sim U(0,1)$，判定 $u^{1+k}<x$）生成前方撤单偏置，由此导出的真实前方撤单概率公式为：
+
+$$
+p_k(x)=P(u^{1+k}<x)=x^{\frac{1}{1+k}},\qquad -1<k\le 0
+$$
+
+两套记号打通：$k=0 \Rightarrow p_0(x)=x$（对应本卡 §1 的 Proportional / 线性无偏模型）；$k\to -1^+ \Rightarrow \frac{1}{1+k}\to+\infty \Rightarrow p_k(x)\to0$（对所有 $x\in[0,1)$，撤单全落队尾，对应本卡 §1 的 Risk-Averse 模型；$k=-1$ 为开区间端点以避免破坏 $p(1)=1$）；与本卡 §1 的 $w(x)=x^\alpha$ 对应关系为 $\alpha=\frac{1}{1+k}\ge1$。
+
+核验（$x=0.5$）：$k=0 \Rightarrow 0.500$；$k=-0.8 \Rightarrow 0.5^{5}=0.03125$；$k=-0.95 \Rightarrow 0.5^{20}\approx9.54\times10^{-7}$。
+
+用 MBO 真值对照显示：**撤单大多从队尾撤出**，只靠 L2 估计的队列位置会系统性过度乐观——许多支持 L2 被动回测（甚至宣传为 "market replay"）的开源与商业平台都被发现过度乐观，且同时低估逆向选择成交率。另一个硬边界是可见档位范围：若只有 MBP-10（10 档深度），当 BBO 远离你的挂单直到超出前 10 档，该价位后续变化被**删失**，队列位置更难估计。尽管有这些缺点，对不提供 MBO 的场所，用 L2 建模队列位置仍是必要能力。
 
 ---
 
@@ -72,6 +89,7 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - **对 Taker 策略套用“与信号无关的固定滑点”**：固定滑点假设盈亏单承受同等执行摩擦，掩盖了“好单成交失败、坏单全额接盘”的选择性逆向偏差，对 OBI / Lead-Lag / 跨所套利尤为致命。
 - **忽视交易所撮合引擎的限频与撮合排队拥堵**：极端行情下 API 请求延迟会从日常 5ms 骤升至 500ms+，常数延迟模型无法覆盖尾部风险。
 - **在 Pro-Rata 市场误套 FIFO 队列位置衰减模型**：CME STIR/期权等 Pro-Rata 产品的成交份额由同价位挂单量占比而非排队前序量决定，详见 [Pro-Rata 撮合与超额挂单博弈](pro-rata-matching-overquoting-and-queue-games.md)。
+- **把 L2 平台的默认队列模型当无偏真值**：撤单偏队尾（$k<0$），且我们（Databento）所接触过的平台普遍过度乐观，会高估被动成交率、低估逆向选择；且 MBP-10 在 BBO 离开前 10 档后会删失该价位后续变化。
 
 ---
 
@@ -90,3 +108,6 @@ summary: "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰�
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)
 - [做市引擎在线校准、队列价值与内部化带：强度拟合、改单迟滞与跨所对冲](mm-online-calibration-queue-value-and-internalization.md)
 - [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](l3-mbo-iceberg-detection-and-passive-absorption.md)
+- [美股 23/5 隔夜交易微结构](us-equities-23-5-overnight-market-structure.md)
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE](onchain-ordering-fcfs-fhe-tee.md)

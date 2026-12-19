@@ -89,3 +89,6 @@ $$\text{entryBp} + \text{exitBp} - 2\times\text{takerFee}\times 10^4 \ge \text{T
 - [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](uniswap-v3-lvr-and-jit.md)：补充 DEX 池深度、LVR 与回补竞争者的收益来源。
 - [跨市场领先-滞后（Lead-Lag）套利与防御：价格发现层级、延迟悬崖与毒流博弈](../02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md)：说明 CEX 与链上价格领先滞后及延迟窗口。
 - [Maker-First 被动限价执行与逆向选择控制](maker-first-and-adverse-selection.md)：补充被动挂单被信息更快者成交的逆向选择机制。
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE 区块构建](onchain-ordering-fcfs-fhe-tee.md)
+

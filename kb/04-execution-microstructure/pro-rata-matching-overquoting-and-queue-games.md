@@ -14,7 +14,7 @@ sources:
   - "Haynes, R. & Onur, E. (2020), Precedence rules in matching algorithms, Journal of Commodity Markets, 19(C), 100109, DOI: 10.1016/j.jcomm.2019.100109"
   - "Giegrich, M., Oomen, R., & Reisinger, C. (2024), Limit Order Book Simulation and Trade Evaluation with K-Nearest-Neighbor Resampling, arXiv:2409.06514"
   - "Databento Blog (2025-08-01), CME matching algorithms explained"
-updated: 2026-12-17
+updated: 2026-12-19
 summary: "Pro-Rata 把同价位成交份额从排队位置改为挂单占比，诱发超额挂单与慢撤单逆向选择；CME Algorithm K 的 Split、FIFO Exception 与 Leveling 决定实际分配和风险上界。"
 ---
 
@@ -88,7 +88,24 @@ $$
 
 **数值算例**（验证取整与残量去向）：设某价位有 3 笔挂单，按时间戳由早到晚为 A、B、C，挂单量分别为 40、35、25 手（$Q=100$），主动吃单 $M=49$ 手，Split 为 40/60，无 TOP/LMM，$\text{PR}_{\min}=2$。因 $M=49 < Q=100$，不触发 FIFO Exception。Split 得 $M_{\text{FIFO}}=\lceil 0.4\times 49\rceil=20$、$M_{\text{PR}}=29$。FIFO 步 A 先成交 20 手，剩余 $(q'_A,q'_B,q'_C)=(20,35,25)$，$Q'=80$。Pro-Rata 步：A 得 $\lfloor 20/80\times 29\rfloor=7$，B 得 $\lfloor 35/80\times 29\rfloor=12$，C 得 $\lfloor 25/80\times 29\rfloor=9$，合计 28 手，残量 $R_{\text{PR}}=1$。由于三笔订单的 Pro-Rata 分配均非 0，**不满足** Leveling 的「$a_i^{\text{PR}}=0$」资格，故 Leveling 不分配，残量 1 手进入 Residual FIFO 归最早时间戳的 A：最终 A=28、B=12、C=9，合计 49 手。
 
-> 规模感知：Databento 2025-08-01 的实测切片显示，Allocation（SR3 outrights）约占 CME 总成交量的 10.5%，Threshold Pro-Rata w/ LMM（10Y T-Note options）约 4.6%，Threshold Pro-Rata（Corn options）约 1.4%，FIFO w/ LMM（SR3 bundles）约 0.5%。该比例随利率周期与品种活跃度变化，只作 2025 年横截面量级参考。
+> 规模感知：Databento 2025-08-01 的实测切片给出各算法/产品成交量份额（详见下表），随利率周期与品种活跃度变化，只作 2025 年横截面量级参考。
+
+### 2.1 CME 算法家族、成交量份额与规则定义
+
+Databento 2025-08-01 文章汇总了 CME Globex 的算法家族与成交量份额，并给出 TOP、Minimum allocation、Split、Leveling 的简明定义。六类公开百分比合计 100.0%，另有 Pro rata <0.0001%：
+
+| 算法/产品示例 | 成交量份额 | 关键分配规则 |
+| :--- | :--- | :--- |
+| FIFO（ES、NQ、ZN、ZF、ZB、CL 期货） | 70.3% | 同价位按时间优先成交，直至主动量耗尽，剩余量留在簿上 |
+| Configurable（ZT、ZQ、ZC、ZS、ZW 期货） | 12.7% | 可按产品需求开关步骤 |
+| Allocation（SR3 期货） | 10.5% | 先 TOP 百分比分配，再按最小分配 2 手的 Pro-Rata，最后 FIFO |
+| Threshold pro rata w/ LMM（10 年期 T-Note 期权） | 4.6% | 先 TOP 百分比，再 LMM，再带可配置最小分配的 Pro-Rata，最后 FIFO |
+| Threshold pro rata（Corn 期权） | 1.4% | 先 TOP 百分比，再带可配置最小分配的 Pro-Rata，最后 FIFO |
+| FIFO with LMM（SR3 均价捆绑） | 0.5% | LMM 先按可配置比例分配，再进入 FIFO |
+| Pro rata（6S、6M 日历价差） | <0.0001% | 按各挂单占比向下取整（可为 0）分配，剩余手数按 FIFO |
+| FIFO with TOP and LMM | 目前未使用 | 先分配改善市场的 TOP 单，再 LMM，再 FIFO |
+
+四个术语的准确含义：**Top order** 优先分配给入场时改善市场的订单，可与 FIFO 等算法组合；**Minimum allocation** 是订单必须获得的最小数量，低于门槛的分配被忽略或留空；**Split** 按产品参数把数量切分给 FIFO 与 Pro-Rata；**Leveling** 仅面向参与 Pro-Rata 计算且 $a_i^{\text{PR}}=0$ 的未获分配订单，每单最多分配 1 手。FIFO with TOP and LMM 当前未部署于活跃品种，说明算法矩阵存在但并非所有组合都在使用。
 
 ---
 
@@ -162,3 +179,6 @@ $$
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
 - [交易所撮合引擎架构与微结构实现](../06-research-systems/exchange-matching-engine-architecture.md)
 - [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](latency-arbitrage-races-and-market-design.md)
+- [美股 23/5 隔夜交易微结构](us-equities-23-5-overnight-market-structure.md)
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE](onchain-ordering-fcfs-fhe-tee.md)

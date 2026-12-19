@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-19** `[expand]`：完成 **Databento Blog（16 篇）+ Flashbots Writings（10 篇）精选微结构与链上排序扫库（Plan A++ 全流程）**（全库由 **393 张 → 396 张**，`STYLES.md` 保持 100% 覆盖），26 篇一手长文经去重分流为 3 张高密度新卡 + 9 张存量工程/微结构卡精准增补 + 1 篇摘要跳过，并补齐 8 处双向互链：
+  - `exec-us-equities-23-5-overnight-market-structure`（新建）：2026-12-06 五家 NMS 交易所（Nasdaq/Arca/EDGX/MEMX/24X）23/5 隔夜时段、Rule 611 缺口、静态 ±20% LULD 带、SIP/TRF 滚动与 Form T/U、Blue Ocean ATS 暂停期并行与数据归一化迁移风险。
+  - `exec-mev-supply-chain-ofa-and-scaling-limits`（新建）：五角色 MEV 供应链、独占订单流（EOF）与显式/隐式 OFA、2023-11 以太坊四层顺序拍卖集中度实证、L2 Spam 拍卖 6× 费用错配与 ~650× 效率缺口、冲突图并行区块构建与跨域 MEV 合谋激励。
+  - `exec-onchain-ordering-fcfs-fhe-tee`（新建，链上排序隐私与延迟极限：FCFS 抢跑延迟下界、FHE 盲套利与 TEE 区块构建）：FCFS 抢跑端到端延迟不等式与 Lundelius–Lynch 时钟同步下界、Commit-Reveal 免费期权、TFHE/tfhe-rs 盲 Backrun 时延与内存带宽瓶颈及 Unichain Rollup-Boost TEE 外部构建路线图。
+  - 9 处存量精准合入与 8 处双向互链：`exec-pro-rata-matching-overquoting-and-queue-games`、`exec-self-trade-prevention-stp-smp-and-wash-trade-compliance`、`exec-queue-position-and-latency-modeling`、`exec-latency-arbitrage-races-and-market-design`、`sys-hft-market-data-hierarchy-sip-direct-feeds-and-source-economics`、`sys-hft-capture-capacity-network-hardware-and-clock-sync`、`sys-hft-market-data-capture-recorder-and-open-source-collectors`、`sys-low-latency-cpp-rust-quant-basics` 与 `sys-backtest-live-isomorphism-and-clock-alignment`。
+
 - **2026-12-19** `[expand]`：完成 **FMZ（发明者量化）文库 36 篇精选扫库（Plan A++ 全流程）**（全库由 **387 张 → 393 张**，`STYLES.md` 保持 100% 覆盖），针对中文文库 339 篇目录初筛出的 36 篇深度文章完成三分流（6 NEW / 25 MERGE 候选聚焦 8 篇核心合入 / 5 SKIP，拒收对敲刷量灰区与私钥明文反模式），并联网核验 Pendle Boros 官方规则、`OctopusTakopi/24h-rollout-effect` 仓库与 Google Research `TabFM`：
   - `strat-boros-funding-rate-spread-hedging`（新建）：Pendle Boros 浮动资金费率转固定 APR 的三腿/四腿到期净额账本、计费起点差、均摊覆盖天数与跨所保证金错配边界。
   - `strat-crypto-options-four-dimensional-selector`（新建）：加密期权四维选品器（凸性 Gamma/Speed、期限与 Basis 拥挤、SVI/AskIV 曲面残差、盘口 VWAP 滑点与新鲜度硬过滤）。

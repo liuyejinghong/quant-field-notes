@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **393** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **396** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -17,7 +17,7 @@ python3 scripts/kb.py map
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 122 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 21 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 68 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 71 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 28 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 61 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (273) · `crypto-perp` (201) · `futures` (200) · `multi-asset` (152) · `crypto-spot` (114) · `options` (51) · `fx` (40) · `commodities` (17) · `crypto` (12) · `defi` (12) · `fixed-income` (11) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (138) · `strategy` (107) · `architecture` (66) · `indicator` (27) · `case-study` (22) · `checklist` (17) · `pitfall` (14) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (274) · `crypto-perp` (203) · `futures` (200) · `multi-asset` (152) · `crypto-spot` (116) · `options` (51) · `fx` (40) · `commodities` (17) · `defi` (14) · `crypto` (12) · `fixed-income` (11) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (141) · `strategy` (107) · `architecture` (66) · `indicator` (27) · `case-study` (22) · `checklist` (17) · `pitfall` (14) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -271,6 +271,8 @@ python3 scripts/kb.py map
 | [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md) | `onchain` | `concept` | `practitioner` | 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。 |
 | [预测市场微结构与错价套利](kb/04-execution-microstructure/prediction-markets.md) | `onchain` | `concept` | `empirical` | 预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。 |
 | [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](kb/04-execution-microstructure/uniswap-v3-lvr-and-jit.md) | `onchain` | `concept` | `peer-reviewed` | 集中流动性（Uniswap v3）虽然成倍放大手续费资本效率，但也以同样倍数放大了 LP 被套利者收割的再平衡损失 LVR；被动 LP 必须与单区块精准插入的 JIT 流动性激烈竞争。 |
+| [链上 MEV 供应链、订单流拍卖与扩容边界：从 PBS 四拍卖到 spam 税与并行构建](kb/04-execution-microstructure/mev-supply-chain-ofa-and-scaling-limits.md) | `onchain-mev` | `concept` | `empirical` | 从五角色 MEV 供应链与独占订单流威胁出发，对比显式首价 OFA 与隐式 Dutch fee escalator，汇总 2023-11 以太坊四层顺序拍卖份额，并量化 L2 spam 的 6× 费用错配、~650× 效率缺口与并行构建收益。 |
+| [链上排序隐私与延迟极限：FCFS 抢跑延迟下界、FHE 盲套利与 TEE 区块构建](kb/04-execution-microstructure/onchain-ordering-fcfs-fhe-tee.md) | `onchain-ordering` | `concept` | `empirical` | FCFS 抢跑可行性由网络端到端延迟不确定性与 Lundelius–Lynch 时钟同步下界决定；TFHE 盲 backrun 原型中 RLP 解析约 19–39 秒，最优量计算约 504–1,025 秒（80 位 AVX512 下限约 504 秒）。 |
 | [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](kb/04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md) | `onchain-security` | `pitfall` | `empirical` | 链上量化与 DeFi 交易的最大本金损失往往来自底层基建而非策略亏损：系统梳理 EIP-2612 离线签名授权钓鱼、稳定币黑名单冻结与脱锚、预言机陈旧/操纵、L2 排序器停机强制逃生舱、跨链桥信任模型及蜜罐代币排雷清单。 |
 | [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](kb/04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md) | `options-clearing` | `concept` | `empirical` | 做市商正负 Gamma 方向取决于真实净库存而非 Total OI。公开 GEX 硬编码 Call=+1、Put=-1，在散户追涨买 Call 或 0DTE 卖波潮中会反转符号；开源脚本常冻结平坦 IV 求 Flip，Vanna/Charm 叙事仍缺顶刊独立证实。 |
 | [期权实盘清算与爆仓防坑：OCC 自动行权、除息提前指派、Pin Risk、AM/PM 结算与 Box Spread](kb/04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md) | `options-clearing` | `concept` | `practitioner` | 期权交易者最惨烈的意外亏损往往不是看错方向，而是栽在清算与到期机制上：OCC $0.01 自动行权与 17:30 ET 盘后反行权窗口引发价差“断腿”裸敞口、除息日前夕被提前指派赔付股息、到期钉扎风险（Pin Risk）以及 SPX AM 结算 SOQ 跳空。 |
@@ -288,6 +290,7 @@ python3 scripts/kb.py map
 | [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](kb/04-execution-microstructure/rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md) | `rfq-dealer-pricing` | `concept` | `peer-reviewed` | 做市商 RFQ 定价须用含删失的五态似然估计胜率、按竞标家数与名义量叠加赢家诅咒折价，并警惕预印本模型下聚合器陡峭胜率门控诱发 Campaign/Harvest 双稳态与低分内卷。 |
 | [美股融券做空微结构：Reg SHO（T+1 强平日历）、Short Rebate 负返息、Recall 强制买回与合成做空 / PIL 边界](kb/04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md) | `settlement-lending` | `concept` | `peer-reviewed` | 做空成本不是单一年化费率，而是「借券费 × 盯市市值」与「法定强平日历 × Recall」两段非线性叠加；T+1 生效后所有 S+k 型 Rule 204 死线整体前移一个营业日。 |
 | [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md) | `tca` | `checklist` | `empirical` | 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。 |
+| [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](kb/04-execution-microstructure/us-equities-23-5-overnight-market-structure.md) | `us-equities-rules` | `concept` | `practitioner` | 截至 2026-12-06，五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX、24X）已进入 23/5 隔夜体系（Databento 原口径四家首日、24X 具 2027-01-24 后备条款）；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。 |
 
 <a id="05-risk-portfolio"></a>
 ## 05-risk-portfolio · 风控与仓位组合 (Risk & Portfolio Construction)

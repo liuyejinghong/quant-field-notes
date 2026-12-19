@@ -70,3 +70,6 @@ summary: "链上公共内存池的交易排序透明性催生了三明治抢跑�
 - [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
 - [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)
 - [链上订单簿的验证者/排序器 MEV 实证审计与 L1 逃生舱（Escape Hatch）风控边界](onchain-clob-validator-mev-and-l1-escape-hatch-mechanics.md)
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE 区块构建](onchain-ordering-fcfs-fhe-tee.md)
+

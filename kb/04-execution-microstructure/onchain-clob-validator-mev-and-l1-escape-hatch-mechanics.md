@@ -111,3 +111,6 @@ $$\text{Cost}_{\text{escape}} = G_{\text{L1}}^{\text{priority}} + G_{\text{L1}}^
 - [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](exchange-por-forensics-and-counterparty-clawback.md)
 - [Perp DEX 做市微结构：费率/延迟二元权衡、防毒流排序与拥塞配额博弈](perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md)
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE 区块构建](onchain-ordering-fcfs-fhe-tee.md)
+

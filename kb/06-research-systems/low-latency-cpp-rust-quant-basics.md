@@ -14,7 +14,10 @@ sources:
   - "real-logic/simple-binary-encoding (Apache-2.0) — sbe-tool CppGenerator.java, sbe-samples example-schema.xml"
   - "nautechsystems/nautilus_trader (LGPL-3.0)"
   - "nkaz001/hftbacktest (MIT)"
-updated: 2026-12-11
+  - "Databento Blog (2025-10-07), Why we didn't rewrite our feed handler in Rust (14M msg/s, sub-100 µs, buffer reuse / self-referential struct / compile-time generics frictions, Polonius not solving the lifetime cases, C++23 feed handler, no dual-language benchmark), https://databento.com/blog/why-we-didnt-rewrite-our-feed-handler-in-rust"
+  - "Databento Blog (2025-08-22), Rust vs C++ for trading systems: lessons from building market data and trading products (comparable performance in most benchmarks, C FFI hybrid, production coexistence), https://databento.com/blog/rust-vs-cpp"
+  - "Databento Blog (2025-09-05), Beyond 40 Gbps: Processing OPRA in real-time (Q&A: C++ feed handlers and Rust distribution gateway communicate through shared memory), https://databento.com/blog/beyond-40-gbps-processing-opra-in-real-time"
+updated: 2026-12-19
 summary: "中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。"
 ---
 
@@ -109,10 +112,27 @@ SBE 是交易所二进制协议的事实标准，其 C++ 代码生成器（`sbe-
 
 ---
 
-## 7. 失效方式与局限边界
+## 7. Rust vs C++：14M msg/s 与 sub-100 µs 约束下的组件边界
+
+Databento 2025-10 公开了行情 feed handler 重写的语言选型：系统需处理 **14M msg/s** 并满足 **sub-100 µs** 延迟要求。结论不是“Rust 更快”或“C++ 更 unsafe”，而是**按组件边界分工**：
+
+| 摩擦点 | Rust 的限制（原文经验） | C++ 的处理 |
+| :--- | :--- | :--- |
+| 缓冲区复用 | 循环内复用 `buffer` 并借出局部引用时，借用检查器把引用生命周期绑到内层作用域，无法识别每轮清空后内容不外泄 | 同等代码可直接编译，代价是手动追踪生命周期 |
+| 自引用结构体 | 组件持有指向类内 cache 的引用；即使把 cache 装箱，编译器仍禁止返回该引用；只能改用引用计数指针（有开销）或每方法传参 | 按成员声明顺序先初始化 cache 再初始化组件即可，但需遵循 rule of five 防移动后悬垂引用 |
+| 编译期泛型 | 版本结构体需大量 trait 脚手架，字段与版本增多后样板爆炸；const generics 与编译期逻辑仍不如 C++ 成熟，只能靠宏生成 | 模板 + `is_same_v` / `constexpr` 可直接处理版本分支，接口是隐式的 |
+
+原文明确两条边界：正在推进的 **Polonius** 借用检查器在测试中**尚未解决上述两处生命周期问题**；作者**没有用两种语言各写一版 feed handler 做性能 benchmark**，选型依据是工程摩擦、代码复用与团队经验，而非测速数字。
+
+因此其生产分工是：**feed handler 选 C++23**（内存布局与资源控制、已有代码复用、C++ 模板），**DBN 参考实现、实时分发 gateway、官方 Rust 客户端与 Python 绑定选 Rust**（生命周期与并发安全、async 生态适合慢客户端）；同一主机上的 **C++23 feed handler** 与 **Rust distribution gateway** 通过**共享内存**协作，跨语言扩展则通过 **C FFI** 逐步替换单个组件。可迁移的结论是：**先划清组件边界（热路径预分配（slab 区域内复用，避免热路径堆分配） vs 对外并发服务），再为每侧选语言**，而不是全栈押注单一语言。
+
+---
+
+## 8. 失效方式与局限边界
 
 1. **过度优化热路径却忽视冷路径监控**：把 100% 精力花在省 5 微秒反序列化上，却没做本地内存队列积压告警（Backpressure），行情暴涨时队列溢出直接丢包导致仓位失步。
 2. **核间隔离与电源管理遗漏**：在 Linux 部署低延迟节点若未关闭 CPU 节能变频（C-states）或未做 `isolcpus` 绑核，内核调度抖动仍会击穿用户态无锁优化。
+3. **用语言偏好替代组件级测量**：原文明确未做双语言 benchmark；在热路径分配、锁与系统调用尚未消除时就换语言，收益远小于先把组件边界划清。
 
 ---
 

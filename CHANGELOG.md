@@ -2,8 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-19（393 篇）
+## Unreleased · 2026-12-19（396 篇）
 
+- **新增（Databento + Flashbots 微结构与链上排序 3 篇）**：`exec-us-equities-23-5-overnight-market-structure`、`exec-mev-supply-chain-ofa-and-scaling-limits`、`exec-onchain-ordering-fcfs-fhe-tee`
+- **优化与合入（Databento 工程与撮合实证 9 篇）**：补齐 `exec-pro-rata-matching-overquoting-and-queue-games`（CME 算法家族份额与 TOP/Split/Leveling）、`exec-self-trade-prevention-stp-smp-and-wash-trade-compliance`（SMP 微结构信号与原子撤单）、`exec-queue-position-and-latency-modeling`（队尾撤单偏置与 MBP-10 删失）、`exec-latency-arbitrage-races-and-market-design`（CME Aurora 托管拓扑与 287 µs 光纤）、`sys-hft-market-data-hierarchy-sip-direct-feeds-and-source-economics`（SIP vs 直连与 MBO 七用途）、`sys-hft-capture-capacity-network-hardware-and-clock-sync`（OPRA 96 通道 50Gbps 微突发）、`sys-hft-market-data-capture-recorder-and-open-source-collectors`（Normalized 失真与 Raw PCAP）、`sys-low-latency-cpp-rust-quant-basics`（14M msg/s 下 C++23 vs Rust 分工）与 `sys-backtest-live-isomorphism-and-clock-alignment`（统一零拷贝 Market Replay）及 8 处双向互链
 - **新增（FMZ 文库精选深挖 6 篇）**：`strat-boros-funding-rate-spread-hedging`、`strat-crypto-options-four-dimensional-selector`、`strat-zero-space-matrix-statistical-arbitrage`、`exec-onchain-backrun-and-1inch-limit-order-arbitrage`、`strat-24h-rollout-display-window-effect`、`strat-apff-adaptive-perpetual-factor-factory`
 - **优化与合入**：补齐 `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（特别除息/Pre-IPO Rebase/EWY 三腿）、`strat-crypto-grid-trading`（盯市权益分数凯利预算）、`strat-crypto-token-unlocks-delistings-governance`（下架永续空头网格）、`exec-polymarket-arbitrage-negrisk-and-oracle-risk`、`exec-prediction-markets`、`strat-order-book-imbalance`、`exec-uniswap-v3-lvr-and-jit`、`found-online-learning-concept-drift-and-expert-aggregation`、`strat-funding-rate-basis`、`sys-hftbacktest-architecture`、`sys-transformer-vs-tabular-in-quant`（含 Google Research TabFM 400M）、`wf-agent-trading-safety-guardrails` 与 `strat-crypto-new-listing-momentum-and-short` 实战边界及 5 处双向互链
 

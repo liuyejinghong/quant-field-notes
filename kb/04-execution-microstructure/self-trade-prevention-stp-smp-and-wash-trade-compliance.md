@@ -16,7 +16,8 @@ sources:
   - "Binance Spot & USD-M Futures 官方 STP FAQ：selfTradePreventionMode、tradeGroupId、EXPIRED_IN_MATCH、preventedQuantity"
   - "OKX v5 官方文档（stpMode / acctStpMode，cancel_both 与 fok 组合返回 50016）；Bybit v5 官方文档（smpType / CancelBySmp）；Coinbase Exchange 官方文档（stp 标记 dc/co/cn/cb）"
   - "冷却窗口、BBO 位移阈值等具体数值为从业者经验参考区间"
-updated: 2026-12-13
+  - "Databento Blog (2024-08-28), Self-match prevention: Microstructure hack or trading signal, https://databento.com/blog/self-match-prevention"
+updated: 2026-12-19
 summary: "同一受益所有人在多策略账户里双向在场，穿价量越过自有挂单前的排队队列即必然相撞；本地内存拦截无法保证原子性，必须结合本地预检与交易所原生 STP，并把 STP 终止当作独立终态。"
 ---
 
@@ -167,6 +168,26 @@ $$\text{allow\_retry} \iff \Big(\text{opposing\_order\_terminal} \ \lor\ \text{n
 
 ---
 
+## 7. SMP 作为微结构信号与原子撤单（命名与监管边界）
+
+### 7.1 跨场所命名与合规定位
+
+SMP 指撮合引擎或交易规则阻止同一参与者在同一场所的订单互相成交，主要目的是防止市场操纵；据 Databento 文章述评，自 2018 年 MiFID II/MiFIR 监管框架生效前后，欧美主要交易所陆续普及原生 SMP。尚未强制实施 SMP 的弱监管市场（尤其加密市场）中，自成交可被用来制造虚增成交量或兴趣；SMP 的附带收益是通过把反向订单内部抵消来降低参与者交易成本。命名差异：**ICE 称 Self-Trade Prevention Functionality（STPF）**，**LME 称 Self-Execution Protection（SEP）**，CME 的 FAQ 则使用 SMP 这一泛称并给出通用解释。
+
+### 7.2 作为交易信号的 SMP 事件
+
+零售与非知情交易者通常只建立方向性暴露，不会把反向挂单盘到临近穿价成交前；双边挂单需要订单簿记账、订单状态管理与处理在途竞态的连通环境，大多数非知情交易者不具备。于是「刚穿价成交、同时撤掉另一侧挂单」的同步行为可用于过滤知情交易。可复现该行为的数据前提是：
+
+- 撮合引擎发布的事件允许从外部反推 SMP，例如**同一 `tag 60` 时间戳上出现两侧同时的成交与撤单**；
+- 需要**归一化且时间戳正确**的 MBO（L3）数据（推论：原始 MBP 无法可靠还原）；
+- 事件需足够频繁以积累样本，且可能与 mass quote/cancel、交易所侧风险限制自动撤单、显示数量补单等复合订单事件混淆，部分情形不可判定。
+
+### 7.3 原子撤单的双刃剑
+
+SMP 允许一次提交新单并**同时**取消一张或多张订单，形成交易所侧的**原子事件**，与 mass quoting、风控自动撤单、显示量补单类似，可用于获得延迟优势。该特性可被用于 spoofing 或获取/搜寻隐藏流动性：参与者先在某一价位挂出带 SMP 标识的大额订单，制造虚假兴趣或扭曲其他参与者的订单簿失衡特征，诱导其跟单；随后发送激进订单翻转表观仓位，**原子地**撤掉被动单并吃掉跟单者。由于撤单与成交瞬间完成，被诱导者来不及对撤单作出反应。文章明确提示：在受监管市场，这种行为很可能招致执法行动，属于合规红线而非可常态化的 alpha 来源。
+
+---
+
 ## 关联卡片
 
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
@@ -176,3 +197,7 @@ $$\text{allow\_retry} \iff \Big(\text{opposing\_order\_terminal} \ \lor\ \text{n
 - [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](../06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md)
 - [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](../06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](../06-research-systems/live-oms-reconciliation-and-recovery.md)
+- [Spoofing、Layering、Quote Stuffing 与防御](spoofing-layering-quote-stuffing-and-defense.md)
+- [美股 23/5 隔夜交易微结构](us-equities-23-5-overnight-market-structure.md)
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE](onchain-ordering-fcfs-fhe-tee.md)

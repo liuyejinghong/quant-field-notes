@@ -18,7 +18,9 @@ sources:
   - "crypto-crawler/crypto-crawler-rs (Apache-2.0, last commit 2023-03-19) workspace layout audit"
   - "barter-rs/barter-rs (MIT) source audit: barter-integration/src/channel.rs"
   - "databento/dbn (Apache-2.0) source audit: rust/dbn/src/record.rs, rust/dbn/src/v4.rs, rust/dbn/src/v4/framing.rs"
-updated: 2026-12-15
+  - "Databento Blog (2023-03-03), Normalized vs. raw data: the pros and cons (lossiness: fixed 10^-9 prices, packet structure, null 0/-1 semantics, ex post cleaning, Tag 60 vs Tag 52, truncated nanosecond timestamps, irreversible symbology, statelessness), https://databento.com/blog/normalized-vs-raw-market-data"
+  - "Databento Blog (2023-09-20), Advantages of raw PCAP files (FPGA up to 100 Gbps line rate, SOF ingress timestamps, PTP/GPS, merge and deduplicate up to 50%, CME MDOrderPriority missing from normalized schemas), https://databento.com/blog/pcap-advantages"
+updated: 2026-12-19
 summary: "录制器的唯一职责是把网卡收到的字节带时间戳原样落盘，解析推迟到离线；开源采集器普遍在背压上是无界的（unbounded channel 或全局单例回调），因此生产环境必须自己加有界环、看门狗与重叠重连状态机。"
 ---
 
@@ -264,9 +266,25 @@ Linux 的 socket 时间戳有三套选项，其中两套必须避开：
 
 ---
 
-## 7. 开源采集器横向审计
+## 7. Normalized vs Raw：失真清单与 PCAP 的保真边界
 
-### 7.1 对比表
+归一化不是“免费标准化”，而是可能改写语义的变换。Databento 2023-03 的失真清单可直接当作数据采购与验收检查表：
+
+| 失真类型 | 典型机制 | 对回测/实盘的破坏 |
+| :--- | :--- | :--- |
+| 价格精度 | 定点整数以 `10^-9` 为单位 vs 浮点仅保留约 6 位小数 | 小价格变动与负价品种出现舍入误差，撮合与盈亏不可复现 |
+| 丢包与包内结构丢失 | 归一化流主动丢弃数据；多个事件同包发布却不保留包边界 | 包内任意两事件之间看似出现“可交易机会”的虚假套利，且丢包不可见 |
+| null 语义 | 缺失价用 `0` 或 `-1` 表示 | 下游当作真实价格参与计算，负价品种尤其危险 |
+| ex post cleaning | 归一化时用未来信息删/改历史（post-session canceled trades，即事后删除盘后被撤销的成交记录；按未来分红/展期调价） | 引入前视偏差，回测收益不可实现 |
+| 时间戳丢失 | 原始同时含撮合（Tag 60）与发送（Tag 52）时间戳但只留其一；纳秒被截断到毫秒 | 延迟与排队分析失真，微结构结论不可信 |
+| 代码映射不可逆 | 自有 symbology 无法映回源符号（如只保留近月合约而丢弃远月） | 历史合约丢失，无法与交易所原始文件对齐 |
+| 无状态 | 只给增量，不提供快照或回放 | 断线或迟到接入后订单簿状态无法恢复 |
+
+此外，缓冲导致陈旧数据、coalescing 降粒度聚合、conflation 批量合并、丢弃/重映射原始序号与主动丢包同属归一化常见隐性损失。与之相对，Databento 自述其 PCAP 采集架构可维持高达 **100 Gbps 线速**（厂商自述口径）：每包在入向 **SOF（Start of Frame）** 打时间戳，全部采集机经 PTP 同步到 GPS 时钟源；交付前可先合并去重，将存储、带宽与传输成本最多降低 **50%**。归一化 schema 还可能直接丢失关键字段——例如 CME 的归一化数据不提供 `MDOrderPriority`，而它对依赖排队优先级的 Lead Market Maker（LMM）策略可能具有较高价值（can be valuable）。
+
+## 8. 开源采集器横向审计
+
+### 8.1 对比表
 
 | 项目 | 许可证 | 定位 | 背压 | 落盘格式 | 生产可用性判断 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -277,7 +295,7 @@ Linux 的 socket 时间戳有三套选项，其中两套必须避开：
 | `barter-rs/barter-rs` | MIT | 交易系统工具集（含数据通道） | 默认无界（`mpsc_unbounded()`） | 由使用方决定 | 组件库，不是采集器 |
 | `databento/dbn` | Apache-2.0 | 二进制编码格式参考实现 | 不适用 | DBN 定长记录 + 版本号 | 格式设计范本，可直接借字节布局 |
 
-### 7.2 逐个深挖
+### 8.2 逐个深挖
 
 **`hftbacktest` collector（MIT）**——最接近“正确的 raw-first 直觉”，但可靠性工程不足：
 
@@ -313,7 +331,7 @@ Linux 的 socket 时间戳有三套选项，其中两套必须避开：
 
 ---
 
-## 8. 失效边界与反面证据
+## 9. 失效边界与反面证据
 
 1. **无界队列不是“没有背压问题”，而是“把丢包换成了 OOM”**。`hftbacktest` 与 `barter-rs` 都默认无界；一旦消费者落后，进程被杀，损失覆盖**全部**流。
 2. **退避写了但不可达**。分档条件被更宽松的前一档吞掉时，代码看起来有指数退避、实际恒为 1 s。必须用单测锁边界，而不是靠 code review。

@@ -14,8 +14,11 @@ sources:
   - "Binance Spot API Docs, sbe-market-data-streams.md & web-socket-streams.md (Ed25519 key, 24h connection, 1024 streams, 20s PING / 1min PONG timeout, serverShutdown), https://github.com/binance/binance-spot-api-docs/blob/master/sbe-market-data-streams.md"
   - "binance/binance-public-data issue #371 (no diffDepth history) & Tardis.dev Order Books FAQ, https://github.com/binance/binance-public-data/issues/371"
   - "Databento MBO schema docs, DBN encoding spec, 2024-03-25 engineering blog (OPRA top-of-book ~7 TB/day compressed PCAP, ~37.3 Gbps estimated requirement, 53 Gbps with CTA SIP) & 2025-09-05 talk (OPRA bursts >50 Gbps, ~8 TB/day zstd), https://databento.com/blog/real-time-tick-data"
+  - "Databento Blog (2023-10-27), 7 ways to use order book data (MBO) outside HFT (seven non-HFT use cases; odd lots ~half of US market liquidity; Lee-Ready 70-80% accuracy), https://databento.com/blog/mbo-outside-hft"
+  - "Databento Blog (2024-03-26), Direct proprietary feeds vs SIPs: which is right for you? (odd lots nearly 50% of unreported activity; SIP aggressor side inference inaccurate on as much as 45% of trades; Mahwah/Carteret latency), https://databento.com/blog/proprietary-feeds-vs-sip-data"
+  - "Databento Blog (2026-11-20), CTA and UTP SIP PCAPs now available (four feeds CQS/CTS/UQDF/UTDF; Equinix NY4; nanosecond PTP synced to GPS sub-microsecond; CTA/UTP PCAPs from $1,400/month; historical from 2024-04-24), https://databento.com/blog/cta-utp-sip-pcaps"
   - "databento/dbn (Apache-2.0) source audit: rust/dbn/src/record.rs, rust/dbn/src/v4.rs, rust/dbn/src/v4/records.rs, rust/dbn/src/v4/framing.rs, rust/dbn/src/lib.rs"
-updated: 2026-12-15
+updated: 2026-12-19
 summary: "数据层级的每一级都在用延迟换带宽：SIP 与直连 NBBO 实测差约 1.5 ms、报价上报延迟 1.13 ms，但按 SIP 吃单者的均值优势只有每股 0.0002 美元；真正的门槛是 Non-Display 许可费与端口费，而加密端根本买不到逐事件 L2 增量历史。"
 ---
 
@@ -53,6 +56,16 @@ summary: "数据层级的每一级都在用延迟换带宽：SIP 与直连 NBBO 
 1. **降级是合法的，升维是不可能的**。用 `L1` 训练出的 OFI 特征在 `L2` 增量上重算会得到另一个分布，反向迁移通常失败；因此回测与实盘必须锁定同一层。
 2. **每一级的边际成本不同，且合约数量级可压倒层级差异**。加密市场的 `L0`–`L2` 快照多为免费文件，`L2` 增量需自建采集，`L3` 只在少数原始提供者处存在；美股期权则是极端反例——**即使是 `L1` 顶档级的 OPRA**（汇集各参与交易所的顶档报价与成交），因期权合约数量庞大，仍是带宽与存储灾难：Databento 2024-03 披露 OPRA 单日压缩 PCAP 约 7 TB（约 Nasdaq MBO 体积的 80 倍）、官方估算带宽需求 37.3 Gbps（叠加 CTA SIP 合计 53 Gbps），其 2025-09 分享进一步指出 OPRA 实测微突发已超 50 Gbps、单日 zstd 压缩体积约 8 TB。
 
+从信息层级看，`L3` MBO 并非只服务低延迟 HFT。Databento 2023-10 归纳的七类非 HFT 用途可直接作为“是否值得为 MBO 付费”的检查表：
+
+1. **回测被动单成交**：为被动挂单与执行算法提供逐订单时序，更准确地模拟排队与成交动态。
+2. **全深度可见性**：几乎所有 order book feed 都暴露每一档，便于估计容量、扫单成本与滑点，对大单或稀疏品种尤其有意义。
+3. **增量 delta 替代快照**：增量格式通常比逐档快照更省带宽与处理。
+4. **仅提供订单簿源的场所**：部分场所只提供增量 order book feed，接入这些场所必须使用 MBO。
+5. **统一软件抽象**：只消费 order book 数据的抽象比同时处理价位级与 MBO 混合源更简单。
+6. **流动性洞察**：SIP 顶档缺少 odd lot、各场所非顶档、主动方向与失衡等信息；odd lot 约占美股流动性一半，规则化方向推断不可靠。
+7. **特征构造**：book pressure 等特征无法从价位级数据完美构造。
+
 ---
 
 ## 2. SIP vs 直连：延迟机制与两条实证
@@ -85,6 +98,31 @@ Bartlett 与 McCrary（2019，*Journal of Financial Markets* 45, 37–60；2015-
 - 结论是直连/SIP 之间的套利**不是 HFT 利润的主要来源**（注意该样本同样覆盖 2015-08 至 2016-06，不能直接外推至十年后的 SIP 架构）。
 
 把两条实证合起来读，才有可操作的结论：延迟差真实存在（毫秒级），但可提取的经济价值被竞争压到极薄。**为“比别人快 1 ms”付费之前，必须先证明自己的策略收益对这段延迟有弹性**——否则付的是许可费，赚的是别的 alpha。
+
+### 2.4 SIP 的三个结构性盲区：odd lot、主动方向与路径延迟
+
+SIP 是监管强制的“顶档 + 成交”汇总层，其信息缺口与延迟来自覆盖范围本身，而非单纯实现缺陷：
+
+| 盲区 | 一手口径 | 对研究的含义 |
+| :--- | :--- | :--- |
+| odd lot 报价 | ① 2024-03 文称 odd lot quotes 占**未上报至 CTA/UTP SIP 的美股活跃度**近 50%；② 2023-10 文称 odd lots 约占**美国市场流动性**一半 | 忽略 odd lot 会系统性低估小额流动性与成交机会 |
+| 主动方向 | SIP 从不告诉你成交是买方还是卖方发起；用报价与参与方时间戳推断时，多达 45% 的成交方向可能不准确；经典 Lee-Ready 准确率仅 70–80% | 把规则推断方向当“真值”训练与回测，会把噪声注入 OFI 与逆向选择度量 |
+| 上报路径 | CTA/UTP SIP 因位于 Mahwah 与 Carteret 而引入不必要的延迟（例如在 Carteret 的 Nasdaq 上报 NYSE 上市股票成交到 Mahwah 的 CTA） | 延迟敏感回测不能把 SIP 时间戳当作“交易所发出时刻”的同义源 |
+
+“多达 45% 不准确”与“Lee-Ready 仅 70–80%”是不同口径：前者强调规则推断的失效率上限，后者给出经典算法本身的准确率量级。无论采用哪一口径，**主动方向字段只存在于直连 proprietary feed，SIP 侧只能推断**。
+
+### 2.5 CTA/UTP 的四路 SIP 与 NY4 PCAP 口径
+
+CTA 与 UTP 的 SIP 并非单一流，而是按 tape 与“报价/成交”拆成四路：
+
+| 数据流 | 覆盖内容 |
+| :--- | :--- |
+| CQS（Consolidated Quotation System） | NYSE 上市（Tape A）及 NYSE Arca、Cboe 等区域上市（Tape B）报价与 NBBO |
+| CTS（Consolidated Tape System） | Tape A 与 Tape B 成交 |
+| UQDF（UTP Quotation Data Feed） | Nasdaq 上市（Tape C）报价与 NBBO |
+| UTDF（UTP Trade Data Feed） | Tape C 成交 |
+
+报价流汇总各交易所报价，成交流同时覆盖交易所成交与场外/TRF 上报成交。Databento 提供 CTA 与 UTP 的 SIP PCAP（原文称现已上线，历史回溯自 **2024-04-24** 起），采集点位于新泽西 Secaucus 的 Equinix NY4，保留源端原始报文，时间戳为 GPS 同步的纳秒级 PTP（亚微秒精度）；CTA 与 UTP PCAP 各自 **1,400 美元/月起**。以上价格与覆盖为**厂商公开口径**，不能当作交易所官方费率或实证结论。
 
 ---
 
@@ -206,6 +244,9 @@ Binance Spot 提供 SBE 二进制行情流（`stream-sbe.binance.com:9443`），
 5. **只预算端口费，漏掉许可费的年度递增**。上表已显示三年期价格单调上行，多年 TCO 必须按年度爬坡建模。
 6. **把 `L3` 当作“更细的 `L2`”**。在原始不提供 `L3` 的市场，`L3` 只能是重建物，订单身份不可恢复。
 7. **忽略带宽量级导致的“数据不可能全留”**。OPRA 全量期权约 7 TB/日压缩 PCAP 意味着本地全留的存储与回放成本必须提前建模，否则会在某一周突然发现盘满。
+8. **把 odd lot 当噪声过滤**：odd lot 约占未上报 SIP 活动近 50%，直接丢弃会让流动性估计与成交机会出现系统性缺口。
+9. **把规则推断的成交主动方向当真值**：SIP 侧方向只能推断，经典 Lee-Ready 准确率仅 70–80%，用其构建的 OFI/毒流标签会带入显著标签噪声。
+10. **把 CTA/UTP 的四路流混为单流**：CQS/CTS/UQDF/UTDF 按 tape 与报价/成交拆分，混用会造成标的覆盖与 NBBO 合成口径错误。
 
 ---
 

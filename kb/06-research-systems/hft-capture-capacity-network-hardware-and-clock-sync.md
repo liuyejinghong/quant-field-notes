@@ -10,11 +10,12 @@ evidence: practitioner
 sources:
   - "Cboe Titanium Multicast PITCH specification (Gig-shaped 1 Gbps vs WAN-shaped 100 Mbps, Equities WAN-shaped C/D/E 500 Mbps effective 2026-12-14) & CME Globex MDP 3.0 recovery documentation (A/B arbitration + TCP recovery)"
   - "Databento OPRA engineering blog (2024-03-25: OPRA top-of-book ~37.3 Gbps estimated bandwidth requirement, ~7 TB/day compressed PCAP, 53 Gbps with CTA SIP) & Beyond 40 Gbps talk (2025-09-05: peak bursts >50 Gbps, ~8 TB/day zstd), https://databento.com/blog/real-time-tick-data"
+  - "Databento Blog (2025-09-05), Beyond 40 Gbps: Processing OPRA in real-time (transcript: >200B regional quotes/NBBO updates/day, 96 channels, 8 shards × 12 channels, 4 GB NIC host buffer per shard, OPRA top-of-book PCAP ~80x Nasdaq MBO, 1–10 ms bursts >50 Gbps, Napatech NT200A02 100G, user-space SDK, NVMe first, drop ~80% non-NBBO, 1.6M instruments, critical-path stalls of a few ms, C++ feed handler + Rust gateway via shared memory, 8 TB/day zstd), https://databento.com/blog/beyond-40-gbps-processing-opra-in-real-time"
   - "Linux kernel docs: ip-sysctl (net.core.rmem_max as SO_RCVBUF upper bound, net.core.netdev_max_backlog per-CPU RPS input queue), networking scaling & net-procs (softnet_stat time_squeeze / dropped), timestamping, https://docs.kernel.org/networking/ip-sysctl.html & https://docs.kernel.org/networking/scaling.html & https://docs.kernel.org/networking/net-procs.html"
   - "Linux ethtool(8) / net-tools documentation (rx_missed_errors via -S, ring sizing via -G, UdpRcvbufErrors in /proc/net/snmp)"
   - "AWS docs: burstable performance instances (t3/t4g CPU credits), cluster placement groups (ENA inter-instance single-flow up to 10 Gbps; internet/Direct Connect single-flow capped at 5 Gbps), EBS volume types (gp3 baseline 3,000 IOPS / 125 MiB/s, max 80,000 IOPS / 2,000 MiB/s; io2 all Block Express since 2025-04-30, max 256,000 IOPS / 4,000 MiB/s, 0.256 MiB/s per IOPS), instance store, EC2 Time Sync (Nitro PHC)"
   - "linuxptp ptp4l(8) and phc2sys(8) man pages, plus config.c source audit: first_step_threshold default 0.00002 s, step_threshold default 0.0"
-updated: 2026-12-15
+updated: 2026-12-19
 summary: "采集容量必须按突发链路需求定网卡与内核队列、按日均字节定存储：OPRA 官方估算带宽需求 37.3 Gbps（实测微突发超 50 Gbps），而日均压缩 PCAP 仅约 7–8 TB，两者相差近两个数量级；丢包是四层独立的静默事件，时间基准则是微结构结论可信度的真正上限。"
 ---
 
@@ -61,6 +62,23 @@ $$
 $$
 
 其中 $\bar r_j$ 为第 $j$ 条流的平均消息率（msg/s），$\bar s_j$ 为其平均帧长（byte），$\beta \ge 1$ 为峰值/均值比（burst factor）。$\beta$ 的取值必须来自**自己节点的实测分位数**，不能借用别家数字。
+
+### 1.3 OPRA 实测采集架构：从 96 通道分片到关键路径隔离
+
+Databento 2025-09-05 的工程分享（厂商自述口径）同时描述了**无损采集/录盘路径**与**实时分发路径（Serving gapless live data）**，两者不可混为一谈：前者以 96 通道 8×12 分片、Napatech NT200A02、先落 NVMe 保全原始数据、不丢弃约 80% 数据；后者针对仅订阅 NBBO 的互联网客户，在分发侧丢弃约 80% 非 NBBO 区域报价，关键路径只保留收包、归一化、发布。
+
+| 环节 | 实测/设计口径 | 对应的定容含义 |
+| :--- | :--- | :--- |
+| 入站拓扑 | OPRA 为 **96 条独立通道**，分为 **8 个 shard × 12 通道**，每 shard 在网卡中分配 **4 GB 主机缓冲**（合计 32 GB 为推导值；网卡缓冲并非全量独占） | 通道并行、按包速率定期重平衡 shard，避免某 shard 突发叠加；缓冲要按分片而非整卡总量算 |
+| 数据规模 | 每日 **>200B（2,000 亿）条**区域报价/NBBO 更新；OPRA 顶档日 PCAP 约为 Nasdaq MBO 日 PCAP 的 **80 倍**；约 **1.6M** 个期权合约 | 合约数与 BBO 更新量共同决定带宽与存储，而非成交笔数 |
+| 微突发 | **1–10 ms** 内峰值可 **>50 Gbps** | 需 100G 级网卡；40G/10G 配置会被击穿 |
+| 网卡与旁路 | Napatech **NT200A02 100G**（FPGA，大缓冲可灵活分配）、厂商用户态 SDK（避免内核往返，定制 `tcpdump` 直接读卡缓冲） | 用户态取包 + 大缓冲是吸收微突发的前提 |
+| 落盘路径（无损采集/录盘路径） | 先写 **NVMe**，再转存机械盘集群；单日 zstd 压缩约 **8 TB** | NVMe 作峰值写入缓冲，容量由日均字节决定 |
+| 实时分发裁剪（Serving gapless live data，仅限 NBBO 订阅客户） | 在分发侧丢弃约 **80%** 非 NBBO 区域报价 | 这是实时分发路径的有损裁剪，不用于无损采集/录盘路径 |
+| 关键路径 | 1.6M 合约每秒 bar/BBO 子采样若放在关键路径，会造成**数毫秒停顿**并开始丢包；已移到带外计算 | 关键路径只保留收包、归一化、发布 |
+| 语言分工 | **C++23 feed handler** 与 **Rust distribution gateway** 经**共享内存**协作 | 选型与边界见[低延迟 C++/Rust 工程基础](low-latency-cpp-rust-quant-basics.md) |
+
+可迁移的不是具体型号，而是三条顺序：**先按 1–10 ms 微突发配 100G 网卡与分片缓冲 → 再按日均 8 TB 定量存储 → 最后把一切非必要计算移出关键路径**。
 
 ---
 
@@ -260,6 +278,8 @@ $$
 10. **只跑 `ptp4l` 不跑 `phc2sys`**：网卡时间准了，应用打点用的系统时钟还是不准。
 11. **把 `t_recv - t_exch` 当单向延迟**：时钟偏移会冒充网络延迟，且偏差方向不可自证。
 12. **把 WAN-shaped（常规 100 Mbps，2026-12-14 起美股 C/D/E 通道 500 Mbps）当作 Gig-shaped（1 Gbps）的等价备份**：跨城链路拿到的是被裁剪的子集，不能支撑全量回放。
+13. **把整卡缓冲当成每 shard 可用缓冲**：OPRA 96 通道按 8 shard × 12 通道分片后，每 shard 仅分到 4 GB 主机缓冲；某 shard 的通道突发叠加会先于整卡带宽打满该片缓冲。
+14. **把 bar/BBO 子采样等重计算放在关键路径**：对 1.6M 合约每秒执行一次会在 1–10 ms 微突发中制造数毫秒停顿，足以触发丢包；必须移到带外。
 
 ---
 

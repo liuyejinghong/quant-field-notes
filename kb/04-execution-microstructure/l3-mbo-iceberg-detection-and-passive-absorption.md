@@ -93,3 +93,4 @@ De Winne & D'Hondt (2007) 的 Euronext-Paris 实证进一步表明：当盘口�
 - [幌骗、分层挂单与报价填充防御](spoofing-layering-quote-stuffing-and-defense.md)
 - [Markout 与逆向选择审计](markout-and-adverse-selection-audit.md)
 - [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)
+- [行情数据过滤链 L0–L3 与 SIP/直连经济学](../06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md)

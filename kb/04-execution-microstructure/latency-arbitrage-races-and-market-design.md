@@ -11,7 +11,8 @@ sources:
   - "Budish, E., Cramton, P., & Shim, J. (2015). The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response. Quarterly Journal of Economics, 130(4), 1547–1621."
   - "Aquilina, M., Budish, E., & O'Neill, P. (2022). Quantifying the High-Frequency Trading 'Arms Race': A Simple New Methodology and Estimates. Quarterly Journal of Economics, 137(1), 493–564."
   - "SEC Order Approving IEX D-Limit Order Type (2020) & Citadel Securities LLC v. SEC, U.S. Court of Appeals for the D.C. Circuit (July 2022)"
-updated: 2026-12-11
+  - "Databento Blog (2025-12-19), Where is the CME matching engine located?, https://databento.com/blog/cme-colocation"
+updated: 2026-12-19
 summary: "连续限价订单簿把「谁的价格更好」的竞争降级为「谁先到达」的竞争，必然产生机械延迟套利租金（单一 ES/SPY 配对约每年 7,500 万美元量级、全球约 50 亿美元/年）；批次拍卖、非对称速度缓冲与 D-Limit 是制度层压回这笔租金的三条不同路径。"
 ---
 
@@ -92,6 +93,21 @@ IEX 走的是与 FBA 完全不同的路线——**不改连续撮合主规则，
 
 链上区块天然是离散批次（区块时间内所有交易一起结算），形式上接近 FBA，但两者在**谁决定批次内顺序**上完全不同：FBA 用价格优先 + 随机化，链上用 builder/sequencer 的排序权。结果是抢跑从「谁的光纤更短」变成「谁出的优先费更高」或「谁与排序方关系更近」，租金并未消失，只是换了计价单位。参见 [MEV、PBS 与订单流保护](mev-pbs-and-orderflow-protection.md)。
 
+### 4.4 CME Aurora 托管拓扑：物理延迟层级与营销口径
+
+CME Group 期货与期权的**主撮合引擎不在芝加哥市中心，而在 CyrusOne Aurora I**（伊利诺伊州 Aurora，芝加哥市中心以西约 30 英里、近 I-88 走廊）。该设施原为 CME 的 Aurora DC3：2009 年开建、2010 年 CME 迁入、2016 年出售给 CyrusOne 并更名 Aurora I，CME 继续回租并运营撮合基础设施。部分厂商仍使用 DC3 或 AUR1 站点代码，CyrusOne 则用 CHI1、CHI2、CHI3 指代 Aurora 园区数据中心。
+
+> 口径标注：以下托管拓扑、机柜月租五位数美元级、350 E Cermak 相对 Aurora I 单程光纤至少高 287 µs 及芝加哥机房营销口径提示，均取自 Databento（Aurora I 租户）2025-12-19 公开文章口径，未独立第三方复核。
+
+| 地点 | 与主引擎的物理/延迟关系 | 适用性 |
+| :--- | :--- | :--- |
+| CyrusOne Aurora I（CHI1） | 主撮合引擎所在；最低延迟与最高时间戳确定性 | 延迟关键型托管首选；机柜月租常在**五位数美元**级，且通常要求多机柜直签，小规模用户多经转售商或 MSP |
+| CyrusOne Aurora II/III（CHI2/CHI3） | 同园区相邻设施；延迟与确定性仅次于 Aurora I，成本较低 | 邻近主楼但不在主楼 |
+| Equinix CH1/4/5 | 单程光纤延迟**至少 287 µs**，时间戳确定性低于 AUR1 | 芝加哥主要互联枢纽，运营商与公有云接入便捷，但非最低延迟 |
+| 其他区域站点（CoreSite CH1、Databank ORD1/ORD2、Digital Realty ORD11、Equinix CH7 Westmont 等） | 成本更低，但抖动与延迟更高 | 不适合延迟关键型策略 |
+
+历史与设施事实：McKay Brothers 于 **2012** 年推出微波网络；为追求 Aurora 与东京（经西雅图海底电缆登陆站）之间的无线路径，名为 **Go West** 的网络于 **2017** 年投入运营；2018 年 CyrusOne 在 Aurora 园区建成 **350 英尺**塔，以标准化屋顶与天线安装治理。**2025 年感恩节期间**，Aurora 数据中心制冷设备全面故障导致**全市场停摆**。2024 年 CME 与 Google Cloud 宣布长期计划建设 Aurora 私有区域与托管设施，但截至 2026 年 Globex 撮合引擎仍留在 Aurora。部分厂商以「Chicago-based access」营销而不写明具体机房；由于 Aurora 之外设施显著更便宜，这种模糊口径可能掩盖实质性的延迟取舍。
+
 ---
 
 ## 5. 失效方式与反面证据
@@ -119,3 +135,6 @@ IEX 走的是与 FBA 完全不同的路线——**不改连续撮合主规则，
 - [MEV、PBS 与订单流保护：区块排序权市场与链上抢跑](mev-pbs-and-orderflow-protection.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](avellaneda-stoikov-and-glft-mm.md)
 - [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](../05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md)
+- [美股 23/5 隔夜交易微结构](us-equities-23-5-overnight-market-structure.md)
+- [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [链上排序隐私与延迟极限：FCFS、FHE 与 TEE](onchain-ordering-fcfs-fhe-tee.md)

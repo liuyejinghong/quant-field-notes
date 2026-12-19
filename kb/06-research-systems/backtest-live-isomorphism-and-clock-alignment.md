@@ -12,7 +12,8 @@ sources:
   - "ib-api-reloaded/ib_async (BSD-2-Clause, ib_async/ib.py:519,767)"
   - "ccxt/ccxt (MIT, python/ccxt/base/exchange.py:117,6858,6872)"
   - "Binance Spot API Official Documentation, WebSocket Streams (24h connection lifetime, serverShutdown event, 20s server ping / 1min pong window with payload echo) and REST Error Codes (-1007 TIMEOUT)"
-updated: 2026-12-14
+  - "Databento Blog (2023-12-22), Using the same code for seamless backtesting to live trading (zero-copy binary format identical for historical and real-time, market replay method, intraday replay, same interfaces and configs/meta-configs, OOS attribution), https://databento.com/blog/backtesting-market-replay"
+updated: 2026-12-19
 summary: "一人量化不一定要扛重型框架，但必须用六边形端口（Clock/Feed/Broker/Store）保证回测与实盘共享同一确定性核心；实盘偏差主要来自 K 线闭合竞态、背压失控、WS 心跳契约与超时终态未知、以及非方向性精度舍入。"
 ---
 
@@ -43,6 +44,14 @@ summary: "一人量化不一定要扛重型框架，但必须用六边形端口�
 | **`FeedPort`** | 历史 Parquet/DuckDB 事件流回放 | WebSocket + REST 补洞流 | 仅推送已定稿事件（含 `event_ts` 与 `recv_ts`） |
 | **`BrokerPort`** | 含延迟/费率/跳空的撮合模拟器 | IBKR / CCXT / 原生交易所客户端 | 策略只产出 `OrderIntent`，由统一执行壳做精度截断与幂等下单 |
 | **`StorePort`** | 内存快照（零 I/O 开销） | SQLite WAL / 追加写日志 | 任何重启均从最近一致快照 + 交易所对账恢复，绝不靠内存假设持仓 |
+
+### 1.1 数据层同构：单一零拷贝二进制与回放 API
+
+端口同构还需要**数据格式与接口同构**配合，否则“同一份策略核心”会被历史文件与实时流两套解析路径重新劈开：
+
+1. **统一零拷贝二进制格式**：历史与实时使用同一套零拷贝二进制格式（Databento 的做法），适用于「全链路同一数据接口」模式，与 §1 表格的「离线 Parquet/DuckDB + 实盘 WebSocket/REST 适配器」模式并列互补；策略只实现一次，无需从 Python/MATLAB/R 再移植到 C++。
+2. **回放 API 与实时 API 对齐**：客户端暴露 market replay 方法模拟实时推送，实时 API 也支持**日内 replay（intraday replay）**，可在不拼接历史文件与实时流的情况下直接 burn-in 信号；历史与实时接口被刻意设计成一致。
+3. **同一接口与配置复用**：策略调用同一组接口，生产部署复用同一份 configs/meta-configs。这样当样本外（OOS）表现劣于回测时，可将归因收敛到模型过拟合、协变量漂移、软件 bug 或模拟器/移植错误中的少数几项，降低“到底哪套实现错了”的归因歧义。
 
 ---
 
@@ -144,6 +153,7 @@ summary: "一人量化不一定要扛重型框架，但必须用六边形端口�
 4. **把“已发出”当“已完成”（终态未知黑洞）**：只要适配层把超时/断连当作“失败”，上层重试逻辑就会造出重复成交；反之把超时当作“成功”则会在未成交时重复建仓。唯一安全姿态是显式引入第三种终态 `UNKNOWN`，由对账状态机收敛到确定状态，绝不允许业务层直接消费它。
 5. **心跳保活幻觉**：定时器驱动的“主动 pong”看起来连接健康，实际不满足服务端的回显契约，断线会被推迟发现到下一次发单失败；保活必须以收帧驱动且与“超过 $N$ 秒无帧即主动重连”的看门狗叠加。
 6. **升级跨态跳步**：把 `MIGRATE` 与 `RECONCILE` 合并，或在 `DRAINING` 未清空挂单时就落快照，等价于在两个不一致的账本上叠加新版本逻辑，事后亏损无法归因到具体版本。
+7. **为历史与实盘各写一套解析或回放接口**：即使策略核心相同，格式与 API 差异也会重新引入移植错误，并把样本外衰减错误归因于 alpha 失效。
 
 ---
 
