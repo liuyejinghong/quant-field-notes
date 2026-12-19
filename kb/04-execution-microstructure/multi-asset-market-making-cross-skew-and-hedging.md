@@ -163,3 +163,4 @@ Deribit 官方 `Margin types and usage` 规范明确了 **Cross Portfolio Margin
 - [ETF 一二级市场套利与授权参与人（AP）申赎机制](../02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md)
 - [期权自动做市（OMM）：无套利 SVI 曲面、组合 Greeks 偏斜与 Mass Quote/MMP 保护](automated-option-market-making-svi-mass-quote-mmp.md)
 - [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](multi-venue-sor-latency-equalization-and-collateral-routing.md)
+- [做市引擎在线校准、队列价值与内部化带：强度拟合、改单迟滞与跨所对冲](mm-online-calibration-queue-value-and-internalization.md)

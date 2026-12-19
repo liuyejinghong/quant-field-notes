@@ -13,7 +13,8 @@ sources:
   - "Menkveld, A. J., Yueshen, B. Z., & Zhu, H. (2017). Shades of Darkness: A Pecking Order of Trading Venues. Journal of Financial Economics, 124(3), 503-534."
   - "FINRA Rule 6110 (ATS volume disclosure; Tier 1 2-week delay, other 4-week delay), FINRA Rule 6380A (TRF reporting within 10 seconds), SEC Form ATS-N (order types, matching logic, fees, counterparty segmentation); Cboe 2025 U.S. Equities Review (off-exchange 50.6% of total volume, ATS 18.7% of off-exchange volume)."
   - "Deribit Official Docs, Deribit Block RFQ (updated 2026-11-16: 5-minute RFQ expiry, directionless quote request, AON and Multi-Maker aggregation, 25 BTC minimum-block example, hedge-leg price within 1% of Mark Price, 3-month notional-weighted taker_rating ratio=(unfilled_weight+filled_weight)/filled_weight, public feed print delay up to 8 hours per 2026-11-10 release notes)."
-updated: 2026-12-17
+  - "Hendershott, T. & Madhavan, A. (2015), Click or Call? Auction versus Search in the Over-the-Counter Market, Journal of Finance, 70(1), 419-447"
+updated: 2026-12-19
 summary: "美股场外成交 50.6% 中仅 18.7% 在 ATS（约全市场 9.5%）；暗池路由净节省取决于暗池成交概率与未成交追价漂移的权衡，防 Ping 靠 MAQ 与对手方分层；加密 Deribit Block RFQ 用无方向询价与 taker_rating 反钓鱼。"
 ---
 
@@ -168,7 +169,11 @@ Ping 探测（pinging / fishing）利用暗池对“小单是否可成交”的�
 | 主要信息泄漏边界 | 100 股 IOC 探测、允许对手方推断隐藏大单 | 向过多做市商广播询价形成 Footprint 泄漏；频繁撤单/过期推高分子拉低评级 |
 | 适用资产与结构 | 美股现货、中大额机构单 | 加密期权/期货及组合腿大宗 |
 
-### 4.3 OTC / RFQ 广播的 Footprint 泄漏边界
+### 4.3 电子 RFQ 与语音询价的实证对照
+
+Hendershott & Madhavan (2015) 基于 2010-01 至 2011-04 的 MarketAxess RFQ 样本与 TRACE 语音询价对照发现，美国投资级公司债零股（odd-lot 口径 `$100K–$1M`）的电子多边 RFQ 平均交易成本为 **13.8 bps**，而语音询价高达 **46.7 bps**；电子拍卖在零股上显著压缩搜索与协商成本。但大额订单面临更高信息泄露与搜索成本，往往回归双边谈判；该样本存在电子/语音自选择内生性，且大单块交易的精确盈亏平衡规模未核实。做市商侧如何用五态删失似然估计 Hit-Ratio、叠加赢家诅咒与聚合器晋升门控，见[做市商侧 RFQ 定价引擎](rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md)。
+
+### 4.4 OTC / RFQ 广播的 Footprint 泄漏边界
 
 Block RFQ 并不能消灭信息泄漏，只是把泄漏从“盘口挂单存在性”转移到了“询价广播与成交率记录”：
 
@@ -195,6 +200,7 @@ Block RFQ 并不能消灭信息泄漏，只是把泄漏从“盘口挂单存在�
 - [美股订单路由、Wholesaler 内部化与 PFOF](us-equity-order-routing-pfof-and-internalization.md)
 - [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](markout-and-adverse-selection-audit.md)
 - [OTC 外汇微结构：Last Look 期权、聚合器泄漏与做市商内部化](otc-fx-microstructure-last-look-and-internalization.md)
+- [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md)
 - [倒挂费率场所（Inverted Venues）、复杂订单类型与队列经济学](inverted-venues-complex-order-types-and-queue-economics.md)
 - [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](multi-venue-sor-latency-equalization-and-collateral-routing.md)
 - [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](ems-parent-child-fsm-iceberg-and-crash-resumption.md)

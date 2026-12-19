@@ -89,3 +89,4 @@ $$P(K, T) < D$$
 - [铁鹰与日历价差策略](../02-strategies/options-volatility/options-iron-condor-and-calendar.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](../02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [0DTE 卖波策略：半价差量纲、强平与左尾风险](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)
+- [期权无套利平价深水区：Conversion/Reversal、Jelly Roll、Dividend Play 与 Box 融资](../02-strategies/options-volatility/options-parity-conversion-jelly-roll-dividend-play-and-box-financing.md)

@@ -136,3 +136,4 @@ $$\text{RetMom}_t = \alpha + \beta \cdot \text{RSI}_{5,t-1}, \qquad \hat{\beta} 
 - [波动率目标仓位（Volatility Targeting）](../multi-asset/volatility-targeting.md)
 - [回测引擎真实度 6 大失真陷阱](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [相关性崩溃与尾部分散失灵](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+- [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推证伪](../multi-asset/market-intraday-momentum-first-to-last-half-hour.md)

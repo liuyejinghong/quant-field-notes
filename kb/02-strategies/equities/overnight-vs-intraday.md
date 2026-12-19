@@ -119,3 +119,4 @@ Boyarchenko, Larsen & Whelan 在 2023 年 *Review of Financial Studies* 论文�
 - [宏观事件日历（FOMC/CPI/OpEx）](../multi-asset/macro-calendar-fomc-cpi-opex.md)
 - [时点数据与公司行为复权](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
 - [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md)
+- [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推证伪](../multi-asset/market-intraday-momentum-first-to-last-half-hour.md) · [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](../../05-risk-portfolio/intraday-prop-risk-dll-flat-overnight-and-session-gating.md)

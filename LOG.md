@@ -2,6 +2,17 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-19** `[expand]`：完成 **Wave V（主动做市深水区、高频套利与无套利平价、日内核心 Alpha 与 L3 冰山吸收、Prop 日内风控与清仓经济学）** 4 槽 GeminiDock 并发预研 + Stage 1 11 篇 arXiv/官方规则直连核验 + Stage 2A/2B DeepSeek `max` 撰卡与 Python Check 0 验算 + Stage 3A/3B（`DeepSeek max` + `GLM-5.4` 分片并发）双轨盲审（全库由 **379 张 → 387 张**，`STYLES.md` 保持 100% 覆盖），新增 8 张正交主卡并落实 5 处存量实质合入与 8 处核心双向互链：
+  - `exec-mm-online-calibration-queue-value-and-internalization`（新建）：在线 $(A, k)$ 强度校准与右删失自锁陷阱、多源 Fair Value 合成、Moallemi–Yuan (2017) 队首价值与改单迟滞带、Barzykin–Bergault–Guéant (2023) 内部化 vs 外部 Taker 对冲边界。
+  - `exec-rfq-dealer-pricing-engine-hit-ratio-and-winners-curse`（新建）：Fermanian–Guéant–Pu (2017) MD2C 五态删失似然、Hit-Ratio 闭环、多尺度风险加价、赢家诅咒折价与 Barzykin (2026) 聚合器晋升门控双稳态（Campaign vs Harvest）。
+  - `exec-multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage`（新建）：非原子两腿/三腿断腿期望模型（先薄后厚 IOC 原则）、Kozhan–Tham (2012) / Makarov–Schoar (2020) 三角与跨所套利拥挤、Angeris et al. (2022/2023/2026) CFMM 凸优化路由与含 Gas 无交易区。
+  - `strat-options-parity-conversion-jelly-roll-dividend-play-and-box-financing`（新建）：Conversion/Reversal、Jelly Roll、美式 Call 除息提前行权（Pool et al. 2008 / Jensen–Pedersen 2016）与欧式 SPX Box Spread 隐含无风险融资利率（van Binsbergen et al. 2022）。
+  - `strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`（新建）：指数期现 Fair Value 与无套利带（MacKinlay–Ramaswamy 1988）、ADR（Gagnon–Karolyi 2010）与不可互转 DLC（Froot–Dabora 1999）、日内 StatArb 的 Epps 效应、Hayashi–Yoshida (2005) 异步协方差与价差反弹伪回归边界。
+  - `strat-market-intraday-momentum-first-to-last-half-hour`（新建）：Gao et al. (2018 *JFE*) 首尾半小时日内动量谱系、Limkriangkrai et al. (2023 *PBFJ*) 亚太分化与 `arXiv:2605.04004` 纯 OHLCV 期货前推失效实证。
+  - `exec-l3-mbo-iceberg-detection-and-passive-absorption`（新建）：CME MDP 3.0 同 `OrderID` 原生冰山单检测与 $V_{\text{peak}}$ 反推 vs 合成冰山单（>50% 撤单率，`arXiv:1909.09495`）、Bessembinder et al. (2009) 44% 隐藏量与 H-Score、De Winne–D'Hondt (2007) 反证及被动吸收统计量。
+  - `risk-intraday-prop-risk-dll-flat-overnight-and-session-gating`（新建）：Kaminski–Lo (2014) / Lo–Remorov (2017) DLL 随机过程效应、Grossman–Zhou (1993) 连续缓冲缩仓、Topstep (EOD MLL + 55%/40% 一致性) vs Apex (盘中未实现追踪回撤) 首通陷阱、Lou et al. (2019) Flat Overnight 经济学与 U 型去周期化时段门控。
+  - `ind-volume-profile-and-footprint-microstructure`、`ind-cvd-and-order-flow-delta`、`strat-crypto-liquidation-cascade-reversal`、`exec-avellaneda-stoikov-and-glft-mm`、`exec-dark-pools-ats-pinging-and-crypto-rfq-adverse-selection`（5 处实质合入）：补齐 Market Profile 去玄学与成本死锁、OI 四象限套保污染、CEX 强平热力图模型本质对比 Hyperliquid 链上持仓、Guéant (2017)/Campi (2020) 与 Hendershott–Madhavan (2015) 实证锚点。
+
 - **2026-12-19** `[expand]`：完成 **Wave U（Perp DEX 生态、订单流分层 RPI、非对称 Speed Bump、24×7 RWA 永续做市与链上 CLOB/MEV 架构专题）** 4 槽 GeminiDock 并发预研 + Stage 1 一手官方文档/arXiv/GitHub SPDX 核验 + DeepSeek `max` 撰卡与异构独立复核（全库由 **373 张 → 379 张**，`STYLES.md` 保持 100% 覆盖），新增 6 张正交主卡并落实 2 处存量合入与双向互链：
   - `exec-perp-dex-protocol-vaults-hlp-llp-megavault-gmx`（新建）：Hyperliquid HLP（`>$100k` 20% 阶梯/30s 冷却、`<2/3 MM` 兜底接管）、Lighter LLP、dYdX MegaVault 与 GMX V2 GM 池收益分解、清算时序与负和自爆边界。
   - `exec-crypto-rpi-orderflow-segmentation-and-anti-toxic-design`（新建）：Bybit / OKX / Paradex / Bitget 四所 RPI 双轨隔离盘口规则矩阵（含 Bitget API 可见不可吃污染与 OKX `rpiTakerAccess` 静默失权）及 Hyperliquid `Standard` 账户限定与 `CoreWriter` 静默降权红线。

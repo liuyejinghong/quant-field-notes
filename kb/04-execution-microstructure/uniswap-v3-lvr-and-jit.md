@@ -88,3 +88,4 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 - [链上数据与指标分析](onchain-data.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
+- [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md)

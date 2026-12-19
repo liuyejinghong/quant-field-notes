@@ -2,6 +2,12 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## v1.5.2 · 2026-12-19（387 篇）
+
+- **新增（Wave V 日内交易、套利与主动做市深水区 8 篇）**：`exec-mm-online-calibration-queue-value-and-internalization`、`exec-rfq-dealer-pricing-engine-hit-ratio-and-winners-curse`、`exec-multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage`、`strat-options-parity-conversion-jelly-roll-dividend-play-and-box-financing`、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`、`strat-market-intraday-momentum-first-to-last-half-hour`、`exec-l3-mbo-iceberg-detection-and-passive-absorption`、`risk-intraday-prop-risk-dll-flat-overnight-and-session-gating`
+- **新增（Wave U + Perp DEX 微结构 7 篇）**：`exec-perp-dex-market-making-microstructure-and-fee-latency-tradeoff`、`exec-perp-dex-protocol-vaults-hlp-llp-megavault-gmx`、`exec-crypto-rpi-orderflow-segmentation-and-anti-toxic-design`、`exec-asymmetric-speed-bumps-and-fragmented-liquidity-externalities`、`exec-rwa-24x7-perp-market-making-and-cross-world-hedging`、`exec-onchain-clob-architectures-consensus-zk-verifiable-and-fba`、`exec-onchain-clob-validator-mev-and-l1-escape-hatch-mechanics`
+- **优化与合入**：修正 `exec-retail-zero-fee-market-making` 的 Lighter 减速带权衡；补齐 `ind-volume-profile-and-footprint-microstructure`、`ind-cvd-and-order-flow-delta`、`strat-crypto-liquidation-cascade-reversal`、`exec-avellaneda-stoikov-and-glft-mm`、`exec-dark-pools-ats-pinging-and-crypto-rfq-adverse-selection`、`exec-markout-and-adverse-selection-audit`、`case-2025-jelly-oracle-and-usde-collateral-cascade` 与 `exec-mm-token-loan-call-option-and-operator-terms` 增量锚点及双向互链
+
 ## v1.5.1 · 2026-12-19（372 篇）
 
 - **新增（`sys-aleph-tx-architecture`）**：实读 `AlephTX/aleph-tx`（MIT，`HEAD cd33f7b`）源码，提炼 Go+Rust 64B Seqlock ABI 与两级退避、消费型 Typestate + RAII `ReleaseGuard`、`UnifiedOms` 最坏敞口守恒、`Liquidity/Risk Domain` 隔离与 `flock` 单次封存评估网关 / 8 工具纯 stdlib 只读审计 MCP

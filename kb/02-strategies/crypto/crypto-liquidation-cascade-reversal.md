@@ -10,7 +10,9 @@ evidence: empirical
 sources:
   - "Soska, K. et al. (2021). *Towards Understanding Cryptocurrency Derivatives: A Case Study of BitMEX.* FC / arXiv."
   - "Brunnermeier, M. K. & Pedersen, L. H. (2009). *Market Liquidity and Funding Liquidity.* Review of Financial Studies (杠杆螺旋理论基础)."
-updated: 2026-12-11
+  - "CoinGlass Legend Indicators Documentation (2026-12-17), https://www.coinglass.com/legend/indicators/liquidation-heatmap"
+  - "Bybit Wiki (2026-12-17), How to Read a BTC Liquidation Map, https://www.bybit.com/en/wiki/article/how-to-read-a-btc-liquidation-map-in-5-steps/"
+updated: 2026-12-19
 summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。"
 ---
 
@@ -62,9 +64,15 @@ summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与�
 - **交易所 API 限流与撮合引擎卡顿**：强平高峰期往往伴随交易所 WebSocket 推送延迟、撤单失败与保证金系统拥堵，回测中看似完美的“长下影线底部买入”在实盘中极易因下单超时而踏空或买在反弹高点。
 - **OI 数据统计口径失真**：部分山寨币在暴跌同时伴随着大量跟风空头主动开空（新空头 OI 上升抵消了多头强平 OI 下降），导致净 OI 变化模糊，误判出清进度。
 
+### 强平热力图与链上公开仓位的口径边界（增补）
+
+- **CEX 强平热力图是假设杠杆的估算模型，不是真实委托簿**：CoinGlass / Bybit 2026 口径明确，CEX 不公开单账户入场价、全仓抵押品与逐仓杠杆，热力图仅按假设杠杆档位（10x/25x/50x/100x）与历史价格区间成交量/OI 增量估算理论强平带；不同数据供应商算法与覆盖口径常不一致，往往给出彼此分歧的强平带，严禁把亮带当成精确挂单墙狙击。
+- **Hyperliquid 链上公开仓位强平图可验证性更高但仍有漂移**：其构建于链上公开持仓数据，基于链上公开持仓估算、可验证性显著高于 CEX；但大户仍可在触及强平价前实时追加保证金，使强平价随时漂移，不能当作静态必触磁铁。
+- **与订单流指标联合判别**：强平、OI 与 CVD 联合判断时需区分真实平仓与跨所套保/现货多 + 永续空 Carry 开仓的污染，参见 [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](../../09-indicators-factors/cvd-and-order-flow-delta.md) 与 [成交量分布（Volume Profile）与足迹图（Footprint）微结构](../../09-indicators-factors/volume-profile-and-footprint-microstructure.md)。
+
 ## 关联卡片
 
-[网格交易与马丁格尔的数学本质](crypto-grid-trading.md) · [盘口不平衡与订单流](../market-microstructure/order-book-imbalance.md) · [期现资金费率基差套利](funding-rate-basis.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md) · [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md) · [整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰减与 OI 分解](../../04-execution-microstructure/round-number-clustering-and-breakout-orderflow-discrimination.md)
+[网格交易与马丁格尔的数学本质](crypto-grid-trading.md) · [盘口不平衡与订单流](../market-microstructure/order-book-imbalance.md) · [期现资金费率基差套利](funding-rate-basis.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md) · [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md) · [整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰减与 OI 分解](../../04-execution-microstructure/round-number-clustering-and-breakout-orderflow-discrimination.md) · [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](../../09-indicators-factors/cvd-and-order-flow-delta.md) · [成交量分布（Volume Profile）与足迹图（Footprint）微结构](../../09-indicators-factors/volume-profile-and-footprint-microstructure.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。强平瀑布期市场基础设施稳定性极差，严禁高杠杆抄底。

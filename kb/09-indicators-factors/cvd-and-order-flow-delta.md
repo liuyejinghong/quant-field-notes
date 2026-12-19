@@ -10,7 +10,7 @@ evidence: empirical
 sources:
   - "Easley, D., López de Prado, M., & O'Hara, M. (2012), Flow Toxicity and Liquidity in a High-Frequency World (VPIN)"
   - "Practitioner order-flow & perp-vs-spot CVD divergence studies"
-updated: 2026-12-10
+updated: 2026-12-19
 summary: "Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。"
 ---
 
@@ -55,6 +55,7 @@ delta_z = (delta - delta.rolling(m).mean()) / (delta.rolling(m).std() + 1e-12)
 - **累积误差漂移（Non-Stationarity）**：CVD 是非平稳累积序列，随时间推移绝对值受早期累积影响；做量化因子时严禁直接用绝对 CVD 水平，必须使用**滚动窗口净 Delta 占比**（如 $\sum_{d} \text{Delta} / \sum_{d} V$）或对 CVD 做滚动 Z-Score 标准化。
 - **冰山单与隐藏单盲区**：在传统美股/期货或支持隐藏单的平台，真正主导支撑阻力的流动性隐藏在暗池或 Iceberg 中，表面可见的 Taker Delta 只是对手方诱导的结果。
 - **强平瀑布中的合成失真**：极端行情下交易所强平引擎（Liquidation Engine）集中市价甩卖会制造巨额单边 Delta，若此时接入“CVD 见底背离”做多往往直接接在连环清算半山腰。
+- **OI-价格四象限在跨所套保与 Cash-and-Carry 开仓下的污染失效**：单市场常用的 `价↑ + OI↑ → 新多建仓` 四象限分类，在跨所套保（同一机构在一所持现货/永续多头、另一所反向对冲）与现货多 + 永续空 Cash-and-Carry 开仓下会被系统性污染：永续侧新增空头是套保或吃基差 carry，而非方向性看空；若只看单所 OI 与价格同升，会把对冲盘误判为“新多狂热追涨”，从而逆向做空或追多双双失灵。必须联合现货 CVD、永续 CVD、资金费率与跨所基差/持仓交叉验证；对手盘 L3/MBO 冰山与吸收检测口径见 [L3/MBO 原生冰山单检测](../04-execution-microstructure/l3-mbo-iceberg-detection-and-passive-absorption.md)，日内会话与 Prop 风控门控见 [Prop 日内风控](../05-risk-portfolio/intraday-prop-risk-dll-flat-overnight-and-session-gating.md)。
 
 ### 工程接入清单
 - 逐笔源必须校验 `isBuyerMaker` 方向语义（主动买 vs 主动卖在不同交易所定义可能相反）；
@@ -70,3 +71,6 @@ delta_z = (delta - delta.rolling(m).mean()) / (delta.rolling(m).std() + 1e-12)
 - [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)
 - [交易所费率优化与交易对选择](../04-execution-microstructure/cex-fees-and-symbol-selection.md)
 - [成交量分布（Volume Profile）与足迹图（Footprint）微结构](volume-profile-and-footprint-microstructure.md)
+- [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](../04-execution-microstructure/l3-mbo-iceberg-detection-and-passive-absorption.md)
+- [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](../05-risk-portfolio/intraday-prop-risk-dll-flat-overnight-and-session-gating.md)
+- [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)

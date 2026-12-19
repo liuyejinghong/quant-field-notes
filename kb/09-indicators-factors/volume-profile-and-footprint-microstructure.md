@@ -12,7 +12,8 @@ sources:
   - "flowsurface-rs/flowsurface (GPL-3.0) — Native Crypto Orderflow Footprint & Volume Profile Terminal"
   - "zadescoxp/order-flow-mcp (Apache-2.0) — Multi-Venue Spot/Perp CVD, OI Regime, Heuristic Absorption/Iceberg & Liquidation Map Code Audit"
   - "TradingView Lower-Timeframe Approximation vs Native Tick Tape Microstructure Notes"
-updated: 2026-12-10
+  - "ViperQ: Order Flow Pattern Recognition via Auction Market Theory for Reinforcement Learning Trading (2026), arXiv:2609.13825v1, https://arxiv.org/abs/2609.13825"
+updated: 2026-12-19
 summary: "按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。"
 ---
 
@@ -79,9 +80,19 @@ Footprint 将单根 K 线内部每个价位拆分为 **主动卖（Bid 成交，
 
 ---
 
+## 5. 增补：Market Profile 形式化缺口、K 线分桶与前视/成本死锁
+
+1. **Market Profile 长期缺乏同行评审形式化**：源于 1980s Steidlmayer 的 Market Profile（TPO / 70% Value Area / POC）虽被交易社区当作公理，但长期缺乏同行评审的严格计算形式化实证。ViperQ（2026，`arXiv:2609.13825`）明确指出这一点，并尝试将 VPOC、VA、LVN、CVD 背离与 tape-velocity 等编码为 20 维状态向量做订单流模式识别；该文属探索性预印本，尚无跨资产大样本扣费验证，不可把 Auction Market Theory 的经验口诀直接当成数学定理。
+2. **K 线 `(H+L+C)/3` 单桶归属失真**：用 K 线 `(H+L+C)/3` 典型价把整根 K 线成交量全部塞进单一价格桶，会在长影线或急拉急跌 Bar 中严重歪曲真实筹码分布；严谨回测必须使用逐笔成交按真实成交价聚桶，不能拿 OHLCV 平均价近似替代。
+3. **当日静态 POC 的前视泄露**：当日最终静态 POC/VAH/VAL 只有收盘后才确定；若回测用当日静态 POC 回归交易盘中价格，属于严重前视泄露。盘中只能使用截至 $t$ 时刻的 Developing POC/VA，或前一日已收盘的静态 VA。
+4. **紧止损相对往返成本的几何死锁**：在高波动品种上，若往返成本占常态波动的比例较高而止损设得过紧，止损被随机噪声频繁触发后即使方向判断正确也难以覆盖往返成本；只有把止损放宽到与常态波动及往返成本匹配的量级，才可能保留正期望。该几何关系只说明紧止损与高往返成本叠加的不利结构，不得当作实证夏普依据。
+
 ## 关联卡片
 
 - [VWAP、Anchored VWAP 与机构成交基准偏离](vwap-and-anchored-vwap.md)
 - [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](cvd-and-order-flow-delta.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](../04-execution-microstructure/vpin-and-order-flow-toxicity.md)
 - [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)
+- [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](../04-execution-microstructure/l3-mbo-iceberg-detection-and-passive-absorption.md)
+- [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推证伪](../02-strategies/multi-asset/market-intraday-momentum-first-to-last-half-hour.md)
+- [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)

@@ -11,8 +11,10 @@ sources:
   - "Marco Avellaneda & Sasha Stoikov (2008), High-frequency trading in a limit order book, Quantitative Finance"
   - "Olivier Guéant, Charles-Albert Lehalle & Joaquin Fernandez-Tapia (2013), Dealing with the Inventory Risk, SIAM J. Finan. Math."
   - "Álvaro Cartea, Sebastian Jaimungal & José Penalva (2015), Algorithmic and High-Frequency Trading, Cambridge University Press, Ch. 10 (Short-Term Alpha & Running Inventory Penalty)"
+  - "Olivier Guéant (2017), Optimal market making, Applied Mathematical Finance, 24(2), 112-154, DOI 10.1080/1350486X.2017.1342552"
+  - "Luciano Campi & Diego Zabaljauregui (2020), Optimal market making under partial information with general intensities, Applied Mathematical Finance, 27(1-2), 1-45"
   - "nkaz001/hftbacktest (MIT)"
-updated: 2026-12-11
+updated: 2026-12-19
 summary: "做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。"
 ---
 
@@ -43,6 +45,7 @@ AS 模型假设存在固定的收尾时刻 $T$（适合美股日内收盘清仓�
    $$c_1 = \frac{1}{\xi \Delta} \ln\left(1 + \frac{\xi \Delta}{k}\right), \qquad c_2 = \sqrt{\frac{\gamma}{2 A k \Delta} \left(1 + \frac{\xi \Delta}{k}\right)^{\frac{k}{\xi \Delta} + 1}}$$
    从而买/卖报价深度直接随库存线性偏斜（再叠加 $Q_{\max}$ 边界保护）。
 2. **硬库存截断（Inventory Caps）**：当 $q \to Q_{\max}$ 时，单边停止挂买单（`bid_qty = 0`），只保留卖单减仓，从数学上杜绝无限接飞刀。
+3. **一般强度与部分信息扩展**：Guéant (2017) 把最优做市推广到一般单调递减成交强度函数与显式库存约束，不再依赖 $\lambda(\delta)=Ae^{-k\delta}$ 的指数特例；Campi & Zabaljauregui (2020) 进一步处理强度不可直接观测、存在隐状态/体制切换时的部分信息随机滤波与最优控制。两者偏理论证明与降维假设，实盘引擎须做离散近似并考虑参数估计方差；$(A,k)$ 在线校准与队列价值改单迟滞带见[做市引擎在线校准、队列价值与内部化带](mm-online-calibration-queue-value-and-internalization.md)。
 
 ---
 
@@ -79,7 +82,7 @@ $$\delta^{b,a}_* \;\approx\; \underbrace{\frac{1}{k}}_{\text{base liquidity}} \;
 ## 4. 实战落地与价格保护增强
 
 - **用短期公允价替代原始 $s$**：将公式中的 $s$ 替换为 Microprice 或融入短期 Alpha 预测值 $\hat{\mu}$，避免在明显的单边毒流下傻傻挂在反向一侧。
-- **波动率与到达率在线标定**：$\sigma$ 用最近数分钟已实现波动率（或 Parkinson/Garman-Klass 估计）；$A, k$ 需按近期逐笔成交深度统计定期重标定。
+- **波动率与到达率在线标定**：$\sigma$ 用最近数分钟已实现波动率（或 Parkinson/Garman-Klass 估计）；$A, k$ 需按近期逐笔成交深度统计定期重标定。在线校准时须分离自身队列位置成交概率与全市场主动单到达强度，避免样本饥饿自锁；具体工程闭环见[做市引擎在线校准、队列价值与内部化带](mm-online-calibration-queue-value-and-internalization.md)。
 - **极值保护（Price Protection）**：报价必须受限于盘口 Tick 精度与最小盈利价差（必须覆盖手续费率与预期逆向选择成本），遇波动率剧烈跳升或单边剧烈失衡时触发暂停报价（Quoting Halt）。
 - **多档阶梯挂单（Multi-Level Layering）**：大资金做市时不可把全部额度压在最前档，可按 GLFT 中心向外延展 2–4 档分层挂单，兼顾被动成交率与深层尾部防插针。
 - **网格是 AS / GLFT 的退化形式**：固定价差、保留价 $r$ 不随库存 $q$ 偏斜（即 $\gamma \to 0$ 且无 $Q_{\max}$ 截断）的多层挂单就是一张网格；它放弃了 AS/GLFT 最核心的库存偏斜与硬库存上限，所以在单边行情里必然满仓逆势。把网格当独立“圣杯”之前先问：为什么不做偏斜？见[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。
@@ -98,6 +101,7 @@ $$\delta^{b,a}_* \;\approx\; \underbrace{\frac{1}{k}}_{\text{base liquidity}} \;
 ## 关联卡片
 
 - [限价订单簿 LOB 机制、队列优先规则与微价格 Microprice](lob-queue-priority-and-microprice.md)
+- [做市引擎在线校准、队列价值与内部化带：强度拟合、改单迟滞与跨所对冲](mm-online-calibration-queue-value-and-internalization.md)
 - [高频回测中的概率队列位置与双边延迟建模](queue-position-and-latency-modeling.md)
 - [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](vpin-and-order-flow-toxicity.md)
