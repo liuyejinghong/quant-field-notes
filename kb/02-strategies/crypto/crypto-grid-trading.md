@@ -12,7 +12,8 @@ sources:
   - "Taleb, N. N. (2012). *Antifragile.* (关于负偏度、短伽马与黑天鹅破产风险的数学分析)"
   - "hummingbot/hummingbot (Apache-2.0), hummingbot/strategy_v2/executors/grid_executor/grid_executor.py 源码审计（等差分层、逐层独立止盈、limit_price 全局止损）"
   - "enarjord/passivbot (Unlicense), passivbot-rust/src/{entries.rs, closes.rs, limit_fills.rs} 源码审计"
-updated: 2026-12-10
+  - "FMZ Digest 11014, 网格不该决定仓位：用分数凯利给只做多网格加一道资金预算, 发明者量化-小小梦, https://www.fmz.com/digest-topic/11014（作者研究原型自述，未经独立审计）"
+updated: 2026-12-19
 summary: "网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。"
 ---
 
@@ -127,6 +128,57 @@ $$\mathbb{E}[\text{总 PnL}] = 0 \quad\Longrightarrow\quad \mathbb{E}[\text{总 
 - [ ] 报告偏度、最大回撤、Ulcer、单次最大亏损占比与历史破网次数，不报告胜率与夏普；
 - [ ] 回测用队列感知引擎复核成交率，并对同根 K 线“先止盈 / 先入场”两种顺序都跑一遍取较差者；
 - [ ] 体制前置检验：Hurst 指数与方差比确认区间内均值回归后再上线。
+
+## 8. 资金预算与间距增量：分数凯利、反马丁层权与三类停机
+
+网格层回答“价格到哪里做动作”，凯利预算层回答“整套网格最多能用多少钱”。以下为 FMZ 11014 作者研究原型口径，属于工程实现与风险预算建议，不是收益结论。
+
+### 8.1 不要用“完成网格的胜率”算凯利
+
+已完成的网格交易通常是小额盈利，而最大亏损往往停留在尚未止盈的持仓里。只统计已退出批次会得到类似“完成 93 次、盈利 90 次、胜率 96.8%”的样本，再用二项式凯利会系统性高估可行仓位。正确做法是定期采样**包含浮动盈亏的盯市权益**：
+
+```text
+EquityReturn_t = Equity_t / Equity_{t-1} - 1
+AverageExposure_t = (ExposureFraction_t + ExposureFraction_{t-1}) / 2
+UnitRiskReturn_t = EquityReturn_t / AverageExposure_t
+f_raw = argmax_{f in [0,1]} mean( log(1 + f * UnitRiskReturn) )
+```
+
+计算 `UnitRiskReturn_t` 时剔除 `AverageExposure_t = 0` 的空仓样本。若任一候选 `f` 令样本的 `1 + f*r <= 0` 则直接无效；若所有正仓位候选的平均对数增长都不高于空仓，则 `f_raw = 0`。真实使用比例继续打折：
+
+```text
+Confidence = min(1, SampleCount / (2 * MinSamples))
+f_used = min(MaxStrategyEquityPct, f_raw * KellyFraction * Confidence)
+```
+
+默认 `KellyFraction = 0.25`（四分之一凯利）；样本刚达到最低数量时置信折扣只有一半。作者算例：`f_raw = 40%`、`KellyFraction = 0.25`、`Confidence = 0.75` 时，`f_used = 40% × 0.25 × 0.75 = 7.5%`。样本不足时使用小比例预热预算，否则会陷入“没有仓位就没有收益样本、没有样本就永远不能开仓”的循环；凯利预算下降时按缓冲区从较深批次逐批缩仓，避免噪声估计每次微变都触发换手。
+
+### 8.2 反马丁层权与成本下限间距
+
+网格各层权重按 `0.85` 递减（`1.0000, 0.8500, 0.7225, 0.6141, 0.5220`），5 层归一化后约占总预算 `26.96% / 22.92% / 19.48% / 16.56% / 14.08%`：价格越不利，新增单层风险反而越小，明确拒绝传统马丁加倍。固定参考权益 100,000 USDT、预热比例 10% 时整套网格名义预算上限为 10,000 USDT，五层示例预算分别约 2,696 / 2,292 / 1,948 / 1,656 / 1,408 USDT。
+
+已有批次的目标价固定为 `TargetPrice = ActualEntryPrice × (1 + EntrySpacing)`，ATR 只能改未来未成交网格，不能回头修改已承担风险的批次目标；锚点只在空仓、无活动订单且趋势健康时向上移动，持仓期间不向下追踪。
+
+间距取三项约束并夹在 `[MinGridPct, MaxGridPct]` 之间：
+
+```text
+Spacing = clamp(
+  max(MinGridPct, ATR / Price * AtrMultiplier,
+      2 * (FeePerSide + SlippagePerSide) * CostFloorMultiple),
+  MinGridPct, MaxGridPct)
+```
+
+作者算例：单边手续费 0.05%、单边滑点 0.05%、安全倍数 2，则成本下限 `2 × (0.05% + 0.05%) × 2 = 0.4%`，即使 ATR 很低，网格也不会收窄到 0.4% 以下。作者默认安全倍数 2 低于本卡第 7 节 `单格毛利 / 双边费用 >= 3 倍` 的上线验收线。这个下限只保证参数层面不主动设计“毛利低于成本”的格子，不保证每笔都有利润。
+
+### 8.3 三类停机状态必须隔离
+
+| 状态 | 触发条件 | 行为与恢复 |
+| :--- | :--- | :--- |
+| `DATA_FREEZE` | 连续行情错误、未知挂单、持仓与本地账本不一致 | 只冻结新增风险；已有仓位退出、活动订单查询与对账继续；连续健康周期后可自动恢复 |
+| `RISK_HALT` | 价格触及相对锚点硬止损，或会话权益相对峰值回撤超上限 | 逐批退出并锁存；空仓后不自动恢复，须人工“预备解除”并在 60 秒内二次确认 |
+| `SAFE_HALT` | 发单结果未知、持久化状态损坏、检测到空头/未知方向仓位 | 禁止自动猜测与自动重发；普通网络恢复不能清除，需人工核对 |
+
+样本外的正确验证方式仍是多组基线对照（固定/ATR 间距 × 固定/四分之一凯利/半凯利仓位 + 同风险简单持有），并同时看最大回撤、平均对数增长、换手、费用占毛利比例与样本外滚动结果；作者明确该版本仅为研究原型，未给出收益承诺。
 
 ## 失效方式与反面证据
 

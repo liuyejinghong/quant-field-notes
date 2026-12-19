@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-19（393 篇）
+
+- **新增（FMZ 文库精选深挖 6 篇）**：`strat-boros-funding-rate-spread-hedging`、`strat-crypto-options-four-dimensional-selector`、`strat-zero-space-matrix-statistical-arbitrage`、`exec-onchain-backrun-and-1inch-limit-order-arbitrage`、`strat-24h-rollout-display-window-effect`、`strat-apff-adaptive-perpetual-factor-factory`
+- **优化与合入**：补齐 `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（特别除息/Pre-IPO Rebase/EWY 三腿）、`strat-crypto-grid-trading`（盯市权益分数凯利预算）、`strat-crypto-token-unlocks-delistings-governance`（下架永续空头网格）、`exec-polymarket-arbitrage-negrisk-and-oracle-risk`、`exec-prediction-markets`、`strat-order-book-imbalance`、`exec-uniswap-v3-lvr-and-jit` 与 `found-online-learning-concept-drift-and-expert-aggregation` 实战边界及 5 处双向互链
+
 ## v1.6.0 · 2026-12-19（387 篇）
 
 - **全库周期性体检与图谱加固**：针对 `v1.5.0→v1.6.0` 累积新增的 21 篇新卡与全库 387 篇卡片完成结构整理，清零全部 `in=1` 弱连接卡并补齐 29 条双向互链（全库内链 `2,967 → 2,996`，0 孤岛）；清理 `scripts/synonyms.json` 6 个跨义/泛词（`doctor` 告警 `115 → 104`），归一 3 处语义近重复标签，修正 `strat-crypto-rwa-stock-perp-weekend-oracle-and-arb` WTI 滚仓跨卡口径与 3 处 Wave U 遗留微瑕，同步压缩本地 `qmd` 向量索引回收孤儿分片

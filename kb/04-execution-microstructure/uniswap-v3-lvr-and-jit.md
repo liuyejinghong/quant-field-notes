@@ -11,7 +11,8 @@ sources:
   - "Jason Milionis, Ciamac C. Moallemi, Tim Roughgarden & Anthony Lee Zhang (2022), Automated Market Making and Loss-Versus-Rebalancing (LVR)"
   - "Empirical Uniswap v3 LP & JIT liquidity studies"
   - "suoha888/Trader-Archives (MIT) — cj (@gch_enbsbxbs) CLMM practitioner heuristics (heuristic): range-exit loss, 1-hour fee cover, rebalancing, private RPC"
-updated: 2026-12-11
+  - "FMZ Web3 实战：踩过新池的坑，搭一套 V3/V4 自动 LP 策略 (2026-09-11), ianzeng123, https://www.fmz.com/digest-topic/11039（作者实测样本与工程自述，未经独立审计）"
+updated: 2026-12-19
 summary: "集中流动性（Uniswap v3）虽然成倍放大手续费资本效率，但也以同样倍数放大了 LP 被套利者收割的再平衡损失 LVR；被动 LP 必须与单区块精准插入的 JIT 流动性激烈竞争。"
 ---
 
@@ -74,6 +75,24 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 
 把一条 CEX 网格（固定步长、每格等量、区间 $[P_a, P_b]$）与 Uniswap v3 区间 LP 并排看：两者都在区间内“跌买涨卖”、都在出界后退化为单边资产、都对价格持负凸性。恒定乘积是全区间连续几何网格的极限形式，v3 区间就是网格区间；网格每笔被动成交后的即时逆向选择（约 $\tfrac{1}{2}\lvert\Gamma\rvert\cdot(\Delta P)^2$ 量级）就是 LVR 在离散时间下的逐笔体现，必须由价差 / 手续费覆盖。网格策略的逐格盈亏公式与破网死法见[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)。
 
+## 6. 新池 LP 实操边界：撤流动性陷阱、gas 实测与收益份额模型（FMZ 11039 作者样本）
+
+以下为社区作者在 V3/V4 新池的工程样本与自述，**数值为作者实测样本，未经独立审计**：
+
+- **新池撤流动性陷阱**：买入新池代币后，池子 LP 流动性可能被撤走，仓位变成无法卖出的“空池”风险；不是所有新币都是貔貅/蜜罐，但 V3/V4 新池建仓前必须核查 LP 锁定/可撤性、池子是否可正常卖出，不能只看价格曲线。
+- **Gas 实测样本（Robinhood Chain）**：作者记录 V3 一轮操作约 0.326 U，另一轮因授权更多与 gas 单价上升达到约 2.33 U；V4 一轮约 0.226 U（单仓约 3U；样本实测于 Robinhood Chain，不可直接套用 Ethereum 主网）。Gas 不是固定常数，开仓、授权、撤池的成本要按实时 gas 与授权次数估算。作者最终放弃抢新池，转向池龄 ≥ 12 小时且 TVL ≥ 2 万美元的活跃池。
+- **候选池目录与链上核验**：作者用 KyberSwap Earn API 分页拉取 V3/V4 池目录，再回链上核验池合约地址、币对与费率档，不直接把第三方接口的收益率当作可执行收益。
+- **收益份额与保守折减模型**：
+
+  ```text
+  expectedFeeIncome = min(vol1h, vol6h/6) × feeRate × lpFeeShare × share × 0.5
+  ```
+
+  其中 `vol1h` 与 `vol6h/6` 取较小值作为保守的小时成交量，`feeRate` 为池费率，`lpFeeShare` 与 `share` 按作者口径表示 LP 分成与自身份额，最后乘 `0.5` 作安全折减。作者要求预期手续费收入至少覆盖 **1.5 倍成本**，并另留本金 **1%** 余量；该式只是筛选模型参数，不是收益承诺。
+- **持仓后对账**：按实际手续费收入与预测值对比，若偏离过大则退出并卖出，确认残余仓位/授权/未领手续费归零；不能把页面显示的 APR 当真实回报，仍需扣除 LVR、无常损失与调仓成本。
+
+---
+
 ## 失效方式与常见陷阱
 
 - **只看页面显示的“APR 年化手续费率”盲目入池**：UI 面板显示的 APR 只算毛手续费，完全不扣除 LVR 与价格下跌引起的资产净值缩水。
@@ -89,3 +108,4 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜](avellaneda-stoikov-and-glft-mm.md)
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md)
+- [链上 backrun 竞争与 1inch 限价单接流：从抢区块到做被成交方](./onchain-backrun-and-1inch-limit-order-arbitrage.md)：对照被动 LP 被套利者收割与转向 1inch 限价单接流的另一侧执行视角。

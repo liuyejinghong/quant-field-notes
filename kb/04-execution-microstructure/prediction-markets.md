@@ -11,7 +11,8 @@ sources:
   - "Hanson, R. (2007). Logarithmic Market Scoring Rules for Modular Combinatorial Information Aggregation. Journal of Prediction Markets."
   - "Snowberg, E., & Wolfers, J. (2010). Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions? Journal of Political Economy."
   - "Practitioner field notes on CLOB binary event contracts and cross-venue resolution basis"
-updated: 2026-12-10
+  - "FMZ Digest 10984, 我用了几千万 Token，折腾了一个 Polymarket ETH 15 分钟策略, 发明者量化-小小梦, https://www.fmz.com/digest-topic/10984（作者自述实践，未经独立审计）"
+updated: 2026-12-19
 summary: "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。"
 ---
 
@@ -76,6 +77,21 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
     full_kelly = ev_yes / (pv_payout - q_yes_ask)
     return {"arb_edge": arb_edge, "ev_yes": ev_yes, "kelly_pos": min(frac * full_kelly, 0.10)}
 ```
+
+## 案例执行协议：Polymarket ETH 15 分钟方向概率（FMZ 10984 作者实践）
+
+以下为社区作者在 Polymarket ETH 15 分钟涨跌二元市场的执行协议与教训，属**作者自述口径，未经独立审计**，不可当作业绩证明：
+
+- **唯一裁判与辅助信号分层**：Chainlink 是最终结算参考源；Binance 只作为领先残差代理，Polymarket CLOB 提供可执行价格与深度。不得把 Binance 报价当作结算源，也不要把跨源价差直接当无风险套利。
+- **交易窗口与原始差距**：只在每轮剩余 105 秒至 45 秒（`T+795s` 到 `T+855s`）内评估；`rawGap = direction × ln(Chainlink 现价 / 轮次参考价)`。
+- **领先残差折扣与波动缩放**：有利方向的 Binance 领先只按 **35%** 计入，单次调整上限 **3 bp**；不利方向的 Binance 变化全部计入；并额外扣 **2 bp** 保守折扣；剩余波动按 $\sqrt{\text{剩余秒数}+\text{延迟缓冲}}$ 缩放，$z = \text{安全领先距离} / \text{剩余波动}$。若 35% × 领先幅度超过 3 bp，按 3 bp 封顶；扣完 2 bp 后再计入信号。
+- **入场门槛**：默认要求 $z \ge 1.45$ 且保守概率 $\ge 86\%$，可成交 `ask` 在普通模式 0.65–0.86、固定 1 USDC 市价模式上限 0.80；连续三次确认合计持续 ≥ 800 ms 且跨越新 tick，避免在同一 stale 报价上重复确认。
+- **下单与风控样本**：作者记录每天最多 2 笔、同时最多 1 个未结算仓位、最坏单笔亏损不超过账户 15%、单笔风险 1 USDC、吃深度不超过 15%、入场滑点不超过 1 个百分点、净 edge 不低于 6.5%。这些是作者参数而非通用最优值。
+- **Wilson 单侧下界压胜率**：用 Wilson 单侧置信下界而非经验胜率直接外推，样本少时主动压低可用胜率（例：9/10 胜的 95% 单侧下界约 0.65）；未经足够样本验证前不因短期连胜放大仓位。
+- **订单 intent / 部分成交状态机**：下单前持久化 order intent，每轮仅允许一个有效 intent；通过订单回报、USER WebSocket、成交 REST 与持仓交叉核对部分成交；任何状态未知或对账不一致时 fail-closed，不盲目补单或假设成交。
+- **小资金风险提醒**：作者特别指出，在其约 9 USDC 小账户示例中，1 USDC 的绝对金额虽小，仍可能构成 **11%+** 的最坏单笔风险；金额小不等于百分比风险低，仓位上限应按账户权益而非固定 USDC 设定。
+
+---
 
 ## 失效方式与反面证据
 

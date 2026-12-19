@@ -11,7 +11,8 @@ sources:
   - "Polymarket/py-clob-client (MIT), py_clob_client/order_builder/{builder.py::create_order, get_order_amounts, ROUNDING_CONFIG; helpers.py::round_down/round_up/round_normal} 源码审计（gh api, 2026-12-10）"
   - "ImMike/polymarket-arbitrage, core/cross_platform_arb.py::{MarketMatcher (L168/L299/L344), CrossPlatformArbitrageEngine.__init__ (L592-609)}、core/risk_manager.py::RiskConfig、config.yaml 源码审计（gh api 读码记录）"
   - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）"
-updated: 2026-12-10
+  - "FMZ Digest 10887, Polymarket 二元对冲套利：从思路到实盘的完整拆解, ianzeng123, https://www.fmz.com/digest-topic/10887（作者实盘/模拟自述，未经独立审计；Redeem 接口行为未独立核对官方文档）"
+updated: 2026-12-19
 summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
 ---
 
@@ -129,7 +130,28 @@ $$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
 
 ---
 
-## 5. 套利落地检查清单
+## 5. 单一二元市场互补腿执行：并发限价、末段停建与主动 Redeem（FMZ 10887 实操补丁）
+
+针对单个 15 分钟二元市场（`Up + Down = 1`），作者把“先买第一腿再被动等第二腿回落”的串行思路改成**暴跌瞬间双腿并发限价**，用于锁住市场过度反应时 Up/Down 更新不同步的短暂失衡：
+
+```text
+leg1Price = dumpAsk + SLIPPAGE
+leg2Price = SUM_TARGET - leg1Price
+```
+
+两条腿同时提交限价买单，使两腿限价合计锁定在 `SUM_TARGET`（实际成交更优时低于目标，如 0.34 + 0.60 = 0.94）。作者示例：Down 从 0.43 暴跌 18.60% 到 0.35，第一腿 Down 挂 0.37、第二腿 Up 挂 `0.97 - 0.37 = 0.60`；实际成交为 Down 0.34 + Up 0.60 = 0.94。该结构只在暴跌触发的失衡窗口有效，平稳行情会长期空转；`SUM_TARGET` 越高机会越多但单次利润越薄，越低则等待时间越长。
+
+第一腿成交后仍可能长期等不到第二腿，必须给单腿敞口套上边界：
+
+- **保底止损**：设绝对低位 `FLOOR_PRICE`（作者例 0.05），持仓腿 bid <= `FLOOR_PRICE` 即离场；
+- **前期止盈**：未到末段时，第一腿价格上涨达到 `EARLY_TAKE_PROFIT` 可直接卖出锁定利润，不等第二腿；
+- **末段规则**：进入 `LAST_MIN_S` 末段时间后不再尝试建第二腿，撤掉未成交对侧挂单；持仓跌破末段止损线 `LAST_MIN_STOP_LOSS` 市价退出，否则持有到结算。先撤对侧挂单并确认清空，再平掉已成交腿；
+- **链上确认与部分成交**：Polymarket 下单后订单/持仓回报可能延迟数秒，必须轮询订单终态；超时后先撤单并继续确认最终状态，撤单成功不代表此前没有部分成交，需核对订单、成交记录与实际持仓后再决定是否重试；
+- **主动 Redeem**：合约结算后不会自动把兑付金额打回余额，必须主动遍历可赎回持仓调用 Redeem（作者策略在每轮切换时批量执行；漏掉这一步资金会锁在已结算持仓里；按作者 10887 实操口径，未独立复核官方接口）。
+
+作者的实盘缺陷自述同样重要：行情平稳时无机会、单腿止损阈值过紧易被正常波动扫出而过松则真走坏时损失过大、双腿合计目标价本身是频率与单笔利润的权衡；该策略依赖固定阈值，尚未做波动率自适应与外部 BTC 趋势过滤。
+
+## 6. 套利落地检查清单
 
 - [ ] `neg_risk` 从市场元数据读取；签名域与 approve 对象同路径核对；
 - [ ] 边缘用 6 位整数单位计算，取整方向计入成本；

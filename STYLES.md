@@ -192,7 +192,7 @@
 ### 4.2 配对、广义统套与商品加工价差
 - [配对交易](kb/02-strategies/equities/pairs-trading.md) · [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md)
 - [基于 Copula 尾部相依的非线性统计套利](kb/02-strategies/equities/copula-pairs-trading.md)
-- [PCA 统计套利](kb/02-strategies/equities/pca-statistical-arbitrage.md)
+- [PCA 统计套利](kb/02-strategies/equities/pca-statistical-arbitrage.md) · [零空间矩阵统计套利：子空间稳定性、Q/F 双统计量与整数保真度](kb/02-strategies/equities/zero-space-matrix-statistical-arbitrage.md)
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md)
 
 ### 4.3 公司行为、信息扩散与另类文本事件
@@ -306,7 +306,7 @@
 - [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md) · [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md)
 - [跨式 Straddle 与宽跨式 Strangle 波动率交易](kb/02-strategies/options-volatility/options-straddle-and-strangle.md) · [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md)
 - [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md) · [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) · [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md)
-- [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) · [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md)
+- [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) · [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) · [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](kb/02-strategies/options-volatility/crypto-options-four-dimensional-selector.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md) · [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md) · [自动赎回与雪球结构化产品（Autocallable / Snowball）：交易商障碍对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md) · [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](kb/04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md) · [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF](kb/02-strategies/options-volatility/systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
 - [动态对冲的影子希腊字母：曲面动态、Vanna-Volga 与已实现波动率估计器](kb/02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [期权相对价值交易台闭环：跨截面 VRP 漏斗、非线性定仓与机构流拥挤边界](kb/02-strategies/options-volatility/relative-value-vol-trading-desk-workflow-and-sizing.md) · [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md)
 
@@ -330,14 +330,14 @@
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md) · [加密做市商借币期权协议（Token Loan + Call Option）与低流通控盘足迹](kb/04-execution-microstructure/mm-token-loan-call-option-and-operator-terms.md)
 
 ### 8.2 CEX 与 Perp DEX 核心策略族
-- [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) · [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md)
-- [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) · [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md) · [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md)
+- [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) · [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md) · [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](kb/02-strategies/crypto/boros-funding-rate-spread-hedging.md)
+- [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) · [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md) · [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md) · [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md) · [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](kb/02-strategies/crypto/24h-rollout-display-window-effect.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md) · [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md) · [交易所新币上线高估值衰减与做空结构性风险](kb/02-strategies/crypto/crypto-new-listing-momentum-and-short.md)
 - [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](kb/02-strategies/crypto/crypto-news-trading-latency-and-mm-defense.md) · [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md)
 - [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](kb/02-strategies/crypto/crypto-perp-dex-mechanism-arb-and-points-ev.md) · [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md)
 
 ### 8.3 链上 DeFi 与预测市场套利
-- [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](kb/04-execution-microstructure/uniswap-v3-lvr-and-jit.md) · [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md) · [DeFi 借贷协议微结构：拐点与自适应利率曲线、清算激励、递归循环贷与坏账螺旋](kb/04-execution-microstructure/defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)
+- [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](kb/04-execution-microstructure/uniswap-v3-lvr-and-jit.md) · [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md) · [链上 backrun 竞争与 1inch 限价单接流：从抢区块到做被成交方](kb/04-execution-microstructure/onchain-backrun-and-1inch-limit-order-arbitrage.md) · [DeFi 借贷协议微结构：拐点与自适应利率曲线、清算激励、递归循环贷与坏账螺旋](kb/04-execution-microstructure/defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md)
 - [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md) · [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](kb/04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
 - [预测市场微结构与错价套利](kb/04-execution-microstructure/prediction-markets.md) · [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)
 - [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](kb/02-strategies/market-microstructure/prediction-market-clob-market-making.md) · [组合预测市场套利：边际多面体、Bregman 投影与 Polymarket 链上实证纠偏](kb/04-execution-microstructure/combinatorial-prediction-market-arbitrage.md) · [Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险](kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)

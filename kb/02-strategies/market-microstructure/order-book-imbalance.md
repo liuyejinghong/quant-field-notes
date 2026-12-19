@@ -11,7 +11,8 @@ sources:
   - "Cont, R., Kukanov, A. & Stoikov, S. (2014). *The Price Impact of Order Book Events.* Journal of Financial Econometrics, 12(1), 47-88."
   - "Xu, K., Gould, M. D. & Howison, S. D. (2018). *Multi-Level Order-Flow Imbalance in a Limit Order Book.* Market Microstructure and Liquidity, 4(3-4)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+  - "FMZ Digest 10188–10198, 高频交易策略思考系列（1）–（5）, 小草 (2023-08), https://www.fmz.com/digest-topic/10188（作者单日样本观察，未独立复现）"
+updated: 2026-12-19
 summary: "通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。"
 ---
 
@@ -32,7 +33,7 @@ summary: "通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增�
 
 ## 精确信号公式与数学定义
 
-1. **静态盘口失衡（OBI）与成交量加权微观价格（Microprice）**：设最优买价/量为 $(P_t^b, q_t^b)$，最优卖价/量为 $(P_t^a, q_t^a)$：
+1. **静态盘口失衡（OBI）与盘口量加权微观价格（Microprice）**：设最优买价/量为 $(P_t^b, q_t^b)$，最优卖价/量为 $(P_t^a, q_t^a)$：
 
 $$\text{OBI}_t = \frac{q_t^b - q_t^a}{q_t^b + q_t^a} \in [-1, +1], \qquad P_t^{\text{micro}} = \frac{q_t^a P_t^b + q_t^b P_t^a}{q_t^b + q_t^a}$$
 
@@ -69,6 +70,16 @@ def multi_level_obi(bids, asks, decay=0.5):
     wa = sum((decay ** i) * q for i, (_, q) in enumerate(asks))
     return (wb - wa) / (wb + wa) if (wb + wa) > 0 else 0.0
 ```
+
+## 工程口径补遗：高频 HFT 思考系列（FMZ 10188–10198）
+
+以下为社区作者在单日/单品种样本上的工程观察，数值与分布判断属于**作者自述口径，未独立复现**，不能当作全市场普适常数：
+
+- **同毫秒 aggTrades 先聚合再统计**：原始逐笔成交在同毫秒、同方向会有多笔记录；原始 664,475 行（COMPUSDT 2023-07-02 aggTrades）按同毫秒同方向再聚合后减少 146,181 行（约 22%），剩约 518,294 行。若不先固定毫秒聚合口径，单笔成交量分布、成交笔数与订单流统计都会随数据源口径漂移。
+- **单笔成交量重尾**：单笔成交量呈明显重尾（作者以修正帕累托类分布描述），均值与正态近似会低估大单冲击；OBI/OFI 的深度归一化与滑点估计应按分位数/重尾处理。
+- **订单到达偏离泊松**：订单到达间隔并非泊松过程，存在自激与聚集；固定时间窗阈值在平静期与爆发期含义不同，应改用事件驱动或在线更新阈值（可与 Hawkes 自激口径对照）。
+- **YGG bookTicker 示例与 OBI/加权中间价**：作者单日 YGG bookTicker 样本中 79.9169%（约 80%）的记录买卖价差为 0.0001（一个 tick）；在极窄点差下，买侧占比 $I = Q_b/(Q_b+Q_a)$（与 OBI 单调对应）及盘口量加权中间价 $P^{\text{micro}}$ 比简单算术中间价更能区分下一跳方向，但前提是挂单量未被虚假挂单或冰山单扭曲。
+- **20 档深度 + 成交构造综合中间价**：只用一档盘口容易被单档挂撤与冰山干扰；作者用 20 档深度叠加近期成交构造综合中间价，以反映更深层供需。代价是计算量上升且快照与逐笔成交必须按同一时钟对齐，数据延迟会让合成价反而滞后。
 
 ## 市场摩擦与数据需求
 

@@ -159,3 +159,4 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 - [随机波动率：Heston / SABR 与校准](../../01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md)
 - [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](autocallable-snowball-dealer-hedging-and-crashes.md)
 - [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
+- [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](./crypto-options-four-dimensional-selector.md)：把曲面、偏度与期限信号落到具体合约选择层的四维筛选与情景重定价。

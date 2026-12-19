@@ -90,3 +90,4 @@ def lazy_prices_similarity(prev_section_text: str, curr_section_text: str) -> fl
 - [监管申报事件：SEC Form 4、13D、8-K 与股票回购](regulatory-filings-insider-and-buybacks.md)
 - [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](../../06-research-systems/alternative-data-and-nlp-sentiment.md)
 - [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+- [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](../crypto/24h-rollout-display-window-effect.md)：对照财报文本慢扩散与交易界面 24h 显示窗口机械移出的注意力机制。

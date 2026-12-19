@@ -178,3 +178,4 @@ $$
 - [6 层反过拟合与跨标的零重调审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [市场体制识别与结构断点检验：HMM、CUSUM 与波动率分层](../03-backtesting-validation/regime-detection-and-structural-breaks.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](open-source-quant-projects-landscape.md)
+- [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](../02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md)：把因子生命周期与预算约束落到多品种永续的 5 因子实现、预算保留与订单对账。
