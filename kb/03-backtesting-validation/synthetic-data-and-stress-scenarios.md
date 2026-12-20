@@ -71,3 +71,4 @@ summary: "真实历史只有一次样本实现且可能缺失极端黑天鹅；�
 - [6 层反过拟合统计审计框架](overfitting-six-layer-audit.md)
 - [回测引擎真实度 6 大失真陷阱与修复准则](backtest-engine-realism-pitfalls.md)
 - [回测指标体系深度解析](risk-adjusted-metrics-deep-dive.md)
+- [自回归扩散生成订单簿事件：事件分类头、流匹配与原子平滑](../06-research-systems/autoregressive-diffusion-orderbook-event-generation.md)

@@ -84,3 +84,4 @@ HRP 完全放弃了簇内优化与收益信息。NCO（嵌套聚类优化）在�
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
+- [拓扑数据分析（TDA）Mapper 聚类组合构建：PCA/UMAP 投影、DBSCAN 与层级配权](tda-mapper-clustering-portfolio-construction.md)

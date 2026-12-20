@@ -49,7 +49,7 @@
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md) · [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](kb/03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md)
-- [合成金融数据、噪声照妖镜与极端压力情景](kb/03-backtesting-validation/synthetic-data-and-stress-scenarios.md)
+- [合成金融数据、噪声照妖镜与极端压力情景](kb/03-backtesting-validation/synthetic-data-and-stress-scenarios.md) · [自回归扩散生成订单簿事件：事件分类头、流匹配与原子平滑](kb/06-research-systems/autoregressive-diffusion-orderbook-event-generation.md)
 - [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md) · [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md) · [回测路径的函数型数据分析：FoSR / Scalar-on-Function 回归、参考相对曲线与开源实现对照](kb/03-backtesting-validation/functional-data-analysis-backtest-paths.md)
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md) · [量化策略与回测的独立挑刺审查清单（Skeptic Review）](kb/08-agent-workflows/hostile-quant-review-checklist.md)
 
@@ -79,6 +79,7 @@
 
 ### 1.6 必读工程与测试尸检
 - [案例尸检：Knight Capital 2012（废弃开关复用与漏部署致 45 分钟亏 4.4 亿美元）](kb/07-postmortems-cases/case-knight-capital-2012.md)
+- [案例尸检：网络维护暴露的六重缺陷——超时不取消、非原子资源与惊群重连](kb/07-postmortems-cases/case-network-partition-six-bugs-and-thundering-herd.md)
 - [案例拆解：clee12111/polymarket-autopsy（135 倍模拟盘幻觉与测量 Bug 尸检）](kb/07-postmortems-cases/case-polymarket-autopsy.md)
 - [假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试](kb/07-postmortems-cases/case-falsification-log.md)
 
@@ -152,7 +153,7 @@
 
 ### 3.2 六类正交指标工具层（各司其职，严禁同类堆砌）
 - **降噪与趋势方向**：[EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](kb/09-indicators-factors/adaptive-moving-averages.md) · [一目均衡表与唐奇安通道突破机制](kb/09-indicators-factors/ichimoku-and-donchian-channels.md) · [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md)
-- **趋势纯度与状态门控**：[ADX/DMI、考夫曼效率比 ER 与趋势强度度量](kb/09-indicators-factors/adx-dmi-and-trend-efficiency.md) · [市场体制识别与结构断点检验：HMM、CUSUM 与波动率分层](kb/03-backtesting-validation/regime-detection-and-structural-breaks.md)
+- **趋势纯度与状态门控**：[ADX/DMI、考夫曼效率比 ER 与趋势强度度量](kb/09-indicators-factors/adx-dmi-and-trend-efficiency.md) · [市场体制识别与结构断点检验：HMM、CUSUM 与波动率分层](kb/03-backtesting-validation/regime-detection-and-structural-breaks.md) · [LPPLS 泡沫奇点做空：混合参数拟合、物理约束与回撤风险](kb/02-strategies/equities/lppls-bubble-singularity-shorting.md)
 - **波动率刻度与挤压**：[ATR 与五种 OHLC 波动率估计量](kb/09-indicators-factors/atr-and-volatility-estimators.md) · [布林带带宽、肯特纳通道与波动率挤压 Squeeze](kb/09-indicators-factors/bollinger-and-keltner-squeeze.md)
 - **动量与超短均值回归**：[MACD、PPO 与动量震荡指标 Awesome Oscillator](kb/09-indicators-factors/macd-and-awesome-oscillator.md) · [经典 RSI、2 周期 Connors RSI 与日内位置指标 IBS](kb/09-indicators-factors/rsi-connors-and-ibs.md)
 - **量价、广度与拥挤度**：[量价确认与缩量减仓：信息精度、流动性反转与无前视计算](kb/09-indicators-factors/volume-confirmation-and-low-volume-desizing.md) · [VWAP、Anchored VWAP 与机构成交基准偏离](kb/09-indicators-factors/vwap-and-anchored-vwap.md) · [市场广度指标：腾落线 AD、新高新低比与派发日](kb/09-indicators-factors/market-breadth-and-distribution-days.md) · [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md)
@@ -245,7 +246,7 @@
 
 ### 5.4 仓位分配、开源框架与必读尸检
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) · [概率凯利、定期提款与偏度/左尾风险定价](kb/05-risk-portfolio/probabilistic-kelly-withdrawals-and-skew-pricing.md) · [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md)
-- [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md) · [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md)
+- [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md) · [拓扑数据分析（TDA）Mapper 聚类组合构建：PCA/UMAP 投影、DBSCAN 与层级配权](kb/05-risk-portfolio/tda-mapper-clustering-portfolio-construction.md) · [波动率拖累 Volatility Drag、杠杆 ETF 复利损耗与再平衡溢价 / 波动率收割](kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md)
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md) · [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](kb/06-research-systems/pysystemtrade-architecture.md) · [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](kb/06-research-systems/china-futures-cta-engineering-vnpy.md) · [中国商品期货专属微结构与交易制度：平今锁仓、单边大保证金、夜盘盲区与三板强减](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md)
 - [案例尸检：2024 日元套息平仓冲击（跨资产负偏度策略的同步流动性抽离）](kb/07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [案例尸检：大宗商品交割与逼空双极值（2020 WTI 负油价与 2022 LME 镍逼空撤单）](kb/07-postmortems-cases/case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022.md)
@@ -285,7 +286,7 @@
 - [高频回测中的概率队列位置与双边延迟建模](kb/04-execution-microstructure/queue-position-and-latency-modeling.md) · [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](kb/06-research-systems/hftbacktest-architecture.md)
 - [行情数据过滤链 L0–L3 与 SIP/直连经济学](kb/06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md) · [7×24 行情采集与录制架构与开源采集器源码审计](kb/06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md) · [采集侧容量、内核丢包四层模型与 PTP 时钟同步](kb/06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md) · [分层行情存储 TCO 与下游利用流水线](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md)
 - [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) · [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](kb/06-research-systems/wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md) · [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](kb/06-research-systems/exchange-matching-engine-architecture.md) · [撮合引擎高可用复制与订单簿内存结构：Raft 共识热备、无锁环形缓冲与缓存行隔离](kb/06-research-systems/matching-engine-ha-replication-and-orderbook-structures.md)
-- [Jane Street 工程范式：类型边界、Incremental DAG 与尾延迟/测试纪律](kb/06-research-systems/jane-street-trading-systems-engineering-and-incremental-dag.md)
+- [Jane Street 工程范式：类型边界、Incremental DAG 与尾延迟/测试纪律](kb/06-research-systems/jane-street-trading-systems-engineering-and-incremental-dag.md) · [Jane Street 高性能工程：消息总线索引、IPT 追踪剖析、分配器权衡与零分配热路径](kb/06-research-systems/jane-street-performance-engineering-profiling-allocators-and-message-bus.md)
 - [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](kb/04-execution-microstructure/self-trade-prevention-stp-smp-and-wash-trade-compliance.md) · [高频市场操纵的微观足迹与防御：Spoofing、Layering、Quote Stuffing、Momentum Ignition 及加密跨市场红线](kb/04-execution-microstructure/spoofing-layering-quote-stuffing-and-defense.md) · [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)
 - [案例尸检：2010 美股闪电崩盘（无价限执行算法、做市商撤单与跨市场流动性真空）](kb/07-postmortems-cases/case-flash-crash-2010.md)
 

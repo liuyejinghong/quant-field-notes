@@ -68,3 +68,4 @@ summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示�
 - [HftBacktest 架构评析：逐笔 L2/L3 数据流、队列与延迟仿真及 Rust 加速](hftbacktest-architecture.md)
 - [Markout 曲线与逆向选择实证审计](../04-execution-microstructure/markout-and-adverse-selection-audit.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](../04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md)
+- [自回归扩散生成订单簿事件：事件分类头、流匹配与原子平滑](autoregressive-diffusion-orderbook-event-generation.md)

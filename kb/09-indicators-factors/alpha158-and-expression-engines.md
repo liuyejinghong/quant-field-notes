@@ -12,7 +12,9 @@ sources:
   - "Menooker/KunQuant (Apache-2.0) — 表达式优化器、C++ SIMD/GPU 代码生成与算子融合（源码审计：ops/CompOp.py、cpp/Kun/Rank.hpp、cpp/Kun/Ops/Quantile.hpp、cpp/Kun/StreamBuffer.hpp、predefined/Alpha101.py）"
   - "wukan1986/ta_cn (MIT) — 二维矩阵化公式与前缀算子抽象"
   - "microsoft/qlib (MIT) — qlib/contrib/data/handler.py::{Alpha360, Alpha158} 缺省处理器、标签与 process_type 源码审计"
-updated: 2026-12-11
+  - "vnpy/vnpy Release 4.5.0 (GitHub), https://github.com/vnpy/vnpy/releases/tag/4.5.0"
+  - "VeighNa 社区公众号 (2026-10-11), VeighNa发布v4.5.0 - 多因子策略模块性能优化, https://www.vnpy.com/forum/topic/34814-veighnafa-bu-v4-5-0-duo-yin-zi-ce-lue-mo-kuai-xing-neng-you-hua"
+updated: 2026-12-20
 summary: "Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。"
 ---
 
@@ -52,6 +54,14 @@ Alpha158 的 158 维特征在表达式层面已经去量纲，所以推理端什
 2. **算子融合（Operator Fusion）**：把 `(a + b) / 2` 编译进同一个 C++ 循环寄存器操作，消除中间缓冲区读写。
 3. **内存布局与 SIMD 对齐**：采用 `STs`（Stock-Time-Stock blocking，如 AVX2 下 `blocking_len = 8`）或 `TS` 布局，使连续 8 只标的在同一时刻进入同一条向量指令；并支持 Batch（历史回测）与 Stream（实盘逐 Bar 增量状态更新）双模式。
 
+### 2.1 VeighNa vnpy.alpha 4.5.0：Polars 时序算子重写与 cs_rank 破坏性变更
+
+- **版本**：VeighNa 4.5.0（GitHub release 4.5.0 显示 06 Oct；社区文章日期 2026-10-11）；重点是 `vnpy.alpha` 6 个时序算子 `ts_mean`、`ts_std`、`ts_rank`、`ts_argmax`、`ts_argmin`、`ts_quantile` 性能与因子/信号绩效分析重构。
+- **优化机制**：旧版统一基于 Polars `rolling_map`（每个窗口回调 Python，数据往返复制开销大）；新版 `ts_mean/ts_std/ts_rank` 按合约向量化计算，`ts_quantile` 改用 Polars 原生 `rolling_quantile`，`ts_argmax/ts_argmin` 按合约拆分后直接切片计算（不走 `rolling_map`）；Alpha158 中有 **70** 个因子用到这些算子（ma、std、rank、qtlu、qtld、imax、imin 等）。
+- **基准数字**（300 只股票 × 每只 2,000 根 K 线 = 60 万行）：窗口 20 时原文附单算子耗时对比图但正文未列逐项数值；窗口 60 时 `ts_rank`/`ts_quantile` 仍有百倍以上提升、`ts_mean`/`ts_std` 40 多倍、`ts_argmax`/`ts_argmin` 保持约 15 倍（均为 release note 口径，未独立复测）。
+- **破坏性变更**：`cs_rank` 改为返回当日截面百分位排名（0–1 之间），4.4.0 返回从 1 开始的名次；Alpha101 已实现 82 个因子中 **62** 个用到 `cs_rank`，升级后必须重算数据集。
+- **绩效分析**：移除 `alphalens-reloaded` 依赖，参考 Alphalens 计算逻辑在 `vnpy.alpha` 内部重写，图表改 Plotly；调用方式不变 `dataset.show_feature_performance("ma_20")`、`dataset.show_signal_performance(signal)`；回测新增 `fill_price` 参数与 `vwap` 撮合模式；修复 `ta_rsi`/`ta_atr` 多合约串算（改为按合约分别计算）与 `BarGenerator.update_tick` 最高/最低只反映相对上一 tick 变化等。
+
 ### 典型 Alpha158 核心特征公式族
 | 特征子族 | 代表公式 | 经济学含义 |
 |---|---|---|
@@ -75,6 +85,7 @@ Alpha158 的 158 维特征在表达式层面已经去量纲，所以推理端什
 
 - **Alpha360 的过拟合风险**：360 维原始滞后序列自由度极高，在样本量有限（如仅 2–3 年日线）时极易记忆特定牛熊阶段的绝对形态，样本外往往不如精简后的 Alpha158 + GBDT 稳健。
 - **单精度浮点的真实抵消点在协方差快路径，不在方差**：`KunQuant/ops/CompOp.py::WindowedVar.decompose` 的快路径是 **Welford 在线递推** $v \leftarrow v + (x - \mu_{\text{prev}})(x - \mu_{\text{new}})$ 并带 Kahan 补偿求和（慢路径为两遍法 $\sum (x - \bar{x})^2 / (n - 1)$），**并非** `E[X^2] - E[X]^2`，方差本身在 `float32` 下不易灾难性抵消。真正的风险在 `WindowedCovariance` / `WindowedCorrelation.decompose` 的快路径分子 $(\overline{xy} - \bar{x}\bar{y}) \cdot n / (n - 1)$：价格 × 成交额这类大量级乘积相减会丢有效位，Alpha#6 的 `correlation(open, volume, 10)` 正是这种形态；修复是对这类算子用 `no_optimization=True` / `no_fast_stat` 关闭快路径（`_is_fast_stat`）退回两遍法，或先对价格做对数 / 去量纲再算。
+- **vnpy.alpha 4.5.0 的性能口径与迁移风险**：性能倍数是发布方口径且无独立 benchmark 复现；算子重构可能改变 NaN/边界语义；`cs_rank` 标度变化会让旧缓存/模型特征整体偏移，必须重算特征和重新训练；`vwap` 撮合与默认撮合的差异会改变回测结果，需固定口径对拍。
 
 ---
 

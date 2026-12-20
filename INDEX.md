@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **404** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **409** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,20 +15,20 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 124 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 125 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 23 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 71 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 29 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 61 |
-| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 21 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 30 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 63 |
+| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 22 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 41 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (282) · `futures` (204) · `crypto-perp` (203) · `multi-asset` (154) · `crypto-spot` (116) · `options` (54) · `fx` (40) · `commodities` (17) · `defi` (14) · `crypto` (12) · `fixed-income` (11) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (146) · `strategy` (107) · `architecture` (66) · `indicator` (28) · `case-study` (22) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (286) · `futures` (205) · `crypto-perp` (203) · `multi-asset` (156) · `crypto-spot` (116) · `options` (55) · `fx` (40) · `commodities` (17) · `defi` (14) · `crypto` (12) · `fixed-income` (11) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (148) · `strategy` (108) · `architecture` (67) · `indicator` (28) · `case-study` (23) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -112,6 +112,7 @@ python3 scripts/kb.py map
 | [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。 |
 | [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md) | `equities` | `strategy` | `peer-reviewed` | 即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。 |
 | [低波动异象](kb/02-strategies/equities/low-volatility.md) | `equities` | `strategy` | `peer-reviewed` | 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。 |
+| [LPPLS 泡沫奇点做空：混合参数拟合、物理约束与回撤风险](kb/02-strategies/equities/lppls-bubble-singularity-shorting.md) | `equities` | `strategy` | `empirical` | 7 参数 LPPLS 拟合 100 日对数价格（4 线性加权 OLS + 3 非线性多起点 3D 优化），条件 tc<30 天、R²>0.7、m<1；QC 学生研究复现 Sharpe 0.503，但回撤 51.7%、PSR 12.5%，做空奇点时机误差极大。 |
 | [股票市场中性（EMN）：因子中性化与特质波动率定仓](kb/02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md) | `equities` | `concept` | `peer-reviewed` | EMN 只承担特质风险：用协方差因子分解 V = XFX' + D 剥离因子暴露，把 alpha 按 IC 与特质波动率标定，再按逆特质波动率定仓；组合端因子约束与信号端残差化不等价，空头券源与借券费决定真实容量。 |
 | [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](kb/02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md) | `equities` | `strategy` | `peer-reviewed` | 横截面 ML 的胜负不在模型容量，而在零基准样本外 R²、动态 beta 与无套利 SDF 的经济约束；扣掉微盘/困境股与卖空摩擦后，多数『高 alpha』迅速消失。 |
 | [零股要约收购套利：Rule 13e-4 的优先配售缝隙与 99 股容量硬顶](kb/02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md) | `equities` | `strategy` | `practitioner` | Rule 13e-4(f)(3)(i) 允许（而非强制）发行人在部分要约中对全额交存的零股（≤99 股）先于按比例配售成交：收益由要约价差驱动、盈亏由撤回概率定生死，容量硬顶 99 股。 |
@@ -316,6 +317,7 @@ python3 scripts/kb.py map
 | [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) | `portfolio` | `concept` | `empirical` | CTA 名义品种数不等于有效独立押注数：单因子冲击令 PCA 熵 ENB 坍塌、相关性骤升；标的层波动率缩放须配合带符号相关性因子或双速协方差包络，无约束动态速度择时样本外跑输静态等权（Pure Trend）。 |
 | [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md) | `portfolio` | `concept` | `peer-reviewed` | HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。 |
 | [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md) | `portfolio` | `concept` | `peer-reviewed` | MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。 |
+| [拓扑数据分析（TDA）Mapper 聚类组合构建：PCA/UMAP 投影、DBSCAN 与层级配权](kb/05-risk-portfolio/tda-mapper-clustering-portfolio-construction.md) | `portfolio-construction` | `concept` | `empirical` | TDA Mapper 将 SPY 前 200 股收益经 PCA(0.8)+UMAP(1D) 投影与 DBSCAN 聚类，按叶节点层级衰减配权；2020-2025 Sharpe 0.837 略胜 SPY 0.807、回撤 17.2% vs 26.3%，但 70 组参数仅 8 组胜基准。 |
 | [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 优化器输出的连续目标权重无法直接下单；逐标的朴素四舍五入在小资金或高单手名义额下会破坏现金/保证金上限并制造严重净敞口漂移，必须按离散整手、最低佣金与敞口容差做联合取整与残差审计。 |
 | [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 信息比率由预测精度（IC）、约束传递系数（TC）与独立下注宽度（√BR）共同决定；但现实中标的横截面相关性、信号自相关、IC 时变策略风险与交易成本会迅速击穿理论上的 √N 放大幻觉。 |
 | [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。 |
@@ -380,11 +382,13 @@ python3 scripts/kb.py map
 | [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](kb/06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md) | `market-data` | `architecture` | `practitioner` | 录制器的唯一职责是把网卡收到的字节带时间戳原样落盘，解析推迟到离线；开源采集器普遍在背压上是无界的（unbounded channel 或全局单例回调），因此生产环境必须自己加有界环、看门狗与重叠重连状态机。 |
 | [行情数据过滤链 L0–L3 与 SIP/直连经济学：Non-Display 费率、DBN 字节布局与加密数据的历史缺口](kb/06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md) | `market-data` | `architecture` | `peer-reviewed` | 数据层级的每一级都在用延迟换带宽：SIP 与直连 NBBO 实测差约 1.5 ms、报价上报延迟 1.13 ms，但按 SIP 吃单者的均值优势只有每股 0.0002 美元；真正的门槛是 Non-Display 许可费与端口费，而加密端根本买不到逐事件 L2 增量历史。 |
 | [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md) | `ml-microstructure` | `architecture` | `peer-reviewed` | 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–75% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。 |
+| [自回归扩散生成订单簿事件：事件分类头、流匹配与原子平滑](kb/06-research-systems/autoregressive-diffusion-orderbook-event-generation.md) | `modeling` | `concept` | `practitioner` | 订单簿事件兼具离散动作与连续价格/时延：自回归扩散在 4 年美股逐事件上验证，DDPM/DDIM 轨迹爆炸（88–95% 越 8σ），流匹配加原子平滑改善边际与判别，但多步 rollout 仍漂移，尚不能当真实市场模拟器。 |
 | [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md) | `modeling` | `architecture` | `peer-reviewed` | RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。 |
 | [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](kb/06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md) | `modeling` | `concept` | `empirical` | 零样本时间序列基础模型（Chronos/TimesFM）在低信噪比金融超额收益上普遍不敌强基线；在已实现波动率这类正值长记忆序列上，作为一类仍难整体战胜 Log-HAR，须靠增量微调或与计量模型等权融合，并严控缩放截断、对称漂移与预训练时间污染。 |
 | [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md) | `modeling` | `concept` | `empirical` | 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。 |
 | [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md) | `multi-strategy` | `architecture` | `practitioner` | 多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。 |
 | [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](kb/06-research-systems/fixed-point-arithmetic-and-deterministic-rounding.md) | `numerical-kernel` | `architecture` | `practitioner` | 交易数值层的正确性不靠“小心处理浮点”，而靠三条结构约束：金额只走整数或十进制定点、乘除先加宽再回缩、每次取整的残差进独立方差科目。 |
+| [Jane Street 高性能工程：消息总线索引、IPT 追踪剖析、分配器权衡与零分配热路径](kb/06-research-systems/jane-street-performance-engineering-profiling-allocators-and-message-bus.md) | `performance-engineering` | `architecture` | `practitioner` | Jane Street 性能工程四例：Aria 分区索引（staging 部分场景降 30% CPU）、magic-trace 抓 10ms Intel PT 控制流、best-fit GC 时空曲线、Flex Model 未装箱 float 单次 replay 尾延迟降约 25%。 |
 | [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](kb/06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md) | `portfolio-engineering` | `architecture` | `practitioner` | PMS 的核心不是解出 w*，而是把“求解失败”变成确定性降级路径、把“篮子下发”变成三资源原子预锁：求解器状态必须白名单校验并独立复验残差，硬约束绝不为凑可行解而松弛。 |
 | [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](kb/06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md) | `rate-limiting` | `architecture` | `practitioner` | 波动率飙升时先死的是 API 配额而不是保证金：FIFO 会让撤单排在开仓后面、多维耦合限制会让省 weight 的努力失效，唯一解是闭环校准限流器 + 独享撤单保留预算 + 四级降级阶梯。 |
 | [整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂](kb/06-research-systems/host-failover-dr-and-single-writer-guard.md) | `reliability` | `architecture` | `practitioner` | 给交易系统盲目加一台“心跳超时自动接管的热备机”往往比单机更危险——网络分区或 GC 停顿会触发双写脑裂、杠杆瞬间翻倍；单人/小团队应坚持单一执行实例与 Fencing Token / API Key 吊销隔离，明确 RTO/RPO 并定期演练整机丢失恢复。 |
@@ -423,6 +427,7 @@ python3 scripts/kb.py map
 | [案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）](kb/07-postmortems-cases/case-forex-postmortem.md) | `postmortem` | `case-study` | `empirical` | 公开 7 个月外汇 ECN 模拟盘亏损账本尸检：事前写死量化退出门禁，并用“同入场 + 事后上帝视角最优出场”反事实上限，证伪该样本下达成目标期望的可行性并果断关停。 |
 | [案例拆解：clee12111/polymarket-autopsy（135 倍模拟盘幻觉与测量 Bug 尸检）](kb/07-postmortems-cases/case-polymarket-autopsy.md) | `postmortem` | `case-study` | `empirical` | 45 天预测市场量化机器人尸检：三类测量 Bug 将模拟盘收益虚增约 135 倍；在 6 套上线架构样本中模拟盘与实盘期望秩相关为负（ρ = -0.43，小样本方向警示）——“高收益第一秒必疑 Bug”。 |
 | [案例尸检：2014 一篮子期权杠杆与税务监管红线（美国参议院 PSI 调查报告）](kb/07-postmortems-cases/case-basket-options-tax-leverage-2014.md) | `regulation-leverage` | `case-study` | `empirical` | 2014 年美国参议院 PSI 93 页报告一手披露 RenTech（Medallion）借一篮子期权绕开 Reg T 杠杆限制与短期资本利得税的结构、控制权实质认定及最终触发 70 亿美元 IRS 和解的监管红线。 |
+| [案例尸检：网络维护暴露的六重缺陷——超时不取消、非原子资源与惊群重连](kb/07-postmortems-cases/case-network-partition-six-bugs-and-thundering-herd.md) | `reliability-incident` | `case-study` | `empirical` | 网络分区 15–25 分钟触发六重缺陷链：glibc 半初始化崩溃、bind 失败漏关 UDP socket、Async 14 年 DNS 超时缺口、Kafka 重试不取消、bootstrap 重复查询与 FD 上限降 8 倍；预测 27,000 连接惊群与日志 27,898/27,786 吻合。 |
 | [案例尸检：2018 波动率末日 XIV 归零（做空波动率反身性踩踏与清算条款）](kb/07-postmortems-cases/case-volmageddon-xiv-2018.md) | `short-vol` | `case-study` | `empirical` | 2018 年 2 月 5 日标普仅跌 4.1%，但 VIX 飙升 115% 触发反向波动率产品 XIV 盘后机械式巨量追买 VIX 期货，引发反身性踩踏并导致 XIV 盘后指示性净值暴跌逾 95%（较前日收盘跌超 96%）触发清算条款。 |
 
 <a id="08-agent-workflows"></a>

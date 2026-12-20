@@ -12,7 +12,9 @@ sources:
   - "Do, B. & Faff, R. (2010). *Does Simple Pairs Trading Still Work?* Financial Analysts Journal, 66(4), 83–95."
   - "Vidyamurthy, G. (2004). *Pairs Trading: Quantitative Methods and Analysis.* Wiley."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+  - "QuantConnect Research, Regime Switching Pairs Trading in the S&P 500, https://www.quantconnect.com/research/21678/regime-switching-pairs-trading-in-the-s-amp-p-500/"
+  - "Yang, J.-W., Tsai, S.-Y., Shyu, S.-D. & Chang, C.-C. (2016), Pairs trading: The performance of a stochastic spread model with regime switching-evidence from the S&P 500, International Review of Economics and Finance, 43, 139–150, https://www.sciencedirect.com/science/article/abs/pii/S1059056015001860"
+updated: 2026-12-20
 summary: "捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。"
 ---
 
@@ -64,6 +66,13 @@ $$\ln P_{A,t} = \alpha + \beta \ln P_{B,t} + s_t$$
 | **动态卡尔曼滤波** | 状态空间在线递推 $\beta_t$ 与一步预测方差 | 自动追踪缓变基本面，无需硬选窗口 | 过程噪声 $Q$ 过大时易把套利利润吸收进 $\beta_t$ |
 | **Copula 尾部配对** | 拟合边缘分布 + 条件概率 $P(U \le u \mid V=v)$ | 捕捉非对称与非线性尾部依赖 | 参数多、边缘分布误设风险高 |
 
+#### 2.1 双体制 Markov-switching Vasicek（Yang et al. 2016）与 QC 复现
+
+- **模型**：价差 $s_t=\ln P^A_t-\ln P^B_t$；离散 Vasicek 均值回归带 2 个体制 $S_t$（Markov 链转移概率 $p_{ij}$）：$\Delta s_t=\kappa_{S_t}(\theta_{S_t}-s_{t-1})+\varepsilon_t$，$\varepsilon_t\sim N(0,\sigma^2_{S_t})$；每日用过去一年价差、BFGS 最大似然估计 8 个参数；由转移概率与昨日体制概率预测今日体制 $P(S_t=i\mid\mathcal F_{t-1})=\sum_j p_{ij}P(S_{t-1}=j\mid\mathcal F_{t-1})$。
+- **信号**：用更可能体制的参数预测 $F_t=s_{t-1}+\kappa(\theta-s_{t-1})$；当 $s_t-F_t\ge 2\sigma$ 做空 A/做多 B，当 $\le -2\sigma$ 反向；入场用收盘信号、次日开盘成交；半衰期 $h=\ln 0.5/\ln|1-\kappa|$，若 $|1-\kappa|\ge1$（不回归）忽略；价差回到预测值或持仓达到一个半衰期平仓。
+- **QC 实现**：SPY 成分（ETF Constituents + Fundamental）按公司去重保留 SPY 权重更大的股类；每月初以过去 252 日标准化价格 $SSD=\sum(\tilde P^A_t-\tilde P^B_t)^2$ 选最小 5 对；每日 8:00 ET 再平衡；每对单腿权重 0.15（每对合计 0.30；最多 5 对时每边共 0.75、总敞口 1.5），未用现金进 BIL（权重 $(5-n)/5$，1–3 月国债 ETF）。
+- **结果**：2021-11 至 2026-11 年化复利 **5.56%**、beta **0.01**；参数扫描（2$\sigma$ 阈值 1.8–2.2、回看 8–16 个月，共 25 组；原文写阈值步长 0.2 与 25 组不自洽，25 组对应 5×5，阈值步长应为 0.1）均在**去除杠杆**下回测（收益略低于默认回测），全部正收益、beta ≤0.01；回看窗口影响远大于带宽：12 月均值 **4.0%**、10 月 **3.1%**、8 月 **2.3%**、14/16 月 **1.1%/1.0%**；2024-09 至 2025-02 的 10 月回看 5 组中 4 组因 Entergy 受数据中心电力需求推动上涨（空头腿亏损）而亏损，而 12 月回看同期全部盈利；2024 年早些时候的 14 个月回看因 CenterPoint（飓风 Beryl 后下跌）亏损。
+
 ## 摩擦与容量现实
 
 - **四次单边交易的复合成本**：每一笔完整的配对开平仓涉及两只股票的买与卖共 **4 次单边执行**。若单边全口径成本（价差 + 冲击 + 佣金）为 10 bps，一次完整回合即消耗 **40 bps**；再加上 Do & Faff (2010) 指出的空头融券费率（常规 GC 约 40–60 bps/年，热门硬借股可达 3%–10%/年）与借券召回风险（Short Recall，往往恰好发生在价差极端扩大的最差时刻被迫平空），会直接击穿低波动大盘股对的微薄价差。
@@ -76,6 +85,7 @@ $$\ln P_{A,t} = \alpha + \beta \ln P_{B,t} + s_t$$
 2. **基本面永久分化与“单边发散死循环”（Structural Break）**：配对交易历史上最致命的亏损来自结构性破坏——如并购要约、财务造假、专利获批/失败、监管重罚或技术颠覆（例如传统车企 vs 新能源龙头、爆雷区域银行 vs 稳健银行）。价差从 $2\sigma$ 扩大到 $6\sigma$、$10\sigma$ 且永不回头，若盲目在 $z=3, 4$ 处“逢高加仓摊平”，单笔交易即可击穿整个账户净值。
 3. **2002 年后美股简单配对交易的系统性衰减（Do & Faff, 2010）**：Do & Faff 将 Gatev 等人的样本延伸至 2009 年并计入真实佣金与融券成本后发现，美股简单距离配对交易的年化超额收益自 1990 年代的约 11% 断崖式跌落至 2002–2009 年的不足 1%（扣费后为负），核心原因包括高频统计套利基金普及、十进制化压缩价差，以及市场效率提升使发散后不收敛比例大幅上升。
 4. **“协整止损悖论”与滑点侵蚀**：对均值回归策略加紧止损（如 $z=3.0$）会在正常波动尾端被反复洗出、显著拉低夏普；不加止损又面临协整破裂的无限风险。因此机构必须在**组合层面严格限制单对权重上限**（如单对风险预算 $\le 1\%$–$2\%$），并用基本面新闻/财报暂停机制配合宽止损（$z=4.0$–$4.5$）及时间止损，而非寄望于完美单对止损点。
+5. **双体制复现的配对池集中风险**：QC 复现结果主要取决于当月选出的配对池（多为公用事业与公寓 REITs），换回看窗口等于换一组股票；8 个月回看仅 2.3%，且未做协整筛选/行业中性/盘中成交；不要把它当作稳定全市场 alpha。
 
 ## 原始研究与文献
 

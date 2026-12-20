@@ -85,3 +85,4 @@ Carver 给出一个用于检测参数估计失效的从业者算法（作者自�
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [回测指标体系深度解析](risk-adjusted-metrics-deep-dive.md)
 - [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](../01-foundations/online-learning-concept-drift-and-expert-aggregation.md)
+- [LPPLS 泡沫奇点做空：混合参数拟合、物理约束与回撤风险](../02-strategies/equities/lppls-bubble-singularity-shorting.md)

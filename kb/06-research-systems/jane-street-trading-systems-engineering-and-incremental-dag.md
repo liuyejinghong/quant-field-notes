@@ -176,3 +176,4 @@ GC 语言做低延迟系统的核心矛盾是停顿分布，而不是吞吐。Ja
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)
 - [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](pit-feature-store-asof-join-and-scheduling-dag.md)
 - [盘中实时组合风险引擎：双速增量 Greeks、二维压力网格与自动去杠杆防振荡](realtime-portfolio-risk-greeks-and-stress-streaming.md)
+- [Jane Street 高性能工程：消息总线索引、IPT 追踪剖析、分配器权衡与零分配热路径](jane-street-performance-engineering-profiling-allocators-and-message-bus.md)

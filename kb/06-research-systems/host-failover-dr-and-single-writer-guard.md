@@ -98,3 +98,4 @@ sequenceDiagram
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [生产策略与参数灰度变更控制规范](../08-agent-workflows/production-strategy-change-control.md)
 - [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](trading-observability-alerting-and-dead-mans-switch.md)
+- [案例尸检：网络维护暴露的六重缺陷——超时不取消、非原子资源与惊群重连](../07-postmortems-cases/case-network-partition-six-bugs-and-thundering-herd.md)

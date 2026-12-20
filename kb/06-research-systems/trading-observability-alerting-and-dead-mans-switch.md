@@ -132,3 +132,4 @@ Alertmanager 默认 `group_wait: 30s`、`group_interval: 5m`、`repeat_interval:
 - [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](./exchange-rate-limit-governance-token-buckets-and-priority-queuing.md)
 - [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)
 - [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](../05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md)
+- [案例尸检：网络维护暴露的六重缺陷——超时不取消、非原子资源与惊群重连](../07-postmortems-cases/case-network-partition-six-bugs-and-thundering-herd.md)

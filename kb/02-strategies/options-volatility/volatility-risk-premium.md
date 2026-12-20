@@ -11,7 +11,10 @@ sources:
   - "Carr, P. & Wu, L. (2009). *Variance Risk Premiums.* Review of Financial Studies, 22(3), 1311-1341."
   - "Israelov, R. & Nielsen, L. N. (2015). *Still Not Cheap: Portfolio Protection in Calm Markets.* Journal of Portfolio Management, 41(4)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+  - "QuantConnect Research, Harvesting the Volatility Risk Premium with a Dual VIX Signal, https://www.quantconnect.com/research/21143/harvesting-the-volatility-risk-premium-with-a-dual-vix-signal/"
+  - "Zarattini, C., Mele, A. & Aziz, A. (2025), The Volatility Edge: A Dual Approach for VIX ETNs Trading, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5316487"
+  - "QuantConnect Research, Reducing Option-Writing Risk with IV Rank and Strike Clusters, https://www.quantconnect.com/research/18766/reducing-option-writing-risk-with-iv-rank-and-strike-clusters/"
+updated: 2026-12-20
 summary: "利用期权隐含方差系统性高于随后已实现方差的结构性保险溢价，通过现金担保卖出指数看跌期权或 Delta 对冲跨式组合收割 VRP；核心生死线在于严控杠杆与防范崩盘左尾跳跃。"
 ---
 
@@ -66,6 +69,21 @@ def size_short_put_spread(nav, spot, k_short, k_long, credit, max_risk_pct=0.05)
     notional_leverage = (contracts * k_short * 100.0) / nav
     return max(0, contracts), round(notional_leverage, 2)
 ```
+
+### 双信号 VIX ETN 择时：eVRP + 期限结构 + VIX/100 动态仓位
+
+- **信号 1（eVRP）**：用过去 10 个 SPY 日收益（`ddof=1` 样本标准差；下标 30 对标 30 天 VIX，实际使用 10 日窗口）年化 $\text{eRV}_{30}=\sigma_{10}\sqrt{252}\times100$；$\text{eVRP}_t=\text{VIX}_t-\text{eRV}_{30,t}$。
+- **信号 2（期限结构）**：VIX 与 VIX3M：VIX<VIX3M 为向上倾斜（短期较平静），VIX>VIX3M 为倒挂（压力/利于长波）。
+- **四状态（正文口径）**：两者均看空波动（eVRP>0 且 VIX<VIX3M）→ 满额做空 VIXY，目标权重 $-\text{VIX}/100$；曲线仍上倾但 eVRP 转负 → 该空头减半；eVRP<0 且曲线倒挂 → 同规模做多波动（$+\text{VIX}/100$）；其他（尤其 eVRP>0 但曲线倒挂或 eVRP=0）→ 空仓波动。做空波动时未用资金放在 SPY 而非现金，以维持 100% 总敞口。
+- **执行与结果**：每日收盘前 16 分钟（约 15:44 ET）计算并用收盘前市价单交易；仅当目标权重改变持仓符号或变动超过 2% 才调整；2016-01 至 2026-07 Sharpe **0.729** vs SPY **0.582**；参数池（10 日窗口 6–14 天步长 2 × 再平衡阈值 1–5% 步长 1）=25 组全部胜基准，Sharpe 范围 **0.713–0.773**、均值 **0.746**；最大 **0.773** 在 14 日/3%，默认 10 日/2% 是论文取值而非网格最大；阈值几乎惰性，窗口影响略大且非单调。
+- **边界（含来自评论区、未独立核验的复现者质疑）**：① SPY overlay 并非论文/作者参考 notebook 的做法，作者现金不计息；复现者称开启 overlay 后约 76–80% 账面在约 90% 日期是长 SPY，部分收益是权益 beta；② 论文用每日重置的 -1x 反向指数（VIXSHORT，扣 80bp），静态做空 VIXY（+1x ETN）会随获利降低敞口，复现者实现波动率 12% vs 论文 16.4%，SVIX（2022-03 起）或 VIX 期货更接近；③ VIXY 2011-01-04 才上市，回测早于 2011 会无波动交易且若开 SPY overlay 会变成裸多股票。以上均标为“复现评论/未核验”，不得写成已证实论文结论。
+
+### IV Rank × Strike Availability K-means 门控（SPX 卖方风控）
+
+- **IV Rank 定义**：取 30–90 DTE 中最接近到期的 ATM 合约（实现筛选 `include_weeklys().expiration(30, 90).strikes(-1, 1)`）的 **IV 中位数**作为 SPX 当前 IV，再对历史窗口算 0–1 分位（`IVRank` 自定义指标；LEAN 用 Black-Scholes 与 Option pricing reality model 计算 IV）。
+- **Strike Availability**：期权链中的行权价数量除以标的指数价格以消除价格水平影响，再取该比值的变化率；作者称链上行权价数量常在回调前增加，作为先行指标。
+- **门控**：对当前 IV Rank 与 Strike Availability 的变化/取值分别做 K-means 聚类，打标签低/中/高（0/1/2）；若两者均为高（2）则视为未来下行波动高，不卖 Put/已有合约平仓；否则卖出 Put；当合约距到期 ≤1 周或不再 OTM 时也平仓；每日开盘后 1 分钟更新，预热 365 天。
+- **行权价选择与结果**：入场卖出标的价下方 1–3 倍 22 日标准差的 OTM Put，合约来自 `expiration(30, 90)` 筛选（剩余期限 >30 天）；持仓在距到期 ≤1–3 周时平仓（HPO 扫描的是平仓提前期：离到期 1–3 周步长 0.5 × 行权价 1–3 SD 步长 0.5 =25 组，25/25 均盈利；越 OTM 胜率越高；正文未给出默认档位的精确数字）；策略高胜率、累计收益有限；作者将其描述为保险提供者收益曲线（长期稳定权利金、偶发大亏）；不要写成高 Sharpe 或风险调整超额。
 
 ## 市场摩擦与数据需求
 

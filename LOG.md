@@ -2,6 +2,14 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **Wave 3：Jane Street Tech Blog（9 篇）+ QuantConnect Research（10 篇）+ VN.PY 社区（6 篇）A 级精选扫库（Plan A++ 全流程）**（全库由 **404 张 → 409 张**，`STYLES.md` 保持 100% 覆盖），25 篇有效原文经去重分流为 5 张高密度新卡 + 14 篇合入 11 张存量卡 + 10 处双向互链 + 3 篇低增量/无关拒收：
+  - `sys-jane-street-performance-engineering`（新建）：Aria 主题分区索引/共享块池/自适应子树切分（staging 部分场景降 30% CPU）、`magic-trace`（Intel PT 约 30ns/10ms 环形缓冲与 SKL171 疑似勘误）、best-fit vs next-fit 分配器 GC 时空 Pareto 曲线（$H=b/(t-a)+c$ 与 RSS vs `top_heap_size`）、Flex Model 启动 planner/`[@zero_alloc]` 与 OxCaml 未装箱浮点（单 replay 尾延迟降约 25%）。
+  - `case-network-partition-six-bugs`（新建）：网络分区 15–25 分钟触发的六重缺陷因果链（glibc 2.22–2.43 半初始化 `res_init`、bind 失败漏关 UDP socket、Async 14 年 DNS 超时不覆盖、Kafka 重试超时不取消、bootstrap 重复查询、systemd 迁移 FD 上限降 8 倍至 32,768）与 27,000 预测 vs 27,898/27,786 实测数量闭环。
+  - `sys-autoregressive-diffusion-market-data`（新建）：事件级订单簿自回归扩散生成（8% trade vs 92% BBO、20 类动作分解、DDPM/DDIM 88–95% 爆轨迹 vs rectified flow 稳定、atom smoothing、10,240 事件上下文、TV/判别器评估与 rollout 漂移）。
+  - `strat-lppls-bubble-singularity`（新建）：7 参数 LPPLS 混合拟合（4 线性加权 OLS + 3 非线性搜索）、$m<1$ 约束与 $t_c<30$ 天/$R^2>0.7$ 触发；实证 Sharpe 0.503 但 MDD 51.7%、PSR 12.5% 及 29/48（60.4%）参数胜出。
+  - `port-tda-mapper-clustering-portfolio`（新建）：TDA Mapper（KeplerMapper）+ PCA(0.8)/UMAP(1D)/DBSCAN(correlation) 聚类 SPY 前 200 股与层级等权；Sharpe 0.837 vs 0.807、MDD 17.2% vs 26.3%，但 70 次 HPO 仅 8 次（11.4%）胜基准。
+  - 11 张存量精准合入与 10 处双向互链：补齐跨时区信息传播光速/0.5c 环、真实 ML 自身成交反馈环、S&P 500 体制切换配对、算法拆单日内成交量频谱周期指纹、Mag 7 动态 Conversion 套利、Lazy Prices Brain 文本相似度、双 VIX 信号 VRP 与 IVR/Strike 簇卖方风控、Stocks-in-Play ORB、MAX 效应 + VIX 杠杆缩放、`vnpy.alpha` 4.5.0 时序算子提速与 `cs_rank` 破坏性变更、Fusion 三类连续合约与主力 1.1× 切换规则、AI CTA 五查八项与 CTP `onRspQryInvestorPosition`（带未审计论坛 snippet 警示）。
+
 - **2026-12-19** `[expand]`：完成 **Wave 2：Robert Carver's Blog（14 篇）+ Moontower Meta（14 篇）S 级精选扫库（Plan A++ 全流程）**（全库由 **400 张 → 404 张**，`STYLES.md` 保持 100% 覆盖），28 篇一手长文经去重分流为 4 张高密度新卡 + 14 张存量精准合入 + 7 处双向互链 + 2 篇重复/薄文拒收：
   - `bt-true-backtesting-and-portfolio-estimation`（新建）：True Backtesting 三类拟合与对称/只写协议、输入收缩 vs 权重平均负结果、214 品种跨品种池化估计、递归 t 检验结构断点与 EWM 滚动估计、含成本优化栈与左尾分位目标。
   - `strat-option-sizing-tail-hedge-and-hedging-cost`（新建）：方向性期权定仓（Delta 等价 vs 风险预算及领口平价）、Rewind 情景尾部对冲与 XLE 代理基差检查、固定 3% 权利金 SPX Put 含波动率拖累的成本包络思想实验。

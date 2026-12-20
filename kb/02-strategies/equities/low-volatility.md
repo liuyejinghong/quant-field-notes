@@ -12,7 +12,8 @@ sources:
   - "Baker, M., Bradley, B. & Wurgler, J. (2011). *Benchmarks as Limits to Arbitrage: Understanding the Low-Volatility Anomaly.* Financial Analysts Journal, 67(1)."
   - "Bali, T. G., Cakici, N. & Whitelaw, R. F. (2011). *Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns.* Journal of Financial Economics, 99(2)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+  - "QuantConnect Research, The MAX Effect with VIX Based Leverage Scaling, https://www.quantconnect.com/research/20886/the-max-effect-with-vix-based-leverage-scaling/"
+updated: 2026-12-20
 summary: "低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。"
 ---
 
@@ -71,12 +72,20 @@ $$\min_{\mathbf{w}} \; \mathbf{w}^\top \hat{\Sigma}_{\text{LW}} \mathbf{w} \quad
 - **空头端高融券费与不可借约束**：低波多空 Alpha 的 70% 以上来自做空最高波动五分位（彩票股与困境股），而这批股票恰好是市场上融券费率最高（经常 $>5\%\text{–}20\%$ 年化）、最易被强制召回（Recall）的群体，扣除真实借券成本后纯空头端 Alpha 大幅缩水。
 - **因子冗余性争议**：Novy-Marx（2014）与 Fama–French（2016）指出，大盘可交易池中的低波动收益有相当大比例可被盈利能力（RMW）、投资（CMA）与价值因子解释，将其视作独立 Alpha 时必须检验五因子调整后的净截距。
 
+## 相邻异象实现：MAX 效应长多组合与 VIX 杠杆缩放（QC 1998–2026）
+
+- **MAX 定义**：每只股票过去 21 个交易日 **5 个最大日收益的均值** $MAX^{(5)}_i=\frac15\sum_{k=1}^5R_{i,(k)}$；理论基础为 Bali, Cakici & Whitelaw (2011) 的彩票偏好（高 MAX 后续跑输低 MAX）。
+- **组合**：每月首交易日 8:00 ET 选美股中价格 >\$5、市值 >\$10 亿、非 REIT/非存托凭证且有基本面数据的股票；过去 21 日平均美元成交额 ≥\$5M；按 MAX 升序买最低十分位（最多 25 只）等权（只做多低 MAX 腿，避开高 MAX 空头轧空）。
+- **VIX 杠杆函数**：$L(\text{VIX})=1.5$ if VIX≤15；$=1.5-\frac{\text{VIX}-15}{15}\times0.5$ if 15<VIX<30；$=1$ if VIX≥30；月初调仓按杠杆缩放权重，月内 VIX 穿越 15/30 时也调整。
+- **结果**：1998-01 至 2026-06 Sharpe **0.57** vs SPY **0.335**；参数池（平均的最高日收益个数 3–7 步长 1 × 持股 15–35 步长 5）=25 组，**25/25（100%）** 胜基准；Sharpe 范围 **0.474–0.585**；top_returns 最敏感，平均 4–5 个最强，向 7 下降；组合规模影响较小，20 只多数行最好，越大越稀释低 MAX 名字；默认 MAX5/25 只；默认点在网格内而非边角。
+
 ## 失效方式与反面证据
 
 1. **利率骤升与类债券回撤（Bond-Proxy Risk）**：无行业约束的低波组合隐含显著正利率久期，在 2022 年美联储激进加息等利率跳升期，公用事业与高息防御股遭遇估值重挫，防御属性明显弱化。
 2. **高弹性成长牛市中的持续落后**：在流动性格外宽松、高波动科技/周期股主导的急速牛市（如 1999 年末、2020 下半年、2023–2024 年）中，低波组合因上行捕获率仅 $0.65\text{–}0.75$，会产生极高的相对基准跟踪误差与客户赎回压力。
 3. **五因子解释后的 Alpha 衰减**：控制微盘股、盈利质量（RMW）、保守投资（CMA）和短期反转后，传统低波因子的独立统计显著性大幅下降，部分样本期不再显著异于零（Novy-Marx, 2014）。
 4. **结构性波动率跃迁（Volatility Regime Jump）**：历史低波动不等于未来低尾部风险——2008 年危机前的金融股（如次贷相关银行）与 2023 年硅谷银行事件前夕的区域银行在爆发前均呈现低实现波动，静态低波排序在黑天鹅爆发前会重仓买入“表面平静的火药桶”。
+5. **MAX 叠加 VIX 杠杆的边界**：VIX 15/30 为固定阈值而非分位/动态体制，危机跳变时杠杆切换或减仓滞后；只做多低 MAX 仍保留全市场 beta，未做空高 MAX 故与市场中性/多空 MAX 不同；没有单独分解 MAX 选股与 VIX 择时的收益贡献；1998–2026 跨多体制，未来 VIX 分布变化会改变阈值效果；未计交易成本/借券。不要把 MAX 与低波动（TVOL/IVOL）因子混为同一排序。
 
 ## 原始研究与文献
 

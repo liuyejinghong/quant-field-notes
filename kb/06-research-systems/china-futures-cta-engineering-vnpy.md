@@ -10,7 +10,9 @@ evidence: practitioner
 sources:
   - "vnpy/vnpy_ctastrategy (MIT), vnpy_ctastrategy/backtesting.py::{BacktestingEngine.__init__, calculate_statistics L410-453, L1250-1272}、vnpy_ctastrategy/strategies/atr_rsi_strategy.py::AtrRsiStrategy 源码审计（gh api, 2026-12-10）"
   - "Practitioner field notes on China futures production engineering（主力换月、夜盘、涨跌停、CTP 流控；本卡未核对交易所规则原文，按 practitioner 口径）"
-updated: 2026-12-17
+  - "VeighNa 社区公众号 (2026-10-25), CTA量化通关系列5 - AI写的策略，能运行不等于能信, https://www.vnpy.com/forum/topic/34822-ctaliang-hua-tong-guan-xi-lie-5-aixie-de-ce-lue-neng-yun-xing-bu-deng-yu-neng-xin"
+  - "VN.PY 社区帖子, CTP接口获取开仓均价和逐笔浮盈的方法（论坛代码 snippet，未审计）, https://www.vnpy.com/forum/topic/32702-ctpjie-kou-huo-qu-kai-cang-jun-jie-he-zhu-bi-fu-ying-de-fang-fa"
+updated: 2026-12-20
 summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate→BacktestingEngine→CTP），但其回测将线性年化命名为 CAGR、240 天年化收益却用 252 天算下行风险，且模板手数与 ±5 偏移忽略波动率与 pricetick。"
 ---
 
@@ -89,6 +91,12 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate�
 3. **涨跌停板锁定**：各品种板幅不同、由交易所按品种与阶段设定；封板时挂单无法成交，止损变成幻影成交（见[回测引擎真实度卡](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)），连续板还会带来强平与保证金上调的连锁。
 4. **CTP 流控与状态对账**：柜台前置机对每秒查询 / 报单 / 撤单设阈值，超限请求被拒并可能触发断线重连；需要本地限速队列、`front_id / session_id / order_id` 到 `vt_orderid` 的映射、重连后的 order / trade / position 对账；`on_order` 与 `on_trade` 事件可能乱序到达，状态机不能假设先后。
 
+### CTP 持仓派生字段（论坛 snippet，未审计）
+
+- **目的**：`CtpTdApi` 默认未直接给出开仓均价与逐笔浮盈，需在网关层扩展 `onRspQryInvestorPosition`（例如新增 `CtpTdApiVNPY` 子类并重载回调、再由 `CtpVNPY` 注入）；代码用 `OpenCost`、`PositionCost`、`PositionProfit`、`SettlementPrice`，按 `position.opencost/(volume*size)` 算开仓均价、按 `settlementPrice*volume*size - opencost` 及方向符号算浮盈（示例）。
+- **昨仓口径**：上期所/能源中心（`Exchange.SHFE`/`Exchange.INE`）仅在 `YdPosition` 非 0 且 `TodayPosition` 为 0 时赋 `yd_volume = data["Position"]`；代码的 `else` 属于外层“交易所是否 SHFE/INE”判断，**SHFE/INE 的今昨混合仓（`TodayPosition` 非 0）不会被这个 snippet 更新**（属 snippet 缺陷，上线前按柜台实测）；只有非 SHFE/INE 交易所才执行 `yd_volume = Position - TodayPosition`。
+- **强制警告**：论坛 snippet 未审计，且示例中 `opencost` 每次回调直接赋值、`cost = position.price*position.volume*size` 再累加 `PositionCost` 的跨多行/多次查询累计语义可能因 CTP 返回的是累计还是增量字段、以及多持仓行合并而重复/丢失；上线前必须按柜台字段实测（OpenCost/PositionCost 单位、单行还是多行、昨今仓拆分、SettlementPrice 与当前价差异），不要直接照抄。
+
 ---
 
 ## 5. 回测与实盘差异表
@@ -117,6 +125,20 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate�
 
 ---
 
+## 7. AI 生成 CTA 代码的五项审查与八条核对清单
+
+- **核心**：AI 生成代码“跑得起来（语法/接口/回测正常）≠ 交易逻辑正确”；语法/接口错误易发现，逻辑偏差（移动止损写成固定止损、`>` 写成 `>=`、盘中停止单写成等 K 线收盘后限价单）不会报错。
+- **五项审查**：
+  1. **规则对照**：对照策略说明书逐条核对规则（移动止损是否持续更新最高/最低价、方向过滤边界、停止单触发条件与下单时序）。
+  2. **指标参数与预热**：`calculate_indicators` 中 ATR 窗口误传布林窗口等同为整数的参数错误；`ArrayManager` 默认容量 size=100、底层数组填 0.0，必须 `if not self.am.inited: return` 等 100 根 K；指标窗口 > 容量时底层返回 `nan`，Python 中 `nan` 与任何数比较为 False，策略会一直空仓且不报错；`on_init` 的 `self.load_bar(10)` 在 1 分钟合成 15 分钟 K 线时约合成 150–160 根够用，但改 1 小时周期或 `load_bar(3)` 可能连日 `am.inited` 为 False。
+  3. **状态变量分支**：`on_trade` 平仓重置最高/最低价时，AI 常按 `trade.offset in (Offset.CLOSE, Offset.CLOSETODAY)` 枚举，漏掉上期所的 `Offset.CLOSEYESTERDAY`；回测引擎统一返回 `Offset.CLOSE` 所以多年回测看不出，实盘上期所平昨仓时该分支不执行，旧极值残留导致下一笔止损价算错；稳妥写法 `elif trade.offset != Offset.OPEN`。另：每次更新挂单/止损单前先 `self.cancel_all()` 清未成交旧委托；`self.pos` 是策略内部逻辑净持仓，实盘有人工平仓时会与账户实际持仓不一致。
+  4. **未来函数与下单时序**：事件驱动回测每推进一根新 K 线先用当前 K 线撮合旧委托、再调 `on_bar`；因此 T 时刻 `on_bar` 内下单只在 T+1 K 线参与撮合；`if bar.high_price > self.boll_up: self.buy(bar.open_price,1)` 不会产生前视，但低价买单在下一根通常无法成交；要在盘中触及轨道入场，必须在前一根收盘提前挂 `stop=True` 停止单；额外外部数据需检查是否混入当前 K 线之后数据。
+  5. **回测理想撮合幻觉**：限价单只要下一根 K 线低点≤买价（或高点≥卖价）即默认全额成交，不看排队、对手盘、涨跌停封死/有价无量；用 `bar.close_price` 追突破单在实盘常挂在下边，反转回来才成交；`vnpy_ctastrategy` 只提供限价单（默认 `stop=False`）与停止单（`stop=True`），没有市价单接口（国内各所市价单支持不统一、极端行情滑点大）；如需快成交用“超价限价单”在 `bar.close_price` 上加若干最小变动价位，控制最大滑点。
+- **八项核对清单**：① 规则对应；② 判断边界；③ 指标窗口参数名；④ `am.inited`+容量+`load_bar` 预热；⑤ T→T+1 停止单提前挂；⑥ 限价/停止单与超价；⑦ `cancel_all`；⑧ 平仓分支用 `!= Offset.OPEN` 覆盖全部平仓枚举。
+- **Fusion 静态检查边界**：智策投研的“代码检查”只顺序运行四个静态检查：`ruff format`、`py_compile`、`ruff check`、`mypy`；失败自动退回代码生成修复，通过后进入回测。它们只保语法/格式/类型，不校验交易逻辑，人工清单不可省。
+
+---
+
 ## 失效方式与局限边界
 
 1. **线性年化高估多年样本**：`cagr_value` 只是线性年化，3 年 60% 被报成 20% 而非 17%；拿它跨样本排名，长样本策略被系统性偏爱。
@@ -126,6 +148,8 @@ summary: "vnpy_ctastrategy 是国内期货 CTA 开源引擎标准（CtaTemplate�
 5. **回测与实盘不是同一套撮合**：封板、流控、乱序事件、保证金动态都是实盘独有，BAR 模式回测对它们全部失明。
 6. **换月错位**：复权连续序列上的"主力"与实盘可交易合约之间的滞后，会让信号与执行落在不同合约上。
 7. **本卡边界**：夜盘时段、板幅、持仓限制等规则细节未核对交易所原文，落地前以交易所规则为准。
+8. **AI 代码静默逻辑错只在实盘暴露**：回测统一平仓枚举为 `Offset.CLOSE`、限价触碰即成交、ArrayManager 预热在短回测中可能偶然够用，导致漏 `CLOSEYESTERDAY`、窗口超容量 nan、无超价追单等问题在回测中全绿；上线前必须逐项跑清单并做实盘/仿真对账。
+9. **CTP 持仓派生字段口径未核验**：论坛 snippet 的 `opencost`/`PositionCost`/`PositionProfit` 累计方式未在真实柜台验证，直接照抄可能算错均价/浮盈，属未审计示例。
 
 ## 关联卡片
 

@@ -12,7 +12,9 @@ sources:
   - "Jensen, M. V. & Pedersen, L. H. (2016), Early option exercise: Never say never, Journal of Financial Economics, 121(2), 278-299"
   - "van Binsbergen, J. H., Diamond, W. F. & Grotteria, M. (2022), Risk-free interest rates, Journal of Financial Economics, 143(1), 1-29"
   - "Shin, U. (2026), The Year-End Toll: Frictions Embedded in Option-Implied Rates, arXiv:2609.20224"
-updated: 2026-12-19
+  - "QuantConnect Research, Dynamic Conversion Arbitrage on the Magnificent 7, https://www.quantconnect.com/research/20937/dynamic-conversion-arbitrage-on-the-magnificent-7/"
+  - "Stoll, H. R. (1969), The relationship between put and call option prices, Journal of Finance, 24(5), 801–824"
+updated: 2026-12-20
 summary: "期权平价套利由借券成本、股息现值与提前行权边界决定：Conversion/Reversal 与 Jelly Roll 赚摩擦项价差，美式 Call 除息 Dividend Play 博未行权残值，Box 融资严格限于欧式现金结算指数期权。"
 ---
 
@@ -35,6 +37,13 @@ $$C-P=100-100e^{-0.05}\approx4.8771$$
 - **Conversion**：买入标的现货 $S_0$、买入看跌 $P(K,T)$、卖出看涨 $C(K,T)$，合成一张到期支付 $K$ 的零息债券；利润来自平价偏离与股息、借券成本之间的差额。
 - **Reversal**：卖空标的现货、买入看涨 $C(K,T)$、卖出看跌 $P(K,T)$，方向与 Conversion 相反。
 高借券费（Hard-to-Borrow）时，平价偏离不是免费套利，而是借券成本的定价；对 Reversal 而言还必须承担借券召回与强制平仓风险，高费率与召回会让看似正的毛价差变成负 Carry。借券与强平机制见[美股融券与 Reg SHO 卡](../../04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md)。
+
+### 2.1 动态 Conversion 套利与年化收益曲面（QC Mag 7 实现）
+
+- **标的**：AAPL、MSFT、NVDA、AMZN、META、GOOGL、TSLA 七只股票及期权；缓存闲置现金进 SHV ETF。
+- **年化收益公式（可成交价口径）**：$AR=\frac{(C-P)+(K-S)}{S\cdot t}\times100$，其中 $C$=call bid、$P$=put ask、$S$=stock ask、$K$=strike、$t$=到期年数；只取正净权利金、strike 在标的价 10% 内、到期 7–36 天、有可交易 call/put 的同行权价同到期对；按 AR 曲面全局最大选一个 conversion。
+- **扫描与换仓**：开盘后第 1 分钟起、前 30 分钟内每 5 分钟扫描（共 7 次）；开仓门槛最低 AR **5%**；已持仓时仅在候选 $AR_{\text{market}}>AR_{\text{hand}}+AR_{\text{exit}}+3\%$ 时换仓；到期日或股票腿因提前指派丢失则平仓；用单笔 combo 市价单同时买股/买 put/卖 call，约用可用保证金 **95%** 下单。
+- **回测（2023-01 至 2026-06）**：年化 **7.5%**、最大回撤 **1.1%**、年化波动 **2.7%**、beta **0.017**；参数网格（最低 AR 3–8% × 扫描次数 4–10）=42 组全部盈利，但 **0/42** Sharpe 超过 SPY 基准 **0.902**（最低 AR 5% 峰值）；原文明确称策略 Sharpe 为负，原因是 7.5% 年化未超过 QC 的无风险利率口径，这才是 0/42 的原因（不是绝对收益不足，而是无风险利率拖累）。
 
 ## 3. Jelly Roll：跨期利率与股息曲线
 
@@ -68,6 +77,7 @@ $$r_{\text{box}}=\frac{1}{T}\ln\left(\frac{K_2-K_1}{\text{Price}_{\text{box}}}\r
 - **Jelly Roll 忽略期间股息、借券费与提前行权**：期间股息现值与借券费现值直接进入公式并扣减结构价值，漏算会把套利符号判反；美式近月与远月腿还须监控提前行权。
 - **用已实现股息代替预期股息**：平价使用期权存续期预期股息现值，公告日与除息日之间的不确定性带来基差风险。
 - **模型与样本边界**：van Binsbergen et al. (2022) 的 Box 隐含利率结论限于欧式现金结算指数期权；Shin (2026) 为预印本，样本限于 SPX/RUT 2012–2025 且仅报告 2–3 bp 未年化年末效应，不可外推为全年或个股期权利差。
+- **动态 Conversion 的短天期与流动性幻觉**：短天期近月合约使年化回报表面天然偏高（$1/t$），流动性与买卖价差可吞掉小额权利金；提前指派会打断股票腿（需按[清算防坑卡](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)处理）；策略仅覆盖 Mag 7 高流动性名字，参数网格风险调整后为负（7.5% 年化未超过无风险利率），不能把低回撤当作无风险套利。
 
 ## 关联卡片
 

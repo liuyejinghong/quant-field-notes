@@ -12,7 +12,8 @@ sources:
   - "Aquilina, M., Budish, E., & O'Neill, P. (2022). Quantifying the High-Frequency Trading 'Arms Race': A Simple New Methodology and Estimates. Quarterly Journal of Economics, 137(1), 493–564."
   - "SEC Order Approving IEX D-Limit Order Type (2020) & Citadel Securities LLC v. SEC, U.S. Court of Appeals for the D.C. Circuit (July 2022)"
   - "Databento Blog (2025-12-19), Where is the CME matching engine located?, https://databento.com/blog/cme-colocation"
-updated: 2026-12-19
+  - "Jane Street Tech Blog, Visualizing information propagation in markets, https://blog.janestreet.com/visualizing-information-propagation-in-markets-index/"
+updated: 2026-12-20
 summary: "连续限价订单簿把「谁的价格更好」的竞争降级为「谁先到达」的竞争，必然产生机械延迟套利租金（单一 ES/SPY 配对约每年 7,500 万美元量级、全球约 50 亿美元/年）；批次拍卖、非对称速度缓冲与 D-Limit 是制度层压回这笔租金的三条不同路径。"
 ---
 
@@ -107,6 +108,13 @@ CME Group 期货与期权的**主撮合引擎不在芝加哥市中心，而在 C
 | 其他区域站点（CoreSite CH1、Databank ORD1/ORD2、Digital Realty ORD11、Equinix CH7 Westmont 等） | 成本更低，但抖动与延迟更高 | 不适合延迟关键型策略 |
 
 历史与设施事实：McKay Brothers 于 **2012** 年推出微波网络；为追求 Aurora 与东京（经西雅图海底电缆登陆站）之间的无线路径，名为 **Go West** 的网络于 **2017** 年投入运营；2018 年 CyrusOne 在 Aurora 园区建成 **350 英尺**塔，以标准化屋顶与天线安装治理。**2025 年感恩节期间**，Aurora 数据中心制冷设备全面故障导致**全市场停摆**。2024 年 CME 与 Google Cloud 宣布长期计划建设 Aurora 私有区域与托管设施，但截至 2026 年 Globex 撮合引擎仍留在 Aurora。部分厂商以「Chicago-based access」营销而不写明具体机房；由于 Aurora 之外设施显著更便宜，这种模糊口径可能掩盖实质性的延迟取舍。
+
+### 4.5 物理传播光锥：跨时区股指期货信息扩散观测
+
+- **方法**：用多个全球股指期货交易所数据，把「5 毫秒内价格变化超过 0.01%」定义为一次移动；把一个交易所的移动与随后另一交易所的移动按时间先后相关；在一次美联储公告时段观察（该时段信息应从标普 500 向外扩散，以芝加哥为中心）。
+- **覆盖市场**：S&P 500（芝加哥）、FTSE 100（伦敦）、Nikkei 225（东京）、Hang Seng China Enterprises（香港）、ASX SPI 200（悉尼）、Euro Stoxx 50（法兰克福）；播放速度放慢至实时 1/30。
+- **可视化**：从芝加哥画两条向外扩散的环——光速环与 0.5 倍光速环；多数相关移动落在两环之间，说明信息不快于光速、但常紧随其后——光纤以可观比例的 $c$ 传输信号（作者用 18 世纪 Dojima 米市信使/望远镜故事作历史类比，不作为实证）。
+- **边界**：相关顺序非因果证明；5ms/0.01% 阈值与单一公告窗口是示例口径；跨交易所时钟与不同步报价会制造伪顺序，只能说明物理传播下界与量级，不能直接生成交易信号。
 
 ---
 

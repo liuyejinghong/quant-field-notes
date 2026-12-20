@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-19（404 篇）
+## Unreleased · 2026-12-20（409 篇）
+
+- **新增（Wave 3：Jane Street + QuantConnect + VN.PY A 级精选 5 篇）**：`sys-jane-street-performance-engineering`、`case-network-partition-six-bugs`、`sys-autoregressive-diffusion-market-data`、`strat-lppls-bubble-singularity`、`port-tda-mapper-clustering-portfolio`
+- **优化与合入（14 篇合入 11 张存量卡 + 10 处双向互链）**：补齐 `exec-latency-arbitrage-races-and-market-design`、`sys-ml4t-end-to-end-pipeline`、`strat-pairs-trading`、`exec-algorithms-twap-vwap-almgren-chriss`、`strat-options-parity-conversion-jelly-roll-dividend-play-and-box-financing`、`strat-lazy-prices-and-limited-attention-signals`、`strat-volatility-risk-premium`、`strat-opening-range-breakout`、`strat-low-volatility`、`ind-alpha158-and-expression-engines`、`strat-futures-roll-and-continuous-contracts` 与 `sys-china-futures-cta-engineering-vnpy`
 
 - **新增（Robert Carver + Moontower Meta S 级精选 4 篇）**：`bt-true-backtesting-and-portfolio-estimation`、`strat-option-sizing-tail-hedge-and-hedging-cost`、`strat-vol-term-structure-events-shadow-theta-and-futures-gamma`、`risk-probabilistic-kelly-withdrawals-and-skew-pricing`
 - **优化与合入（14 篇增量合入 + 7 篇双向互链）**：补齐 `bt-walk-forward-and-cpcv`、`bt-regime-detection-and-structural-breaks`、`risk-mvo-shrinkage-and-black-litterman`、`risk-buffering-and-turnover-speed-limit`、`strat-volatility-targeting`、`strat-cta-schools-pure-trend-vs-diversified-and-alternative-markets`、`risk-cta-dynamic-correlation-enb-and-speed-allocation`、`strat-dynamic-hedging-shadow-greeks-and-rv-estimators`、`strat-gamma-scalping`、`strat-options-skew-and-tail-hedging`、`strat-vol-surface-rv-forward-vol-vvix-and-dealer-flows`、`strat-options-iron-condor-and-calendar`、`risk-kelly-criterion` 与 `risk-profit-withdrawal-and-off-exchange-reserve`（全量标注 `practitioner` 实证口径）

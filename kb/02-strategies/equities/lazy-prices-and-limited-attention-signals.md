@@ -11,7 +11,8 @@ sources:
   - "Lauren Cohen, Christopher Malloy & Quoc Nguyen (2020), Lazy Prices, Journal of Finance, 75(3), 1371-1415 (NBER Working Paper 25084)"
   - "David Hirshleifer, Sonya S. Lim & Siew Hong Teoh (2009), Driven to Distraction: Extraneous Events and Underreaction to Earnings News, Journal of Finance, 64(5), 2289-2325"
   - "Stefano DellaVigna & Joshua M. Pollet (2009), Investor Inattention and Friday Earnings Announcements, Journal of Finance, 64(2), 709-749"
-updated: 2026-12-10
+  - "QuantConnect Research, Filing Language Stability as a Selection Signal, https://www.quantconnect.com/research/20966/filing-language-stability-as-a-selection-signal/"
+updated: 2026-12-20
 summary: "即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。"
 ---
 
@@ -72,6 +73,14 @@ def lazy_prices_similarity(prev_section_text: str, curr_section_text: str) -> fl
 2. **解析章节而非整篇原始 HTML**：原始 10-K 包含大量 XBRL 标签、目录排版变动与财务附表数字刷新，直接对整篇文档算相似度噪声极大；应通过结构化解析器（如开源 `dgunning/edgartools`）精确抽取 **Item 1A（Risk Factors）** 与 **Item 7（MD&A）** 纯文本后逐段比对。
 3. **区分“新增利空”与“业务扩张/并购改写”**：重大并购或新产品上线也会大幅改变 10-K 文本，因此把相似度变动与**情感词典（Loughran-McDonald 金融负面/不确定词增量）** 或 LLM 结构化差异摘要结合，可有效过滤良性扩张导致的假空头信号。
 
+### QC 实现：Brain 文本相似度与 Sharpe 优化器（2020-01 至 2026-06）
+
+> **来源口径**：该 QC 研究帖为 Triton Quantitative Trading @ UCSD 学生研究（导师指导），页面标注 pending review（未正式发表草稿），以下结果仅作研究帖复现口径。
+
+- **数据**：Brain Language Metrics on Company Filings 数据集，取最新 10-K/10-Q 的全文相似度与风险因素段相似度（`risk_factors_statement_sentiment.similarity.all`，缺失回退 `report_sentiment.similarity.all`）。
+- **组合**：每月初用 `fundamental_filter` 选美元成交额最大 100 只美股（有基本面数据）；在 6 个月申报历史中按最新相似度排序，保留相似度最高 **25** 只（最“懒”=最少改写）；用 `MaximumSharpeRatioPortfolioOptimizer` / `SharpePortfolioOptimizer` 以过去 12 个月日收益 $\mu,\Sigma$ 最大化 $w^\top\mu/\sqrt{w^\top\Sigma w}$，权重约束 $w_i\in[0,1]$（长多全仓）；每月首个交易日 8:00 ET 再平衡。
+- **结果**：2020-01 至 2026-06 Sharpe **0.558** vs SPY **0.533**；参数池（回看 6–30 个月步长 6 × 持股 10–30 步长 5）=25 组，仅 **9/25（36%）** Sharpe 胜基准；12 个月/25 股为默认，但更短回看样本内更高；作者自己指出加入做空端（改写多的公司）和美元中性是未来方向。
+
 ---
 
 ## 失效方式与反面证据
@@ -80,6 +89,7 @@ def lazy_prices_similarity(prev_section_text: str, curr_section_text: str) -> fl
 2. **空头驱动与融券约束**：*Lazy Prices* 与周五坏消息效应的超额收益高度集中在**做空端（Short Leg）**；若标的为高借券费（Hard-to-Borrow）小盘股或遭遇轧空行情，做空成本与强平风险会迅速吞噬理论 Alpha。
 3. **法务模板集体刷新制造全市场伪信号**：当 SEC 修改披露指引或大型律所统一更新风险提示模板时，若未做**横截面行业/同期中性化**，相似度指标会在特定季度大面积误报空头。
 4. **财报日历自选择偏差（Endogeneity）**：管理层并非随机挑周五发财报，经常主动把糟糕业绩推迟到周五盘后，且市场参与者已熟知“Friday News Dump”规律，单纯按“周五发财报就做空”的粗放规则早已失效，必须叠加基本面意外度与分心度做条件化筛选。
+5. **QC 文本相似度复现的样本/窗口敏感**：该复现只有多头、且 0.558 vs 0.533 的差距很小、仅 36% 参数网格胜基准且短回看更强，属于样本/窗口敏感；2020 年后文本相似度 Alpha 拥挤，未计算融券/交易成本，不能据此宣称稳定净 Alpha。
 
 ---
 

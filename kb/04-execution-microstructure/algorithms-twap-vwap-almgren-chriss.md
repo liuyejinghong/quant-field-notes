@@ -14,7 +14,10 @@ sources:
   - "Białkowski, J., Darolles, S. & Le Fol, G. (2008), Improving VWAP Strategies: A Dynamic Volume Approach, Journal of Banking & Finance, 32(9), 1709–1722"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Empirical institutional execution algorithms"
-updated: 2026-12-17
+  - "QuantConnect Research, Intraday Volume Periodicity, https://www.quantconnect.com/research/21066/intraday-volume-periodicity/"
+  - "Wu, L., Zhang, R. & Dai, Y. (2026), Spectral Volume Models: Universal High-Frequency Periodicities in Intraday Trading Activities, Management Science, 72(8), 6652–6685, https://doi.org/10.1287/mnsc.2024.06215"
+  - "QuantConnect, Spectral Tick-Flow Signal dataset documentation, https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/spectral-tick-flow-signal"
+updated: 2026-12-20
 summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。"
 ---
 
@@ -56,6 +59,15 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 
 ---
 
+## 4. 执行算法周期指纹：频谱成交量因子与 QC 实现
+
+- **机制**：机构执行算法（TWAP/VWAP 等）在秒至分钟规则间隔释放子单，会在日内成交量上留下可测的周期；Wu, Zhang & Dai 对日内成交量序列做频谱分解，提取主导周期 `volume_dominant_period_seconds` 与单频率解释的方差占比 `volume_variance_explained`（0→1，越大越机械周期）；信息不对称解释下周期性交易含更多信息，要求更高预期收益（QC 转述论文）。
+- **数据集**：QuantConnect `Spectral Tick-Flow Signal` 每日发布上述两项与 `execution_score`（文档称对 tick 数据做 Fourier transform 找潜在交易节律，ExecutionScore 归一化最强周期大小）。
+- **QC 策略**：每周从过去美元成交额最大的 100 只美股中按 `volume_variance_explained` 取前五分位；用 3 个月 EMA 平滑 `execution_score` 得执行强度 $e_i$；权重 $r_i=1+e_i/\max_j e_j$，归一化 $w_i=r_i/\sum r_j$（长多、全仓，$r_i\in[1,2]$）；每周 8:00 ET 再平衡。
+- **结果**：2021-07 至 2026-07 Sharpe **0.792** vs SPY 买入持有 **0.406**；参数池（股票数 50–150 步长 25 × EMA 1–5 个月）=25 组全部胜基准；Sharpe 范围约 **0.57–0.83**、均值约 **0.68**；网格最优在边界（150 股 + 1 个月 EMA，约 0.83，为原文区间 0.57–0.83 的上限，未给精确值），默认 100 股 + 3 个月 EMA 不是 Sharpe 最大；EMA 从 1→2 个月 Sharpe 在所有股票数下急降，2 个月以上无清晰趋势；作者明确边界最优点更像搜索截断产物。
+
+---
+
 ## 失效方式与常见陷阱
 
 - **固定时间整点触发 TWAP**：如每分钟整点 `00秒` 准时发单，在加密与期货市场上会被掠夺性高频策略精准狙击，每一分钟都被提前抬价吃单。
@@ -63,6 +75,7 @@ summary: "大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP
 - **在收盘/结算前最后 5 分钟强行赶进度**：若前期 POV 参与率设得太低导致尾盘堆单，最后几分钟被迫巨额市价清仓，造出最差执行价格。
 - **未在剧烈流动性枯竭时暂停拆单**：当盘口点差突然放大 5 倍以上时继续机械按 TWAP 发单，等于把筹码白送给趁火打劫的做市商。
 - **VWAP 基准考核诱发的逆向激励与自冲击（Madhavan, 2002）**：若执行台为追求“低于 VWAP 买入”而刻意延迟执行，在单边上涨行情中虽可能通过拉长执行窗口勉强贴近被推高后的 VWAP，却错失原始到达价造成巨大 Implementation Shortfall；且大单自身成交直接计入 VWAP 分母与分子，订单占当日成交量比例越高，VWAP 指标越容易掩盖真实冲击成本。
+- **周期指纹因子的样本与数据边界**：5 年短样本、网格最优点在边界（不可当稳定最优）、依赖 QC 专有数据集的字段与清洗、未验证剔除交易成本/借券；信息不对称理论未在策略中直接检验；算法周期可能随参与者/监管/算法升级而变。
 
 ---
 

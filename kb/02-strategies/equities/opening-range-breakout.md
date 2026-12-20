@@ -12,7 +12,8 @@ sources:
   - "Zarattini, C. & Aziz, A. (2023). *Can Day Trading Really Be Profitable?* SSRN 4416622."
   - "Zarattini, C., Barbon, A. & Aziz, A. (2024). *A Profitable Day Trading Strategy For The U.S. Equity Market.* SSRN 4729284."
   - "MK27MK/orb_paper_reproduction (MIT), orb/{strategy.py, portfolio.py} 源码审计"
-updated: 2026-12-10
+  - "QuantConnect Research, Opening Range Breakout for Stocks in Play, https://www.quantconnect.com/research/18444/opening-range-breakout-for-stocks-in-play/"
+updated: 2026-12-20
 summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。"
 ---
 
@@ -65,6 +66,12 @@ summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；�
 
 论文第 4 节证明，策略的真正边际收益来自 **Stocks in Play（相对成交量 RVOL 排序）**：只交易当日首 5 分钟成交量相对过去 14 日同窗口均量显著放大（如高 RVOL 头部标的，常见实盘门槛 $\text{RVOL} \ge 2.0$）且处于新闻/财报催化中的个股，剔除无催化剂的随机噪声突破。
 
+### 2.3 QC Stocks-in-Play 复现：1,000 股宇宙 + Top-20 RVOL（仅 2016 回测）
+
+- **宇宙**：`AddUniverse` 仅筛价格 >\$5（排除 SPY）并按美元成交额取前 **1,000** 只；ATR 阈值（默认如 \$0.50）在每日 `OnData` 的 Stocks-in-Play 筛股阶段再应用（策略参数网格另测 ATR \$0–\$2 与单位化 ATR>1%）。
+- **RVOL 与入场**：当日开盘前 5 分钟成交量 / 过去 14 日同一 5 分钟窗口平均成交量；每日开盘后（文章写 9:35 AM 在 `OnData` 中）先筛 `RelativeVolume > 1 && ATR > _atrThreshold`，再按 RVOL 降序取前 **20** 只（`OrderByDescending(RVOL).Take(MaxPositions)`）；开盘 K 线收阳则挂突破区间高点的买入停止单，收阴挂跌破低点的卖出停止单；止损设为入场价与 14 日 ATR 的函数（`entry - k*ATR`），按止损触发损失该标的获配额度（组合价值的约 1/20）的约 1%（`1% × TotalPortfolioValue / 20`，约总组合 0.05%）定手数，并受等权上限约束（单标的最大权重不超过 1/20 的等权仓位）。
+- **结果（仅 2016 年）**：Sharpe **2.396**、beta **-0.042** vs SPY 买入持有 Sharpe **0.836**；参数网格（区间时长 5–25 分钟步长 5 × 宇宙 500–1,500 步长 250）=25 组，**17/25（68%）** 胜基准；ATR 阈值 0–2 美元（步长 0.25）全部胜基准，Sharpe 1.5–2.7；把筛选改为 ATR > 价格的 1%（无量纲）后 Sharpe **2.237**、PSR **97%**；作者选择 5 分钟/1,000 股，因 1,000 股便于 10 分钟内回测，而原论文用约 7,000 股。
+
 ---
 
 ## 3. 开源复现审计与撮合陷阱（`MK27MK/orb_paper_reproduction`）
@@ -87,6 +94,7 @@ summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；�
 2. **高波动大幅跳空后的“Gap-and-Crap”陷阱**：个股隔夜跳空幅度超过 $1.5 \times \text{ATR}$ 后，开盘顺势追高往往正好承接隔夜获利盘的集中派发，首 5 分钟高点成为全天最高点。
 3. **空头端执行幻觉**：高 RVOL 催化剂股票里大量空头暴跌信号集中在小盘高波动股，实盘常常面临无券可借（No Locate）、高额借券费或触发 SSR（Short Sale Restriction / Uptick Rule）导致根本无法按回测价做空。
 4. **首分钟极端价差与跳空穿止损**：美股 `09:30–09:40` 的盘口价差通常是午盘的 3–5 倍，突破瞬间的市价止损单（Stop-Market）容易滑穿多档，把原本设计的 `1%` 单笔止损放大至 `1.5%–2.5%`。
+5. **QC 单年复现与绝对阈值尺度问题**：这是单一 2016 年回测（原论文回测 2016–2023）；宇宙与 ATR 绝对美元阈值存在跨价格尺度问题；未在正文建模借券费/滑点（对照第 3 节复现审计缺口）；与 ORB 基础版 0.48、2016–2023 全市场结论不可混用；RVOL 先过 `>1` 的相对量门槛后再取前 20，因此不会选到零量日，但仍可能纳入 RVOL 仅略高于 1 的低量噪声日；评论区另有复现者称其他年份表现较差（未核验）。
 
 ## 关联卡片
 
