@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **420** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **424** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -16,10 +16,10 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 132 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 23 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 73 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 24 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 32 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 63 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 64 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 22 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 41 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (291) · `crypto-perp` (209) · `futures` (208) · `multi-asset` (160) · `crypto-spot` (120) · `options` (56) · `fx` (40) · `commodities` (18) · `defi` (14) · `crypto` (12) · `fixed-income` (12) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (154) · `strategy` (113) · `architecture` (67) · `indicator` (28) · `case-study` (23) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (294) · `crypto-perp` (213) · `futures` (212) · `multi-asset` (162) · `crypto-spot` (121) · `options` (56) · `fx` (40) · `commodities` (18) · `defi` (14) · `crypto` (12) · `fixed-income` (12) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (158) · `strategy` (113) · `architecture` (67) · `indicator` (28) · `case-study` (23) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -221,6 +221,7 @@ python3 scripts/kb.py map
 | [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](kb/03-backtesting-validation/true-backtesting-and-portfolio-estimation.md) | `overfitting` | `concept` | `practitioner` | 不靠单点调参硬拦过拟合：用对称+只写协议压低默会与隐性拟合，再把输入收缩、跨品种池化、断点检验与成本扣减写进组合估计流程。 |
 | [实盘与回测偏差的系统排查手册](kb/03-backtesting-validation/live-backtest-discrepancy-debugging.md) | `reconciliation` | `checklist` | `practitioner` | 实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。 |
 | [市场体制识别与结构断点检验：HMM、CUSUM 与波动率分层](kb/03-backtesting-validation/regime-detection-and-structural-breaks.md) | `regimes` | `concept` | `peer-reviewed` | 金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。 |
+| [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md) | `robustness` | `concept` | `peer-reviewed` | 趋势与尾部策略天然由少数右尾赢家覆盖小额止损；把固定比例单边删尾均值当作期望估计会系统性低估真实正偏收益，固定小 Top-K 仅作集中度探针，须联合非正态 PSR、HHI、LOEO 与对称缩尾夏普审计。 |
 | [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](kb/03-backtesting-validation/event-study-methodology-and-pitfalls.md) | `statistical-tests` | `pitfall` | `peer-reviewed` | 把常规回测直接套在事件驱动策略上极易制造虚假高 t 值；标准事件研究必须严格区分估计窗与事件窗、用 CAR/BHAR 剥离市场 Beta、用日历时间组合或 Kolari-Pynnönen 修正横截面事件聚簇，并把信号时间戳精确钉死在公开接收秒级。 |
 | [合成金融数据、噪声照妖镜与极端压力情景](kb/03-backtesting-validation/synthetic-data-and-stress-scenarios.md) | `stress-test` | `concept` | `peer-reviewed` | 真实历史只有一次样本实现且可能缺失极端黑天鹅；通过合成受控人工序列检验策略逻辑、注入厚尾/闪崩压力情景与纯噪声照妖镜，可在实盘前暴露策略盲区。 |
 | [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](kb/03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md) | `validation` | `checklist` | `peer-reviewed` | 验收不能只看回测曲线：把前缀截断防前视单测、QuickCheck/Hypothesis 性质与差分测试、TOST 与时间一致置信序列（防连续偷看膨胀）、KS/W1 分布检查与危机相关压测固化进 CI。 |
@@ -239,10 +240,12 @@ python3 scripts/kb.py map
 | [被动指数重构、需求弹性与现代对手方实证账本：量化到底在赚谁的钱](kb/04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md) | `auctions` | `concept` | `peer-reviewed` | FTSE Russell 在 2026 年改制为半年度重构（6 月单次收盘成交 $553.9B），被动基金零跟踪误差约束制造巨量收盘竞价需求但传统公告效应大幅衰减；被动化崛起使美股需求更缺乏弹性 11%、盈余前信息减少 16% 并推高巨头估值，现代量化利润仍集中于四大可观测对手方资金池。 |
 | [中国商品期货专属微结构与交易制度：平今锁仓经济学、单边大保证金、扩板三板强减与交割月清零](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md) | `china-futures-institutional` | `concept` | `empirical` | 中国商品期货的独特摩擦不在 alpha 而在制度：平今惩罚费率催生锁仓盈亏平衡、单边大保证金改变隔夜成本、连续单边市扩板与三板强减截断趋势右尾、自然人交割月清零与夜盘错位跳空共同重写执行与风控边界。 |
 | [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md) | `counterparty-risk` | `concept` | `practitioner` | 成交量可零成本刷，未平仓合约每张都锁真实保证金；用日均量/核心储备与未平仓名义/核心储备两把尺子，以链上全额锁仓平台为基准识别刷量与储备口径粉饰；盈利后的冻结、回滚与和解是更直接的对手方风险。 |
+| [永续合约标记价触发止损的双刃剑：EMA 滞后穿仓、指数成分钳位与触发源切换](kb/04-execution-microstructure/perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md) | `crypto-perp` | `concept` | `practitioner` | 四所标记价合成与止损触发默认参数不同；HIP-3 单步钳位与本地盘口持续背离 CEX 时的 EMA 分路会让标记价滞后数十秒，防插针选 Mark、防滑点/瀑布选 Last 须按盘口深度、杠杆与闭市状态定量切换。 |
 | [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](kb/04-execution-microstructure/perp-mechanics-mark-adl-margin.md) | `crypto-perp` | `concept` | `practitioner` | 永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。 |
 | [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](kb/04-execution-microstructure/dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md) | `dark-pools` | `concept` | `empirical` | 美股场外成交 50.6% 中仅 18.7% 在 ATS（约全市场 9.5%）；暗池路由净节省取决于暗池成交概率与未成交追价漂移的权衡，防 Ping 靠 MAQ 与对手方分层；加密 Deribit Block RFQ 用无方向询价与 taker_rating 反钓鱼。 |
 | [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md) | `execution` | `concept` | `peer-reviewed` | 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。 |
 | [刻钟（含整点）边界后脉冲毒性、资金费结算尖峰与执行错峰调度（Jitter）](kb/04-execution-microstructure/bar-boundary-toxicity-funding-settlement-and-execution-jitter.md) | `execution` | `concept` | `empirical` | 加密永续在刻钟（含整点）边界后首 10 秒（`:00:00–:00:10`）与 8 小时资金费结算后 5 分钟出现成交与波动脉冲；费前毛收益均值远低于费率，不能当吃单 Alpha，而应作为按 Alpha 衰减率与名义节省权衡的动态执行错峰时钟。 |
+| [信号所与执行所分离：跨所价格发现（IS/CS）、瞬时基差跳脱与解耦净滑点](kb/04-execution-microstructure/cross-venue-signal-execution-decoupling-and-price-discovery.md) | `execution` | `concept` | `peer-reviewed` | 跨所价格发现由 IS/CS 与订单流共同成分度量；主所出信号、副所执行时，净损益须以信号所滞后漂移校正基差并扣滑点与资金费，不能把副所旧报价当成交基准。 |
 | [CTA 拥挤调仓足迹、换月冲击与执行跨度：波动率误差、信号翻转和平方根冲击权衡](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md) | `execution` | `concept` | `empirical` | CTA 拥挤执行不是笼统的抢跑：换手来自波动率估计误差与信号翻转双源，波动率飙升日常叠加全市场同向减仓；可预测换月在高流动性旗舰品种未必可抢跑，薄盘口才是踩踏现场，执行跨度须按平方根冲击与 Alpha 衰减权衡。 |
 | [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](kb/04-execution-microstructure/ems-parent-child-fsm-iceberg-and-crash-resumption.md) | `execution` | `architecture` | `practitioner` | 母单轨迹是连续函数，真实执行是离散异步报文；只有把数量守恒做成不变量、撤单未确认就不释放量、剩余量仅在终态归还，并叠加追赶封顶与恢复门禁，超额成交、追赶海啸与重启孤儿单才能在结构上被排除。 |
 | [被动追价执行微结构与 Maker-to-Taker 最优切换：非成交机会成本、脉冲控制与队列竞态](kb/04-execution-microstructure/limit-chasing-and-maker-to-taker-optimal-switching.md) | `execution` | `concept` | `peer-reviewed` | 被动追价不是省手续费的免费午餐：限价单须在队列、逆向选择与非成交惩罚间求解，追价失败后切换 Taker 的临界被动成交率可解析，且加密交易所的 Post-Only 拒单、量化规则与限频撤单预算构成硬边界。 |
@@ -358,6 +361,7 @@ python3 scripts/kb.py map
 | [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md) | `architecture` | `architecture` | `empirical` | 拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。 |
 | [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](kb/06-research-systems/zero-to-one-trading-system-blueprint.md) | `architecture` | `architecture` | `practitioner` | 从零搭交易系统而不重造轮子，关键是把范围严格三分：交易所适配器、指标内核、统计检验、队列仿真一律复用；PIT 数据、逐笔历史、低抖动 VPS 值得买；只有目标仓位到订单意图的翻译、幂等查单、对账循环、保护单绑定、硬风控网关与审计台账必须自己写。 |
 | [RD-Agent 与量化研究自动化层的定位边界](kb/06-research-systems/rd-agent-and-research-automation.md) | `automation` | `architecture` | `practitioner` | RD-Agent 不是直接接交易所的交易机器人，而是围绕“提假设→写代码→跑实验→看反馈→迭代”构建的研发自动化层；它必须架在诚实回测与严格反过拟合门禁之上。 |
+| [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](kb/06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md) | `capacity` | `concept` | `peer-reviewed` | 平方根冲击律给出中低频策略容量的闭式理论上限：净夏普随 AUM 按平方根下降，换手翻 4 倍令盈亏平衡容量降至 1/64，实际可部署容量还受单笔参与率与最薄腿有效流动性封顶。 |
 | [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](kb/06-research-systems/alternative-data-and-nlp-sentiment.md) | `data` | `architecture` | `peer-reviewed` | 另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。 |
 | [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](kb/06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md) | `data-engineering` | `architecture` | `peer-reviewed` | 历史回测天然享有全截面同时到齐的上帝视角，而实盘多标的推送必然乱序与迟到；必须基于事件时间 Watermark、完成屏障与不可变决策快照冻结截面，消除“历史排名 ≠ 实盘排名”的隐蔽失真。 |
 | [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md) | `data-engineering` | `architecture` | `practitioner` | 实盘行情接入的失败几乎都源于三件事：时间语义没固化、本地订单簿没做严格序列校验、在线与离线特征走了两套代码。三处都要用可复现的确定性契约把住。 |

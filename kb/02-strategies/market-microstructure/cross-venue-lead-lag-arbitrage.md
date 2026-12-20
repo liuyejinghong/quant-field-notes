@@ -15,7 +15,7 @@ sources:
   - "OKX Trading Server Migration Announcement (Hong Kong → Tokyo, updated 2026-06-12)；Tardis.dev OKX 文档（2026-08-04 起位于 AWS ap-northeast-1）"
   - "Bybit Official Migration Announcement (2026-11-12 08:00 UTC, AWS ap-southeast-1 → ap-northeast-1)；Tardis.dev Bybit 文档"
   - "AWS ap-northeast-1（apne1-az4）2025-04-15 电力中断与 Binance/KuCoin/MEXC 服务异常公告"
-updated: 2026-12-19
+updated: 2026-12-20
 summary: "同一资产在不同交易所存在毫秒至秒级价格发现滞后；进攻端靠 Taker 狙击慢盘口但受高费率墙、延迟悬崖与反毒流反制，更可持续的高阶用法是将其转为 0 费 Maker 的防御性公允价预言机。"
 ---
 
@@ -91,3 +91,4 @@ summary: "同一资产在不同交易所存在毫秒至秒级价格发现滞后�
 - [HFT 公司经济学与速度层级：单户 P&L 解剖与赢家通吃的延迟排名](../../04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md)
 - [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](../crypto/crypto-news-trading-latency-and-mm-defense.md)
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](../../04-execution-microstructure/multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md)
+- [信号所与执行所分离：跨所价格发现（IS/CS）、瞬时基差跳脱与解耦净滑点](../../04-execution-microstructure/cross-venue-signal-execution-decoupling-and-price-discovery.md)

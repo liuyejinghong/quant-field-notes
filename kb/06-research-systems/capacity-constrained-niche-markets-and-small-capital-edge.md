@@ -16,7 +16,7 @@ sources:
   - "Pástor, Stambaugh & Taylor (2015), Scale and Skill in Active Management, Journal of Financial Economics 116(1), 23-45"
   - "Novy-Marx & Velikov (2016), A Taxonomy of Anomalies and Their Trading Costs, Review of Financial Studies 29(1), 104-147"
   - "Frazzini, Israel & Moskowitz (2018), Trading Costs, SSRN Working Paper 3229719 (AQR, 19 years, 21 developed markets, ~1.7T USD real executions)"
-updated: 2026-12-14
+updated: 2026-12-20
 summary: "大资金是屏障而非对手：机构受规模报酬递减与固定成本下限约束，但 Frazzini 等实证显示其在主流因子上真实冲击成本低约一个数量级；小资金的结构性空间只在容量低于机构固定成本下限的缝隙里。"
 ---
 
@@ -128,3 +128,4 @@ Frazzini, Israel & Moskowitz (2018, SSRN 3229719) 用 AQR **19 年、21 个发�
 - [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](../02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](../04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md)
 - [国内外量化研究与策略平台情报图谱](global-and-china-quant-research-portals-landscape.md)
+- [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](strategy-capacity-ceiling-and-sqrt-impact-decay.md)

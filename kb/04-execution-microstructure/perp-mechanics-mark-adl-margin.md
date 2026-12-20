@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Major crypto derivatives exchange specifications (desensitized engineering synthesis)"
   - "Empirical liquidation & ADL mechanics documentation"
-updated: 2026-12-11
+updated: 2026-12-20
 summary: "永续合约的强平与未实现盈亏不按最新成交价而是按标记价格结算；大仓位面临阶梯维持保证金率攀升，极端插针行情下保险基金耗尽将触发盈利方强制自动减仓 ADL。"
 ---
 
@@ -70,3 +70,4 @@ summary: "永续合约的强平与未实现盈亏不按最新成交价而是按�
 - [CEX 手续费、费率层级与币种选择](cex-fees-and-symbol-selection.md)
 - [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
 - [MEV、PBS 与 DEX-CEX 套利机制](mev-pbs-and-orderflow-protection.md)
+- [永续合约标记价触发止损的双刃剑：EMA 滞后穿仓、指数成分钳位与触发源切换](perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md)

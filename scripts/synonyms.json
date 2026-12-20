@@ -2735,5 +2735,32 @@
     "shared-margin-concurrency",
     "聚类风险平价",
     "联合保证金并发"
+  ],
+  [
+    "information-share",
+    "component-share",
+    "signal-execution-decoupling",
+    "信息份额",
+    "信号执行分离"
+  ],
+  [
+    "leave-one-episode-out",
+    "outlier-dominated",
+    "单笔极值",
+    "留一情景",
+    "右尾审计"
+  ],
+  [
+    "mark-price-stop",
+    "price-protect",
+    "标记价止损",
+    "止损滞后"
+  ],
+  [
+    "capacity-ceiling",
+    "break-even-capacity",
+    "bottleneck-leg",
+    "容量上限",
+    "最薄腿瓶颈"
   ]
 ]

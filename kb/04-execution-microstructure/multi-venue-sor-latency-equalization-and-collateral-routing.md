@@ -14,7 +14,7 @@ sources:
   - "SEC Regulation NMS，17 CFR § 242.611 与 § 242.600(b)，Adopting Release No. 34-51808（2005 年 6 月）：Rule 611 禁止穿越受保护报价；611(b)(5) 为 ISO 例外（同时向各场所投送 ISO 吃掉全部更优价受保护报价的显示量）；611(b)(8) 覆盖 flickering quotation 与亚秒报价变动的结构化例外"
   - "NASDAQ Equity Rule 4703：Reserve Order 与 Minimum Quantity（MinQty）属性，MinQty 阻止低于阈值的碎单 ping 成交"
   - "费率、深度折扣、标记修正与影子成本系数等具体取值均为从业者经验区间，须按场所费率表与实测标记数据校准"
-updated: 2026-12-13
+updated: 2026-12-20
 summary: "原始 NBBO 只是名义价格；真正的路由目标是费率与标记修正后的有效净价，再叠加到达时序约束、抵押品占用与资金费率的影子成本——所有成本项必须显式换算到同一报价币量纲再比较。"
 ---
 
@@ -302,3 +302,4 @@ flowchart TD
 - [多交易所统一抽象层的语义泄露与能力矩阵架构](../06-research-systems/multi-venue-adapter-semantic-leaks-and-capability-matrix.md)
 - [非对称减速带（Asymmetric Speed Bump）微观结构均衡、幽灵流动性与跨所负外部性](asymmetric-speed-bumps-and-fragmented-liquidity-externalities.md)
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md)
+- [信号所与执行所分离：跨所价格发现（IS/CS）、瞬时基差跳脱与解耦净滑点](cross-venue-signal-execution-decoupling-and-price-discovery.md)

@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **二阶实盘与研究专题 4 路并发扫库（4 槽 Gemini Stage 0 + Plan A++ 全流程）**（全库由 **420 张 → 424 张**，`STYLES.md` 保持 100% 覆盖），新增 4 张正交主卡并补齐 10 处双向互链：
+  - `exec-cross-venue-signal-execution-decoupling-and-price-discovery`（新建）：Hasbrouck (1995) IS / Gonzalo–Granger (1995) CS / Yan–Zivot (2010) 价格发现骨架、Makarov–Schoar (2020) 与 Alexander–Heck (2020) 加密跨所主导实证，以及信号所与执行所分离的四项净滑点分解方程。
+  - `bt-outlier-dominated-returns-and-right-tail-verification`（新建）：Lo (2002) / Bailey–López de Prado (2012 PSR) / Opdyke (2007) / Ledoit–Wolf (2008) / Taleb (2020) 厚尾夏普推断、盈利 HHI 与有效赢家数 $N_{\text{eff}}^{\text{win}}$、留一宏观情景（LOEO）及全样本 × 对称 Winsorized Sharpe 四象限联合判别。
+  - `exec-perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection`（新建）：Binance/Bybit/OKX/Hyperliquid Core & HIP-3 四所官方标记价与止损触发默认参数对照、EMA 基差滞后与 HIP-3 `1%` 单步钳位追赶时滞、以及防插针误杀 vs 瀑布滞后穿仓的定量切换不等式。
+  - `sys-strategy-capacity-ceiling-and-sqrt-impact-decay`（新建）：Tóth et al. (2011) / Donier et al. (2015) / Sato & Kanazawa (2025 *PRL* $\langle\delta^{(i)}\rangle=0.493\pm0.0050$) / Maitrier et al. (2025) 平方根冲击机械起源、净夏普衰减曲线与三种容量闭式上限（$A_{\text{BE}}, A_{\text{th}}, A_{\text{opt}}=\frac{4}{9}A_{\text{BE}}$）及最薄腿瓶颈。
+
 - **2026-12-20** `[expand]`：完成 **策略停时/单槽仲裁、非价格正交条件化、被动追价/整点毒性与跨资产联合保证金 4 路并发专题（4 槽 Gemini Stage 0 + Plan A++ 全流程）**（全库由 **415 张 → 420 张**，`STYLES.md` 保持 100% 覆盖），新增 5 张正交主卡并补齐 11 处双向互链：
   - `risk-optimal-stopping-scaling-out-and-single-slot-arbitration`（新建）：Kaminski–Lo (2014)/Lo–Remorov (2017)/Leung–Li (2015) 止损与分批止盈最优停时、Broadie–Glasserman–Kou (1997) 离散监测 $\beta\approx 0.5826$ 修正与 Kou (2002) 跳跃过冲、单槽互斥替换偏误 vs 连续 FDM + `buffer_size: 0.10`。
   - `strat-trend-conditioning-funding-crowding-and-asymmetric-risk`（新建）：永续资金费率跨周期年化标准化与平滑拥挤刹车（$m_{\min}>0$）、He et al. (`arXiv:2212.06888`) 偏离实证、跨资产龙头下行相关条件化、Liu–Tsyvinski–Wu (2022 *JF*) 非对称风险预算与 Bajgrowicz–Scaillet (2012 *JFE*) 纯技术过滤 FDR 证伪。

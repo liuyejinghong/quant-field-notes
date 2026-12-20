@@ -12,7 +12,7 @@ sources:
   - "Bailey et al. (2017), The Probability of Backtest Overfitting (CSCV/PBO), Journal of Computational Finance"
   - "Hansen (2005), A Test for Superior Predictive Ability (SPA), JBES"
   - "Companion open-source CLI & skill: https://github.com/liuyejinghong/overfit-guard"
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。"
 ---
 
@@ -59,3 +59,4 @@ summary: "单看全样本复利收益和夏普极易自欺；任何策略改动�
 
 - [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](true-backtesting-and-portfolio-estimation.md)
 - [LPPLS 泡沫奇点做空：混合参数拟合、物理约束与回撤风险](../02-strategies/equities/lppls-bubble-singularity-shorting.md)
+- [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](outlier-dominated-returns-and-right-tail-verification.md)

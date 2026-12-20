@@ -12,7 +12,7 @@ sources:
   - "Peter R. Hansen (2005), A Test for Superior Predictive Ability, JBES"
   - "Ernst, M. D. (2004). Permutation Methods: A Basis for Exact Inference. Statistical Science, 19(4), 676–685."
   - "Timothy Masters, Permutation and Randomization Tests for Trading System Development"
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。"
 ---
 
@@ -102,3 +102,4 @@ summary: "单条回测曲线的夏普和回撤极度依赖历史偶然路径；�
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
 - [回测指标体系深度解析](risk-adjusted-metrics-deep-dive.md)
+- [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](outlier-dominated-returns-and-right-tail-verification.md)

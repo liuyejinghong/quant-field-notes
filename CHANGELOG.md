@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（420 篇）
+## Unreleased · 2026-12-20（424 篇）
 
+- **新增（跨所信号执行分离、单笔极值右尾审计、标记价止损滞后与平方根冲击容量上限 4 篇 + 10 处双向互链）**：`exec-cross-venue-signal-execution-decoupling-and-price-discovery`、`bt-outlier-dominated-returns-and-right-tail-verification`、`exec-perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection`、`sys-strategy-capacity-ceiling-and-sqrt-impact-decay`
 - **新增（趋势停时/单槽仲裁、非价格条件化、被动追价/整点毒性与联合保证金 5 篇 + 11 处双向互链）**：`risk-optimal-stopping-scaling-out-and-single-slot-arbitration`、`strat-trend-conditioning-funding-crowding-and-asymmetric-risk`、`exec-limit-chasing-and-maker-to-taker-optimal-switching`、`exec-bar-boundary-toxicity-funding-settlement-and-execution-jitter`、`risk-cluster-risk-parity-letf-reversion-and-shared-margin-concurrency`
 - **新增（CTA 机构生态、权威基准与资金/复制机制 2 篇）**：`strat-cta-industry-landscape-benchmarks-cot-and-database-biases`（机构流派与数据信噪比分层、SG/BTOP50 编制细则、CFTC COT/TFF 拥挤度与数据库偏差实证）、`strat-cta-notional-funding-collateral-yield-and-replication-etfs`（NFA 2-34 名义资金杠杆/费率放大、抵押品现金收益拆解与 DBMF/KMLM 复制机制边界）
 - **优化与合入（2 张存量升级 + 6 处双向互链）**：深度升级 `strat-turtle-donchian-breakout`（修正 1N/2N 止损笔误、满载 4 Units `5.0%` 与跳空穿仓推导、Last-Trade Filter 与历史回撤消融、后海龟向连续 CTA 桥接），更新 `sys-pysystemtrade-architecture` 至 `pst-group/pysystemtrade` 最新维护现况
