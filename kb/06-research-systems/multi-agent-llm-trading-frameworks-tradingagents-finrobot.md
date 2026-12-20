@@ -12,6 +12,7 @@ sources:
   - "TauricResearch/TradingAgents (GitHub, Apache-2.0) — 仓库与源码审计：README.md、package.json、src/agents/loop.ts、CHANGELOG.md（实测 126,835 stars）"
   - "Yang et al. (2024), FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models, arXiv:2405.14767v2 (q-fin.ST, 27 May 2024; comments FinRobot Whitepaper V1.0)"
   - "AI4Finance-Foundation/FinRobot (GitHub, Apache-2.0) — 源码审计：README.md、finrobot_autogen/finrobot/agents/workflow.py、finrobot_desktop/finrobot/engine/backtest/{strategy_agent,backtrader_adapter}.py（实测 8,618 stars）"
+  - "Qiyu Zhang (2026), Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree, arXiv:2611.38503v1"
 updated: 2026-12-20
 summary: "TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。"
 ---
@@ -123,6 +124,7 @@ FinRobot（Yang et al., 2024, `arXiv:2405.14767v2`，comments 为 FinRobot White
 - **仓库定位已变但历史未审计**：当前 TradingAgents 1.0.3 是 research CLI 且明言不下单，但本卡未读 git 历史，不能断言旧辩论交易代码被删除或从未存在；引用“126k stars”也不等于实盘质量背书。
 - **FinRobot 没有执行实证**：论文只有四层平台蓝图与两个演示；仓库 `backtrader_adapter.py` 仅零摩擦美股、拒绝 A/HK，`strategy_agent.py` 为 70/30 样本内/外调参；README 的 agentic trading 描述不能当已实现券商下单。未穷尽全仓，不作“绝无实盘接口”的绝对断言。
 - **多 Agent 辩论的统计风险**：角色辩论产出的是文本叙事，不是经过 PIT 对齐、复权、交易成本与多重检验的统计证据；在未审计前，其历史净值不得作为配置依据，参见[LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)与[6 层反过拟合审计](../03-backtesting-validation/overfitting-six-layer-audit.md)。
+- **多家异构 LLM 投票 ≠ 独立陪审团**：即使不同模型零通信独立调用，错误相关仍可高达 $\rho=0.96$，三票有效独立票数仅 $n_{\text{eff}}=3/(1+2\rho)=1.03$；多数投票实测正确率 59.9% 对独立理论 64.9%，共同看多偏置 $b\to\infty$ 时 All-Buy 概率趋近 1、条件正确率趋近基准率。详见[相关陪审团与打分撕裂：Unanimously Bullish 的 LLM 交易信号审计](../03-backtesting-validation/llm-ensemble-correlated-bias-and-scoring-mismatch.md)。
 - **工程验证缺口**：研究原型缺少自动化前视截断单测、性质测试与纸盘-实盘等价验收；上线前须补[自动化验证矩阵](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)。
 - **未核实边界**：本卡不引用未核实的交易收益、机构采用率或券商执行能力；FinRobot 的 V1/V2 全仓接口与本卡未列出的其他实现均不外推。
 
@@ -136,3 +138,4 @@ FinRobot（Yang et al., 2024, `arXiv:2405.14767v2`，comments 为 FinRobot White
 - [6 层反过拟合与跨标的零重调审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)
 - [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)
+- [相关陪审团与打分撕裂：Unanimously Bullish 的 LLM 交易信号审计](../03-backtesting-validation/llm-ensemble-correlated-bias-and-scoring-mismatch.md)

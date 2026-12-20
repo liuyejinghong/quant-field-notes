@@ -12,7 +12,8 @@ sources:
   - "Berti, L., & Kasneci, G. (2025), TLOB: A Novel Transformer Model with Dual Attention for Stock Price Trend Prediction with Limit Order Book Data"
   - "Wallbridge, J. (2020), Transformers for Limit Order Books (TransLOB)"
   - "Nagy, P. et al. (2025), LOB-Bench: Benchmarking Generative and Predictive Limit Order Book Models"
-updated: 2026-12-10
+  - "Ke Wang & Yangyang Liang (2026), PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance, arXiv:2612.23048v1"
+updated: 2026-12-20
 summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–75% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。"
 ---
 
@@ -40,6 +41,7 @@ summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示�
 2. **基准数据集严重脱离现代实盘**：大量论文沿用 2010 年芬兰股市 5 只股票的 **FI-2010** 数据集（tick 极粗、流动性缓慢）；搬到现代加密永续或美股毫秒级逐笔盘口后，非平稳性与 Regime 切换极快，模型参数几周内就会显著退化。
 3. **推理延迟吃光 Alpha 半衰期**：LOB 信号衰减极快（50ms–500ms）。在 Python/PyTorch 上未做 ONNX/TensorRT/C++ 量化加速的 Transformer，单次推理 + 特征拼装耗时若超过 20–50ms，等算完发出订单时盘口早已跳走。
 4. **回测忽略排队优先权**：若用简化撮合假设“预测上涨时挂买一就能成交”，实盘会遭遇严重逆向选择——真正要大涨的盘口买一根本排不到你，能让你成交的恰好是模型猜错的那 32%。
+5. **预测榜单 ≠ 扣费后行动绩效**：PEG-Bench 在 90 天加密 LOB 六面板中 LightGBM 预测指标全胜，但 3 bps 费率下活跃榜首在 4/6 面板翻转，全部 3 个正领先估计的日级 95% 置信区间均跨零；预测准确率领先不能直接当作扣费后可交易优势，详见 [PEG-Bench 审计](../03-backtesting-validation/peg-bench-forecast-to-action-ranking-audit.md)。
 
 ---
 
@@ -69,3 +71,4 @@ summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示�
 - [Markout 曲线与逆向选择实证审计](../04-execution-microstructure/markout-and-adverse-selection-audit.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](../04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md)
 - [自回归扩散生成订单簿事件：事件分类头、流匹配与原子平滑](autoregressive-diffusion-orderbook-event-generation.md)
+- [PEG-Bench 审计：预测排名、扣费后行动映射与代理分数边界](../03-backtesting-validation/peg-bench-forecast-to-action-ranking-audit.md)

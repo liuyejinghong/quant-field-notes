@@ -13,7 +13,8 @@ sources:
   - "Rasmussen et al. (2025), Zep: A Temporal Knowledge Graph Architecture for Agent Memory, arXiv:2501.13956"
   - "getzep/graphiti (Apache-2.0) — graphiti_core 源码审计：EntityEdge、SearchFilters、normalize_future_temporal_bounds"
   - "LLMQuant/quant-mind (MIT) — 存量定位对照：带时间戳引用的类型化知识 ETL / RAG 层"
-updated: 2026-12-16
+  - "Aperiodic Quant reads weekly #1 (2026-11-27), https://blog.aperiodic.io/p/quant-reads-weekly-1-llm-trading-costs（博客二手汇总：75 篇含交易测试的 LLM 论文成本与窗口统计）"
+updated: 2026-12-20
 summary: "LLM 回测最大的前视不是特征错位，而是模型权重记住了训练截止日前已实现的历史；历史回测只能测出记忆存在的下界，绩效证据必须来自真截止日后或双时态 as_of 检索。"
 ---
 
@@ -119,6 +120,7 @@ $$E_t^{\text{PIT}} = \left\{ e \;\middle|\; \text{created\_at}(e) \le t,\ \text{
 - **伪截止提示不是技术护栏**：要求模型“忽略 2010 年后信息”或“假装现在是 2019 年”在伪截止实验中未阻止高准确率回忆；不能把提示词约束当作数据隔离。
 - **检索层与权重层需分开审计**：即使外部检索完全合规，模型仍可能用参数记忆补全上下文，因而必须做匿名化消融、实体遮蔽消融与真截止后检验的组合，而不是只检查 RAG 时间过滤。
 - **通用记忆基准不能替代金融验证**：DMR 与 LongMemEval 衡量的是对话记忆召回与延迟，不是因子收益、IC 或回撤控制；把 Zep 的对话基准成绩当作金融预测胜率属于指标错配。
+- **成本与窗口的行业汇总**：Aperiodic Quant reads weekly #1（2026-11-27 博客汇总）统计 75 篇含交易测试的 LLM 论文：51% 不扣交易成本、中位测试窗口 12 个月、仅 5 篇同时具备成本扣减 + 防泄露控制 + 试验次数报告。该数字来自博客二手汇总口径，未逐篇核验原始 75 篇调查方法、作者与清单；相关误差与打分口径撕裂见[相关陪审团与打分撕裂：Unanimously Bullish 的 LLM 交易信号审计](llm-ensemble-correlated-bias-and-scoring-mismatch.md)。
 
 ---
 
@@ -131,3 +133,4 @@ $$E_t^{\text{PIT}} = \left\{ e \;\middle|\; \text{created\_at}(e) \le t,\ \text{
 - [PIT 特征存储：as-of join 与调度 DAG](../06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md)
 - [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR](../09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)
 - [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](llm-alpha-mining-process-audit-and-single-holdout.md)
+- [相关陪审团与打分撕裂：Unanimously Bullish 的 LLM 交易信号审计](llm-ensemble-correlated-bias-and-scoring-mismatch.md)

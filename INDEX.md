@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **432** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **435** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -16,10 +16,10 @@ python3 scripts/kb.py map
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 134 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 26 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 28 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 32 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 66 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 67 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 23 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 42 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (298) · `crypto-perp` (214) · `futures` (213) · `multi-asset` (163) · `crypto-spot` (121) · `options` (58) · `fx` (41) · `commodities` (18) · `fixed-income` (14) · `defi` (14) · `crypto` (12) · `prediction-markets` (9)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (115) · `architecture` (68) · `indicator` (28) · `case-study` (24) · `checklist` (19) · `pitfall` (17) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (299) · `crypto-perp` (214) · `futures` (213) · `multi-asset` (163) · `crypto-spot` (123) · `options` (58) · `fx` (41) · `commodities` (18) · `defi` (15) · `fixed-income` (14) · `crypto` (12) · `prediction-markets` (10)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (115) · `architecture` (69) · `indicator` (28) · `case-study` (24) · `pitfall` (19) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -208,6 +208,7 @@ python3 scripts/kb.py map
 | [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md) | `—` | `concept` | `practitioner` | 单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。 |
 | [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md) | `—` | `checklist` | `practitioner` | 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。 |
 | [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md) | `—` | `pitfall` | `practitioner` | 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。 |
+| [PEG-Bench 审计：预测排名、扣费后行动映射与代理分数边界](kb/03-backtesting-validation/peg-bench-forecast-to-action-ranking-audit.md) | `benchmark-audit` | `pitfall` | `empirical` | 预测指标领先不等于扣费后行动绩效领先：PEG-Bench 六面板中 LightGBM 预测全胜，但 3 bps 下 4/6 面板榜首翻转，正领先估计的日级 95% CI 全部跨零，且样本数缩放代理分不是年化夏普。 |
 | [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](kb/03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md) | `data-hygiene` | `pitfall` | `practitioner` | A 股最隐蔽的前视不在算子而在慢变量：用 2021 申万表回填 2014–2020、按报告期取财报、用最新指数成分或当前 ST 名称倒推历史；必须双时态行业映射、ann_date as-of、历史成分与状态表，并正确区分 PE 排序陷阱与 EP 口径。 |
 | [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md) | `data-hygiene` | `pitfall` | `empirical` | 非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。 |
 | [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) | `engine-design` | `architecture` | `practitioner` | 向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。 |
@@ -217,6 +218,7 @@ python3 scripts/kb.py map
 | [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md) | `engine-realism` | `pitfall` | `practitioner` | VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。 |
 | [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md) | `forensics` | `checklist` | `peer-reviewed` | 实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。 |
 | [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](kb/03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md) | `llm-validation` | `pitfall` | `empirical` | LLM 回测最大的前视不是特征错位，而是模型权重记住了训练截止日前已实现的历史；历史回测只能测出记忆存在的下界，绩效证据必须来自真截止日后或双时态 as_of 检索。 |
+| [相关陪审团与打分撕裂：Unanimously Bullish 的 LLM 交易信号审计](kb/03-backtesting-validation/llm-ensemble-correlated-bias-and-scoring-mismatch.md) | `llm-validation` | `pitfall` | `empirical` | 多家 LLM 独立调用不等于独立陪审团：错误相关 rho=0.96 时三票有效票数仅 1.03；同一份信号在逐次打分与美元组合打分下 Beta、Alpha 与显著性可以完全撕裂。 |
 | [回测路径的函数型数据分析：FoSR / Scalar-on-Function 回归、参考相对曲线与开源实现对照](kb/03-backtesting-validation/functional-data-analysis-backtest-paths.md) | `metrics` | `concept` | `empirical` | 夏普 / CAGR / MaxDD 把整条回测压成一个数，丢掉优势何时出现、何时反转、如何随基准状态变化；对窗口化净值曲线做 FoSR / SoFR 函数回归可量化策略对参考路径的条件反应度——只是方法学演示，不是 alpha 证明。 |
 | [低频估值的 NAV 平滑、去平滑与夏普虚高](kb/03-backtesting-validation/nav-smoothing-unsmoothing-and-sharpe-inflation.md) | `metrics` | `pitfall` | `peer-reviewed` | 低频或滞后估值会把真实收益做移动平均：期望不变、方差被压缩、自相关为正，夏普与 t 值被系统性放大；必须报告去平滑结果与滞后阶数、噪声放大的敏感性，不能只凭报告夏普或 t 值判断超额收益。 |
 | [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md) | `metrics` | `concept` | `empirical` | 夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。 |
@@ -388,6 +390,7 @@ python3 scripts/kb.py map
 | [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](kb/06-research-systems/live-oms-reconciliation-and-recovery.md) | `execution-frameworks` | `architecture` | `practitioner` | 本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。 |
 | [多交易所统一抽象层的语义泄露与能力矩阵架构](kb/06-research-systems/multi-venue-adapter-semantic-leaks-and-capability-matrix.md) | `execution-frameworks` | `architecture` | `practitioner` | 统一封装必然泄露场所语义；可靠做法不是把差异抹平，而是把差异变成显式的能力契约——能在启动时清楚说出“这个场所不支持什么”，并为每个不支持项声明降级或拒绝启动。 |
 | [Passivbot 架构审计：Rust 核心 DCA 机器人、动态间距、unstuck 认亏与回测真实度边界](kb/06-research-systems/passivbot-architecture.md) | `execution-frameworks` | `architecture` | `practitioner` | Passivbot 是 Rust 核心的多币种 DCA/马丁类机器人标杆：钱包敞口硬上限、次几何加仓、动态间距与 unstuck 认亏构成能活下来的风控骨架，但其 K 线穿价成交、同根先止盈后入场与净值下限强平三项假设使回测系统性偏乐观。 |
+| [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](kb/06-research-systems/prediction-market-live-reconciliation-overfills-and-settlement.md) | `execution-frameworks` | `architecture` | `practitioner` | BUY overfill（6 micro-shares；tick=0.001 +10、tick=0.01 +100）；#5962/#5951 合入，#5967 open PR、#4876 open RFC，#5375 not_planned 关闭；V2 pUSD/PositionManager。 |
 | [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](kb/06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md) | `execution-frameworks` | `architecture` | `practitioner` | QMT 是券商侧量化终端，miniQMT + xtquant 把它拆成 xtdata（行情，免交易登录）与 xttrader（交易）两个外部 Python 模块；接入前先读懂 T+1 可卖量、网关回报静默过滤与零成交量填充 K 线。 |
 | [FIX / SBE / ITCH 线协议与会话恢复：141=Y 陷阱、二进制编码对比与四级延迟调优 ROI](kb/06-research-systems/wire-protocols-fix-sbe-itch-and-latency-tuning-roi.md) | `execution-frameworks` | `architecture` | `practitioner` | 会话层错误比策略错误更贵：经典 TradFi FIX 中盘中 141=Y 会永久丢掉断线期间未收的成交，而 Binance Spot FIX 反向强制 141=Y 且不支持重传；SBE 用 blockLength 换前向兼容却带来悬空缓冲风险；延迟调优的 ROI 必须先用预算方程判定交易所侧占比。 |
 | [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md) | `factors` | `architecture` | `practitioner` | 加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。 |

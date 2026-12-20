@@ -10,7 +10,8 @@ sources:
   - "Bailey, D. H. & López de Prado, M. (2014), The Deflated Sharpe Ratio"
   - "Harvey, C. R., Liu, Y., & Zhu, H. (2016), ... and the Cross-Section of Expected Returns (t-stat >= 3.0)"
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, heavily restructured)"
-updated: 2026-12-11
+  - "Ke Wang & Yangyang Liang (2026), PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance, arXiv:2612.23048v1"
+updated: 2026-12-20
 summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。"
 ---
 
@@ -51,6 +52,7 @@ summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必�
 ## 3. 失效方式与常见误读
 
 - **错误年化口径虚增夏普**：对 24/7 加密货币用 $\sqrt{365}$ 还是 $\sqrt{252}$、对 1h 策略直接乘 $\sqrt{8760}$ 却忽略自相关与零仓位时段，都会严重扭曲夏普与 t-stat；推荐按**日频盯市净值**统一口径计算，并做 Newey-West HAC 修正。
+- **样本数缩放代理分不是年化夏普**：PEG-Bench 的 $S=\sqrt{\min(P,N)}\,\bar{p}/s_0(p)$ 中，模拟器传入 $P=365\times86400=31{,}536{,}000$，独立 `metrics.py` 默认 $P=252\times86400=21{,}772{,}800$；但 90 天 1 秒数据的单段（日期×资产-场所）$N \le 86{,}400$、映射实验 15 天×4 条流每秒 1 窗上界 $N \le 5{,}184{,}000$，均远小于两个 $P$，因此 $\min(P,N)\equiv N$，切换 $P$ 默认值对所有已发表数字零影响。只有在 $N>P$ 的超长样本中 $P$ 才会影响分数，且此时 $S=\sqrt{N}\,\bar{p}/s_0(p)$ 本质是逐窗代理损益的 $t$ 统计量，在两种时钟下都不等于年化夏普，不能把该代理分当年化夏普或跨面板收益指标。详见 [PEG-Bench 审计](peg-bench-forecast-to-action-ranking-audit.md)。
 - **把高杠杆复利总收益率当成优势**：同一策略加 5× 杠杆总收益率看似暴涨十倍，但对数风险调整收益与回撤比可能恶化；对比改进方案必须使用**等波动率或等 1m 最大回撤基准**。
 - **忽略基准 Beta**：牛市多头策略夏普 1.5 若 Beta = 1.2，剥离大盘后可能 Alpha 为负。
 
@@ -62,3 +64,4 @@ summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必�
 - [六层反过拟合审计框架](overfitting-six-layer-audit.md)
 - [风险调整收益指标深度解析](risk-adjusted-metrics-deep-dive.md)
 - [交易亏损病因体检（Trade Autopsy）](trade-loss-forensics.md)
+- [PEG-Bench 审计：预测排名、扣费后行动映射与代理分数边界](peg-bench-forecast-to-action-ranking-audit.md)

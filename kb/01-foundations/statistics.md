@@ -9,8 +9,8 @@ evidence: peer-reviewed
 sources:
   - "Lo, A. W. (2002). The Statistics of Sharpe Ratios. Financial Analysts Journal."
   - "Harvey, C. R., Liu, Y., & Zhu, H. (2016). ... and the Cross-Section of Expected Returns. Review of Financial Studies."
-  - "Bailey, D. H., & López de Prado, M. (2014). The Deflated Sharpe Ratio. Journal of Portfolio Management."
-updated: 2026-12-11
+  - "Bailey, D. H., & López de Prado, M. (2014). The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality. Journal of Portfolio Management 40(5), 94-107."
+updated: 2026-12-20
 summary: "量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。"
 ---
 
@@ -51,6 +51,8 @@ $$\sigma_{\widehat{\text{SR}}} = \sqrt{\frac{1 - \gamma_3\,\widehat{\text{SR}} +
 $$\mathbb{E}[\max_{1\le i\le N} \widehat{\text{SR}}_i] \approx \sigma_{\text{SR}}\left[(1 - \gamma)\Phi^{-1}\!\left(1 - \frac{1}{N}\right) + \gamma\,\Phi^{-1}\!\left(1 - \frac{1}{Ne}\right)\right]$$
 
 其中 $\gamma \approx 0.5772$ 为欧拉常数。仅尝试 $N=100$ 组参数，纯噪声的最大 $t$ 值期望即可超过 $2.5$。因此 Harvey–Liu–Zhu (2016) 提出横截面新因子门槛应从 $t > 2.0$ 提高至 **$t > 3.0$**，或直接采用 **Deflated Sharpe Ratio (DSR)** 与 **Benjamini-Hochberg (FDR)** 控制假发现率。
+
+Bailey & López de Prado (2014) 在 *Journal of Portfolio Management* 40(5):94–107 给出 DSR 的系统处理：上述 $\mathbb{E}[\max\text{SR}]$ 与 DSR 门槛都直接依赖有效试验次数 $N_{\text{eff}}$ 的估计。把高度相关或复制的变体当成独立试验会高估 $N_{\text{eff}}$，抬高 $\mathbb{E}[\max \text{SR}]$ 与 DSR 门槛、过度惩罚真实策略；反之低估 $N_{\text{eff}}$（例如漏记已做试验，或使用被复制变体拖低的 Galwey 计数）会压低门槛并提高假阳性率。$N_{\text{eff}}$ 的选型与单调性陷阱见[6 层反过拟合审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)。
 
 ### 4. 线性回归与 Alpha/Beta 分解
 

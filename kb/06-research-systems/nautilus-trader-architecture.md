@@ -10,7 +10,8 @@ evidence: practitioner
 sources:
   - "nautechsystems/nautilus_trader (LGPL-3.0)"
   - "0voice/Awesome-QuantDev-Learn"
-updated: 2026-12-10
+  - "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 Polymarket 相关 Issues/PRs #3221/#3450/#5939/#5962/#5951（已合入或已关闭修复）、#5967 open PR（Deposit Wallet reservation deadline）、#4876 open RFC、#5375 closed/not_planned（状态截至 2026-12-20）"
+updated: 2026-12-20
 summary: "NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。"
 ---
 
@@ -65,7 +66,7 @@ NautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱�
 ## 3. 失效方式与局限边界
 
 1. **撮合假设与真实排队延迟**：虽然 `SimulatedExchange` 支持 L2/L3 订单簿撮合与可配置延迟模型，但默认 L1/K 线模式仍无法精确还原真实微观队列位置（Queue Position），超低延迟做市研究应配合专门的队列仿真器（如 HftBacktest）。
-2. **适配器成熟度差异**：主流加密所（Binance、Bybit、OKX）与 IBKR/Databento 维护较活跃，但小众券商或链上 DEX 适配器仍需团队自行开发与维护断线重连边缘逻辑。
+2. **适配器成熟度差异**：主流加密所（Binance、Bybit、OKX）与 IBKR/Databento 维护较活跃，但小众券商或链上 DEX 适配器仍需团队自行开发与维护断线重连边缘逻辑。Polymarket 适配器已支持 v1 CTF 与 Protocol V2（CTFExchangeV2 / ExchangeV3、pUSD 6 位小数、PositionManager / Router 权限与 AutoRedeemer 权限单列），对账采用 authoritative fills，并已在 #5962 / #5951 处理 BUY overfill 恢复与顶层价校验；但 #5967 仍是 open PR（仅 Deposit Wallet reservation deadline 释放）、#4876 是 open RFC；#5375 于 2026-12-17 按 `not_planned` 关闭、无修复 PR，维护者保留现有非阻塞持久化模型，详见 [Polymarket 实盘对账卡](prediction-market-live-reconciliation-overfills-and-settlement.md)。
 3. **版本迭代较快**：核心 API 随 Rust 化迁移（从 Cython 逐步全面迁至 Rust/PyO3）仍在演进，生产升级需锁定版本并做完整回归。
 
 ---
@@ -79,3 +80,4 @@ NautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱�
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)
 - [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](pre-trade-risk-gateway-15c3-5-and-kill-switches.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
+- [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](prediction-market-live-reconciliation-overfills-and-settlement.md)

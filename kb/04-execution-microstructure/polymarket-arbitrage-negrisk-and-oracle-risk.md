@@ -12,7 +12,9 @@ sources:
   - "ImMike/polymarket-arbitrage, core/cross_platform_arb.py::{MarketMatcher (L168/L299/L344), CrossPlatformArbitrageEngine.__init__ (L592-609)}、core/risk_manager.py::RiskConfig、config.yaml 源码审计（gh api 读码记录）"
   - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）"
   - "FMZ Digest 10887, Polymarket 二元对冲套利：从思路到实盘的完整拆解, ianzeng123, https://www.fmz.com/digest-topic/10887（作者实盘/模拟自述，未经独立审计；Redeem 接口行为未独立核对官方文档）"
-updated: 2026-12-19
+  - "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 PR #5951（merged 2026-12-19）、#5967（open，Deposit Wallet reservation deadline）（状态截至 2026-12-20）"
+  - "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码"
+updated: 2026-12-20
 summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
 ---
 
@@ -87,6 +89,14 @@ maker_amount, taker_amount = to_token_decimals(raw_maker), to_token_decimals(raw
 ```
 
 卖单分支对称。隐式成本：份额向下、支付额按取整后的价格重算，实际成交比例 `makerAmount / takerAmount` 与下单意图有至多一个精度单位的偏差；对 1–2¢ 级别的 $\sum P$ 套利边缘，这个偏差与 tick 取整、费用一起决定"纸面边缘"能否落地。规则：套利边缘用 6 位整数最小单位计算，并把取整方向写进信号过滤条件，而不是用浮点。
+
+### 2.3 Protocol V2 双轨、pUSD 与顶层价陷阱
+
+Polymarket 正从 v1 CTF 走向双轨兼容：NautilusTrader 适配器文档同时描述 protocol v1 CTF 与 Protocol V2（`CTFExchangeV2` signed order structure、`ExchangeV3`）。V2 下 pUSD 为 6 位小数抵押代币；BUY 需要 ExchangeV3 的 max pUSD allowance，SELL / 仓位操作需要 PositionManager operator approval，Router / PositionManager 负责 split / merge / redeem，AutoRedeemer 权限单列；2026-05-04 起新账户使用 Deposit Wallet。授权到期值为 4,315 小时，文档称该周期为 180 天（4,320 小时），相差 5 小时；签名批处理 deadline 为 600 秒，默认 signed deadline 为 1,800 秒。
+
+链上成交解析还有一个与套利/对账直接相关的陷阱：有 `maker_orders` 时 venue 可能把未使用的顶层 `taker_price` 报成 1 或 0（无效价），而 maker 价格真实（如 0.001）。Nautilus PR #5951（2026-12-19 merged）只在存在 maker 匹配时跳过顶层价校验；无 matches 时仍报 `AdmissionError::Invalid`。不要因为顶层价无效就丢弃整笔成交，也不要把它当作所有多腿解析已完备的证明。
+
+`Polymarket/ctf-exchange-v2` 仓库为 BSL-1.1（Licensor Blockratize Inc.，`Additional Use Grant: None`，2030-03-27 转 MIT），仅可引用公开树结构、`MatchType` 枚举（`COMPLEMENTARY` / `MINT` / `MERGE`）与许可事实，不摘录或再分发源码；仓库树中也没有 PositionManager / AutoRedeemer 合约文件（未在 Nautilus 文档中核验到 `OracleAggregator` 这一名称）。实盘恢复路径与开放边界见 [Polymarket 实盘对账卡](../06-research-systems/prediction-market-live-reconciliation-overfills-and-settlement.md)。
 
 ---
 
@@ -187,3 +197,4 @@ leg2Price = SUM_TARGET - leg1Price
 - [凯利公式与仓位管理](../05-risk-portfolio/kelly-criterion.md)
 - [GitHub 量化开源生态全景与选型](../06-research-systems/open-source-quant-projects-landscape.md)
 - [量化数据源、券商 API 与数据卫生清单](../06-research-systems/data-sources-and-brokers.md)
+- [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](../06-research-systems/prediction-market-live-reconciliation-overfills-and-settlement.md)

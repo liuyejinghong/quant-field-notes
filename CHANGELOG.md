@@ -2,7 +2,12 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（432 篇）
+## Unreleased · 2026-12-20（435 篇）
+
+- **新增（PEG-Bench 预测榜单 vs 扣费后行动绩效审计）**：`bt-peg-bench-forecast-to-action-ranking-audit`（`arXiv:2612.23048v1` 与 `computational-decision-lab/peg-bench` MIT 源码核验：六面板 LightGBM 预测全胜但 3 bps 扣费后 4/6 面板活跃榜首翻转、正领先估计日级 95% CI 全部跨零、四类 Forecast-to-Action 映射与零换手 RR@1=1.000 陷阱、样本计数缩放代理分非年化夏普与 6 条实盘差异边界）
+- **新增（独立 LLM 相关买偏、陪审团坍缩与打分口径撕裂）**：`bt-llm-ensemble-correlated-bias-scoring-mismatch`（`arXiv:2611.38503v1`：三家 LLM 零通信错误相关 $\rho=0.96$、有效独立票数仅 $1.03$、三家同时调用的三票事件中 All-Buy 占比 `97.0%/95.6%`（一致事件中 `99.0%/97.1%`）；逐次打分 Beta `0.69` vs 美元组合 Beta `1.63`、MU+AMD 贡献超 100% 净利、账本价滞后 1 交易日审计）
+- **新增（Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 V2 权限边界）**：`sys-prediction-market-live-reconciliation-overfills-settlement`（`nautilus_trader` `#3221/#3450/#5939/#5962/#5951` 已修复链路、`#5967` 开放 PR / `#4876` 开放 RFC / `#5375` 于 2026-12-17 按 `not_planned` 关闭且无修复 PR、Protocol V2 `pUSD`/`PositionManager` 权限与 `ctf-exchange-v2` BSL-1.1 许可事实）
+- **优化与合入（9 张存量卡）**：`overfitting-six-layer-audit` 与 `statistics` 补 Vertox 有效检验次数三条要求、Index Curve 区间与 Galwey 复制单调性反例及 DSR 2014 精确锚点；其余 7 张卡补 PEG-Bench / LLM 相关误差 / Polymarket 实盘对账互链
 
 - **新增（公开量化信息源、交流社区与 2025–2026 热门流派地图）**：`sys-public-quant-communities-and-trend-map`（来源性质/信噪比与 P0/P1 优先级分列的信源表、五框架 GitHub 社区入口逐仓核实、六大讨论方向与既有深挖卡映射、周期性巡航白名单与失效边界）；合入 `sys-global-and-china-quant-research-portals-landscape`（新增“社区与信息流层”补充小节与双向互链）
 - **新增（LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 与 QuantaAlpha v4 的演化修订）**：`ind-llm-agent-alpha-mining-coco-alpha-and-quantalpha`（CoCo-Alpha 把 Alpha 挖掘建为 POMDP，用 alpha-skill 自蒸馏 + GRPO 训练单个 4B Agent；QuantaAlpha v4 用轨迹级 mutation/crossover 与语义一致/复杂度/冗余约束；如实记录 v1/v2→v3/v4 头条数字大幅下修、作者自报与 license=null 边界）

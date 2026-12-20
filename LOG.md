@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **2026-12 社区四大高信号线索扫库（GeminiDock Stage 0 × 4 + Plan A++ 外部双轨盲审）**（全库由 **432 张 → 435 张**，`STYLES.md` 保持 100% 覆盖），新建 3 张正交卡并增量合并/互链 9 张存量卡：
+  - `bt-peg-bench-forecast-to-action-ranking-audit`（新建）：PEG-Bench（`arXiv:2612.23048v1` / `computational-decision-lab/peg-bench` MIT）Eq.1–5、四类动作映射、3 bps 翻转与 CI 跨零边界。
+  - `bt-llm-ensemble-correlated-bias-scoring-mismatch`（新建）：Unanimously Bullish（`arXiv:2611.38503v1`）相关陪审团坍缩、Per-Call vs Dollar-Portfolio 打分撕裂与价格滞后 1 日审计。
+  - `sys-prediction-market-live-reconciliation-overfills-settlement`（新建）：Polymarket 6 位小数 BUY overfill、`nautilus_trader` `#5962/#5951` 已合入修复、`#5967` open PR / `#4876` open RFC / `#5375` closed（`not_planned`）边界与 Protocol V2 权限。
+  - 合入 9 张存量卡：Vertox（2026-12-14 博文预览）三条要求/Index Curve/Galwey 反例合入 `overfitting-six-layer-audit` + `statistics`（不独立建薄卡，SSRN 原文待公开后再评估）；其余 7 张存量卡按提案完成双向互链。
+
 - **2026-12-20** `[expand]`：完成 **公开量化信息源、交流社区与 2025–2026 热门流派地图整理（1 张新卡 + 1 张存量卡合入）**（全库由 **431 张 → 432 张**，`STYLES.md` 保持 100% 覆盖）：
   - `sys-public-quant-communities-and-trend-map`（新建）：四层信噪比信息源表（arXiv/SSRN/Quantpedia/Quantocracy/RobotWealth/Reddit/QuantConnect Forum/FMZ/聚宽·米筐·掘金/TradingView）、五框架逐仓社区入口核实（Issues 为主，仅 NautilusTrader 与 HftBacktest 开 Discussions）、2025–2026 六方向注意力地图与既有深挖卡映射、P0/P1/仅通知/拒收巡航白名单与五条失效边界。
   - `sys-global-and-china-quant-research-portals-landscape`（合入）：新增“社区与信息流层（补充）”小节并双向互链；同步更新 README 篇数、STYLES.md 覆盖、CHANGELOG.md、sources/README.md。

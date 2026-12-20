@@ -13,7 +13,8 @@ sources:
   - "freqtrade/freqtrade (GPL-3.0, stable): freqtrade/freqtradebot.py::cleanup L229-262、startup_update_open_orders L573-618、handle_insufficient_funds L661-685、handle_onexchange_order L687-760、create_stoploss_order L1601-1630、handle_stoploss_on_exchange L1637-1685、manage_trade_stoploss_orders L1693-1731、handle_trailing_stoploss_on_exchange L1734、manage_open_orders L1772-1803；freqtrade/persistence/migrations.py::set_sqlite_to_wal L351-355"
   - "pst-group/pysystemtrade (GPL-3.0, master): sysexecution/stack_handler/fills.py::process_fills_stack L23-381、stack_handler/checks.py::stackHandlerChecks L12-79、stack_handler/create_broker_orders_from_contract_orders.py::preprocess_contract_order L83-115、sysproduction/run_stack_handler.py L17-25、stack_handler/balance_trades.py::create_balance_trade L16-47"
   - "vnpy/vnpy (MIT): vnpy/trader/engine.py::OmsEngine L375-622；vnpy/vnpy_ctastrategy (MIT): vnpy_ctastrategy/engine.py L77/L103-110/L196-221/L693-699/L735-753/L846-861、template.py::get_variables L76-83 与 active_orderids L398/L485/L507"
-updated: 2026-12-19
+  - "nautechsystems/nautilus_trader (LGPL-3.0, develop): Polymarket Issues #3221/#3450/#5939 与 PR #5962/#5951/#5967、RFC #4876/#5375（状态截至 2026-12-20：#5967 open PR，Deposit Wallet reservation deadline 释放；#4876 open RFC；#5375 closed/not_planned，无修复 PR）"
+updated: 2026-12-20
 summary: "本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。"
 ---
 
@@ -132,6 +133,7 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 7. **"丢失"状态语义过载**：Hummingbot `OrderState` 没有 LOST，丢失 = `FAILED` + 旁路字典 `_lost_orders`；策略看到 `FAILED` 会按"被拒"处理而重发，而丢失单其实仍可能成交，#8576 正是这一语义缺口与异常路由缺口的叠加。
 8. **静默跳过**：PySystemTrade 锁品种后合约单静默不生成、Nautilus 跳过回看窗之前的缺失单只告警一次——这类"不打日志"的设计在故障时表现为订单莫名没发出去，运维必须另有"预期订单 vs 实际订单"的独立核对。
 9. **静态源码审计范围边界**：Nautilus 条件单绑定（`protection.rs`）、Hummingbot 非 Hyperliquid 连接器的异常路由、vnpy `StopOrder` 本地止损与 CTP 重连查询、ccxt / Lean / barter-rs 的事务处理均未读码，不作为本卡结论。
+10. **链上混合 CLOB 的合法小额 BUY overfill 例外**：Polymarket 链上份额为 6 位小数，签名 `makerAmount` / `takerAmount` 只锁定比例，价格改善与签名截断会让 BUY 实际成交份额略高于签名量（实测 6 micro-shares；tick=0.001 单次舍入步上界 +10 micro-shares，不含价格改善与多笔拆分）。若 OMS 把任何多出份额一律拒收，本地会停在 ACCEPTED 0 filled 而链上已持仓；Nautilus 以 `requires_authoritative_fills=true` 与恢复时点补记终态报告处理，且不开启 `allow_overfills`，详见 [Polymarket 实盘对账卡](prediction-market-live-reconciliation-overfills-and-settlement.md)。
 
 ---
 
@@ -162,3 +164,4 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](deterministic-event-replay-and-shadow-mirroring.md)
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](mock-venue-chaos-testing-and-invariant-assertions.md)
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](post-trade-clearing-drop-copy-and-four-way-reconciliation.md)
+- [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](prediction-market-live-reconciliation-overfills-and-settlement.md)
