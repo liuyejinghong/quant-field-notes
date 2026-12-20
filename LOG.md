@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **策略停时/单槽仲裁、非价格正交条件化、被动追价/整点毒性与跨资产联合保证金 4 路并发专题（4 槽 Gemini Stage 0 + Plan A++ 全流程）**（全库由 **415 张 → 420 张**，`STYLES.md` 保持 100% 覆盖），新增 5 张正交主卡并补齐 11 处双向互链：
+  - `risk-optimal-stopping-scaling-out-and-single-slot-arbitration`（新建）：Kaminski–Lo (2014)/Lo–Remorov (2017)/Leung–Li (2015) 止损与分批止盈最优停时、Broadie–Glasserman–Kou (1997) 离散监测 $\beta\approx 0.5826$ 修正与 Kou (2002) 跳跃过冲、单槽互斥替换偏误 vs 连续 FDM + `buffer_size: 0.10`。
+  - `strat-trend-conditioning-funding-crowding-and-asymmetric-risk`（新建）：永续资金费率跨周期年化标准化与平滑拥挤刹车（$m_{\min}>0$）、He et al. (`arXiv:2212.06888`) 偏离实证、跨资产龙头下行相关条件化、Liu–Tsyvinski–Wu (2022 *JF*) 非对称风险预算与 Bajgrowicz–Scaillet (2012 *JFE*) 纯技术过滤 FDR 证伪。
+  - `exec-limit-chasing-and-maker-to-taker-optimal-switching`（新建）：Cont–Kukanov (2017) 混合拆单、Cartea–Jaimungal (2015) LO+MO 脉冲控制（省 1–2.5× 价差）、Guéant et al. (2012)、Lo–MacKinlay–Zhang (2002) 首达模型证伪、Maker-chase vs Taker 盈亏平衡 $p_{\text{fill}}^*$ 与 Binance `-5022`/`UFR`/`ICR`、Hyperliquid `Alo` 限频竞态治理。
+  - `exec-bar-boundary-toxicity-funding-settlement-and-execution-jitter`（新建）：Kim–Hansen (2026) 刻钟/整点首 10s 脉冲（1.261× 笔数 / 1.323× 成交额 / 0.510 bps 预测远低于 5 bps 吃单费）、Alexander et al. (2021) 8h 结算 5m 尖峰、以及按 Alpha 衰减 vs 价差费率差的三级错峰路由。
+  - `risk-cluster-risk-parity-letf-reversion-and-shared-margin-concurrency`（新建）：Cheng–Madhavan (2009) & Avellaneda–Zhang (2010) 杠杆 ETF 日线路径非对称与 24/7 永续双层杠杆风险、López de Prado (2016) 加密簇+黄金聚类风险平价（CRP）、以及联合保证金危机相关性飙升强平缓冲不等式。
+
 - **2026-12-20** `[expand]`：完成 **CTA 机构生态/基准/资金机制与海龟法则实证演化专题（双路 Gemini Stage 0 + Plan A++ 全流程）**（全库由 **413 张 → 415 张**，`STYLES.md` 保持 100% 覆盖），新增 2 张正交主卡、升级 2 张存量卡并补齐 6 处双向互链：
   - `strat-cta-industry-landscape-benchmarks-cot-and-database-biases`（新建）：CTA 机构流派与研究网站信噪比三层框架、SG CTA/Trend/STTI/Trend Indicator 与 BarclayHedge BTOP50 官方编制细则、Bhardwaj-Gorton-Rouwenhorst (2014 *RFS* / NBER WP 14424) Lipper-TASS 四类偏差实证（剔除 `81.3%` 观测，夏普 `0.73 → 0.09`，1994–2007 费后净超额 `85 bps/年`）、NFA BASIC / Rule 2-34（IN 9054）及 CFTC Disaggregated COT（`Managed Money`）/ TFF（`Leveraged Funds`，含 backcasting 边界）。
   - `strat-cta-notional-funding-collateral-yield-and-replication-etfs`（新建）：Nominal Account Size 在 CFTC `17 CFR 4.35(a)(7)`（`68 FR 42964`）与 NFA Rule 2-34（IN 9054）下的监管分工与费率/回撤 $k$ 倍放大、Collateral Yield（含 $k m_{\text{nom}}<1$ 与保证金零息上界声明）、以及 DBMF（85 bps、周频再平衡）vs KMLM（22 品种、零股指、0.90%）复制机制与追踪误差边界。

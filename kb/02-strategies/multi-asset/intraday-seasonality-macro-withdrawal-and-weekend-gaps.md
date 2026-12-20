@@ -7,7 +7,7 @@ kind: strategy
 markets: [currencies, futures, equities, crypto-spot]
 tags: [intraday-seasonality, macro-announcements, liquidity-withdrawal, weekend-gap, fx, crypto, mean-reversion, microstructure]
 evidence: peer-reviewed
-updated: 2026-12-17
+updated: 2026-12-20
 summary: "定时宏观公告盘口抽离先于跳跃定价；FX 日内多峰与周末极值反转、加密短期负自相关均有样本边界，净收益必须扣除执行成本。"
 sources:
   - "Andersen, T. G., Bollerslev, T., Diebold, F. X. & Vega, C. (2003). Micro Effects of Macro Announcements: Real-Time Price Discovery in Foreign Exchange. American Economic Review, 93(1), 38-62."
@@ -175,3 +175,4 @@ Dao, McGroarty & Urquhart (2016, *Journal of Multinational Financial Management*
 - [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](../../06-research-systems/mtf-resampling-causality-trading-calendars-and-dst.md)
 - [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)
 - [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](../../04-execution-microstructure/rwa-24x7-perp-market-making-and-cross-world-hedging.md)
+- [整点 K 线边界毒性、资金费结算脉冲与执行错峰调度（Jitter）](../../04-execution-microstructure/bar-boundary-toxicity-funding-settlement-and-execution-jitter.md)

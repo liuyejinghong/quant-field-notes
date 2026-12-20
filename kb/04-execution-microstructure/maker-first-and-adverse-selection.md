@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "Practitioner execution design notes (desensitized engineering heuristics; verify on target venue with paired taker baseline)"
   - "Cont, Stoikov & Talreja (2010) / Avellaneda & Stoikov (2008) limit-order execution & adverse selection literature"
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "对中高换手策略，将开仓与计划止盈由市价 Taker 切换为受控的 Maker-First 被动限价，可通过降费与少跨价差改善净收益，但须对未成交机会成本与逆向选择做配对回放验证，且保护性止损严禁改被动单。"
 ---
 
@@ -59,3 +59,4 @@ summary: "对中高换手策略，将开仓与计划止盈由市价 Taker 切换
 - [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](us-equity-order-routing-pfof-and-internalization.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)
+- [被动追价执行微结构与 Maker-to-Taker 最优切换](limit-chasing-and-maker-to-taker-optimal-switching.md)

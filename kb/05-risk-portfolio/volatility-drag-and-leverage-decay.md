@@ -11,7 +11,7 @@ sources:
   - "Edward O. Thorp (2006), The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market"
   - "Cheng & Madhavan (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds"
   - "Robert Carver (2015), Systematic Trading"
-updated: 2026-12-17
+updated: 2026-12-20
 summary: "几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。"
 ---
 
@@ -98,3 +98,4 @@ $$g_p = \sum_i w_i g_i + \frac{1}{2}\left(\sum_i w_i\sigma_i^2 - \sigma_p^2\righ
 - [网格交易与马丁格尔的数学本质](../02-strategies/crypto/crypto-grid-trading.md)
 - [缓冲区与换手限速](buffering-and-turnover-speed-limit.md)
 - [杠杆 / 反向 ETF 尾盘再平衡流、跨资产耦合增益与非弹性市场边界](../04-execution-microstructure/leveraged-etf-rebalancing-flows-and-inelastic-markets.md)
+- [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md)

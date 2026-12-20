@@ -10,7 +10,7 @@ evidence: peer-reviewed
 sources:
   - "Liu, Y. & Tsyvinski, A. (2021). *Risks and Returns of Cryptocurrency.* Review of Financial Studies, 34(6), 2689-2727."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-17
+updated: 2026-12-20
 summary: "利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。"
 ---
 
@@ -94,4 +94,4 @@ Liu & Tsyvinski (2021) 在 2011–2018 年样本中报告，加密市场 1 周�
 
 ## 关联卡片
 
-[短周期 CTA、STTI 与反趋势策略谱系](../multi-asset/short-term-cta-stti-and-counter-trend.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](../../05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) · [时间序列动量（趋势跟踪）](../multi-asset/time-series-momentum.md) · [EWMAC 趋势预测](../multi-asset/ewmac-trend-forecast.md) · [加密因子（规模、动量）](crypto-cross-sectional-factors.md) · [312 与 519 加密连环强平复盘](../../07-postmortems-cases/case-crypto-312-and-519-cascades.md)
+[短周期 CTA、STTI 与反趋势策略谱系](../multi-asset/short-term-cta-stti-and-counter-trend.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](../../05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) · [时间序列动量（趋势跟踪）](../multi-asset/time-series-momentum.md) · [EWMAC 趋势预测](../multi-asset/ewmac-trend-forecast.md) · [加密因子（规模、动量）](crypto-cross-sectional-factors.md) · [312 与 519 加密连环强平复盘](../../07-postmortems-cases/case-crypto-312-and-519-cascades.md) · [趋势策略的非价格正交条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](trend-conditioning-funding-crowding-and-asymmetric-risk.md)

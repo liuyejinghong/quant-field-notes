@@ -10,7 +10,7 @@ evidence: practitioner
 sources:
   - "López de Prado, M. (2018). Advances in Financial Machine Learning. Wiley (Ch. 3 Meta-Labeling & Ch. 10 Bet Sizing)."
   - "Practitioner / empirical engineering synthesis (single-position state-machine path preservation, conditional down-sizing, and fixed minimal placeholder orders)"
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "在单仓位或反手互斥状态机中，二元硬过滤删信号会触发路径分叉与混杂归因；改用零路径偏移的条件缩仓或固定最小名义占位单，可在锁死交易路径的同时精准剥离低质风险敞口。"
 ---
 
@@ -109,3 +109,4 @@ $$\frac{\mu_B}{\sigma_B^2} < \frac{1 + m}{2} L$$
 - [离散整手组合取整与最低佣金约束](discrete-portfolio-rounding-and-lot-constraints.md)
 - [6 层反过拟合与跨标的零重调审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [平台无关的量化策略 7 步研究流水线](../08-agent-workflows/quant-research-pipeline.md)
+- [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](optimal-stopping-scaling-out-and-single-slot-arbitration.md)

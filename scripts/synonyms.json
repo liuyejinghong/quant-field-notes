@@ -2715,5 +2715,25 @@
     "dbmf",
     "kmlm",
     "nfa-2-34"
+  ],
+  [
+    "scaling-out",
+    "single-slot-arbitration",
+    "单槽仲裁",
+    "替换偏误"
+  ],
+  [
+    "limit-chasing",
+    "maker-to-taker",
+    "execution-jitter",
+    "被动追价",
+    "整点毒性",
+    "错峰执行"
+  ],
+  [
+    "cluster-risk-parity",
+    "shared-margin-concurrency",
+    "聚类风险平价",
+    "联合保证金并发"
   ]
 ]

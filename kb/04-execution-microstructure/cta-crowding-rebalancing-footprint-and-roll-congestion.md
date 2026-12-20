@@ -182,3 +182,4 @@ $$\frac{C_{\mathrm{imp}}(T_{\mathrm{exec}})}{2T_{\mathrm{exec}}} = \frac{\ln 2}{
 - [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](../02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md)
 - [回测引擎真实度 6 大通用失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [跨族群规则化资金流同步耦合与联合去杠杆反应函数](systematic-cohorts-coupled-flows-and-deleveraging.md)
+- [整点 K 线边界毒性、资金费结算脉冲与执行错峰调度（Jitter）](bar-boundary-toxicity-funding-settlement-and-execution-jitter.md)

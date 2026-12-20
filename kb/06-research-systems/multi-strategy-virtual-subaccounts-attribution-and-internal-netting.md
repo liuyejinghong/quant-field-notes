@@ -14,7 +14,7 @@ sources:
   - "Glosten, L. R. & Milgrom, P. R. (1985), Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders, Journal of Financial Economics 14(1)"
   - "CFA Institute, Dark Pools, Internalization, and Equity Market Quality（内部化、中点撮合与逆向选择分析）"
   - "分片窗口、残差阈值、转移定价延迟等具体数值为从业者经验参考区间，须按策略换手率与资金结构标定"
-updated: 2026-12-13
+updated: 2026-12-20
 summary: "多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。"
 ---
 
@@ -269,3 +269,4 @@ $$\Delta q_{s,i}^{\text{ADL}} = -\sigma\,\frac{\max(\sigma\, q_{s,i},\, 0)}{\sum
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](event-sourced-double-entry-trading-ledger.md)
 - [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](../05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)
+- [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](../05-risk-portfolio/cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md)

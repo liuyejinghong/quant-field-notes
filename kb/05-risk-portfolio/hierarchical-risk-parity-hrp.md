@@ -11,7 +11,7 @@ sources:
   - "Marcos López de Prado (2016), Building Diversified Portfolios that Outperform Out of Sample (HRP)"
   - "Marcos López de Prado (2020), Machine Learning for Asset Managers (NCO)"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
-updated: 2026-12-10
+updated: 2026-12-20
 summary: "HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。"
 ---
 
@@ -85,3 +85,4 @@ HRP 完全放弃了簇内优化与收益信息。NCO（嵌套聚类优化）在�
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
 - [拓扑数据分析（TDA）Mapper 聚类组合构建：PCA/UMAP 投影、DBSCAN 与层级配权](tda-mapper-clustering-portfolio-construction.md)
+- [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md)

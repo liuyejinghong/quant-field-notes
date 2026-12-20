@@ -13,7 +13,7 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "Robert Carver (2015), Systematic Trading"
   - "Osler, C. L. (2003). Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis. Journal of Finance, 58(5), 1791-1819."
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。"
 ---
 
@@ -97,3 +97,4 @@ $$\Delta \mathbb{E}[r \mid \text{MFE} \ge r_{\text{tp}}] = p_{\text{rev}}(\alpha
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
 - [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](../09-indicators-factors/smart-money-concepts-fvg-ob.md)
 - [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](intraday-prop-risk-dll-flat-overnight-and-session-gating.md)
+- [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](optimal-stopping-scaling-out-and-single-slot-arbitration.md)

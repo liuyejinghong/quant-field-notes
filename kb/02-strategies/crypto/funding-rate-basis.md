@@ -12,7 +12,7 @@ sources:
   - "Ackerer, D., Hugonnier, J. & Jermann, U. (2023/2024). *Perpetual Futures Pricing.* arXiv:2310.11771."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "FMZ Digest 10817, 现货-交割套利策略的实践探索：从理想到现实的那些坑 (2025-11-28), ianzeng123, https://www.fmz.com/digest-topic/10817（作者自述原型开发日志，未经独立审计）"
-updated: 2026-12-19
+updated: 2026-12-20
 summary: "单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。"
 ---
 
@@ -131,4 +131,4 @@ $$F_t=\frac{\kappa}{\kappa+\operatorname{sgn}(\iota-r)\,\gamma-r}\,S_t$$
 
 ## 关联卡片
 
-[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [永续合约机制：标记价格、ADL 与保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md) · [永续合约引擎黑盒：资金费率、标记价与清算瀑布](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md) · [FTX 2022 对手方风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md) · [加密货币趋势跟踪](crypto-trend-following.md) · [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](boros-funding-rate-spread-hedging.md)：补充固定利率/Spread 市场锁定跨所资金费率差与保证金错配边界。
+[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [永续合约机制：标记价格、ADL 与保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md) · [永续合约引擎黑盒：资金费率、标记价与清算瀑布](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md) · [FTX 2022 对手方风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md) · [加密货币趋势跟踪](crypto-trend-following.md) · [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](boros-funding-rate-spread-hedging.md)：补充固定利率/Spread 市场锁定跨所资金费率差与保证金错配边界。 · [趋势策略的非价格正交条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](trend-conditioning-funding-crowding-and-asymmetric-risk.md)
