@@ -136,3 +136,4 @@ O'Hara & Zhou（2021）记录了 2020 年 3 月的逆转。交易商削减库存
 - [跨资产信用到股票信息扩散](../multi-asset/credit-to-equity-and-cross-asset-spillovers.md)
 - [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)
 - [DV01、KRD 与凸性残差](../../05-risk-portfolio/fixed-income-risk-units-dv01-krd-convexity.md)
+- [Fallen Angels 强制卖出与 ETF 实现](fallen-angels-hy-forced-selling-and-etf-implementation.md)

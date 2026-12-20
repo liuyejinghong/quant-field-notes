@@ -14,7 +14,8 @@ sources:
   - "Lopez-Lira, A., & Tang, Y. (2026). Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models. Journal of Financial Economics, 184, 104335 (arXiv:2304.07619)."
   - "Sarkar, S. K., & Vafa, K. (2024). Lookahead Bias in Pretrained Language Models. Working Paper (preprint)."
   - "LLM scoring/calibration/chain-reliability algebraic primitives (closed-form checks; inspired by practitioner checklists, zero empirical market claims)"
-updated: 2026-12-19
+  - "RobotWealth, More of the Disease, Faster (What happens when you ask an LLM to find you an edge), https://robotwealth.com/more-of-the-disease-faster-what-happens-when-you-ask-an-llm-to-find-you-an-edge/"
+updated: 2026-12-20
 summary: "LLM 在投研中的真实风险不是『不会算』，而是预训练记忆带来的前视偏差与实体知识干扰；只有后训练截止窗口、实体/产品匿名化与冻结版本的成本后评估，才能作为可交易证据。"
 ---
 
@@ -134,6 +135,26 @@ Sarkar & Vafa (2024) 从另一个角度提供预训练语言模型存在前视�
 4. **胜率衰减检出样本量门槛**：该式为**单样本对固定基准 $p \approx 0.5$** 的样本量（若对比“改前 vs 改后”两独立样本，每臂样本量约翻倍）。在 $p \approx 0.5$（方差 $p(1-p) = 0.25$）、检测幅度 $\Delta p = 0.05$、单侧显著性 $\alpha = 0.05$（$z_{\alpha} \approx 1.645$）与功效 $1 - \beta = 0.80$（$z_{\beta} \approx 0.842$）的正态近似下，至少需要
    $$n \approx \frac{(z_{\alpha} + z_{\beta})^2 \cdot 0.25}{(\Delta p)^2} \approx 618.5 \;\Rightarrow\; 619 \text{ 笔交易}$$
    才能稳健区分胜率衰减与随机波动。短期几十笔回撤切勿频繁改 prompt，否则只是拟合噪声。
+
+---
+
+## 8. 机制思维与学习飞轮：LLM 加速的是容易的一半
+
+> **核心判断**：LLM 是工程效率倍增器，不是机制发现器；把研究循环外包给模型，等于只加速容易的一半而停掉会复利的那一半。
+
+正确的交易研究循环是**假设 → 测试 → 学习 → 迭代**：每一轮都积累对市场结构、对手方与约束条件的理解，使下一轮假设更好，这个飞轮可以复利。LLM 确实擅长工程层工作——清洗数据、写代码、设计实验、搭建与运行回测——但它不能替代机制判断。原因很直接：公共交易内容与学术语料大多在展示模式、信号与回测，几乎不写“对手方为何持续亏钱、受什么约束”，而这是判断 Edge 是否成立的第一问。
+
+因此该文把常见做法列为反模式：
+
+- **把“让 LLM 自建更多校验/回测框架”当解法**：模型能识别“机制研究被跳过”，却会立刻转向更多实现与回测，本质是“more of the disease, faster”——没有机制理解时，回撤期间无法判断该坐等、改参还是退出。
+- **用没有机制假设的模式拟合做交易依据**：一旦进入回撤，只能回头让模型再找一个模式，缺少可诊断、可修正的判断框架。
+- **把“找到好回测”误当成学习**：调参直到权益曲线漂亮的循环并不产生对对手方与约束的理解，也难以在样本外迁移。
+
+落地规则：
+
+1. **双门槛准入**：任何候选 Edge 必须同时具备可解释的机制假设与数据证据，缺一不得晋级。
+2. **预注册 kill gate（本卡延伸）**：在测试前写明失效条件与终止阈值，避免回撤后临时改口。
+3. **LLM 只做无决策权侧车**：用于清洗、编码、实验设计与可视化；机制判断、参数变更与上线决策由交易者保留并留痕（结合本卡第 6 节 PIT 去污染协议与第 7 节硬校验护栏）。
 
 ---
 

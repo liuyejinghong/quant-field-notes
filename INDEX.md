@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **409** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **413** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 125 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 129 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 23 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 71 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 30 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (286) · `futures` (205) · `crypto-perp` (203) · `multi-asset` (156) · `crypto-spot` (116) · `options` (55) · `fx` (40) · `commodities` (17) · `defi` (14) · `crypto` (12) · `fixed-income` (11) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (148) · `strategy` (108) · `architecture` (67) · `indicator` (28) · `case-study` (23) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (288) · `futures` (205) · `crypto-perp` (204) · `multi-asset` (156) · `crypto-spot` (117) · `options` (56) · `fx` (40) · `commodities` (18) · `defi` (14) · `crypto` (12) · `fixed-income` (12) · `prediction-markets` (8)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (148) · `strategy` (112) · `architecture` (67) · `indicator` (28) · `case-study` (23) · `checklist` (17) · `pitfall` (16) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -84,6 +84,7 @@ python3 scripts/kb.py map
 | [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](kb/02-strategies/crypto/crypto-news-trading-latency-and-mm-defense.md) | `crypto` | `strategy` | `practitioner` | 新闻交易的本质是对信息滞后群体抢先定价：从业者经验要求重点满足距一手源 60 秒内、突发、人气载体与盘面干净等判据，以官方原文核验真伪、分钟级持仓、约 1% 硬止损，同时防备做市商延迟探测与拓扑抢跑。 |
 | [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](kb/02-strategies/crypto/crypto-perp-dex-mechanism-arb-and-points-ev.md) | `crypto` | `strategy` | `practitioner` | Perp DEX 积分挖矿的账本只有两行：磨损率（手续费 + 双腿滑点 + 净资金费 / 单边交易量）与每分期望价值（FDV × 空投比例 / 总积分）；机制套利（负点差、亏损返还）半衰期极短，规则突变可让 EV 在两周内转负。 |
 | [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md) | `crypto` | `strategy` | `practitioner` | 股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。 |
+| [加密永续统计套利：特征、IC 衰减与信号合成](kb/02-strategies/crypto/crypto-stat-arb-features-ic-decay-and-combination.md) | `crypto` | `strategy` | `practitioner` | 加密永续 stat arb 先量化特征 IC、1–6 期衰减与互相关再合成（稳定性未量化）；示例仅为同收盘对齐、无成本、无换手约束的说明，不是可交易回测。 |
 | [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md) | `crypto` | `strategy` | `empirical` | 加密原生结构事件具备大资金难以下手的容量甜蜜区：Keyrock 16,000+ 次解锁实证显示 90% 解锁承压且团队断崖解锁均跌约 25%（须提前 30 天布局而非当日追空）；下架看多空 OI 偏斜，费用开关看现金流重估。 |
 | [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) | `crypto` | `strategy` | `peer-reviewed` | 利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。 |
 | [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) | `crypto` | `strategy` | `empirical` | 单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。 |
@@ -129,11 +130,13 @@ python3 scripts/kb.py map
 | [空头头寸信号](kb/02-strategies/equities/short-interest.md) | `equities` | `strategy` | `peer-reviewed` | 高空头头寸与高融券费率浓缩了知情卖空者的负面私有信息，使高做空股显著跑输而低做空股温和跑赢，但实盘直接跟空极易受 Special 高借券费、召回风险与散户逼空摧毁。 |
 | [短期反转](kb/02-strategies/equities/short-term-reversal.md) | `equities` | `strategy` | `peer-reviewed` | 买近期超跌、卖近期超涨的周度或月度横截面策略，经济本质是向非知情资金流提供流动性赚取隐含价差；毛收益看似惊人，但超高换手、买卖价差反弹幻觉与知情事件逆向选择是主要死因。 |
 | [规模（小盘股溢价）](kb/02-strategies/equities/size-small-caps.md) | `equities` | `strategy` | `peer-reviewed` | 纯市值排序的小盘股溢价在 1981 年公开后已基本消失且高度集中于高成本微盘股与一月效应，唯有剔除垃圾股（控制质量）或叠加流动性筛选，规模因子才重新显现稳健溢价。 |
+| [三角化统计套利：配对网络展平与单人运营经济学](kb/02-strategies/equities/triangulated-stat-arb-portfolio-of-mispriced-legs.md) | `equities` | `strategy` | `practitioner` | 把配对价差当作方向票，按质量、深度与一致性展平为个股多空组合；收益层级递减，80–90% 取决于配对池，单人最大障碍是配对池构建（含数据工程）。 |
 | [月末效应](kb/02-strategies/equities/turn-of-the-month.md) | `equities` | `strategy` | `peer-reviewed` | 股市历史超额收益高度集中在每月最后一个交易日至下月前三个交易日（TOTM），源于养老金与薪资固定日程的机械性资金流入；其独立夏普难以支撑高杠杆单跑，主要价值在于机构大额调仓择时与现金闲置增益。 |
 | [价值（账面市值比）](kb/02-strategies/equities/value-book-to-market.md) | `equities` | `strategy` | `peer-reviewed` | 账面市值比捕捉低估值资产的风险与行为溢价，但传统 B/M 因无形资产费用化与价格滞后而弱化，实盘须用 PIT 财报、无形资本调整、行业中性与质量过滤。 |
 | [零空间矩阵统计套利：子空间稳定性、Q/F 双统计量与整数保真度](kb/02-strategies/equities/zero-space-matrix-statistical-arbitrage.md) | `equities` | `strategy` | `practitioner` | 把配对升级为对数价格矩阵的零空间投影：先用 Marchenko–Pastur 上界、奇异值间隙与前后半窗主夹角锁定稳定因子/零空间分界，再用 Q/F 统计量、LOO 归因和整数保真度交易正交残差，并逐腿计资金费。 |
 | [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](kb/02-strategies/fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md) | `fixed-income` | `strategy` | `peer-reviewed` | 把提前偿付路径、OAS、TBA 交付选择和 Dollar Roll 隐含融资放进同一现金流账本，才能将 MBS 的票息收入与负凸性、CTD 和流动性风险分开。 |
 | [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](kb/02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md) | `fixed-income` | `strategy` | `peer-reviewed` | 公司债因子先用 DTS 中性化和 IPCA 找横截面补偿，再用可借券、CDS 条款、回购和 TRACE 成交成本判断毛优势能否变成净收益。 |
+| [Fallen Angels：评级迁移强制卖出与 ETF 实现](kb/02-strategies/fixed-income/fallen-angels-hy-forced-selling-and-etf-implementation.md) | `fixed-income` | `strategy` | `practitioner` | 被降级出投资级的 Fallen Angels 因评级委托被迫卖出而折价，可赚回归与信用溢价；FALN 适合长多表达，但须先扣久期错配与信用左尾。 |
 | [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](kb/02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md) | `fixed-income` | `strategy` | `peer-reviewed` | 把 OIS 折现、期限投影、通胀指数与波动率报价拆成可对账现金流，才能判断负利差或 BEI 错价是否覆盖保证金与资本约束。 |
 | [国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](kb/02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md) | `fixed-income` | `strategy` | `peer-reviewed` | 用平滑曲线定位券级偏离，以 PCA 配平蝶式的水平与斜率风险，再用逐券回购和凸性损益检验收敛能否兑现。 |
 | [A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 失真与 QDII 限购双杀](kb/02-strategies/market-microstructure/china-etf-pcf-cash-substitution-and-lof-qdii-arbitrage.md) | `market-microstructure` | `strategy` | `practitioner` | A 股 ETF 套利的边界不在溢价率而在 PCF：现金替代标志决定谁承担成分股买不到的成本，15 秒 IOPV 的现金项只是预估，真实结算是 T+1 公布的现金差额；LOF 再叠加深市双登记系统与限购，100 元申购遇 5 元最低佣金即 5% 瞬时损耗。 |
@@ -171,6 +174,7 @@ python3 scripts/kb.py map
 | [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md) | `options-volatility` | `strategy` | `empirical` | 0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。 |
 | [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md) | `options-volatility` | `concept` | `peer-reviewed` | 自动赎回与雪球发行人的经济头寸是 long DIP 减条件票息；障碍附近 DOP 消失、超调 Delta 回归与集中平多期货会把敲入事件放大为跨市场贴水踩踏，同时远期股息敞口在股息取消潮中二次冲击对冲账本。 |
 | [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) | `options-volatility` | `strategy` | `peer-reviewed` | 由看涨-看跌平价可知，同到期同行权价的备兑看涨（Covered Call）与现金担保看跌（CSP）风险收益完全等价，车轮策略并非无风险收租机器；AQR 实证将其拆解为权益风险溢价、波动率风险溢价及占总风险约 25% 却几乎零补偿的朴素反转赌注。 |
+| [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](kb/02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md) | `options-volatility` | `strategy` | `practitioner` | VRP 不是常数：30 日历日 IV 与 20 交易日 RV 的对齐可能影响结论；商品 ETF 代理 VRP 较高且分布更窄，个股期权因子受保证金与中点成交明显高估。 |
 | [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) | `options-volatility` | `strategy` | `practitioner` | 币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。 |
 | [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](kb/02-strategies/options-volatility/crypto-options-four-dimensional-selector.md) | `options-volatility` | `concept` | `practitioner` | 方向信号只决定 Delta 符号；同一方向下的加密期权必须按凸性（Gamma/Speed）、期限、IV 曲面残差与执行流动性四维过滤并排序，且在可成交 Ask 上计入成本与情景重定价。 |
 | [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) | `options-volatility` | `strategy` | `peer-reviewed` | 卖出宽基指数波动率并按权买入成分股波动率，保持整体 Vega/Delta 近似中性以收割指数隐含相关性持续高于实际相关性的相关性风险溢价；属于多腿高摩擦专业交易台策略，核心风险是危机期相关性趋近 1。 |
@@ -331,7 +335,7 @@ python3 scripts/kb.py map
 | [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md) | `sizing` | `concept` | `practitioner` | 杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。 |
 | [马丁格尔、定投 DCA 与反马丁加仓：有限资金破产数学与生产去毒化](kb/05-risk-portfolio/martingale-dca-anti-martingale-sizing.md) | `sizing` | `concept` | `practitioner` | 马丁格尔是“越亏越加倍”的反凯利仓位规则：有限资金下每周期期望为零或负，破产概率随可承受加倍次数指数下降却永不为零；定投 DCA 只降方差不造 Alpha，反马丁/金字塔才是与凯利同向的加仓方式。 |
 | [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md) | `tail-risk` | `concept` | `peer-reviewed` | VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。 |
-| [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md) | `turnover` | `concept` | `practitioner` | 调仓缓冲区只在目标仓位偏离超过阈值时拉回边界，可削减 30–60% 无效换手；限速规则则从源头拦截成本超标的快信号。 |
+| [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md) | `turnover` | `concept` | `practitioner` | 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。 |
 
 <a id="06-research-systems"></a>
 ## 06-research-systems · 量化系统与模型架构 (Research Systems, Models & Data)

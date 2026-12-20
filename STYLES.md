@@ -191,7 +191,7 @@
 - [分数阶差分：在平稳性与历史记忆之间寻找平衡](kb/01-foundations/fractional-differentiation.md)
 
 ### 4.2 配对、广义统套与商品加工价差
-- [配对交易](kb/02-strategies/equities/pairs-trading.md) · [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md)
+- [配对交易](kb/02-strategies/equities/pairs-trading.md) · [三角化统计套利：配对网络展平、一致性投票与单人运营经济学](kb/02-strategies/equities/triangulated-stat-arb-portfolio-of-mispriced-legs.md) · [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md)
 - [基于 Copula 尾部相依的非线性统计套利](kb/02-strategies/equities/copula-pairs-trading.md)
 - [PCA 统计套利](kb/02-strategies/equities/pca-statistical-arbitrage.md) · [零空间矩阵统计套利：子空间稳定性、Q/F 双统计量与整数保真度](kb/02-strategies/equities/zero-space-matrix-statistical-arbitrage.md)
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md)
@@ -304,7 +304,7 @@
 - [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md) · [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](kb/02-strategies/options-volatility/vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 
 ### 7.2 波动率策略谱系与交易台闭环
-- [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md) · [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md)
+- [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md) · [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](kb/02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md) · [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md)
 - [跨式 Straddle 与宽跨式 Strangle 波动率交易](kb/02-strategies/options-volatility/options-straddle-and-strangle.md) · [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md)
 - [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md) · [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) · [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md)
 - [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) · [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) · [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](kb/02-strategies/options-volatility/crypto-options-four-dimensional-selector.md)
@@ -332,7 +332,7 @@
 
 ### 8.2 CEX 与 Perp DEX 核心策略族
 - [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) · [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md) · [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](kb/02-strategies/crypto/boros-funding-rate-spread-hedging.md)
-- [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) · [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md) · [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md) · [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md) · [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](kb/02-strategies/crypto/24h-rollout-display-window-effect.md)
+- [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) · [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md) · [面向 CEX 中低频研究的加密因子层设计](kb/06-research-systems/crypto-factor-layer.md) · [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md) · [加密永续 Stat Arb 特征、IC 衰减与信号合成](kb/02-strategies/crypto/crypto-stat-arb-features-ic-decay-and-combination.md) · [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](kb/02-strategies/crypto/24h-rollout-display-window-effect.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md) · [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md) · [交易所新币上线高估值衰减与做空结构性风险](kb/02-strategies/crypto/crypto-new-listing-momentum-and-short.md)
 - [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](kb/02-strategies/crypto/crypto-news-trading-latency-and-mm-defense.md) · [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md)
 - [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](kb/02-strategies/crypto/crypto-perp-dex-mechanism-arb-and-points-ev.md) · [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md)
@@ -357,7 +357,7 @@
 
 - **风险度量底座**：[固收与利率组合风险单位：DV01、关键利率久期（KRD）与凸性残差](kb/05-risk-portfolio/fixed-income-risk-units-dv01-krd-convexity.md) · [主经纪商（PB）融资与组合保证金架构：Reg T / OCC TIMS / CME SPAN 2、140% 再抵押红线与 Equity TRS](kb/05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)
 - **国债、互换与基差套利**：[国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](kb/02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md) · [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](kb/02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) · [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](kb/02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
-- **信用债与抵押支持证券**：[公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](kb/02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md) · [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](kb/02-strategies/fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md) · [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md)
+- **信用债与抵押支持证券**：[公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](kb/02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md) · [Fallen Angels：评级迁移强制卖出与 ETF 实现](kb/02-strategies/fixed-income/fallen-angels-hy-forced-selling-and-etf-implementation.md) · [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](kb/02-strategies/fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md) · [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md)
 - **必读固收尸检**：[案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md)
 
 ---

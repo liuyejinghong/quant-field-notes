@@ -16,7 +16,8 @@ sources:
   - "Neville, H., Draaisma, T., Funnell, B., Harvey, C. R. & Van Hemert, O. (2021). *The Best Strategies for Inflationary Times.* Journal of Portfolio Management, 47(8), 8-37."
   - "Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. & Vrugt, E. B. (2018). *Carry.* Journal of Financial Economics, 127(2), 197-225."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-11
+  - "RobotWealth, Exponentially weighted covariance in an Equal Risk Contribution portfolio optimisation problem, https://robotwealth.com/exponentially-weighted-covariance-in-an-equal-risk-contribution-portfolio-optimisation-problem/"
+updated: 2026-12-20
 summary: "令股票、名义债券、通胀挂钩债与商品等大类资产对组合总方差的边际风险贡献相等，并辅以适度杠杆锚定目标波动率；本质是对杠杆厌恶溢价与全天候宏观分散化的系统收割，但极度脆弱于高通胀加息引发的股债同跌。"
 ---
 
@@ -133,6 +134,20 @@ $$C_t^{\text{bond}} \approx (y_t - r_f) - D_{\text{mod}}\,\Delta y_{\text{roll}}
 Asness, Frazzini & Pedersen (2012) 在 1926–2010 年美国及 1986–2010 年全球 11 国跨资产数据中验证，无杠杆与匹配波动率杠杆的风险平价组合夏普比率均显著高于传统 60/40 组合（美国长样本中风险平价夏普约 $0.60\text{–}0.75$，显著高于 60/40 的约 $0.45\text{–}0.50$），且在 2000 科网泡沫与 2008 金融危机中回撤仅为 60/40 的一半左右。然而必须清醒认识到：1981–2020 年美债收益率从 $15\%$ 单边跌至 $0.5\%$ 为债券超配提供了史诗级结构顺风；剥离债券长期降息红利后，风险平价在中性利率周期的合理长期夏普预期为 $0.45\text{–}0.65$。
 
 **通胀 regime 下的生存检验**：Neville et al. (2021) 用 1926 年以来 95 年、覆盖美国/英国/日本的数据，把 CPI 同比上行并突破 $5\%$ 的区间识别为通胀 regime（美国 8 段）。8 段美国通胀 regime 的平均年化实际收益为：被动股票约 $-7\%$、长期名义政府债（如 30 年期美国国债）约 $-8\%$、宽基商品约 $+14\%$（8 段全部为正，能源最强）、主动跨资产趋势跟踪约 $+25\%$（8 段全部为正）。黄金在通胀冲击期实际收益强、regime 外平淡；TIPS 能保住购买力但取决于起始实际收益率；股票因子中 Quality（QMJ，质量减垃圾）相对抗跌。对风险平价的含义是结构性的：四支柱里商品/黄金腿提供显著正实际收益、TIPS 视起始实际收益率可保值，而股票与名义债腿呈结构性负实际收益——“风险平价等于债券加杠杆”的简化版本在通胀期不是运气差，而是设计里缺了实物与通胀对冲腿。
+
+## ERC 的协方差估计：EWMA vs 滚动窗口（practitioner 实例）
+
+一个 5-ETF 日频 ERC 实例（TLT、SPY、GLD、VWO、EMB）对比两种协方差估计口径与等权基准（均未计交易成本）；表中“年化收益”为 `252 ×` 日均算术收益（非 CAGR）：
+
+| 口径 | 年化收益 | 年化波动 | Sharpe |
+| :--- | ---: | ---: | ---: |
+| EWMA 两两协方差（恢复协方差矩阵，非 PSD 时做最近 PSD 修复（`Matrix::nearPD`））→ 每日 ERC 权重 | 7.10% | 8.52% | 0.8333 |
+| 200 日滚动窗口协方差 → 每日 ERC 权重 | 6.78% | 8.62% | 0.7858 |
+| 等权对照（原文代码 `weight=100/3`） | 10.06% | 18.44% | 0.5456 |
+
+**等权对照口径**：原文代码对 5 资产组合使用 `weight=100/3`，即每资产 33.3%，5 资产合计权重 166.7%（5/3 杠杆）。将其去杠杆至总权重 1（即每资产 20%）后，年化收益约 6.04%、年化波动约 11.06%；Sharpe（`0.5456`）是尺度不变量，与杠杆倍数无关，因此“ERC 相对等权在 Sharpe 上占优”的比较结论仍成立，但表中 10.06%/18.44% 为 5/3 杠杆口径，不能直接与未加杠杆的 ERC 收益/波动逐项对比。
+
+结论：主要增益来自 ERC 相对等权的风险均衡，而非 EWMA 协方差估计本身；EWMA 相比滚动窗口只是小幅改进。原文代码设置 `lambda = 0.99`、`wdw = 200`（$2/(1-0.99) = 200$，样本 2008-01-01 至 2023-11-16）；$\lambda$ 越小权重越灵敏，换手与成本也越高（原文未计成本）。
 
 ## 失效方式与反面证据
 

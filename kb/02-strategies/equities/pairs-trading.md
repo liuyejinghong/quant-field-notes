@@ -14,6 +14,8 @@ sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "QuantConnect Research, Regime Switching Pairs Trading in the S&P 500, https://www.quantconnect.com/research/21678/regime-switching-pairs-trading-in-the-s-amp-p-500/"
   - "Yang, J.-W., Tsai, S.-Y., Shyu, S.-D. & Chang, C.-C. (2016), Pairs trading: The performance of a stochastic spread model with regime switching-evidence from the S&P 500, International Review of Economics and Finance, 43, 139–150, https://www.sciencedirect.com/science/article/abs/pii/S1059056015001860"
+  - "RobotWealth, Moneyball: Finding Undervalued Pairs Using Unconventional Metrics, https://robotwealth.com/moneyball-finding-undervalued-pairs-using-unconventional-metrics/"
+  - "RobotWealth, The Winter of our Pairs Trading Discontent: Problems, limitations, frustrations, https://robotwealth.com/the-winter-of-our-pairs-trading-discontent-problems-limitations-frustrations/"
 updated: 2026-12-20
 summary: "捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。"
 ---
@@ -34,6 +36,18 @@ summary: "捕捉经济同源双资产相对价差均值回归的经典市场中�
 配对交易利用**一价定律的弱形式（Weak Law of One Price）**：两家受相同共同风险因子驱动（相同行业、客户、原材料成本或同一控制主体）的资产，其对数价格线性组合应围绕均衡水平平稳波动。
 
 当某一只股票遭遇**非基本面临时资金流冲击**（如单只基金申赎、被动指数调仓、短线流动性缺口）时，两资产价差短暂拉开。套利者做空相对偏贵的一腿、做多相对便宜的一腿，对冲掉绝大部分市场与行业系统性 Beta 风险，通过向市场提供跨标的流动性并在价差收敛时平仓获利。
+
+## 直接度量配对质量与单人资本约束（practitioner）
+
+配对筛选的顺序应是**先经济同源、再直接度量**：先限定同行业或受共同风险因子驱动的标的，再直接度量两项与可交易收敛最相关的性质——① 标准化价格距离在历史上持续保持低位；② 窗口内模拟无摩擦均值回归收益较高，且两项指标在跨期上具有持续性。作者称配对选择本身约占整个配对交易效果的 80–90%。相比之下，滚动窗口上的协整系数与相关系数并不稳定，会剧烈摆动、变号甚至完全失效；其持续性须在数据中验证。下文滚动 252 日的 Engle-Granger/Johansen 属机构标准统计实现，但它的系数与筛选结果同样不能替代上述直接度量，只能作为验证与确认工具，其参数与筛选结果的持续性也必须在外样本中验证。
+
+单人交易的传统配对策略还受资本与摩擦约束：
+
+- **资金占用与信号丢弃**：管道可筛出约 100 个好配对，但常规保证金账户在给定资金下实际只能同时持有约 10–20 对。例如 \$100k 买力做 10 对等权即每对 \$10k、每腿 \$5k，基本打满。其余信号只能闲置。
+- **双腿占资但常仅一腿错价**：每对交易的预期收益通常只来自其中一腿的错价，另一腿只是定价上的对照；但两条腿都要占用资本。一次完整开平仓涉及双腿买卖，共 **4 次单边成交**，摩擦成本翻倍，而预期收益并未同步翻倍。
+- **单腿化的取舍**：只交易错价腿可降低交易成本并提高资金效率，但组合不再市场中性，引入净市场暴露与显著更高的收益方差；折中路径是把配对信号展平为个股多空组合，在组合层汇总多对信息并管理净敞口（展平为个股组合的机制见关联卡片）。
+
+> 以上为从业者经验与算术示例（非实证回测收益）；不同券商、账户规模与标的流动性会改变可交易对数与摩擦量级。
 
 ## 精确信号与统计检验流程
 
@@ -95,4 +109,4 @@ $$\ln P_{A,t} = \alpha + \beta \ln P_{B,t} + s_t$$
 
 ## 关联卡片
 
-[卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kalman-filter-pairs-trading.md) · [Copula 非线性统计套利](copula-pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [协整检验：Engle-Granger 与 Johansen](../../01-foundations/cointegration-engle-granger-johansen.md) · [Ornstein-Uhlenbeck 过程与均值回归半衰期](../../01-foundations/ornstein-uhlenbeck-half-life.md) · [Hurst 指数与方差比检验](../../01-foundations/hurst-exponent-and-variance-ratio.md) · [止损几何学与尾部成本](../../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md)
+[卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kalman-filter-pairs-trading.md) · [Copula 非线性统计套利](copula-pairs-trading.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [协整检验：Engle-Granger 与 Johansen](../../01-foundations/cointegration-engle-granger-johansen.md) · [Ornstein-Uhlenbeck 过程与均值回归半衰期](../../01-foundations/ornstein-uhlenbeck-half-life.md) · [Hurst 指数与方差比检验](../../01-foundations/hurst-exponent-and-variance-ratio.md) · [止损几何学与尾部成本](../../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) · [三角化统计套利：配对网络展平与单人运营经济学](triangulated-stat-arb-portfolio-of-mispriced-legs.md)

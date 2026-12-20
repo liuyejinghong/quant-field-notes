@@ -14,6 +14,7 @@ sources:
   - "QuantConnect Research, Harvesting the Volatility Risk Premium with a Dual VIX Signal, https://www.quantconnect.com/research/21143/harvesting-the-volatility-risk-premium-with-a-dual-vix-signal/"
   - "Zarattini, C., Mele, A. & Aziz, A. (2025), The Volatility Edge: A Dual Approach for VIX ETNs Trading, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5316487"
   - "QuantConnect Research, Reducing Option-Writing Risk with IV Rank and Strike Clusters, https://www.quantconnect.com/research/18766/reducing-option-writing-risk-with-iv-rank-and-strike-clusters/"
+  - "RobotWealth, The Volatility Risk Premium in a tumultuous market, https://robotwealth.com/the-volatility-risk-premium-in-a-tumultuous-market/"
 updated: 2026-12-20
 summary: "利用期权隐含方差系统性高于随后已实现方差的结构性保险溢价，通过现金担保卖出指数看跌期权或 Delta 对冲跨式组合收割 VRP；核心生死线在于严控杠杆与防范崩盘左尾跳跃。"
 ---
@@ -91,6 +92,13 @@ def size_short_put_spread(nav, spot, k_short, k_long, credit, max_risk_pct=0.05)
 - **保证金突变（SPAN / TIMS Margin Shock）**：危机爆发时券商不仅按市值扣减浮亏，还会同时将期权维持保证金要求上调 $2\times\text{–}3\times$；账面尚未击穿破产线却因保证金不足在绝对底部被券商强平，是实盘最常见的死法。
 - **数据需求**：完整历史期权链日度/日内快照（Bid/Ask、隐含波动率曲面、精确 Greeks、未平仓量）、日内高频标的收益（用于无偏估计已实现方差）以及无风险利率与股息率曲线。
 
+## 时变 VRP：高 VIX ≠ 高 VRP（practitioner 观察，2025-03-14）
+
+- **表面高波动不等于高溢价**：2024 年中以来 VIX 多次回到 20 上方，而 2024 年上半年大部分时间在 teens 区间；但 VIX 抬升同时伴随着已实现波动率抬升。按卖方口径 `VIX（月初）− 当月已实现波动（SPY 对数收益年化标准差）`，自 1990 年以来月度 VRP 均值为正，但 12 个月滚动平均 VRP 可以转负（近年曾出现）；该口径与本卡 Carr–Wu 口径符号相反（本卡 VRP = RV² − IV² < 0）。高 VIX 本身不代表卖波划算。
+- **做空波动率载体的复合爆炸风险**：VIXY（ProShares VIX Short-Term Futures ETF）持有短端 VIX 期货。原文展示两张口径不同的图，不能混读：① 从成立起做空 \$1,000 并将每日盈亏复利再投入（compounded by daily reinvestment），多数时间小幅赚钱，但波动率飙升时亏损呈灾难性放大；② 将敞口每日再平衡回固定 \$1,000 名义（rebalanced to constant \$1,000），单日盈亏不滚入次日仓位。
+- **风险应对**：作者（2025-03-14）自述当前波动率仓位小于平常、更有选择性地卖波，例如用 vol-of-vol 作为过滤条件，并查看相对不拥挤的期限结构区域。
+- **信息边界**：原文仅给图与定性描述，未给出具体 VRP 数值或回测统计，不外推为可实现收益保证。
+
 ## 学术与实证表现边界
 
 Carr & Wu (2009) 在 1996–2003 年美股数据中测得标普 500 月度方差风险溢价均值极为显著（年化隐含波动率长期高出已实现波动率约 $3\text{–}5$ 个百分点）。CBOE 标普 500 现金担保卖权指数（PUT Index，1986–2024 年）长期录得接近标普 500 的年化回报（约 $9\%\text{–}10\%$），但年化波动率仅为标普 500 的约 $65\%\text{–}70\%$，夏普比率高出约 $0.15\text{–}0.25$；然而其收益分布呈现显著负偏度（月度偏度 $<-1.5$）与高峰度，在剧烈崩盘中下跌速度与股票几乎同步。
@@ -109,4 +117,4 @@ Carr & Wu (2009) 在 1996–2003 年美股数据中测得标普 500 月度方差
 
 ## 关联卡片
 
-[VIX 期货基差](vix-futures-basis.md) · [离散度交易](dispersion-trading.md) · [期权偏度与尾部对冲](options-skew-and-tail-hedging.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [期权相对价值交易台闭环](relative-value-vol-trading-desk-workflow-and-sizing.md) · [SPX 0DTE 微结构与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md) · [0DTE 卖波策略与交易摩擦](0dte-short-vol-strategies-frictions-and-tail-risks.md) · [2018 波动率末日（XIV）复盘](../../07-postmortems-cases/case-volmageddon-xiv-2018.md)
+[VIX 期货基差](vix-futures-basis.md) · [离散度交易](dispersion-trading.md) · [期权偏度与尾部对冲](options-skew-and-tail-hedging.md) · [动态对冲的影子希腊字母与 RV 估计器](dynamic-hedging-shadow-greeks-and-rv-estimators.md) · [波动率曲面、远期方差与做市商 Gamma 流向](vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [期权相对价值交易台闭环](relative-value-vol-trading-desk-workflow-and-sizing.md) · [SPX 0DTE 微结构与做市商对冲流](spx-0dte-microstructure-and-dealer-hedging-flows.md) · [0DTE 卖波策略与交易摩擦](0dte-short-vol-strategies-frictions-and-tail-risks.md) · [2018 波动率末日（XIV）复盘](../../07-postmortems-cases/case-volmageddon-xiv-2018.md) · [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](cross-underlying-option-vol-premia-and-equity-option-factors.md)

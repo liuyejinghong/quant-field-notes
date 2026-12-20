@@ -17,7 +17,8 @@ sources:
   - "Harvey, C. R., Rattray, S., Sinclair, A. & Van Hemert, O. (2017), Man vs. Machine: Comparing Discretionary and Systematic Hedge Fund Performance, Journal of Portfolio Management, 43(4), 55-69"
   - "Canary execution-slippage power calculation: n = ceil(((z_alpha + z_beta) * sigma / delta)^2), known-sigma one-sided alpha=0.05, power=0.80"
   - "Stage thresholds (Shadow/Paper/Canary/Scaling numbers): heuristic starting values for practitioner calibration, not peer-reviewed constants"
-updated: 2026-12-12
+  - "RobotWealth, Why You Can't Tell if Your Strategy Stopped Working (Statistically Speaking), https://robotwealth.com/why-you-cant-tell-if-your-strategy-stopped-working-statistically-speaking/"
+updated: 2026-12-20
 summary: "孵化期的资金加码必须由执行层指标与序贯统计检验驱动，而不是由短期 Sharpe 驱动；人工干预则必须用双账本把“纯系统反事实”与“实际成交”分离，否则永远无法判断干预是护栏还是漏洞。"
 ---
 
@@ -114,6 +115,35 @@ $$C_t^- = \max\left(0,\ C_{t-1}^- + (\mu_0 - k - z_t)\right),\quad C_0^- = 0,\qu
 
 - **先标准化再喂检验**：$z_t = r_t / \hat{\sigma}_t$，波动率用因果估计（$t-1$ 及之前的样本），否则波动率骤升会被误判为均值下移；
 - **SPRT 的 $(\alpha,\beta)$ 与 CUSUM 的 $h$ 必须在孵化期之前写死**，不能看到报警频率后再调——那等于用同一批数据既拟合又验证。
+
+### 3.3 短窗统计盲区：21 天 t/KS 检验为何检不出衰减
+
+> **核心判断**：用一个月（21 个交易日）对五年数据做 t 检验或 KS 检验，检不出真实衰减是统计功效不足的高概率结果（原文参数下双侧 5% 功效约 5%，未拒绝概率约 95%），不是衰减不存在的证据；把 21 天二元检验当开关，一型/二型错误极不对称。
+
+以下为模拟口径而非市场实证：设策略真实年化漂移 10%、年化波动 20%，先模拟约 5 年（1,260 个交易日）日收益，随后 21 个交易日漂移降为 0、波动仍为 20%。
+
+| 量 | 数值 |
+| :--- | :--- |
+| 样本量对比 | $n_1 \approx 1260$ vs $n_2 \approx 21$ |
+| 日噪声 | $20\%/\sqrt{252} \approx 1.26\%$ |
+| 日漂移（10% 年化） | $0.10/252 \approx 0.04\%$ |
+| 日 Sharpe | $0.04/1.26 \approx 0.03$ |
+| Welch t 检验 | $p = 0.12$（$t \approx -1.6$），不显著 |
+| Kolmogorov–Smirnov 检验 | $p = 0.37$，比 t 检验更无功效 |
+| 样本翻倍（约两个月） | $p \approx 0.06$，仍不显著 |
+| 同一模拟中“死月”实际收益 | $+7.5\%$，仍击败前五年 93% 的月份 |
+| 月度波动换算 | 约 $5.8\%$ 标准差（$+7.5\% \approx 1.3\sigma$） |
+| 好月期望收益（漂移 10%） | 约 $+0.8\%$ |
+| 3,000 次模拟中位收益 | 约 $-0.06\%$，P90 约 $+7.4\%$ |
+| 3,000 次模拟击败历史月份比例 | 50% 的模拟击败 45% 历史月；16% 击败 80%；7.5% 击败 90% |
+
+机制解读：漂移 0.04%/日相对 ±1% 级日噪声过小，KS 检验只看分布形状差异、对小均值平移功效低于 t 检验；而 20% 年化波动对应约 5.8% 月度标准差，零漂移月份也能凭随机波动跑出 +7.5% 的“第二好月份”。二型错误（真实已失效却当噪声继续持有）比一型错误更贵，因为资本按几何级数衰减而非线性。
+
+工程结论：
+
+1. **不做 21 天二元 t/KS 检验**：短窗证据不应被用来宣布“策略死/没死”。
+2. **改用序贯/贝叶斯视角**：按日更新漂移信念（原文口径）；短窗止血靠 3.2 节 CUSUM 规则化减半，贝叶斯后验用于跨季资金权重（见第 4 节），而非一次检验后的开关。
+3. **模拟限定**：以上数值均为演示性模拟参数，不能反过来当作市场实证，也不能说“证明策略不会失效”。
 
 ---
 

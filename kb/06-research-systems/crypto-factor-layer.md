@@ -59,3 +59,4 @@ summary: "加密量化不应机械照搬股票因子库，而应以动量、波�
 - [Qlib 方法论深度评析与加密市场迁移](qlib-methodology-and-crypto-migration.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [永续合约引擎设计：钳位资金费算法、标记价中位数、保险基金与 ADL](../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
+- [加密永续 Stat Arb 特征、IC 衰减与合成](../02-strategies/crypto/crypto-stat-arb-features-ic-decay-and-combination.md)

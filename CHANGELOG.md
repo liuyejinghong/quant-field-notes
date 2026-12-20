@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（409 篇）
+## Unreleased · 2026-12-20（413 篇）
+
+- **新增（Wave 4：RobotWealth 免费长文精选 4 篇）**：`strat-fallen-angels-forced-selling-and-etf-implementation`、`strat-triangulated-stat-arb-portfolio-of-mispriced-legs`、`strat-cross-underlying-option-vol-premia-and-equity-option-factors`、`strat-crypto-stat-arb-features-ic-decay-and-combination`
+- **优化与合入（11 篇合入 9 张存量卡 + 5 处双向互链）**：补齐 `strat-pairs-trading`、`wf-rag-and-llm-in-quant-research`、`sys-strategy-incubation-decay-and-override-accounting`、`risk-buffering-and-turnover-speed-limit`、`strat-volatility-risk-premium`、`strat-overnight-vs-intraday`、`strat-relative-value-vol-trading-desk-workflow-and-sizing`、`found-sample-weights-and-uniqueness` 与 `strat-risk-parity`
 
 - **新增（Wave 3：Jane Street + QuantConnect + VN.PY A 级精选 5 篇）**：`sys-jane-street-performance-engineering`、`case-network-partition-six-bugs`、`sys-autoregressive-diffusion-market-data`、`strat-lppls-bubble-singularity`、`port-tda-mapper-clustering-portfolio`
 - **优化与合入（14 篇合入 11 张存量卡 + 10 处双向互链）**：补齐 `exec-latency-arbitrage-races-and-market-design`、`sys-ml4t-end-to-end-pipeline`、`strat-pairs-trading`、`exec-algorithms-twap-vwap-almgren-chriss`、`strat-options-parity-conversion-jelly-roll-dividend-play-and-box-financing`、`strat-lazy-prices-and-limited-attention-signals`、`strat-volatility-risk-premium`、`strat-opening-range-breakout`、`strat-low-volatility`、`ind-alpha158-and-expression-engines`、`strat-futures-roll-and-continuous-contracts` 与 `sys-china-futures-cta-engineering-vnpy`

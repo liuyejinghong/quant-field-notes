@@ -14,7 +14,8 @@ sources:
   - "Boyarchenko, N., Larsen, L. C. & Whelan, P. (2026-07-01). *The Disappearing Overnight Drift.* Federal Reserve Bank of New York, Liberty Street Economics. DOI: 10.59576/lse.20260701."
   - "Qiao, K. & Dam, L. (2020). *The Overnight Return Puzzle and the 'T+1' Trading Rule in Chinese Stock Markets.* Journal of Financial Markets, 50, 100534."
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, adapted and restructured); 反例源码审计：chungderson/PUBLIC-overnight-drift"
-updated: 2026-12-10
+  - "RobotWealth, Kris Longmore (2024-05-31), Revisiting Overnight vs Intraday Equity Returns, https://robotwealth.com/revisiting-overnight-vs-intraday-equity-returns/"
+updated: 2026-12-20
 summary: "将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。"
 ---
 
@@ -74,6 +75,14 @@ Boyarchenko, Larsen & Whelan 在 2023 年 *Review of Financial Studies* 论文�
 | 末小时（`15:15–16:15` ET）相对成交量失衡（RSV）252 日滚动标准差 | **`6.5%`** | **`2.9%`**（**离散度压缩过半**） |
 
 **消失的根本原因**：按作者的库存风险定价框架，当美股尾盘最后 1 小时的订单失衡离散度腰斩（市场流动性吸收效率提升、尾盘对冲机制演变与策略拥挤共同作用），做市商隔夜被迫承接的极端单边库存风险大幅降低，因此不再要求高额的欧盘开盘风险溢价。
+
+### RobotWealth 2024 复核：隔夜主导仍在（SPY 2000-01-01 至 2024-05-30 全历史累计图）
+
+作者于 2020 年 5 月疫情期首次观察美股隔夜与日内收益，并于 2024 年用 SPY 数据复核：样本为 SPY 2000-01-01 至 2024-05-30 全历史累计图（未单独统计 2020 年后区间；05-22 至 05-30 仅为 `tail()` 打印）。多数累计收益仍来自隔夜，最大的负收益也仍落在隔夜，支持“承担休市风险获得溢价”的解释。该结果仅作定性确认，原文未给长期年化或 Sharpe。
+
+复权口径下效应更明显；原文以 `Open`、`Close`、`Adj.Close` 命名，其 `Adj.Open = Open * (Adj.Close / Close)` 与第 2 节的 `adj_open` 同义，`r_intraday`/`r_overnight` 亦与第 2 节公式一致，此处交叉引用不重复列式。
+
+**口径边界**：该方法度量的是全隔夜 Close-to-Open 收益，不能与本卡第 1 节定义的美东 `2:00–3:00 a.m.` 期货欧盘窗口混淆；原文仅为图表复核，不能从中反读长期年化数字。
 
 ---
 

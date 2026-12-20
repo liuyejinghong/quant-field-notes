@@ -10,7 +10,8 @@ evidence: peer-reviewed
 sources:
   - "López de Prado, M. (2018). *Advances in Financial Machine Learning*. Wiley (Ch. 4)."
   - "stefan-jansen/machine-learning-for-trading (MIT)"
-updated: 2026-12-10
+  - "RobotWealth, A Simple Trick for Dealing with Overlapping Data, https://robotwealth.com/a-simple-trick-for-dealing-with-overlapping-data/"
+updated: 2026-12-20
 summary: "金融标签跨越多个连续时间步且彼此重叠，违反了经典 ML 的 IID 假设；通过并发度加权与序列自助抽样（Sequential Bootstrap）可防止高度冗余样本主导模型训练。"
 ---
 
@@ -60,6 +61,17 @@ $$\mathbb{P}(\text{抽取 } i) = \frac{\bar{u}_i^{(\Phi)}}{\sum_{j=1}^I \bar{u}_
    - 假设某日内策略在 1,000 根 15 分钟 K 线上共触发 400 次交易，平均每笔持有 12 根 K 线（共 $400 \times 12 = 4{,}800$ 个人-时活跃度）。
    - 若这些信号高度集中于行情剧烈波动的几个时段，平均并发度 $\bar{c}_t \approx 8$，则样本平均唯一性 $\bar{u} \approx 0.125$，**实际有效独立样本量仅有 $400 \times 0.125 = 50$ 条**！
    - 此时若不加约束地用 5 层深度树模型去拟合，过拟合几乎是必然的。
+
+## 滚动特征持续性检验中的重叠数据偏差（practitioner）
+
+30 日滚动波动率等窗口特征，今日估计与昨日估计共享 29/30 个观测数据。若直接把“今日特征 vs 昨日特征”做朴素散点图或滞后回归来检验持续性，会得到“设计出来的持续性”：点看上去高度相关，甚至呈现点沿弧线或小圈追逐的图形症状（这是相邻观测高度共享数据导致的伪迹）。
+
+**修正方法**：先计算特征，再做非重叠抽样，最后才滞后：
+
+- 每个窗口长度 $W$ 只保留每第 $W$ 个观测，例如 `dplyr::filter(row_number() %% 30 == 0)`，然后再计算滞后特征；
+- 或从偏移起点取另一组非重叠样本，例如 `row_number() >= 15` 后再按每 30 个筛选；可重复多个不同 offset 以评估稳健性。
+
+**代价与边界**：非重叠抽样会使有效样本量骤减；这只能消除测试中由共享窗口带来的伪持续性，不能声称消除所有序列相关。本节的非重叠抽样针对特征工程时的滚动窗口共享，而本卡前述的标签并发度加权与序列自助抽样针对训练标签重叠导致的样本权重与抽样偏差，二者应区分使用。
 
 ## 失效方式与常见误区
 

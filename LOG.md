@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **Wave 4：RobotWealth 免费长文精选 17 篇（Plan A++ 全流程）**（全库由 **409 张 → 413 张**，`STYLES.md` 保持 100% 覆盖），17 篇一手实战博文经去重分流为 4 张高密度新卡（全量 `evidence: practitioner`）+ 11 篇合入 9 张存量卡 + 5 处双向互链：
+  - `strat-fallen-angels-forced-selling-and-etf-implementation`（新建）：IG→HY 评级迁移机构强卖折价机制、FALN（0.25%、久期 4.76 年，2026-06-24）vs HYG（0.49%、久期 3.13 年，2026-12-09）久期错配（快照非同期不可推对冲比率）与长多/多空权衡，并严控 Diego Alvarez 转述研究（仅作者名，无标题/期刊）的样本外成本前 Sharpe 1.3 口径。
+  - `strat-triangulated-stat-arb-portfolio-of-mispriced-legs`（新建）：配对网络展平为个股错价组合三层框架、一致性投票 `|mean(sign)|` 与度-2 伪影、OLS/Ridge/Lasso 展平回归、top 10% 五档成本前 Sharpe 排序、第三层财报意外/成交量实盘衰减与单人运营经济学。
+  - `strat-cross-underlying-option-vol-premia-and-equity-option-factors`（新建）：ORATS 30 日历日 IV vs 20 交易日 RV 对齐（每 20 日去重叠仅用于散点图）、行业/商品 ETF（XLE/XLF/XLU/XLI/XLK/GLD/USO）近似 VRP 差异表（显式标注源文 `/100` 单位缺陷与卖方符号口径）、7 类个股期权横截面波动率因子与保证金/中点成交失真边界。
+  - `strat-crypto-stat-arb-features-ic-decay-and-combination`（新建）：加密永续 Stat Arb 候选特征机制、Binance 永续 `carry`/`momo`/`breakout` IC 1–6 期衰减与加权合成工作流（已确认 `momo` 实为名义 USDT 价格水平排序 bug：`close=9354.63`、`momo=9353.776`，读者 2024-03-09 指出后未修复，动量结论与 0.2 权重须重算；保留 4 次修订史）。
+  - 9 张存量精准合入与 5 处双向互链：补齐配对直接度量与单人资本低效、LLM 投研机制飞轮反模式、21 天 t/KS 短窗统计衰减盲区（3,000 次模拟分布）、7-ETF No-Trade Region 缓冲加宽、时变 VRP（高 VIX ≠ 高 VRP 与 VIXY 空头左尾）、SPY 2000-01-01 至 2024-05-30 全历史累计图隔夜复核、美股个股期权交易台执行经验、滚动特征重叠数据持续性假象与 5-ETF EWMA 协方差 ERC（`weight=100/3` 为 5/3 杠杆等权口径，去杠杆后约 6.04% 收益 / 11.06% 波动，Sharpe 0.5456 与杠杆无关）。
+
 - **2026-12-20** `[expand]`：完成 **Wave 3：Jane Street Tech Blog（9 篇）+ QuantConnect Research（10 篇）+ VN.PY 社区（6 篇）A 级精选扫库（Plan A++ 全流程）**（全库由 **404 张 → 409 张**，`STYLES.md` 保持 100% 覆盖），25 篇有效原文经去重分流为 5 张高密度新卡 + 14 篇合入 11 张存量卡 + 10 处双向互链 + 3 篇低增量/无关拒收：
   - `sys-jane-street-performance-engineering`（新建）：Aria 主题分区索引/共享块池/自适应子树切分（staging 部分场景降 30% CPU）、`magic-trace`（Intel PT 约 30ns/10ms 环形缓冲与 SKL171 疑似勘误）、best-fit vs next-fit 分配器 GC 时空 Pareto 曲线（$H=b/(t-a)+c$ 与 RSS vs `top_heap_size`）、Flex Model 启动 planner/`[@zero_alloc]` 与 OxCaml 未装箱浮点（单 replay 尾延迟降约 25%）。
   - `case-network-partition-six-bugs`（新建）：网络分区 15–25 分钟触发的六重缺陷因果链（glibc 2.22–2.43 半初始化 `res_init`、bind 失败漏关 UDP socket、Async 14 年 DNS 超时不覆盖、Kafka 重试超时不取消、bootstrap 重复查询、systemd 迁移 FD 上限降 8 倍至 32,768）与 27,000 预测 vs 27,898/27,786 实测数量闭环。

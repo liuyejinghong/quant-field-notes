@@ -16,7 +16,8 @@ sources:
   - "Euan Sinclair (2013), Volatility Trading, 2nd Ed., Wiley（电子书 ISBN 978-1-118-41672-3 / 精装 978-1-118-34713-3）；(2020), Positional Option Trading: An Advanced Guide, Wiley, ISBN 978-1-119-58353-0"
   - "Hedgeweek (2026-05-14)，转述 Bloomberg 报道的 QVR Advisors 主基金清盘与赎回事件（媒体二手口径，非投资人信原件）, https://hedgeweek.com/news/qvr-advisors-to-wind-down-hedge-fund-after-30-losses-and-investor-redemptions"
   - "Bayes Group (2026-04-27)，引用 BIS 2025-12 与 J.P. Morgan 研究（dispersion index / 2026 Hedge Fund Outlook）数据的离散度容量行业分析（二手行业口径）, https://www.bayes-group.com/insights/dispersion-trade-capacity-2026"
-updated: 2026-12-13
+  - "RobotWealth, Rules of Thumb for Trading Equity Options, https://robotwealth.com/rules-of-thumb-for-trading-equity-options/"
+updated: 2026-12-20
 summary: "交易台相对价值不是找最高 IV，而是统一 VRP 风险尺度：相同 +20% 比值溢价下，等 Vega 卖低波毛边际仅高波 1/5，等 Theta 加张则承担 5 倍 Vega 与 25 倍 Gamma 跳空；定仓须用偏态对数效用并跟踪机构供给拥挤。"
 ---
 
@@ -120,9 +121,19 @@ $$f^* = \arg\max_{f \in [0, f_{\max}]} \mathbb{E}\left[\ln\left(1 + f\, R(\omega
 
 实盘再叠三层折减：参数不确定性（$\mu$、$\sigma$ 都估不准，通常取 $1/4$ 到 $1/2$ 凯利）、组合级硬约束（总 Vega、总 Gamma、单标的集中度）、以及流动性与保证金约束（追缴时不能被动平仓在最低点）。顺序不能颠倒：先满足生存约束，再谈凯利缩放。
 
+## 美股个股期权执行经验（practitioner）
+
+以下为从业者经验法则，不是实证收益结论：
+
+- **只为波动率/偏度观点交易**：若只有方向性观点，直接交易股票更便宜、也更容易管理。
+- **除非必要不交易价差组合（spread）**：个股期权交易成本高，优先用小仓位 + 分散来控制风险，而不是在同一标的上堆叠多张价差合约。
+- **按最坏执行定价**：空头腿按买价（bid）、多头腿按卖价（ask）估算成本；若扣除买卖价差后 Edge 消失，就不做。
+- **按流动性与动量选择下单方式**：持仓量与流动性充足、价格变化慢时可挂中间价并耐心等成交；若无真实持仓量（OI），只能 hit bid / lift offer，能承受耐心时可把单放在盘口内。逆动量卖/买可挂中间价等待；顺动量则应支付价差尽快成交。对极度缺乏流动性的期权，必须有巨大 edge 才值得做，否则直接成交走人。
+- **耐心算法**：Interactive Brokers 的 Adaptive 算法在“patient”优先级设置下通常比人工更有耐心。
+
 ---
 
-## 6. 当代机构期权流：供给端如何改写"便宜"
+## 6. 当代机构期权流：供给端如何改写“便宜”
 
 2025–2026 年离散度交易的困难，很大一部分不是模型问题，而是**供给结构变了**。公开行业分析（Bayes Group 2026 年 4 月，引用 BIS 与 J.P. Morgan 研究数据）给出的口径是：期权收益类 ETF 总规模约 1,300 亿美元量级（以 JEPI 等为代表），这些产品持续卖出指数看涨期权，系统性压低指数隐含波动率；同时在 2025–2026 年高存量个股 / Worst-of 结构化产品环境下，Autocallables 发行方的对冲流表现为净买入个股期权、推高个股偏度与个股 IV（发行方对冲方向随产品结构与 Vega Flip 状态切换，见 [离散度交易](dispersion-trading.md)）。两端同时作用，传统离散度 Carry 赖以生存的“指数 IV 相对个股 IV 偏高”的价差被压缩。
 
@@ -162,3 +173,4 @@ $$f^* = \arg\max_{f \in [0, f_{\max}]} \mathbb{E}\left[\ln\left(1 + f\, R(\omega
 - [VaR、CVaR 与压力测试](../../05-risk-portfolio/var-cvar-and-stress-testing.md)
 - [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)
 - [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)
+- [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](cross-underlying-option-vol-premia-and-equity-option-factors.md)
