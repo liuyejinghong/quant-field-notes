@@ -23,7 +23,7 @@ summary: "APFF 把多品种永续因子工厂拆成 4h 因子、8h 决策、7d �
 
 1. 中期相对短期收益：$(RET_{7D} - RET_{4H}) / RV_{7D}$。
 2. 4 小时短期反转：$-RET_{4H} / RV_{24H}$。
-3. 8 小时资金费的时序标准化负值：$-Z_{TS}(\text{funding}_{8h})$。
+3. 按 8h 决策窗聚合实际结算事件得到的资金费时序标准化负值（按 `funding_interval_hours` 处理 4h/2h/1h 动态结算，不假定固定 8h 周期）：$-Z_{TS}(\text{funding})$。
 4. 溢价的时序标准化负值：$-Z_{TS}(\text{premium})$。
 5. 24h 收益方向乘以 OI 名义价值 24h 对数变化的时序标准化值：$\text{sign}(RET_{24H}) \times Z_{TS}(\Delta \log \text{OI}_{\text{notional},24h})$。
 

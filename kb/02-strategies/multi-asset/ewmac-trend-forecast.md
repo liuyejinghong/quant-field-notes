@@ -56,7 +56,7 @@ $$N_{\text{target}} = \frac{\text{Equity} \times \tau_{\text{vol}} \times w_{\te
 
 ### 4. 数据需求
 
-- 复权连续期货日收盘价（推荐后复权/Panama 价差法保留价格变动 $\Delta P_t$ 准确性）、各品种长期波动率与成本估计（SR Cost）。
+- 复权连续期货日收盘价（推荐前复权（回溯调整历史）/Panama 价差法保留价格变动 $\Delta P_t$ 准确性）、各品种长期波动率与成本估计（SR Cost）。
 
 ## 失效方式与反面证据
 

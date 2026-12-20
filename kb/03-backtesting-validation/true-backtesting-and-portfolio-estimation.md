@@ -5,7 +5,7 @@ domain: 03-backtesting-validation
 subdomain: overfitting
 kind: concept
 markets: [futures, equities, multi-asset]
-tags: [backtesting, overfitting, true-backtesting, shrinkage, pooling, structural-breaks, transaction-costs, portfolio-optimisation]
+tags: [backtesting, overfitting, true-backtesting, shrinkage, pooling, structural-break, transaction-cost, portfolio-optimisation]
 evidence: practitioner
 sources:
   - "Carver, R. (2026-11), Introducing True Backtesting, qoppac, https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html"

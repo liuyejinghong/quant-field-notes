@@ -174,3 +174,4 @@ $$f^* = \arg\max_{f \in [0, f_{\max}]} \mathbb{E}\left[\ln\left(1 + f\, R(\omega
 - [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)
 - [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 - [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](cross-underlying-option-vol-premia-and-equity-option-factors.md)
+- [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](crypto-options-four-dimensional-selector.md)：把跨截面 VRP 漏斗落到加密期权合约层的凸性、期限、曲面残差与 Ask 流动性过滤。

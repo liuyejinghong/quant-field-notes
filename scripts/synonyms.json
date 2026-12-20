@@ -58,8 +58,7 @@
   ],
   [
     "funding",
-    "资金费率",
-    "资金费"
+    "资金费率"
   ],
   [
     "basis",
@@ -130,15 +129,13 @@
     "volatility",
     "vol",
     "atr",
-    "波动率",
     "波动率目标"
   ],
   [
     "microstructure",
     "orderbook",
     "obi",
-    "微结构",
-    "盘口"
+    "微结构"
   ],
   [
     "amm",
@@ -199,7 +196,6 @@
   [
     "options",
     "vrp",
-    "期权",
     "隐含波动率",
     "波动率溢价"
   ],
@@ -220,8 +216,7 @@
     "transformer",
     "gbdt",
     "lightgbm",
-    "树模型",
-    "机器学习"
+    "树模型"
   ],
   [
     "guardrail",
@@ -290,8 +285,7 @@
   [
     "vwap",
     "cvd",
-    "主动买卖",
-    "量价"
+    "主动买卖"
   ],
   [
     "rsi",
@@ -301,8 +295,7 @@
     "donchian",
     "bollinger",
     "布林",
-    "唐奇安",
-    "均线"
+    "唐奇安"
   ],
   [
     "turtle",
@@ -313,7 +306,6 @@
     "grid",
     "grid-trading",
     "martingale",
-    "网格",
     "马丁",
     "马丁格尔",
     "passivbot"
@@ -340,7 +332,6 @@
     "rebalancing-premium",
     "volatility-harvesting",
     "rebalancing",
-    "再平衡",
     "再平衡溢价",
     "波动率收割",
     "diversification-return",
@@ -520,7 +511,6 @@
   [
     "github",
     "open-source",
-    "开源",
     "开源量化"
   ],
   [

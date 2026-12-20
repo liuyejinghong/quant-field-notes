@@ -5,7 +5,7 @@ domain: 09-indicators-factors
 subdomain: alpha-factors
 kind: pitfall
 markets: [equities]
-tags: [ashare, northbound, stock-connect, margin-trading, short-selling, hkex, regime-break, factor-retirement, smart-money, point-in-time]
+tags: [a-share, northbound, stock-connect, margin-trading, short-selling, hkex, regime-break, factor-retirement, smart-money, point-in-time]
 evidence: practitioner
 sources:
   - "HKEX Information Services Client Notices MDD/24/233 (2024-04-12) 与 MDD/24/482 (2024-07-26)；SEHK Exchange Circulars CT/038/24 (2024-04-12) 与 CT/110/24 (2024-07-26)"

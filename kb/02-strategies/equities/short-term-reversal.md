@@ -80,4 +80,4 @@ $$w_{i,t}^{\text{raw}} = -c_t \left(r_{i,t-L:t} - \bar{r}_{t-L:t}\right), \qquad
 
 ## 关联卡片
 
-[横截面动量](cross-sectional-momentum.md) · [残差动量](residual-momentum.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [Connors RSI(2) 短期均值回归](connors-rsi2-mean-reversion.md) · [日内相对强度（IBS）](internal-bar-strength.md) · [2007 年量化地震复盘](../../07-postmortems-cases/case-quant-quake-2007.md) · [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md) · [市场冲击：Kyle / Amihud 与平方根律](../../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)
+[横截面动量](cross-sectional-momentum.md) · [残差动量](residual-momentum.md) · [PCA 统计套利](pca-statistical-arbitrage.md) · [Connors RSI(2) 短期均值回归](connors-rsi2-mean-reversion.md) · [日内相对强度（IBS）](internal-bar-strength.md) · [2007 年量化地震复盘](../../07-postmortems-cases/case-quant-quake-2007.md) · [滑点拆解与交易成本分析（TCA）](../../04-execution-microstructure/slippage-decomposition-tca.md) · [市场冲击：Kyle / Amihud 与平方根律](../../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md) · [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](../crypto/24h-rollout-display-window-effect.md)：补充短线反转前的注意力催化与 24h/20–23h 安慰剂验证边界。

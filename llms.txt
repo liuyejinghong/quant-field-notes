@@ -268,7 +268,7 @@
 - [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](kb/04-execution-microstructure/rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md): 做市商 RFQ 定价须用含删失的五态似然估计胜率、按竞标家数与名义量叠加赢家诅咒折价，并警惕预印本模型下聚合器陡峭胜率门控诱发 Campaign/Harvest 双稳态与低分内卷。
 - [美股融券做空微结构：Reg SHO（T+1 强平日历）、Short Rebate 负返息、Recall 强制买回与合成做空 / PIL 边界](kb/04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md): 做空成本不是单一年化费率，而是「借券费 × 盯市市值」与「法定强平日历 × Recall」两段非线性叠加；T+1 生效后所有 S+k 型 Rule 204 死线整体前移一个营业日。
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
-- [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](kb/04-execution-microstructure/us-equities-23-5-overnight-market-structure.md): 截至 2026-12-06，五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX、24X）已进入 23/5 隔夜体系（Databento 原口径四家首日、24X 具 2027-01-24 后备条款）；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。
+- [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](kb/04-execution-microstructure/us-equities-23-5-overnight-market-structure.md): 截至 2026-12-06，四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX）已上线 23/5 隔夜交易；24X 已获批并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时后备启动日；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。
 
 ### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [30]
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md): 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。

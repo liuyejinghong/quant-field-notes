@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（413 篇）
+## v1.7.0 · 2026-12-20（413 篇）
 
+- **全库周期性体检与图谱加固**：针对 `v1.6.0→v1.7.0` 累积新增的 26 篇新卡与全库 413 篇卡片完成结构整理，清零全部 6 张 `in=1` 弱连接卡并补齐 6 条双向互链（全库内链 `3,269 → 3,275`，0 孤岛）；清理 `scripts/synonyms.json` 10 个跨义/子串泛词（`doctor` 告警 `107 → 60`），清零 3 组近重复标签（`ashare`、`structural-breaks`、`transaction-costs`），修复 5 项跨卡口径与算术矛盾（期权价差净赔率 `9.0:1`、Panama/backadjusted 前复权术语、美股 23/5 四家上线 vs 24X 后备日、加密动态资金费结算周期、Unichain 200ms Flashblocks 时效），同步压缩本地 `qmd` 向量索引回收孤儿分片
 - **新增（Wave 4：RobotWealth 免费长文精选 4 篇）**：`strat-fallen-angels-forced-selling-and-etf-implementation`、`strat-triangulated-stat-arb-portfolio-of-mispriced-legs`、`strat-cross-underlying-option-vol-premia-and-equity-option-factors`、`strat-crypto-stat-arb-features-ic-decay-and-combination`
 - **优化与合入（11 篇合入 9 张存量卡 + 5 处双向互链）**：补齐 `strat-pairs-trading`、`wf-rag-and-llm-in-quant-research`、`sys-strategy-incubation-decay-and-override-accounting`、`risk-buffering-and-turnover-speed-limit`、`strat-volatility-risk-premium`、`strat-overnight-vs-intraday`、`strat-relative-value-vol-trading-desk-workflow-and-sizing`、`found-sample-weights-and-uniqueness` 与 `strat-risk-parity`
 

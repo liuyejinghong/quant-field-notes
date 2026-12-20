@@ -71,7 +71,7 @@ def build_cs_weights(panel_df, lookback=21, top_q=0.2, cap=0.05):
 
 - **高换手摩擦吞噬 Alpha**：周度横截面动量单边周换手常达 $40\%\text{–}70\%$（年化双边换手 $40\times\text{–}70\times$）；在山寨永续盘口单边 $10\text{–}25\text{ bps}$ 的综合费用与滑点下，年化交易成本即达 $6\%\text{–}15\%$。
 - **借币与做空不对称**：现货端几乎无法稳定融币做空小币，实际只能通过永续合约做空；而最弱势币种在暴跌中常出现高负资金费率与交易所调低杠杆上限/下架合约。
-- **数据需求**：必须使用**含已退市币种的 Point-in-Time 历史数据**（每日流通市值、成交额、永续合约上线与下架时间戳、8h 资金费率历史）；切忌直接用当前交易所存活列表回溯历史。
+- **数据需求**：必须使用**含已退市币种的 Point-in-Time 历史数据**（每日流通市值、成交额、永续合约上线与下架时间戳、含真实结算时间戳与 `funding_interval_hours` 的资金费率历史，不写死 8h 周期）；切忌直接用当前交易所存活列表回溯历史。
 
 ## 学术与实证表现边界
 
@@ -91,4 +91,4 @@ Liu, Tsyvinski & Wu (2022) 在 2014–2020 年覆盖 1,800+ 币种的样本中�
 
 ## 关联卡片
 
-[加密货币趋势跟踪](crypto-trend-following.md) · [加密因子研究层架构](../../06-research-systems/crypto-factor-layer.md) · [资金费率套息 / 期现基差](funding-rate-basis.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md)
+[加密货币趋势跟踪](crypto-trend-following.md) · [加密因子研究层架构](../../06-research-systems/crypto-factor-layer.md) · [资金费率套息 / 期现基差](funding-rate-basis.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [加密永续统计套利：特征、IC 衰减与信号合成](crypto-stat-arb-features-ic-decay-and-combination.md)：补充特征 IC 衰减、横截面/时序合成与 momo 量纲 bug 重算边界。

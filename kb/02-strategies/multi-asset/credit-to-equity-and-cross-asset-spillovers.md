@@ -95,3 +95,4 @@ $$r_{i,t}^{\text{resid}} = r_{i,t}^{\text{eq}} - \hat{\alpha}_i - \hat{\beta}_{i
 - [可转债套利与慢速资本](convertible-bond-arbitrage-and-slow-moving-capital.md)
 - [危机中的相关性趋 1 陷阱与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
 - [公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](../fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md)
+- [Fallen Angels：评级迁移强制卖出与 ETF 实现](../fixed-income/fallen-angels-hy-forced-selling-and-etf-implementation.md)：对照评级迁移/强制卖出的横截面信用事件与股债跨资产传导边界。

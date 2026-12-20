@@ -11,7 +11,7 @@ sources:
   - "Databento Blog (2026-11-23), Upcoming changes to support 23/5 US equities trading, https://databento.com/blog/23-5-trading-changes-2026-11"
   - "Databento Blog (2026-11-16), 23/5 trading in US equities: What you need to know, https://databento.com/blog/us-equities-overnight-trading"
 updated: 2026-12-19
-summary: "截至 2026-12-06，五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX、24X）已进入 23/5 隔夜体系（Databento 原口径四家首日、24X 具 2027-01-24 后备条款）；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。"
+summary: "截至 2026-12-06，四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX）已上线 23/5 隔夜交易；24X 已获批并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时后备启动日；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。"
 ---
 
 # 美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界
@@ -39,11 +39,11 @@ summary: "截至 2026-12-06，五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe E
 - 2026-04-10：SEC 批准 Nasdaq 隔夜时段；2026-05-21 批准 NYSE Arca 隔夜时段；2026-05-29 批准 Cboe EDGX 隔夜时段。
 - 2026-06-26 至 2026-06-29：SEC 批准 23 小时 SIP 时间表；DTCC 旗下 NSCC 按 24x5 运行。
 - 2026-08-05：隔夜价格带规则获批；2026-09-09：SEC 批准 MEMX 隔夜时段。
-- 2026-12-06：截至该日，五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX、24X）已按公告/升级安排进入 23/5 隔夜交易体系（其中 Databento 2026-11 博文原口径为四家首日上线、24X 具备 2027-01-24 条件后备条款）；CTA 与 UTP SIP、交易所与 FINRA 交易报告同步按 23/5 上线。
+- 2026-12-06：截至该日，四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX）已上线 23/5 隔夜交易；24X 已获 23/5 批准并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时的后备启动日；CTA 与 UTP SIP、交易所与 FINRA 交易报告同步按 23/5 上线。
 - 2027-01-24：若 SIP 错过 2026-12-06 上线，24X 可自该日起先交易隔夜，并须免费实时公布隔夜价格、延迟向 tape 报告，直至合并行情上线或最迟 2027-07-02。
 - 2027 年初（预期）：SEC 对 2026 年 6 月提出的全面废止 Rule 611 方案作出决定。
 
-> 口径差异：Databento 2026-11-23 公告称 2026-12-06「四家美股交易所」开始 23/5（对应五套数据集：Nasdaq、NYSE Arca、Cboe EDGX、MEMX 的四个交易所主体）；截至 2026-12-06，五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX、24X）已按公告/升级安排进入 23/5 隔夜交易体系（其中 Databento 2026-11 博文原口径为四家首日上线、24X 具备 2027-01-24 条件后备条款）。隔夜规则总览文章把 Nasdaq、NYSE Arca、Cboe EDGX、MEMX 与 24X 并列为五家 NMS 隔夜场所，其中 24X 依托 MEMX 技术、2025 年 10 月已先运行日间时段。
+> 口径差异：Databento 2026-11-23 公告称 2026-12-06「四家美股交易所」开始 23/5（对应五套数据集：Nasdaq、NYSE Arca、Cboe EDGX、MEMX 的四个交易所主体）；截至 2026-12-06 已上线四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX），24X 已获 23/5 批准并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时的后备启动日。隔夜规则总览文章把 Nasdaq、NYSE Arca、Cboe EDGX、MEMX 与 24X 并列为五家 NMS 隔夜场所，其中 24X 依托 MEMX 技术、2025 年 10 月已先运行日间时段。
 
 ---
 
@@ -115,7 +115,7 @@ $$
 | ARCX.PILLAR（历史归一化修复） | **Breaking**：MBP-1 中成交不再作为独立记录 | 旧口径产生「成交记录 + 撤单记录」，新口径只有撤单；依赖 MBP-1 记录数或序列的应用必须先在预览环境对账 |
 | MEMX.MEMOIR（历史归一化修复） | status schema 的 `is_trading` | 开盘前 pre-open 阶段不再把 `is_trading` 置位 |
 
-发布时间表：2026-11-23 起 ARCX.PILLAR、EDGX.PITCH、MEMX.MEMOIR 的历史修订数据在预览环境开放测试，截至 2026-12-06 已生产上线并关闭预览（五家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX、24X）已按公告/升级安排进入 23/5 隔夜交易体系；其中 Databento 2026-11 博文原口径为四家首日上线、24X 具备 2027-01-24 条件后备条款）；XNAS.ITCH 的同类历史修订已于 2026-10-31 引入，XNAS.BASIC 计划于 2027 年初跟进，因此 Nasdaq 数据集不在该预览环境内。
+发布时间表：2026-11-23 起 ARCX.PILLAR、EDGX.PITCH、MEMX.MEMOIR 的历史修订数据在预览环境开放测试，截至 2026-12-06 已生产上线并关闭预览（截至 2026-12-06 四家 NMS 交易所 Nasdaq、NYSE Arca、Cboe EDGX、MEMX 已上线 23/5；24X 已获批准并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时的后备启动日）；XNAS.ITCH 的同类历史修订已于 2026-10-31 引入，XNAS.BASIC 计划于 2027 年初跟进，因此 Nasdaq 数据集不在该预览环境内。
 
 ---
 
