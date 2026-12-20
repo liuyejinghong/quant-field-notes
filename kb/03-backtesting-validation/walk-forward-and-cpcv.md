@@ -12,7 +12,8 @@ sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "rolling-panda-san/notebooks (MIT)"
   - "Carver, R. (2026-11), Introducing True Backtesting, qoppac, https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html"
-updated: "2026-12-19"
+  - "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）"
+updated: 2026-12-20
 summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。"
 ---
 
@@ -54,6 +55,7 @@ summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动�
 - **小样本 / 强规则策略**：优先用 **Rolling WFO** + 参数高原热力图，直观检查策略在各历史年份的稳健性。
 - **ML 因子 / 多参数策略**：必须采用 **Purged K-Fold** 或 **CPCV**（如 `N=10, k=2` 生成 45 次分割、9 条完整 OOS 路径），计算 **PBO（Probability of Backtest Overfitting）** 与样本外夏普中位数。
 - **代码实现要点**：绝不跨分割边界做全局标准化（Z-Score / MinMax / PCA 必须在每个训练折内独立 `fit`，再 `transform` 测试折）。
+- **分段拼接不得清零状态**：对网格、移动止损、挂单队列等路径依赖策略，若每折重置持仓、挂单、权益与峰值，会**系统性截断跨折回撤；收益方向取决于路径与策略类型**（下跌段重置网格起点可能抬高收益，而趋势策略在边界强平反而可能降低收益），成交笔数通常也会增加；必须热启动结转状态，或明确声明重置口径并同时报告成交笔数与全路径 MDD。详见[回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](backtest-engine-realism-pitfalls.md)。
 
 ---
 
@@ -81,3 +83,4 @@ Carver 把过拟合来源拆成显式、隐性与默会三层（定义见 [True 
 - [蒙特卡洛路径重排与白氏现实检验](monte-carlo-and-permutation-tests.md)
 - [回测发车前检查清单](preflight-checklist.md)
 - [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](true-backtesting-and-portfolio-estimation.md)
+- [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](backtest-engine-realism-pitfalls.md)

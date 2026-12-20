@@ -11,7 +11,9 @@ sources:
   - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetual Futures.* SSRN / arXiv:2212.06888."
   - "Ackerer, D., Hugonnier, J. & Jermann, U. (2024). *Perpetual Futures Pricing.* Wharton / Swiss Finance Institute."
   - "suoha888/Trader-Archives (MIT) — yourQuantGuy (@yourQuantGuy) CrossEx unified-margin, USDC/USDT mismatch & Boros fixed-rate notes; metabape (@Metabape) stablecoin-index mismatch note; cj (@gch_enbsbxbs) spread-funding alignment filter"
-updated: 2026-12-11
+  - "Loris Tools (loris.tools) — 仅搜索引擎摘要核验（直连命中 Vercel Security Checkpoint HTTP 429，未绕过）：40+ CEX/DEX 永续资金费聚合，将 1h/4h/8h 归一化到 8h 并做历史结算对齐回测"
+  - "Zuudot（逐点交易系统）官方文档 docs.zuudot.com 与 zuudot/order-executor（Proprietary，HEAD 2026-09-24）：闭源商业跨所套利，公开可执行盘口开/关仓价差、合约面值警示与双腿非原子风险，开发者 API 未开放"
+updated: 2026-12-20
 summary: "在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。"
 ---
 
@@ -55,6 +57,7 @@ $$\text{APR}_{\text{funding}} = F_{\text{period}} \times \frac{24}{H} \times 365
 
 - 多交易所实时 WebSocket 订单簿（L2）、标记价格（Mark Price）、指数价格、实时预测资金费率及各所链上提现拥堵状态。
 - 历史回测需精确记录两家交易所每次资金费率结算窗口的时间对齐关系，并计入借币保证金折算率（Collateral Haircut）与 API 限频约束。
+- **工具雷达**：`loris.tools` 可将 1h/4h/8h 资金费率归一化到统一 8h 并做历史结算对齐回测（直连 429，仅搜索摘要核验，未审计）；`zuudot` 文档公开按实际盘口买/卖价计算可执行开/关仓价差、合约面值与结算币种敞口警示，并明确两腿非原子、单腿或部分成交会产生方向性敞口，但平台闭源且开发者 API 未开放。公共信息源见[公开量化信息源、交流社区与 2025–2026 热门流派地图](../../06-research-systems/public-quant-communities-and-trend-map.md)，开源生态与非开源工具边界见[GitHub 量化交易高含金量开源生态全景与选型指南](../../06-research-systems/open-source-quant-projects-landscape.md)。
 
 ### 5. 统一保证金跨所模式与计价币错配（2025–26 补充）
 
@@ -75,7 +78,7 @@ He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetua
 
 ## 关联卡片
 
-[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](crypto-perp-dex-mechanism-arb-and-points-ev.md) · [2025 双尸检：JELLY 与 10·11 抵押品级联](../../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md) · [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](../../04-execution-microstructure/multi-venue-sor-latency-equalization-and-collateral-routing.md) · [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](../../04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)
+[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](crypto-perp-dex-mechanism-arb-and-points-ev.md) · [2025 双尸检：JELLY 与 10·11 抵押品级联](../../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md) · [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](../../04-execution-microstructure/multi-venue-sor-latency-equalization-and-collateral-routing.md) · [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](../../04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md) · [公开量化信息源与热门流派地图](../../06-research-systems/public-quant-communities-and-trend-map.md) · [GitHub 量化交易开源生态全景与选型指南](../../06-research-systems/open-source-quant-projects-landscape.md)
 
 - [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](./boros-funding-rate-spread-hedging.md)：对照浮动费率跨所套利与用三腿/四腿固定利率互换锁定费率差的路径差异。
 

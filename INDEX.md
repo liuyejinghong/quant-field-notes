@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **440** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **444** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,11 +15,11 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 24 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 134 |
-| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 28 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 135 |
+| `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 76 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 32 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 69 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 70 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 23 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 45 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (304) · `crypto-perp` (219) · `futures` (218) · `multi-asset` (163) · `crypto-spot` (125) · `options` (58) · `fx` (46) · `commodities` (18) · `defi` (15) · `fixed-income` (14) · `crypto` (12) · `prediction-markets` (10)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (115) · `architecture` (71) · `indicator` (31) · `case-study` (24) · `pitfall` (19) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (304) · `crypto-perp` (221) · `futures` (218) · `multi-asset` (163) · `crypto-spot` (127) · `options` (58) · `fx` (46) · `commodities` (18) · `defi` (17) · `fixed-income` (14) · `crypto` (12) · `prediction-markets` (11)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (116) · `architecture` (73) · `indicator` (31) · `case-study` (24) · `pitfall` (20) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -90,6 +90,7 @@ python3 scripts/kb.py map
 | [资金费率套息 / 期现基差（Cash-and-Carry）](kb/02-strategies/crypto/funding-rate-basis.md) | `crypto` | `strategy` | `empirical` | 单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。 |
 | [永续合约无套利定价与 RMA 收敛收益（随机到期 + 钳位资金费）](kb/02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md) | `crypto` | `strategy` | `empirical` | 钳位资金费把永续价格钉在可计算的无套利带上；BTC 无费随机到期套利的 52.55% 收益里约 71.6% 来自价格向现货收敛，而非资金费。 |
 | [趋势策略的非价格来源条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](kb/02-strategies/crypto/trend-conditioning-funding-crowding-and-asymmetric-risk.md) | `crypto` | `strategy` | `practitioner` | 趋势策略不应靠堆叠更多价格形态硬过滤取胜；用跨结算周期标准化的资金费率拥挤度、跨资产龙头下行条件贝塔与多空非对称风险预算做非价格来源条件化，并警惕拥挤持续、共线性与相关性突变。 |
+| [Upbit KRW 上币公告后的 Binance 永续首阴做空：控制组、25% 止损上限与资金费成本](kb/02-strategies/crypto/upbit-krw-listing-pump-fade-short.md) | `crypto` | `strategy` | `practitioner` | DimaQuant 事件研究：Upbit 官方 KRW 上币公告后等首个红日收盘做空 Binance 永续、3 天平仓、泵高/25% 上限止损；2025–26/10 净 SR 1.50，但 2020–26 全样本仅 0.83，资金费约 1.1% 仓位/笔是主要成本。 |
 | [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md) | `currencies` | `strategy` | `peer-reviewed` | 基于包含利差的外汇远期超额总收益对货币横截面排序，做多近期强势货币、做空弱势货币；与 FX Carry 相关性低且在避险危机期提供对冲保护，但实证利润高度集中于高摩擦新兴货币且短周期换手昂贵。 |
 | [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md) | `currencies` | `strategy` | `peer-reviewed` | 度量各国实际汇率相对购买力平价（PPP）或 5 年实际汇率均值的偏离度，做多深度低估货币、做空高估货币；换手极低且与动量高度负相关，但均值回归半衰期长达 3–5 年，单独持有极易承受漫长逆势回撤。 |
 | [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](kb/02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md) | `currencies` | `strategy` | `peer-reviewed` | 东京 09:55、法兰克福 ECB 与伦敦 16:00 WMR 三个定盘时点把 24 小时 FX 收益切成 W 型；驱动因素是客户美元即时性需求与交易商库存风险管理。 |
@@ -224,6 +225,7 @@ python3 scripts/kb.py map
 | [超越夏普：Sortino、Calmar、Omega、Ulcer Index 与盈亏期望拆解](kb/03-backtesting-validation/risk-adjusted-metrics-deep-dive.md) | `metrics` | `concept` | `empirical` | 夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。 |
 | [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md) | `overfitting` | `checklist` | `peer-reviewed` | 单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。 |
 | [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](kb/03-backtesting-validation/true-backtesting-and-portfolio-estimation.md) | `overfitting` | `concept` | `practitioner` | 不靠单点调参硬拦过拟合：用对称+只写协议压低默会与隐性拟合，再把输入收缩、跨品种池化、断点检验与成本扣减写进组合估计流程。 |
+| [加密回测捷径消融与 5 项破坏性自检：0.22 到 1.59 夏普的四种日常捷径](kb/03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md) | `pitfalls` | `pitfall` | `practitioner` | DimaQuant 在 909 个 Binance USDT 永续（含 167 退市）上逐项消融：扣 15 bps/边与真实资金费后，8/32 均线 2021-05–2025-12 仅 SR 0.22（2026 为 -0.11）；叠加四个日常捷径即可拉到 1.59。 |
 | [实盘与回测偏差的系统排查手册](kb/03-backtesting-validation/live-backtest-discrepancy-debugging.md) | `reconciliation` | `checklist` | `practitioner` | 实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。 |
 | [市场体制识别与结构断点检验：HMM、CUSUM 与波动率分层](kb/03-backtesting-validation/regime-detection-and-structural-breaks.md) | `regimes` | `concept` | `peer-reviewed` | 金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。 |
 | [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md) | `robustness` | `concept` | `peer-reviewed` | 趋势与尾部策略天然由少数右尾赢家覆盖小额止损；把固定比例单边删尾均值当作期望估计会系统性低估真实正偏收益，固定小 Top-K 仅作集中度探针，须联合非正态 PSR、HHI、LOEO 与对称缩尾夏普审计。 |
@@ -295,6 +297,7 @@ python3 scripts/kb.py map
 | [预测市场微结构与错价套利](kb/04-execution-microstructure/prediction-markets.md) | `onchain` | `concept` | `empirical` | 预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。 |
 | [集中流动性 AMM、再平衡损失 LVR 与 JIT 流动性博弈](kb/04-execution-microstructure/uniswap-v3-lvr-and-jit.md) | `onchain` | `concept` | `peer-reviewed` | 集中流动性（Uniswap v3）虽然成倍放大手续费资本效率，但也以同样倍数放大了 LP 被套利者收割的再平衡损失 LVR；被动 LP 必须与单区块精准插入的 JIT 流动性激烈竞争。 |
 | [链上 MEV 供应链、订单流拍卖与扩容边界：从 PBS 四拍卖到 spam 税与并行构建](kb/04-execution-microstructure/mev-supply-chain-ofa-and-scaling-limits.md) | `onchain-mev` | `concept` | `empirical` | 从五角色 MEV 供应链与独占订单流威胁出发，对比显式首价 OFA 与隐式 Dutch fee escalator，汇总 2023-11 以太坊四层顺序拍卖份额，并量化 L2 spam 的 6× 费用错配、~650× 效率缺口与并行构建收益。 |
+| [Uniswap TokenJar / Firepit 与 X Layer 衰减阈值：协议费公开账本的固定行权价套利](kb/04-execution-microstructure/uniswap-tokenjar-firepit-and-decaying-threshold-auction.md) | `onchain-mev` | `architecture` | `practitioner` | Uniswap 协议费经 TokenJar 汇集，Releaser 按固定/衰减门槛赎回销毁；Base 2000 UNI 换 13 项资产净赚 33.35 WETH；X Layer 400,000→2,000 UNI、2 天半衰期拍卖，受 wrapped UNI 与池深约束。 |
 | [链上排序隐私与延迟极限：FCFS 抢跑延迟下界、FHE 盲套利与 TEE 区块构建](kb/04-execution-microstructure/onchain-ordering-fcfs-fhe-tee.md) | `onchain-ordering` | `concept` | `empirical` | FCFS 抢跑可行性由网络端到端延迟不确定性与 Lundelius–Lynch 时钟同步下界决定；TFHE 盲 backrun 原型中 RLP 解析约 19–39 秒，最优量计算约 504–1,025 秒（80 位 AVX512 下限约 504 秒）。 |
 | [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](kb/04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md) | `onchain-security` | `pitfall` | `empirical` | 链上量化与 DeFi 交易的最大本金损失往往来自底层基建而非策略亏损：系统梳理 EIP-2612 离线签名授权钓鱼、稳定币黑名单冻结与脱锚、预言机陈旧/操纵、L2 排序器停机强制逃生舱、跨链桥信任模型及蜜罐代币排雷清单。 |
 | [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](kb/04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md) | `options-clearing` | `concept` | `empirical` | 做市商正负 Gamma 方向取决于真实净库存而非 Total OI。公开 GEX 硬编码 Call=+1、Put=-1，在散户追涨买 Call 或 0DTE 卖波潮中会反转符号；开源脚本常冻结平坦 IV 求 Flip，Vanna/Charm 叙事仍缺顶刊独立证实。 |
@@ -377,6 +380,7 @@ python3 scripts/kb.py map
 | [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md) | `data-engineering` | `architecture` | `practitioner` | 特征失真的根因不是算子写错，而是时间轴混淆：必须以 knowledge_ts <= decision_ts 加 TTL 截断定义唯一的 PIT 语义，并让调度由数据就绪而非挂钟驱动，回填只写新版本绝不覆盖历史分区。 |
 | [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md) | `data-engineering` | `architecture` | `practitioner` | 宏观回测的前视不在信号里，而在数据版本里：必须用 X(t_obs, t_pub) 双时态矩阵按实际发布时刻截断，再做顺序标准化；即便完全 PIT，2000 年至今仅约 2–3 个利率周期，低频小样本仍会吃掉高维模型的自由度。 |
 | [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md) | `data-engineering` | `architecture` | `practitioner` | Ticker 会退市复用、CUSIP/ISIN 会随公司行动变更，直接按代码拼接行情与基本面必然污染时间线；必须以永久内部主键（PERMNO/FIGI/自建 sec_id）配生效区间表构建时点证券主数据。 |
+| [Polymarket 历史订单簿归档数据层：V1–V3.1 语料分级、9 大统计陷阱与回放边界](kb/06-research-systems/polymarket-orderbook-archive-data-layer-and-nine-traps.md) | `data-sources` | `architecture` | `practitioner` | PendulumFlow 四套 Polymarket 历史订单簿语料（PMXT v1/v2、AG6、原生 v3/v3.1）覆盖率与时间戳语义不可互换；回放须避开从均值价差、成交推深度到 touch-is-not-fill 的 9 大统计陷阱。 |
 | [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](kb/06-research-systems/global-and-china-quant-research-portals-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 国内外量化网站良莠不齐：真正高信噪比的信息源按“一线机构白皮书 → 学术转化与聚合站 → 工作流工程社区 → 云端/本地实盘平台”四层分工；任何社区高赞高夏普策略帖都默认按样本内过拟合与缺失摩擦处置，只能偷机制思路、绝不照抄参数。 |
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [公开量化信息源、交流社区与 2025–2026 热门流派地图](kb/06-research-systems/public-quant-communities-and-trend-map.md) | `ecosystem` | `checklist` | `practitioner` | 公开量化信源按一手证据、代码与可证伪失效边界分层：只取机制与排雷线索，巡航守白名单、拒收收益截图与未核实热度，社区热帖默认带幸存者偏差。 |

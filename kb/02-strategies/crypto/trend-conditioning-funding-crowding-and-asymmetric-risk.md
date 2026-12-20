@@ -13,6 +13,8 @@ sources:
   - "Bajgrowicz, P. & Scaillet, O. (2012), Technical trading revisited: False discoveries, persistence tests, and transaction costs, Journal of Financial Economics 106(3):473–491"
   - "Kaminski, K. M. & Lo, A. W. (2014), When do stop-loss rules stop losses?, Journal of Financial Markets 18(C):234–254"
   - "Binance Futures Trading Quantitative Rules official FAQ; Binance Developer Docs Error Codes"
+  - "DimaQuant (2026-12-15), How easy is it to fake a 1.5 Sharpe crypto backtest?, DimaQuant Substack, https://dimaquant.substack.com/p/how-easy-is-it-to-fake-a-15-sharpe（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
+  - "DimaQuant (2026-12-08), Trading Carver's EWMAC in Crypto, DimaQuant Substack, https://dimaquant.substack.com/p/trading-rob-carvers-ewmac-in-crypto（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
 updated: 2026-12-20
 summary: "趋势策略不应靠堆叠更多价格形态硬过滤取胜；用跨结算周期标准化的资金费率拥挤度、跨资产龙头下行条件贝塔与多空非对称风险预算做非价格来源条件化，并警惕拥挤持续、共线性与相关性突变。"
 ---
@@ -46,6 +48,14 @@ $$z_{i,t} = \frac{f_{i,t}^{\text{ann}} - \mu_{i,t}(W)}{\sigma_{i,t}(W)}$$
 $$c(z) = \frac{1}{1+\exp\!\left(\kappa\,(z - z_0)\right)}, \qquad m(z) = m_{\min} + (1-m_{\min})\,c(z), \qquad m_{\min}\in(0,1)$$
 
 其中 $\kappa>0$ 控制刹车斜率，$z_0$ 为半衰减速点。边界性质：$z\to-\infty$ 时 $c\to1$、$m\to1$（允许恢复满仓风险预算）；$z\to+\infty$ 时 $c\to0$、$m\to m_{\min}>0$，始终保留底仓下限、绝不把多头条件化翻成空头。**教学算例**：取 $m_{\min}=0.4$、$\kappa=1.5$、$z_0=0.5$，则 $z=0$ 时 $c=0.679$、$m=0.8075$；$z=2$ 时 $c=0.0953$、$m=0.4572$；$z=5$ 时 $m=0.4007$，平滑趋近下限 $0.4$。空头方向应对称地使用 $-z$ 并设置自己的底仓下限，而不是把头寸符号交给资金费率决定。
+
+### 1.3 横截面口径与逼空集中度：资金费符号可翻转（DimaQuant 2026，Practitioner 自述）
+
+> 口径：以下均为 DimaQuant（2026-12-15、2026-12-08）作者自述回测（未公开代码/逐笔数据，非同行评审实证），只作条件状态与集中度警示，不构成独立方向 Alpha。
+
+- **排名口径翻号**：时点 Volume Top50 多头平均收 +12.98%/年（中位 -0.17 bps/日），5 个逼空币贡献 66% 资金费收入；今日 Top50 与市值 Top40 分别为 -4.73%/-4.25%/年，仅换排名口径即从“收资金费”翻成“付资金费”。
+- **XS EWMAC 的资金费归因**：美元中性 XS EWMAC Medium 3 在 2021–2025 平均赚 +6.2%/年资金费（2026 +14.9%/年），长腿费率 -8.68%/年、短腿费率 +3.66%/年，两腿均为资金费收入（负费率时长腿收、正费率时短腿收）；缩尾 1% 后资金费仍 +6.06%/年、SR 0.92。删除利润前五名（`MYX/AXS/SUI/FTM/SAND`，占总利润 37.5%）后样本内 SR 0.93→0.47、MDD -21.2%→-29.2%；五个逼空币（`TRB/PIPPIN/BLZ/BEAT/MYX`）贡献资金费 P&L 39.8%。2026 价格净 SR 仅 +0.24，换市值 Top40 后样本内 0.56、样本外 +0.02，54 个变体 DSR 0.60。
+- **含义**：资金费与拥挤度是条件状态而非独立方向 Alpha，且与动量共线（见 §3 的 120 日收益回归）；高资金费均值可能只来自极少数逼空币，不能把横截面资金费收入当作可分散的稳定 carry。
 
 ## 2. 跨资产龙头条件化与失效边界
 
@@ -120,3 +130,4 @@ print(beta_minus, 1 - 0.5 * (beta_minus - 1.0))
 - [永续合约引擎黑盒：资金费率、标记价与清算瀑布](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
 - [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](../../05-risk-portfolio/optimal-stopping-scaling-out-and-single-slot-arbitration.md)
 - [被动追价执行微结构与 Maker-to-Taker 最优切换](../../04-execution-microstructure/limit-chasing-and-maker-to-taker-optimal-switching.md)
+- [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md)

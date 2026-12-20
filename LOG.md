@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **Wave 2 八条线索扫库（DimaQuant 7 篇 / PendulumFlow / Uniswap TokenJar / 分段回测 / AI 套利护栏 / 工具与 Skills 雷达，Plan A++ 外部双轨盲审）**（全库由 **440 张 → 444 张**，`STYLES.md` 保持 100% 覆盖），新建 4 张正交卡并增量合并 13 张存量卡：
+  - `bt-crypto-backtest-shortcut-ablations-and-smell-tests`（新建）：909 Binance USDT 永续（含 167 退市），8/32 均线从 SR 0.22 到 1.59 的四步捷径消融、退市币与资金费口径翻号、1,000 次随机多空与 5 项破坏性自检（Practitioner 自述）。
+  - `strat-upbit-krw-listing-pump-fade-short`（新建）：Upbit KRW 官方公告后 Binance 永续首阴做空、控制组对照、25% 止损上限、资金费占费用 3.7× 及 2025–26 集中度边界（SR 1.50 vs 2020–26 0.83，Practitioner 自述）。
+  - `sys-polymarket-orderbook-archive-data-layer-and-nine-traps`（新建）：PendulumFlow V1–V3.1 四套语料质量分级（覆盖率 65%/87%/99.8%/100%）、565h checksum 重发警示、9 大统计陷阱与 CC BY-NC 4.0 非商用许可边界。
+  - `micro-uniswap-tokenjar-firepit-and-decaying-threshold-auction`（新建）：Uniswap `protocol-fees`（`license=null`，零源码摘录）/`tjar`（`AGPL-3.0`，零源码摘录）机制、Base 33.35 WETH 案例与 X Layer `400k→2k/2天` 衰减阈值公式，隔离标注截图快照 `image-derived/unverified`。
+  - 增量合并 13 张存量卡：DimaQuant 趋势/突破/资金费/日历（6 卡）、`@StepOneAi` 分段回测偏差与合成网格 Python 复现（`backtest-engine-realism-pitfalls` + `walk-forward-and-cpcv`）、`@LumaoDoggie` AI 套利护栏正反边界（`agent-trading-safety-guardrails` + `automated-leakage`）、`loris.tools`/`zuudot`/`quantskills`（GPL-3.0 警示）/`alpha-skills`/`awesome-quant-skills` 雷达（3 卡）。
+
 - **2026-12-20** `[expand]`：完成 **K 线绘图渲染栈、O(1) 流式指标与市场结构原语、Pine v6 绘图规范、非时间价格图表族与经典几何图表形态专题扫库（GeminiDock Stage 0 × 4 + 16 仓源码实读 + Plan A++ 外部双轨盲审）**（全库由 **435 张 → 440 张**，`STYLES.md` 保持 100% 覆盖），新建 5 张正交卡并增量互链 13 张存量卡：
   - `sys-kline-rendering-stack-and-downsampling`（新建）：5 个已源码审计渲染栈对比（`lightweight-charts` v5.4.0、`KLineChart` v10.1.1、`echarts` v6.1.0、`finplot` 1.9.8、`mplfinance` v0.12.10b0）、M4/OHLC 分桶 vs LTTB 9 点反例、Ordinal/UTC 时间轴与视觉防前视画图契约。
   - `ind-streaming-indicators-numerical-stability-and-structure`（新建）：Welford/双端滑窗方差抗消减与周期重锚、5 开源指标库方差源码对照（`talipp` / `ta-rs` / `TA-Lib` / `tulipindicators` / `KunQuant`）、Swing/BOS/CHoCH/FVG 双时间戳因果状态机与 Prefix-Parity 测试。

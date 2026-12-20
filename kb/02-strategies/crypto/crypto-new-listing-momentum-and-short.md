@@ -12,7 +12,8 @@ sources:
   - "Crypto empirical tokenomics studies on post-listing TGE return decay & unlock overhangs."
   - "suoha888/Trader-Archives (MIT) — vida_bwe (@Vida_BWE) shell-value floor heuristic; agintender (@agintender) delisting-squeeze mechanics; thankucrypto (@thankUcrypto) pre-delisting shell-dump case (heuristic)"
   - "FMZ Digest 10287, 币种上线永续合约后的价格表现 (2023-11-17), 小草, https://www.fmz.com/digest-topic/10287（作者 2023 单年度描述性统计，未经独立审计）"
-updated: 2026-12-19
+  - "DimaQuant (2026-10-26), A 1.5 sharpe crypto short strategy you can trade today, DimaQuant Substack, https://dimaquant.substack.com/p/a-15-sharpe-crypto-short-strategy（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
+updated: 2026-12-20
 summary: "低流通高 FDV 新币上线后常因早期空投抛压与持续解锁稀释呈现长期均值衰减，但极低流通盘使其极易成为做市商与大户联合逼空的重灾区。"
 ---
 
@@ -71,6 +72,13 @@ FMZ 10287（小草，2023-11-17）用币安 2023 年永续合约 4h K 线做了�
 - **牛熊上币节奏差异**：按周统计上架数量与市场指数可见，币安在牛市高频上架（2023 年 2 月与 10 月为高峰），在深度熊市阶段基本不放新合约，反映交易所倾向在活跃行情中放大成交手续费并避免新合约跌势过猛。
 - **适用边界**：该结论是作者 **2023 单年度、86 个永续合约**的描述性统计（未说明是否包含年内已下架合约，存在潜在幸存者偏差），未扣除永续资金费率（实务中新币常伴随高额负费率，此为一般性成本边界）、现货借币成本、滑点与爆仓风险，也未覆盖 2024–2026 年不同发行结构；作者本人亦提醒“过去趋势不代表未来”。因此它只能支持“不必在合约刚上线时追多”的弱结论，**不可外推为无脑做空新币的稳定策略**。
 
+## 与 Upbit KRW 上币公告首阴做空的边界对照
+
+- **研究对象不同**：本卡聚焦 TGE 新币的低流通高 FDV 估值衰减、解锁抛压与下架前逼空；[Upbit KRW 上币公告后的 Binance 永续首阴做空](upbit-krw-listing-pump-fade-short.md) 聚焦存在 Binance USDT 永续的币种（Upbit 事件含全新上币）在新增 Upbit KRW 交易对公告后的泵高与首个红日回落。
+- **Upbit 事件卡要点（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）**：Upbit 官方 KRW 公告 2020-01 至 2026-10-17，要求存在 Binance USDT 永续且保留退市合约；公告日或后 2 日内首个红日（00:00 UTC 收盘）后 01:00 UTC 做空、3 天无目标价平仓、止损取泵高且不超过入场 +25%、15 bps/边 + 实际资金费。控制组同币随机日 -0.1%/笔、非 Upbit 25%+ 泵 -0.2%/笔，Upbit 事件组 +4.0%/笔。
+- **收益与风控参数**：2025-01 至 2026-10-17 净 SR 1.50、年化 14.6%、MDD -7.7%，但 2020–2026 全样本仅 0.83，收益集中于 2025–2026 上币潮，作者自述试过约 120 个版本；每笔风险 2% 权益、仓位上限 8% 权益、最多 3 笔并发、2x 逐仓；资金费约 1.1% 仓位/笔（约为往返手续费的 3.7–4 倍），无止损最差 -69% 仓位。
+- **不可混为一谈**：TGE 低流通高 FDV 做空依赖代币经济学解锁与借币逼空结构，Upbit 公告事件做空依赖官方公告事件窗口与首阴反转；二者控制组、样本期与逼空结构不同，本卡的负费率熔断、单币权重与 ATR 止损不能直接套用到 Upbit 事件卡，反之亦然。
+
 ## 失效方式与反面证据
 
 - **低流通高度控盘与恶意逼空（Short Squeeze）**：由于新币初期大部分筹码集中于项目方、做市商与少数大户手中，现货借币几乎为零。一旦散户与量化基金一致做空新币永续，控盘方只需少量资金拉升现货即可制造现货溢价，同时把永续资金费率打到每 4 小时 $-2\%$（年化超过 $-4000\%$），空头在“价格上涨 + 天价负费率扣血”双重绞杀下极易爆仓。
@@ -83,7 +91,7 @@ Binance Research (2024). *Low Float & High FDV: How Did We Get Here?*
 
 ## 关联卡片
 
-[加密跨截面因子](crypto-cross-sectional-factors.md) · [加密趋势跟踪](crypto-trend-following.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md) · [永续下架清算与解锁重估](crypto-token-unlocks-delistings-governance.md)
+[加密跨截面因子](crypto-cross-sectional-factors.md) · [加密趋势跟踪](crypto-trend-following.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [抛物线暴涨衰竭做空](../equities/parabolic-short-exhaustion.md) · [永续下架清算与解锁重估](crypto-token-unlocks-delistings-governance.md) · [Upbit KRW 上币公告后的 Binance 永续首阴做空](upbit-krw-listing-pump-fade-short.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。做空低流通新币面临控盘逼空与天价负资金费率双杀，必须严格限制单币权重与组合总空头杠杆。

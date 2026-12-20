@@ -157,3 +157,4 @@ sequenceDiagram
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](event-sourced-double-entry-trading-ledger.md)
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](post-trade-clearing-drop-copy-and-four-way-reconciliation.md)
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](mock-venue-chaos-testing-and-invariant-assertions.md)
+- [Polymarket 历史订单簿归档数据层：V1–V3.1 语料分级、9 大统计陷阱与回放边界](polymarket-orderbook-archive-data-layer-and-nine-traps.md)

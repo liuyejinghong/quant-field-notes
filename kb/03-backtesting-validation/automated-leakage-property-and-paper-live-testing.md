@@ -13,7 +13,8 @@ sources:
   - "Claessen & Hughes (2000), QuickCheck: a lightweight tool for random testing of Haskell programs, Proceedings of ICFP '00, pp. 268-279"
   - "Howard, Ramdas, McAuliffe & Sekhon (2021), Annals of Statistics 49(2), 1055-1080, DOI 10.1214/20-AOS1991: time-uniform always-valid confidence sequences"
   - "HypothesisWorks/hypothesis (Python property-based testing library; GitHub API license field reports NOASSERTION, SPDX 未确认)"
-updated: 2026-12-14
+  - "公开社交媒体截图（2026-12-16）：AI 辅助套利机器人 4 条操作规则（image-derived/unverified；无稳定原文链接与实测数据，仅作规则边界讨论）"
+updated: 2026-12-20
 summary: "验收不能只看回测曲线：把前缀截断防前视单测、QuickCheck/Hypothesis 性质与差分测试、TOST 与时间一致置信序列（防连续偷看膨胀）、KS/W1 分布检查与危机相关压测固化进 CI。"
 ---
 
@@ -112,6 +113,16 @@ $$\text{CI}_{1 - 2\alpha}\!\left(\hat{\mu}_{\text{diff}}\right) \subset [-\Delta
 
 ---
 
+### 3.5 小资金实盘 Canary 与 shadow run 边界（practitioner）
+
+某公开社交媒体截图（2026-12-16，`[image-derived/unverified]`，无稳定原文链接与实测数据；本节仅讨论规则边界，不对作者实绩或动机作评价）提出两条正向洞见：① 硬损限极低的套利参数微调中，小额真实资金比长周期 paper run 更能暴露真实盘口微结构与滑点；② 结论发出前用异构模型 review，打破单模型错误闭环。
+
+- **适用边界**：小额实盘 Canary 只能作为 shadow run 与统计验收的补充，不能替代 TOST 与置信序列、前缀截断/性质测试或确定性前置风控；长周期 paper run 可能看不到盘口微结构与滑点，但 Canary 样本小、噪声大，不能凭短样本收益下结论。
+- **危险边界**：跳过 shadow run 绝不适用于高杠杆、跨链桥、未审计合约或不可逆资金损失路径；这些路径必须保留 shadow run、独立子账户、硬损限与确定性 kill switch。
+- **与统计验收的关系**：Canary 期间若边看边加仓，仍须按第 3.3 节使用置信序列或冻结读结论时点，否则短样本读数只是可选停止下的自欺。
+
+---
+
 ## 4. 多策略组合级交互与危机情景压测
 
 单策略全部通过前 3 层测试，合并进同一账户后仍可能发生结构性事故：
@@ -143,3 +154,4 @@ $$\text{CI}_{1 - 2\alpha}\!\left(\hat{\mu}_{\text{diff}}\right) \subset [-\Delta
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](../06-research-systems/deterministic-event-replay-and-shadow-mirroring.md)
 - [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](../06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md)
 - [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](llm-alpha-mining-process-audit-and-single-holdout.md)
+- [AI 交易系统的平台无关安全护栏原则](../08-agent-workflows/agent-trading-safety-guardrails.md)

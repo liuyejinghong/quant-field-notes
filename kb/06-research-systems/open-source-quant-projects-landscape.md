@@ -39,6 +39,10 @@ sources:
   - "Yang et al. (2024), FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models, arXiv:2405.14767v2 (q-fin.ST) 与 AI4Finance-Foundation/FinRobot (GitHub, Apache-2.0) — README.md、finrobot_autogen/finrobot/agents/workflow.py、finrobot_desktop/finrobot/engine/backtest/{strategy_agent,backtrader_adapter}.py 审计（实测 8,618 stars / 1,462 forks）"
   - "QuantaAlpha/QuantaAlpha (GitHub, license=null) 实测 1,732 stars / 325 forks / pushed 2026-06-29；Han et al. (2026), QuantaAlpha, arXiv:2602.07085v1–v4（v1/v2 旧头条与 v3/v4 修订）"
   - "henryzhangpku/autonomous-quant-researcher (GitHub, MIT, 实测 11 stars, pushed 2026-11-28) — research/v3/{hypothesis,stage_store,campaign}.py、research/evidence/store.py、research/control/gate.yaml 审计"
+  - "Agent Skills 生态审计（2026-12-20 快照）：quantskills 组织 323 公开仓（导航仓 2,924 stars/352 forks/license=null；286 个 skill-* 仓中 244 个返回许可（GPL-3.0=213、NOASSERTION=22、MIT=8、Apache-2.0=1），其余 42 个无许可（保留所有权利）；skill-factor-mine 与 skill-backtest-overfit 方法论文本）"
+  - "VernonOY/alpha-skills（Apache-2.0，132 stars/23 forks，2026-12-20 快照，HEAD 2026-04-14）目录与 README 审计：9 个 alpha-* SKILL.md、6 篇 knowledge 文档；README 营销收益数字不作业绩证据"
+  - "JerryLiu369/awesome-quant-skills（MIT 仅整理层，18 stars/14 forks，2026-12-20 快照，HEAD 2026-12-19）目录与 NOTICE 审计：363 条目、45 个镜像 SKILL.md，镜像保留上游许可含 GPL-3.0 与商业 API 后端依赖"
+  - "非开源工具雷达（2026-12）：loris.tools（仅搜索摘要核验，直连 Vercel 429 未绕过）与 Zuudot 官方文档/zuudot/order-executor（Proprietary，源码未公开，开发者 API 未开放）"
 updated: 2026-12-20
 summary: "按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。"
 ---
@@ -179,6 +183,16 @@ summary: "按数据、因子计量、三类回测引擎、组合风控、实盘�
 
 ### 最高星 Alpha101 复现的算子语义陷阱
 - **`yli188/WorldQuant_alpha101_code`（887★，2019-03 停更）与 `STHSF/alpha101`（190★，MIT）**：前者按单只股票 Series 构造 `Alphas`，`rank` 退化为时序百分位秩（注释掉的 `axis=1` 才是面板版）、`scale` 用全样本绝对值和归一（前视泄露）、`decay_linear` 先 `ffill` 再 `bfill` 以未来值填早期 NaN、`ts_rank` 返回 `[1, window]` 而非 `[0, 1]`、`indneutralize` 无定义，且 `alpha001` 就地别名修改 `self.close`，使 #2–#101 全部读到被篡改的收盘价；后者 `rank(axis=1)` 正确，但 `scale` 的 `sum()` 默认 `axis=0` 沿时间轴泄露、同样 `bfill`。逐算子审计表与 pandas 参考实现见 [WorldQuant 101 卡](../09-indicators-factors/worldquant-101-alphas.md)。
+
+### Agent Skills 生态审计与非开源工具雷达（2026-12 补充）
+
+| 项目/来源 | 类型与许可 | 已核验事实 | 边界与警示 |
+| :--- | :--- | :--- | :--- |
+| `quantskills`（org）与 `skill-factor-mine` / `skill-backtest-overfit` | Agent Skills 组织；导航仓 `license=null`，抽样以 GPL-3.0 为主 | 323 公开仓（2026-12-20 快照）；导航仓 2,924 stars/352 forks，资产目录快照 228 资产/10 分类/1 端点（2026-12-15）；286 个 `skill-*` 仓中 244 个返回许可（GPL-3.0=213、NOASSERTION=22、MIT=8、Apache-2.0=1），其余 **42 个无许可（保留所有权利）**。`skill-factor-mine` 要求单点假设、先读项目评分宪法、`ITER_NOTE` 四字段（op_type/hypothesis/change/expected）、信号截面 winsorize+z-score 契约与 `abs(ρ)≥0.85` 直接拒；`skill-backtest-overfit` 提供 DSR/PBO(CSCV)/Haircut(Bonferroni/Holm/BHY)/MinTRL 脚本。 | 分发（convey）含 GPL-3.0 内容的衍生作品须以 GPL-3.0 开源，纯后端不分发不触发（区别于 **AGPL-3.0**）；323 仓中大量社区提交、状态多为 listed/待审核，质量参差，不可无脑全量塞入 Agent 上下文；star 与资产数不代表质量或收益，未逐仓审计全部 323 仓。 |
+| `VernonOY/alpha-skills` | Agent Skills；Apache-2.0 | 132 stars/23 forks（2026-12-20 快照），HEAD 2026-04-14；9 个 `alpha-*` SKILL.md（discover/evaluate/mine/library/backtest/monitor/report/signal/autopilot）与 **6 篇** knowledge 方法论文档；默认 A 股 Tushare Pro、港股/美股 Yahoo Finance。 | 仅元数据/目录/README 审计，未逐 skill 审代码或复现示例指标；README 营销收益数字不可当业绩证据；Apache-2.0 不背书质量或生产可用性。 |
+| `JerryLiu369/awesome-quant-skills` | Skills 目录整理层；MIT（仅本仓整理工作） | 18 stars/14 forks（2026-12-20 快照），HEAD 2026-12-19；README 与 `catalog.json` 自述 363 条目、45 个本地镜像 SKILL.md，分 6 大区并支持 7 种 harness；`NOTICE.md` 明示镜像保留上游许可，含 GPL-3.0/GPL-3.0-only 与需商业 API 后端的 `quant-buddy`。 | 不得把仓库 MIT 套到镜像 SKILL.md；镜像多为摘录，脚本/参考文档多在上游；未逐条验证 363 条外链质量或安全性；定位为目录而非回测/执行引擎，收录不等于质量或收益背书。 |
+| `loris.tools` | 非开源工具雷达；仅搜索摘要核验，未审计 | 搜索摘要自述 40+ CEX/DEX 永续资金费率聚合，将 1h/4h/8h 归一化到 8h 做跨所比较，含套利扫描、历史图表/热图、计算器与按双腿历史结算对齐的回测器（计入仓位与滑点）；公开页另提及 Perps Data API 与 60s 更新。 | 直连命中 Vercel Security Checkpoint HTTP 429，未绕过，仅搜索摘要核验；未核实交易所清单、历史覆盖、API 价格/限频与回测实现，不是可审计开源执行引擎。 |
+| `zuudot`（逐点交易系统）与 `zuudot/order-executor` | 非开源工具雷达；闭源商业，`order-executor` 源码未公开（Proprietary License） | 官方文档公开可执行开/关仓盘口价差（买入边卖价 vs 卖出边买价）、同名资产面值与结算币种敞口警示、双腿非原子风险、账户预检/杠杆上限/异常滑点自动暂停、只减仓自动平衡与近爆仓自动减仓；支持平台托管与自托管远程执行器（Docker 0.1.0 支持 OKX/Binance/Bybit，密钥本地、只出站 WSS）；开发者 API 暂未开放。 | 未审计执行引擎延迟、成交率与滑点；文档不保证成交或收益；“面值警示”不等于已实现统一倍率归一化；不是可审计开源执行引擎。 |
 
 ### 按场景的最小可用开源组合栈
 1. **个人中低频多策略研究栈（推荐起步）**：`DuckDB + Parquet`（存储）→ `arch / alphalens-reloaded / vectorbt`（初筛）→ `Riskfolio-Lib / skfolio`（组合权重）→ `NautilusTrader` 或自研极简事件内核（高保真验真与实盘）。

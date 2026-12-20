@@ -15,7 +15,8 @@ sources:
   - "alpacahq/alpaca-mcp-server (MIT, v2.4.1; `src/alpaca_mcp_server/{server,security,toolsets,tool_registry,overrides,market_data_overrides,cli,readme_docs}.py` 源码审计)"
   - "Interactive Brokers Official MCP Documentation (`interactivebrokers.com` / `ibkrguides.com`: `mcp-public` 端点、Review & Approve 与现金 AI Partition 隔离机制)"
   - "FMZ Digest 11106, 把熬鹰战法拆成AI状态机，实盘跑了两天聊聊这套框架 (2026-12-04), ianzeng123, https://www.fmz.com/digest-topic/11106（作者 2 天模拟盘架构演示，不构成业绩证据）"
-updated: 2026-12-19
+  - "公开社交媒体截图（2026-12-16）：AI 辅助套利机器人 4 条操作规则（image-derived/unverified；无稳定原文链接与实测数据，仅作规则边界讨论）"
+updated: 2026-12-20
 summary: "把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。"
 ---
 
@@ -80,6 +81,16 @@ FMZ 11106（作者 ianzeng123，2026-12-04）把主观“熬鹰”交易流程�
 
 ---
 
+## AI 辅助套利机器人 4 条操作规则的正反边界（practitioner）
+
+某公开社交媒体截图（2026-12-16，`[image-derived/unverified]`，无稳定原文链接与实测数据；本节仅讨论规则边界，不对作者实绩或动机作评价）列出 4 条操作规则，其中两条可作为正向参考，两条有明确危险边界：
+
+- **正向参考**：① 在硬损限极低的套利参数微调中，小额真实资金比长周期 paper run 更能暴露真实盘口微结构与滑点；② 结论发出前用异构模型 review，打破单模型错误闭环。
+- **危险边界**：③ “决策永远不考虑开发时间/工作量”易诱发过度工程与维护熵爆炸——复杂度、依赖与状态面失控本身就是风险；④ “跳过 shadow run”绝不适用于高杠杆、跨链桥、未审计合约或不可逆资金损失路径。
+- **落地约束**：本卡的 7 条硬护栏与“只读先行 / 默认模拟盘”不变；小额实盘微调必须放在独立子账户、硬损限与确定性 kill switch 内，异构模型 review 只能作为补充而非放行依据。
+
+---
+
 ## 失效方式与边界
 
 - **把“工具输出防注入信封”误当权限隔离**：只要同一 Agent 会话同时持有外部不可信文本工具（如新闻/网页/文档）与资金写工具，间接提示注入的风险面就依然存在，唯有在工具挂载层做物理拆分才能根除。
@@ -94,3 +105,4 @@ FMZ 11106（作者 ianzeng123，2026-12-04）把主观“熬鹰”交易流程�
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
+- [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)

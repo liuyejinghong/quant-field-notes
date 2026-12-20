@@ -110,3 +110,4 @@ $$\text{LVR}_t = \frac{1}{2} \cdot \lvert x''(P_t) \rvert \cdot P_t^2 \cdot \sig
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md)
 - [链上 backrun 竞争与 1inch 限价单接流：从抢区块到做被成交方](./onchain-backrun-and-1inch-limit-order-arbitrage.md)：对照被动 LP 被套利者收割与转向 1inch 限价单接流的另一侧执行视角。
 - [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
+- [Uniswap TokenJar / Firepit 与 X Layer 衰减阈值：协议费公开账本的固定行权价套利](uniswap-tokenjar-firepit-and-decaying-threshold-auction.md)

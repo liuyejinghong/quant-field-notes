@@ -10,6 +10,9 @@ evidence: peer-reviewed
 sources:
   - "Liu, Y. & Tsyvinski, A. (2021). *Risks and Returns of Cryptocurrency.* Review of Financial Studies, 34(6), 2689-2727."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+  - "DimaQuant (2026-12-08), Trading Carver's EWMAC in Crypto, DimaQuant Substack, https://dimaquant.substack.com/p/trading-rob-carvers-ewmac-in-crypto（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
+  - "DimaQuant (2026-08-11), Trading Breakouts in Crypto, DimaQuant Substack, https://dimaquant.substack.com/p/do-breakouts-work-in-crypto-research（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
+  - "DimaQuant (2026-12-15), How easy is it to fake a 1.5 Sharpe crypto backtest?, DimaQuant Substack, https://dimaquant.substack.com/p/how-easy-is-it-to-fake-a-15-sharpe（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
 updated: 2026-12-20
 summary: "利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。"
 ---
@@ -80,6 +83,17 @@ def target_weight(prices, prev_w, target_vol=0.35, max_w=1.0, buffer=0.08):
 
 Liu & Tsyvinski (2021) 在 2011–2018 年样本中报告，加密市场 1 周至 4 周时间序列动量产生高度显著正收益（周度多空超额收益约 $2\%\text{–}4\%$），且不受传统股市和宏观风险因子解释。样本外（2019–2025 年）在 BTC/ETH 上实证显示，多周期趋势跟踪（Long-Only + 波动率目标）虽在单边牛市略微跑输买入持有，但将最大回撤从 $75\%\text{–}85\%$ 压缩至 $25\%\text{–}40\%$，风险调整后夏普比率提升约 $0.2\text{–}0.4$。随着机构化程度提高，极端短周期（1–3 日）动量显著衰减，中周期（2–12 周）趋势仍保持韧性。
 
+## 加密趋势与突破的近期实证边界（Practitioner 自述）
+
+> 口径：以下均为 DimaQuant（2026）作者自述回测（未公开代码/逐笔数据，非同行评审实证），不能当作独立复现或未来收益预期。
+
+- **BTC 现货 EWMAC 与波动率目标**：Binance BTC 现货 2018–2026 小时线 + Bitstamp 2013–2017 日线；连续 EWMAC Medium 3（4/16、8/32、16/64）SR 1.32、年化 +43.5%、平均敞口 32.6%、等风险 MDD -20.4%（买入持有 -40.6%），仅波动率目标 SR 0.84、MDD -42.9%；2026 年 BTC -32.3% 时策略 +2.4%/SR +0.22；Bitstamp 2013–2017 子样本 SR 2.59（对比 1.81）。
+- **永续资金费拖累**：BTC 永续多头资金费拖累约 4.7%/年，使现货口径 SR 0.85 降至永续扣费后 0.71。同一作者 2026-12-15 的消融还显示，多头资金费按排名口径会翻号：时点 Volume Top50 +12.98%/年，而市值 Top40 -4.25%/年、今日 Top50 -4.73%/年。
+- **山寨永续横截面与多空失败边界**：Top50 EWMAC Q5-Q1 日均 +28.6 bps（2026 +50.2；费前且不含资金费），Bottom50 -10.6 bps/日，但反做 Bottom50 扣 15/30 bps 后 SR 仅 +0.34/-0.21（2026 -0.65/-1.18）；Top50 时序 EWMAC 的 1/4 换手 57.4x（多空 119.3x）净 SR -0.21/-0.49，32/128 与 64/256 扣费前已亏（-0.01/-0.25 仅多，-0.25/-0.35 多空）；Canonical6 仅多 0.24、Medium3 仅多 0.40、多空 -0.11/+0.03，44 个变体 DSR 0.42。
+- **美元中性横截面 EWMAC 的资金费代理陷阱**：2021–2025 SR 0.93/MDD -21.2%（延迟 1 日 0.82、30 bps 0.54、2026 含资金费 +0.87），但资金费贡献 +6.2%/年（2026 +14.9%/年），长腿费率 -8.68%/年、短腿费率 +3.66%/年，两腿均为资金费收入（负费率时长腿收、正费率时短腿收）；删除利润前五名（`MYX/AXS/SUI/FTM/SAND`，占总利润 37.5%）后样本内 SR 0.93→0.47、MDD -21.2%→-29.2%；五个逼空币（`TRB/PIPPIN/BLZ/BEAT/MYX`）贡献资金费 P&L 39.8%。2026 价格净 SR 仅 +0.24，换市值 Top40 后样本内 0.56、样本外 +0.02，54 变体 DSR 0.60。
+- **突破实证**：2021–2025 Binance USDT 永续按月重建 Top40、保留退市、10 bps/单边换手（不计资金费）；上破次日相对均值 +15.4 bps、下破 -11.7 bps（绝对走平）；20 日突破仅多、5 日持有净 SR 1.28（毛 1.36），空腿 -0.23、多空 0.57；10/20/40/80 集合仅多净 1.33（\$10k→\$50,275、MDD -35.8%）vs 多空 0.63；2 日持有 1.58 属明显样本内选参。
+- **趋势与突破高度共线**：EWMAC 与突破日相关 BTC 现货 0.969（2026 0.928）、Top50 仅多 0.978、多空 0.958、横截面 0.922；50/50 混合仅多 +0.15 bps/日（95% 区间 -0.19～+0.48），不应把两者双计为独立分散化来源。
+
 ## 失效方式与反面证据
 
 1. **长周期宽幅震荡市磨损（2023 Q2–Q3、2024 Q2–Q3）**：BTC 在区间内反复假突破上沿与下沿时，趋势系统持续“高位追多、回撤止损”，在标的横盘零收益的半年内可能录得 $15\%\text{–}25\%$ 的净值阴跌。
@@ -94,4 +108,4 @@ Liu & Tsyvinski (2021) 在 2011–2018 年样本中报告，加密市场 1 周�
 
 ## 关联卡片
 
-[短周期 CTA、STTI 与反趋势策略谱系](../multi-asset/short-term-cta-stti-and-counter-trend.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](../../05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) · [时间序列动量（趋势跟踪）](../multi-asset/time-series-momentum.md) · [EWMAC 趋势预测](../multi-asset/ewmac-trend-forecast.md) · [加密因子（规模、动量）](crypto-cross-sectional-factors.md) · [312 与 519 加密连环强平复盘](../../07-postmortems-cases/case-crypto-312-and-519-cascades.md) · [趋势策略的非价格正交条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](trend-conditioning-funding-crowding-and-asymmetric-risk.md)
+[短周期 CTA、STTI 与反趋势策略谱系](../multi-asset/short-term-cta-stti-and-counter-trend.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](../../05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) · [时间序列动量（趋势跟踪）](../multi-asset/time-series-momentum.md) · [EWMAC 趋势预测](../multi-asset/ewmac-trend-forecast.md) · [加密因子（规模、动量）](crypto-cross-sectional-factors.md) · [312 与 519 加密连环强平复盘](../../07-postmortems-cases/case-crypto-312-and-519-cascades.md) · [趋势策略的非价格正交条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](trend-conditioning-funding-crowding-and-asymmetric-risk.md) · [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md) · [Upbit KRW 上币公告后的 Binance 永续首阴做空](upbit-krw-listing-pump-fade-short.md)

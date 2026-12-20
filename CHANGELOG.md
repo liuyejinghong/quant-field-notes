@@ -2,7 +2,13 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（440 篇）
+## Unreleased · 2026-12-20（444 篇）
+
+- **新增（加密回测捷径消融与 5 项破坏性自检）**：`bt-crypto-backtest-shortcut-ablations-and-smell-tests`（DimaQuant 909 Binance USDT 永续含 167 退市：SR 0.22→1.59 四步捷径链、资金费符号翻号与 5 项自检清单，Practitioner 自述）
+- **新增（Upbit KRW 上币公告后首阴做空）**：`strat-upbit-krw-listing-pump-fade-short`（控制组对照、25% 止损上限、资金费成本约 3.7× 手续费与 2025–26 集中度边界，Practitioner 自述）
+- **新增（Polymarket 历史订单簿归档数据层与 9 大统计陷阱）**：`sys-polymarket-orderbook-archive-data-layer-and-nine-traps`（PendulumFlow V1–V3.1 语料断层、565h 重发警示、9 个“算得出但意义全错”陷阱与 CC BY-NC 4.0 许可边界）
+- **新增（Uniswap TokenJar / Firepit 与 X Layer 衰减阈值拍卖）**：`micro-uniswap-tokenjar-firepit-and-decaying-threshold-auction`（Base 33.35 WETH 案例、X Layer 400k→2k/2天衰减公式与公开账本弹药博弈，严守无许可/AGPL-3.0 零源码摘录与截图边界）
+- **优化与合入（13 张存量卡）**：并入 DimaQuant 趋势/突破/资金费/14 项日历效应、路径依赖分段回测偏差与合成网格 Python 复现、AI 套利护栏正反边界，以及 `loris.tools` / `zuudot` / `quantskills` / `alpha-skills` / `awesome-quant-skills` 工具与 Skills 雷达
 
 - **新增（K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约）**：`sys-kline-rendering-stack-and-downsampling`（实读 5 个开源渲染栈协议/依赖/架构：`lightweight-charts` v5.4.0 含 NOTICE 归属、`KLineChart` v10.1.1、`echarts` v6.1.0 `candlestick` 不走 `dataSample`、`finplot` 1.9.8、`mplfinance` v0.12.10b0；M4/OHLC 分桶与 LTTB 9 点极值丢失反例、去休市跳空与视觉防前视契约）
 - **新增（流式指标 O(1) 数值稳定性与无重绘市场结构原语）**：`ind-streaming-indicators-numerical-stability-and-structure`（Welford/双端滑窗方差防消减与周期重锚、`talipp`/`ta-rs`/`TA-Lib`/`tulipindicators`/`KunQuant` 源码对照、Swing/BOS/CHoCH/FVG 双时间戳因果状态机与 Prefix-Parity 可运行参考代码）

@@ -12,6 +12,10 @@ sources:
   - "Ackerer, D., Hugonnier, J. & Jermann, U. (2023/2024). *Perpetual Futures Pricing.* arXiv:2310.11771."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "FMZ Digest 10817, 现货-交割套利策略的实践探索：从理想到现实的那些坑 (2025-11-28), ianzeng123, https://www.fmz.com/digest-topic/10817（作者自述原型开发日志，未经独立审计）"
+  - "DimaQuant (2026-09-25), Trading Crypto Funding Rates — Part 1, DimaQuant Substack, https://dimaquant.substack.com/p/does-funding-contain-useful-information（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
+  - "DimaQuant (2026-09-28), Trading Crypto Funding Rates — Part 2, DimaQuant Substack, https://dimaquant.substack.com/p/can-we-trade-funding-information（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
+  - "Loris Tools (loris.tools), 公开搜索摘要（2026-12；仅搜索摘要核验，未直连审计）, https://loris.tools"
+  - "Zuudot (逐点交易系统) 官方文档 docs.zuudot.com 与 zuudot/order-executor 仓库（Proprietary，2026-09-24；闭源商业，开发者 API 未开放）, https://docs.zuudot.com/"
 updated: 2026-12-20
 summary: "单交易所内买入现货并等名义做空永续或交割期货，保持 Delta 中性以收割散户杠杆多头支付的资金费率与正基差；与跨所永续套利不同，核心约束是现货占资与统一账户保证金缓冲。"
 ---
@@ -106,6 +110,16 @@ $$F_t=\frac{\kappa}{\kappa+\operatorname{sgn}(\iota-r)\,\gamma-r}\,S_t$$
 
 > 口径提醒：论文对含费率阈值策略采用**活跃时段年化夏普** $\text{SR}=(\mu/\sigma)\sqrt{N_a}$——高档费率（需 30 日 \$1M 现货 / \$15M 期货 **maker** 量）下 BTC 仅约 $24.19\% / 23.22\%$ 的小时持仓，对应活跃夏普 $3.35 \to 3.27$（无费 $11.65$ 为 $100\%$ 持仓），且建立在小时价、即时成交、零冲击与零交易所违约假设上，样本止于 2024-03，不可外推为 2025–2026 当前收益。
 
+## 资金费率横截面信号与交易成本消融（DimaQuant Part 1–2，Practitioner 自述）
+
+> 口径：Binance 2023–2025（含退役合约，非全历史覆盖），按 UTC 日汇总已结算资金费，成本 10 bps/成交额（开平都计）；作者自述回测，未公开代码/逐笔数据，非同行评审实证。
+
+- **广样本五分位**：按当月前已知市值映射 Top20/50/100；便宜-昂贵五分位未来 1/3/7 日总回报（含资金费）毛差 10.7/19.4/21.3 bps。3 日资金费 +41.5 bps 被价格 -22.2 bps 抵消后为 19.4 bps（按披露一位小数直接相减为 19.3 bps，差 0.1 bps 系四舍五入）；剔除最大 1% 绝对结果后 19.4→38.2 bps。资金费持续性在日/3 日/7 日窗口均正相关，6 日均值下 Top20 便宜组次日 88% 仍便宜、6 日后 62%，但 2025 年转负。
+- **日频多空被成本吞噬**：最简单日频 Top50 多空毛 SR 0.55、\$10k→\$12,740；扣 10 bps 后净 SR -0.47、终值 \$7,470、年换手 177.9x、净 MDD -32.7%。
+- **降频与连续打分**：3 日信号日频/3 日/周频净 SR -0.47/-0.29/+0.43（周频中位换手 57.0x，7 个起始日 0.08～0.97，中位 MDD 约 33%）；6 日信号周频中位换手 53.1x、净 0.51（区间 52.0–54.1x，MDD 40%）；6 日连续打分 Top50 毛 0.85/净 0.32、换手 12.0x、平均毛敞口 10.6%、MDD -3.8%、终值 \$10,205。
+- **仅做多与成本/延迟边界**：6 日仅做多 Top20/Top50 净 SR 0.61/0.50，相对等权基准日均仅优 +0.19/+0.58 bps（不确定区间含 0）；Top20 删 SOL 后净 0.61→0.35，2025 年 Top20 -1.3%/Top50 -12.3%；所有 buffer 在 20 bps 单边下转负，延迟 1 日使 0%/20% buffer 均转负；广样本归因资金费 +\$560、价格 -\$235、成本 -\$526（分项仅作方向性分解）。结论是把 carry 当多特征之一，而非独立策略。
+- **工具雷达**：loris.tools 自称覆盖 40+ CEX/DEX 的永续 screener/资金费率套利扫描，将 1h/4h/8h 结算归一化为 8h bps，并提供历史资金费图表/热图（搜索摘要未核实回测器源码）；zuudot 为闭源商业跨所套利基础设施，文档按实际买入边卖价/卖出边买价定义可执行开/关仓价差、提示同名资产合约面值与双腿非原子风险，开发者 API 未开放、执行器源码未公开。详见[公共信息源与趋势图谱](../../06-research-systems/public-quant-communities-and-trend-map.md)。
+
 ## 现货-交割套利落地陷阱（FMZ 10817 工程补丁）
 
 上述现货-永续/交割的理论框架落到交割合约原型开发时，失败往往来自执行与数据口径而非价差模型本身。FMZ 10817（ianzeng123，2025-11-28）记录了现货-交割套利从“价差偏离 2 倍标准差开平”到可运行原型的工程踩坑（本节按六类执行补丁重新归类；作者明确声明该原型仅为半成品、不具直接实盘投资价值）：
@@ -131,4 +145,4 @@ $$F_t=\frac{\kappa}{\kappa+\operatorname{sgn}(\iota-r)\,\gamma-r}\,S_t$$
 
 ## 关联卡片
 
-[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [永续合约机制：标记价格、ADL 与保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md) · [永续合约引擎黑盒：资金费率、标记价与清算瀑布](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md) · [FTX 2022 对手方风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md) · [加密货币趋势跟踪](crypto-trend-following.md) · [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](boros-funding-rate-spread-hedging.md)：补充固定利率/Spread 市场锁定跨所资金费率差与保证金错配边界。 · [趋势策略的非价格正交条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](trend-conditioning-funding-crowding-and-asymmetric-risk.md)
+[永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [跨交易所资金费率套利](crypto-cross-exchange-funding-arb.md) · [永续合约机制：标记价格、ADL 与保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md) · [永续合约引擎黑盒：资金费率、标记价与清算瀑布](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md) · [FTX 2022 对手方风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md) · [加密货币趋势跟踪](crypto-trend-following.md) · [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](boros-funding-rate-spread-hedging.md)：补充固定利率/Spread 市场锁定跨所资金费率差与保证金错配边界。 · [趋势策略的非价格正交条件化：资金费率拥挤度、跨资产龙头约束与多空非对称风控](trend-conditioning-funding-crowding-and-asymmetric-risk.md) · [公共信息源与趋势图谱](../../06-research-systems/public-quant-communities-and-trend-map.md) · [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md)

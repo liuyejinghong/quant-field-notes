@@ -11,7 +11,8 @@ sources:
   - "Sergey Nefedov (2026), How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies, SSRN 7350238"
   - "Empirical backtest-engine ablation methodology (desensitized practitioner field notes)"
   - "enarjord/passivbot (Unlicense), passivbot-rust/src/{limit_fills.rs, backtest.rs} 源码审计（K 线撮合、同根顺序与净值下限强平的具体实现）"
-updated: 2026-12-11
+  - "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）"
+updated: 2026-12-20
 summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。"
 ---
 
@@ -76,6 +77,202 @@ summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳�
 
 ---
 
+## 8. 路径依赖策略分段回测再拼接偏差（合成网格复现）
+
+- **从业者自述现象**：据公开社交媒体截图与公开搜索片段（2026-12-12，`[image-derived/unverified]`，无稳定原文 URL/代码/数据）流传的自述称，同一份代码、同一段 91 天数据、同一组参数：连续回测收益 +12.80%、MDD -44.16%、成交 1,647 笔；9 段 ×10 天拼接收益 +45.67%、MDD -13.86%、成交 2,619 笔（收益高估约 3.57×、回撤低估约 3.19×、多 972 笔）。本卡仅讨论其规则与机制边界，不对作者实绩或动机作评价；这些数字是 practitioner 自述而非独立实证，不可当作普适倍数或本库复现结果。
+- **失真机制**：对网格、移动止损、挂单队列等路径依赖策略，段边界强平与状态清零会重置持仓、挂单、权益峰值与成交计数：
+  1. 跨段回撤被截断，每段从自身峰值重新计 MDD，系统性低估全路径回撤；
+  2. 边界强平与重设网格基准制造额外开平仓，成交笔数上升；
+  3. 分段各自避开前段遗留库存，收益与回撤同时被美化。
+- **诊断与修复**：同代码同参数下，分段拼接的成交笔数明显多于连续回测，通常说明状态被重置，成交笔数差可作快速诊断指标；正确做法是跨段热启动，结转持仓、挂单、权益与峰值，而不是把各段独立净值直接拼接。
+
+以下用确定性合成 91 天价格路径（day 0 为基准日/起点，days 1..90 为 9×10 天）与带库存、现金、已实现盈亏、权益峰值、挂单网格与移动止损的简单网格策略复现偏差方向；不追求复刻上述自述具体数字。
+
+```python
+import copy
+import math
+
+STEP = 0.01
+QTY = 8
+INIT = 10_000.0
+MAX_LEVELS = 12
+
+def make_path():
+    """91 天确定性合成价格路径：day 0 为基准日/起点，days 1..90 为 9×10 天。"""
+    prices = [100.0]
+    for d in range(1, 91):
+        if d <= 40:                       # 震荡段
+            base, wig = 97.0, 2.0 * math.sin(2 * math.pi * d / 5.0)
+        elif d <= 50:                     # 第一段下跌
+            base, wig = 97.0 - 0.86 * (d - 40), 0.8 * math.sin(2 * math.pi * d / 5.0)
+        elif d <= 60:                     # 第二段下跌
+            base, wig = 88.4 - 0.24 * (d - 50), 0.8 * math.sin(2 * math.pi * d / 5.0)
+        else:                             # 低位震荡
+            base, wig = 86.0 + 0.02 * (d - 60), 2.2 * math.sin(2 * math.pi * (d - 60) / 5.0)
+        prices.append(round(base + wig, 4))
+    return prices
+
+def new_state(anchor):
+    return {
+        "lots": {}, "cash": 0.0, "trades": 0, "peak": INIT, "worst": 0.0,
+        "max_price": anchor, "stopped": False, "curve": [],
+        "levels": [anchor * (1 - STEP * k) for k in range(1, MAX_LEVELS + 1)],
+    }
+
+def process_day(state, prev, px):
+    lots = state["lots"]
+    if px < prev:
+        for lvl in sorted(state["levels"], reverse=True):
+            key = round(lvl, 6)
+            if px <= lvl < prev and key not in lots and INIT + state["cash"] - QTY * lvl >= 0:
+                lots[key] = QTY
+                state["cash"] -= QTY * lvl
+                state["trades"] += 1
+        state["max_price"] = max(state["max_price"], prev)
+        if lots and not state["stopped"] and px < state["max_price"] * 0.75:
+            for k, q in list(lots.items()):
+                state["cash"] += q * px
+                state["trades"] += 1
+                del lots[k]
+            state["stopped"] = True
+    elif px > prev:
+        state["max_price"] = max(state["max_price"], px)
+        for key in list(lots.keys()):
+            target = key * (1 + STEP)
+            if px >= target:
+                q = lots.pop(key)
+                state["cash"] += q * target
+                state["trades"] += 1
+    equity = INIT + state["cash"] + sum(q * px for q in lots.values())
+    state["peak"] = max(state["peak"], equity)
+    state["worst"] = min(state["worst"], equity / state["peak"] - 1)
+    state["curve"].append(equity)
+    return equity
+
+def final_equity(state, last_px):
+    return INIT + state["cash"] + sum(q * last_px for q in state["lots"].values())
+
+def curve_mdd(equity_curve, start_equity=INIT):
+    peak, worst = start_equity, 0.0
+    for eq in equity_curve:
+        peak = max(peak, eq)
+        worst = min(worst, eq / peak - 1)
+    return worst
+
+prices = make_path()
+
+# A：连续 91 天（day 0 基准日/起点，交易 days 1..90）
+state_a = new_state(prices[0])
+prev = prices[0]
+seg_trades_a, last_trades = [], 0
+for d in range(1, 91):
+    process_day(state_a, prev, prices[d])
+    prev = prices[d]
+    if d % 10 == 0:
+        seg_trades_a.append(state_a["trades"] - last_trades)
+        last_trades = state_a["trades"]
+ret_a = final_equity(state_a, prev) / INIT - 1
+mdd_a = state_a["worst"]
+
+# B：9×10 天分段清零拼接（每段独立 10k 权益、边界强平、峰值与成交计数重置）
+seg_rets, seg_mdds, seg_curves, seg_trades = [], [], [], []
+trades_b, boundary_closes = 0, 0
+for s in range(9):
+    start, end = 1 + 10 * s, 10 + 10 * s
+    st = new_state(prices[start - 1])
+    prev = prices[start - 1]
+    for d in range(start, end + 1):
+        process_day(st, prev, prices[d])
+        prev = prices[d]
+    for k, q in list(st["lots"].items()):      # 段边界强平
+        st["cash"] += q * prev
+        st["trades"] += 1
+        boundary_closes += 1
+        del st["lots"][k]
+    eq_end = final_equity(st, prev)
+    worst = min(st["worst"], eq_end / st["peak"] - 1)
+    seg_rets.append(eq_end / INIT - 1)
+    seg_mdds.append(worst)
+    seg_curves.append(list(st["curve"]))
+    seg_trades.append(st["trades"])
+    trades_b += st["trades"]
+total_b = 1.0
+for r in seg_rets:
+    total_b *= 1 + r
+ret_b = total_b - 1
+mdd_b_worst_seg = min(seg_mdds)
+
+# B 全路径：每段日权益按上一段终值重标后拼接，计算真正的全路径 MDD
+b_curve_full = []
+scale = INIT
+for curve in seg_curves:
+    b_curve_full.extend(scale * (eq / INIT) for eq in curve)
+    scale = b_curve_full[-1]
+mdd_b_fullpath = curve_mdd(b_curve_full)
+assert abs(b_curve_full[-1] / INIT - 1 - ret_b) < 1e-9
+
+# C：9×10 天热启动，每段边界做真实 copy.deepcopy 快照与恢复
+state_c = new_state(prices[0])
+prev = prices[0]
+for s in range(9):
+    snapshot = copy.deepcopy(state_c)
+    for d in range(1 + 10 * s, 11 + 10 * s):
+        process_day(snapshot, prev, prices[d])
+        prev = prices[d]
+    state_c = copy.deepcopy(snapshot)
+ret_c = final_equity(state_c, prev) / INIT - 1
+mdd_c = state_c["worst"]
+
+# C'：反例——每段边界只重置 peak 一个状态字段
+state_cp = new_state(prices[0])
+prev = prices[0]
+for s in range(9):
+    snapshot = copy.deepcopy(state_cp)
+    for d in range(1 + 10 * s, 11 + 10 * s):
+        process_day(snapshot, prev, prices[d])
+        prev = prices[d]
+    state_cp = copy.deepcopy(snapshot)
+    state_cp["peak"] = final_equity(state_cp, prev)
+ret_cp = final_equity(state_cp, prev) / INIT - 1
+mdd_cp = state_cp["worst"]
+
+# 断言：B 收益 > A、回撤更浅、成交更多；C 与 A 零差；C' 破坏零差；0.75 止损未触发
+assert ret_b > ret_a
+assert mdd_b_worst_seg > mdd_a and mdd_b_fullpath > mdd_a
+assert trades_b > state_a["trades"]
+assert state_c["curve"] == state_a["curve"]
+assert mdd_c == mdd_a and state_c["trades"] == state_a["trades"]
+assert not state_a["stopped"]
+assert mdd_b_fullpath != mdd_b_worst_seg
+assert state_cp["curve"] == state_a["curve"] and mdd_cp != mdd_a
+
+print(f"A: ret={ret_a:.2%}, mdd={mdd_a:.2%}, trades={state_a['trades']}, stopped={state_a['stopped']}")
+print(f"A seg_trades={seg_trades_a}")
+print(f"B: ret={ret_b:.2%}, mdd_fullpath={mdd_b_fullpath:.2%}, mdd_worst_seg={mdd_b_worst_seg:.2%}, trades={trades_b}, boundary_closes={boundary_closes}")
+print(f"B seg_trades={seg_trades}")
+print(f"C: ret={ret_c:.2%}, mdd={mdd_c:.2%}, trades={state_c['trades']}, same_as_A={state_c['curve'] == state_a['curve']}")
+print(f"C' reset_peak: ret={ret_cp:.2%}, mdd={mdd_cp:.2%}, trades={state_cp['trades']}, same_curve={state_cp['curve'] == state_a['curve']}")
+print(f"B vs A: extra_trades={trades_b - state_a['trades']}, return_ratio={ret_b / ret_a:.2f}x, mdd_fullpath_ratio={mdd_b_fullpath / mdd_a:.2f}x, mdd_worst_seg_ratio={mdd_b_worst_seg / mdd_a:.2f}x")
+```
+
+运行输出：
+
+```text
+A: ret=-5.47%, mdd=-9.02%, trades=42, stopped=False
+A seg_trades=[9, 8, 8, 8, 8, 1, 0, 0, 0]
+B: ret=-1.62%, mdd_fullpath=-2.98%, mdd_worst_seg=-2.71%, trades=70, boundary_closes=14
+B seg_trades=[12, 4, 4, 4, 16, 6, 8, 8, 8]
+C: ret=-5.47%, mdd=-9.02%, trades=42, same_as_A=True
+C' reset_peak: ret=-5.47%, mdd=-4.65%, trades=42, same_curve=True
+B vs A: extra_trades=28, return_ratio=0.30x, mdd_fullpath_ratio=0.33x, mdd_worst_seg_ratio=0.30x
+```
+
+- **方向性复现与全路径 MDD**：同一路径与参数下，B 的亏损幅度从 -5.47% 收窄到 -1.62%（约 3.4×）；把每段日权益按上一段终值重标后拼接，全路径 MDD 为 -2.98%（约 3.0× 收窄），最差单段 MDD 为 -2.71%（约 3.3× 收窄）——全路径 MDD 比最差单段更深，说明跨段回撤仍需用拼接曲线单独计算。成交笔数从 42 增至 70（多 28 笔，其中 14 笔为段边界强平）；`A seg_trades` 与 `B seg_trades` 对比显示增量主要来自第 5–6 段（下跌）与第 7–9 段（低位震荡），早期震荡段反而因每段重置而减少。
+- **热启动与快照修复**：C 在每段边界做真实 `copy.deepcopy(state)` 快照与恢复，逐日权益曲线、MDD 与成交笔数仍与 A 完全一致（零差），说明只要完整结转状态，分段执行不会改变回测结果；反例 `C'` 仅在每段边界重置 `peak` 一个字段（曲线与成交不变），MDD 即从 -9.02% 变为 -4.65%，证明单丢一个状态字段就足以破坏零差。
+- **止损与机制边界**：移动止损 0.75 在当前合成路径未触发（`stopped=False`），因此该实验只隔离分段清零/重设网格基准与峰值重置效应，不检验止损触发后的路径；真实策略是否受影响取决于持仓、挂单与峰值是否跨段存在，实盘前仍应使用[滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)检验。
+
+---
+
 ## 关联卡片
 
 - [12 个回测陷阱](twelve-backtest-pitfalls.md)
@@ -87,3 +284,5 @@ summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳�
 - [TradingView Pine Script 回测真实度陷阱与重绘矩阵](tradingview-pinescript-backtest-and-repaint-pitfalls.md)
 - [0DTE 卖波策略：半价差量纲、强平与左尾风险](../02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md)
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
+- [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
+- [加密回测捷径消融与 5 项破坏性自检：0.22 到 1.59 夏普的四种日常捷径](crypto-backtest-shortcut-ablations-and-smell-tests.md)

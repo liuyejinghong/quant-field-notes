@@ -17,6 +17,7 @@ sources:
   - "Breedon, F. & Ranaldo, A. (2013). Intraday Patterns in FX Returns and Order Flow. Journal of Money, Credit and Banking, 45(5), 953-965."
   - "Dao, T. M., McGroarty, F. & Urquhart, A. (2016). A calendar effect: Weekend overreaction (and subsequent reversal) in spot FX rates. Journal of Multinational Financial Management, 37, 158-167."
   - "De Nicola, G. (2021). On the Intraday Behavior of Bitcoin. Ledger, 6, 58-80."
+  - "DimaQuant (2026-12-02), Trading Crypto Calendar Effects, DimaQuant Substack, https://dimaquant.substack.com/p/do-crypto-calendar-effects-actually（Practitioner 自述，未公开代码/逐笔数据，非同行评审实证）"
 ---
 
 # 跨资产日内季节性、宏观公告盘口抽离与周末跳空边界
@@ -100,6 +101,14 @@ De Nicola (2021, *Ledger*, 6, 58–80) 使用 Bitstamp BTC/USD 2015–2018 年�
 
 ---
 
+### 2.6 加密 14 项日历效应检验与波动率日历（DimaQuant 2026，Practitioner 自述）
+
+> 口径：Binance BTC 现货小时线 2017-08 至 2026-11-18 + Bitstamp 2011 起日线；14 项声明，收益类 10 项需同时通过单声明检验、多重校正 p<0.05、前后两段同向，并用 Bitstamp 2013-01 至 2017-08 未触碰数据复核；成本 5 bps/边（也试 15 bps）。作者自述回测，未公开代码/逐笔数据，非同行评审实证。
+
+- **收益类声明无一可交易**：Uptober 10/16 年上涨、均值 +13.0%/中位 +10.6%，但全月上涨基线 55%，Feb 中位 +11.1%、Nov 均值 +36.5%（剔 2013-11 后 +6.9%）；周一 SR 0.57/0.49、p=0.12；UTC 日 SR 0.53，若按纽约午夜起算日则降至 0.26，扣资金费 0.51→0.44；10am dump 全样本 9–11 点仅 -1.1 bps/日（2024 -4.7、2025 -6.4、2026 约 0），远小于 10 bps 往返成本；Fed 前 73 次 60% 上涨/+0.70% vs +0.12%，但校正 p=0.79 且 2024 后近零/负；月初/发薪日等其余收益类声明同样未通过；资金费前 1h 逆支付方 1.6 bps/次结算（每 8 小时一次）太小；满月/月相 -2.2 bps/日、p=0.90。作者明确不做任何一项。
+- **唯一稳健的是波动率日历**：周末小时波动 0.81x（2018 起 9/9 年 <1，2022 后 0.6–0.7x）；美东 9–11 点 1.29x（8/9 年，2024 后约 1.75x）；2020–2026 Fed 声明后两小时 2.00x（2020 前反而更静）。Bitstamp 2013–2017 未触碰样本复验：周末 0.76x、Fed 0.53x、美东开盘 0.96x。
+- **用途边界**：波动率日历只用于仓位、止损与成交预期，不构成方向交易信号；样本为 BTC（ETH 仅交叉检查），不可外推山寨或把未通过检验的日历声明包装为策略。
+
 ## 3. 周末跳空的条件分解：信息延续 vs 流动性过度反应回补
 
 ### 3.1 跳空定义与周末窗口
@@ -122,7 +131,7 @@ $$
 
 这里 $\mathcal{I}_t$ 是跳空发生时的信息集（宏观新闻、地缘事件、风险状态、订单流与波动率等）；$\alpha_{\text{info}}(\mathcal{I}_t)$ 表示**信息延续**系数，即跳空反映真实基本面/风险重定价时，价格继续沿跳空方向漂移的强度；$\beta_{\text{liq}}(\mathcal{I}_t)$ 表示**流动性过度反应回补**系数，即休市期间流动性缺失导致开盘价偏离、随后向收盘参考价回归的强度。必须明确：这是**结构分解框架，不是已估计的回归模型**，本卡不声称已从数据估出 $\alpha$、$\beta$ 的数值或显著性；两个系数都依赖状态 $\mathcal{I}_t$，不是常数。
 
-符号核验（Check 0）：取一个正跳空 $g_t > 0$，若 $\alpha_{\text{info}} = 0.8$、$\beta_{\text{liq}} = 0.3$，则系数差为 $+0.5$，条件期望收益为正，表示信息延续占优；若反转状态取 $\alpha_{\text{info}} = 0.1$、$\beta_{\text{liq}} = 0.6$，系数差为 $-0.5$，条件期望收益为负，表示流动性过度反应回补占优。若 $\alpha_{\text{info}} = \beta_{\text{liq}}$，两者抵消，跳空后不存在一阶可预测方向。
+符号核验：取一个正跳空 $g_t > 0$，若 $\alpha_{\text{info}} = 0.8$、$\beta_{\text{liq}} = 0.3$，则系数差为 $+0.5$，条件期望收益为正，表示信息延续占优；若反转状态取 $\alpha_{\text{info}} = 0.1$、$\beta_{\text{liq}} = 0.6$，系数差为 $-0.5$，条件期望收益为负，表示流动性过度反应回补占优。若 $\alpha_{\text{info}} = \beta_{\text{liq}}$，两者抵消，跳空后不存在一阶可预测方向。
 
 ### 3.3 极值分位周末跳空反转的实证与严格边界
 
@@ -176,3 +185,4 @@ Dao, McGroarty & Urquhart (2016, *Journal of Multinational Financial Management*
 - [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](../../09-indicators-factors/smart-money-concepts-fvg-ob.md)
 - [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](../../04-execution-microstructure/rwa-24x7-perp-market-making-and-cross-world-hedging.md)
 - [整点 K 线边界毒性、资金费结算脉冲与执行错峰调度（Jitter）](../../04-execution-microstructure/bar-boundary-toxicity-funding-settlement-and-execution-jitter.md)
+- [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md)

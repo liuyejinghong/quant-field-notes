@@ -19,6 +19,11 @@ sources:
   - "GitHub 五仓库 gh api 元数据与 README：hummingbot/hummingbot（Apache-2.0，Discussions 关闭）、enarjord/passivbot（Unlicense，关闭）、freqtrade/freqtrade（GPL-3.0，关闭）、nautechsystems/nautilus_trader（LGPL-3.0，开启）、nkaz001/hftbacktest（MIT，开启）"
   - "FMZ 发明者量化（fmz.com）：SINCE 2012、JS/Python/Rust/Pine、Docker 独立部署、AI 助手与 MCP、免费回测、实盘按小时计费、Digest 栏目"
   - "JoinQuant / RiceQuant / MyQuant 官网可达性核查：joinquant.com 与 ricequant.com/welcome 返回 200 及首页标题，myquant.cn 返回 403；不补未实测功能、额度或计费"
+  - "Loris Tools (loris.tools) — 仅搜索引擎摘要核验（直连命中 Vercel Security Checkpoint HTTP 429，未绕过；未核实站内交易所清单、历史覆盖与回测实现）"
+  - "Zuudot（逐点交易系统）官方文档 docs.zuudot.com 与 zuudot/order-executor 仓库（Proprietary，HEAD 2026-09-24）：闭源商业跨所套利、可执行盘口价差、面值警示、双腿非原子、自托管 WSS 执行器、开发者 API 未开放"
+  - "GitHub 组织 quantskills 与抽样 skill-* 仓库审计（2026-12-20 快照）：public_repos=323、导航仓 2,924 stars/license=null、228 资产快照（2026-12-15）；286 个 skill-* 仓中 244 个返回许可（GPL-3.0=213、NOASSERTION=22、MIT=8、Apache-2.0=1），其余 42 个无许可（保留所有权利）；skill-factor-mine 与 skill-backtest-overfit 方法论文本"
+  - "VernonOY/alpha-skills（Apache-2.0，132 stars/23 forks，2026-12-20 快照，HEAD 2026-04-14）目录与 README 审计：9 个 alpha-* SKILL.md、6 篇 knowledge 文档、examples；README 营销收益数字不作业绩证据"
+  - "JerryLiu369/awesome-quant-skills（MIT 仅整理层，18 stars/14 forks，2026-12-20 快照，HEAD 2026-12-19）目录与 NOTICE 审计：363 条目、45 个镜像 SKILL.md，镜像保留上游许可含 GPL-3.0 与商业 API 后端依赖"
 updated: 2026-12-20
 summary: "公开量化信源按一手证据、代码与可证伪失效边界分层：只取机制与排雷线索，巡航守白名单、拒收收益截图与未核实热度，社区热帖默认带幸存者偏差。"
 ---
@@ -65,6 +70,16 @@ summary: "公开量化信源按一手证据、代码与可证伪失效边界分�
 
 五仓以 GitHub Issues/Releases 追踪工程问题；Discord 社区用于排障交流；Telegram 若为机器人 RPC 或告警控制接口只作运维工具，均不作为策略有效证据。
 
+### 工具与 Skills 雷达（2026-12 补充）
+
+| 类型 | 项目/来源 | 已核验事实 | 适用边界与警示 |
+| :--- | :--- | :--- | :--- |
+| 工具雷达 | `loris.tools` | 搜索摘要自述实时永续 screener 与资金费率套利扫描，覆盖 40+ CEX/DEX；将 1h/4h/8h 结算周期归一化为统一 8h 资金费率（bps）做跨所比较，并提供历史资金费图表/热图、套利扫描、资金费计算器与回测器（按双腿历史结算对齐、计入仓位与滑点）；公开页另提及 Perps Data API 与 60s 更新。 | 直连命中 Vercel Security Checkpoint HTTP 429，未绕过，仅搜索摘要核验；未核实交易所清单、历史覆盖起止、API 价格/限频与回测实现，不得写成已审计或已实测站内数据。 |
+| 工具雷达 | Zuudot（逐点交易系统） | 闭源商业跨所套利平台：文档公开多所 L1 行情/成交/资金费机会发现、双腿开/关仓指令、账户预检与杠杆上限、连续拒单/异常滑点自动暂停、只减仓自动平衡与近爆仓自动减仓；价差按实际买入边卖价与卖出边买价计算可执行开/关仓价差；支持平台托管与自托管远程执行器（Docker 0.1.0 支持 OKX/Binance/Bybit，密钥本地、只出站 WSS）；免费方案无月费、Premium 19 USDT/月。 | 开发者 API 暂未开放；`zuudot/order-executor` 仅文档/配置/安装脚本，源码未公开（Proprietary License）；文档明确同名资产可能因产品类型/面值/结算币种不同产生敞口，且两腿非原子，单腿或部分成交会产生方向性敞口；未审计执行延迟、成交率与滑点。 |
+| Skills 雷达 | `quantskills` | 组织 `public_repos=323`（2026-12-20 快照）；导航仓 `quantskills/quantskills` 2,924 stars/352 forks/`license=null`，README 自述 PandaAI 发起，资产目录快照 228 资产/10 分类/1 端点（2026-12-15），并明示目录快照不代表质量背书或生产可用性；`org:quantskills skill- in:name` 共 286 仓，244 个返回许可字段（GPL-3.0=213、NOASSERTION=22、MIT=8、Apache-2.0=1），其余 **42 个无许可（保留所有权利）**；`skill-factor-mine` 强调单点假设、先读项目评分宪法、`ITER_NOTE` 四字段与 `abs(ρ)≥0.85` 相关性门控，`skill-backtest-overfit` 提供 DSR/PBO/Haircut/MinTRL 脚本。 | 323 仓中大量为社区提交、状态多为 listed/待审核，质量参差；分发（convey）含 GPL-3.0 内容的衍生作品须以 GPL-3.0 开源，纯后端不分发不触发（区别于 **AGPL-3.0**）；不可无脑全量塞入 Agent 上下文；star 数不代表质量或收益。 |
+| Skills 雷达 | `VernonOY/alpha-skills` | Apache-2.0，132 stars/23 forks（2026-12-20 快照），HEAD 2026-04-14；含 9 个 `alpha-*` SKILL.md（discover/evaluate/mine/library/backtest/monitor/report/signal/autopilot）与 **6 篇** knowledge 方法论文档；README 自述定位 AI 量化研究，默认 A 股 Tushare Pro、港股/美股 Yahoo Finance，内置涨跌停/T+1/成本与 CSI300/HSI/SP500 基准。 | 仅核验元数据、目录与 README，未逐 skill 审代码；README 营销式 IC/Sharpe 示例不可当业绩证据；Apache-2.0 只覆盖许可，不背书质量或生产可用性。 |
+| Skills 雷达 | `JerryLiu369/awesome-quant-skills` | MIT（仅整理层），18 stars/14 forks（2026-12-20 快照），HEAD 2026-12-19；README 与 `catalog.json` 自述 363 条目、45 个本地镜像 SKILL.md，分 6 大区并支持 7 种 harness；含 `llms.txt`/`catalog.json`/`scripts/{validate,check_repos}.py` 与 `install_skill.sh`，定位为 agent skills/MCP 目录。 | `NOTICE.md` 明示 `skills/` 镜像保留上游许可、不由 MIT 重新许可，含 GPL-3.0/GPL-3.0-only 文件与需商业 API 后端的 `quant-buddy`；镜像多为 SKILL.md 摘录，脚本/参考文档多在上游；未逐条验证 363 条外链质量或安全性，收录不等于质量或收益背书。 |
+
 ---
 
 ## 2. 2025–2026 热门讨论方向：社区注意力与机制地图
@@ -87,7 +102,7 @@ summary: "公开量化信源按一手证据、代码与可证伪失效边界分�
 把信息源巡检固化为周期性白名单，按“能否给出可核验的一手锚点”分档。P0/P1 是巡航优先级，与来源性质/信噪比不是同一标尺；P0 仅表示优先回一手锚点，不代表策略已被证实。
 
 - **P0 高优先·可回溯一手/工程锚点**：arXiv `q-fin.TR` recent 列表（`q-fin.ST` 为同族入口；遵守站点 robots/访问频率要求，仅人工或低频抽取，禁止批量下载）；Quantpedia 公开的新论文与策略条目（按其官方口径差异核验）；开源框架 GitHub Releases、Issues、Security advisories 与关键源码 diff；QuantConnect Forum 的 `Research` 与 `Data Issues` 栏目。
-- **P1 实践雷达（RSS/人工抽样）**：Quantocracy RSS 抽样（Email 为订阅制，不作自动抓取）；RobotWealth 公开博客长文（仅公开页，不含 RW Pro 付费内容）；FMZ Digest 中的高信号篇目（逐篇回一手协议与源码核验）。
+- **P1 实践雷达（RSS/人工抽样）**：Quantocracy RSS 抽样（Email 为订阅制，不作自动抓取）；RobotWealth 公开博客长文（仅公开页，不含 RW Pro 付费内容）；FMZ Digest 中的高信号篇目（逐篇回一手协议与源码核验）；`loris.tools`（直连 429 未绕过，仅搜索摘要核验）与上述 Skills 仓（人工按许可与质量抽样）。分发（convey）含 GPL-3.0 内容的衍生作品须以 GPL-3.0 开源；纯后端不分发不触发（区别于 **AGPL-3.0**）；社区 skill 质量参差，不可无脑全量塞入 Agent 上下文；`zuudot` 为闭源商业平台、开发者 API 未开放，不纳入自动巡航或源码审计。
 - **人工观察（不自动抓取）**：Reddit `r/algotrading` / `r/quant` 仅人工浏览，遇 403 或旧缓存页不采信；X 加密量化仅人工按已核实身份的白名单账号观察线索；两者均不纳入自动巡航或证据链。
 - **仅通知**：各框架 Discord 社区、Telegram 控制/告警接口与社区公告只当版本发布或故障线索，信息不得直接入卡。
 - **明确拒收与反模式**：无数据、无代码、无失效边界的收益截图与所谓“稳赚参数”；未核实的订阅数、粉丝量与热度排名；返回 403 或 ToS 禁止自动抓取的页面不得绕过抓取；同一平台的营销、带单与会员引流帖；把社区注意力当作收益或流行度实证。

@@ -198,3 +198,4 @@ leg2Price = SUM_TARGET - leg1Price
 - [GitHub 量化开源生态全景与选型](../06-research-systems/open-source-quant-projects-landscape.md)
 - [量化数据源、券商 API 与数据卫生清单](../06-research-systems/data-sources-and-brokers.md)
 - [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](../06-research-systems/prediction-market-live-reconciliation-overfills-and-settlement.md)
+- [Polymarket 历史订单簿归档数据层：V1–V3.1 语料分级、9 大统计陷阱与回放边界](../06-research-systems/polymarket-orderbook-archive-data-layer-and-nine-traps.md)

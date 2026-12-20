@@ -72,4 +72,5 @@ summary: "链上公共内存池的交易排序透明性催生了三明治抢跑�
 - [链上订单簿的验证者/排序器 MEV 实证审计与 L1 逃生舱（Escape Hatch）风控边界](onchain-clob-validator-mev-and-l1-escape-hatch-mechanics.md)
 - [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
 - [链上排序隐私与延迟极限：FCFS、FHE 与 TEE 区块构建](onchain-ordering-fcfs-fhe-tee.md)
+- [Uniswap TokenJar / Firepit 与 X Layer 衰减阈值：协议费公开账本的固定行权价套利](uniswap-tokenjar-firepit-and-decaying-threshold-auction.md)
 
