@@ -142,3 +142,4 @@ $$\text{CI}_{1 - 2\alpha}\!\left(\hat{\mu}_{\text{diff}}\right) \subset [-\Delta
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](../06-research-systems/mock-venue-chaos-testing-and-invariant-assertions.md)
 - [确定性事件回放与影子镜像：五类非确定性根因、四支柱状态机与意图差分](../06-research-systems/deterministic-event-replay-and-shadow-mirroring.md)
 - [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](../06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md)
+- [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](llm-alpha-mining-process-audit-and-single-holdout.md)

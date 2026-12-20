@@ -177,7 +177,7 @@
 - [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](kb/02-strategies/options-volatility/vol-term-structure-events-shadow-theta-and-futures-gamma.md): 期限结构的扭曲常是事件方差、方差时间口径与跨期对冲比率的投影：先剥离事件并统一波动率口径，再把远月 Gamma 按 h² 缩放到近月空间。
 - [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md): 利用期权隐含方差系统性高于随后已实现方差的结构性保险溢价，通过现金担保卖出指数看跌期权或 Delta 对冲跨式组合收割 VRP；核心生死线在于严控杠杆与防范崩盘左尾跳跃。
 
-### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [25]
+### 03-backtesting-validation — 回测验证与反过拟合 (Backtesting & Validation) [26]
 - [回测核心评估指标体系与解读陷阱](kb/03-backtesting-validation/backtest-metrics.md): 单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md): 系统梳理导致回测纸面夏普虚高、实盘亏损的 12 类结构性陷阱（前视偏差、幸存者偏差、成本低估、数据窥探等）及其诊断与修正规范。
@@ -201,6 +201,7 @@
 - [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](kb/03-backtesting-validation/event-study-methodology-and-pitfalls.md): 把常规回测直接套在事件驱动策略上极易制造虚假高 t 值；标准事件研究必须严格区分估计窗与事件窗、用 CAR/BHAR 剥离市场 Beta、用日历时间组合或 Kolari-Pynnönen 修正横截面事件聚簇，并把信号时间戳精确钉死在公开接收秒级。
 - [合成金融数据、噪声照妖镜与极端压力情景](kb/03-backtesting-validation/synthetic-data-and-stress-scenarios.md): 真实历史只有一次样本实现且可能缺失极端黑天鹅；通过合成受控人工序列检验策略逻辑、注入厚尾/闪崩压力情景与纯噪声照妖镜，可在实盘前暴露策略盲区。
 - [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](kb/03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md): 验收不能只看回测曲线：把前缀截断防前视单测、QuickCheck/Hypothesis 性质与差分测试、TOST 与时间一致置信序列（防连续偷看膨胀）、KS/W1 分布检查与危机相关压测固化进 CI。
+- [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](kb/03-backtesting-validation/llm-alpha-mining-process-audit-and-single-holdout.md): LLM Alpha 挖掘不能只交最终 IC：QBX 把过程/完整性/结果分为 11 项指标并做 staged referee，Hard to Fool 用物理隔离三段切分、绝对 gate 合取、消费即毁的单次 holdout 与 hash-chained ledger；两者均属作者自报、未独立复现。
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md): 单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
@@ -315,9 +316,10 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [64]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [65]
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md): 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md): 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。
+- [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md): TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。
 - [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](kb/06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md): 因子池治理的难点不是挖因子而是处决因子：六态状态机把叙事变成门禁，CUSUM 只做复审触发器不做一键清仓，动态合成的每一次权重更新都在消耗样本外的自由度。
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](kb/06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md): 机构 Alpha 工厂的本质是把弱信号装配线、因子风险中台与可审计的复现基准叠在一起；照抄参数而不建风险模型，是把工厂的三根支柱拆成三张海报。
 - [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md): AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。
@@ -418,7 +420,7 @@
 - [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md): 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [41]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [42]
 - [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md): 2024-05-13 与 2024-08-19 两阶段改制按现行规则取消北向实时与每日净买入/托管持股明细，截至审计日未恢复；2023-10 至 2024-07 八步收紧暂停转融券并提高融券保证金，跨断档拼接或零成本做空 Bottom Decile 的回测均失真。
 - [GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界](kb/09-indicators-factors/gtja-alpha191-benchmark-and-operator-pitfalls.md): GTJA Alpha191 是 2017-06-15 发布的 A 股短周期价量因子基准；复现失真首先来自 SMA、WMA、DECAYLINEAR 与 SUMAC 的算子口径差异而非因子衰减，跨库必须逐项数值对拍并重做成本口径。
 - [协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](kb/09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md): 2023–2025 Alpha 挖掘谱系的分水岭是奖励与分工：AlphaGen 用下游组合增量、AlphaQCM 用分布 RL 与 QCM 方差探索、AlphaForge 两阶段解耦、Alpha-GPT 是人机交互 LLM 框架；论文 IC 非净收益，同名社区仓不可混同。
@@ -430,6 +432,7 @@
 - [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](kb/09-indicators-factors/ranking-losses-conformal-prediction-and-factor-crowding.md): 截面预测的损失函数、区间的不确定性校准与因子的共线处理是三件独立的事；把它们混成一个端到端目标，是宽截面过拟合的主要来源。
 - [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](kb/09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md): GP 挖因子的瓶颈是搜索空间合法性与选择压力方向：类型系统消灭量纲错算、树膨胀控制与等价树去重保住评估预算、NSGA-II 四维前沿取代脆弱标量加权，而试验计数不记账再多机制也照旧过拟合。
 - [WorldQuant Alpha101 公式化因子体系、算子排雷与衰减规律](kb/09-indicators-factors/worldquant-101-alphas.md): WorldQuant Alpha101 公式因子体系：Kakushadze 公开的 101 个短周期量价截面排序与时序算子 Alpha，含开源算子排雷表与跨市场高换手衰减边界。
+- [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](kb/09-indicators-factors/llm-agent-alpha-mining-coco-alpha-and-quantalpha.md): CoCo-Alpha 把 Alpha 挖掘建为 POMDP，用 alpha-skill 自蒸馏联合 GRPO；QuantaAlpha v4 用轨迹级变异/交叉与 AST 冗余过滤，但头条 IC/ARR/超额较 v1/v2 大幅修订，均属作者自报、未独立复现。
 - [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR：AlphaAgent、R&D-Agent-Quant 与 LORD / SAFFRON](kb/09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md): LLM 演化挖因子要么同构换皮、要么在数百次自主试验中忘记多重检验；AST 相似度与复杂度正则只能防重复，必须再叠加序贯在线 FDR（LORD / SAFFRON）预算闸门才算统计闭环。
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md): Heikin-Ashi 与 Renko 通过平滑或等幅离散重采样过滤噪声，但在合成 Bar 上直接按合成开盘/收盘价撮合回测会产生严重脱离真实盘口的虚假高夏普幻觉。
 - [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md): 将数字信号处理（巴特沃斯低通、高通去趋势与希尔伯特相位自适应）引入金融序列降噪；核心优势是极低群延迟与抗混叠，核心失效点在于金融周期非平稳漂移。

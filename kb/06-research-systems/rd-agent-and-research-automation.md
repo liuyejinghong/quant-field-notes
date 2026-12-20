@@ -57,3 +57,4 @@ RD-Agent 把研发拆成 **R（Research 提假设）** 与 **D（Development 实
 - [RAG 与 LLM 在量化投研中的合规使用边界与反模式](../08-agent-workflows/rag-and-llm-in-quant-research.md)
 - [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR](../09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)
 - [2023–2025 协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](../09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md)
+- [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](../09-indicators-factors/llm-agent-alpha-mining-coco-alpha-and-quantalpha.md)

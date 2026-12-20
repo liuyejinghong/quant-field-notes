@@ -2,7 +2,12 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（428 篇）
+## Unreleased · 2026-12-20（431 篇）
+
+- **新增（LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 与 QuantaAlpha v4 的演化修订）**：`ind-llm-agent-alpha-mining-coco-alpha-and-quantalpha`（CoCo-Alpha 把 Alpha 挖掘建为 POMDP，用 alpha-skill 自蒸馏 + GRPO 训练单个 4B Agent；QuantaAlpha v4 用轨迹级 mutation/crossover 与语义一致/复杂度/冗余约束；如实记录 v1/v2→v3/v4 头条数字大幅下修、作者自报与 license=null 边界）
+- **新增（Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径）**：`sys-multi-agent-llm-trading-frameworks-tradingagents-finrobot`（TradingAgents 七类角色辩论与 3 个月无成本回测、仓库 126,835★ 已转为不下单的 research CLI；FinRobot 四层 Whitepaper 与 V0/V1/V2 仓库定位、无交易执行实证；研报/研究框架 ≠ 实盘交易智能体）
+- **新增（LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议）**：`bt-llm-alpha-mining-process-audit-and-single-holdout`（QBX 的 process/integrity/outcome 11 项指标、16 runs/2,086 候选与 37 个跨行依赖候选被拒；Hard to Fool 的 discovery/validation/holdout 物理隔离、绝对 gate 合取、消费即毁单次 holdout、hash-chained ledger；QQQ 0DTE 2.94→0.26 案例）
+- **优化与合入**：`ind-formulaic-alpha-mining-gp-rl-pitfalls`（补 QuantaAlpha v4 论文口径与版本修订）、`ind-llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr`（补 CoCo-Alpha/QuantaAlpha v4 邻近路线与互链）、`sys-open-source-quant-projects-landscape`（补 TradingAgents / FinRobot / autonomous-quant-researcher 与 QuantaAlpha 实测 stars/license/仓库定位）
 
 - **新增（2022 英国 LDI 金边债危机、SNB 2015 钉住断裂、美债一级拍卖与 2024 Buyback、NAV 平滑与去平滑审计 4 篇 + 4 处双向互链）**：`case-ldi-gilt-crisis-2022`、`strat-fx-pegs-carry-to-peg-snb-2015-break`、`strat-us-treasury-auctions-concession-tails-buybacks`、`bt-nav-smoothing-unsmoothing-and-sharpe-inflation`
 - **新增（跨所信号执行分离、单笔极值右尾审计、标记价止损滞后与平方根冲击容量上限 4 篇 + 10 处双向互链）**：`exec-cross-venue-signal-execution-decoupling-and-price-discovery`、`bt-outlier-dominated-returns-and-right-tail-verification`、`exec-perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection`、`sys-strategy-capacity-ceiling-and-sqrt-impact-decay`

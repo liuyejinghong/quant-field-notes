@@ -12,9 +12,11 @@ sources:
   - "RndmVariableQ/AlphaAgent (license=null) — 仅登记许可证状态，零代码摘录"
   - "Li et al. (NeurIPS 2025), R&D-Agent-Quant: A Multi-Agent Framework for Data-Centric Factors and Model Joint Optimization, arXiv:2505.15155"
   - "microsoft/RD-Agent (MIT) — rdagent 源码审计：app/qlib_rd_loop/conf.py、scenarios/qlib/developer/factor_runner.py、components/coder/factor_coder/evolving_strategy.py、components/coder/CoSTEER/evolving_strategy.py"
+  - "Wu et al. (2026), CoCo-Alpha, arXiv:2612.23219v1 (cs.LG, 14 Dec 2026) — arXiv HTML/abs（未见代码仓库链接）"
+  - "Han et al. (2026), QuantaAlpha: An Evolutionary Framework for LLM-Driven Alpha Mining, arXiv:2602.07085v1–v4 (q-fin.ST)"
   - "Javanmard & Montanari (2018), Online Rules for Control of False Discovery Rate and False Discovery Exceedance, Annals of Statistics 46(2), 526–554"
   - "Ramdas, Zrnic, Wainwright & Jordan (2018), SAFFRON: an Adaptive Algorithm for Online Control of the False Discovery Rate, ICML 2018, PMLR 80, 4286–4294"
-updated: 2026-12-16
+updated: 2026-12-20
 summary: "LLM 演化挖因子要么同构换皮、要么在数百次自主试验中忘记多重检验；AST 相似度与复杂度正则只能防重复，必须再叠加序贯在线 FDR（LORD / SAFFRON）预算闸门才算统计闭环。"
 ---
 
@@ -72,6 +74,15 @@ Li et al. (NeurIPS 2025, `arXiv:2505.15155`) 的 R&D-Agent-Quant 以及 `microso
 - `IC_max < 0.99` 只约束新因子与当前 SOTA 的线性相关/IC 重合，不约束“看过多少个候选才挑出这个”；
 - 一个因子只要和 SOTA 的 IC 相关低于 0.99 就能进入候选池，Agent 仍可在数百个低相关但无效的因子中选出偶然最优；
 - 去重不扣换手、不检查微盘暴露，也不修正重叠时间窗口带来的相关性。
+
+### 2.4 邻近路线：CoCo-Alpha 与 QuantaAlpha v4
+
+两条更近的 LLM / Agent 演化路线可以作为本卡结构正则化的对照，但机制与数字不在此重复，详见[LLM Agent 自主 Alpha 挖掘卡](llm-agent-alpha-mining-coco-alpha-and-quantalpha.md)：
+
+- **CoCo-Alpha**（Wu et al., 2026, `arXiv:2612.23219v1`）：把 Alpha 挖掘建为 POMDP 长程 agentic 任务，用单一 4B LLM Agent 结合 alpha-skill SFT、OPSD token 级自蒸馏与 GRPO；论文未见公开代码仓库链接，结果属作者自报、未独立复现；
+- **QuantaAlpha v4**（Han et al., 2026, `arXiv:2602.07085v1–v4`）：以轨迹级 mutation / crossover、hypothesis–description–expression–code 语义一致性、复杂度与 AST 冗余过滤约束演化；其 v1/v2→v3/v4 头条数字大幅修订，且仓库 `license=null`，均不能当作已独立复现结论。
+
+它们补强了“结构去重 + 轨迹级演化”，但没有替代本卡的在线 FDR 预算闸门：两者在论文中均未给出全量试验计数与序贯错误率校正口径，不能据此宣称已解决自主 Agent 的多重检验问题。
 
 ---
 
@@ -133,3 +144,4 @@ Ramdas, Zrnic, Wainwright & Jordan (2018, *ICML* PMLR 80, 4286–4294) 提出 SA
 - [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)
 - [RD-Agent 与量化研究自动化层的定位边界](../06-research-systems/rd-agent-and-research-automation.md)
 - [2023–2025 协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md)
+- [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](llm-agent-alpha-mining-coco-alpha-and-quantalpha.md)

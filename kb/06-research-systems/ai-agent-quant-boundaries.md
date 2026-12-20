@@ -72,3 +72,4 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 - [AI Agent 量化知识库渐进式披露架构](../08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)
 - [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)
 - [A 股程序化交易报告制度与高频交易认定](../04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)
+- [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](multi-agent-llm-trading-frameworks-tradingagents-finrobot.md)

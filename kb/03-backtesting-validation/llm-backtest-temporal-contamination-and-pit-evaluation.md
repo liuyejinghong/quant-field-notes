@@ -130,3 +130,4 @@ $$E_t^{\text{PIT}} = \left\{ e \;\middle|\; \text{created\_at}(e) \le t,\ \text{
 - [RAG 与 LLM 在量化投研中的合规使用边界与反模式](../08-agent-workflows/rag-and-llm-in-quant-research.md)
 - [PIT 特征存储：as-of join 与调度 DAG](../06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md)
 - [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR](../09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)
+- [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](llm-alpha-mining-process-audit-and-single-holdout.md)

@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **AI 交易 / LLM 因子挖掘 8 篇论文清单扫库（Plan A++ 全流程）**（全库由 **428 张 → 431 张**，`STYLES.md` 保持 100% 覆盖），新增 3 张正交卡并合入 3 张存量卡 + 多处双向互链：
+  - `ind-llm-agent-alpha-mining-coco-alpha-and-quantalpha`（新建）：CoCo-Alpha（POMDP、alpha-skill SFT/OPSD、GRPO、CoCo-Alpha-4B、CSI500 窗口外 AER 0.407/IR 3.657）与 QuantaAlpha v4（轨迹级 mutation/crossover、语义一致与复杂度/冗余约束、CSI300 IC 0.0472/ARR 4.68%/MDD 11.8%）；显式记录 v1/v2 旧口径 0.1501/27.75%/7.98% 与 160%/137% 迁移数字的修订，标注未独立复现与 `license=null`。
+  - `sys-multi-agent-llm-trading-frameworks-tradingagents-finrobot`（新建）：TradingAgents（七类角色、2024-01-01–03-29 回测、无成本/滑点、Table 1 标的与 §5.1 不一致、仓库 126,835★ Apache-2.0 research CLI 不下单）与 FinRobot（四层 Whitepaper、两个 demo、V0/V1/V2 定位、backtrader 仅零摩擦美股、8,618★ Apache-2.0）；写明研报/研究框架 ≠ 实盘交易智能体。
+  - `bt-llm-alpha-mining-process-audit-and-single-holdout`（新建）：QBX（typed research API、staged referee、11 指标三组、16 runs/2,086 候选、37 个跨行依赖被拒、3/19 replay 失败、unseen-stock rank IC +0.0035 [−0.0023, +0.0102]、省 62% CPU/37% tokens）与 Hard to Fool（declarative JSON、discovery/validation/holdout、单次 holdout+receipt、绝对 gate 合取、hash-chained ledger；QQQ 0DTE 2.94/3.34→0.26）；沉淀为 10 项可操作审计清单与红队表。
+  - 合入：`ind-formulaic-alpha-mining-gp-rl-pitfalls`、`ind-llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr`、`sys-open-source-quant-projects-landscape`（Alpha-GPT EMNLP 2025 venue 与 AlphaAgent 已由存量卡覆盖，不重复建卡）。
+
 - **2026-12-20** `[expand]`：完成 **高价值空白专题 4 路采编（4 张新卡 + 4 处双向互链）**（全库由 **424 张 → 428 张**，`STYLES.md` 保持 100% 覆盖）：
   - `case-ldi-gilt-crisis-2022`（新建）：Pinter (2023) 交易审计（LDI-PI 净卖出 >£36bn、三家 >70%、OIS/linker-repo 敞口系数、价格离散度翻倍）与 BoE QB (2023) £19.3bn、IMF (2023) ~£37bn 分口径；久期缺口—保证金—抛售正反馈模型与阈值 $k^*=1/(mD)$。
   - `strat-fx-pegs-carry-to-peg-snb-2015-break`（新建）：SNB 2011-09-06 至 2015-01-15 CHF 1.20 下限与 -0.75% 降息；CIP 远期点、carry-to-peg 盈亏平衡断裂概率、杠杆/储备消耗/期权隐含概率的边界与执行约束。

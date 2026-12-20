@@ -30,7 +30,7 @@
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](kb/06-research-systems/zero-to-one-trading-system-blueprint.md) · [轻量级回测-实盘同构架构、多周期 K 线闭合竞态与券商 API 实盘陷阱](kb/06-research-systems/backtest-live-isomorphism-and-clock-alignment.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) · [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](kb/06-research-systems/global-and-china-quant-research-portals-landscape.md) · [LEAN 引擎架构评析：五阶段 Algorithm Framework、撮合模型分层与自托管摩擦](kb/06-research-systems/lean-engine-architecture.md)
 - [平台无关的量化策略 7 步研究流水线](kb/08-agent-workflows/quant-research-pipeline.md) · [面向人类与 AI Agent 的渐进式按需知识库设计范式](kb/08-agent-workflows/agent-knowledge-base-progressive-disclosure.md)
-- [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md)
+- [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md) · [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md)
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md)
 
 ### 1.2 数据底座、存储与 PIT 时点契约
@@ -45,7 +45,7 @@
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md) · [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](kb/03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)
 - [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) · [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md)
-- [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md) · [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md) · [低频估值的 NAV 平滑、去平滑与夏普虚高](kb/03-backtesting-validation/nav-smoothing-unsmoothing-and-sharpe-inflation.md)
+- [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md) · [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md) · [低频估值的 NAV 平滑、去平滑与夏普虚高](kb/03-backtesting-validation/nav-smoothing-unsmoothing-and-sharpe-inflation.md) · [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](kb/03-backtesting-validation/llm-alpha-mining-process-audit-and-single-holdout.md)
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md) · [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](kb/03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md)
@@ -105,7 +105,7 @@
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md)
 - [超越日频 OHLCV 的高维金融特征提取：高频降频聚合、路径签名、因果小波与跨资产图溢出](kb/09-indicators-factors/high-dimensional-financial-feature-extraction.md)
 - [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](kb/09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md) · [协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](kb/09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md)
-- [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](kb/09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md) · [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR：AlphaAgent、R&D-Agent-Quant 与 LORD / SAFFRON](kb/09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)
+- [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](kb/09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md) · [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR：AlphaAgent、R&D-Agent-Quant 与 LORD / SAFFRON](kb/09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md) · [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](kb/09-indicators-factors/llm-agent-alpha-mining-coco-alpha-and-quantalpha.md)
 - [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](kb/09-indicators-factors/ranking-losses-conformal-prediction-and-factor-crowding.md) · [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](kb/09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)
 - [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](kb/06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md)
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](kb/06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md)

@@ -11,9 +11,10 @@ sources:
   - "ICT-FinD-Lab/alphagen (master, license=null — 仅作读码参考、不可再分发) — 源码审计：config.py::OPERATORS、data/expression.py、rl/env/core.py::AlphaEnvCore.step、models/linear_alpha_pool.py::try_new_expr、utils/correlation.py、backtest.py::QlibBacktest、alphagen_qlib/{stock_data,strategy}.py"
   - "trevorstephens/gplearn — 遗传规划符号回归通用基线（仅作方法学参照，本卡不引用其代码细节）"
   - "Kakushadze, Z. (2016), 101 Formulaic Alphas — 算子全集与公式语法的对照基准"
-  - "QuantaAlpha/QuantaAlpha（GitHub, license=null，仓库无 LICENSE 文件）行为审计：README、configs/experiment.yaml、configs/backtest.yaml、quantaalpha/pipeline/evolution/{trajectory,controller,factor_mining}.py、quantaalpha/factors/{feedback.py,coder/evaluators.py}（仅作行为审计，零代码摘录）"
+  - "QuantaAlpha/QuantaAlpha（GitHub, license=null，仓库无 LICENSE 文件）行为审计：README、configs/experiment.yaml、configs/backtest.yaml、quantaalpha/pipeline/evolution/{trajectory,controller,factor_mining}.py、quantaalpha/factors/{feedback.py,coder/evaluators.py}（仅作行为审计，零代码摘录；实测 1,732 stars / 325 forks，pushed 2026-06-29）"
+  - "Han et al. (2026), QuantaAlpha: An Evolutionary Framework for LLM-Driven Alpha Mining, arXiv:2602.07085v1–v4 (q-fin.ST)"
   - "Zhu, Z. & Zhu, K. (2025), AlphaQCM: Alpha Discovery in Finance with Distributional Reinforcement Learning, ICML 2025, PMLR 267:80463–80479；Shi, H. et al. (2025), AlphaForge, AAAI 2025, 39(12), 12524–12532, DOI 10.1609/aaai.v39i12.33365（谱系指针，机制与来源核验见 synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md）"
-updated: "2026-12-19"
+updated: "2026-12-20"
 summary: "公式化因子挖掘器只会最大化你写下的奖励函数：alphagen 源码显示搜索空间无截面 rank 与行业中性化、奖励只有训练窗 IC 且零换手惩罚、eval_cnt 不设门禁，万级公式树必须计入 DSR / PBO。"
 ---
 
@@ -38,7 +39,11 @@ summary: "公式化因子挖掘器只会最大化你写下的奖励函数：alph
 - **AlphaQCM（ICML 2025）**：用分布强化学习建模非平稳与奖励稀疏的 Alpha 发现 MDP，以 QCM 从可能有偏的分位数估计学习方差作为探索引导；
 - **AlphaForge（AAAI 2025）**：把大规模因子挖掘与动态选择 / 组合拆成两阶段，避免单一标量奖励同时承担探索与组合优化。
 
-**QuantaAlpha/QuantaAlpha 源码行为审计**（`license=null`，仅作行为审计、零代码摘录）：该仓采用 propose / construct / calculate / backtest / feedback 演化循环，默认配置基于 Qlib `csi300`，区间 2016–2025，训练 2016–2020 / 验证 2021 / 测试 2022–2025，特征与标签做 `CSRankNorm`；以 `RankIC` 作主排序指标与父代选择依据，默认 `consistency_enabled: false`。在已读的核心演化与评估文件中未见换手惩罚、DSR/PBO 或全量试验计数门禁（未穷尽全仓，不能声称全仓绝无多重检验代码）；仓库无 LICENSE 文件，不可再分发或商用。
+**QuantaAlpha/QuantaAlpha 源码行为审计**（`license=null`，仅作行为审计、零代码摘录）：该仓采用 propose / construct / calculate / backtest / feedback 演化循环，默认配置基于 Qlib `csi300`，区间 2016–2025，训练 2016–2020 / 验证 2021 / 测试 2022–2025，特征与标签做 `CSRankNorm`；以 `RankIC` 作主排序指标与父代选择依据，默认 `consistency_enabled: false`。在已读的核心演化与评估文件中未见换手惩罚、DSR/PBO 或全量试验计数门禁（未穷尽全仓，不能声称全仓绝无多重检验代码）；仓库无 LICENSE 文件，不可再分发或商用。实测 1,732 stars、325 forks、默认 `main`、最后推送 2026-06-29，GitHub `license=null` 但 README 展示 MIT 徽标，许可证声明存在冲突，不构成 MIT 授权。
+
+### QuantaAlpha v4 论文口径与 v1/v2→v3/v4 头条修订
+
+论文 v4 的轨迹级演化机制、复杂度/冗余约束与 v1/v2→v3/v4 头条数字修订详见 [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](llm-agent-alpha-mining-coco-alpha-and-quantalpha.md)；本卡不重复。
 
 ## 2. 搜索空间审计：缺失的算子会变成隐藏暴露
 
@@ -153,3 +158,4 @@ $$
 - [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](typed-gp-and-multiobjective-alpha-mining.md)
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](../06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md)
 - [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR：AlphaAgent、R&D-Agent-Quant 与 LORD / SAFFRON](llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md)
+- [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](llm-agent-alpha-mining-coco-alpha-and-quantalpha.md)

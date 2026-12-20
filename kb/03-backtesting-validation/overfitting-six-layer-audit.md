@@ -60,3 +60,7 @@ summary: "单看全样本复利收益和夏普极易自欺；任何策略改动�
 - [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](true-backtesting-and-portfolio-estimation.md)
 - [LPPLS 泡沫奇点做空：混合参数拟合、物理约束与回撤风险](../02-strategies/equities/lppls-bubble-singularity-shorting.md)
 - [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](outlier-dominated-returns-and-right-tail-verification.md)
+
+## 关联卡片
+
+- [LLM Alpha 挖掘过程审计与单次 Holdout 纪律：QBX 与 Hard to Fool 协议](llm-alpha-mining-process-audit-and-single-holdout.md)

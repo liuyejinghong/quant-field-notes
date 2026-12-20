@@ -2790,5 +2790,26 @@
     "return-smoothing",
     "净值平滑",
     "去平滑"
+  ],
+  [
+    "coco-alpha",
+    "quantalpha",
+    "agentic-alpha-mining",
+    "llm-alpha-mining",
+    "演化因子挖掘"
+  ],
+  [
+    "qbx",
+    "hard-to-fool",
+    "single-holdout",
+    "process-audit",
+    "单次holdout",
+    "过程审计"
+  ],
+  [
+    "tradingagents",
+    "finrobot",
+    "multi-agent-llm",
+    "多智能体交易框架"
   ]
 ]
