@@ -112,6 +112,8 @@ flowchart LR
 
 关于止损锚点的因果边界也须厘清：**在执行时刻 $t_{\text{confirm}}+1$ 开盘，$P_{t^*}$ 已经是历史已实现价格，把止损放在 $P_{t^*}-\delta$ 在因果性上是合法可执行的**（与 [威科夫方法论的量化形式化](wyckoff-methodology-quantitative-formalization.md) 对收盘已知低点 $L_t$ 的口径一致）。真正的失真来自回测按 $\delta$ 而非 $\delta+\Delta P_{\text{lag}}$ 计算风险与仓位，导致实盘仓位放大数倍；若需防止单笔止损距离随确认滞后失控，应改用以真实入场价为锚的波动率止损（如 $k\cdot\text{ATR}$）或按真实风险重算仓位，这属于风险归一化设计，而非因果必需。
 
+Swing/BOS/CHoCH/FVG 统一双时间戳原语见[流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)。
+
 ---
 
 ## 3. 两个代表性开源实现的实读审计
@@ -182,3 +184,4 @@ flowchart LR
 - [过拟合的六层审计](../03-backtesting-validation/overfitting-six-layer-audit.md)
 - [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](wyckoff-methodology-quantitative-formalization.md)
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)
+- [流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)

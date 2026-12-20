@@ -2,6 +2,14 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **K 线绘图渲染栈、O(1) 流式指标与市场结构原语、Pine v6 绘图规范、非时间价格图表族与经典几何图表形态专题扫库（GeminiDock Stage 0 × 4 + 16 仓源码实读 + Plan A++ 外部双轨盲审）**（全库由 **435 张 → 440 张**，`STYLES.md` 保持 100% 覆盖），新建 5 张正交卡并增量互链 13 张存量卡：
+  - `sys-kline-rendering-stack-and-downsampling`（新建）：5 个已源码审计渲染栈对比（`lightweight-charts` v5.4.0、`KLineChart` v10.1.1、`echarts` v6.1.0、`finplot` 1.9.8、`mplfinance` v0.12.10b0）、M4/OHLC 分桶 vs LTTB 9 点反例、Ordinal/UTC 时间轴与视觉防前视画图契约。
+  - `ind-streaming-indicators-numerical-stability-and-structure`（新建）：Welford/双端滑窗方差抗消减与周期重锚、5 开源指标库方差源码对照（`talipp` / `ta-rs` / `TA-Lib` / `tulipindicators` / `KunQuant`）、Swing/BOS/CHoCH/FVG 双时间戳因果状态机与 Prefix-Parity 测试。
+  - `sys-pine-script-v6-computation-and-drawing-spec`（新建）：Pine Script v6 破坏性语义变更（严格布尔、惰性求值、动态请求、`force_overlay`）、官方绘图上限表（64/500/100/10000/500）与无重绘 LRU 对象池模板。
+  - `ind-point-and-figure-kagi-tlb-and-range-bars`（新建）：P&F/Kagi/TLB/Range Bars/Equivolume 状态机、同 Bar 路径歧义与 Phantom Bars 警告、Anderson & Faff (2008) / Pastukhov (2005) 实证边界与 3 开源仓源码审计。
+  - `ind-classical-chart-patterns-algorithms-and-evidence`（新建）：LMW (2000) 核回归 10 形态、双边核前视 vs 右端滞后 $d$ 确认（含 `t=50` 合成峰验算）、PIP/斜率包络线/CNN 图像范式与 1962–2023 跨时代实证矩阵。
+  - 合入 13 张存量卡双向互链（`ichimoku` / `gann` / `tradingview-pinescript` / `indicator-libraries` / `technical-indicator-computation-pitfalls` / `chan-theory` / `smart-money-concepts` / `heikin-ashi-and-renko` / `information-driven-bars` / `japanese-candlestick` / `retail-trap-indicators` / `episodic-pivot-and-canslim` / `overfitting-six-layer-audit`）。
+
 - **2026-12-20** `[expand]`：完成 **2026-12 社区四大高信号线索扫库（GeminiDock Stage 0 × 4 + Plan A++ 外部双轨盲审）**（全库由 **432 张 → 435 张**，`STYLES.md` 保持 100% 覆盖），新建 3 张正交卡并增量合并/互链 9 张存量卡：
   - `bt-peg-bench-forecast-to-action-ranking-audit`（新建）：PEG-Bench（`arXiv:2612.23048v1` / `computational-decision-lab/peg-bench` MIT）Eq.1–5、四类动作映射、3 bps 翻转与 CI 跨零边界。
   - `bt-llm-ensemble-correlated-bias-scoring-mismatch`（新建）：Unanimously Bullish（`arXiv:2611.38503v1`）相关陪审团坍缩、Per-Call vs Dollar-Portfolio 打分撕裂与价格滞后 1 日审计。

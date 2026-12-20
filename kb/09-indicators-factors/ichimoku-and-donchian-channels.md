@@ -60,7 +60,7 @@ chikou_bull  = close > close.shift(26)  # 等价于 Chikou 高于 26 期前收�
 
 ## 3. 失效方式与反面证据
 
-- **Chikou Span 未来函数陷阱（致命工程坑）**：由于绘图时把 $C_t$ 向后移了 26 根画在 $t-26$，若直接在回测代码中用 `shift(-26)` 对齐并比较 `Chikou[t] > Close[t]`，等于**用 26 天后的未来收盘价判断今天**！正确逻辑必须是比较“今天的收盘价 $C_t$ 是否高于 26 天前的价格 $C_{t-26}$ 与云带”（等价于 26 期动量）。
+- **Chikou Span 未来函数陷阱（致命工程坑）**：由于绘图时把 $C_t$ 向后移了 26 根画在 $t-26$，若直接在回测代码中用 `shift(-26)` 对齐并比较 `Chikou[t] > Close[t]`，等于**用 26 天后的未来收盘价判断今天**！正确逻辑必须是比较“今天的收盘价 $C_t$ 是否高于 26 天前的价格 $C_{t-26}$ 与云带”（等价于 26 期动量）。迟行线展示按 `x = t - 26` 绘制 `C_t`（等价于 `close.shift(-26)`，仅限绘图）；信号比较只能用 `close > close.shift(26)`（当期 vs 26 期前），严禁将 `shift(-26)` 作为特征或信号输入，画图契约见 [K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约](../06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md)。
 - **假突破与拥挤止损猎杀**：Donchian 20 日高低点全市场可见，在流动性集中的整数关口或前高附近极易触发“扫损假突破”（Wick Sweep），突破后迅速跌回通道内。
 - **超长周期震荡回撤**：在类似 2015–2016 美股或 2023 加密半年横盘期间，唐奇安突破系统会经历连续小额止损（胜率通常仅 30%–40%），依赖少数大趋势的尾部盈亏比覆盖成本。
 
@@ -68,6 +68,7 @@ chikou_bull  = close > close.shift(26)  # 等价于 Chikou 高于 26 期前收�
 
 ## 关联卡片
 
+- [K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约](../06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md)
 - [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](gann-swing-chart-and-pivot-breakout.md)
 - [布林带带宽、肯特纳通道与波动率挤压 Squeeze](bollinger-and-keltner-squeeze.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)

@@ -60,7 +60,7 @@ summary: "剥离江恩角度线与玄学叙事后，江恩 N 日摆动图本质�
 
 ## 3. 零前视因果状态机实现（通过前缀不变性校验）
 
-以下实现严格遵循**因果确认原则**：`swing_high` 与 `swing_low` 仅在反向第 $k$ 根 K 线收盘完成翻转的**那一刻**才写入，翻转时在区间 `(prev_extreme_idx, i]` 内重算新波段极值以防中途插针极值丢失，且对外包线不偷看 $t+1$，可直接通过 [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md) 中的 `assert_no_repainting` 前缀不变性测试：
+回测标记只落在确认 Bar，极值 Bar 仅可虚线回溯标注（画图契约见 [K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约](../06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md)）。以下实现严格遵循**因果确认原则**：`swing_high` 与 `swing_low` 仅在反向第 $k$ 根 K 线收盘完成翻转的**那一刻**才写入，翻转时在区间 `(prev_extreme_idx, i]` 内重算新波段极值以防中途插针极值丢失，且对外包线不偷看 $t+1$，可直接通过 [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md) 中的 `assert_no_repainting` 前缀不变性测试：
 
 ```python
 import numpy as np
@@ -150,6 +150,9 @@ def gann_swing_causal(high: np.ndarray, low: np.ndarray, k: int = 3):
 
 ## 关联卡片
 
+- [K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约](../06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md)
+- [Pine Script v6 计算语义与无重绘绘图上限规范](../06-research-systems/pine-script-v6-computation-and-drawing-specification.md)
+- [流式指标 O(1) 数值稳定性与无重绘市场结构原语](./streaming-indicators-numerical-stability-and-structure-primitives.md)
 - [一目均衡表与唐奇安通道突破机制](ichimoku-and-donchian-channels.md)
 - [ICT/SMC 量化形式化：FVG 缺口、BOS/CHoCH 与订单块](smart-money-concepts-fvg-ob.md)
 - [抛物线转向 SAR、吊灯止损与动态追踪出场](parabolic-sar-and-chandelier-exit.md)

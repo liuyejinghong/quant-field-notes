@@ -125,6 +125,7 @@ talipp 的 `ZigZag` 是“看似只有界内计算、实际会改历史”的典
 - **ta-lib-python**：历史首部 NaN 会被跳过；其它位置的 NaN/Inf 进入 C 层属未定义行为；`update` 传入非有限值会抛错且句柄保持不变；历史不足抛 `InsufficientHistory`；句柄不可 pickle。
 - **ta-rs**：`period==0` 报 `InvalidParameter`；`Default` 为 `EMA(9)`；输入是普通 `f64`，不筛 NaN/Inf。
 - **polars**：`ewm_mean` 要求 `alpha` 在 $[0,1]$，越界走 `check_alpha` 拒绝；`ignore_nulls=true` 时 null 不进入状态分支，但权重仍按 `adjust` 语义累积——「跳过 null」与「零填充递推」是两种不同结果。
+- **滑窗方差**：滑窗方差消减证据与 TA-Lib/Tulip/ta-rs/talipp 方差源码对照移至[流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)。
 
 ---
 
@@ -149,4 +150,5 @@ talipp 的 `ZigZag` 是“看似只有界内计算、实际会改历史”的典
 - [缠论形式化与重绘审计](chan-theory-formalization-and-repainting-audit.md)：重绘类结构的判定与截断一致性测试
 - [散户陷阱指标审计：ZigZag、TD 与谐波](retail-trap-indicators-audit-zigzag-td-harmonics.md)：`ZigZag` 重绘在市场结构类指标中的后果
 - [指标信号工程与制度切换混合](indicator-signal-engineering-and-regime-blending.md)：换库/换阈值如何改变阈值穿越频率与信号自相关
+- [流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)：滑窗方差消减证据与 TA-Lib/Tulip/ta-rs/talipp 方差源码对照
 - [时点数据与公司行动](../03-backtesting-validation/point-in-time-and-corporate-actions.md)：预热窗口与时点数据在同一条流水线上的对齐要求

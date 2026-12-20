@@ -62,6 +62,7 @@ fill_price = real_open.shift(-1)  # 仅在回测账本中对齐下一期真实�
 ### 合成 Bar 审计底线
 - 任何使用 HA/Renko 的策略必须跑一次“撮合价对比审计”：检查回测成交价是否严格落在对应真实 K 线的 `[real_low, real_high]` 区间内；
 - 凡出现成交价低于真实 `Low` 或高于真实 `High` 的记录，立即判定为幻觉回测。
+- P&F/Kagi/TLB/Range Bars/Equivolume 共享真实时间戳与真实成交回映射红线，算法见[非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume](point-and-figure-kagi-tlb-and-range-bars.md)。
 
 ---
 
@@ -72,3 +73,4 @@ fill_price = real_open.shift(-1)  # 仅在回测账本中对齐下一期真实�
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](adaptive-moving-averages.md)
 - [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)
+- [非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume](point-and-figure-kagi-tlb-and-range-bars.md)

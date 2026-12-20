@@ -318,7 +318,7 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [67]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [69]
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md): 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md): 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。
 - [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md): TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。
@@ -332,6 +332,7 @@
 - [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](kb/06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md): 平方根冲击律给出中低频策略容量的闭式理论上限：净夏普随 AUM 按平方根下降，换手翻 4 倍令盈亏平衡容量降至 1/64，实际可部署容量还受单笔参与率与最薄腿有效流动性封顶。
 - [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](kb/06-research-systems/alternative-data-and-nlp-sentiment.md): 另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。
 - [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](kb/06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md): 历史回测天然享有全截面同时到齐的上帝视角，而实盘多标的推送必然乱序与迟到；必须基于事件时间 Watermark、完成屏障与不可变决策快照冻结截面，消除“历史排名 ≠ 实盘排名”的隐蔽失真。
+- [K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约](kb/06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md): 对比 5 个开源 K 线渲染栈的协议、时间轴与 API 约束（源码核验范围见表），给出 OHLC 分桶与 M4 保极值降采样规范及视觉防前视画图契约，铁律为降采样只限显示层。
 - [实时行情接入、L2 订单簿重建、交易日历与特征同源工程](kb/06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md): 实盘行情接入的失败几乎都源于三件事：时间语义没固化、本地订单簿没做严格序列校验、在线与离线特征走了两套代码。三处都要用可复现的确定性契约把住。
 - [多周期重采样因果契约、全球交易日历与时区/DST 工程防线](kb/06-research-systems/mtf-resampling-causality-trading-calendars-and-dst.md): 日内/日频（min/h/D）的 resample 默认 left/left 会提前打标造成 1 根前视（W/ME 为 right/right）；须显式 closed/label 加 merge_asof 与前缀不变性验收，并审计日历库与 Etc/GMT 反转。
 - [双时态 Feature Store 与定时调度 DAG：PIT As-Of Join 契约、回填不可变性与 DST 防线](kb/06-research-systems/pit-feature-store-asof-join-and-scheduling-dag.md): 特征失真的根因不是算子写错，而是时间轴混淆：必须以 knowledge_ts <= decision_ts 加 TTL 截断定义唯一的 PIT 语义，并让调度由数据就绪而非挂钟驱动，回填只写新版本绝不覆盖历史分区。
@@ -386,6 +387,7 @@
 - [分层行情存储 TCO 与下游利用流水线：从 kdb+tick 蓝图到 Hot/Warm/Cold/Frozen 四层开源栈](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md): 分层存储的成本结构由取回与出网主导而非存储单价：同一份 20 TB 行情，us-east-1 Standard 加一次月出网约 632 美元，R2 约 300 美元，B2 约 139 美元；但原始帧一旦丢弃，任何后续修正都无法重建。
 - [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md): 中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级 Tick/L2 分析选 ClickHouse 或 QuestDB；千万级窄表版本化存储则由 ArcticDB 胜任。
 - [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md): 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。
+- [Pine Script v6 计算语义与无重绘绘图上限规范](kb/06-research-systems/pine-script-v6-computation-and-drawing-specification.md): 汇总 Pine Script v6 布尔/短路惰性求值/动态请求语义破坏性变更与 64 plot counts、500 对象、100 polyline、10000/500 bar 偏移硬上限（xloc.bar_index 按保守 9,999 建模），并给出顶层预计算与 FIFO 定长绘图模板。
 
 ### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [23]
 - [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md): Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。
@@ -424,7 +426,7 @@
 - [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md): 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [42]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [45]
 - [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md): 2024-05-13 与 2024-08-19 两阶段改制按现行规则取消北向实时与每日净买入/托管持股明细，截至审计日未恢复；2023-10 至 2024-07 八步收紧暂停转融券并提高融券保证金，跨断档拼接或零成本做空 Bottom Decile 的回测均失真。
 - [GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界](kb/09-indicators-factors/gtja-alpha191-benchmark-and-operator-pitfalls.md): GTJA Alpha191 是 2017-06-15 发布的 A 股短周期价量因子基准；复现失真首先来自 SMA、WMA、DECAYLINEAR 与 SUMAC 的算子口径差异而非因子衰减，跨库必须逐项数值对拍并重做成本口径。
 - [协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT](kb/09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md): 2023–2025 Alpha 挖掘谱系的分水岭是奖励与分工：AlphaGen 用下游组合增量、AlphaQCM 用分布 RL 与 QCM 方差探索、AlphaForge 两阶段解耦、Alpha-GPT 是人机交互 LLM 框架；论文 IC 非净收益，同名社区仓不可混同。
@@ -439,6 +441,7 @@
 - [LLM Agent 自主 Alpha 挖掘：CoCo-Alpha 的 POMDP/OPSD 与 QuantaAlpha v4 的演化修订](kb/09-indicators-factors/llm-agent-alpha-mining-coco-alpha-and-quantalpha.md): CoCo-Alpha 把 Alpha 挖掘建为 POMDP，用 alpha-skill 自蒸馏联合 GRPO；QuantaAlpha v4 用轨迹级变异/交叉与 AST 冗余过滤，但头条 IC/ARR/超额较 v1/v2 大幅修订，均属作者自报、未独立复现。
 - [LLM 演化因子挖掘的 AST 去重与序贯在线 FDR：AlphaAgent、R&D-Agent-Quant 与 LORD / SAFFRON](kb/09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md): LLM 演化挖因子要么同构换皮、要么在数百次自主试验中忘记多重检验；AST 相似度与复杂度正则只能防重复，必须再叠加序贯在线 FDR（LORD / SAFFRON）预算闸门才算统计闭环。
 - [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md): Heikin-Ashi 与 Renko 通过平滑或等幅离散重采样过滤噪声，但在合成 Bar 上直接按合成开盘/收盘价撮合回测会产生严重脱离真实盘口的虚假高夏普幻觉。
+- [非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume](kb/09-indicators-factors/point-and-figure-kagi-tlb-and-range-bars.md): 形式化 P&F、Kagi、三线反转、Range Bars 与 Equivolume/EMV 的构造规则与同 Bar 路径歧义，审计开源实现差异，并标注扣除成本后的同行评审实证边界。
 - [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md): 将数字信号处理（巴特沃斯低通、高通去趋势与希尔伯特相位自适应）引入金融序列降噪；核心优势是极低群延迟与抗混叠，核心失效点在于金融周期非平稳漂移。
 - [抛物线转向 SAR、吊灯止损与动态追踪出场](kb/09-indicators-factors/parabolic-sar-and-chandelier-exit.md): 对比加速抛物线追踪止损（Parabolic SAR）与基于最高/最低价锚定的吊灯止损（Chandelier Exit）；两者均用于趋势持仓的动态离场，但 SAR 的时间加速因子在慢牛中易过早洗出。
 - [市场广度指标：腾落线 AD、新高新低比与派发日](kb/09-indicators-factors/market-breadth-and-distribution-days.md): 市场广度通过全市场上涨家数、新高新低比与机构放量派发日计数，捕捉指数被少数权重股掩盖的内部恶化，用于大盘仓位风险开关而非单只标的择时。
@@ -454,12 +457,14 @@
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md): 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。
 - [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md): 利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](kb/09-indicators-factors/chan-theory-formalization-and-repainting-audit.md): 缠论可写成六级递归几何状态机，但分型、笔、线段、中枢与买卖点都带确认滞后；把静态回溯端点当成交价会白送反弹并压扁止损，开源实现的虚笔弹出与虚线段回滚正是重绘的工程证据。
+- [经典几何图表形态：核回归算法、前视泄露与跨时代实证](kb/09-indicators-factors/classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md): 形式化 LMW 核回归十类几何形态与 PIP/斜率包络算法，证明双边核权重存在未来前视，并汇总 1962–2023 跨时代顶刊实证与 5 个开源库源码审计。
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](kb/09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md): 艾略特波浪的三条硬规则可检验，但极值点采样、例外形态与容差带三重自由度让数浪事前无唯一解、事后永远自洽；斐波那契区间覆盖率制造命中率幻觉，扣费与多重检验校正后无稳健盈利证据。
 - [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](kb/09-indicators-factors/gann-swing-chart-and-pivot-breakout.md): 剥离江恩角度线与玄学叙事后，江恩 N 日摆动图本质是事件驱动的价格结构状态机；与固定日历窗口的唐奇安通道不同，其波段拐点不随时间自动衰减，但工程回测极易踩中孕线/包线时序歧义、拐点确认滞后重绘与强牛资产 Beta 伪装 Alpha 陷阱。
 - [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](kb/09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md): 发达市场扣费与数据窥探校正后蜡烛图形态普遍无稳健超额收益，CL 均价退出需在实盘约束下核验；TA-Lib 核心形态无趋势校验且易受切分契约影响，宜改用连续无量纲 OHLC 特征。
 - [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md): 将 30 余个 ICT 术语压缩为 5 个基础原语；揭示 PD Array 与 OTE 的区带覆盖率膨胀及斐波那契实证质疑、Killzone/DST 日内微结构证据，并审计开源实现的前视重绘与删失效块。
 - [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](kb/09-indicators-factors/wyckoff-methodology-quantitative-formalization.md): 威科夫可量化的是三大定律与事件级量价条件：努力与结果是 Amihud 非流动性的对偶，放量后反转或延续取决于知情交易；SC、Spring、UTAD 必须在收回确认后按下一根开盘成交，Phase A–E 事后贴标则是结果条件化偏差。
 - [Barra/Toraniko 多因子风险模型：风格因子与中性化](kb/09-indicators-factors/barra-style-factors.md): 以市场、行业哑变量与风格因子（市值、价值、动量、波动率等）分解截面收益，用于剥离 Alpha 中的隐性风格暴露并构建因子协方差矩阵。
+- [流式指标 O(1) 数值稳定性与无重绘市场结构原语](kb/09-indicators-factors/streaming-indicators-numerical-stability-and-structure-primitives.md): 固化 EMA/Wilder、VWAP/SuperTrend 与 Welford 滑窗方差 O(1) 递推的数值边界，对比 5 个开源库方差与流式源码，并给出 Swing/BOS/CHoCH/FVG 双时间戳与 Prefix-Parity 契约。
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](kb/09-indicators-factors/adaptive-moving-averages.md): 均线设计本质是在滞后性（Lag）与平滑度（Smoothness）之间做帕累托权衡；KAMA 用效率比动态调速，HMA 用加权差值消滞，SuperTrend 用棘轮机制锁定趋势线。
 - [ADX/DMI、考夫曼效率比 ER 与趋势强度度量](kb/09-indicators-factors/adx-dmi-and-trend-efficiency.md): ADX 与效率比 ER 剥离方向本身、专门度量趋势“纯度”与信噪比；核心价值在于作为行情状态门控（Regime Filter）切换趋势与震荡子策略，而非直接开仓。
 - [一目均衡表与唐奇安通道突破机制](kb/09-indicators-factors/ichimoku-and-donchian-channels.md): 唐奇安通道通过滚动最高/最低价实现极简无参数平滑的趋势突破，一目均衡表则将其扩展为多周期中点均线与前移云带；两者均需警惕未来偏移线（Chikou Span）的工程误用。

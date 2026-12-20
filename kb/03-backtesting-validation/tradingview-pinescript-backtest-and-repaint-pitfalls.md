@@ -141,10 +141,13 @@ if signal
 5. **费用、滑点、延迟显式设置**：佣金、滑点（ticks）、`default_qty_*` 与真实下单规模一致，并做 2× 费率敏感性；默认 0 滑点的曲线不作为证据。
 6. **迁移到自有引擎时做逐笔对账**：导出 Strategy Tester 的成交清单，在相同数据上逐笔比对时间、价格、数量；对不齐的交易逐笔归因（路径、费用、复权、时区）后再谈绩效。迁到 PyneCore 时再加一道：正式绩效只在 `PYNE_ALLOW_LOOKAHEAD=0` 下产出，随后补一次 `=1` 的差分重放，任何分歧都判定为对 lookahead 的依赖，开关打开状态下的绩效数字一概不作数——也正因如此，PyneCore 对含泄漏的脚本并不与 TradingView 逐位一致，这是设计而非缺陷。
 
+Pine v6 的惰性求值、布尔不可为 `na` 与 64 plot counts、500 line/box/label、100 polyline、10000 回看（保守按 `9999`）与 500 未来 bar 绘图上限见 [Pine Script v6 计算语义与无重绘绘图上限规范](../06-research-systems/pine-script-v6-computation-and-drawing-specification.md)。
+
 ---
 
 ## 关联卡片
 
+- [Pine Script v6 计算语义与无重绘绘图上限规范](../06-research-systems/pine-script-v6-computation-and-drawing-specification.md)
 - [VectorBT 模拟内核假设与 Commons Clause 边界](vectorbt-simulation-assumptions.md)
 - [回测引擎真实度 6 大通用失真陷阱](backtest-engine-realism-pitfalls.md)
 - [12 个回测陷阱](twelve-backtest-pitfalls.md)

@@ -41,7 +41,7 @@ summary: "系统梳理技术指标与量化因子从回测到实盘最常见的 
 
 ### 坑 5：绝对价格量级下的单精度浮点抵消
 - **现象**：在 GPU/SIMD 的 `float32` 模式下直接用 `E[X^2] - (E[X])^2` 计算高价资产（如 BTC 100,000 级别）的滚动方差或布林带，因有效数字仅有 7 位十进制精度，相减后丢失全部尾数，甚至算出负方差开根号得到 `NaN`。
-- **修复**：滚动方差与协方差优先使用 Welford 在线算法或先减去窗口首项/均值中心化，或对价格取对数收益率后再计算二阶矩。
+- **修复**：滚动方差与协方差优先使用 Welford 在线算法或先减去窗口首项/均值中心化，或对价格取对数收益率后再计算二阶矩；含 float32 100000 价位方差归零/负数算例与双端 Welford 重锚的源码对照见[流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)。
 
 ### 坑 6：合成 K 线价格幻觉、乐观撮合与跨休市时间桶失配
 - **现象**：在 Heikin-Ashi / Renko 上直接按合成价撮合；在指标内置回测标记中**同根 K 线先判止盈再判止损**并自动抹除失效图元（视觉幸存者偏差）；用物理时间差 `(time - t0) / bar_ms` 估算 K 线回溯步数（跨周末/休市时虚增数千步导致索引越界或时间桶错位）；或混用 TA-Lib（`MACD = DIF - DEA`）与传统软件（`2 * (DIF - DEA)`）口径。
@@ -77,3 +77,4 @@ def assert_no_repainting(compute_fn, df, check_idx: int, tol: float = 1e-9):
 - [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](japanese-candlestick-patterns-empirical-and-engineering.md)
 - [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](indicator-libraries-streaming-parity-and-numerical-audit.md)
 - [MACD、PPO 与动量震荡指标 Awesome Oscillator](macd-and-awesome-oscillator.md)
+- [流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)

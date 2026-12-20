@@ -68,6 +68,7 @@ summary: "将 30 余个 ICT 术语压缩为 5 个基础原语；揭示 PD Array 
 - 三根 K 线 FVG 的确认时刻是第三根收盘 $t$；若把标签盖在中间 K 线 $t-1$，等价于把决策提前 1 根 K 线。
 - 事后扫描得到的 `MitigatedIndex`、`BrokenIndex`、`Swept` 属于结果标签，只能用于统计评估或监督标签，不能作为实时特征输入。
 - 未定义状态转移与失效阈值的“结构破坏”“流动性扫荡”仍只是叙事，不是可回测规则。
+- 跨流派 `(pivot_time, confirmed_time)` 与 FVG 生命周期 Parity 契约见[流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)。
 
 ---
 
@@ -224,4 +225,5 @@ def ny_session_masks(index: pd.DatetimeIndex) -> pd.DataFrame:
 - [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](wyckoff-methodology-quantitative-formalization.md)
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)
 - [伦敦开盘区间突破与跨时区流动性释放](../02-strategies/currencies/london-session-breakout.md)
+- [流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)
 - [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](../02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md)

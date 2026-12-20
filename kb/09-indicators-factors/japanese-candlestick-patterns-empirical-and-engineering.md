@@ -44,6 +44,8 @@ Nison (1991) 把日本蜡烛图术语（锤子线 Hammer、上吊线 Hanging Man
 - **离散 OHLC 布尔谓词路线**：以 Nison 的形态定义为基础，把“长下影线”“实体吞没”写成少数相邻 K 线的初等不等式，输出离散整数标志（如本文审计的四个核心函数取自 `{+100, +80, 0, -80, -100}`，而库内另有 `ta_CDLBREAKAWAY.c` 使用 5 根 K 线、`ta_CDLHIKKAKE.c` 在确认时输出 `±200`）。TA-Lib 的 61 个 `ta_CDL*.c` 与 Caginalp & Laurent (1998) 的参数化形态都属此路线。
 - **连续核回归形态路线**：Lo, Mamaysky & Wang (2000) 用核回归平滑价格路径，在平滑曲线上用局部极值定义头肩顶、双底等连续图表形态，再做统计推断。它不使用离散 K 线谓词，与蜡烛图识别器不可互相替代。技术分析盈利性的整体综述见 Park & Irwin (2007)。
 
+1–3 根 K 线离散谓词与多周几何形态核回归算法/实证不可互换，多周几何形态的算法与实证边界见[经典几何图表形态：核回归算法、前视泄露与跨时代实证](classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)。
+
 ### 1.2 蜡烛几何量与本卡记号
 
 对第 $t$ 根 K 线定义实体、上影线、下影线、全幅：
@@ -263,3 +265,4 @@ def ohlc_features(df: pd.DataFrame) -> pd.DataFrame:
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](technical-indicator-computation-pitfalls.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)
+- [经典几何图表形态：核回归算法、前视泄露与跨时代实证](classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)

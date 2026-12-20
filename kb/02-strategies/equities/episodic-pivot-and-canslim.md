@@ -43,7 +43,7 @@ summary: "结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的
 
 ### 2. CANSLIM 波段加仓与离场
 
-- **Base Breakout 补票**：若错过 EP 首日，可在股价缩量整固形成杯柄形态（Cup-with-Handle）或高紧旗形（High Tight Flag）后二次放量突破时介入。
+- **Base Breakout 补票**：若错过 EP 首日，可在股价缩量整固形成杯柄形态（Cup-with-Handle）或高紧旗形（High Tight Flag）后二次放量突破时介入；杯柄形式化口径与未核实统计边界见[经典几何图表形态：核回归算法、前视泄露与跨时代实证](../../09-indicators-factors/classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)。
 - **移动止盈（Trailing Stop）**：波段盈利后，将部分仓位以 10 日或 20 日均线收盘跌破作为追踪止盈线，允许少数超级牛股贡献组合 $80\%$ 的年度收益。
 
 ### 3. 仓位管理与组合级纪律
@@ -64,7 +64,7 @@ summary: "结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的
 
 ## 关联卡片
 
-[盈余公告后漂移（PEAD）](post-earnings-drift.md) · [52 周新高动量](52-week-high.md) · [横截面动量](cross-sectional-momentum.md) · [开盘区间突破 ORB](opening-range-breakout.md) · [抛物线暴涨衰竭做空](parabolic-short-exhaustion.md)
+[盈余公告后漂移（PEAD）](post-earnings-drift.md) · [52 周新高动量](52-week-high.md) · [横截面动量](cross-sectional-momentum.md) · [开盘区间突破 ORB](opening-range-breakout.md) · [抛物线暴涨衰竭做空](parabolic-short-exhaustion.md) · [杯柄形式化口径与未核实统计边界：经典几何图表形态](../../09-indicators-factors/classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。成长动量策略在熊市中必须依赖大盘环境过滤（`M` 因子）降低仓位或空仓。

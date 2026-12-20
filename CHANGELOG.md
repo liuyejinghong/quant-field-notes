@@ -2,7 +2,14 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（435 篇）
+## Unreleased · 2026-12-20（440 篇）
+
+- **新增（K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约）**：`sys-kline-rendering-stack-and-downsampling`（实读 5 个开源渲染栈协议/依赖/架构：`lightweight-charts` v5.4.0 含 NOTICE 归属、`KLineChart` v10.1.1、`echarts` v6.1.0 `candlestick` 不走 `dataSample`、`finplot` 1.9.8、`mplfinance` v0.12.10b0；M4/OHLC 分桶与 LTTB 9 点极值丢失反例、去休市跳空与视觉防前视契约）
+- **新增（流式指标 O(1) 数值稳定性与无重绘市场结构原语）**：`ind-streaming-indicators-numerical-stability-and-structure`（Welford/双端滑窗方差防消减与周期重锚、`talipp`/`ta-rs`/`TA-Lib`/`tulipindicators`/`KunQuant` 源码对照、Swing/BOS/CHoCH/FVG 双时间戳因果状态机与 Prefix-Parity 可运行参考代码）
+- **新增（Pine Script v6 计算语义与无重绘绘图上限规范）**：`sys-pine-script-v6-computation-and-drawing-spec`（v6 严格布尔/惰性求值/动态请求/`force_overlay`、64 plot / 500 line-box-label / 100 polyline / `bar_index -10000/+500` 硬上限与显式 LRU 回收无重绘模板）
+- **新增（非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume）**：`ind-point-and-figure-kagi-tlb-and-range-bars`（状态机与同 Bar 路径歧义、Phantom Range Bars 警示、`mplfinance`/`stocktrends`/`dhelm-pnf` 源码差异与 Anderson & Faff 2008 / Pastukhov 2005 边界）
+- **新增（经典几何图表形态：核回归算法、前视泄露与跨时代实证）**：`ind-classical-chart-patterns-algorithms-and-evidence`（LMW 2000 核回归 10 形态、双边核前视泄露对比与合成峰验算、PIP/斜率包络线/CNN 图像范式、1962–2023 顶刊实证矩阵及 `TechnicalAnalysisAutomation`/`trendln`/`findpeaks`/`PatternPy` 审计）
+- **优化与合入（13 张存量卡）**：补齐 `ichimoku`、`gann`、`tradingview-pinescript`、`indicator-libraries`、`technical-indicator-computation-pitfalls`、`chan-theory`、`smart-money-concepts`、`heikin-ashi-and-renko`、`information-driven-bars`、`japanese-candlestick`、`retail-trap-indicators`、`episodic-pivot-and-canslim` 与 `overfitting-six-layer-audit` 轻量说明与双向互链
 
 - **新增（PEG-Bench 预测榜单 vs 扣费后行动绩效审计）**：`bt-peg-bench-forecast-to-action-ranking-audit`（`arXiv:2612.23048v1` 与 `computational-decision-lab/peg-bench` MIT 源码核验：六面板 LightGBM 预测全胜但 3 bps 扣费后 4/6 面板活跃榜首翻转、正领先估计日级 95% CI 全部跨零、四类 Forecast-to-Action 映射与零换手 RR@1=1.000 陷阱、样本计数缩放代理分非年化夏普与 6 条实盘差异边界）
 - **新增（独立 LLM 相关买偏、陪审团坍缩与打分口径撕裂）**：`bt-llm-ensemble-correlated-bias-scoring-mismatch`（`arXiv:2611.38503v1`：三家 LLM 零通信错误相关 $\rho=0.96$、有效独立票数仅 $1.03$、三家同时调用的三票事件中 All-Buy 占比 `97.0%/95.6%`（一致事件中 `99.0%/97.1%`）；逐次打分 Beta `0.69` vs 美元组合 Beta `1.63`、MU+AMD 贡献超 100% 净利、账本价滞后 1 交易日审计）

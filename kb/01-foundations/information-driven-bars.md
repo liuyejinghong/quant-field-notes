@@ -27,6 +27,8 @@ summary: "时间柱按物理时钟等距采样，导致冷清时段过采样而�
 - **高活跃期欠采样**：剧烈行情下多空激烈博弈的微观结构全被压缩进一根 K 线。
 - **严重偏离 IID 假设**：时间柱收益率呈现极强的肥尾、偏度与波动率聚集（GARCH 效应）。
 
+Equivolume 以盒宽表示成交量是前身，现代信息驱动 Bars 则按成交量/成交额/不平衡阈值切柱；P&F/Kagi/TLB/Range Bars 等非时间图表见[非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume](../09-indicators-factors/point-and-figure-kagi-tlb-and-range-bars.md)。
+
 ### 2. 三类主流替代采样柱
 
 1. **成交量柱（Volume Bars）**：每累计成交 $V^*$ 股/张合约生成一根 K 线。消除部分时间不均匀性，但在标的股价翻倍或腰斩后，同样成交股数对应的名义资金量不再可比。
@@ -68,6 +70,7 @@ summary: "时间柱按物理时钟等距采样，导致冷清时段过采样而�
 - [样本唯一性与序列自助抽样](sample-weights-and-uniqueness.md)
 - [时间序列基础](time-series.md)
 - [机器学习基础](machine-learning.md)
+- [非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume](../09-indicators-factors/point-and-figure-kagi-tlb-and-range-bars.md)
 
 > [!NOTE]
 > 在加密货币与高频期货研究中，Dollar Bars 往往是最具性价比的第一步升级：几乎零额外调参成本，就能显著改善技术指标与树模型特征的跨期平稳性。

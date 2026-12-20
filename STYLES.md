@@ -143,13 +143,13 @@
 **解决的核心问题**：先扫清技术指标里的重绘、合成 K 线和不可证伪玄学，再按“趋势 / 波动率 / 震荡 / 量价 / 订单流 / 状态门控”六个正交槽位正确装配指标工具层。
 
 ### 3.1 指标避雷与祛魅（先读再写一行指标代码）
-- [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) · [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](kb/09-indicators-factors/indicator-libraries-streaming-parity-and-numerical-audit.md) · [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md)
+- [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) · [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](kb/09-indicators-factors/indicator-libraries-streaming-parity-and-numerical-audit.md) · [流式指标 O(1) 数值稳定性与无重绘市场结构原语](kb/09-indicators-factors/streaming-indicators-numerical-stability-and-structure-primitives.md) · [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md)
 - [高发网红与伪科学指标避雷审计：ZigZag、TD 九转、谐波形态、零延迟均线与枢轴点实证边界](kb/09-indicators-factors/retail-trap-indicators-audit-zigzag-td-harmonics.md)
-- [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](kb/03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
-- [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md)
+- [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](kb/03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md) · [Pine Script v6 计算语义与无重绘绘图上限规范](kb/06-research-systems/pine-script-v6-computation-and-drawing-specification.md) · [K 线绘图渲染栈、OHLC-Safe 降采样与视觉防前视契约](kb/06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md)
+- [平均 K 线 Heikin-Ashi、砖形图 Renko 与回测成交价幻觉](kb/09-indicators-factors/heikin-ashi-and-renko-bars.md) · [非时间价格图表族：P&F、Kagi、三线反转、Range Bars 与 Equivolume](kb/09-indicators-factors/point-and-figure-kagi-tlb-and-range-bars.md)
 - [核回归（Nadaraya-Watson）与在线 k-NN（Lorentzian）指标的原理与重绘/过拟合陷阱](kb/09-indicators-factors/kernel-regression-and-knn-indicators.md)
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](kb/09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md)
-- [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](kb/09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md)
+- [日本蜡烛图形态：跨市场同行评审实证、TA-Lib 源码陷阱与连续 OHLC 重构](kb/09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md) · [经典几何图表形态：核回归算法、前视泄露与跨时代实证](kb/09-indicators-factors/classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)
 
 ### 3.2 六类正交指标工具层（各司其职，严禁同类堆砌）
 - **降噪与趋势方向**：[EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](kb/09-indicators-factors/adaptive-moving-averages.md) · [一目均衡表与唐奇安通道突破机制](kb/09-indicators-factors/ichimoku-and-donchian-channels.md) · [John Ehlers 数字信号处理滤波：SuperSmoother、Roofing Filter 与 MAMA/FAMA](kb/09-indicators-factors/ehlers-dsp-filters-and-cycles.md)

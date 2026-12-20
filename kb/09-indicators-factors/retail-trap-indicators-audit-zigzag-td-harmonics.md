@@ -48,6 +48,7 @@ ZigZag 规定只有当价格自局部高点回落 $\ge \theta$（如 5%）时，
 
 - **重绘机制**：若行情从 100 涨到 110 再跌到 104.5（回撤 5%），ZigZag 是在价格已经跌到 104.5 的时刻 $t_{\text{confirm}}$，把箭头**倒贴回**早已过去的 110 顶部。
 - **灾难后果**：如果回测按拐点价格 110 记空单成交，相当于每笔白白偷走至少 $\theta = 5\%$ 的未来收益；一旦改成在 $t_{\text{confirm}}$ 的真实价格 104.5 成交，原本陡峭上升的权益曲线几乎立刻塌方。任何嵌套在 ZigZag 之上画趋势线、波浪或谐波形态的脚本，都会全盘继承这一未来函数。
+- ZigZag 事后改写与居中核回归双边权重同属确认滞后内化的前视家族，数学边界见[经典几何图表形态：核回归算法、前视泄露与跨时代实证](classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)。
 
 ### 2.2 TD Sequential（迪马克九转与 13 计数）
 
@@ -130,3 +131,4 @@ $$y_{\text{DEMA}}^{\max} = 1 + 0.9^{\,20} \approx 1.12158$$
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](chan-theory-formalization-and-repainting-audit.md)
 - [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
+- [经典几何图表形态：核回归算法、前视泄露与跨时代实证](classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)
