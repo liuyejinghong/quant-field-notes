@@ -11,7 +11,7 @@ sources:
   - "tradermonty/claude-trading-skills (MIT)"
   - "Bailey & López de Prado (2012), The Sharpe Ratio Efficient Frontier"
   - "Peter G. Martin & Byron B. McCann (1989), The Investor's Guide to Fidelity Funds (Ulcer Index)"
-updated: 2026-12-11
+updated: 2026-12-20
 summary: "夏普比率把向上暴涨也当作惩罚项，且对厚尾与回撤持续时间完全失明；评估策略必须联合 Sortino、Calmar、Omega、Ulcer Index、Tail Ratio 与盈亏期望拆解做多维体检。"
 ---
 
@@ -71,3 +71,4 @@ $$\text{Expectancy} = P_{\text{win}} \cdot \overline{W} - (1 - P_{\text{win}}) \
 - [交易亏钱法医级诊断手册](trade-loss-forensics.md)
 - [蒙特卡洛路径重排与白氏现实检验](monte-carlo-and-permutation-tests.md)
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
+- [低频估值的 NAV 平滑、去平滑与夏普虚高](nav-smoothing-unsmoothing-and-sharpe-inflation.md)

@@ -13,7 +13,7 @@ sources:
   - "Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1)."
   - "Du, W., Tepper, A. & Verdelhan, A. (2018). *Deviations from Covered Interest Rate Parity.* Journal of Finance, 73(3), 915-957."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-11
+updated: 2026-12-20
 summary: "利用无抛补利率平价（UIP）系统性违背，横截面做多高息货币、做空低息融资货币，并结合 Lustig-Roussanov-Verdelhan 美元套息动态择时美元净敞口；长期稳健但存在日元/瑞郎套息踩踏式负偏崩盘尾部。"
 ---
 
@@ -121,3 +121,5 @@ Lustig, Roussanov & Verdelhan (2011) 对 1983–2009 年 35 种货币检验显�
 ## 关联卡片
 
 [跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](../multi-asset/systematic-global-macro-and-macro-momentum.md) · [国债现券-期货基差与资金套利](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00](fx-benchmark-fixings-gotobi-and-wmr.md) · [2024 日元套息交易踩踏复盘](../../07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [货币动量](currency-momentum.md) · [货币价值（PPP）](currency-value.md) · [外汇实盘与回测复盘案例](../../07-postmortems-cases/case-forex-postmortem.md)
+
+- [钉住汇率防御、Carry-to-Peg 与 SNB 2015-01-15 脱离下限](fx-pegs-carry-to-peg-and-snb-2015-break.md)

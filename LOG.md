@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **高价值空白专题 4 路采编（4 张新卡 + 4 处双向互链）**（全库由 **424 张 → 428 张**，`STYLES.md` 保持 100% 覆盖）：
+  - `case-ldi-gilt-crisis-2022`（新建）：Pinter (2023) 交易审计（LDI-PI 净卖出 >£36bn、三家 >70%、OIS/linker-repo 敞口系数、价格离散度翻倍）与 BoE QB (2023) £19.3bn、IMF (2023) ~£37bn 分口径；久期缺口—保证金—抛售正反馈模型与阈值 $k^*=1/(mD)$。
+  - `strat-fx-pegs-carry-to-peg-snb-2015-break`（新建）：SNB 2011-09-06 至 2015-01-15 CHF 1.20 下限与 -0.75% 降息；CIP 远期点、carry-to-peg 盈亏平衡断裂概率、杠杆/储备消耗/期权隐含概率的边界与执行约束。
+  - `strat-us-treasury-auctions-concession-tails-buybacks`（新建）：when-issued 市场（Liberty Street 2019–2020 样本：日均 $80bn、12%）、tail/stop-through 与 bid-to-cover 定义、2024-05-01 季度退款声明的 Treasury buyback 项目（$2bn/次 nominal coupon、$500m/次 TIPS、首次 2024-05-29、20-CUSIP 上限）及 2024 Q4 补充材料口径。
+  - `bt-nav-smoothing-unsmoothing-and-sharpe-inflation`（新建）：Getmansky–Lo–Makarov (2004)、Bollen–Pool (2008)、Dimson (1979)、Asness 等 (2001)、Ang 等 (2018)、Couts 等 (2024)、Geltner (1991/1993) 的 MA 平滑与去平滑框架；方差压缩/自相关/夏普放大、单位圆稳定性与噪声放大；全部算例为自造示意并 Python 验算。
+
 - **2026-12-20** `[expand]`：完成 **二阶实盘与研究专题 4 路并发扫库（4 槽 Gemini Stage 0 + Plan A++ 全流程）**（全库由 **420 张 → 424 张**，`STYLES.md` 保持 100% 覆盖），新增 4 张正交主卡并补齐 10 处双向互链：
   - `exec-cross-venue-signal-execution-decoupling-and-price-discovery`（新建）：Hasbrouck (1995) IS / Gonzalo–Granger (1995) CS / Yan–Zivot (2010) 价格发现骨架、Makarov–Schoar (2020) 与 Alexander–Heck (2020) 加密跨所主导实证，以及信号所与执行所分离的四项净滑点分解方程。
   - `bt-outlier-dominated-returns-and-right-tail-verification`（新建）：Lo (2002) / Bailey–López de Prado (2012 PSR) / Opdyke (2007) / Ledoit–Wolf (2008) / Taleb (2020) 厚尾夏普推断、盈利 HHI 与有效赢家数 $N_{\text{eff}}^{\text{win}}$、留一宏观情景（LOEO）及全样本 × 对称 Winsorized Sharpe 四象限联合判别。

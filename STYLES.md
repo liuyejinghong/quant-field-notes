@@ -45,7 +45,7 @@
 - [12 个回测陷阱](kb/03-backtesting-validation/twelve-backtest-pitfalls.md) · [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](kb/03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)
 - [回测引擎真实度 6 大通用失真陷阱与网格 / DCA 专属幻觉修复准则](kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [向量化回测 vs 事件驱动回测与双引擎对账](kb/03-backtesting-validation/event-driven-vs-vectorized.md) · [VectorBT 模拟内核假设与 Commons Clause 边界：同 bar 收盘撮合、现金复用与拒单码](kb/03-backtesting-validation/vectorbt-simulation-assumptions.md)
-- [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md) · [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md)
+- [6 层反过拟合与跨标的零重调审计框架](kb/03-backtesting-validation/overfitting-six-layer-audit.md) · [单笔极值主导收益的统计审计：区分真实右尾结构与单笔运气过拟合](kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md) · [低频估值的 NAV 平滑、去平滑与夏普虚高](kb/03-backtesting-validation/nav-smoothing-unsmoothing-and-sharpe-inflation.md)
 - [改策略前的交易亏损病因体检框架（Trade Autopsy）](kb/03-backtesting-validation/trade-loss-forensics.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md) · [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](kb/03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
 - [蒙特卡洛路径重排、块自助法与 White 现实检验](kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md)
@@ -243,7 +243,7 @@
 
 ### 5.3 商品与外汇专属因子
 - [商品套息（期限结构 / Carry）](kb/02-strategies/commodities/commodity-term-structure.md) · [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md) · [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md) · [商品偏度因子（负偏度溢价）](kb/02-strategies/commodities/commodity-skewness.md) · [商品基本面量化：仓储理论、显性仓单与 EIA/WASDE PIT 预期差](kb/02-strategies/commodities/quantamental-inventories-eia-wasde-lme-and-pit-surprises.md) · [硬商品物理季节性、Full Carry 跨期/蝶式价差与美股商品传导边界](kb/02-strategies/commodities/commodity-seasonality-calendar-butterfly-and-equity-transmission.md)
-- [外汇套息与美元套息（FX Carry & Dollar Carry）](kb/02-strategies/currencies/fx-carry.md) · [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md) · [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](kb/02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md)
+- [外汇套息与美元套息（FX Carry & Dollar Carry）](kb/02-strategies/currencies/fx-carry.md) · [货币动量（横截面外汇动量）](kb/02-strategies/currencies/currency-momentum.md) · [货币价值（购买力平价 PPP / 实际汇率均值回归）](kb/02-strategies/currencies/currency-value.md) · [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](kb/02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md) · [钉住汇率防御、Carry-to-Peg 与 SNB 2015-01-15 脱离下限](kb/02-strategies/currencies/fx-pegs-carry-to-peg-and-snb-2015-break.md)
 
 ### 5.4 仓位分配、开源框架与必读尸检
 - [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) · [概率凯利、定期提款与偏度/左尾风险定价](kb/05-risk-portfolio/probabilistic-kelly-withdrawals-and-skew-pricing.md) · [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md)
@@ -357,9 +357,9 @@
 **解决的核心问题**：围绕久期/关键利率久期（DV01/KRD）、回购融资与交付期权构建可对账的现金流账本，剥离高杠杆基差与非平行扭曲下的隐蔽风险。
 
 - **风险度量底座**：[固收与利率组合风险单位：DV01、关键利率久期（KRD）与凸性残差](kb/05-risk-portfolio/fixed-income-risk-units-dv01-krd-convexity.md) · [主经纪商（PB）融资与组合保证金架构：Reg T / OCC TIMS / CME SPAN 2、140% 再抵押红线与 Equity TRS](kb/05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)
-- **国债、互换与基差套利**：[国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](kb/02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md) · [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](kb/02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) · [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](kb/02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md)
+- **国债、互换与基差套利**：[国债收益率曲线量化：NS/NSS 拟合、PCA 蝶式与 Repo Specialness](kb/02-strategies/fixed-income/treasury-yield-curve-pca-butterflies-and-repo-specialness.md) · [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](kb/02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) · [利率互换多曲线、负互换利差、TIPS 通胀错价与 Swaption 波动率立方体](kb/02-strategies/fixed-income/irs-multicurve-ois-negative-swap-spreads-and-tips-inflation.md) · [美国国债一级拍卖：Concession、Tail 与 Treasury Buyback 项目](kb/02-strategies/fixed-income/us-treasury-auctions-concession-tails-and-buybacks.md)
 - **信用债与抵押支持证券**：[公司债横截面因子、CDS 负基差套利与 TRACE 场外执行微结构](kb/02-strategies/fixed-income/corporate-bond-factors-cds-negative-basis-and-otc-execution.md) · [Fallen Angels：评级迁移强制卖出与 ETF 实现](kb/02-strategies/fixed-income/fallen-angels-hy-forced-selling-and-etf-implementation.md) · [Agency MBS 量化：负凸性、提前偿付 OAS、UMBS TBA 与 Dollar Roll 融资](kb/02-strategies/fixed-income/agency-mbs-negative-convexity-prepayment-oas-and-tba-rolls.md) · [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md)
-- **必读固收尸检**：[案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md)
+- **必读固收尸检**：[案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md) · [案例尸检：2022 英国 LDI 与金边债危机（久期杠杆、保证金螺旋与临时购债）](kb/07-postmortems-cases/case-ldi-gilt-crisis-2022.md)
 
 ---
 

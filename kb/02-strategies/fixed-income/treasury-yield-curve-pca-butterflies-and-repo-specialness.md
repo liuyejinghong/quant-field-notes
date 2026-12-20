@@ -16,7 +16,7 @@ sources:
   - "Duffie, D. (1996). Special Repo Rates. Journal of Finance, 51(2), 493-526."
   - "Krishnamurthy, A. (2002). The Bond/Old-Bond Spread. Journal of Financial Economics, 66(2-3), 463-506."
   - "Direct GitHub API source audit (2026-12-12). lballabio/QuantLib, QuantLib modified BSD, nonlinearfittingmethods.hpp and fittedbonddiscountcurve.hpp."
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "用平滑曲线定位券级偏离，以 PCA 配平蝶式的水平与斜率风险，再用逐券回购和凸性损益检验收敛能否兑现。"
 ---
 
@@ -168,3 +168,4 @@ $$
 - [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md)
 - [LTCM 1998 收敛套利与流动性枯竭](../../07-postmortems-cases/case-ltcm-1998.md)
+- [美国国债一级拍卖：Concession、Tail 与 Treasury Buyback 项目](us-treasury-auctions-concession-tails-and-buybacks.md)

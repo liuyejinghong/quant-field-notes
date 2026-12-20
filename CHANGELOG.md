@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-20（424 篇）
+## Unreleased · 2026-12-20（428 篇）
 
+- **新增（2022 英国 LDI 金边债危机、SNB 2015 钉住断裂、美债一级拍卖与 2024 Buyback、NAV 平滑与去平滑审计 4 篇 + 4 处双向互链）**：`case-ldi-gilt-crisis-2022`、`strat-fx-pegs-carry-to-peg-snb-2015-break`、`strat-us-treasury-auctions-concession-tails-buybacks`、`bt-nav-smoothing-unsmoothing-and-sharpe-inflation`
 - **新增（跨所信号执行分离、单笔极值右尾审计、标记价止损滞后与平方根冲击容量上限 4 篇 + 10 处双向互链）**：`exec-cross-venue-signal-execution-decoupling-and-price-discovery`、`bt-outlier-dominated-returns-and-right-tail-verification`、`exec-perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection`、`sys-strategy-capacity-ceiling-and-sqrt-impact-decay`
 - **新增（趋势停时/单槽仲裁、非价格条件化、被动追价/整点毒性与联合保证金 5 篇 + 11 处双向互链）**：`risk-optimal-stopping-scaling-out-and-single-slot-arbitration`、`strat-trend-conditioning-funding-crowding-and-asymmetric-risk`、`exec-limit-chasing-and-maker-to-taker-optimal-switching`、`exec-bar-boundary-toxicity-funding-settlement-and-execution-jitter`、`risk-cluster-risk-parity-letf-reversion-and-shared-margin-concurrency`
 - **新增（CTA 机构生态、权威基准与资金/复制机制 2 篇）**：`strat-cta-industry-landscape-benchmarks-cot-and-database-biases`（机构流派与数据信噪比分层、SG/BTOP50 编制细则、CFTC COT/TFF 拥挤度与数据库偏差实证）、`strat-cta-notional-funding-collateral-yield-and-replication-etfs`（NFA 2-34 名义资金杠杆/费率放大、抵押品现金收益拆解与 DBMF/KMLM 复制机制边界）

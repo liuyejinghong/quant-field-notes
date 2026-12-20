@@ -2762,5 +2762,33 @@
     "bottleneck-leg",
     "容量上限",
     "最薄腿瓶颈"
+  ],
+  [
+    "ldi",
+    "liability-driven-investment",
+    "gilt-crisis-2022",
+    "负债驱动投资",
+    "金边债危机"
+  ],
+  [
+    "carry-to-peg",
+    "peg-break",
+    "fx-peg",
+    "钉住汇率",
+    "套息到钉住"
+  ],
+  [
+    "when-issued",
+    "treasury-auction-tail",
+    "treasury-buyback",
+    "美债拍卖",
+    "国债回购"
+  ],
+  [
+    "nav-smoothing",
+    "unsmoothing",
+    "return-smoothing",
+    "净值平滑",
+    "去平滑"
   ]
 ]

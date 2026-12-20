@@ -17,7 +17,7 @@ sources:
   - "Pinter, G. (2023). An Anatomy of the 2022 Gilt Market Crisis. Bank of England Staff Working Paper No. 1,019."
   - "Hagan, P. S., Kumar, D., Lesniewski, A. S. & Woodward, D. E. (2002). Managing Smile Risk. Wilmott Magazine, Sep 2002, 84-108."
   - "Direct GitHub API source audit (2026-12-12). QuantLib, tradingtechnologies/Strata, and attack68/rateslib source paths and licenses."
-updated: 2026-12-12
+updated: 2026-12-20
 summary: "把 OIS 折现、期限投影、通胀指数与波动率报价拆成可对账现金流，才能判断负利差或 BEI 错价是否覆盖保证金与资本约束。"
 ---
 
@@ -161,3 +161,4 @@ Hagan 等（2002）的 SABR 通过 $\beta$ 改变 backbone。$\beta=1$ 更接近
 - [跨资产套息与全球套息因子](../multi-asset/cross-asset-carry-and-global-carry-factor.md)
 - [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](../multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md)
 - [可转债套利与慢速资本](../multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)
+- [案例尸检：2022 英国 LDI 与金边债危机（久期杠杆、保证金螺旋与临时购债）](../../07-postmortems-cases/case-ldi-gilt-crisis-2022.md)
