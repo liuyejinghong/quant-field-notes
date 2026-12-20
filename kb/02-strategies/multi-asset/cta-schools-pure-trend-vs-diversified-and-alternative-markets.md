@@ -14,7 +14,7 @@ sources:
   - "Clenow, A. F. (2013). *Following the Trend.* Wiley."
   - "Carver, R. (2025-10), Is degradation of trend following a cohort effect, instrument decay, or environment?, qoppac, https://qoppac.blogspot.com/2025/10/is-degradation-of-trend-following.html"
   - "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html"
-updated: "2026-12-19"
+updated: 2026-12-20
 summary: "CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。"
 ---
 
@@ -105,6 +105,8 @@ Perry Kaufman 的效率比 / KAMA 与 Clenow 的公开方法论把经典趋势�
 
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](trend-following-convexity-variance-and-signal-saturation.md)
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补](managed-futures-cta-architecture.md)
+- [CTA 机构图谱、权威基准指数、CFTC COT 拥挤度与数据库偏差治理](cta-industry-landscape-benchmarks-cot-and-database-biases.md)
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](cta-notional-funding-collateral-yield-and-replication-etfs.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)
 - [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md)
 - [Rob Carver EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md)

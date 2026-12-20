@@ -2699,5 +2699,21 @@
     "index-reconstitution",
     "半年度重构",
     "目标日期基金"
+  ],
+  [
+    "notional-funding",
+    "名义资金",
+    "trading-level",
+    "collateral-yield",
+    "抵押品现金收益"
+  ],
+  [
+    "btop50",
+    "sg-cta",
+    "sg-trend",
+    "sg-trend-indicator",
+    "dbmf",
+    "kmlm",
+    "nfa-2-34"
   ]
 ]

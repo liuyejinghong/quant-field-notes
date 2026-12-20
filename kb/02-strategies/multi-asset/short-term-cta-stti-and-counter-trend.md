@@ -17,7 +17,7 @@ sources:
   - "Boyarchenko, N., Larsen, L. C. & Whelan, P. (2023), The Overnight Drift, Review of Financial Studies / Federal Reserve Bank of New York Staff Report No. 917, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf"
   - "Crabel, T. (1990), Day Trading with Short Term Price Patterns and Opening Range Breakout (NR4/NR7 定义来源)"
   - "Pruitt, G. (2026-07-31), The 30-Minute Breakout: A Classic Strategy Built on Simplicity (NR4/NR7 在 @NQ.D 2018-07 至 2023-07 样本未计成本下未提供可靠过滤增益), https://georgepruitt.com/"
-updated: 2026-12-17
+updated: 2026-12-20
 summary: "短周期 CTA 的核心矛盾不是信号不够快，而是持仓周期 H 缩短时换手成本与信号信噪比同时恶化：STTI 的 <10 日与机构口中 4 周 Fast Trend 不是同一频段，反趋势腿可平滑震荡却以负偏度威胁危机保护，必须靠硬止损与严格风险预算约束。"
 ---
 
@@ -169,6 +169,8 @@ $$\mathrm{Var}(R_p) = \sigma^2\left[w^2 + (1-w)^2 + 2w(1-w)\rho\right]$$
 ## 关联卡片
 
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标与危机 Alpha](managed-futures-cta-architecture.md)
+- [CTA 机构图谱、权威基准指数、CFTC COT 拥挤度与数据库偏差治理](cta-industry-landscape-benchmarks-cot-and-database-biases.md)
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](cta-notional-funding-collateral-yield-and-replication-etfs.md)
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](trend-following-convexity-variance-and-signal-saturation.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)
 - [Rob Carver EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md)

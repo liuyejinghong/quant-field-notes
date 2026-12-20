@@ -8,15 +8,17 @@ markets: [futures, multi-asset]
 tags: [pysystemtrade, carver, cta, futures, modular, architecture]
 evidence: practitioner
 sources:
-  - "pst-group/pysystemtrade (GPL-3.0)"
+  - "pst-group/pysystemtrade (formerly robcarver17/pysystemtrade; GPL-3.0; README, default branch develop)"
   - "Robert Carver (2015), Systematic Trading"
-updated: 2026-12-10
+updated: 2026-12-20
 summary: "PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。"
 ---
 
 # PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路
 
 > **核心判断**：PySystemTrade 不是追求纳秒级速度的高频框架，而是“**如何正确地构建一个永不崩溃、低过拟合、可全自动运行的多品种期货 CTA 组合**”的工程教科书；它把信号生成、规则加权、品种配权、缓冲区调仓与实盘执行拆解为彻底正交的管道阶段（Stages）。
+
+**仓库归属与维护现状**：`robcarver17/pysystemtrade` 已重定向至 `pst-group/pysystemtrade`。README 说明 Rob 于 2026-01 将仓库迁至 `pst-group` 组织，该组织由 Rob 与 Andy Geach（`bug-or-feature`）共同拥有并意图保持至少两名 owner，以降低单人维护风险；Andy Geach 自 2024 年起为主要维护者。仓库元数据与 `develop` 分支 README 显示：仓库采用 GPL-3.0 协议、默认分支为 `develop`，截至 2026-12-20 核查，最近活跃提交在 2026-11-02；顶层保留 `sysdata`、`systems`、`sysquant`、`sysexecution`、`sysbrokers`、`sysproduction` 等模块结构。
 
 ---
 
@@ -81,6 +83,9 @@ simData (期货历史价格/展期拼接/FX汇率/合约参数)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
 - [开源量化生态项目横向评析](open-source-quant-projects-landscape.md)
 - [管理期货 CTA 基金层架构：多资产 × 多速度 × 波动率目标 × Carry 互补](../02-strategies/multi-asset/managed-futures-cta-architecture.md)
+- [CTA 机构图谱、权威基准指数、CFTC COT 拥挤度与数据库偏差治理](../02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md)
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](../02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md)
+- [海龟交易法则：唐奇安通道突破与 ATR 风险单位](../02-strategies/multi-asset/turtle-donchian-breakout.md)
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期与统计口径陷阱](china-futures-cta-engineering-vnpy.md)
 - [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](timeseries-storage-parquet-duckdb-clickhouse.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](live-oms-reconciliation-and-recovery.md)

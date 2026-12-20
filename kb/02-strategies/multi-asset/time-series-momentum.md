@@ -12,7 +12,7 @@ sources:
   - "Hurst, B., Ooi, Y. H. & Pedersen, L. H. (2017). *A Century of Evidence on Trend-Following Investing.* Journal of Portfolio Management, 44(1), 15-29."
   - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-11
+updated: 2026-12-20
 summary: "对股指、债券、外汇与商品数十个独立期货市场按自身过去 1–12 个月超额收益符号做多或做空，并以近期波动率倒数缩放单品种风险；提供极具价值的“危机 Alpha”微笑曲线，但无趋势震荡期可连续多年跑输。"
 ---
 
@@ -101,4 +101,4 @@ Hurst, Ooi & Pedersen (2017) 将 TSMOM 回溯检验延伸至 **1880–2016 年�
 
 ## 关联卡片
 
-[EWMAC 趋势预测](ewmac-trend-forecast.md) · [趋势凸性与方差差恒等式](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [管理期货 CTA 基金层架构（基金层视角）](managed-futures-cta-architecture.md) · [国内期货 CTA 引擎工程（vnpy_ctastrategy）](../../06-research-systems/china-futures-cta-engineering-vnpy.md) · [MACD、PPO 与动量震荡指标 Awesome Oscillator](../../09-indicators-factors/macd-and-awesome-oscillator.md)
+[CTA 机构图谱、权威基准指数、COT 拥挤度与数据库偏差治理](cta-industry-landscape-benchmarks-cot-and-database-biases.md) · [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](cta-notional-funding-collateral-yield-and-replication-etfs.md) · [EWMAC 趋势预测](ewmac-trend-forecast.md) · [趋势凸性与方差差恒等式](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [海龟与唐奇安通道突破](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [Carver 预测缩放与分散乘数（IDM）](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [管理期货 CTA 基金层架构（基金层视角）](managed-futures-cta-architecture.md) · [国内期货 CTA 引擎工程（vnpy_ctastrategy）](../../06-research-systems/china-futures-cta-engineering-vnpy.md) · [MACD、PPO 与动量震荡指标 Awesome Oscillator](../../09-indicators-factors/macd-and-awesome-oscillator.md)

@@ -41,7 +41,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [129]
+### 02-strategies — 策略家族百科 (Strategy Library) [131]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
@@ -127,6 +127,8 @@
 - [可转债套利与慢速资本（TF 分解、Delta 中性 Carry 与套利崩溃）](kb/02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md): 可转债套利的多头是含信用风险的混合证券、空头是股票与借券：TF 分解把债底按 r+s 贴现、转股价值按 r 贴现，收益来自票息加返息减融资与借券费的正负 carry、Gamma 凸性与便宜度收敛；致命处在融资 haircut 骤升时慢速资本来不及进场，价差可持续数月。
 - [跨资产信息扩散：股债动量溢出、CDS 领先股票与资本结构传导](kb/02-strategies/multi-asset/credit-to-equity-and-cross-asset-spillovers.md): 同一企业的股票、公司债与 CDS 是同一资产的不同索取权，却由高度割裂的交易群体定价；股票特质动量向高收益/投资级公司债缓慢溢出，而银行贷后知情流推动 CDS 利差在重大信用恶化前显著领先股票下跌。
 - [跨资产套息与全球套息因子（Cross-Asset Carry / GCAR）](kb/02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md): 用“价格不变时还能拿到多少收益”这一无模型定义统一股票、债券、商品、外汇、信用与期权的 carry，做多高套息、做空负套息并按波动率加权合成全球套息因子；单资产夏普约 0.5–0.9，组合层越过 1.0，代价是危机中的跨资产同步回撤。
+- [CTA 机构图谱、权威基准指数（SG / BTOP50）、CFTC COT 拥挤度与数据库偏差治理](kb/02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md): SG 系与 BTOP50 各有筛选口径，CFTC COT 仅是美国监管期货的周频滞后分类；再叠加自愿上报与幸存者偏差，看 CTA 业绩前必须先校正基准与数据库。
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](kb/02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md): 名义资金放大收益、回撤与按名义规模计提的费用，抵押品利息在高利率期会制造零 alpha 正收益幻觉；复制 ETF 的回归型与规则型路线各有滞后与模型风险。
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场，与最大夏普/最大危机凸性的取舍](kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md): CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。
 - [双动量](kb/02-strategies/multi-asset/dual-momentum.md): 双动量将跨市场相对强弱与绝对超额收益过滤串联，本质是仅含两只风险资产与一只避险债的极简门控轮动；低换手、容量大，但极度依赖少数历史熊市切换且对单一避险债的股债同跌高度脆弱。
 - [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md): 基于前 N 日振幅与开盘价构建上下动态突破阈值，允许不对称系数 $K_1, K_2$ 适配多空结构差异。

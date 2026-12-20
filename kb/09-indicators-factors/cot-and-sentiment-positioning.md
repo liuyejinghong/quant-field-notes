@@ -11,7 +11,7 @@ sources:
   - "CFTC Commitments of Traders (COT) — Legacy & Disaggregated Reports"
   - "Williams, L. (2005), Trade Stocks & Commodities with the Insiders (COT Index)"
   - "Practitioner crypto funding-rate & open-interest crowding composites"
-updated: 2026-12-10
+updated: 2026-12-20
 summary: "利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。"
 ---
 
@@ -73,3 +73,5 @@ cot_tradable = cot_index.reindex(trading_calendar, method="ffill")
 - [指标计算的 6 大工程坑](technical-indicator-computation-pitfalls.md)
 - [资金费率与期现基差套利](../02-strategies/crypto/funding-rate-basis.md)
 - [商品期限结构策略](../02-strategies/commodities/commodity-term-structure.md)
+- [CTA 机构图谱、权威基准指数、CFTC COT 拥挤度与数据库偏差治理](../02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md)
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](../02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md)

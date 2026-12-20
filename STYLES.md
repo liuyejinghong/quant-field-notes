@@ -232,6 +232,7 @@
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md)
 - [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md) · [CTA 拥挤调仓足迹、换月冲击与执行跨度](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md)
+- [CTA 机构图谱、权威基准（SG/BTOP50）、CFTC COT 拥挤度与数据库偏差治理](kb/02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md) · [CTA 资金与产品机制：名义资金、抵押品现金收益与复制 ETF（DBMF/KMLM）](kb/02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md)
 
 ### 5.2 核心趋势、宏观与跨资产配置策略
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md) · [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) · [短周期 CTA、STTI 与反趋势策略谱系](kb/02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md)

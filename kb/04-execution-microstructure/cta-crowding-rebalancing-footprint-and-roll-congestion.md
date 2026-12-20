@@ -12,7 +12,7 @@ sources:
   - "Bessembinder, H., Carrion, A., Tuttle, L. & Venkataraman, K. (2016), Liquidity, resiliency and market quality around predictable trades: Theory and evidence, Journal of Financial Economics, 121(1), 142-166"
   - "Mou, Y. (2010), Limits to Arbitrage and Commodity Index Investment: Front-Running the Goldman Roll, Columbia Working Paper"
   - "CME Group, Rule 524.A Trading at Settlement (TAS) Contract Specifications & Clearing Advisories"
-updated: 2026-12-17
+updated: 2026-12-20
 summary: "CTA 拥挤执行不是笼统的抢跑：换手来自波动率估计误差与信号翻转双源，波动率飙升日常叠加全市场同向减仓；可预测换月在高流动性旗舰品种未必可抢跑，薄盘口才是踩踏现场，执行跨度须按平方根冲击与 Alpha 衰减权衡。"
 ---
 
@@ -178,5 +178,7 @@ $$\frac{C_{\mathrm{imp}}(T_{\mathrm{exec}})}{2T_{\mathrm{exec}}} = \frac{\ln 2}{
 - [硬商品物理季节性、Full Carry 跨期/蝶式价差与美股商品传导边界](../02-strategies/commodities/commodity-seasonality-calendar-butterfly-and-equity-transmission.md)
 - [短周期 CTA、STTI 与反趋势策略谱系](../02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md)
 - [管理期货 CTA 基金层架构](../02-strategies/multi-asset/managed-futures-cta-architecture.md)
+- [CTA 机构图谱、权威基准指数、CFTC COT 拥挤度与数据库偏差治理](../02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md)
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](../02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md)
 - [回测引擎真实度 6 大通用失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [跨族群规则化资金流同步耦合与联合去杠杆反应函数](systematic-cohorts-coupled-flows-and-deleveraging.md)

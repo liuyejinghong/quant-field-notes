@@ -18,7 +18,7 @@ sources:
   - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
   - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
   - "Greyserman, A. & Kaminski, K. (2014). *Trend Following with Managed Futures: The Search for Crisis Alpha.* Wiley."
-updated: 2026-12-17
+updated: 2026-12-20
 summary: "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。"
 ---
 
@@ -183,6 +183,8 @@ Lempérière et al. (2014) 用 $n=5$ 月的 EMA 偏离信号在 1960–2013 年�
 - [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md)
 - [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](trend-following-convexity-variance-and-signal-saturation.md)
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
+- [CTA 机构图谱、权威基准指数、CFTC COT 拥挤度与数据库偏差治理](cta-industry-landscape-benchmarks-cot-and-database-biases.md)
+- [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](cta-notional-funding-collateral-yield-and-replication-etfs.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)
 - [Rob Carver EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md)
 - [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md)

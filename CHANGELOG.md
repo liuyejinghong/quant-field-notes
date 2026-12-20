@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-20（415 篇）
+
+- **新增（CTA 机构生态、权威基准与资金/复制机制 2 篇）**：`strat-cta-industry-landscape-benchmarks-cot-and-database-biases`（机构流派与数据信噪比分层、SG/BTOP50 编制细则、CFTC COT/TFF 拥挤度与数据库偏差实证）、`strat-cta-notional-funding-collateral-yield-and-replication-etfs`（NFA 2-34 名义资金杠杆/费率放大、抵押品现金收益拆解与 DBMF/KMLM 复制机制边界）
+- **优化与合入（2 张存量升级 + 6 处双向互链）**：深度升级 `strat-turtle-donchian-breakout`（修正 1N/2N 止损笔误、满载 4 Units `5.0%` 与跳空穿仓推导、Last-Trade Filter 与历史回撤消融、后海龟向连续 CTA 桥接），更新 `sys-pysystemtrade-architecture` 至 `pst-group/pysystemtrade` 最新维护现况
+
 ## v1.7.0 · 2026-12-20（413 篇）
 
 - **全库周期性体检与图谱加固**：针对 `v1.6.0→v1.7.0` 累积新增的 26 篇新卡与全库 413 篇卡片完成结构整理，清零全部 6 张 `in=1` 弱连接卡并补齐 6 条双向互链（全库内链 `3,269 → 3,275`，0 孤岛）；清理 `scripts/synonyms.json` 10 个跨义/子串泛词（`doctor` 告警 `107 → 60`），清零 3 组近重复标签（`ashare`、`structural-breaks`、`transaction-costs`），修复 5 项跨卡口径与算术矛盾（期权价差净赔率 `9.0:1`、Panama/backadjusted 前复权术语、美股 23/5 四家上线 vs 24X 后备日、加密动态资金费结算周期、Unichain 200ms Flashblocks 时效），同步压缩本地 `qmd` 向量索引回收孤儿分片
