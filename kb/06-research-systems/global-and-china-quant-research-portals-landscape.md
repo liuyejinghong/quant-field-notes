@@ -10,7 +10,8 @@ evidence: practitioner
 sources:
   - "Global Quant Research Portals & Aggregators Audit (Quantpedia, QuantConnect, Alpha Architect, Robot Wealth, Man Institute, AQR, CFM, Resolve Asset Management, Quantocracy, QuantStart, Hudson & Thames, QuantInsti)"
   - "China Quant Platforms Comparison (JoinQuant 聚宽, RiceQuant 米筐, FMZ 发明者量化, BigQuant, MyQuant 掘金量化)"
-updated: 2026-12-14
+  - "Community & information-flow layer verification: QuantConnect Community Forum structure, GitHub API metadata for hummingbot/passivbot/freqtrade/nautilus_trader/hftbacktest, Reddit r/algotrading & r/quant qualitative positioning, FMZ features, JoinQuant/RiceQuant/MyQuant homepage reachability (no unverified counts)"
+updated: 2026-12-20
 summary: "国内外量化网站良莠不齐：真正高信噪比的信息源按“一线机构白皮书 → 学术转化与聚合站 → 工作流工程社区 → 云端/本地实盘平台”四层分工；任何社区高赞高夏普策略帖都默认按样本内过拟合与缺失摩擦处置，只能偷机制思路、绝不照抄参数。"
 ---
 
@@ -29,6 +30,12 @@ summary: "国内外量化网站良莠不齐：真正高信噪比的信息源按�
 | **L3 实战工作流与工程教育** | **Robot Wealth** · **QuantStart** · **Hudson & Thames** · **QuantInsti** | 侧重代码级数据管道、统计验证陷阱、执行工程、AFML 方法论落地（如 MLFinLab 相关体系）与系统化教程 | 重点吸收**研究流程、防坑框架与工程脚手架**；注意部分平台商业课程/闭源库定价偏高，优先验证是否有开源标准库替代 |
 | **L4 云端多资产回测与执行平台** | **QuantConnect (LEAN)** · **TradingView** | QuantConnect 提供 Python/C# 云端多资产数据、回测与券商实盘连接（底层开源内核为 LEAN）；TradingView 主导图表社区脚本 | QuantConnect 适合作为美股/期货/期权原型验证与数据沙盒；TradingView 社区脚本重绘与 4-tick 撮合失真极高，仅作可视化辅助，严禁直接迷信其策略测试器曲线 |
 
+### 社区与信息流层（补充）
+
+- **定位**：QuantConnect Community Forum、Reddit `r/algotrading` / `r/quant`、开源框架 GitHub Issues/Discussions 与 Discord/Telegram（各仓是否开启 Discussions 及 Discord/Telegram 入口按仓而异，逐仓核实见新卡）、FMZ Digest 属于实盘排雷、工程线索与选题雷达，不替代一手研究。
+- **用法**：只取机制与失效边界，不抄参数、不采信收益截图；社区入口以 Issues/Releases 为工程信号，Discord/Telegram 仅作发布通知与故障线索。
+- **导航**：分层信噪比表、2025–2026 方向地图与巡航白名单见 [公开量化信息源、交流社区与 2025–2026 热门流派地图](public-quant-communities-and-trend-map.md)。
+
 ### 海外标准组合工作流
 高效率独立研究者通常串联而非单押某一平台：**AQR / Man / CFM / Quantocracy / Quantpedia（挖掘机制假设） → 追读原始论文 / arXiv `q-fin.*`（核实样本与成本口径） → 本地自研同构栈或 QuantConnect（独立复现 + 6 层防过拟合验真）**。
 
@@ -42,7 +49,7 @@ summary: "国内外量化网站良莠不齐：真正高信噪比的信息源按�
 | :--- | :--- | :--- | :--- |
 | **聚宽（JoinQuant）** | **社区生态与新手教学标杆**，公开策略帖与因子教程最丰富 | `JQData` A 股日线/分钟/财务数据口碑扎实，对 T+1、涨跌停、分红除权处理规范；支持付费离线 API 导出供本地回测 | 免费版回测频次/时长受限；高频/逐笔能力偏弱；实盘强依赖特定合作券商通道；**社区高赞帖普遍存在小微盘暴露、未来函数或事后挑参**，严禁直接照搬实盘 |
 | **米筐（RiceQuant）** | **偏机构与专业投研级**，因子组合分析与数据工程严谨 | `RQData` 覆盖股票、期货、期权及 PIT 财务，业内广泛用于本地专业研究 | 个人免费额度持续收紧，商业化付费门槛偏高（面向专业个人/私募工作室），纯入门门槛不如聚宽 |
-| **发明者量化（FMZ）** | **商品期货（CTP）与加密货币实盘重镇** | 侧重高频/秒级事件驱动与实时行情流，适合套利、网格与多品种自动化；A 股全量基本面/多因子库较薄 | 最大特色是 **Docker 托管者本地/云服务器部署**，断线重连与 7×24 运行成熟；按托管时长或策略商城分成收费，界面偏硬核 |
+| **发明者量化（FMZ）** | **商品期货（CTP）与加密货币实盘重镇** | 侧重高频/秒级事件驱动与实时行情流，适合套利、网格与多品种自动化；A 股全量基本面/多因子库较薄 | 最大特色是 **Docker 托管者本地/云服务器部署**，断线重连与 7×24 运行成熟；实盘按小时计费（商城分成以当期官方页面为准），界面偏硬核 |
 | **BigQuant** | **AI 建模与可视化流水线**（如内置 StockRanker 与托管因子特征） | 把特征提取、模型训练与回测打通，降低 ML 选股编码门槛 | 底层封装偏**黑箱**，对自定义撮合细节、精细化风控与逐笔控制力受限；高强度训练按算力/会员计费 |
 | **掘金量化（MyQuant）** | **回测—仿真—实盘一体化**，多资产覆盖均衡 | 覆盖股票、期货、期权、可转债，主打本地与云端同一套代码平滑过渡到实盘 | 高精度 Tick 历史数据与高级本地部署功能需商业付费；本地客户端 + Python 环境配置存在一定运维门槛 |
 
@@ -59,7 +66,7 @@ summary: "国内外量化网站良莠不齐：真正高信噪比的信息源按�
 3. **警惕云端托管平台的锁死与泄露风险**：
    - 在任何第三方云平台运行核心实盘逻辑，都面临平台接口变更、收费调整、策略源码隔离信任边界与风控受限于平台默认撮合的问题；成熟独立团队应坚持**数据与底座可付费采购（Buy），核心策略、风控网关与状态机留在本地可控环境（Own）**。
 4. **建立固定周期的高信噪比信息源清单**：
-   - 每周只花固定时间巡检 **arXiv `q-fin` + AQR / Man / CFM + Quantocracy + 核心开源仓库 Release / Issue**，彻底戒掉刷碎片化“神指标/暴富实盘截图”的信息噪音。
+   - 每周只花固定时间巡检 **arXiv `q-fin` + AQR / Man / CFM + Quantocracy + 核心开源仓库 Release / Issue**（巡航优先级与白名单以[公开量化信息源、交流社区与 2025–2026 热门流派地图](public-quant-communities-and-trend-map.md)为准），彻底戒掉刷碎片化“神指标/暴富实盘截图”的信息噪音。
 
 ---
 
@@ -72,6 +79,7 @@ summary: "国内外量化网站良莠不齐：真正高信噪比的信息源按�
 
 ## 关联卡片
 
+- [公开量化信息源、交流社区与 2025–2026 热门流派地图](public-quant-communities-and-trend-map.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](open-source-quant-projects-landscape.md)
 - [量化数据源、交易所 API 与数据卫生核查清单](data-sources-and-brokers.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)

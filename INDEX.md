@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **431** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **432** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -19,7 +19,7 @@ python3 scripts/kb.py map
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 26 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 32 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 65 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 66 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 23 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 42 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (297) · `crypto-perp` (213) · `futures` (212) · `multi-asset` (163) · `crypto-spot` (121) · `options` (57) · `fx` (41) · `commodities` (18) · `fixed-income` (14) · `defi` (14) · `crypto` (12) · `prediction-markets` (8)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (115) · `architecture` (68) · `indicator` (28) · `case-study` (24) · `checklist` (18) · `pitfall` (17) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (298) · `crypto-perp` (214) · `futures` (213) · `multi-asset` (163) · `crypto-spot` (121) · `options` (58) · `fx` (41) · `commodities` (18) · `fixed-income` (14) · `defi` (14) · `crypto` (12) · `prediction-markets` (9)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (115) · `architecture` (68) · `indicator` (28) · `case-study` (24) · `checklist` (19) · `pitfall` (17) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -376,6 +376,7 @@ python3 scripts/kb.py map
 | [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](kb/06-research-systems/security-master-and-historical-identifiers.md) | `data-engineering` | `architecture` | `practitioner` | Ticker 会退市复用、CUSIP/ISIN 会随公司行动变更，直接按代码拼接行情与基本面必然污染时间线；必须以永久内部主键（PERMNO/FIGI/自建 sec_id）配生效区间表构建时点证券主数据。 |
 | [国内外量化研究与策略平台情报图谱：学术转化、社区因子库、实盘平台与信息源排雷](kb/06-research-systems/global-and-china-quant-research-portals-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 国内外量化网站良莠不齐：真正高信噪比的信息源按“一线机构白皮书 → 学术转化与聚合站 → 工作流工程社区 → 云端/本地实盘平台”四层分工；任何社区高赞高夏普策略帖都默认按样本内过拟合与缺失摩擦处置，只能偷机制思路、绝不照抄参数。 |
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
+| [公开量化信息源、交流社区与 2025–2026 热门流派地图](kb/06-research-systems/public-quant-communities-and-trend-map.md) | `ecosystem` | `checklist` | `practitioner` | 公开量化信源按一手证据、代码与可证伪失效边界分层：只取机制与排雷线索，巡航守白名单、拒收收益截图与未核实热度，社区热帖默认带幸存者偏差。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
 | [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](kb/06-research-systems/exchange-matching-engine-architecture.md) | `execution-architecture` | `architecture` | `practitioner` | 撮合引擎三代演进的主线是把持久化从请求日志改为状态变化 binlog、把写线程从按用户分片改为按市场分片，并用组提交、barrier fork 快照与定点内核压缩热路径；压测数字均为作者自报闭环口径，默认无 fsync 仍是持久性硬边界。 |
 | [撮合引擎高可用复制与订单簿内存结构：Raft 共识热备、无锁环形缓冲与缓存行隔离](kb/06-research-systems/matching-engine-ha-replication-and-orderbook-structures.md) | `execution-architecture` | `architecture` | `practitioner` | 撮合引擎高可用靠确定性复制状态机与多数派复制日志隔绝整机故障，热路径靠无锁环形缓冲、缓存行填充和分价位数据结构压缩延迟与内存抖动。 |

@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-20** `[expand]`：完成 **公开量化信息源、交流社区与 2025–2026 热门流派地图整理（1 张新卡 + 1 张存量卡合入）**（全库由 **431 张 → 432 张**，`STYLES.md` 保持 100% 覆盖）：
+  - `sys-public-quant-communities-and-trend-map`（新建）：四层信噪比信息源表（arXiv/SSRN/Quantpedia/Quantocracy/RobotWealth/Reddit/QuantConnect Forum/FMZ/聚宽·米筐·掘金/TradingView）、五框架逐仓社区入口核实（Issues 为主，仅 NautilusTrader 与 HftBacktest 开 Discussions）、2025–2026 六方向注意力地图与既有深挖卡映射、P0/P1/仅通知/拒收巡航白名单与五条失效边界。
+  - `sys-global-and-china-quant-research-portals-landscape`（合入）：新增“社区与信息流层（补充）”小节并双向互链；同步更新 README 篇数、STYLES.md 覆盖、CHANGELOG.md、sources/README.md。
+  - xlink 说明：提案列出的 15 张既有卡为单向深挖入口（新卡 → 既有卡），不逐张回链；双向入口由合入的 portal 卡承担，其余关联链接亦为单向深挖引用。
+
 - **2026-12-20** `[expand]`：完成 **AI 交易 / LLM 因子挖掘 8 篇论文清单扫库（Plan A++ 全流程）**（全库由 **428 张 → 431 张**，`STYLES.md` 保持 100% 覆盖），新增 3 张正交卡并合入 3 张存量卡 + 多处双向互链：
   - `ind-llm-agent-alpha-mining-coco-alpha-and-quantalpha`（新建）：CoCo-Alpha（POMDP、alpha-skill SFT/OPSD、GRPO、CoCo-Alpha-4B、CSI500 窗口外 AER 0.407/IR 3.657）与 QuantaAlpha v4（轨迹级 mutation/crossover、语义一致与复杂度/冗余约束、CSI300 IC 0.0472/ARR 4.68%/MDD 11.8%）；显式记录 v1/v2 旧口径 0.1501/27.75%/7.98% 与 160%/137% 迁移数字的修订，标注未独立复现与 `license=null`。
   - `sys-multi-agent-llm-trading-frameworks-tradingagents-finrobot`（新建）：TradingAgents（七类角色、2024-01-01–03-29 回测、无成本/滑点、Table 1 标的与 §5.1 不一致、仓库 126,835★ Apache-2.0 research CLI 不下单）与 FinRobot（四层 Whitepaper、两个 demo、V0/V1/V2 定位、backtrader 仅零摩擦美股、8,618★ Apache-2.0）；写明研报/研究框架 ≠ 实盘交易智能体。
