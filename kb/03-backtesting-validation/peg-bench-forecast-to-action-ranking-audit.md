@@ -30,11 +30,17 @@ summary: "预测指标领先不等于扣费后行动绩效领先：PEG-Bench 六
 
 论文用单窗逐期记账把预测转为代理损益，而不是构建一条可成交的组合净值曲线：
 
-$$y_t^{(h)} = \log m_{t+h} - \log m_t \tag{Eq.1}$$
+$$
+y_t^{(h)} = \log m_{t+h} - \log m_t \tag{Eq.1}
+$$
 
-$$p_i = q_i y_i^{(h)} - \frac{f + I_i}{10^4}\,\lvert d_i\rvert \tag{Eq.2}$$
+$$
+p_i = q_i y_i^{(h)} - \frac{f + I_i}{10^4}\,\lvert d_i\rvert \tag{Eq.2}
+$$
 
-$$S = \sqrt{\min(P,N)}\,\frac{\bar{p}}{s_0(p)} \tag{Eq.3}$$
+$$
+S = \sqrt{\min(P,N)}\,\frac{\bar{p}}{s_0(p)} \tag{Eq.3}
+$$
 
 其中 $m_t$ 为中间价，$q_i$ 为动作方向或仓位，$d_i$ 为动作变化（换手），$f$ 为费率（bps），$I_i$ 为冲击成本（bps），$s_0(p)$ 为代理损益的总体标准差（`np.std` 默认 `ddof=0`）。
 
@@ -44,9 +50,13 @@ $$S = \sqrt{\min(P,N)}\,\frac{\bar{p}}{s_0(p)} \tag{Eq.3}$$
 
 论文附录 Eq.4–5 与 `scripts/slice_and_bootstrap_tables.py` 的 `fast_r4_replay` 一致：
 
-$$\sigma_i = s_0\!\left(y_{\max(1,i-19):i}^{(h)}\right) \tag{Eq.4}$$
+$$
+\sigma_i = s_0\!\left(y_{\max(1,i-19):i}^{(h)}\right) \tag{Eq.4}
+$$
 
-$$I_i = \operatorname{clip}\!\left(10^4 \gamma \sqrt{\frac{\lvert d_i\rvert}{\max(D_i,10^{-6})}}\,\max(\sigma_i,10^{-6}),\;0,\;25\right) \tag{Eq.5}$$
+$$
+I_i = \operatorname{clip}\!\left(10^4 \gamma \sqrt{\frac{\lvert d_i\rvert}{\max(D_i,10^{-6})}}\,\max(\sigma_i,10^{-6}),\;0,\;25\right) \tag{Eq.5}
+$$
 
 这里有两个必须点破的边界：
 
