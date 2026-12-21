@@ -13,7 +13,7 @@ sources:
   - "Bali, T. G., Cakici, N. & Whitelaw, R. F. (2011). *Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns.* Journal of Financial Economics, 99(2)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "QuantConnect Research, The MAX Effect with VIX Based Leverage Scaling, https://www.quantconnect.com/research/20886/the-max-effect-with-vix-based-leverage-scaling/"
-updated: 2026-12-20
+updated: 2026-12-21
 summary: "低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。"
 ---
 
@@ -96,3 +96,4 @@ $$\min_{\mathbf{w}} \; \mathbf{w}^\top \hat{\Sigma}_{\text{LW}} \mathbf{w} \quad
 ## 关联卡片
 
 [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [波动率目标化](../multi-asset/volatility-targeting.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [短期反转](short-term-reversal.md) · [协方差收缩与 Black-Litterman](../../05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](dividend-payout-and-shareholder-yield.md)

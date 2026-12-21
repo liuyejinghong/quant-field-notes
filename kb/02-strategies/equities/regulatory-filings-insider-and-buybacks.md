@@ -12,7 +12,7 @@ sources:
   - "Cohen, L., Malloy, C., & Pomorski, L. (2012), Decoding Inside Information (Routine vs. Opportunistic Insiders), Journal of Finance"
   - "Ikenberry, D., Lakonishok, J., & Vermaelen, T. (1995), Market Underreaction to Open Market Share Repurchases, JFE"
   - "dgunning/edgartools (MIT) & SEC EDGAR Structured XML Filings Engineering"
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "公开法定披露的信息不对称并非全部被瞬间定价：剔除常规计划减持后，高管（CEO/CFO）公开市场集群买入与真金白银缩股的回购仍具中频漂移溢价，而 8-K 首跳已彻底沦为毫秒延迟竞赛。"
 ---
 
@@ -68,3 +68,4 @@ summary: "公开法定披露的信息不对称并非全部被瞬间定价：剔�
 - [另类数据与金融文本情绪：对齐陷阱与 Alpha 衰减](../../06-research-systems/alternative-data-and-nlp-sentiment.md)
 - [Piotroski F-Score 财务健康度与价值陷阱过滤](piotroski-f-score.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../../06-research-systems/open-source-quant-projects-landscape.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](dividend-payout-and-shareholder-yield.md)

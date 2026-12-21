@@ -234,11 +234,12 @@ def tokenize(text: str, *, include_cjk_unigrams: bool = True) -> list[str]:
     return tokens
 
 
-def expand_query_tokens(query: str) -> tuple[list[str], set[str]]:
-    """Return primary tokens and expanded synonym tokens with ASCII boundary & CJK longest-match safety."""
+def _expand_query_with_cjk_terms(query: str) -> tuple[list[str], set[str], list[str]]:
+    """Return primary tokens, expanded synonym tokens, and raw CJK synonym runs."""
     primary = tokenize(query, include_cjk_unigrams=True)
     primary_set = set(primary)
     expanded: set[str] = set()
+    expanded_cjk_runs: list[str] = []
     low_q = query.lower()
 
     matched_ascii: list[str] = []
@@ -278,7 +279,14 @@ def expand_query_tokens(query: str) -> tuple[list[str], set[str]]:
             expanded.update(tokenize(term, include_cjk_unigrams=False))
             if len(term) == 1:
                 expanded.add(term)
+            expanded_cjk_runs.extend(CJK_RUN_RE.findall(term.lower()))
     expanded -= primary_set
+    return primary, expanded, expanded_cjk_runs
+
+
+def expand_query_tokens(query: str) -> tuple[list[str], set[str]]:
+    """Return primary tokens and expanded synonym tokens with ASCII boundary & CJK longest-match safety."""
+    primary, expanded, _ = _expand_query_with_cjk_terms(query)
     return primary, expanded
 
 
@@ -549,7 +557,7 @@ def score_cards(
     if not query.strip():
         return [(1.0, c) for c in filtered]
 
-    primary_tokens, expanded_tokens = expand_query_tokens(query)
+    primary_tokens, expanded_tokens, expanded_cjk_runs = _expand_query_with_cjk_terms(query)
     if not primary_tokens and not expanded_tokens:
         return []
 
@@ -615,22 +623,28 @@ def score_cards(
     # Identify CJK cross-word seam bigrams via corpus DF ratios (unsupervised):
     # in '因子分层回测', '子分' (df=15) sits between '因子' (214) and '分层' (110),
     # and '层回' (df=13) sits between '分层' (110) and '回测' (286).
-    cjk_seam_bigrams: set[str] = set()
-    cjk_non_seam_bigrams: set[str] = set()
-    for run in CJK_RUN_RE.findall(q_greek):
-        if len(run) < 4:
-            continue
-        bgs = [run[i : i + 2] for i in range(len(run) - 1)]
-        for i, bg in enumerate(bgs):
-            if 0 < i < len(bgs) - 1:
-                d_cur = df.get(bg, 0)
-                d_left = df.get(bgs[i - 1], 0)
-                d_right = df.get(bgs[i + 1], 0)
-                if d_cur > 0 and d_cur * 3 < min(d_left, d_right):
-                    cjk_seam_bigrams.add(bg)
-                    continue
-            cjk_non_seam_bigrams.add(bg)
-    cjk_seam_bigrams -= cjk_non_seam_bigrams
+    # Apply the same down-weighting to expanded CJK synonym terms (e.g. '被动成交' -> '动成')
+    # so cross-word fragments cannot falsely boost opposite phrases like '主动成交'.
+    def _find_cjk_seam_bigrams(runs: list[str]) -> set[str]:
+        seam: set[str] = set()
+        non_seam: set[str] = set()
+        for run in runs:
+            if len(run) < 4:
+                continue
+            bgs = [run[i : i + 2] for i in range(len(run) - 1)]
+            for i, bg in enumerate(bgs):
+                if 0 < i < len(bgs) - 1:
+                    d_cur = df.get(bg, 0)
+                    d_left = df.get(bgs[i - 1], 0)
+                    d_right = df.get(bgs[i + 1], 0)
+                    if d_cur > 0 and d_cur * 3 < min(d_left, d_right):
+                        seam.add(bg)
+                        continue
+                non_seam.add(bg)
+        return seam - non_seam
+
+    cjk_seam_bigrams = _find_cjk_seam_bigrams(CJK_RUN_RE.findall(q_greek))
+    syn_seam_bigrams = _find_cjk_seam_bigrams(expanded_cjk_runs)
 
     scored: list[tuple[float, dict[str, Any]]] = []
     for c, tf_map, dl in zip(filtered, doc_tfs, doc_lens):
@@ -646,7 +660,8 @@ def score_cards(
                 w = 1.0
             s += w * _bm25(tf_map, dl, tok)
         for tok in expanded_tokens:
-            s += 0.45 * _bm25(tf_map, dl, tok)
+            ew = 0.45 * (0.15 if tok in syn_seam_bigrams else 1.0)
+            s += ew * _bm25(tf_map, dl, tok)
         title_low = c.get("title", "").lower()
         id_low = c.get("id", "").lower()
         title_norm = re.sub(r"[-_]+", " ", title_low)

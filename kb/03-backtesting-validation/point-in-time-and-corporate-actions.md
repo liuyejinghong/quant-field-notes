@@ -87,3 +87,4 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
 - [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](../06-research-systems/security-master-and-historical-identifiers.md)
 - [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](../06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md)
 - [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](../02-strategies/equities/dividend-payout-and-shareholder-yield.md)

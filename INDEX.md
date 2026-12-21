@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **457** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **458** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 27 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 141 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 142 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 34 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (316) · `crypto-perp` (223) · `futures` (220) · `multi-asset` (169) · `crypto-spot` (128) · `options` (60) · `fx` (53) · `commodities` (18) · `defi` (18) · `fixed-income` (14) · `china-a` (13) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (163) · `strategy` (122) · `architecture` (74) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (317) · `crypto-perp` (223) · `futures` (220) · `multi-asset` (169) · `crypto-spot` (128) · `options` (60) · `fx` (53) · `commodities` (18) · `defi` (18) · `china-a` (14) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (163) · `strategy` (123) · `architecture` (74) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -112,6 +112,7 @@ python3 scripts/kb.py map
 | [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](kb/02-strategies/equities/corporate-events-ma-rebalance-spinoff.md) | `equities` | `strategy` | `peer-reviewed` | 三大经典公司行为套利分化显著：并购套利本质是卖出虚值看跌期权的极端负偏态；S&P 500 指数纳入效应已因提前抢跑近乎归零；公司分拆的制度性强制抛售仍是中小资金最有韧性的结构缝隙。 |
 | [横截面动量](kb/02-strategies/equities/cross-sectional-momentum.md) | `equities` | `strategy` | `peer-reviewed` | 买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。 |
 | [币股（DAT / Digital Asset Treasury）：mNAV 溢价、每股含币增速与融资稀释飞轮](kb/02-strategies/equities/digital-asset-treasury-mnav-and-dilution.md) | `equities` | `concept` | `practitioner` | 币股 = 上市公司持币 + 以高于净值的价格增发/发债买币的反射性飞轮：只有“每股含币增速 > 完全稀释股数增速”时融资才增值；mNAV 跌向 1 的瞬间飞轮反转，增发变毁灭性摊薄。 |
+| [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](kb/02-strategies/equities/dividend-payout-and-shareholder-yield.md) | `equities` | `strategy` | `peer-reviewed` | 股息率只看现金分红，总派息率加入回购，净派息率再扣股权融资；三者须 PIT/TTM 同口径，并显式处理除息、A 股差别化税、回购执行与高股息陷阱。 |
 | [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md) | `equities` | `strategy` | `peer-reviewed` | 股票在预期财报公告前后数日平均录得显著高于非公告期的超额收益，但该策略极度依赖无前视偏差的预期公告日历，且面临极高换手成本、季报日历集中与公告跳空尾险。 |
 | [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md) | `equities` | `strategy` | `practitioner` | 结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的高换手跳空爆发（Episodic Pivot），捕捉机构建仓启动段。 |
 | [因子动量与因子择时标尺：时序因子动量、估值逆向择时与拥挤度](kb/02-strategies/equities/factor-momentum-and-timing-rulers.md) | `equities` | `strategy` | `peer-reviewed` | 因子收益存在正自相关，低参数时序因子动量可行并部分解释个股动量；其夏普低于静态等权 65 因子（0.84 vs 1.07），但对等权组合仍有 10.3%/年显著 alpha（t=4.6），应叠加而非替代；A 股三标尺仅作打折对照。 |

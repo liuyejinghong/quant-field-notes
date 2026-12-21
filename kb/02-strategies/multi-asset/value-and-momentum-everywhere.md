@@ -181,3 +181,4 @@ print(abs(V2 - V).sum() + abs(M2 - M).sum(), abs((V2 + M2) - net).sum())  # 0.4 
 ## 关联卡片
 
 [时间序列动量（趋势跟踪）](time-series-momentum.md) · [双动量](dual-momentum.md) · [风险平价](risk-parity.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md) · [横截面动量](../equities/cross-sectional-momentum.md) · [因子动量与择时标尺](../equities/factor-momentum-and-timing-rulers.md) · [价值（账面市值比）](../equities/value-book-to-market.md) · [外汇价值](../currencies/currency-value.md) · [外汇动量](../currencies/currency-momentum.md) · [商品动量](../commodities/commodity-momentum.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](../equities/dividend-payout-and-shareholder-yield.md)

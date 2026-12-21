@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **Grok 内容缺口最终收口（股息/总股东回报率专卡 + 8 张 `01-foundations` 薄卡定向加厚 + 4 路分片盲审，全库 457 张 → 458 张，`STYLES.md` 100% 覆盖）**：
+  - `strat-dividend-payout-and-shareholder-yield`（新建）：Dividend / Total Payout / Shareholder Yield 口径、Boudoukh (2007) / Fama–French (1988) / Grullon–Michaely (2002) / Welch–Goyal (2008) / Stambaugh (1999)、SEC Rule 10b-18 与 A 股个人股息税分段（财税〔2012〕85号 5% → 财税〔2015〕101号 >1 年免税），含 `ttm_asof` 12 个月窗口纯 Python 验算与 8 处双向互链。
+  - **8 张 `01-foundations` 薄卡加厚**（71–79 行 → ~145–155 行）：`cointegration`（EG 临界值边界、`lags=0` 实跑）、`EVT/Copula`（GPD 矩门槛、$\xi\to 0$ 极限、t-Copula）、`kalman`（Joseph 更新、共同缩放不变性边界与尺度 MLE）、`garch-har-rv`（GJR/EGARCH 符号、Corsi 2009 开方口径、双幂变差与 QLIKE）、`hurst-vr`（渐近无偏 $1-q/T$、Lo 1991 归一化、多 $T$ 收缩）、`triple-barrier`（以 $p^*$ 为中心仓位映射、末端截断 NaN）、`OU`（Marriott–Pope vs 单位根拆分、真实残差方差核验、Elliott 2005 摘要边界）、`fractional-differentiation`（修正符号/制表符/空断言并实证截断泄漏假平稳 `d*=0.05`）。
+
 - **2026-12-21** `[expand]`：完成 **Grok Build 12 条量化材料扫库（#1–#3 已在 `add39ee` 合入，本波处理 #4–#12，全库 450 张 → 457 张，`STYLES.md` 100% 覆盖）**：
   - `strat-factor-momentum-and-timing-rulers`（新建，#4+#5）：Ehsani–Linnainmaa (WP Table 3 含等权 1.06 vs TSFM 0.98) 与 Gupta–Kelly (TSFM SR 0.84 vs 静态等权 1.07，但具 10.3% 正 alpha) 全球因子动量证据，调和估值逆向择时批评，附国盛 A 股三标尺 `secondary` 对照。
   - `strat-analyst-estimate-revisions`（新建，#6）：区分前瞻一致预期/个体匹配（含跨拆股口径与分母保护）/评级调整与季度 PEAD/SUE，登记 CJL 1996 归因边界、天风/中信建投 `secondary` A 股实证与 2020 后衰减待核。

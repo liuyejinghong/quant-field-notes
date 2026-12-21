@@ -108,3 +108,4 @@ $NI<0$ 表示净回购，$NI=0$ 表示股本未变，最高十分位（Hi 10）�
 ## 关联卡片
 
 [资产增长效应](asset-growth.md) · [月末效应](turn-of-the-month.md) · [短期反转](short-term-reversal.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](dividend-payout-and-shareholder-yield.md)

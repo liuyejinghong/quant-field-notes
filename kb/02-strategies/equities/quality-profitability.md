@@ -12,7 +12,7 @@ sources:
   - "Asness, C. S., Frazzini, A. & Pedersen, L. H. (2019). *Quality Minus Junk.* Review of Accounting Studies, 24(1)."
   - "Ball, R., Gerakos, J., Linnainmaa, J. T. & Nikolaev, V. V. (2016). *Accruals, Cash Flows, and Operating Profitability in the Cross Section of Stock Returns.* Journal of Financial Economics, 121(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "以总资产标度的毛利率与现金营业利润率捕捉高质量企业的持续超额收益，与价值因子负相关且具备危机防御属性，但须严防指标定义过拟合与估值拥挤。"
 ---
 
@@ -87,3 +87,4 @@ $$\text{Quality}_i = z\bigl(z_{\text{Profitability},i} + z_{\text{Growth},i} + z
 ## 关联卡片
 
 [价值（账面市值比）](value-book-to-market.md) · [应计异象](accrual-anomaly.md) · [Piotroski F 分数](piotroski-f-score.md) · [规模（小盘股溢价）](size-small-caps.md) · [资产增长效应](asset-growth.md) · [六层过拟合审计](../../03-backtesting-validation/overfitting-six-layer-audit.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](dividend-payout-and-shareholder-yield.md)

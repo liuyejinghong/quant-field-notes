@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "9334eec1cb724d03",
-  "card_count": 457,
+  "fingerprint": "c7e065c6b6a3eae0",
+  "card_count": 458,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 141
+      "count": 142
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -127,19 +127,26 @@
       "sources": [
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "SoYuCry/awesome-quant-interview (MIT)",
-        "Engle, R. F. & Granger, C. W. J. (1987). Co-integration and Error Correction.",
-        "Johansen, S. (1988). Statistical Analysis of Cointegration Vectors."
+        "Engle, R. F., & Granger, C. W. J. (1987). Co-Integration and Error Correction: Representation, Estimation, and Testing. Econometrica, 55(2), 251–276. DOI: 10.2307/1913236",
+        "Johansen, S. (1988). Statistical Analysis of Cointegration Vectors. Journal of Economic Dynamics and Control, 12(2–3), 231–254. DOI: 10.1016/0165-1889(88)90041-3",
+        "Johansen, S. (1991). Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models. Econometrica, 59(6), 1551–1580. DOI: 10.2307/2938278",
+        "Dickey, D. A., & Fuller, W. A. (1979). Distribution of the Estimators for Autoregressive Time Series with a Unit Root. JASA, 74(366), 427–431. DOI: 10.1080/01621459.1979.10482531",
+        "Said, S. E., & Dickey, D. A. (1984). Testing for unit roots in autoregressive-moving average models of unknown order. Biometrika, 71(3), 599–607. DOI: 10.1093/biomet/71.3.599",
+        "Phillips, P. C. B., & Hansen, B. E. (1990). Statistical Inference in Instrumental Variables Regression with I(1) Processes. Review of Economic Studies, 57(1), 99–125. DOI: 10.2307/2297545",
+        "Gregory, A. W., & Hansen, B. E. (1996). Residual-based tests for cointegration in models with regime shifts. Journal of Econometrics, 70(1), 99–126. DOI: 10.1016/0304-4076(69)41685-7"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "相关性只度量短期收益同步，而协整检验寻找非平稳价格序列的平稳线性组合；Engle-Granger 适用于双资产，Johansen 解决多资产协整秩与对称性问题。",
       "path": "kb/01-foundations/cointegration-engle-granger-johansen.md",
-      "lines": 71,
+      "lines": 167,
       "headings": [
         "核心公式与直觉",
         "1. ADF 平稳性检验（Augmented Dickey-Fuller）",
         "2. Engle-Granger（EG）两步法",
         "3. Johansen 检验（多资产与无方向偏差）",
+        "有限样本、断点与多重检验边界",
         "实战应用",
+        "Python 验算（纯 numpy）",
         "失效方式与常见误区",
         "关联卡片"
       ]
@@ -214,18 +221,24 @@
       "sources": [
         "McNeil, A. J., Frey, R., & Embrechts, P. (2015). *Quantitative Risk Management*.",
         "SoYuCry/awesome-quant-interview (MIT)",
-        "Taleb, N. N. (2020). *Statistical Consequences of Fat Tails*."
+        "Taleb, N. N. (2020). *Statistical Consequences of Fat Tails*.",
+        "Pickands, J. (1975). Statistical Inference Using Extreme Order Statistics. Annals of Statistics, 3(1), 119–131. DOI: 10.1214/aos/1176343003",
+        "Balkema, A. A., & de Haan, L. (1974). Residual Life Time at Great Age. Annals of Probability, 2(5), 792–804. DOI: 10.1214/aop/1176996548",
+        "Hill, B. M. (1975). A Simple General Approach to Inference About the Tail of a Distribution. Annals of Statistics, 3(5), 1163–1174. DOI: 10.1214/aos/1176343247",
+        "Hosking, J. R. M., & Wallis, J. R. (1987). Parameter and Quantile Estimation for the Generalized Pareto Distribution. Technometrics, 29(3), 339–349. DOI: 10.1080/00401706.1987.10488243",
+        "McNeil, A. J., & Frey, R. (2000). Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach. Journal of Empirical Finance, 7(3–4), 271–300. DOI: 10.1016/S0927-5398(00)00012-8"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "金融资产崩盘由极值而非均值主导；极值理论通过 POT/GPD 直接建模尾部形状参数，而 Copula 揭示为何平时不相关的资产会在危机时同时暴跌。",
       "path": "kb/01-foundations/extreme-value-theory-and-copulas.md",
-      "lines": 71,
+      "lines": 258,
       "headings": [
         "核心公式与直觉",
         "1. 极值理论（EVT）与超阈值法（POT / GPD）",
         "2. Copula 与下尾相依系数（Tail Dependence）",
         "实战应用",
         "失效方式与常见误区",
+        "Python 验算（纯 numpy/stdlib）",
         "关联卡片"
       ]
     },
@@ -283,18 +296,23 @@
       "evidence": "peer-reviewed",
       "sources": [
         "López de Prado, M. (2018). *Advances in Financial Machine Learning*. Wiley (Ch. 5).",
+        "Hosking, J. R. M. (1981). Fractional differencing. Biometrika, 68(1), 165–176. DOI: 10.1093/biomet/68.1.165",
+        "Granger, C. W. J. & Joyeux, R. (1980). An Introduction to Long-Memory Time Series Models and Fractional Differencing. Journal of Time Series Analysis, 1(1), 15–29. DOI: 10.1111/j.1467-9892.1980.tb00297.x",
+        "Dickey, D. A. & Fuller, W. A. (1979). Distribution of the Estimators for Autoregressive Time Series with a Unit Root. JASA, 74(366), 427–431. DOI: 10.1080/01621459.1979.10482531",
+        "Said, S. E., & Dickey, D. A. (1984). Testing for unit roots in autoregressive-moving average models of unknown order. Biometrika, 71(3), 599–607. DOI: 10.1093/biomet/71.3.599",
         "stefan-jansen/machine-learning-for-trading (MIT)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "传统一阶整数差分虽能使价格序列平稳，却彻底抹去了长期支撑阻力与趋势记忆；固定窗口分数阶差分通过寻找最小平稳阶数 d*，同时保留最大历史记忆。",
       "path": "kb/01-foundations/fractional-differentiation.md",
-      "lines": 79,
+      "lines": 177,
       "headings": [
         "核心公式与直觉",
         "1. 滞后算子展开与分数阶差分权重",
         "2. 固定宽度窗口法（FFD: Fixed-Width Window FracDiff）",
         "实战应用",
         "失效方式与常见误区",
+        "Python 验算（纯 numpy/stdlib）",
         "关联卡片"
       ]
     },
@@ -317,18 +335,25 @@
       "evidence": "peer-reviewed",
       "sources": [
         "stefan-jansen/machine-learning-for-trading (MIT)",
-        "Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity.",
-        "Corsi, F. (2009). A Simple Approximate Long-Memory Model of Realized Volatility. Journal of Financial Econometrics."
+        "Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity. Journal of Econometrics, 31(3), 307–327. DOI: 10.1016/0304-4076(86)90063-1",
+        "Corsi, F. (2009). A Simple Approximate Long-Memory Model of Realized Volatility. Journal of Financial Econometrics, 7(2), 174–196. DOI: 10.1093/jjfinec/nbp001",
+        "Engle, R. F. (1982). Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation. Econometrica 50(4), 987–1007. DOI: 10.2307/1912773",
+        "Glosten, L. R., Jagannathan, R., & Runkle, D. E. (1993). On the Relation between the Expected Value and the Volatility of the Nominal Excess Return on Stocks. Journal of Finance 48(5), 1779–1801. DOI: 10.1111/j.1540-6261.1993.tb05128.x",
+        "Nelson, D. B. (1991). Conditional Heteroskedasticity in Asset Returns: A New Approach. Econometrica 59(2), 347–370. DOI: 10.2307/2938260",
+        "Hansen, P. R., & Lunde, A. (2005). A forecast comparison of volatility models: does anything beat a GARCH(1,1)? Journal of Applied Econometrics 20(7), 873–889. DOI: 10.1002/jae.800",
+        "Barndorff-Nielsen, O. E., & Shephard, N. (2004). Power and Bipower Variation with Stochastic Volatility and Jumps. Journal of Financial Econometrics 2(1), 1–37. DOI: 10.1093/jjfinec/nbh001",
+        "Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. Journal of Econometrics 160(1), 246–256. DOI: 10.1016/j.jeconom.2010.03.034"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。",
       "path": "kb/01-foundations/garch-and-har-rv-volatility.md",
-      "lines": 74,
+      "lines": 150,
       "headings": [
         "核心公式与直觉",
         "1. EWMA（RiskMetrics）与 GARCH(1,1)",
         "2. HAR-RV（异质自回归已实现波动率，Corsi 2009）",
         "实战应用",
+        "Python 验算（纯 numpy）",
         "失效方式与常见误区",
         "关联卡片"
       ]
@@ -384,19 +409,23 @@
       "evidence": "peer-reviewed",
       "sources": [
         "SoYuCry/awesome-quant-interview (MIT)",
-        "Lo, A. W. & MacKinlay, A. C. (1988). Stock Market Prices Do Not Follow Random Walks. Review of Financial Studies.",
+        "Lo, A. W. & MacKinlay, A. C. (1988). Stock Market Prices Do Not Follow Random Walks. Review of Financial Studies. DOI: 10.1093/rfs/1.1.41",
+        "Lo, A. W. (1991). Long-Term Memory in Stock Market Prices. Econometrica, 59(5), 1279–1313. DOI: 10.2307/2938368",
+        "Mandelbrot, B. B. & Wallis, J. R. (1969). Some long-run properties of geophysical records. Water Resources Research, 5(2), 321–340. DOI: 10.1029/WR005i002p00321",
+        "Peng, C.-K., Buldyrev, S. V., Havlin, S., Simons, M., Stanley, H. E. & Goldberger, A. L. (1994). Mosaic organization of DNA nucleotides. Physical Review E, 49(2), 1685–1689. DOI: 10.1103/PhysRevE.49.1685",
         "Chan, E. P. (2013). *Algorithmic Trading*."
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "赫斯特指数 H 与 Lo-MacKinlay 方差比检验通过刻画多尺度方差随时间跨度的标度律，量化区分随机游走、持续性趋势与均值回归体制。",
       "path": "kb/01-foundations/hurst-exponent-and-variance-ratio.md",
-      "lines": 74,
+      "lines": 168,
       "headings": [
         "核心公式与直觉",
         "1. 广义赫斯特指数（Generalized Hurst Exponent）",
         "2. Lo-MacKinlay 方差比检验（Variance Ratio Test）",
         "实战应用",
         "失效方式与常见误区",
+        "Python 验算（纯 numpy）",
         "关联卡片"
       ]
     },
@@ -456,18 +485,20 @@
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "SoYuCry/awesome-quant-interview (MIT)",
         "Chan, E. P. (2013). *Algorithmic Trading*.",
-        "Kalman, R. E. (1960). A New Approach to Linear Filtering and Prediction Problems."
+        "Kalman, R. E. (1960). A New Approach to Linear Filtering and Prediction Problems. Journal of Basic Engineering, 82(1), 35–45. DOI: 10.1115/1.3662552"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "卡尔曼滤波将时变对冲比率或潜变量建模为不可观测状态，通过预测—更新两步递推实现无回望窗口、无未来函数的在线最优线性估计。",
       "path": "kb/01-foundations/kalman-filter-state-space.md",
-      "lines": 72,
+      "lines": 149,
       "headings": [
         "核心公式与直觉",
         "1. 线性高斯状态空间模型（以动态对冲比率为例）",
         "2. 预测—更新两步递推（Predict & Update）",
+        "3. 一般 $F_t,H_t$、Joseph 更新与对数似然",
         "实战应用",
         "失效方式与常见误区",
+        "Python 验算（纯 numpy）",
         "关联卡片"
       ]
     },
@@ -674,18 +705,23 @@
       "sources": [
         "SoYuCry/awesome-quant-interview (MIT)",
         "stefan-jansen/machine-learning-for-trading (MIT)",
+        "Uhlenbeck, G. E. & Ornstein, L. S. (1930). On the Theory of the Brownian Motion. Physical Review, 36(5), 823–841. DOI: 10.1103/PhysRev.36.823",
+        "Marriott, F. H. C. & Pope, J. A. (1954). Bias in the Estimation of Autocorrelations. Biometrika, 41(3/4), 390–402. DOI: 10.2307/2332719",
+        "Dickey, D. A. & Fuller, W. A. (1979). Distribution of the Estimators for Autoregressive Time Series with a Unit Root. JASA, 74(366), 427–431. DOI: 10.1080/01621459.1979.10482531",
+        "Elliott, R. J., Van Der Hoek, J. & Malcolm, W. P. (2005). Pairs trading. Quantitative Finance, 5(3), 271–276. DOI: 10.1080/14697680500149370",
         "Chan, E. P. (2013). *Algorithmic Trading: Winning Strategies and Their Rationale*."
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "Ornstein-Uhlenbeck 过程是连续时间均值回归的标准模型，其离散化对应 AR(1)，半衰期直接决定了配对交易的持仓周期与止损时间窗口。",
       "path": "kb/01-foundations/ornstein-uhlenbeck-half-life.md",
-      "lines": 78,
+      "lines": 158,
       "headings": [
         "核心公式与直觉",
         "1. 连续时间 OU 过程与稳态分布",
         "2. 半衰期（Half-Life）与 AR(1) 离散回归估计",
         "实战应用",
         "失效方式与常见误区",
+        "Python 验算（纯 numpy）",
         "关联卡片"
       ]
     },
@@ -1083,19 +1119,20 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
-        "López de Prado, M. (2018). *Advances in Financial Machine Learning*. Wiley (Ch. 3).",
+        "López de Prado, M. (2018). *Advances in Financial Machine Learning*. Wiley (Ch. 3, 10).",
         "stefan-jansen/machine-learning-for-trading (MIT)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "三栏位标签用动态波动率止盈/止损与最大持仓时间取代固定周期收益率标签；元标签则把方向预测与仓位大小（是否过滤该信号）解耦为两阶段模型。",
       "path": "kb/01-foundations/triple-barrier-and-meta-labeling.md",
-      "lines": 74,
+      "lines": 164,
       "headings": [
         "核心公式与直觉",
         "1. 三栏位标签法（Triple-Barrier Method）",
         "2. 元标签（Meta-Labeling）两阶段架构",
         "实战应用",
         "失效方式与常见误区",
+        "Python 验算（纯 numpy）",
         "关联卡片"
       ]
     },
@@ -2980,6 +3017,50 @@
       ]
     },
     {
+      "id": "strat-dividend-payout-and-shareholder-yield",
+      "title": "股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "china-a"
+      ],
+      "tags": [
+        "dividend-yield",
+        "payout-yield",
+        "shareholder-yield",
+        "buyback",
+        "payout-policy",
+        "china-a",
+        "point-in-time"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Boudoukh, J., Michaely, R., Richardson, M., & Roberts, M. R. (2007). On the Importance of Measuring Payout Yield: Implications for Empirical Asset Pricing. Journal of Finance, 62(2), 877–915. DOI: 10.1111/j.1540-6261.2007.01226.x",
+        "Fama, E. F., & French, K. R. (1988). Dividend yields and expected stock returns. Journal of Financial Economics, 22(1), 3–25. DOI: 10.1016/0304-405X(88)90020-7",
+        "Grullon, G., & Michaely, R. (2002). Dividends, Share Repurchases, and the Substitution Hypothesis. Journal of Finance, 57(4), 1649–1684. DOI: 10.1111/1540-6261.00474",
+        "Welch, I., & Goyal, A. (2008). A Comprehensive Look at the Empirical Performance of Equity Premium Prediction. Review of Financial Studies, 21(4), 1455–1508. DOI: 10.1093/rfs/hhm014",
+        "Stambaugh, R. F. (1999). Predictive regressions. Journal of Financial Economics, 54(3), 375–421. DOI: 10.1016/S0304-405X(99)00041-0",
+        "U.S. SEC, Division of Trading and Markets. Frequently Asked Questions Concerning Rule 10b-18 (adopted 1982; amended 2003). https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions/division-trading-markets-answers-frequently-asked-questions-concerning-rule-10b-18-safe-harbor",
+        "财政部、国家税务总局、证监会. 关于实施上市公司股息红利差别化个人所得税政策有关问题的通知（财税〔2012〕85号，2013-01-01施行）. 官方来源：财政部/国家税务总局政策法规库（持股超过1年暂按25%计入应纳税所得额，实际税率5%）.",
+        "财政部、国家税务总局、证监会. 关于上市公司股息红利差别化个人所得税政策有关问题的通知（财税〔2015〕101号，2015-09-08施行）. 官方来源：财政部/国家税务总局政策法规库（仅对股权登记日在2015-09-08之后的派息，持股超过1年暂免个人所得税）."
+      ],
+      "updated": "2026-12-21",
+      "summary": "股息率只看现金分红，总派息率加入回购，净派息率再扣股权融资；三者须 PIT/TTM 同口径，并显式处理除息、A 股差别化税、回购执行与高股息陷阱。",
+      "path": "kb/02-strategies/equities/dividend-payout-and-shareholder-yield.md",
+      "lines": 172,
+      "headings": [
+        "核心公式与口径",
+        "经验证据与可复现结论",
+        "回购监管与执行口径",
+        "A 股个人投资者差别化股息税",
+        "策略构造、重叠与失效边界",
+        "Python 验算（纯 numpy/stdlib）",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-earnings-announcement-premium",
       "title": "财报公告溢价",
       "domain": "02-strategies",
@@ -3390,10 +3471,10 @@
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)",
         "QuantConnect Research, The MAX Effect with VIX Based Leverage Scaling, https://www.quantconnect.com/research/20886/the-max-effect-with-vix-based-leverage-scaling/"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。",
       "path": "kb/02-strategies/equities/low-volatility.md",
-      "lines": 98,
+      "lines": 99,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
@@ -3564,7 +3645,7 @@
       "updated": "2026-12-21",
       "summary": "Pontiff–Woodgate 净股票发行异象在 FidetoLabs 预注册留出期（2008-04 至 2026-08）通过：FF3 alpha 0.61%/月 t=2.54，保留 94%；但 >85% 来自空头、FF5 解释约 40%、裸收益不显著且未计借券费，独立多空仍待定。",
       "path": "kb/02-strategies/equities/net-share-issuance-and-preregistered-holdout.md",
-      "lines": 110,
+      "lines": 111,
       "headings": [
         "理论与基准：发行/回购的择时信号",
         "FidetoLabs 预注册留出期复现（2026-10-14）",
@@ -3928,10 +4009,10 @@
         "Ball, R., Gerakos, J., Linnainmaa, J. T. & Nikolaev, V. V. (2016). *Accruals, Cash Flows, and Operating Profitability in the Cross Section of Stock Returns.* Journal of Financial Economics, 121(1).",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "以总资产标度的毛利率与现金营业利润率捕捉高质量企业的持续超额收益，与价值因子负相关且具备危机防御属性，但须严防指标定义过拟合与估值拥挤。",
       "path": "kb/02-strategies/equities/quality-profitability.md",
-      "lines": 89,
+      "lines": 90,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
@@ -3968,10 +4049,10 @@
         "Ikenberry, D., Lakonishok, J., & Vermaelen, T. (1995), Market Underreaction to Open Market Share Repurchases, JFE",
         "dgunning/edgartools (MIT) & SEC EDGAR Structured XML Filings Engineering"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "公开法定披露的信息不对称并非全部被瞬间定价：剔除常规计划减持后，高管（CEO/CFO）公开市场集群买入与真金白银缩股的回购仍具中频漂移溢价，而 8-K 首跳已彻底沦为毫秒延迟竞赛。",
       "path": "kb/02-strategies/equities/regulatory-filings-insider-and-buybacks.md",
-      "lines": 70,
+      "lines": 71,
       "headings": [
         "1. 四类核心法定披露信号的真实含金量对比",
         "2. Form 4 内部人信号的量化提纯规则（Cohen-Malloy-Pomorski 框架）",
@@ -4234,10 +4315,10 @@
         "Arnott, R. D., Harvey, C. R., Kalesnik, V. & Linnainmaa, J. T. (2021). *Reports of Value's Death May Be Greatly Exaggerated.* Financial Analysts Journal, 77(1).",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "账面市值比捕捉低估值资产的风险与行为溢价，但传统 B/M 因无形资产费用化与价格滞后而弱化，实盘须用 PIT 财报、无形资本调整、行业中性与质量过滤。",
       "path": "kb/02-strategies/equities/value-book-to-market.md",
-      "lines": 86,
+      "lines": 87,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
@@ -6012,7 +6093,7 @@
       "updated": "2026-12-21",
       "summary": "在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。",
       "path": "kb/02-strategies/multi-asset/value-and-momentum-everywhere.md",
-      "lines": 183,
+      "lines": 184,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号与跨资产定义",
@@ -7202,10 +7283,10 @@
         "microsoft/qlib（MIT，51,198 stars，pushed 2026-12-09）源码审计：qlib/data/pit.py（L24–60, L62–71）、scripts/data_collector/pit/{README.md,collector.py}（L95–166, L202–203, L227–239, L241–242）、scripts/data_collector/cn_index/collector.py（L20–26, L123–180）、scripts/data_collector/index.py（L204–236）",
         "Elio｜量化交易实战 (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（从业者经验法则，非同行评审）"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-21",
       "summary": "A 股最隐蔽的前视不在算子而在慢变量：用 2021 申万表回填 2014–2020、按报告期取财报、用最新指数成分或当前 ST 名称倒推历史；必须双时态行业映射、ann_date as-of、历史成分与状态表，并正确区分 PE 排序陷阱与 EP 口径。",
       "path": "kb/03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md",
-      "lines": 146,
+      "lines": 147,
       "headings": [
         "1. 申万 2021 行业切换与双时态行业中性化",
         "切换事实与来源等级",
@@ -7948,7 +8029,7 @@
       "updated": "2026-12-21",
       "summary": "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。",
       "path": "kb/03-backtesting-validation/point-in-time-and-corporate-actions.md",
-      "lines": 89,
+      "lines": 90,
       "headings": [
         "1. 时点数据（Point-in-Time, PIT）与财报重述陷阱",
         "2. 拆股、分红复权的正确姿势",

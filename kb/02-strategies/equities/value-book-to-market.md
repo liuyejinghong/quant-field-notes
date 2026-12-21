@@ -12,7 +12,7 @@ sources:
   - "Asness, C. & Frazzini, A. (2013). *The Devil in HML's Details.* Journal of Portfolio Management, 39(4)."
   - "Arnott, R. D., Harvey, C. R., Kalesnik, V. & Linnainmaa, J. T. (2021). *Reports of Value's Death May Be Greatly Exaggerated.* Financial Analysts Journal, 77(1)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "账面市值比捕捉低估值资产的风险与行为溢价，但传统 B/M 因无形资产费用化与价格滞后而弱化，实盘须用 PIT 财报、无形资本调整、行业中性与质量过滤。"
 ---
 
@@ -84,3 +84,4 @@ $$\text{B/M}_{i,m}^{\text{Devil}} = \frac{BE_{i,\text{PIT}(m)}}{ME_{i,m}}, \qqua
 ## 关联卡片
 
 [质量 / 毛利率](quality-profitability.md) · [Piotroski F 分数](piotroski-f-score.md) · [横截面动量](cross-sectional-momentum.md) · [全市场价值与动量](../multi-asset/value-and-momentum-everywhere.md) · [资产增长效应](asset-growth.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md) · [换手缓冲与调仓限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](dividend-payout-and-shareholder-yield.md)

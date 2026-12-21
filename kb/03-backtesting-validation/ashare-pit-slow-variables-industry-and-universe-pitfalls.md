@@ -13,7 +13,7 @@ sources:
   - "akfamily/akshare（MIT，23,800 stars，pushed 2026-12-19）源码审计：index/index_cons.py（L87–120, L126–157, L160–193）、stock/research/stock_industry_sw.py（L17–43）、index/index_sw.py（L38–93）"
   - "microsoft/qlib（MIT，51,198 stars，pushed 2026-12-09）源码审计：qlib/data/pit.py（L24–60, L62–71）、scripts/data_collector/pit/{README.md,collector.py}（L95–166, L202–203, L227–239, L241–242）、scripts/data_collector/cn_index/collector.py（L20–26, L123–180）、scripts/data_collector/index.py（L204–236）"
   - "Elio｜量化交易实战 (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（从业者经验法则，非同行评审）"
-updated: "2026-12-19"
+updated: 2026-12-21
 summary: "A 股最隐蔽的前视不在算子而在慢变量：用 2021 申万表回填 2014–2020、按报告期取财报、用最新指数成分或当前 ST 名称倒推历史；必须双时态行业映射、ann_date as-of、历史成分与状态表，并正确区分 PE 排序陷阱与 EP 口径。"
 ---
 
@@ -144,3 +144,4 @@ TTM 盈利必须按公告日滚动拼接，不能用未来季度或重述后的�
 - [GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界](../09-indicators-factors/gtja-alpha191-benchmark-and-operator-pitfalls.md)
 - [证券主数据与历史身份映射：PERMNO、FIGI、代码复用与双时态重放](../06-research-systems/security-master-and-historical-identifiers.md)
 - [GitHub 量化交易高含金量开源生态全景与选型指南](../06-research-systems/open-source-quant-projects-landscape.md)
+- [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](../02-strategies/equities/dividend-payout-and-shareholder-yield.md)
