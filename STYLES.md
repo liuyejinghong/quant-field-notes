@@ -95,7 +95,7 @@
 - [交易者的概率论](kb/01-foundations/probability.md) · [交易者的统计学](kb/01-foundations/statistics.md) · [交易者的时间序列](kb/01-foundations/time-series.md) · [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md)
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](kb/01-foundations/causal-factor-investing-and-debiased-ml.md)
 - [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md)
-- [重叠标签并发度、样本唯一性与序列自助抽样](kb/01-foundations/sample-weights-and-uniqueness.md) · [三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架](kb/01-foundations/triple-barrier-and-meta-labeling.md)
+- [重叠标签并发度、样本唯一性与序列自助抽样](kb/01-foundations/sample-weights-and-uniqueness.md) · [重叠标签 IC 序列自相关与 HAC 检验：VIF、Bartlett 偏差与 Hansen-Hodrick](kb/01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md) · [三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架](kb/01-foundations/triple-barrier-and-meta-labeling.md)
 - [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](kb/01-foundations/online-learning-concept-drift-and-expert-aggregation.md)
 
 ### 2.2 因子流水线、自动挖掘与 Alpha 工厂治理

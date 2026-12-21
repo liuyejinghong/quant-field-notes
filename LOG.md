@@ -2,6 +2,9 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **重叠标签 IC 序列自相关与 HAC 检验扫库（FxEmbed 长推文触发 + 文献 A1–A11 + 双轨盲审，全库 444 张 → 445 张，`STYLES.md` 100% 覆盖）**：
+  - `found-overlapping-horizon-ic-hac-and-hansen-hodrick`（新建）：慢因子 × 重叠 $h$ 期标签下的二阶 MA($h-1$) 协方差与 VIF 闭式推导、Newey-West Bartlett 核低估偏差、Hansen-Hodrick (1980) 均匀截断与负方差守卫、`statsmodels` 源码默认差异审计，附纯 numpy/stdlib 可运行脚本与 4 张存量卡双向互链。
+
 - **2026-12-20** `[expand]`：完成 **Wave 2 八条线索扫库（DimaQuant 7 篇 / PendulumFlow / Uniswap TokenJar / 分段回测 / AI 套利护栏 / 工具与 Skills 雷达，Plan A++ 外部双轨盲审）**（全库由 **440 张 → 444 张**，`STYLES.md` 保持 100% 覆盖），新建 4 张正交卡并增量合并 13 张存量卡：
   - `bt-crypto-backtest-shortcut-ablations-and-smell-tests`（新建）：909 Binance USDT 永续（含 167 退市），8/32 均线从 SR 0.22 到 1.59 的四步捷径消融、退市币与资金费口径翻号、1,000 次随机多空与 5 项破坏性自检（Practitioner 自述）。
   - `strat-upbit-krw-listing-pump-fade-short`（新建）：Upbit KRW 官方公告后 Binance 永续首阴做空、控制组对照、25% 止损上限、资金费占费用 3.7× 及 2025–26 集中度边界（SR 1.50 vs 2020–26 0.83，Practitioner 自述）。

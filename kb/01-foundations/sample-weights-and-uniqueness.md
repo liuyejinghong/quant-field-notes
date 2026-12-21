@@ -82,3 +82,4 @@ $$\mathbb{P}(\text{抽取 } i) = \frac{\bar{u}_i^{(\Phi)}}{\sum_{j=1}^I \bar{u}_
 ## 关联卡片
 
 - [三栏位标签与元标签](triple-barrier-and-meta-labeling.md) · [特征重要性 MDI/MDA/SFI](feature-importance-mdi-mda-sfi.md) · [机器学习基础](machine-learning.md)
+- [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](overlapping-horizon-ic-hac-and-hansen-hodrick.md)

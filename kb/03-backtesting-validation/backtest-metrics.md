@@ -65,3 +65,4 @@ summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必�
 - [风险调整收益指标深度解析](risk-adjusted-metrics-deep-dive.md)
 - [交易亏损病因体检（Trade Autopsy）](trade-loss-forensics.md)
 - [PEG-Bench 审计：预测排名、扣费后行动映射与代理分数边界](peg-bench-forecast-to-action-ranking-audit.md)
+- [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](../01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md)
