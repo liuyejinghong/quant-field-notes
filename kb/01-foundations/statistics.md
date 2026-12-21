@@ -2,6 +2,7 @@
 id: found-statistics
 title: "交易者的统计学"
 domain: 01-foundations
+subdomain: statistics
 kind: concept
 markets: [multi-asset]
 tags: [foundations, math, statistics, hypothesis-testing, multiple-testing, sharpe-ratio]

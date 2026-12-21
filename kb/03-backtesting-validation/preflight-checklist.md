@@ -2,6 +2,7 @@
 id: bt-preflight-checklist
 title: "回测上线前检查清单"
 domain: 03-backtesting-validation
+subdomain: validation
 kind: checklist
 markets: [multi-asset]
 tags: [backtesting, validation, preflight-checklist, execution-realism, overfitting, risk-control]

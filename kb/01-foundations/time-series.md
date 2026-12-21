@@ -2,6 +2,7 @@
 id: found-time-series
 title: "交易者的时间序列"
 domain: 01-foundations
+subdomain: time-series
 kind: concept
 markets: [multi-asset]
 tags: [foundations, math, time-series, stationarity, autocorrelation, volatility-clustering]

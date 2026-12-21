@@ -4,7 +4,7 @@ title: "A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观�
 domain: 04-execution-microstructure
 subdomain: ashare-microstructure
 kind: concept
-markets: [equities]
+markets: [equities, china-a]
 tags: [a-share, price-limit, magnet-effect, limit-up-queue, adverse-selection, dragon-tiger-list, reversal]
 evidence: peer-reviewed
 sources:

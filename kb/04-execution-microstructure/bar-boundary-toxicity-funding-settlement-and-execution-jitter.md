@@ -5,7 +5,7 @@ domain: 04-execution-microstructure
 subdomain: execution
 kind: concept
 markets: [crypto-perp, crypto-spot]
-tags: [execution-jitter, funding-settlement, quarter-hour, toxicity, alpha-decay, scheduling, rate-limits]
+tags: [execution-jitter, funding-settlement, quarter-hour, toxicity, alpha-decay, scheduling, rate-limit]
 evidence: empirical
 sources:
   - "Kim, C. & Hansen, P. R. (2026), The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictability in Cryptocurrency Futures, arXiv:2607.09426v2"

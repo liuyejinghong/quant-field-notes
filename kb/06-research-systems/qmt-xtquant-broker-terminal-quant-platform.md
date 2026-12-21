@@ -4,7 +4,7 @@ title: "QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T
 domain: 06-research-systems
 subdomain: execution-frameworks
 kind: architecture
-markets: [equities]
+markets: [equities, china-a]
 tags: [qmt, miniqmt, xtquant, xtdata, xttrader, vnpy-xt, broker-terminal, a-share, execution, order-management]
 evidence: practitioner
 sources:

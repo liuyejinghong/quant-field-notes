@@ -4,7 +4,7 @@ title: "被动指数重构、需求弹性与现代对手方实证账本：量化
 domain: 04-execution-microstructure
 subdomain: auctions
 kind: concept
-markets: [equities, etfs, options, multi-asset]
+markets: [equities, etf, options, multi-asset]
 tags: [index-reconstitution, russell-reconstitution, passive-investing, inelastic-markets, counterparty, pfof, hidden-cost]
 evidence: peer-reviewed
 sources:

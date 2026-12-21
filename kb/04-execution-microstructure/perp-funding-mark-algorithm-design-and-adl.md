@@ -5,23 +5,33 @@ domain: 04-execution-microstructure
 subdomain: perpetual-futures
 kind: concept
 markets: [crypto-perp]
-tags: [perpetual-futures, funding-rate, mark-price, imn, liquidation-waterfall, adl, risk-engine]
+tags: [perpetual-futures, funding-rate, mark-price, imn, liquidation-waterfall, adl, margin-tier, insurance-fund, risk-engine]
 evidence: practitioner
 sources:
   - "Binance Futures Official Documentation — Auto-Deleveraging (ADL) Priority Ranking & Funding Rate Specifications"
   - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022; rev. 2026-09-17). *Fundamentals of Perpetual Futures.* arXiv:2212.06888（钳位资金费的无套利解与 Hyperliquid 钳位同构）"
   - "suoha888/Trader-Archives (MIT) — agintender (@agintender), vida_bwe (@Vida_BWE), yourQuantGuy (@yourQuantGuy) perp engine archives"
-updated: 2026-12-20
-summary: "永续引擎三大黑盒：资金费率（利率项 + 溢价项 clamp、动态 8/N 结算）、标记价算法（TWAP vs 深度加权）与清算瀑布三阶段（IOC 砸盘→保险基金→ADL 分段排名），共同决定持仓成本、爆仓价与盈利腿被强平的顺序。"
+updated: 2026-12-21
+summary: "永续引擎核心机制：三套价格体系（Last/Index/Mark）、阶梯维持保证金率与部分强平、资金费率（clamp 与 8/N 结算）、清算瀑布三阶段与官方分段 ADL 排名，决定持仓成本、爆仓价与强平顺序。"
 ---
 
 # 永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比
 
-> **核心判断**：永续合约的“规则”不是一份文档，而是三套彼此耦合的算法：**资金费率**决定你持仓每小时流多少血，**标记价**决定你何时爆仓，**清算瀑布与 ADL 排名**决定爆仓后谁买单。大多数民间误传（“ADL 按盈利 ÷ 杠杆排序”“费率上限就是 2%”“保险基金归零才 ADL”）都源于把某一版本、某一家交易所的参数当成通用规律。本卡给出公式骨架、主流交易所的算法差异对照表与官方分段 ADL 排名，并标注每条规则的时效性。所有平台参数以**官方实时文档为准**，本卡数字为从业者核验口径。
+> **核心判断**：把加密永续合约当成“无到期日的普通现货杠杆”是实盘踩雷的主要根源。它的“规则”不是一份静态文档，而是四套彼此耦合的算法：**三套价格体系**（标记价）决定你何时爆仓，**阶梯保证金**（Tiered MMR）限制大仓位实际可用杠杆，**资金费率**决定你持仓每小时流多少血，**清算瀑布与 ADL 排名**决定爆仓后谁买单。大多数民间误传（“ADL 按盈利 ÷ 杠杆排序”“费率上限就是 2%”“保险基金归零才 ADL”）都源于把某一版本、某一家交易所的参数当成通用规律。本卡给出公式骨架、主流交易所的算法差异对照表与官方分段 ADL 排名，并标注每条规则的时效性。所有平台参数以**官方实时文档为准**，本卡数字为从业者核验口径。
 
 ---
 
-## 1. 资金费率核心公式与 0.01% 均衡
+## 1. 三套价格体系：最新价、指数价与标记价
+
+| 价格类型 | 构成机制 | 决定什么 | 常见误解 |
+| :--- | :--- | :--- | :--- |
+| **最新成交价（Last Price）** | 本交易所永续盘口撮合成交价 | 限价/市价委托成交价格、K 线绘制 | 误以为插针最新价一定会触发强平（实际取决于标记价） |
+| **指数价格（Index Price）** | 多家主流现货交易所实时买一/卖一/成交加权均价（剔除异常偏离所） | 资金费率锚定基准、标记价格核心底座 | 忽略单所现货断线或插针时的权重熔断逻辑 |
+| **标记价格（Mark Price）** | $\text{Index Price} + \text{EMA}(\text{Perp Mid} - \text{Index})$（或取多源中位数） | **强平触发线、未实现盈亏（UPNL）计算** | 实盘止损若设按 Last Price 触发，可能被单所恶意插针洗出，而强平仍按 Mark 算 |
+
+---
+
+## 2. 资金费率核心公式与 0.01% 均衡
 
 主流交易所采用同一顶层公式：
 
@@ -35,7 +45,7 @@ $$F = \bar{P} + \operatorname{clamp}\left(I - \bar{P},\ -0.05\%,\ +0.05\%\right)
 
 **0.01% 均衡**的推演：当多空情绪完全抵消时 $\bar{P} = 0$，于是 $F = 0 + \operatorname{clamp}(0.01\% - 0) = 0.01\%$。而期现套利者会持续把非零溢价压回零——溢价为正则卖合约买现货，为负则反向——结果是绝大多数时间费率都黏在 $0.01\%$ 附近。这不是市场情绪的中性值，而是**交易所为杠杆多头设定的结构性持有成本**，也是做市商（在合约端常为净空头）的基础收入来源。
 
-### 1.1 钳位资金费下的无套利均衡价格
+### 2.1 钳位资金费下的无套利均衡价格
 
 上段的“$\bar{P}=0$、费率黏在 $0.01\%$”是忽略无风险利率差异时的工程粗略直觉；一旦把资金费现金流 $\Phi(p) = \kappa p + \operatorname{clamp}(\iota - \kappa p, -\gamma, +\gamma)$（其中 $p=(F-S)/F$）与同期无风险利率 $r$ 精确配平，钳位公式会直接锁定永续的精确无套利公允价。$r \neq \iota$ 时解为
 
@@ -52,7 +62,7 @@ Hyperliquid 的合约同样沿用 Binance 的 clamp 设计（利率项固定 $0.
 
 ---
 
-## 2. 主流交易所算法差异对照表
+## 3. 主流交易所算法差异对照表
 
 | 交易所 | 溢价采样深度 | 平均方式 | 结算周期与上限 | 关键特性 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -62,7 +72,7 @@ Hyperliquid 的合约同样沿用 Binance 的 clamp 设计（利率项固定 $0.
 | **Bitget** | 动态 IMN，与最低维持保证金率 MMR 挂钩 | 同顶层公式 | 8 小时为主 | 风险越高的币 IMN 越小，费率对薄盘口冲击更敏感 |
 | **Hyperliquid** | 以外部预言机价替代指数价；每 5 秒采样 | 小时均值 | 每小时收 8 小时费率的 $1/8$；上限 $4\% / \text{h}$（极端约 $96\%$ /日） | 利率固定 $0.01\%$，费率收取频率与上限不随资产变动 |
 
-### 2.1 Binance 的动态结算：8/N 频率归一化
+### 3.1 Binance 的动态结算：8/N 频率归一化
 
 $$F_N = \frac{\bar{P} + \operatorname{clamp}(I - \bar{P},\ -0.05\%,\ +0.05\%)}{8 / N},\qquad N \in \{1, 2, 4, 8\}\ \text{小时}$$
 
@@ -70,19 +80,24 @@ $$F_N = \frac{\bar{P} + \operatorname{clamp}(I - \bar{P},\ -0.05\%,\ +0.05\%)}{8
 
 **Alpaca 案例（2025-04）**：结算频率从 8 小时改为 1 小时，上限从 $\pm 2\%$ 提高到 $\pm 4\%$。空头在 $-4\%$ /小时下持仓 24 小时的资金成本达到名义仓位的 $96\%$（若按 $10\times$ 杠杆折算已远超保证金本金）——费率从“价格锚定工具”变成“惩罚性计时武器”，时间本身成为空头的敌人。这也是 8/N 规则随后出台的直接背景。
 
-### 2.2 IMN：静态与动态的哲学差
+### 3.2 IMN：静态与动态的哲学差
 
 冲击保证金额（IMN）决定计算溢价时“用多大订单去试探盘口”。Bybit 用静态 IMN，所有合约统一、可预测；Bitget 用动态 IMN，与 MMR 挂钩——MMR 为 $2\%$ 的小币种，其深度采样更浅，费率对单笔大单的冲击更敏感。对交易者的含义：**同一笔砸盘在 Bitget 上更容易打出极端费率**，在做跨所费率套利时必须先对齐两所的 IMN 定义。
 
-### 2.3 Hyperliquid 的“预言机溢价”
+### 3.3 Hyperliquid 的“预言机溢价”
 
 Hyperliquid 的溢价指数用预言机价格替代指数价格（在同等深度下，价格不同则订单簿深度的意义不同），每 5 秒采样、按小时均值平滑；资金费基于外部预言机而非内部现货，避免了自价自定的操纵面，但代价是合约与现货偏离后回归更慢，于是用 $4\%$ /小时的上限来强制纠偏。
 
 ---
 
-## 3. 清算三阶段瀑布与官方分段 ADL 公式
+## 4. 阶梯维持保证金率、清算三阶段瀑布与官方分段 ADL 公式
 
-### 3.1 三阶段瀑布
+### 4.1 阶梯维持保证金率（Tiered MMR）与部分强平优先
+
+1. **仓位越大，杠杆天花板越低**：交易所将名义持仓价值划分为多个档位（Tier 1 → Tier N）。仓位突破阈值后，维持保证金率（MMR）从 $0.4\%$ 阶梯攀升至 $2.5\%$、$5\%$ 甚至 $10\%+$，且额外收取强平清算费（约 $0.5\%–1.5\%$）。
+2. **部分强平优先（Partial Liquidation）**：当保证金率触及强平线时，主流引擎先尝试撤销全部挂单释放占用，并只强平**降档所需的最小仓位**，而非一次性全仓清零；但盘口深度枯竭时仍会直接触发下述清算接管瀑布。
+
+### 4.2 三阶段瀑布
 
 | 阶段 | 动作 | 价格与费用 | 谁承担 |
 | :--- | :--- | :--- | :--- |
@@ -94,7 +109,7 @@ Hyperliquid 的溢价指数用预言机价格替代指数价格（在同等深�
 
 强平价与破产价之间的缓冲带由杠杆决定：$100\times$ 仓位初始保证金率 $1\%$、维持保证金率 $0.5\%$，价格下跌 $0.5\%$ 即触发强平，却按下跌 $1\%$ 的破产价结算——杠杆越高，缓冲带越窄，清算引擎越难在带内完成平仓。
 
-### 3.2 官方分段 ADL 排名（Binance 规范）
+### 4.3 官方分段 ADL 排名（Binance 规范）
 
 $$\text{Ranking} = \begin{cases} \text{PNL\%} \times \text{Effective Leverage}, & \text{PNL\%} \ge 0 \\ \text{PNL\%} \,/\, \text{Effective Leverage}, & \text{PNL\%} < 0 \end{cases}$$
 
@@ -106,13 +121,13 @@ $$\text{PNL\%} = \frac{\text{Unrealized PnL}}{\lvert \text{Position Notional} \r
 
 民间流传的“ADL 排名 = 盈利% / 杠杆”或“盈利% × 杠杆”都只对了一半：前者忽略了分段，后者忽略了亏损仓的处理。**以官方分段公式为准。**
 
-### 3.3 对冲组合的致命点
+### 4.4 对冲组合的致命点
 
 对冲策略的盈利腿往往是高浮盈、高有效杠杆的仓位，恰是 ADL 队列的最前端。一旦盈利腿被 ADL 而另一腿仍在，组合瞬间变成单边裸敞口；若无监控，可能数天都未察觉，遇到剧烈波动时亏损腿也会爆仓。正确做法：**配置“单腿被 ADL 后秒级市价平掉另一腿”的守护**，并通过降低该腿有效杠杆压低排名。
 
 ---
 
-## 4. 妖币四重脆弱与反面案例
+## 5. 妖币四重脆弱与反面案例
 
 小市值币种的清算不是“庄家插针”四个字能解释的，而是四个相互嵌套的结构弱点叠加：
 
@@ -133,9 +148,20 @@ $$\text{PNL\%} = \frac{\text{Unrealized PnL}}{\lvert \text{Position Notional} \r
 
 ---
 
-## 5. 失效方式与常见陷阱
+## 6. 实战风控落地准则
+
+1. **回测必须接入阶梯 MMR 与强平清算费**：绝不用单一常数 MMR（如 $0.5\%$）测试山寨币或大资金高杠杆策略。
+2. **跨腿对冲必须监控 ADL 指示灯与有效杠杆**：保持套利空头腿的保证金充足以压低 ADL 排名，并落实 §4.4 所述的“单腿被 ADL 后秒级市价平掉另一腿”的紧急熔断守护。
+3. **止损触发源区分**：防单所插针洗盘可将保护性止损触发源设为 `MARK_PRICE`（需权衡极端行情下标记价 EMA 滞后于盘口最新价导致穿仓滑点的风险，见[标记价止损滞后与触发源切换](perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md)）。
+4. **多币种全仓稳定币缓冲垫**：跨币种全仓模式下保留至少 **30%–50% 的稳定币（USDT/USDC）现金缓冲**，防止高波动山寨币抵押率被临时下调引发连环强平。
+
+---
+
+## 7. 失效方式与常见陷阱
 
 - **把某一版本参数当通用规律**：OKX 已由零利率 + BBO 中价改为深度加权 WMA + 利率基准；Binance 2025-09-18 起改用 8/N；任何“某所费率上限是 X”的记忆都可能在下次极端行情前失效。
+- **用全仓跨币种保证金却按单币种算爆仓线**：极端行情下山寨币抵押品折算率（Collateral Haircut）被交易所临时下调，导致账户整体保证金率骤降引发连环强平。
+- **把“低流动性山寨币开 20× 杠杆”当真实可用杠杆**：名义 Tier 1 允许 $20\times$，但单边深度极薄且稍微加仓即掉入 Tier 3（MMR 飙升至 $5\%+$），实际极易被瞬间强平。
 - **可预测性本身制造结算窗口博弈**：TWAP 让结算前 1 小时的费率高度可预测，交易者集中释放流动性、倾斜持仓，结算秒扎堆平仓反而放大波动；妖币的“结算秒爆仓”多源于此。
 - **动态 IMN 下的跨所费率误判**：同一冲击在 Bitget 上打出极端费率、在 Bybit 上风平浪静，跨所套利者若只对齐名义费率不对齐 IMN，会误判“费率差”为可套利机会。
 - **强平余盈不退**：清算成交优于破产价的部分归保险基金；用户看到的“爆仓价”永远比预期更差，这不是交易所“多扣”，而是清算费与余盈归属规则的合成结果。
@@ -147,12 +173,15 @@ $$\text{PNL\%} = \frac{\text{Unrealized PnL}}{\lvert \text{Position Notional} \r
 
 ## 关联卡片
 
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](perp-mechanics-mark-adl-margin.md)
 - [资金费率套息 / 期现基差（Cash-and-Carry）](../02-strategies/crypto/funding-rate-basis.md)
 - [永续合约无套利定价与 RMA 收敛收益](../02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md)
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](../02-strategies/crypto/crypto-cross-exchange-funding-arb.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../05-risk-portfolio/futures-and-margin-sizing.md)
+- [CEX 手续费、费率层级与币种选择](cex-fees-and-symbol-selection.md)
+- [回测引擎真实度 6 大失真陷阱与修复准则](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [实盘与回测偏差的系统排查手册](../03-backtesting-validation/live-backtest-discrepancy-debugging.md)
+- [MEV、PBS 与 DEX-CEX 套利机制](mev-pbs-and-orderflow-protection.md)
 - [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](onchain-wallet-stablecoin-oracle-and-bridge-risks.md)
 - [案例尸检：加密 3/12 与 5/19 连环清算（宕机、API 限频与跨所脱锚下的风控失效）](../07-postmortems-cases/case-crypto-312-and-519-cascades.md)
 - [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](../02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md)

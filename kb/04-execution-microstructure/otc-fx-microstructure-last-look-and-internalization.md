@@ -4,7 +4,7 @@ title: "OTC 外汇微结构：Last Look 期权、聚合器泄漏与做市商内�
 domain: 04-execution-microstructure
 subdomain: fx-microstructure
 kind: concept
-markets: [currencies]
+markets: [fx]
 tags: [fx, otc-microstructure, last-look, internalization, aggregator, liquidity-fragmentation, adverse-selection, fx-global-code]
 evidence: peer-reviewed
 updated: 2026-12-17

@@ -2,6 +2,7 @@
 id: found-machine-learning
 title: "交易者的机器学习（不自欺版）"
 domain: 01-foundations
+subdomain: machine-learning
 kind: concept
 markets: [multi-asset]
 tags: [foundations, math, machine-learning, validation, regularization, purged-cv, overfitting]

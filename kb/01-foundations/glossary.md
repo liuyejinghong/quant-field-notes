@@ -2,6 +2,7 @@
 id: found-glossary
 title: "术语表"
 domain: 01-foundations
+subdomain: glossary
 kind: glossary
 markets: [multi-asset]
 tags: [foundations, math, glossary]

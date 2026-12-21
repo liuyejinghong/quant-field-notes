@@ -4,7 +4,7 @@ title: "案例拆解：A 股异象复现——469 个异象在市值加权下 83
 domain: 07-postmortems-cases
 subdomain: academic-audit
 kind: case-study
-markets: [equities]
+markets: [equities, china-a]
 tags: [anomalies, replication, china-a-shares, ch-3, ch-4, q-factor, size, value, breakpoints, multiple-testing]
 evidence: peer-reviewed
 sources:

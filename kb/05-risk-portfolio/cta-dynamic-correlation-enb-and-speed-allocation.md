@@ -2,7 +2,7 @@
 id: risk-cta-dynamic-correlation-enb-and-speed-allocation
 title: "CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界"
 domain: 05-risk-portfolio
-subdomain: portfolio
+subdomain: portfolio-construction
 kind: concept
 markets: [futures, multi-asset, crypto-perp]
 tags: [cta, effective-number-of-bets, dynamic-correlation, correlation-factor, volatility-targeting, trend-speed, barbell, minimum-torsion, svb]

@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（445 篇）
+## Unreleased · 2026-12-21（444 篇）
 
+- **结构与检索治理（Batch 1 + Batch 2）**：拆分动量/趋势同义词并补齐 IC、分层回测、Fama-MacBeth 别名；修复连字符拆词与跨词 bigram 误命中；清零重复 tag、补齐缺失 `subdomain`、统一 `fx`/`etf`/`china-a`/`hk-equities` 市场标签与 5 处 ID 前缀、对齐 `04` 领域名称；`index.json` 瘦身 **−83.9%**（5.95 MiB → 0.96 MiB）；合并重复永续机制卡至 `exec-perp-funding-mark-algorithm-design-and-adl`
 - **新增（重叠标签 IC 序列自相关与 HAC 检验）**：`found-overlapping-horizon-ic-hac-and-hansen-hodrick`（推导慢因子 × 重叠 $h$ 期标签的 VIF 闭式放大与 Bartlett 低估偏差，对比 Newey-West 自动滞后 / `h` / `2h`、Hansen-Hodrick 均匀截断与不重叠抽样 `IC[::h]`，附 `statsmodels` 源码陷阱与负方差守卫 Python 实现，互链 4 张存量卡）
 
 ## Unreleased · 2026-12-20（444 篇）

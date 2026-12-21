@@ -5,7 +5,7 @@ domain: 03-backtesting-validation
 subdomain: benchmark-audit
 kind: pitfall
 markets: [crypto-spot]
-tags: [peg-bench, ranking-audit, transaction-costs, forecast-to-action, proxy-score, turnover, crypto-lob, backtesting]
+tags: [peg-bench, ranking-audit, transaction-cost, forecast-to-action, proxy-score, turnover, crypto-lob, backtesting]
 evidence: empirical
 sources:
   - "Ke Wang & Yangyang Liang (2026), PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance, arXiv:2612.23048v1 [q-fin.TR], submitted 2026-10-13, https://arxiv.org/abs/2612.23048"

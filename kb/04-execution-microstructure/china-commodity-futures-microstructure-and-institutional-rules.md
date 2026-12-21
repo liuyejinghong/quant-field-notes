@@ -187,7 +187,6 @@ $$N_{\mathrm{eff}} = \exp\!\left(-\sum_{k=1}^{N} p_k \ln p_k\right) \in [1, N]$$
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy 生命周期、回测统计口径陷阱与 CTP 实盘边界](../06-research-systems/china-futures-cta-engineering-vnpy.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](../05-risk-portfolio/futures-and-margin-sizing.md)
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](perp-mechanics-mark-adl-margin.md)
 - [期货主力合约换月规则、复权方法与展期成本陷阱](../02-strategies/commodities/futures-roll-and-continuous-contracts.md)
 - [中金所股指期货贴水结构：分红回落、对冲压力与滚贴水指增核算](../02-strategies/multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md)
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标与危机 Alpha](../02-strategies/multi-asset/managed-futures-cta-architecture.md)

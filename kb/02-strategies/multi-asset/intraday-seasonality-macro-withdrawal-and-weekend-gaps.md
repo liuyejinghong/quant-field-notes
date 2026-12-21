@@ -4,7 +4,7 @@ title: "跨资产日内季节性、宏观公告盘口抽离与周末跳空边界
 domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
-markets: [currencies, futures, equities, crypto-spot]
+markets: [fx, futures, equities, crypto-spot]
 tags: [intraday-seasonality, macro-announcements, liquidity-withdrawal, weekend-gap, fx, crypto, mean-reversion, microstructure]
 evidence: peer-reviewed
 updated: 2026-12-20

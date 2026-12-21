@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: multi-asset
 kind: concept
 markets: [futures, multi-asset]
-tags: [cta, benchmarks, sg-cta-index, btop50, cftc-cot, database-bias, nfa-rule-2-34, crowding]
+tags: [cta, benchmark, sg-cta-index, btop50, cftc-cot, database-bias, nfa-rule-2-34, crowding]
 evidence: empirical
 sources:
   - "Societe Generale Prime Services, SG CTA Index Construction Methodology (official PDF), https://wholesale.banking.societegenerale.com/fileadmin/indices_feeds/SG_CTA_Index_Methodology.pdf"

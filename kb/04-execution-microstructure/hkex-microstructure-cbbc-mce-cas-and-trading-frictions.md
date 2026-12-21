@@ -4,7 +4,7 @@ title: "港股量化微结构：牛熊证 MCE 残值与对冲冲击、CAS 两阶
 domain: 04-execution-microstructure
 subdomain: market-structure
 kind: concept
-markets: [equities, options]
+markets: [equities, options, hk-equities]
 tags: [hkex, cbbc, mandatory-call-event, closing-auction-session, pos, vcm, stamp-duty, spread-table, odd-lot, py-futu-api]
 evidence: practitioner
 sources:

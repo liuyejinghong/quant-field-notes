@@ -4,7 +4,7 @@ title: "多周期重采样因果契约、全球交易日历与时区/DST 工程�
 domain: 06-research-systems
 subdomain: data-engineering
 kind: architecture
-markets: [equities, futures, currencies, crypto-perp]
+markets: [equities, futures, fx, crypto-perp]
 tags: [mtf-resampling, lookahead-bias, pandas-resample, merge-asof, trading-calendar, dst-pitfall, timezone, exchange-calendars]
 evidence: practitioner
 sources:

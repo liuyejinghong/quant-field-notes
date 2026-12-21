@@ -1,10 +1,10 @@
 ---
-id: factor-ashare-northbound-margin-factors-and-2024-regime-breaks
+id: ind-ashare-northbound-margin-factors-and-2024-regime-breaks
 title: "A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役"
 domain: 09-indicators-factors
 subdomain: alpha-factors
 kind: pitfall
-markets: [equities]
+markets: [equities, china-a]
 tags: [a-share, northbound, stock-connect, margin-trading, short-selling, hkex, regime-break, factor-retirement, smart-money, point-in-time]
 evidence: practitioner
 sources:

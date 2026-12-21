@@ -4,7 +4,7 @@ title: "伦敦开盘区间突破与跨时区流动性释放"
 domain: 02-strategies
 subdomain: currencies
 kind: strategy
-markets: [currencies]
+markets: [fx]
 tags: [fx, breakout, london-open, intraday, session-effect, liquidity]
 evidence: practitioner
 sources:

@@ -1,5 +1,5 @@
 ---
-id: factor-synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt
+id: ind-synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt
 title: "协同式 RL、动态组合与人机交互 Alpha 挖掘谱系：AlphaGen、AlphaQCM、AlphaForge 与 Alpha-GPT"
 domain: 09-indicators-factors
 subdomain: alpha-factors

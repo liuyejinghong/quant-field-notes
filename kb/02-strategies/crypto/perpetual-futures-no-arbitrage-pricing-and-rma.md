@@ -149,7 +149,6 @@ RMA 的收益不是免费的：它需要套利者**同时持有现货多头与�
 
 - [资金费率套息 / 期现基差（Cash-and-Carry）](funding-rate-basis.md)
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
-- [加密永续合约核心机制：指数价、标记价、ADL 与阶梯保证金](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md)
 - [跨交易所资金费率套利与跨所保证金/强平错配](crypto-cross-exchange-funding-arb.md)
 - [加密永续强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md)
 - [FTX 2022 交易对手风险复盘](../../07-postmortems-cases/case-ftx-2022-counterparty-risk.md)

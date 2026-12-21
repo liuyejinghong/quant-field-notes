@@ -4,7 +4,7 @@ title: "A 股程序化交易报告制度与高频交易认定：报告字段、3
 domain: 04-execution-microstructure
 subdomain: market-rules
 kind: concept
-markets: [equities]
+markets: [equities, china-a]
 tags: [program-trading, hft-threshold, china-regulation, csrc, reporting, order-rate-limit, a-share, compliance]
 evidence: practitioner
 sources:

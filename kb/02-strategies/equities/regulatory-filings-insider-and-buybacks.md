@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: equities
 kind: strategy
 markets: [equities]
-tags: [event-driven, sec-edgar, form-4, insider-trading, buybacks, 13d, 8-k, edgartools]
+tags: [event-driven, sec-edgar, form-4, insider-trading, buyback, 13d, 8-k, edgartools]
 evidence: peer-reviewed
 sources:
   - "Lakonishok, J., & Lee, I. (2001), Are Insider Trades Informative?, Review of Financial Studies"

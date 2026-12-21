@@ -2,7 +2,7 @@
 id: risk-cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock
 title: "组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值"
 domain: 05-risk-portfolio
-subdomain: risk
+subdomain: risk-control
 kind: concept
 markets: [equities, multi-asset, crypto-perp]
 tags: [portfolio-insurance, cppi, obpi, tipp, gap-risk, cash-lock, jump-diffusion, tail-risk]
@@ -188,5 +188,5 @@ $$F_t = \max\!\left(F_{t-1},\;\alpha V_t\right), \qquad C_t=V_t-F_t, \qquad E_t=
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](correlation-breakdown-and-diversification.md)
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](capital-tier-leverage-ladder-and-venue-migration.md)
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](../04-execution-microstructure/perp-mechanics-mark-adl-margin.md)
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
 - [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](../04-execution-microstructure/transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md)

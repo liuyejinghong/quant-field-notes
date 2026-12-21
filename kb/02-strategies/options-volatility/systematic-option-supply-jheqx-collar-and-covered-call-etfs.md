@@ -4,7 +4,7 @@ title: "系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 B
 domain: 02-strategies
 subdomain: options-volatility
 kind: concept
-markets: [options, equities, etfs]
+markets: [options, equities, etf]
 tags: [option-supply, collar-roll, jheqx, covered-call-etf, buffer-etf, skew, structured-products, front-running]
 evidence: practitioner
 sources:

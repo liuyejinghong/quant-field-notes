@@ -85,5 +85,5 @@ summary: "加密原生结构事件具备大资金难以下手的容量甜蜜区�
 - [交易所新币上线高估值衰减与做空结构性风险](crypto-new-listing-momentum-and-short.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md)
 - [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](../../03-backtesting-validation/event-study-methodology-and-pitfalls.md)
-- [永续合约机制：标记价格、资金费率、强平与 ADL](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md)
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
 - [跨市场领先-滞后（Lead-Lag）套利与防御](../market-microstructure/cross-venue-lead-lag-arbitrage.md)

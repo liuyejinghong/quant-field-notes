@@ -4,7 +4,7 @@ title: "A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可�
 domain: 03-backtesting-validation
 subdomain: engine-realism
 kind: pitfall
-markets: [equities]
+markets: [equities, china-a]
 tags: [backtesting, a-share, t-plus-1, price-limit, bse, fill-simulation, stamp-duty, suspension, slippage, engine-realism]
 evidence: practitioner
 sources:

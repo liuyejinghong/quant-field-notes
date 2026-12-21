@@ -333,7 +333,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
     for c in cards:
         by_domain[c["domain"]].append(c)
 
-    # 1. index.json (full-body searchable index + deterministic content fingerprint)
+    # 1. index.json (metadata-only searchable index + deterministic content fingerprint; body loaded on demand)
     index_records = []
     for c in cards:
         index_records.append(
@@ -352,7 +352,6 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
                 "path": c["path"],
                 "lines": c["lines"],
                 "headings": c["headings"],
-                "body": c["body"],
             }
         )
     index_payload = {
@@ -471,6 +470,23 @@ def _load_fresh_index(root: Path = REPO_ROOT) -> dict[str, Any]:
     return data
 
 
+def _hydrate_bodies(cards: list[dict[str, Any]], root: Path = REPO_ROOT) -> list[dict[str, Any]]:
+    """Populate missing 'body' fields from disk (stripping frontmatter) without mutating inputs."""
+    hydrated: list[dict[str, Any]] = []
+    for c in cards:
+        if "body" in c:
+            hydrated.append(c)
+            continue
+        rel = c.get("path", "")
+        card_path = root / rel
+        if rel and card_path.exists():
+            _, body = parse_frontmatter(card_path.read_text(encoding="utf-8"))
+        else:
+            body = c.get("body_excerpt", "")
+        hydrated.append({**c, "body": body})
+    return hydrated
+
+
 def cmd_build(root: Path = REPO_ROOT) -> int:
     payload, index_md, llms_txt = build_artifacts(root)
     (root / "index.json").write_text(
@@ -579,18 +595,73 @@ def score_cards(
         return idf * (f * (k1 + 1.0)) / (f + k1 * (1.0 - b + b * dl / avgdl))
 
     q_low = query.lower().strip()
+    q_norm = re.sub(r"[-_]+", " ", q_low)
+    q_greek = q_low.translate(_GREEK_FINANCIAL_MAP)
+
+    # Identify split sub-tokens produced solely by breaking a hyphenated compound
+    # (e.g. 'fama' and 'macbeth' from 'fama-macbeth') so a partial homonym hit like
+    # Ehlers 'MAMA/FAMA' does not outrank semantically relevant cards.
+    standalone_ascii: set[str] = set()
+    hyphen_subtokens: set[str] = set()
+    for m in ASCII_TOKEN_RE.findall(q_greek):
+        if "-" in m:
+            hyphen_subtokens.update(p for p in m.split("-") if p)
+        else:
+            standalone_ascii.add(m)
+            if len(m) > 4 and m.endswith("s") and not m.endswith("ss"):
+                standalone_ascii.add(m[:-1])
+    split_only_tokens = hyphen_subtokens - standalone_ascii
+
+    # Identify CJK cross-word seam bigrams via corpus DF ratios (unsupervised):
+    # in '因子分层回测', '子分' (df=15) sits between '因子' (214) and '分层' (110),
+    # and '层回' (df=13) sits between '分层' (110) and '回测' (286).
+    cjk_seam_bigrams: set[str] = set()
+    cjk_non_seam_bigrams: set[str] = set()
+    for run in CJK_RUN_RE.findall(q_greek):
+        if len(run) < 4:
+            continue
+        bgs = [run[i : i + 2] for i in range(len(run) - 1)]
+        for i, bg in enumerate(bgs):
+            if 0 < i < len(bgs) - 1:
+                d_cur = df.get(bg, 0)
+                d_left = df.get(bgs[i - 1], 0)
+                d_right = df.get(bgs[i + 1], 0)
+                if d_cur > 0 and d_cur * 3 < min(d_left, d_right):
+                    cjk_seam_bigrams.add(bg)
+                    continue
+            cjk_non_seam_bigrams.add(bg)
+    cjk_seam_bigrams -= cjk_non_seam_bigrams
+
     scored: list[tuple[float, dict[str, Any]]] = []
     for c, tf_map, dl in zip(filtered, doc_tfs, doc_lens):
         s = 0.0
         for tok in set(primary_tokens):
-            w = 0.3 if len(tok) == 1 and "\u4e00" <= tok <= "\u9fff" else 1.0
+            if len(tok) == 1 and "\u4e00" <= tok <= "\u9fff":
+                w = 0.3
+            elif tok in cjk_seam_bigrams:
+                w = 0.15
+            elif tok in split_only_tokens:
+                w = 0.35
+            else:
+                w = 1.0
             s += w * _bm25(tf_map, dl, tok)
         for tok in expanded_tokens:
             s += 0.45 * _bm25(tf_map, dl, tok)
-        if q_low and (q_low in c.get("title", "").lower() or q_low in c.get("id", "").lower()):
+        title_low = c.get("title", "").lower()
+        id_low = c.get("id", "").lower()
+        title_norm = re.sub(r"[-_]+", " ", title_low)
+        id_norm = re.sub(r"[-_]+", " ", id_low)
+        if q_low and (
+            q_low in title_low
+            or q_low in id_low
+            or (q_norm and (q_norm in title_norm or q_norm in id_norm))
+        ):
             s += 5.0
-        elif q_low and q_low in c.get("summary", "").lower():
-            s += 2.0
+        elif q_low:
+            summ_low = c.get("summary", "").lower()
+            summ_norm = re.sub(r"[-_]+", " ", summ_low)
+            if q_low in summ_low or (q_norm and q_norm in summ_norm):
+                s += 2.0
         if s > 0.0:
             scored.append((round(s, 3), c))
 
@@ -609,7 +680,7 @@ def cmd_query(args: argparse.Namespace, root: Path = REPO_ROOT) -> int:
     compact = bool(getattr(args, "compact", False))
 
     data = _load_fresh_index(root)
-    cards = data["cards"]
+    cards = _hydrate_bodies(data["cards"], root)
     hits = score_cards(
         cards,
         args.query,

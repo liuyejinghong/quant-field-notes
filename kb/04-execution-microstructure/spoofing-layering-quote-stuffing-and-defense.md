@@ -145,7 +145,7 @@ $$
 
 ### 3.2 永续合约标记价的跨市场单点操纵
 
-加密永续的强平与未实现盈亏锚定“标记价”（Mark Price），标记价通常来自多交易所现货/指数成分的加权组合。示意地，设指数为 $I_t = \sum_{i=1}^{n} w_i P_{i,t}$，$\sum_i w_i = 1$，权重与钳位规则由各交易所规则定义。攻击者可在权重较高但盘口极薄的单一点位（小所现货或薄组件）暴力拉砸，使 $I_t$ 偏移 $w_j \Delta P_j$，从而在流动性深的主所永续上触发强平或未实现盈亏变化。**仅监控主所永续自身盘口的 Spoofing/OTR 过滤器完全失明**：操纵行为发生在另一个场所的薄组件上，主所看到的只是正常的指数跳变。防御必须结合多成分所偏离度（Index Divergence）、跨所盘口深度对比、标记价硬钳位与跨场所账户/成交关联审计；标记价、指数价与最新价的机制见[永续合约标记价与 ADL 卡](perp-mechanics-mark-adl-margin.md)，具体预言机围猎案例见[2025 JELLY 预言机案例](../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)。
+加密永续的强平与未实现盈亏锚定“标记价”（Mark Price），标记价通常来自多交易所现货/指数成分的加权组合。示意地，设指数为 $I_t = \sum_{i=1}^{n} w_i P_{i,t}$，$\sum_i w_i = 1$，权重与钳位规则由各交易所规则定义。攻击者可在权重较高但盘口极薄的单一点位（小所现货或薄组件）暴力拉砸，使 $I_t$ 偏移 $w_j \Delta P_j$，从而在流动性深的主所永续上触发强平或未实现盈亏变化。**仅监控主所永续自身盘口的 Spoofing/OTR 过滤器完全失明**：操纵行为发生在另一个场所的薄组件上，主所看到的只是正常的指数跳变。防御必须结合多成分所偏离度（Index Divergence）、跨所盘口深度对比、标记价硬钳位与跨场所账户/成交关联审计；标记价、指数价与最新价的机制见[永续合约引擎黑盒与 ADL 卡](perp-funding-mark-algorithm-design-and-adl.md)，具体预言机围猎案例见[2025 JELLY 预言机案例](../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)。
 
 ### 3.3 交易所反滥用条款的效力边界
 
@@ -200,7 +200,7 @@ Coinbase Markets Trading Rules、OKX Singapore 风险披露与 Bybit 条款均�
 - [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](markout-and-adverse-selection-audit.md)
 - [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](self-trade-prevention-stp-smp-and-wash-trade-compliance.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](exchange-por-forensics-and-counterparty-clawback.md)
-- [永续合约机制：标记价格、ADL 与保证金](perp-mechanics-mark-adl-margin.md)
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
 - [A 股程序化交易报告与高频交易规则](china-program-trading-reporting-and-hft-rules.md)
 - [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md)
 - [确定性事件回放与影子镜像](../06-research-systems/deterministic-event-replay-and-shadow-mirroring.md)

@@ -189,6 +189,6 @@ $$F^{-1}(X_0-\rho T x_0)=F^{-1}(x_0)+\frac{x_0}{f\!\left(F^{-1}(x_0)\right)}$$
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](algorithms-twap-vwap-almgren-chriss.md)
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](slippage-decomposition-tca.md)
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](avellaneda-stoikov-and-glft-mm.md)
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](perp-mechanics-mark-adl-margin.md)
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](../05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)
 - [调仓缓冲区 No-Trade Band 与交易成本限速规则](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)

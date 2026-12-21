@@ -4,7 +4,7 @@ title: "A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定�
 domain: 03-backtesting-validation
 subdomain: data-hygiene
 kind: pitfall
-markets: [equities]
+markets: [equities, china-a]
 tags: [point-in-time, a-share, shenwan-industry, announcement-date, financial-report, index-membership, st-stock, universe, pe-ratio, lookahead]
 evidence: practitioner
 sources:

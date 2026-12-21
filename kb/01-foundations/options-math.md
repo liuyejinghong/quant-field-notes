@@ -2,6 +2,7 @@
 id: found-options-math
 title: "交易者的期权数学"
 domain: 01-foundations
+subdomain: derivatives-pricing
 kind: concept
 markets: [multi-asset, options]
 tags: [foundations, math, options-math, black-scholes, greeks, implied-volatility, gamma-theta]

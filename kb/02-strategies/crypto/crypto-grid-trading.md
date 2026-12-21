@@ -4,7 +4,7 @@ title: "网格交易与马丁格尔的数学本质：短伽马收益结构与单
 domain: 02-strategies
 subdomain: crypto
 kind: strategy
-markets: [crypto, currencies]
+markets: [crypto, fx]
 tags: [grid-trading, martingale, short-gamma, mean-reversion, tail-risk, crypto, dca, funding]
 evidence: practitioner
 sources:
@@ -89,7 +89,7 @@ $$r - 1 > 2 f_{\text{fee}} + \text{滑点}$$
 
 $$P_{\text{liq}} = \frac{C - WB}{Q\,(1 - \text{MMR})}, \qquad \frac{C - P_{\text{liq}}}{C} = \frac{1/L_{\text{full}} - \text{MMR}}{1 - \text{MMR}} \approx \frac{1}{L_{\text{full}}} - \text{MMR}$$
 
-其中 $L_{\text{full}} = C / WB$ 是**全部层级成交后**的名义杠杆。决定生死的是满仓后的名义 / 余额，不是账户杠杆设置（`passivbot` 默认 `leverage = 10`，但钱包敞口总上限 1.5 才是真正的约束）；阶梯 MMR 与标记价格机制见[永续合约机制卡](../../04-execution-microstructure/perp-mechanics-mark-adl-margin.md)与[保证金仓位计算](../../05-risk-portfolio/futures-and-margin-sizing.md)。
+其中 $L_{\text{full}} = C / WB$ 是**全部层级成交后**的名义杠杆。决定生死的是满仓后的名义 / 余额，不是账户杠杆设置（`passivbot` 默认 `leverage = 10`，但钱包敞口总上限 1.5 才是真正的约束）；阶梯 MMR 与标记价格机制见[永续合约引擎黑盒](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)与[保证金仓位计算](../../05-risk-portfolio/futures-and-margin-sizing.md)。
 
 ### 3.3 永续多头网格的资金费拖累
 

@@ -5,7 +5,7 @@ domain: 06-research-systems
 subdomain: agent-frameworks
 kind: architecture
 markets: [equities]
-tags: [tradingagents, finrobot, multi-agent, llm, financial-research, backtesting, transaction-costs, architecture, licensing]
+tags: [tradingagents, finrobot, multi-agent, llm, financial-research, backtesting, transaction-cost, architecture, licensing]
 evidence: practitioner
 sources:
   - "Xiao et al. (2025), TradingAgents: Multi-Agents LLM Financial Trading Framework, arXiv:2412.20138v7 (q-fin.TR, 03 Jun 2025; Tauric Research; Oral @ Multi-Agent AI in the Real World; CC BY 4.0)"

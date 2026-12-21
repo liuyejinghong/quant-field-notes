@@ -159,7 +159,6 @@ Deribit 官方 `Margin types and usage` 规范明确了 **Cross Portfolio Margin
 - [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](retail-zero-fee-market-making.md)
 - [OTC 外汇微结构：Last Look、聚合器泄漏与内部化](otc-fx-microstructure-last-look-and-internalization.md)
 - [永续资金费率、标记价格算法、ADL 与强平机制](perp-funding-mark-algorithm-design-and-adl.md)
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](perp-mechanics-mark-adl-margin.md)
 - [ETF 一二级市场套利与授权参与人（AP）申赎机制](../02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md)
 - [期权自动做市（OMM）：无套利 SVI 曲面、组合 Greeks 偏斜与 Mass Quote/MMP 保护](automated-option-market-making-svi-mass-quote-mmp.md)
 - [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](multi-venue-sor-latency-equalization-and-collateral-routing.md)

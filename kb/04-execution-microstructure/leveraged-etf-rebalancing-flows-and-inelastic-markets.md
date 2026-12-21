@@ -4,7 +4,7 @@ title: "杠杆 / 反向 ETF 尾盘再平衡流、跨资产耦合增益与非弹�
 domain: 04-execution-microstructure
 subdomain: auctions
 kind: concept
-markets: [equities, etfs, crypto-perp]
+markets: [equities, etf, crypto-perp]
 tags: [leveraged-etf, rebalancing, closing-auction, market-impact, inelastic-markets, coupled-gain-matrix, single-stock-etf, sunshine-trading]
 evidence: peer-reviewed
 sources:

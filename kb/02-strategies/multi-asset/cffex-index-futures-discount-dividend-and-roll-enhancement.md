@@ -4,7 +4,7 @@ title: "中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离�
 domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
-markets: [futures, equities]
+markets: [futures, equities, china-a]
 tags: [cffex, index-futures, basis-discount, dividend-adjustment, roll-yield, hedging-pressure, total-return-index, margin-drag, transaction-fee]
 evidence: practitioner
 sources:

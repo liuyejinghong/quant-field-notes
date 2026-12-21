@@ -137,7 +137,7 @@ $$E' = E - d \cdot C_{\text{col}},\qquad L' = \frac{N}{E'} \quad \text{s.t.} \qu
 
 ## 关联卡片
 
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](../04-execution-microstructure/perp-mechanics-mark-adl-margin.md)
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
 - [Perp DEX 协议级被动做市与清算国库：HLP、LLP、MegaVault 与 GMX V2 收益分解及坏账边界](../04-execution-microstructure/perp-dex-protocol-vaults-hlp-llp-megavault-gmx.md)
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](../04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md)
 - [链上交易基础设施防坑手册：授权钓鱼、稳定币脱锚/冻结、预言机、L2 排序器与跨链桥风险](../04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md)

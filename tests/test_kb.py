@@ -365,6 +365,62 @@ class TestKnowledgeBase(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn("CommonMark right-flanking bold bug", buf.getvalue())
 
+    def test_retrieval_and_structural_hygiene_regressions(self) -> None:
+        # 1. momentum and trend synonyms are separated
+        _, exp_mom = kb.expand_query_tokens("momentum")
+        self.assertIn("动量", exp_mom)
+        self.assertNotIn("trend", exp_mom)
+        self.assertNotIn("趋势", exp_mom)
+
+        # 2. cross-sectional momentum ranks equities cross-sectional momentum #1
+        csm_top3 = [c["id"] for _, c in kb.score_cards(self.cards, "cross-sectional momentum")[:3]]
+        self.assertEqual(csm_top3[0], "strat-cross-sectional-momentum")
+
+        # 3. Fama-MacBeth must not hit Ehlers MAMA/FAMA #1
+        fm_top5 = [c["id"] for _, c in kb.score_cards(self.cards, "Fama-MacBeth")[:5]]
+        self.assertNotIn("ind-ehlers-dsp-filters-and-cycles", fm_top5)
+
+        # 4. 因子分层回测 must not hit 分层回撤熔断 #1, while 分层回撤熔断 still ranks it #1
+        qbt_top5 = [c["id"] for _, c in kb.score_cards(self.cards, "因子分层回测")[:5]]
+        self.assertNotIn("risk-drawdown-circuit-breakers-and-exit", qbt_top5)
+        cb_top3 = [c["id"] for _, c in kb.score_cards(self.cards, "分层回撤熔断")[:3]]
+        self.assertEqual(cb_top3[0], "risk-drawdown-circuit-breakers-and-exit")
+
+        # 5. Structural hygiene invariants: 0 near_duplicate_tags, 0 missing subdomains, normalized markets
+        report = kb.run_doctor(REPO_ROOT)
+        near_dups = [w for w in report["warnings"] if w["code"] == "near_duplicate_tags"]
+        self.assertEqual(near_dups, [], f"Unexpected near_duplicate_tags: {near_dups}")
+        missing_sub = [c["path"] for c in self.cards if not c["subdomain"].strip()]
+        self.assertEqual(missing_sub, [], f"Cards missing subdomain: {missing_sub}")
+        bad_markets = [
+            (c["path"], c["markets"])
+            for c in self.cards
+            if "currencies" in c["markets"] or "etfs" in c["markets"]
+        ]
+        self.assertEqual(bad_markets, [], f"Unnormalized markets: {bad_markets}")
+
+    def test_slim_index_query_matches_collect_cards(self) -> None:
+        import contextlib, io, json
+
+        data = kb._load_fresh_index(REPO_ROOT)
+        self.assertTrue(data["cards"])
+        self.assertTrue(all("body" not in c for c in data["cards"]))
+
+        hydrated = kb._hydrate_bodies(data["cards"], REPO_ROOT)
+        for query in ("cross-sectional momentum", "止损 跳空 滑点", "VaR CVaR", "Collateral Haircut"):
+            full_hits = [(s, c["id"]) for s, c in kb.score_cards(self.cards, query)]
+            slim_hits = [(s, c["id"]) for s, c in kb.score_cards(hydrated, query)]
+            self.assertEqual(slim_hits, full_hits, f"Score mismatch on query '{query}'")
+
+        args = kb.build_parser().parse_args(["query", "cross-sectional momentum", "--top", "5", "--json"])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = kb.cmd_query(args, REPO_ROOT)
+        self.assertEqual(rc, 0)
+        cli_hits = [(item["score"], item["id"]) for item in json.loads(buf.getvalue())]
+        expected_hits = [(s, c["id"]) for s, c in kb.score_cards(self.cards, "cross-sectional momentum")[:5]]
+        self.assertEqual(cli_hits, expected_hits)
+
 
 if __name__ == "__main__":
     unittest.main()

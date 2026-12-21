@@ -2,7 +2,7 @@
 id: risk-carver-forecast-scaling-and-idm
 title: "Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架"
 domain: 05-risk-portfolio
-subdomain: sizing
+subdomain: position-sizing
 kind: concept
 markets: [futures, multi-asset, crypto-perp, equities]
 tags: [carver, forecast-scaling, idm, fdm, volatility-targeting, sizing]

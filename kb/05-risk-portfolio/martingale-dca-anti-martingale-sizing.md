@@ -2,7 +2,7 @@
 id: risk-martingale-dca-anti-martingale-sizing
 title: "马丁格尔、定投 DCA 与反马丁加仓：有限资金破产数学与生产去毒化"
 domain: 05-risk-portfolio
-subdomain: sizing
+subdomain: position-sizing
 kind: concept
 markets: [multi-asset, crypto-perp, crypto-spot, equities, futures]
 tags: [martingale, dca, dollar-cost-averaging, anti-martingale, pyramiding, gambler-ruin, position-sizing, negative-skew]

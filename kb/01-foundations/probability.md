@@ -2,6 +2,7 @@
 id: found-probability
 title: "交易者的概率论"
 domain: 01-foundations
+subdomain: probability
 kind: concept
 markets: [multi-asset]
 tags: [foundations, math, probability, bayesian-inference, fat-tails, expected-value, tail-dependence]

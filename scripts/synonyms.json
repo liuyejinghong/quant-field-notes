@@ -81,8 +81,10 @@
   ],
   [
     "momentum",
+    "动量"
+  ],
+  [
     "trend",
-    "动量",
     "趋势",
     "趋势跟踪"
   ],
@@ -172,7 +174,7 @@
     "cta",
     "cta-replication",
     "管理期货",
-    "危机",
+    "危机alpha",
     "carry-trend",
     "carry-plus-trend"
   ],
@@ -2821,5 +2823,22 @@
     "fmz",
     "information-sources",
     "online-communities"
+  ],
+  [
+    "ic",
+    "information-coefficient",
+    "信息系数"
+  ],
+  [
+    "分层回测",
+    "分位回测",
+    "quantile-sort",
+    "quintile-sort",
+    "quintile"
+  ],
+  [
+    "fama-macbeth",
+    "fama macbeth",
+    "两步截面回归"
   ]
 ]

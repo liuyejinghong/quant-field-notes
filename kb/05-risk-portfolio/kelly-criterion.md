@@ -2,6 +2,7 @@
 id: risk-kelly-criterion
 title: "凯利公式与机构仓位管理"
 domain: 05-risk-portfolio
+subdomain: position-sizing
 kind: concept
 markets: [multi-asset]
 tags: [risk, position-sizing, kelly-criterion, fractional-kelly, volatility-targeting, drawdown, leverage]

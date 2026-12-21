@@ -4,7 +4,7 @@ title: "自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩
 domain: 02-strategies
 subdomain: options-volatility
 kind: concept
-markets: [options, equities, futures]
+markets: [options, equities, futures, china-a]
 tags: [autocallable, snowball, barrier-options, dealer-hedging, structured-products, dividend-futures, correlation, crash-risk]
 evidence: peer-reviewed
 sources:

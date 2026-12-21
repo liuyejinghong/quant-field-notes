@@ -4,7 +4,7 @@ title: "A 股场内 ETF 与 LOF 套利微结构：PCF 四类现金替代、IOPV 
 domain: 02-strategies
 subdomain: market-microstructure
 kind: strategy
-markets: [equities]
+markets: [equities, china-a]
 tags: [etf-pcf, cash-substitution, iopv, nav-difference, lof, qdii, shenzhen-registry, subscription-cap, limit-up-basket, arbitrage-frictions]
 evidence: practitioner
 sources:

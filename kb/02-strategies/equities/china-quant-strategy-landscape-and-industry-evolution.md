@@ -4,7 +4,7 @@ title: "中国量化策略图谱：指增、中性、CTA、执行算法与 2024 
 domain: 02-strategies
 subdomain: equities
 kind: concept
-markets: [equities, futures]
+markets: [equities, futures, china-a]
 tags: [china-quant, index-enhancement, market-neutral, basis-discount, dma, microcap, snowball, cta, execution-algo, liquidity-crisis]
 evidence: empirical
 sources:

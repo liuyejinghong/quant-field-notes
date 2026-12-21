@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[maintain]`：完成 **结构与检索治理整包（Grok 9 项核验修复，全库净数 445 张 → 444 张，`index.json` 5.95 MiB → 0.96 MiB）**：
+  - **检索与同义词**：拆分 `momentum`/`trend`，新增 `ic`/`信息系数`、`分层回测`/`quantile-sort`、`fama-macbeth`/`两步截面回归` 并收窄 `危机`→`危机alpha`（334→338 组，2,166 词）；`scripts/kb.py` 增补连字符/下划线短语归一化、拆词权重降权（`0.35`）与无监督 CJK 跨词边界 bigram 降权（`0.15`），解决 `cross-sectional momentum`、`Fama-MacBeth` 与 `因子分层回测` 误命中。
+  - **元数据与命名**：清零 5 组单复数重复 tag（`doctor` 72→66 告警）、补齐 10 张（+新 IC 卡）缺失 `subdomain` 并归并 `portfolio`/`sizing`/`risk`、`markets` 统一 `currencies→fx`/`etfs→etf` 并为 13 张 A 股卡补 `china-a`、1 张港股卡补 `hk-equities`，对齐 5 处异常 ID 前缀（`exec-`/`risk-`/`ind-×3`）与 `README.md` `04` 领域名称。
+  - **索引瘦身与重复归并**：`index.json` 移除 `body`（**−83.9%**），`cmd_query()` 按 `path` 实时读取正文并保持 BM25 100% 一致；合并 `perp-mechanics-mark-adl-margin.md` 独有三套价格表/Mark EMA、阶梯 MMR 部分强平与 30%–50% 稳定币缓冲至 `perp-funding-mark-algorithm-design-and-adl.md`（190 行），更新 12 张外链与 `STYLES.md`（Web 端启用 `AliasRedirects` 保持旧 URL 跳转）。
+
 - **2026-12-21** `[expand]`：完成 **重叠标签 IC 序列自相关与 HAC 检验扫库（FxEmbed 长推文触发 + 文献 A1–A11 + 双轨盲审，全库 444 张 → 445 张，`STYLES.md` 100% 覆盖）**：
   - `found-overlapping-horizon-ic-hac-and-hansen-hodrick`（新建）：慢因子 × 重叠 $h$ 期标签下的二阶 MA($h-1$) 协方差与 VIF 闭式推导、Newey-West Bartlett 核低估偏差、Hansen-Hodrick (1980) 均匀截断与负方差守卫、`statsmodels` 源码默认差异审计，附纯 numpy/stdlib 可运行脚本与 4 张存量卡双向互链。
 

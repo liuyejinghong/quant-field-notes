@@ -2,7 +2,7 @@
 id: risk-mvo-shrinkage-and-black-litterman
 title: "均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型"
 domain: 05-risk-portfolio
-subdomain: portfolio
+subdomain: portfolio-construction
 kind: concept
 markets: [equities, multi-asset, futures]
 tags: [mvo, ledoit-wolf, shrinkage, black-litterman, covariance, portfolio]

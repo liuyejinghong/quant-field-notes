@@ -2,7 +2,7 @@
 id: risk-futures-and-margin-sizing
 title: "期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金"
 domain: 05-risk-portfolio
-subdomain: sizing
+subdomain: position-sizing
 kind: concept
 markets: [futures, crypto-perp]
 tags: [margin, leverage, futures, perpetuals, liquidation, sizing]

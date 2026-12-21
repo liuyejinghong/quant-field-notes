@@ -5,7 +5,7 @@ domain: 04-execution-microstructure
 subdomain: execution
 kind: concept
 markets: [crypto-perp, crypto-spot, equities]
-tags: [limit-order, maker-taker, execution, adverse-selection, queue-position, post-only, rate-limits]
+tags: [limit-order, maker-taker, execution, adverse-selection, queue-position, post-only, rate-limit]
 evidence: peer-reviewed
 sources:
   - "Cont, R. & Kukanov, A. (2017), Optimal order placement in limit order markets, Quantitative Finance 17(1):21–39"

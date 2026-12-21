@@ -4,7 +4,7 @@ title: "整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰�
 domain: 04-execution-microstructure
 subdomain: order-flow
 kind: concept
-markets: [equities, futures, currencies, crypto-perp]
+markets: [equities, futures, fx, crypto-perp]
 tags: [round-numbers, price-clustering, order-flow, breakout, liquidity-sweep, replenishment, ofi, open-interest]
 evidence: empirical
 sources:

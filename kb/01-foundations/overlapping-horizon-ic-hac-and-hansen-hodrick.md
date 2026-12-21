@@ -2,6 +2,7 @@
 id: found-overlapping-horizon-ic-hac-and-hansen-hodrick
 title: "重叠标签 IC 序列自相关、VIF 推导与 HAC 检验"
 domain: 01-foundations
+subdomain: statistics
 kind: concept
 markets: [crypto-perp, multi-asset]
 tags: [foundations, math, statistics, hypothesis-testing, overlapping-labels, hac, newey-west, hansen-hodrick]

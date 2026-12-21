@@ -1,10 +1,10 @@
 ---
-id: factor-gtja-alpha191-benchmark-and-operator-pitfalls
+id: ind-gtja-alpha191-benchmark-and-operator-pitfalls
 title: "GTJA Alpha191 短周期因子基准、算子口径陷阱与跨库复现边界"
 domain: 09-indicators-factors
 subdomain: alpha-factors
 kind: indicator
-markets: [equities]
+markets: [equities, china-a]
 tags: [gtja191, alpha191, formulaic-alpha, short-period, operators, sma, wma, decay-linear, sumac, operator-audit, cross-library]
 evidence: practitioner
 sources:

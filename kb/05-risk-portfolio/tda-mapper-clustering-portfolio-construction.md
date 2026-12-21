@@ -1,5 +1,5 @@
 ---
-id: port-tda-mapper-clustering-portfolio
+id: risk-tda-mapper-clustering-portfolio
 title: "拓扑数据分析（TDA）Mapper 聚类组合构建：PCA/UMAP 投影、DBSCAN 与层级配权"
 domain: 05-risk-portfolio
 subdomain: portfolio-construction

@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: fixed-income
 kind: strategy
 markets: [fixed-income, rates]
-tags: [treasury, auctions, when-issued, buyback, concession, tail, liquidity, fixed-income]
+tags: [treasury, auction, when-issued, buyback, concession, tail, liquidity, fixed-income]
 evidence: empirical
 sources:
   - "U.S. Department of the Treasury (1 May 2024), Quarterly Refunding Statement of Assistant Secretary for Financial Markets"

@@ -2,6 +2,7 @@
 id: bt-backtest-metrics
 title: "回测核心评估指标体系与解读陷阱"
 domain: 03-backtesting-validation
+subdomain: metrics
 kind: concept
 markets: [multi-asset, equities, futures, crypto-perp]
 tags: [backtesting, validation, sharpe-ratio, calmar, drawdown, t-statistic, turnover]

@@ -2,7 +2,7 @@
 id: risk-hierarchical-risk-parity-hrp
 title: "层次风险平价 HRP 与嵌套聚类优化 NCO"
 domain: 05-risk-portfolio
-subdomain: portfolio
+subdomain: portfolio-construction
 kind: concept
 markets: [multi-asset, equities, futures, crypto-perp]
 tags: [hrp, nco, risk-parity, clustering, covariance, portfolio]

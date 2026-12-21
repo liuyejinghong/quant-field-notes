@@ -2,7 +2,7 @@
 id: risk-correlation-breakdown-and-diversification
 title: "危机中的相关性趋 1 陷阱与真正低相关多策略组合构建"
 domain: 05-risk-portfolio
-subdomain: portfolio
+subdomain: portfolio-construction
 kind: pitfall
 markets: [multi-asset, equities, futures, crypto-perp]
 tags: [correlation, diversification, tail-dependence, regime-shift, portfolio]

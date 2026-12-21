@@ -2,6 +2,7 @@
 id: bt-twelve-backtest-pitfalls
 title: "12 个回测陷阱"
 domain: 03-backtesting-validation
+subdomain: pitfalls
 kind: pitfall
 markets: [multi-asset]
 tags: [backtesting, validation, twelve-backtest-pitfalls, data-snooping, reality-check]

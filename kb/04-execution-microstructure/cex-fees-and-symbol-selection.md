@@ -83,6 +83,6 @@ def compare_quote_venues(turnover_ann, sigma_ann, maker_ratio, f_maker_bps, f_ta
 - [Maker-First 被动限价执行与逆向选择](maker-first-and-adverse-selection.md)
 - [滑点分解与交易成本分析 TCA](slippage-decomposition-tca.md)
 - [市场冲击：Kyle Lambda、Amihud 与平方根律](market-impact-kyle-amihud-sqrt.md)
-- [永续合约机制：标记价格、ADL 与保证金](perp-mechanics-mark-adl-margin.md)
+- [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
 - [回测引擎真实度 6 大失真陷阱](../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [R-Breaker 日内突破与反转策略](../02-strategies/multi-asset/r-breaker.md)

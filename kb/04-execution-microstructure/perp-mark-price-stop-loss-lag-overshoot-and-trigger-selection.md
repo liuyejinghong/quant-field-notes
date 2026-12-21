@@ -120,7 +120,6 @@ for qw, cw, qc, co in [(0.20, 80, 0.05, 250),
 
 ## 关联卡片
 
-- [加密永续合约核心机制：指数价、标记价、自动减仓 ADL 与阶梯保证金](perp-mechanics-mark-adl-margin.md)
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](perp-funding-mark-algorithm-design-and-adl.md)
 - [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md)
 - [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)

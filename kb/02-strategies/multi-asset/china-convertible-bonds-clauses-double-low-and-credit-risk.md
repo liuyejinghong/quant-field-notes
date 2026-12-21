@@ -4,7 +4,7 @@ title: "A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博
 domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
-markets: [equities, fixed-income]
+markets: [equities, fixed-income, china-a]
 tags: [convertible-bond, china-a-shares, t-plus-0, forced-redemption, downward-reset, putback, double-low, credit-default, delisting]
 evidence: empirical
 sources:
