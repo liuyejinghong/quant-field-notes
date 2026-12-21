@@ -15,7 +15,7 @@
 - [sources/README.md](sources/README.md): External source registry and licenses.
 
 ## Knowledge Domains
-### 01-foundations — 数理基础与术语 (Foundations & Glossary) [25]
+### 01-foundations — 数理基础与术语 (Foundations & Glossary) [27]
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](kb/01-foundations/causal-factor-investing-and-debiased-ml.md): 因子研究的相关性不等于因果效应：混淆、碰撞与 M-bias 会让控制变量越加越错；DML 用 Neyman 正交得分与交叉拟合去除正则化偏差，ICP 用跨 regime 不变性做保守因果检验，但都不解决未观测时变混淆。
 - [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md): 金融特征高度共线会导致严重替代效应，稀释单个特征的树分裂权重；MDA 必须在样本外计算，而聚类特征重要性通过先分组再打乱解决共线性稀释问题。
 - [分数阶差分：在平稳性与历史记忆之间寻找平衡](kb/01-foundations/fractional-differentiation.md): 传统一阶整数差分虽能使价格序列平稳，却彻底抹去了长期支撑阻力与趋势记忆；固定窗口分数阶差分通过寻找最小平稳阶数 d*，同时保留最大历史记忆。
@@ -30,7 +30,9 @@
 - [术语表](kb/01-foundations/glossary.md): 用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。
 - [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md): 金融机器学习的核心瓶颈不是模型表达能力，而是极低信噪比、非平稳性与标签重叠泄露；胜负取决于正则化、Purged/Embargoed 验证与扣费后净夏普，而非训练准确率。
 - [交易者的概率论](kb/01-foundations/probability.md): 交易是在厚尾、非遍历且相关系数随时坍缩的环境中反复下注；理解贝叶斯基准率、净期望值、幂律尾指数与危机尾部相关性，才能避免把假阳性当优势、把高斯分布当风控。
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](kb/01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md): 分层组合排序刻画单调性与非线性，Fama-MacBeth 两步回归估计线性风险溢价；两者分别受微盘/断点与 Shanken 误差变量、NW/HH 重叠修正和多重检验约束。
 - [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](kb/01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md): 重叠 h 期标签使慢因子 IC 序列呈 MA(h-1) 自相关，VIF 闭式放大朴素 t 方差，误报率可超 60%；应改用 Bartlett HAC 或带负方差守卫的 Hansen-Hodrick。
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](kb/01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md): 金融面板残差常同时有公司序列相关与时间共同冲击；先定固定效应，再按误差结构选公司/时间/双向聚类或 DK，小簇数与非正定必须守卫。
 - [交易者的统计学](kb/01-foundations/statistics.md): 量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。
 - [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md): 伊藤引理因布朗运动的非零二次变差产生额外的二阶凸性项，这既是几何布朗运动对数收益产生波动率拖拽的根源，也是期权 Gamma 定价的数学基石。
 - [极值理论 EVT、肥尾分布与 Copula 尾部相依](kb/01-foundations/extreme-value-theory-and-copulas.md): 金融资产崩盘由极值而非均值主导；极值理论通过 POT/GPD 直接建模尾部形状参数，而 Copula 揭示为何平时不相关的资产会在危机时同时暴跌。

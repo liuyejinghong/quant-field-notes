@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "fingerprint": "585282a838f88c30",
-  "card_count": 448,
+  "fingerprint": "79862722b7102a26",
+  "card_count": 450,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
       "en": "Foundations & Glossary",
-      "count": 25
+      "count": 27
     },
     "02-strategies": {
       "zh": "策略家族百科",
@@ -141,6 +141,54 @@
         "3. Johansen 检验（多资产与无方向偏差）",
         "实战应用",
         "失效方式与常见误区",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "found-cross-sectional-factor-testing-fama-macbeth",
+      "title": "横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正",
+      "domain": "01-foundations",
+      "subdomain": "statistics",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "multi-asset"
+      ],
+      "tags": [
+        "cross-section",
+        "factor-testing",
+        "portfolio-sorts",
+        "fama-macbeth",
+        "shanken",
+        "newey-west",
+        "quantile-sort",
+        "multiple-testing"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Fama, E. F., & MacBeth, J. D. (1973). Risk, Return, and Equilibrium: Empirical Tests. Journal of Political Economy 81(3), 607-636. DOI: 10.1086/260061.",
+        "Shanken, J. (1992). On the Estimation of Beta-Pricing Models. The Review of Financial Studies 5(1), 1-33. DOI: 10.1093/rfs/5.1.1.",
+        "Shanken, J., & Zhou, G. (2007). Estimating and Testing Beta Pricing Models: Alternative Methods and their Performance in Simulations. Journal of Financial Economics 84(1), 40-86. DOI: 10.1016/j.jfineco.2006.02.003.",
+        "Hou, K., Xue, C., & Zhang, L. (2020). Replicating Anomalies. The Review of Financial Studies 33(5), 2019-2133. DOI: 10.1093/rfs/hhy131.",
+        "Patton, A. J., & Timmermann, A. (2010). Monotonicity in asset returns: New tests with applications to the term structure, the CAPM, and portfolio sorts. Journal of Financial Economics 98(3), 605-625. DOI: 10.1016/j.jfineco.2010.06.006.",
+        "Gow, I. D., Ormazabal, G., & Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in Accounting Research. The Accounting Review 85(2), 483-512. DOI: 10.2308/accr.2010.85.2.483.",
+        "Jagannathan, R., & Wang, Z. (1998). An Asymptotic Theory for Estimating Beta-Pricing Models Using Cross-Sectional Regression. The Journal of Finance 53(4), 1285-1309. DOI: 10.1111/0022-1082.00053.",
+        "Newey, W. K., & West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. Econometrica 55(3), 703-708. DOI: 10.2307/1913610.",
+        "Hansen, L. P., & Hodrick, R. J. (1980). Forward Exchange Rates as Optimal Predictors of Future Spot Rates: An Econometric Analysis. Journal of Political Economy 88(5), 829-853. DOI: 10.1086/260910.",
+        "Cochrane, J. H. (2005). Asset Pricing, Revised Edition. Princeton University Press. ISBN: 9780691121376."
+      ],
+      "updated": "2026-12-21",
+      "summary": "分层组合排序刻画单调性与非线性，Fama-MacBeth 两步回归估计线性风险溢价；两者分别受微盘/断点与 Shanken 误差变量、NW/HH 重叠修正和多重检验约束。",
+      "path": "kb/01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md",
+      "lines": 282,
+      "headings": [
+        "1. 分层组合排序：单变量、双变量与断点口径",
+        "2. Fama-MacBeth 两步截面回归",
+        "3. Shanken（1992）误差变量修正与结构边界",
+        "4. 重叠收益、NW/HH 与 Gow 警示",
+        "5. 分层组合、FM 与横截面 IC 的取舍矩阵",
+        "6. 可运行纯 numpy/stdlib 参考脚本",
+        "7. 失效方式与边界",
         "关联卡片"
       ]
     },
@@ -678,7 +726,7 @@
       "updated": "2026-12-21",
       "summary": "重叠 h 期标签使慢因子 IC 序列呈 MA(h-1) 自相关，VIF 闭式放大朴素 t 方差，误报率可超 60%；应改用 Bartlett HAC 或带负方差守卫的 Hansen-Hodrick。",
       "path": "kb/01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md",
-      "lines": 229,
+      "lines": 231,
       "headings": [
         "1. 设定：重叠标签下的 IC 序列",
         "2. 闭式自协方差与方差膨胀因子",
@@ -687,6 +735,53 @@
         "5. 检验功效与非重叠抽样的代价",
         "6. 可复现 Python 实现",
         "7. 失效方式与适用边界",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "found-panel-standard-errors-clustering-and-driscoll-kraay",
+      "title": "面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC",
+      "domain": "01-foundations",
+      "subdomain": "statistics",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "multi-asset"
+      ],
+      "tags": [
+        "panel-data",
+        "clustered-standard-errors",
+        "two-way-clustering",
+        "driscoll-kraay",
+        "petersen",
+        "newey-west",
+        "fama-macbeth",
+        "cluster-bootstrap"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Petersen, M. A. (2009). Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches. The Review of Financial Studies 22(1), 435-480. DOI: 10.1093/rfs/hhn053.",
+        "Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust Inference With Multiway Clustering. Journal of Business & Economic Statistics 29(2), 238-249. DOI: 10.1198/jbes.2010.07136.",
+        "Thompson, S. B. (2011). Simple Formulas for Standard Errors That Cluster by Both Firm and Time. Journal of Financial Economics 99(1), 1-10. DOI: 10.1016/j.jfineco.2010.08.016.",
+        "Driscoll, J. C., & Kraay, A. C. (1998). Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data. The Review of Economics and Statistics 80(4), 549-560. DOI: 10.1162/003465398557825.",
+        "Hoechle, D. (2007). Robust Standard Errors for Panel Regressions with Cross-Sectional Dependence. The Stata Journal 7(3), 281-312. DOI: 10.1177/1536867X0700700301.",
+        "Gow, I. D., Ormazabal, G., & Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in Accounting Research. The Accounting Review 85(2), 483-512. DOI: 10.2308/accr.2010.85.2.483.",
+        "Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2008). Bootstrap-Based Improvements for Inference with Clustered Errors. The Review of Economics and Statistics 90(3), 414-427. DOI: 10.1162/rest.90.3.414.",
+        "Newey, W. K., & West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. Econometrica 55(3), 703-708. DOI: 10.2307/1913610.",
+        "Hansen, L. P., & Hodrick, R. J. (1980). Forward Exchange Rates as Optimal Predictors of Future Spot Rates: An Econometric Analysis. Journal of Political Economy 88(5), 829-853. DOI: 10.1086/260910."
+      ],
+      "updated": "2026-12-21",
+      "summary": "金融面板残差常同时有公司序列相关与时间共同冲击；先定固定效应，再按误差结构选公司/时间/双向聚类或 DK，小簇数与非正定必须守卫。",
+      "path": "kb/01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md",
+      "lines": 272,
+      "headings": [
+        "1. Petersen 四类误差结构与 42% 调查比例",
+        "2. 四类标准误与双向聚类容斥",
+        "3. Driscoll-Kraay 时空 HAC 与非平衡扩展",
+        "4. 实务决策树",
+        "5. 与 FM+NW 的对比边界",
+        "6. 可运行纯 numpy/stdlib 面板仿真",
+        "7. 失效方式与边界",
         "关联卡片"
       ]
     },
@@ -842,7 +937,7 @@
       "updated": "2026-12-20",
       "summary": "量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。",
       "path": "kb/01-foundations/statistics.md",
-      "lines": 102,
+      "lines": 104,
       "headings": [
         "核心公式与统计直觉",
         "1. 大数定律、中心极限定理与有效样本量",
@@ -3219,7 +3314,7 @@
       "updated": "2026-12-11",
       "summary": "EMN 只承担特质风险：用协方差因子分解 V = XFX' + D 剥离因子暴露，把 alpha 按 IC 与特质波动率标定，再按逆特质波动率定仓；组合端因子约束与信号端残差化不等价，空头券源与借券费决定真实容量。",
       "path": "kb/02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md",
-      "lines": 129,
+      "lines": 131,
       "headings": [
         "1. 因子风险与特质风险的分解",
         "EMN 的损益拆解",
@@ -7059,7 +7154,7 @@
       "updated": "2026-12-20",
       "summary": "单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。",
       "path": "kb/03-backtesting-validation/backtest-metrics.md",
-      "lines": 70,
+      "lines": 72,
       "headings": [
         "1. 四维核心指标速查表",
         "2. 回测结果对照审读流程",
@@ -16416,7 +16511,7 @@
       "updated": "2026-12-11",
       "summary": "Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。",
       "path": "kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md",
-      "lines": 94,
+      "lines": 96,
       "headings": [
         "1. 两篇论文与关键数据",
         "2. 为什么断点与加权方式决定结论",
@@ -18340,7 +18435,7 @@
       "updated": "2026-12-19",
       "summary": "因子从原始值到权重的流水线顺序固定：无穷处理 → 去极值 → 标准化 → 再标准化 → 缺失填充 → 中性化 → 合成；填 0 仅在标准化后才是中性，IC 与 ICIR 是流水线的体检指标而不是优化目标。",
       "path": "kb/09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md",
-      "lines": 125,
+      "lines": 127,
       "headings": [
         "1. 流水线七步与参考实现",
         "2. 顺序陷阱：三个\"看起来等价\"的做法",

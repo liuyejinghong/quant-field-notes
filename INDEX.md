@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **448** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **450** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -14,7 +14,7 @@ python3 scripts/kb.py map
 
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
-| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 25 |
+| `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 27 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 136 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (307) · `crypto-perp` (223) · `futures` (219) · `multi-asset` (166) · `crypto-spot` (128) · `options` (60) · `fx` (52) · `commodities` (18) · `defi` (18) · `fixed-income` (14) · `china-a` (13) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (160) · `strategy` (117) · `architecture` (73) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (309) · `crypto-perp` (223) · `futures` (219) · `multi-asset` (168) · `crypto-spot` (128) · `options` (60) · `fx` (52) · `commodities` (18) · `defi` (18) · `fixed-income` (14) · `china-a` (13) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (162) · `strategy` (117) · `architecture` (73) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -49,7 +49,9 @@ python3 scripts/kb.py map
 | [术语表](kb/01-foundations/glossary.md) | `glossary` | `glossary` | `peer-reviewed` | 用平实的语言下定义。词条保留英文原名，方便你在英文资料中查找。 |
 | [交易者的机器学习（不自欺版）](kb/01-foundations/machine-learning.md) | `machine-learning` | `concept` | `peer-reviewed` | 金融机器学习的核心瓶颈不是模型表达能力，而是极低信噪比、非平稳性与标签重叠泄露；胜负取决于正则化、Purged/Embargoed 验证与扣费后净夏普，而非训练准确率。 |
 | [交易者的概率论](kb/01-foundations/probability.md) | `probability` | `concept` | `peer-reviewed` | 交易是在厚尾、非遍历且相关系数随时坍缩的环境中反复下注；理解贝叶斯基准率、净期望值、幂律尾指数与危机尾部相关性，才能避免把假阳性当优势、把高斯分布当风控。 |
+| [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](kb/01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md) | `statistics` | `concept` | `peer-reviewed` | 分层组合排序刻画单调性与非线性，Fama-MacBeth 两步回归估计线性风险溢价；两者分别受微盘/断点与 Shanken 误差变量、NW/HH 重叠修正和多重检验约束。 |
 | [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](kb/01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md) | `statistics` | `concept` | `peer-reviewed` | 重叠 h 期标签使慢因子 IC 序列呈 MA(h-1) 自相关，VIF 闭式放大朴素 t 方差，误报率可超 60%；应改用 Bartlett HAC 或带负方差守卫的 Hansen-Hodrick。 |
+| [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](kb/01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md) | `statistics` | `concept` | `peer-reviewed` | 金融面板残差常同时有公司序列相关与时间共同冲击；先定固定效应，再按误差结构选公司/时间/双向聚类或 DK，小簇数与非正定必须守卫。 |
 | [交易者的统计学](kb/01-foundations/statistics.md) | `statistics` | `concept` | `peer-reviewed` | 量化统计学的核心不是算均值，而是回答策略超额收益能否穿透采样噪声、序列自相关与多重检验通胀；单因子 t>2 已不够，多轮搜索后门槛须抬升至 t>3 乃至 DSR 检验。 |
 | [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md) | `stochastic` | `concept` | `peer-reviewed` | 伊藤引理因布朗运动的非零二次变差产生额外的二阶凸性项，这既是几何布朗运动对数收益产生波动率拖拽的根源，也是期权 Gamma 定价的数学基石。 |
 | [极值理论 EVT、肥尾分布与 Copula 尾部相依](kb/01-foundations/extreme-value-theory-and-copulas.md) | `tail-risk` | `concept` | `peer-reviewed` | 金融资产崩盘由极值而非均值主导；极值理论通过 POT/GPD 直接建模尾部形状参数，而 Copula 揭示为何平时不相关的资产会在危机时同时暴跌。 |

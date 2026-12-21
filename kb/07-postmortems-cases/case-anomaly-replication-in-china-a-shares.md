@@ -92,3 +92,5 @@ summary: "Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露](../04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md)
 - [A 股北向资金与两融因子的 2024 披露断档、做空约束八步收紧与因子退役](../09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md)
 - [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](../01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md)
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](../01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md)

@@ -127,3 +127,5 @@ $$\left(\text{SR}^{*}_{\text{MN}}\right)^{2}=\alpha^{\top}\Delta^{-1}\alpha-\fra
 - [案例尸检：2007 年 8 月量化地震](../../07-postmortems-cases/case-quant-quake-2007.md)
 - [主动管理基本定律与有效下注宽度](../../05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md)
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book 与单一大模型池](../../06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md)
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](../../01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md)
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](../../01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md)

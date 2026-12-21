@@ -2,8 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（448 篇）
+## Unreleased · 2026-12-21（450 篇）
 
+- **新增（横截面因子检验：分层组合排序、Fama-MacBeth 与 Shanken 修正）**：`found-cross-sectional-factor-testing-fama-macbeth`（补齐独立/条件排序、NYSE 断点、HXZ 2020 失败率、FM 两步回归与 Shanken 一阶段残差 $\hat\Sigma_\varepsilon$ 修正，附纯 Python 实现，填平 `Fama-MacBeth` / `因子分层回测` 检索空白）
+- **新增（面板标准误：Petersen、双向聚类与 Driscoll-Kraay）**：`found-panel-standard-errors-clustering-and-driscoll-kraay`（四类误差结构、双向聚类容斥与非正定守卫、小簇数 bootstrap-t、DK 时空 HAC 与永久公司效应边界，附完整面板仿真脚本）
 - **新增（0DTE 买方执行与凸性叠加）**：`strat-0dte-buyer-execution-premium-budget-and-convexity`（权利金预算置换正股止损、限价执行与 SPX 破翼蝶式回测审读，practitioner 自述）
 - **新增（多策略资金池复利分叉与非复利回撤）**：`risk-capital-pool-compounding-and-noncompounding-drawdown`（独立子账 vs 共享权益池算例、亏损杠杆上升警示与固定本金回撤可破 −100% 口径）
 - **新增（策略搜索目标函数套利与投研审计轨迹）**：`wf-strategy-search-objective-gaming-and-audit-trail`（3 亿策略利润/闭仓回撤漏洞、LLM 第二大脑工作流与动态标的池变更账本）

@@ -68,3 +68,5 @@ summary: "单看年化收益或毛夏普毫无意义；严谨的回测评审必�
 - [PEG-Bench 审计：预测排名、扣费后行动映射与代理分数边界](peg-bench-forecast-to-action-ranking-audit.md)
 - [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](../01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md)
 - [多策略资金池复利分叉与非复利回撤口径](../05-risk-portfolio/capital-pool-compounding-and-noncompounding-drawdown.md)
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](../01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md)
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](../01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md)

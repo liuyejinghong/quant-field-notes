@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **P1/P2 核心方法论扫库（分层组合排序/Fama-MacBeth 与 Petersen/双向聚类/Driscoll-Kraay，文献 M1–M15 + Shanken & Zhou 2007，双轨盲审，全库 448 张 → 450 张，`STYLES.md` 100% 覆盖）**：
+  - `found-cross-sectional-factor-testing-fama-macbeth`（新建）：单/双变量独立与条件排序、NYSE 断点与微盘放大（HXZ 2020）、Patton & Timmermann 单调性、Fama-MacBeth (1973) 两步回归与 Shanken (1992) 一阶段残差 $\hat\Sigma_\varepsilon$ EIV 修正，附纯 Python 参考代码。
+  - `found-panel-standard-errors-clustering-and-driscoll-kraay`（新建）：Petersen (2009) 四类误差结构、CGM (2011)/Thompson (2011) 双向聚类容斥与非半正定守卫、CGM (2008) 小簇数 bootstrap-t、Driscoll & Kraay (1998) 时空 HAC 与永久公司效应 $O(1/N)$ 边界，附 Monte Carlo 仿真与 6 处存量卡双向回链。
+
 - **2026-12-21** `[expand]`：完成 **Grok 筛选 X/Twitter 量化实战干货扫库（24/24 原文经 `fxembed-x` 抓取核验 + 3 路双轨盲审，全库 444 张 → 448 张，`STYLES.md` 100% 覆盖）**：
   - `strat-0dte-buyer-execution-premium-budget-and-convexity`（新建）：0DTE 买方限价执行、权利金预算置换正股止损买凸性与 SPX 破翼蝶式回测审读（practitioner 自述）。
   - `risk-capital-pool-compounding-and-noncompounding-drawdown`（新建）：2× 杠杆下独立子账户复利 vs 共享权益池分叉（含纯 Python 验算与亏损杠杆上升警示）及固定本金非复利回撤口径（可超 −100%）。

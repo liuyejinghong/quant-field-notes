@@ -123,3 +123,5 @@ $$\text{IC}_t = \rho_S\left(\mathbf{f}_t,\ \mathbf{r}_{t \to t+k}\right), \qquad
 - [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)
 - [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
 - [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](../01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md)
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](../01-foundations/cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md)
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](../01-foundations/panel-standard-errors-clustering-and-driscoll-kraay.md)

@@ -100,3 +100,5 @@ def psr_and_se(returns, sr_benchmark=0.0):
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](causal-factor-investing-and-debiased-ml.md)
 - [重叠标签 IC 序列自相关、VIF 推导与 HAC 检验](overlapping-horizon-ic-hac-and-hansen-hodrick.md)
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md)
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](panel-standard-errors-clustering-and-driscoll-kraay.md)

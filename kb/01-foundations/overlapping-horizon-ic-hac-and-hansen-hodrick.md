@@ -227,3 +227,5 @@ def nonoverlap_tstat(ic, h):
 - [回测核心评估指标体系与解读陷阱](../03-backtesting-validation/backtest-metrics.md)
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)
 - [公式化因子自动挖掘（GP / RL / LLM）：搜索空间、奖励设计与多重检验陷阱](../09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md)
+- [横截面因子检验：分层组合排序、Fama-MacBeth 两步回归与 Shanken 修正](cross-sectional-factor-testing-quantile-sort-and-fama-macbeth.md)
+- [面板标准误：Petersen 误差结构、双向聚类与 Driscoll-Kraay 时空 HAC](panel-standard-errors-clustering-and-driscoll-kraay.md)
