@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "79862722b7102a26",
-  "card_count": 450,
+  "fingerprint": "9334eec1cb724d03",
+  "card_count": 457,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 136
+      "count": 141
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -26,12 +26,12 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 33
+      "count": 34
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 70
+      "count": 71
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -2567,6 +2567,47 @@
       ]
     },
     {
+      "id": "strat-analyst-estimate-revisions",
+      "title": "分析师预期修正：一致预期、个体分析师同人匹配与评级调整",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "analyst-revisions",
+        "earnings-estimates",
+        "consensus",
+        "rating-changes",
+        "pit-data"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Chan, L. K. C., Jegadeesh, N. & Lakonishok, J. (1996). *Momentum Strategies.* Journal of Finance, 51(5), 1681–1713; NBER Working Paper 5375 (Dec 1995).",
+        "天风证券研究所，缪铃凯、吴先兴（2020-09-14），《分析师预期调整全解析——从因子、事件到组合》，BigQuant 解析页（secondary，券商回测，无公开代码）",
+        "中信建投证券研究发展部，丁鲁明、陈升锐（2020-01-17），《分析师预期修正动量效应选股策略——因子深度研究系列》，BigQuant 解析页（secondary，券商回测，无公开代码）",
+        "方正证券，曹春晓（2023-07-18），《剥离分析师预期调整中的动量效应与真知灼见因子构建》，多因子选股系列研究之十二，检索片段（unverified，未读原文）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "分析师预期修正（一致预期/个体分析师/评级调整）是覆盖非财报月的前瞻信号，但与季度 SUE 的独立增量仍待补英文经典；A 股券商回测强但仅二手摘要且无公开代码，核心风险在 PIT 入库时点、复权口径与 2020 后衰减待核。",
+      "path": "kb/02-strategies/equities/analyst-estimate-revisions.md",
+      "lines": 109,
+      "headings": [
+        "核心机制与经典锚点",
+        "与 PEAD / SUE 的信号区分",
+        "A 股券商实证汇总（secondary，BigQuant 解析页，无公开代码）",
+        "天风证券（2020-09-14）：预期调整全解析",
+        "中信建投（2020-01-17）：预期修正动量效应",
+        "PIT 入库时点陷阱与 2020 后衰减待核边界",
+        "常见 PIT 与数据陷阱",
+        "2020 年后衰减：开放待核问题",
+        "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-asset-growth",
       "title": "资产增长效应",
       "domain": "02-strategies",
@@ -2589,15 +2630,18 @@
         "Cooper, M. J., Gulen, H. & Schill, M. J. (2008). *Asset Growth and the Cross-Section of Stock Returns.* Journal of Finance, 63(4).",
         "Fama, E. F. & French, K. R. (2015). *A Five-Factor Asset Pricing Model.* Journal of Financial Economics, 116(1).",
         "Hou, K., Xue, C. & Zhang, L. (2015). *Digesting Anomalies: An Investment Approach.* Review of Financial Studies, 28(3).",
+        "Pontiff, J. & Woodgate, A. (2008). *Share Issuance and Cross-Sectional Returns.* Journal of Finance, 63(2), 921–945.",
+        "FidetoLabs (2026-10-14). *Buybacks minus heavy issuers: the anomaly that survived publication.* https://www.fidetolabs.com/out-of-sample/net-share-issuance-holdout（primary，预注册留出期全文数据）",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "总资产同比激进扩张的企业后续长期跑输保守扩张企业，构成 FF5 投资因子 CMA 与 q 因子模型核心，但实盘须区分内生高回报再投资与外延股权融资扩张，并严防小盘集中与行业偏置。",
       "path": "kb/02-strategies/equities/asset-growth.md",
-      "lines": 86,
+      "lines": 92,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
+        "净股票发行（NSI）的预注册留出期证据",
         "PIT 滞后处理、中性化与组合构造",
         "衰减、拥挤度与交易摩擦现实",
         "失效方式与反面证据",
@@ -2881,10 +2925,10 @@
         "Li, Z., Liu, L. X., Liu, X. & Wei, K. C. J. (2024). *Replicating and Digesting Anomalies in the Chinese A-Share Market.* Management Science, 70(8), 5066–5090. DOI: 10.1287/mnsc.2023.4904",
         "Liu, J., Stambaugh, R. F. & Yuan, Y. (2019). *Size and Value in China.* Journal of Financial Economics, 134(1), 48–69. DOI: 10.1016/j.jfineco.2019.03.008"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。",
       "path": "kb/02-strategies/equities/cross-sectional-momentum.md",
-      "lines": 89,
+      "lines": 90,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号与数学定义",
@@ -3014,6 +3058,45 @@
       ]
     },
     {
+      "id": "strat-factor-momentum-and-timing-rulers",
+      "title": "因子动量与因子择时标尺：时序因子动量、估值逆向择时与拥挤度",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "factor-momentum",
+        "time-series-momentum",
+        "factor-timing",
+        "crowding",
+        "factor-dispersion"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Ehsani, S. & Linnainmaa, J. T. (2019). *Factor Momentum and the Momentum Factor.* NBER Working Paper 25551, DOI 10.3386/w25551; published Journal of Finance, 77(3), 1877–1919 (2022).",
+        "Gupta, T. & Kelly, B. (2019). *Factor Momentum Everywhere.* Journal of Portfolio Management, 45(3), 13–36.",
+        "Asness, C., Chandra, S., Ilmanen, A. & Israel, R. (2017). *Contrarian Factor Timing is Deceptively Difficult.* Journal of Portfolio Management, 43(5), 72–87.（secondary，库内综述）",
+        "Haddad, V., Kozak, S. & Santosh, S. (2020). *Factor Timing.* Review of Financial Studies, 33(5), 1980–2018.（secondary，库内综述）",
+        "国盛证券研究所，林志朋、刘富兵（2019-03-11），《量化专题报告：因子择时的三个标尺——因子动量、因子离散度与因子拥挤度》，BigQuant 解析页（secondary，券商回测，无公开代码）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "因子收益存在正自相关，低参数时序因子动量可行并部分解释个股动量；其夏普低于静态等权 65 因子（0.84 vs 1.07），但对等权组合仍有 10.3%/年显著 alpha（t=4.6），应叠加而非替代；A 股三标尺仅作打折对照。",
+      "path": "kb/02-strategies/equities/factor-momentum-and-timing-rulers.md",
+      "lines": 107,
+      "headings": [
+        "核心理论与全球 peer-reviewed 实证",
+        "Ehsani–Linnainmaa：因子自相关与个股动量的再解释",
+        "Gupta–Kelly：65 个美股特征因子的时序动量",
+        "与“因子择时要谨慎”观点的张力与调和",
+        "A 股券商实证对照（secondary，券商回测，打折阅读）",
+        "失效方式、边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-industry-momentum",
       "title": "行业 / 板块动量",
       "domain": "02-strategies",
@@ -3132,6 +3215,44 @@
       ]
     },
     {
+      "id": "strat-intramonth-momentum-cycle",
+      "title": "月内动量周期（Intramonth Momentum Cycle）",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "momentum",
+        "calendar-anomaly",
+        "intramonth",
+        "sector-etf",
+        "replication",
+        "out-of-sample",
+        "turnover"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Nathan, Suominen & Tasa (2026-11-06 版), The Intramonth Momentum Cycle, SSRN 6426026, https://danielrnathan.com/assets/pdf/The_Intramonth_Momentum_Cycle.pdf（preprint；公开 PDF；primary）",
+        "Fx2Owl (2026-11-27), Six days a month, https://fx2owl.com/research/intramonth-momentum-six-days（独立复核；仅读到 Internet Appendix；primary）",
+        "Vojtko & Dujava (2026-08-20), Sectoral Intramonth Momentum Cycle, SSRN 7313598（preprint，1998-12 至 2026-06；行业 ETF 三腿设计 primary）",
+        "Quantpedia (2026), Sectoral Intramonth Momentum Cycle, https://quantpedia.com/sectoral-intramonth-momentum-cycle（secondary 汇总）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "月内动量周期把美股动量策略的累积超额收益集中在月末前 4 天结束的 6 日窗口（D-10..D-5）；原论文称 1980–2025 占动量溢价 63%（基准化 47–48%）、2002 年以来几乎全部；但 2013 年后行业 ETF 版扣 2bp 仅 1.05%/年、Sharpe 0.12。",
+      "path": "kb/02-strategies/equities/intramonth-momentum-cycle.md",
+      "lines": 107,
+      "headings": [
+        "1. 精确定义：PreTOM 窗口与 TOTM 的区别",
+        "2. 原论文声称（2026-11-06 版）",
+        "3. Fx2Owl 独立复核：价差高度集中在 2002 年后",
+        "4. 行业 ETF 复现与扣费后的衰减",
+        "5. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-kalman-filter-pairs-trading",
       "title": "卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整",
       "domain": "02-strategies",
@@ -3205,6 +3326,41 @@
         "3. 工程化落地与 PIT 合规红线",
         "QC 实现：Brain 文本相似度与 Sharpe 优化器（2020-01 至 2026-06）",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-liquidity-risk-pastor-stambaugh",
+      "title": "流动性风险定价（Pástor–Stambaugh）：聚合流动性创新与系统性流动性 beta",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "liquidity-risk",
+        "pastor-stambaugh",
+        "aggregate-liquidity",
+        "liquidity-beta",
+        "asset-pricing"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Pástor, Ľ. & Stambaugh, R. F. (2003). *Liquidity Risk and Expected Stock Returns.* Journal of Political Economy, 111(3), 642–685; NBER w8462 (Sep 2001).",
+        "Pástor, Ľ. & Stambaugh, R. F. (2003), official liquidity data file liq_data_1962_2025.txt (updated through Dec 2025), https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/liq_data_1962_2025.txt（primary；本库 Python 核验计算）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "市场流动性是定价状态变量：对聚合流动性创新敏感度高的股票要求约 7.5%/年溢价（1966–1999 四因子调整），但依赖 1962–1999 美股样本与复杂日频回归；官方数据已更新至 2025-12 且 LIQ_V 为简化 traded 口径。",
+      "path": "kb/02-strategies/equities/liquidity-risk-pastor-stambaugh.md",
+      "lines": 111,
+      "headings": [
+        "定价理论与核心公式",
+        "原论文实证（流动性序列 1962-08 至 1999-12；组合检验 1966–1999）",
+        "官方 Wharton 数据实测更新至 2025-12（本库核验计算）",
+        "与 Amihud / 冲击成本的严格区分",
+        "失效方式、边界与风险",
         "关联卡片"
       ]
     },
@@ -3377,6 +3533,43 @@
         "6. 收缩与不确定性纪律",
         "7. 可执行数值核验",
         "8. 失效边界与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-net-share-issuance-and-preregistered-holdout",
+      "title": "净股票发行与预注册留出期：回购多、大额增发空的样本外检验",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "net-share-issuance",
+        "buyback",
+        "share-issuance",
+        "out-of-sample",
+        "preregistration"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Pontiff, J. & Woodgate, A. (2008). *Share Issuance and Cross-Sectional Returns.* Journal of Finance, 63(2), 921–945.",
+        "FidetoLabs (2026-10-14). *Buybacks minus heavy issuers: the anomaly that survived publication.* https://www.fidetolabs.com/out-of-sample/net-share-issuance-holdout（primary，预注册留出期全文数据；FidetoLabs 为非同行评审独立研究博客，预注册为作者自述、无第三方登记与时间戳）",
+        "FidetoLabs (2026-08-23). *For eighty years the US market paid nothing except at the turn of the month. Then it stopped.* https://www.fidetolabs.com/out-of-sample/turn-of-the-month-effect（primary，预注册留出期）",
+        "FidetoLabs (2026-08-30). *A factor with a 0.90 Sharpe ratio that breaks even at 7 basis points.* https://www.fidetolabs.com/out-of-sample/short-term-reversal-decay（primary，预注册留出期）",
+        "FidetoLabs out-of-sample index, https://www.fidetolabs.com/out-of-sample（primary，8 篇系列索引摘要；其余 5 篇仅读索引摘要；FidetoLabs 为非同行评审独立研究博客，预注册为作者自述、无第三方登记与时间戳）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "Pontiff–Woodgate 净股票发行异象在 FidetoLabs 预注册留出期（2008-04 至 2026-08）通过：FF3 alpha 0.61%/月 t=2.54，保留 94%；但 >85% 来自空头、FF5 解释约 40%、裸收益不显著且未计借券费，独立多空仍待定。",
+      "path": "kb/02-strategies/equities/net-share-issuance-and-preregistered-holdout.md",
+      "lines": 110,
+      "headings": [
+        "理论与基准：发行/回购的择时信号",
+        "FidetoLabs 预注册留出期复现（2026-10-14）",
+        "深挖：FidetoLabs 预注册留出期系列全景对照（截至 2026-10）",
+        "失效方式、边界与风险",
         "关联卡片"
       ]
     },
@@ -3696,10 +3889,10 @@
         "Martineau, C. (2022). *Rest in Peace Post-Earnings Announcement Drift.* Critical Finance Review, 11(3–4).",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "盈余超预期后的价格漂移源于投资者对季度盈余自相关的反应不足与有限注意力，但现代美股大盘股漂移已基本在公告当日消化完毕，残余 Alpha 高度集中于中小盘、高交易摩擦与营收/指引复合意外。",
       "path": "kb/02-strategies/equities/post-earnings-drift.md",
-      "lines": 93,
+      "lines": 95,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
@@ -3810,10 +4003,10 @@
         "Blitz, D., Huij, J., Lansdorp, S. & Verbeek, M. (2013). *Short-Term Residual Reversal.* Journal of Financial Markets, 16(3), 477–504.",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "先对 Fama-French 共同因子回归剥离系统性暴露，再按过去 12-1 个月特质残差的信息比率排序；在保持相近毛收益的同时将风险减半、夏普翻倍并大幅削弱动量崩盘左尾。",
       "path": "kb/02-strategies/equities/residual-momentum.md",
-      "lines": 93,
+      "lines": 95,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号与数学定义",
@@ -4000,12 +4193,13 @@
         "Ariel, R. A. (1987). *A Monthly Effect in Stock Returns.* Journal of Financial Economics, 18(1), 161–174.",
         "Lakonishok, J. & Smidt, S. (1988). *Are Seasonal Anomalies Real? A Ninety-Year Perspective.* Review of Financial Studies, 1(4), 403–425.",
         "McConnell, J. J. & Xu, W. (2008). *Equity Returns at the Turn of the Month.* Financial Analysts Journal, 64(2), 49–64.",
+        "FidetoLabs (2026-08-23), Turn-of-the-Month Effect: Out-of-Sample Holdout, https://www.fidetolabs.com/out-of-sample/turn-of-the-month-effect（primary 预注册留出期；仅取锚点 A10 数据）",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "股市历史超额收益高度集中在每月最后一个交易日至下月前三个交易日（TOTM），源于养老金与薪资固定日程的机械性资金流入；其独立夏普难以支撑高杠杆单跑，主要价值在于机构大额调仓择时与现金闲置增益。",
       "path": "kb/02-strategies/equities/turn-of-the-month.md",
-      "lines": 84,
+      "lines": 88,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号与数学定义",
@@ -5556,12 +5750,13 @@
         "Neville, H., Draaisma, T., Funnell, B., Harvey, C. R. & Van Hemert, O. (2021). *The Best Strategies for Inflationary Times.* Journal of Portfolio Management, 47(8), 8-37.",
         "Campbell, J. Y., Pflueger, C. & Viceira, L. M. (2020). *Macroeconomic Drivers of Bond and Equity Risks.* Journal of Political Economy, 128(8), 3148-3185.",
         "Brixton, A., Brooks, J., Hecht, P., Ilmanen, A., Maloney, T. & McQuinn, N. (2023). *A Changing Stock-Bond Correlation: Drivers and Implications.* Journal of Portfolio Management, 49(4), 64-80.",
-        "Ilmanen, A. (2011). *Expected Returns: An Investor's Guide to Harvesting Market Rewards.* Wiley."
+        "Ilmanen, A. (2011). *Expected Returns: An Investor's Guide to Harvesting Market Rewards.* Wiley.",
+        "Sueppel & Swandel (2026-12-12), Hierarchical machine learning for global macro trading strategies, Macrosynergy Research, https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/（primary 研究文章，非同行评审）"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "用商业周期（增长与通胀）、国际贸易、货币政策与风险情绪四个宏观主题替代价格趋势，在四类资产上同时建多空与方向性组合；与趋势跟踪相关性约 0.4、与分散风格溢价约 0.2，尾部互补，但全部业绩为假设性毛收益且事后偏差显著。",
       "path": "kb/02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md",
-      "lines": 194,
+      "lines": 199,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号公式与规则",
@@ -5572,6 +5767,7 @@
         "宏观 regime 骨架：通胀与股债相关性",
         "市场摩擦与数据需求",
         "学术与实证表现边界",
+        "与跨国分层 ML 宏观的区别",
         "失效方式与反面证据",
         "原始研究与文献",
         "关联卡片"
@@ -5797,7 +5993,9 @@
         "multi-asset",
         "value-and-momentum",
         "cross-asset",
-        "factor-investing"
+        "factor-investing",
+        "separate-sleeves",
+        "trade-netting"
       ],
       "evidence": "peer-reviewed",
       "sources": [
@@ -5807,12 +6005,14 @@
         "Brooks, J. (2017). *A Half Century of Macro Momentum.* AQR Capital Management White Paper, August 2017.",
         "Baz, J., Granger, N., Harvey, C. R., Le Roux, N. & Rattray, S. (2015). *Dissecting Investment Strategies in the Cross Section and Time Series.* Man Group / SSRN Working Paper 2695101.",
         "Ilmanen, A. (2011). *Expected Returns: An Investor's Guide to Harvesting Market Rewards.* Wiley; Ilmanen, A. (2022). *Investing Amid Low Expected Returns.* Wiley.",
+        "Carlos Morales (2026), Don't Mix What Should Be Separated: Why Combining Value and Momentum Signals Destroys Alpha, SSRN 6255159（secondary 摘要；未读全文）",
+        "Quantpedia (2026-12-08), Don't Mix What Should Be Separated: Why Combining Value and Momentum Signals Destroys Alpha, https://quantpedia.com/dont-mix-what-should-be-separated-why-combining-value-and-momentum-signals-destroys-alpha/（secondary）",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。",
       "path": "kb/02-strategies/multi-asset/value-and-momentum-everywhere.md",
-      "lines": 134,
+      "lines": 183,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号与跨资产定义",
@@ -5823,6 +6023,8 @@
         "2. 宏观动量：第四类信号族",
         "3. CS 与 TS：同一风格的两种实现",
         "4. 同一风险预算下的合成",
+        "信号层合成：混合排名 vs 独立组合（Separate Sleeves）",
+        "信号层 Separate Sleeves 与执行层内部轧差不是一回事",
         "摩擦与容量现实",
         "失效方式与反面证据",
         "原始研究与文献",
@@ -9602,15 +9804,16 @@
         "Albert S. Kyle (1985), Continuous Auctions and Insider Trading, Econometrica",
         "Lawrence R. Glosten & Paul R. Milgrom (1985), Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders, Journal of Financial Economics, 14(1), 71–100",
         "Yakov Amihud (2002), Illiquidity and Stock Returns, Journal of Financial Markets",
+        "Pástor, Ľ. & Stambaugh, R. F. (2003), Liquidity Risk and Expected Stock Returns, Journal of Political Economy, 111(3), 642–685",
         "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices",
         "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498",
         "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization",
         "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前定量估算策略的真实资金容量天花板。",
       "path": "kb/04-execution-microstructure/market-impact-kyle-amihud-sqrt.md",
-      "lines": 107,
+      "lines": 111,
       "headings": [
         "1. 三大经典市场冲击与非流动性度量",
         "2. 跨市场普适的平方根冲击定律（Square-Root Law）",
@@ -11641,12 +11844,13 @@
         "A 股法定费率口径（印花税 2023-08-28 起减半至 0.05% 卖出单边、过户费 0.001% 双边），见 bt-ashare-backtest-fill-realism-and-frictions",
         "Elio｜量化交易实战 (@Elio_Cao) (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（排名缓冲带 30/80 与换手粗账均为从业者经验法则 / 作者算术，非实证）",
         "Carver, R. (2026-11), Optimisation with costs and summary, qoppac, https://qoppac.blogspot.com/2026/11/optimisation-with-costs-oh-please.html",
-        "RobotWealth, Kris Longmore (2025-06-09), Reduce Trading Costs and Boost Profits with the No-Trade Region Strategy, https://robotwealth.com/reduce-trading-costs-and-boost-profits-with-the-no-trade-region-strategy/"
+        "RobotWealth, Kris Longmore (2025-06-09), Reduce Trading Costs and Boost Profits with the No-Trade Region Strategy, https://robotwealth.com/reduce-trading-costs-and-boost-profits-with-the-no-trade-region-strategy/",
+        "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint；primary）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。",
       "path": "kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md",
-      "lines": 138,
+      "lines": 144,
       "headings": [
         "1. 调仓缓冲区（No-Trade Band / Buffering）",
         "关键细节：比例成本拉回边界，固定/最低佣金拉回目标",
@@ -11654,6 +11858,7 @@
         "缓冲区宽度的设定方式",
         "A 股排名缓冲带实例（practitioner heuristic）",
         "RobotWealth 7-ETF 再平衡实例与缓冲区加宽",
+        "ML 组合中的信号层 No-Trade Band（Bianchi & Jiao, 2026）",
         "2. 交易成本“限速规则”（Speed Limit）",
         "Carver 成本感知优化栈（practitioner）",
         "3. 工程取舍与适用场景",
@@ -12430,6 +12635,46 @@
       ]
     },
     {
+      "id": "risk-ml-portfolio-trading-cost-placement",
+      "title": "ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则",
+      "domain": "05-risk-portfolio",
+      "subdomain": "portfolio-construction",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "transaction-cost",
+        "machine-learning",
+        "portfolio-construction",
+        "no-trade-band",
+        "turnover",
+        "liquidity",
+        "training-reweighting"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint，未 peer-reviewed；未直读全文，经 Substack 摘要转述；primary 声称）",
+        "Bianchi (2026-11-26), Where Trading Costs Belong in a Machine-Learning Portfolio, Out-of-Sample Substack, https://danielebianchi.substack.com/p/where-trading-costs-belong-in-a-machine（primary 摘要）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "约 19,000 只美股、113 特征上，毛 Sharpe 1.86 的 ML 多空组合月成本 219bp、净 Sharpe 为负；流动性加权持仓降至 79bp，再叠加交易阈值规则降至 33bp、净 Sharpe 0.42，远优于训练期向流动股重加权。",
+      "path": "kb/05-risk-portfolio/ml-portfolio-trading-cost-placement.md",
+      "lines": 106,
+      "headings": [
+        "1. 实验设计与流动性分组",
+        "2. 训练期重加权为何无显著改善",
+        "2.1 只在流动股上训练会崩掉样本外预测",
+        "2.2 损失分解：流动股特有成分在近样本期几乎消失",
+        "3. 组合与成本实证：阈值规则增益更大",
+        "3.1 基线组合被成本吃光",
+        "3.2 阈值规则 vs 重训的消融对照",
+        "4. 与缓冲区、多期凸优化的上下游关系",
+        "5. 失效边界与局限",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-multi-period-portfolio-optimization-and-transaction-costs",
       "title": "多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化",
       "domain": "05-risk-portfolio",
@@ -12458,14 +12703,16 @@
         "cvxgrp/cvxportfolio cvxportfolio/costs.py 源码审计（TransactionCost / StocksTransactionCost / StocksHoldingCost / HoldingCost）",
         "cvxgrp/cvxportfolio cvxportfolio/policies.py 源码审计（MultiPeriodOptimization / SinglePeriodOptimization）",
         "cvxgrp/cvxportfolio cvxportfolio/risks.py 与 cvxportfolio/constraints/constraints.py 源码审计（FactorModelCovariance / FactorNeutral / FixedFactorLoading / MarketNeutral / TurnoverLimit）",
-        "cvxgrp/cvxportfolio cvxportfolio/simulator.py 源码审计（MarketSimulator.optimize_hyperparameters / StockMarketSimulator）"
+        "cvxgrp/cvxportfolio cvxportfolio/simulator.py 源码审计（MarketSimulator.optimize_hyperparameters / StockMarketSimulator）",
+        "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint；primary）"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。",
       "path": "kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md",
-      "lines": 140,
+      "lines": 146,
       "headings": [
         "1. 单期优化（SPO）：四项式与凸性条件",
+        "成本放置的上下游关系",
         "2. Gârleanu–Pedersen：部分调仓与 aim portfolio",
         "一维标量示意（本卡推导，非原文系数）",
         "3. Boyd et al.：凸 MPC 的多期优化",
@@ -13148,13 +13395,14 @@
         "DeMiguel, V., Garlappi, L., & Uppal, R. (2009), Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?, Review of Financial Studies, 22(5), 1915–1953",
         "Asness, C., Chandra, S., Ilmanen, A., & Israel, R. (2017), Contrarian Factor Timing is Deceptively Difficult, Journal of Portfolio Management, 43(5), 72–87",
         "Haddad, V., Kozak, S., & Santosh, S. (2020), Factor Timing, Review of Financial Studies, 33(5), 1980–2018",
+        "Gupta, T., & Kelly, B. (2019), Factor Momentum Everywhere, Journal of Portfolio Management, 45(3), 13–36",
         "Shi, H., Song, W., Zhang, X., Shi, J., Luo, C., Ao, X., Arian, H., & Seco, L. (2025), AlphaForge: A Framework to Mine and Dynamically Combine Formulaic Alpha Factors, AAAI 2025",
         "DulyHao/AlphaForge (license=null — 仅作读码参考、不可再分发, 452 stars) 源码审计：combine_AFF.py::main (L110, L160, L180, L206–215, L239)"
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-21",
       "summary": "因子池治理的难点不是挖因子而是处决因子：六态状态机把叙事变成门禁，CUSUM 只做复审触发器不做一键清仓，动态合成的每一次权重更新都在消耗样本外的自由度。",
       "path": "kb/06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md",
-      "lines": 182,
+      "lines": 187,
       "headings": [
         "1. 六态因子状态机：门禁、上限与滞回",
         "2. 正常风格回撤 vs 结构性 Alpha 死亡",
@@ -14163,6 +14411,49 @@
       ]
     },
     {
+      "id": "sys-hierarchical-ml-global-macro",
+      "title": "分层机器学习全球宏观：国家/国家组/全球三层收缩",
+      "domain": "06-research-systems",
+      "subdomain": "modeling",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "futures",
+        "fx",
+        "multi-asset"
+      ],
+      "tags": [
+        "hierarchical-modeling",
+        "global-macro",
+        "ridge",
+        "lightgbm",
+        "panel",
+        "shrinkage",
+        "clustering",
+        "jpmaqs"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Sueppel & Swandel (2026-12-12), Hierarchical machine learning for global macro trading strategies, Macrosynergy Research, https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/（primary 研究文章，非同行评审）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "在 18 个货币区、12 个宏观因子面板上把国家系数向国家组与全球锚收缩，三种线性模型长期 Sharpe 0.7–0.8（分层 Ridge 在上端）、较单国/面板平均高约 0.6%/年；但依赖 JPMaQS 订阅，naive PnL 未扣成本，且 PIT/标准化默认值需逐项审计。",
+      "path": "kb/06-research-systems/hierarchical-ml-global-macro.md",
+      "lines": 112,
+      "headings": [
+        "1. 面板设定与预处理",
+        "2. 三层结构与收缩目标函数",
+        "2.1 语义还原的目标函数",
+        "2.2 极端情形的数学含义",
+        "3. 实证结果：分层 Ridge 的收益与稳健性",
+        "3.1 线性模型对照",
+        "3.2 非线性模型对照",
+        "4. 前视与工程审计清单",
+        "5. 失效边界与局限",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "sys-host-failover-dr-and-single-writer-guard",
       "title": "整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂",
       "domain": "06-research-systems",
@@ -14646,12 +14937,13 @@
       "sources": [
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "Marcos López de Prado (2018), Advances in Financial Machine Learning",
-        "Jane Street Tech Blog: Real World Machine Learning (part 1), https://blog.janestreet.com/real-world-machine-learning-part-1/; Flex Model (Event-Driven Feature Engineering); Kaggle Real-Time Market Data Forecasting"
+        "Jane Street Tech Blog: Real World Machine Learning (part 1), https://blog.janestreet.com/real-world-machine-learning-part-1/; Flex Model (Event-Driven Feature Engineering); Kaggle Real-Time Market Data Forecasting",
+        "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint；primary）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄漏特征/标签管道、Purged K-Fold 交叉验证与信号到组合优化的四层架构，核心在防过拟合与可复现治理。",
       "path": "kb/06-research-systems/ml4t-end-to-end-pipeline.md",
-      "lines": 90,
+      "lines": 94,
       "headings": [
         "1. 四层端到端架构总览",
         "2. 金融 ML 管道与通用 ML 管道的三大本质差异",
@@ -15289,12 +15581,13 @@
         "Ralph Sueppel & Lasse Simonsen (2025-04), The Macro-Quantamental Handbook, Macrosynergy, https://macrosynergy.com/wp-content/uploads/2025/04/Macrosynergy-Macro-Quantimental-Investment-Handbook.pdf",
         "Macrosynergy Research / Lasse de la Porte Simonsen (2026-10-24), Macroeconomic power factors for investors（5 个宏观 Power Factors 公开免费，覆盖 31–32 个货币区并回溯至 2000 年，底层数百个 JPMaQS 指标需订阅）, https://macrosynergy.com/research/free-and-easy-macroeconomic-power-factors-for-investors/",
         "macrosynergy/macrosynergy（BSD-3-Clause）源码结构：develop 分支 macrosynergy/ 下含 8 个子包（download、learning、management、panel、pnl、securities、signal、visuals；master 仅前 7 个）；management/simulate 提供 make_qdf 与 VintageData 构造历史版本面板；panel/make_zn_scores.py 的 sequential 默认 True、min_obs 默认 261、iis 默认 True（初始 min_obs 窗口默认用窗口内样本内估计回填，仅设 iis=False 才舍弃初始预热期实现严格冷启动无前视），neutral level 与 mean absolute deviation（MAD）顺序估计；signal 子包含 SignalReturnRelations 与 target_positions, https://github.com/macrosynergy/macrosynergy",
-        "J.P. Morgan DataQuery 为 JPMaQS 商用数据接入渠道（J.P. Morgan Macrosynergy Quantamental System, 2023 年推出），开源库只提供方法与流程外壳，不含完整 PIT 数据"
+        "J.P. Morgan DataQuery 为 JPMaQS 商用数据接入渠道（J.P. Morgan Macrosynergy Quantamental System, 2023 年推出），开源库只提供方法与流程外壳，不含完整 PIT 数据",
+        "Sueppel & Swandel (2026-12-12), Hierarchical machine learning for global macro trading strategies, Macrosynergy Research, https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/（primary 研究文章，非同行评审）"
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-21",
       "summary": "宏观回测的前视不在信号里，而在数据版本里：必须用 X(t_obs, t_pub) 双时态矩阵按实际发布时刻截断，再做顺序标准化；即便完全 PIT，2000 年至今仅约 2–3 个利率周期，低频小样本仍会吃掉高维模型的自由度。",
       "path": "kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md",
-      "lines": 136,
+      "lines": 138,
       "headings": [
         "1. 修订前视：最新序列为什么不能直接回测",
         "2. 双时态矩阵与严格因果的状态变量",
@@ -19264,12 +19557,13 @@
         "scikit-learn-contrib/MAPIE (BSD-3-Clause), mapie/regression/time_series_regression.py（practitioner 源码审计：TimeSeriesRegressor 的 update 滚动残差队列与 adapt_conformal_inference；update 内 gamma 默认 0.0 且已弃用）",
         "Klein, R. F., & Chow, V. K. (2013), Orthogonalized factors and systematic risk decomposition, The Quarterly Review of Economics and Finance, 53(2), 175–187",
         "Lou, D., & Polk, C. (2022), Comomentum: Inferring Arbitrage Activity from Return Correlations, The Review of Financial Studies, 35(7), 3272–3302",
-        "Asness, C., Chandra, S., Ilmanen, A., & Israel, R. (2017), Contrarian Factor Timing is Deceptively Difficult, The Journal of Portfolio Management, 43(5), 72–87"
+        "Asness, C., Chandra, S., Ilmanen, A., & Israel, R. (2017), Contrarian Factor Timing is Deceptively Difficult, The Journal of Portfolio Management, 43(5), 72–87",
+        "国盛证券研究所，林志朋、刘富兵（2019-03-11），《量化专题报告：因子择时的三个标尺——因子动量、因子离散度与因子拥挤度》，BigQuant 解析页（secondary，券商回测，无公开代码）"
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-21",
       "summary": "截面预测的损失函数、区间的不确定性校准与因子的共线处理是三件独立的事；把它们混成一个端到端目标，是宽截面过拟合的主要来源。",
       "path": "kb/09-indicators-factors/ranking-losses-conformal-prediction-and-factor-crowding.md",
-      "lines": 232,
+      "lines": 236,
       "headings": [
         "1. 目标函数错配：MSE 为什么不适合选股",
         "2. 可微 IC 与端到端夏普：能到哪一步",

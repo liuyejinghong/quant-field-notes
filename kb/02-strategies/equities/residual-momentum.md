@@ -11,7 +11,7 @@ sources:
   - "Blitz, D., Huij, J. & Martens, M. (2011). *Residual Momentum.* Journal of Empirical Finance, 18(3), 506–521."
   - "Blitz, D., Huij, J., Lansdorp, S. & Verbeek, M. (2013). *Short-Term Residual Reversal.* Journal of Financial Markets, 16(3), 477–504."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "先对 Fama-French 共同因子回归剥离系统性暴露，再按过去 12-1 个月特质残差的信息比率排序；在保持相近毛收益的同时将风险减半、夏普翻倍并大幅削弱动量崩盘左尾。"
 ---
 
@@ -33,6 +33,8 @@ $$R_{i,t-12:t-1} = \underbrace{\sum_{k} \beta_{i,k} F_{k,t-12:t-1}}_{\text{动�
 
 1. **剥离致命的动态因子敞口**：若过去一年大盘暴跌、小盘跑输、价值跑输，总收益动量就会系统性做多低 Beta 蓝筹成长、做空高 Beta 小盘困境价值股——一旦风格与大盘反转即遭遇动量崩盘。残差动量仅对 $\varepsilon_{i,\tau}$ 排序，天然大幅压缩对市场 Beta、规模（SMB）与价值（HML）的动态敞口。
 2. **特质信息更符合行为反应不足**：宏观与风格冲击由全市场共同消化，而公司特有的研发突破、订单增长与盈利质量改善需要通过分析师与机构逐步传播（特质反应不足）。将残差之和除以其标准差（即特质信息比率），进一步奖励“走势平稳持续上涨”的个股，过滤单月事件跳空拉升的高噪声标的。
+
+**与因子动量的区别**：残差动量在信号生成阶段先剥离共同因子（MKT / SMB / HML 等）再对个股特质残差排序；因子动量则是对共同因子本身做时序择时（按因子过去收益或自相关调权）。前者是“去掉因子”，后者是“择时因子”，作用对象相反，详见 [因子动量与择时标尺](factor-momentum-and-timing-rulers.md)。
 
 ## 精确信号与数学定义
 
@@ -90,4 +92,4 @@ def compute_residual_momentum(stock_excess_ret_36m, ff3_factors_36m):
 
 ## 关联卡片
 
-[横截面动量](cross-sectional-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [Barra 风格因子体系](../../09-indicators-factors/barra-style-factors.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [2007 年量化地震复盘](../../07-postmortems-cases/case-quant-quake-2007.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+[横截面动量](cross-sectional-momentum.md) · [因子动量与择时标尺](factor-momentum-and-timing-rulers.md) · [行业 / 板块动量](industry-momentum.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [Barra 风格因子体系](../../09-indicators-factors/barra-style-factors.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [2007 年量化地震复盘](../../07-postmortems-cases/case-quant-quake-2007.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)

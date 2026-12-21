@@ -16,7 +16,8 @@ sources:
   - "Elio｜量化交易实战 (@Elio_Cao) (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（排名缓冲带 30/80 与换手粗账均为从业者经验法则 / 作者算术，非实证）"
   - "Carver, R. (2026-11), Optimisation with costs and summary, qoppac, https://qoppac.blogspot.com/2026/11/optimisation-with-costs-oh-please.html"
   - "RobotWealth, Kris Longmore (2025-06-09), Reduce Trading Costs and Boost Profits with the No-Trade Region Strategy, https://robotwealth.com/reduce-trading-costs-and-boost-profits-with-the-no-trade-region-strategy/"
-updated: 2026-12-20
+  - "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint；primary）"
+updated: 2026-12-21
 summary: "调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。"
 ---
 
@@ -74,6 +75,10 @@ $$
 
 > 口径限制：这是 7-ETF 纯模拟，非实盘业绩，0.9 不是普适目标；缓冲区宽度是目标权重比例的半宽，且更宽缓冲必然带来跟踪误差代价。该示例采用 Interactive Brokers 分层佣金结构（含按订单最低收费），属最低佣金结构，越界后应拉回目标权重 $P_t^*$，而非仅拉回边界。
 
+### ML 组合中的信号层 No-Trade Band（Bianchi & Jiao, 2026）
+
+Bianchi 与 Jiao (2026) 在 5 亿美元、无优化器、按预测比例多空的 ML 选股组合中，把“只有预测收益超过半价差才调仓，否则维持原仓”作为交易阈值规则——这就是**信号层**的 no-trade band，阈值随每只股票的半价差变化。实证结果：仅按流动性加权持仓先把月成本从 219bp 降到 79bp、净 Sharpe 从 $-0.38$ 提到 $-0.30$；**再叠加该阈值规则（双规则并用）** 后，换手从 $49\%$ 降到 $20\%$，月成本从 79bp 降到 33bp，净 Sharpe 从 $-0.30$ 提到 $0.42$（毛 Sharpe 从 1.86 降至 1.21）；相比之下，训练期向流动股重加权/重训在有阈值时仅贡献不显著的 $+0.12$，没有阈值时甚至为 $-0.21$。在 ML 组合里，这类交易层规则的净夏普增益明显大于训练期重加权，完整实验见 [ML 组合的交易成本放置](ml-portfolio-trading-cost-placement.md)。
+
 ---
 
 ## 2. 交易成本“限速规则”（Speed Limit）
@@ -128,6 +133,7 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 ## 关联卡片
 
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](multi-period-portfolio-optimization-and-transaction-costs.md)
+- [ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则](ml-portfolio-trading-cost-placement.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](carver-forecast-scaling-and-idm.md)
 - [PySystemTrade 架构评析：Rob Carver 模块化期货 CTA 研究到生产全链路](../06-research-systems/pysystemtrade-architecture.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](mvo-shrinkage-and-black-litterman.md)

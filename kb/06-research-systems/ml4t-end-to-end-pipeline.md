@@ -11,7 +11,8 @@ sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning"
   - "Jane Street Tech Blog: Real World Machine Learning (part 1), https://blog.janestreet.com/real-world-machine-learning-part-1/; Flex Model (Event-Driven Feature Engineering); Kaggle Real-Time Market Data Forecasting"
-updated: 2026-12-20
+  - "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint；primary）"
+updated: 2026-12-21
 summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄漏特征/标签管道、Purged K-Fold 交叉验证与信号到组合优化的四层架构，核心在防过拟合与可复现治理。"
 ---
 
@@ -48,6 +49,8 @@ summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄
   - 叠加换手率惩罚、流动性上限与交易成本后验归因
 ```
 
+Layer 4 的组合与执行环节不能只靠事后扣成本：Bianchi 与 Jiao (2026) 的实证显示，即使预测方向有效，若把高换手预测直接按比例多空，月成本可达 219bp、足以把毛 Sharpe 1.86 拖到净 $-0.38$；先按流动性加权持仓可降至 79bp（净 $-0.30$），再在信号到交易的转换中加入“预测超过半价差才调仓”的阈值规则（**双规则并用**），可把换手从 $49\%$ 降到 $20\%$、成本从 79bp 降到 33bp、净 Sharpe 提到 $0.42$（毛 Sharpe 1.21）。详见 [ML 组合的交易成本放置](../05-risk-portfolio/ml-portfolio-trading-cost-placement.md)。
+
 ---
 
 ## 2. 金融 ML 管道与通用 ML 管道的三大本质差异
@@ -74,7 +77,7 @@ summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄
 
 1. **隐性前视偏差（Subtle Leakage）**：在切分训练/测试集之前对全数据集做了全局均值方差标准化（`StandardScaler`）、全局缺失值填充或全局分位数截断，会导致测试集分布信息泄露进训练集。
 2. **多重检验与超参过拟合**：在同一个验证集上反复调参 LightGBM 的树深与学习率上百次，最终选出的模型本质上已对验证集过拟合（必须保留完全未碰过的终极留出集 Holdout）。
-3. **预测方向对、但换手吃光收益**：分类准确率 53% 的短周期模型若直接按每日信号满仓翻空，双边滑点与冲击成本足以使其净夏普为负。
+3. **预测方向对、但换手吃光收益**：分类准确率 53% 的短周期模型若直接按每日信号满仓翻空，双边滑点与冲击成本足以使其净夏普为负。Bianchi & Jiao (2026) 给出了月频 ML 组合的量级参照：毛 Sharpe 1.86 的组合在 Frazzini–Israel–Moskowitz 半价差加冲击模型下月成本达 219bp，净 Sharpe 直接转为 $-0.38$；流动性加权持仓叠加阈值规则（**双规则并用**）把换手 $49\%$→$20\%$、成本降至 33bp（毛 Sharpe 1.21）后，净 Sharpe 才回到 $0.42$。这说明 Layer 4 的换手约束与交易规则不是可选项，详见 [ML 组合的交易成本放置](../05-risk-portfolio/ml-portfolio-trading-cost-placement.md)。
 4. **自身成交反馈环（Own-trade feedback loop）**：策略开始交易后市场会适应，若不小心，下一版模型会把公司自己的当前交易当作“市场同意我在这里交易”的证据，形成内生反馈污染训练与部署判断；由此可推导的工程建议是：上线后监控应隔离自身成交对特征的反馈影响（本卡推导，非原文直接要求）。
 
 ---
@@ -87,4 +90,5 @@ summary: "ML4T 全链路将金融机器学习拆解为 PIT 数据宇宙、无泄
 - [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](alternative-data-and-nlp-sentiment.md)
 - [顶级量化机构架构对比：多经理 Pod Shop、Center Book、单一大模型池与结构化做市](multi-manager-pod-shop-vs-single-book-architecture.md)
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](../01-foundations/causal-factor-investing-and-debiased-ml.md)
+- [ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则](../05-risk-portfolio/ml-portfolio-trading-cost-placement.md)
 - [LLM 与检索增强（RAG）在投研中的正确定位与幻觉陷阱](../08-agent-workflows/rag-and-llm-in-quant-research.md)

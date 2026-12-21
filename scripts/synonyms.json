@@ -2840,5 +2840,49 @@
     "fama-macbeth",
     "fama macbeth",
     "两步截面回归"
+  ],
+  [
+    "分析师预期修正",
+    "预期调整",
+    "earnings revision",
+    "estimate revision",
+    "rec因子"
+  ],
+  [
+    "流动性风险因子",
+    "pastor-stambaugh",
+    "liq_v",
+    "聚合流动性"
+  ],
+  [
+    "净股票发行",
+    "net share issuance",
+    "nsi",
+    "share issuance"
+  ],
+  [
+    "pretom",
+    "月内动量周期",
+    "intramonth momentum",
+    "six days a month"
+  ],
+  [
+    "separate sleeves",
+    "混合排名",
+    "独立组合",
+    "信号层分离"
+  ],
+  [
+    "分层机器学习",
+    "hierarchical ml",
+    "hierarchical ridge",
+    "macrosynergy"
+  ],
+  [
+    "因子动量",
+    "factor momentum",
+    "time-series factor momentum",
+    "csfm",
+    "因子择时"
   ]
 ]

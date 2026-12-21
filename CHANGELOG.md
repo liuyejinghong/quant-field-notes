@@ -2,8 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（450 篇）
+## Unreleased · 2026-12-21（457 篇）
 
+- **新增（因子动量、分析师修正、PS 流动性、净发行留出期、ML 成本放置、月内动量与分层宏观 ML 共 7 卡）**：`strat-factor-momentum-and-timing-rulers` · `strat-analyst-estimate-revisions` · `strat-liquidity-risk-pastor-stambaugh` · `strat-net-share-issuance-and-preregistered-holdout` · `risk-ml-portfolio-trading-cost-placement` · `strat-intramonth-momentum-cycle` · `sys-hierarchical-ml-global-macro`（Grok Build 投喂 #4–#12，含 Wharton 2025 原始数据复算、FidetoLabs 8 篇留出期全景与双轨盲审 P0/P1 修复；#1–#3 已在 `add39ee` 合入）
+- **优化与合入（14 张存量卡）**：`strat-value-and-momentum-everywhere` 新增信号层 Separate Sleeves vs 混合排名对比（含一致 `rf` 口径校正与执行层内部轧差区分）；同步扩写 `asset-growth` / `turn-of-the-month` 并补齐动量/PEAD/ML 组合/PIT 宏观等双向互链
 - **新增（横截面因子检验：分层组合排序、Fama-MacBeth 与 Shanken 修正）**：`found-cross-sectional-factor-testing-fama-macbeth`（补齐独立/条件排序、NYSE 断点、HXZ 2020 失败率、FM 两步回归与 Shanken 一阶段残差 $\hat\Sigma_\varepsilon$ 修正，附纯 Python 实现，填平 `Fama-MacBeth` / `因子分层回测` 检索空白）
 - **新增（面板标准误：Petersen、双向聚类与 Driscoll-Kraay）**：`found-panel-standard-errors-clustering-and-driscoll-kraay`（四类误差结构、双向聚类容斥与非正定守卫、小簇数 bootstrap-t、DK 时空 HAC 与永久公司效应边界，附完整面板仿真脚本）
 - **新增（0DTE 买方执行与凸性叠加）**：`strat-0dte-buyer-execution-premium-budget-and-convexity`（权利金预算置换正股止损、限价执行与 SPX 破翼蝶式回测审读，practitioner 自述）

@@ -17,7 +17,8 @@ sources:
   - "Klein, R. F., & Chow, V. K. (2013), Orthogonalized factors and systematic risk decomposition, The Quarterly Review of Economics and Finance, 53(2), 175–187"
   - "Lou, D., & Polk, C. (2022), Comomentum: Inferring Arbitrage Activity from Return Correlations, The Review of Financial Studies, 35(7), 3272–3302"
   - "Asness, C., Chandra, S., Ilmanen, A., & Israel, R. (2017), Contrarian Factor Timing is Deceptively Difficult, The Journal of Portfolio Management, 43(5), 72–87"
-updated: 2026-12-13
+  - "国盛证券研究所，林志朋、刘富兵（2019-03-11），《量化专题报告：因子择时的三个标尺——因子动量、因子离散度与因子拥挤度》，BigQuant 解析页（secondary，券商回测，无公开代码）"
+updated: 2026-12-21
 summary: "截面预测的损失函数、区间的不确定性校准与因子的共线处理是三件独立的事；把它们混成一个端到端目标，是宽截面过拟合的主要来源。"
 ---
 
@@ -204,7 +205,9 @@ $$
 - 关键是共线性：它本质是在组合上叠加一个隐性的价值因子暴露；若组合已有价值因子，边际信息接近于零；
 - 频繁调权引入踏空风险：拥挤的最后一段，减仓往往正好错过最陡的收益。
 
-工程结论是分层的：**把拥挤度当作极端尾部的风控护栏，不是高频择时器**。触发条件应极保守（多面指标同时进入历史极端分位且伴随流动性恶化），动作应是降杠杆或提高保证金缓冲，而不是清仓反手。中间地带的读数，正确用法是"不改变仓位，但提高监控频率"。
+工程结论是分层的：**把拥挤度当作极端尾部的风控护栏，不是高频择时器**。触发条件应极保守（多面指标同时进入历史极端分位且伴随流动性恶化），动作应是降杠杆或提高保证金缓冲，而不是清仓反手。中间地带的读数，正确用法是“不改变仓位，但提高监控频率”。
+
+还要区分**拥挤度尾部护栏**与**因子动量择时**：前者是在极端分位降杠杆或提高保证金缓冲，后者是按因子自身过去收益或 ICIR 等时序信号调整因子权重，二者信号源与动作频率都不同，详见 [因子动量与择时标尺](../02-strategies/equities/factor-momentum-and-timing-rulers.md)。A 股券商国盛证券（2019）把因子动量、因子离散度与拥挤度并列为“三个标尺”，但该材料为 BigQuant 二手解析、无公开代码且含样本内参数选择，只能作 `secondary` 对照，不能当作独立复现。
 
 ---
 
@@ -230,3 +233,4 @@ $$
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](../05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](../05-risk-portfolio/var-cvar-and-stress-testing.md)
 - [Alpha 因子合成全链路：加权去冗余、多期限衰减、GBDT 与归因](alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md)
+- [因子动量与择时标尺：时序因子动量、估值逆向择时与拥挤度](../02-strategies/equities/factor-momentum-and-timing-rulers.md)

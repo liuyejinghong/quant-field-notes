@@ -13,9 +13,10 @@ sources:
   - "DeMiguel, V., Garlappi, L., & Uppal, R. (2009), Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?, Review of Financial Studies, 22(5), 1915–1953"
   - "Asness, C., Chandra, S., Ilmanen, A., & Israel, R. (2017), Contrarian Factor Timing is Deceptively Difficult, Journal of Portfolio Management, 43(5), 72–87"
   - "Haddad, V., Kozak, S., & Santosh, S. (2020), Factor Timing, Review of Financial Studies, 33(5), 1980–2018"
+  - "Gupta, T., & Kelly, B. (2019), Factor Momentum Everywhere, Journal of Portfolio Management, 45(3), 13–36"
   - "Shi, H., Song, W., Zhang, X., Shi, J., Luo, C., Ao, X., Arian, H., & Seco, L. (2025), AlphaForge: A Framework to Mine and Dynamically Combine Formulaic Alpha Factors, AAAI 2025"
   - "DulyHao/AlphaForge (license=null — 仅作读码参考、不可再分发, 452 stars) 源码审计：combine_AFF.py::main (L110, L160, L180, L206–215, L239)"
-updated: 2026-12-13
+updated: 2026-12-21
 summary: "因子池治理的难点不是挖因子而是处决因子：六态状态机把叙事变成门禁，CUSUM 只做复审触发器不做一键清仓，动态合成的每一次权重更新都在消耗样本外的自由度。"
 ---
 
@@ -119,6 +120,8 @@ Asness、Chandra、Ilmanen 与 Israel（2017）对 Research Affiliates 一脉的
 
 Haddad、Kozak 与 Santosh（2020）给出了理论层面的收敛条件：最优因子择时等价于估计随机贴现因子（SDF），因此它继承了 SDF 估计的全部困难；样本外可预测性只在**严格降维**（只用主导主成分）与经济学正则化下才稳健。换句话说，“因子择时能做，但必须极度克制参数数量”。
 
+需要区分的是，**低参数时序因子动量**（按因子自身过去收益或自相关调权，见 [因子动量与择时标尺](../02-strategies/equities/factor-momentum-and-timing-rulers.md)）与上述**估值逆向因子择时**不是同一件事：前者参数少、机制是因子收益正自相关，后者依赖估值差与风格判断。但低参数也不等于稳赚——Gupta 与 Kelly（2019）的 65 因子时序动量组合夏普 `0.84` 仍低于静态等权 65 原始因子的 `1.07`，且按每单位换手扣 `10 bp` 后从 `0.70` 降到 `0.63`；因此它同样受因子选择、拥挤与换手成本约束，不能当作“动态必然优于静态”的证据。
+
 三条合成路线的边界：
 
 | 合成方式 | 需要估计的量 | 失效条件 |
@@ -156,6 +159,7 @@ $$
 ## 5. 失效方式与反面证据
 
 - **追涨杀跌式因子择时**：按近期表现分配权重（把资金挪给最近涨得最好的因子），在因子回撤底部恰好砍仓、在拥挤顶部加仓。这条错误的根源是把“因子近期收益”当作“因子预期收益”，而因子收益的可预测性远弱于其均值的稳定性。
+- **把低参数因子动量当成必胜择时**：时序因子动量参数少、机制清晰，但并不自动击败静态分散；Gupta 与 Kelly（2019）的 TSFM 夏普 `0.84` 仍低于等权静态 65 因子的 `1.07`，扣 `10 bp` 换手成本后从 `0.70` 降至 `0.63`，且受因子选择、拥挤与换手约束，详见 [因子动量与择时标尺](../02-strategies/equities/factor-momentum-and-timing-rulers.md)。
 - **CUSUM 窗过短**：用 20–30 个观测的 IC 序列跑 CUSUM，$\mu_0$ 与 $\sigma$ 的估计误差本身就和待检测的下移同量级，结果是报警不断、每次都需要人工复审，最终团队学会忽略报警。
 - **单次报警即清仓**：把统计提示当成资本决策，会导致在正常波动里反复清仓重建，交易成本与机会成本双输；且清仓后的重新入场缺乏纪律，往往在更高点追回。
 - **无正则动态回归**：如 `combine_AFF.py` L239 的裸 `lstsq`。共线下的权重不稳定不会体现在 IC 上，只体现在换手与净敞口上；如果评估指标只有 IC 和毛收益，这个缺陷可以潜伏很久。
@@ -170,6 +174,7 @@ $$
 
 - [强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构](../09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md)
 - [截面排序损失、非交换共形预测与因子拥挤对称正交：预测到组合的三层现代校准](../09-indicators-factors/ranking-losses-conformal-prediction-and-factor-crowding.md)
+- [因子动量与择时标尺：时序因子动量、估值逆向择时与拥挤度](../02-strategies/equities/factor-momentum-and-timing-rulers.md)
 - [因子预处理、再标准化与中性化流水线：Qlib / AlphaLens 实现对照与顺序陷阱](../09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md)
 - [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](strategy-incubation-sequential-decay-and-override-accounting.md)
 - [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md)

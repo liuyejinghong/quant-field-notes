@@ -2,6 +2,16 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **Grok Build 12 条量化材料扫库（#1–#3 已在 `add39ee` 合入，本波处理 #4–#12，全库 450 张 → 457 张，`STYLES.md` 100% 覆盖）**：
+  - `strat-factor-momentum-and-timing-rulers`（新建，#4+#5）：Ehsani–Linnainmaa (WP Table 3 含等权 1.06 vs TSFM 0.98) 与 Gupta–Kelly (TSFM SR 0.84 vs 静态等权 1.07，但具 10.3% 正 alpha) 全球因子动量证据，调和估值逆向择时批评，附国盛 A 股三标尺 `secondary` 对照。
+  - `strat-analyst-estimate-revisions`（新建，#6）：区分前瞻一致预期/个体匹配（含跨拆股口径与分母保护）/评级调整与季度 PEAD/SUE，登记 CJL 1996 归因边界、天风/中信建投 `secondary` A 股实证与 2020 后衰减待核。
+  - `strat-liquidity-risk-pastor-stambaugh`（新建，#7）：Pástor–Stambaugh (2003) 聚合流动性风险因子（含原作者对动量解释不显著的保留）与 Wharton `liq_data_1962_2025.txt` 复算（原始 `LIQ_V` 2010–2025 为 `-0.186%/月`, `t=-0.70`），区分 Amihud 非流动性水平。
+  - `strat-net-share-issuance-and-preregistered-holdout`（新建，#8）：Pontiff–Woodgate 净股票发行与 FidetoLabs（非同行评审自述预注册）留出期检验（FF3 alpha 保留 94%、空头端毛口径占 86.2%、FF5 不显著），附系列 8 篇全景速查表。
+  - `risk-ml-portfolio-trading-cost-placement`（新建，#9）：Bianchi & Jiao (2026) ML 组合成本放置实验——流动性加权持仓将成本 219→79bp，叠加交易阈值（双规则并用）进一步压至 33bp（净 SR 0.42）。
+  - `strat-intramonth-momentum-cycle`（新建，#10）：PreTOM（D−10..D−5；ETF 版 5 天）月内动量周期（2026-11-06 原文报告 63% 原始份额 / 47–48% 基准化份额）与 Fx2Owl 2026 复核证伪（2013 后行业 ETF 扣 2bp 仅 1.05%/SR 0.12）。
+  - `sys-hierarchical-ml-global-macro`（新建，#12）：Macrosynergy 18 货币区三层收缩 ML 宏观框架（修正 S&P 500 相关性 RF 7%/LGBM 13%/Ridge 18%）、`make_zn_scores` `iis=True` 源码警示与滚动 K-fold 审计清单。
+  - 定点合入与双向互链 14 张存量卡（含 #11 深度合入 `strat-value-and-momentum-everywhere`，严格区分信号层 Separate Sleeves 与执行层内部轧差，并核对一致 `rf` 口径下风险调整差约 +6bp）。
+
 - **2026-12-21** `[expand]`：完成 **P1/P2 核心方法论扫库（分层组合排序/Fama-MacBeth 与 Petersen/双向聚类/Driscoll-Kraay，文献 M1–M15 + Shanken & Zhou 2007，双轨盲审，全库 448 张 → 450 张，`STYLES.md` 100% 覆盖）**：
   - `found-cross-sectional-factor-testing-fama-macbeth`（新建）：单/双变量独立与条件排序、NYSE 断点与微盘放大（HXZ 2020）、Patton & Timmermann 单调性、Fama-MacBeth (1973) 两步回归与 Shanken (1992) 一阶段残差 $\hat\Sigma_\varepsilon$ EIV 修正，附纯 Python 参考代码。
   - `found-panel-standard-errors-clustering-and-driscoll-kraay`（新建）：Petersen (2009) 四类误差结构、CGM (2011)/Thompson (2011) 双向聚类容斥与非半正定守卫、CGM (2008) 小簇数 bootstrap-t、Driscoll & Kraay (1998) 时空 HAC 与永久公司效应 $O(1/N)$ 边界，附 Monte Carlo 仿真与 6 处存量卡双向回链。

@@ -5,7 +5,7 @@ domain: 02-strategies
 subdomain: multi-asset
 kind: strategy
 markets: [multi-asset]
-tags: [multi-asset, value-and-momentum, cross-asset, factor-investing]
+tags: [multi-asset, value-and-momentum, cross-asset, factor-investing, separate-sleeves, trade-netting]
 evidence: peer-reviewed
 sources:
   - "Asness, C. S., Moskowitz, T. J. & Pedersen, L. H. (2013). *Value and Momentum Everywhere.* Journal of Finance, 68(3), 929–985."
@@ -14,8 +14,10 @@ sources:
   - "Brooks, J. (2017). *A Half Century of Macro Momentum.* AQR Capital Management White Paper, August 2017."
   - "Baz, J., Granger, N., Harvey, C. R., Le Roux, N. & Rattray, S. (2015). *Dissecting Investment Strategies in the Cross Section and Time Series.* Man Group / SSRN Working Paper 2695101."
   - "Ilmanen, A. (2011). *Expected Returns: An Investor's Guide to Harvesting Market Rewards.* Wiley; Ilmanen, A. (2022). *Investing Amid Low Expected Returns.* Wiley."
+  - "Carlos Morales (2026), Don't Mix What Should Be Separated: Why Combining Value and Momentum Signals Destroys Alpha, SSRN 6255159（secondary 摘要；未读全文）"
+  - "Quantpedia (2026-12-08), Don't Mix What Should Be Separated: Why Combining Value and Momentum Signals Destroys Alpha, https://quantpedia.com/dont-mix-what-should-be-separated-why-combining-value-and-momentum-signals-destroys-alpha/（secondary）"
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-11
+updated: 2026-12-21
 summary: "在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。"
 ---
 
@@ -36,7 +38,7 @@ Asness, Moskowitz & Pedersen (2013) 在 8 个迥异市场中证实了两大统�
 
 这种结构性负相关源于清晰的微观经济学互补机制：
 - **反向价格机制**：动量买入过去 12 个月上涨的资产（推高其估值倍数），价值买入过去 3–5 年下跌变便宜的资产；在趋势延续期动量盈利、价值承压，而在拐点与估值修复期价值暴涨、动量崩盘。
-- **共同流动性因子暴露相反**：实证表明全球价值因子对**资金流动性（Funding Liquidity）** 呈负向或弱相关暴露，而动量因子对流动性冲击呈相反符号的敏感度；二者等风险组合天然对冲了大部分宏观流动性风险与风格择时风险，并可在组合层面实现**交易内部轧差（Internal Crossing）**，将总换手率削减 20%–35%。
+- **共同流动性因子暴露相反**：实证表明全球价值因子对**资金流动性（Funding Liquidity）** 呈负向或弱相关暴露，而动量因子对流动性冲击呈相反符号的敏感度；二者等风险组合天然对冲了大部分宏观流动性风险与风格择时风险，并可在组合层面实现**交易内部轧差（Internal Crossing）**；本卡引用的“削减 20%–35%”是无引用经验估计，实际幅度取决于两腿持仓重叠率。
 
 ## 精确信号与跨资产定义
 
@@ -104,9 +106,56 @@ $$r_t^{\text{ARP}} = \sum_{s} b_s \frac{\sigma_{\text{target}}}{\hat{\sigma}_{s,
 
 风险预算 $b_s$ 应基于相关性矩阵与回撤容忍度校准，而不是各风格的样本内夏普——后者会把权重推向近年表现最好的那一条腿，等价于隐性的风格择时。
 
+## 信号层合成：混合排名 vs 独立组合（Separate Sleeves）
+
+上面的风险预算回答了“给价值与动量各分多少风险”，但没有回答更前一步的问题：**两个信号应先合成一个分数再选股（混合排名），还是各自独立选股定权（独立组合，Separate Sleeves）？** Carlos Morales (2026, SSRN 6255159；Quantpedia 2026-12-08 摘要) 在美股 Top 1000 上比较了这两种做法：2000–2026，美元中性、月度调仓、每边 100 只。口径边界必须先说清：**未读论文全文，仅据 Quantpedia 二手摘要；摘要未明说成本口径（仅提示持仓与交易更频繁）；仅美股样本；独立组合每边最多 200 只（推定），持仓更多、空头动量腿的尾部风险更高。**
+
+| 组合 | 年化收益 | 年化波动 | Sharpe | 最大回撤 |
+|---|---|---|---|---|
+| 单价值 | 4.07% | 6.97% | — | — |
+| 单动量 | 0.61% | 11.47% | — | $-51.29\%$ |
+| 合并排名 | 3.01% | 7.71% | 0.157 | $-26.61\%$ |
+| 独立组合（Separate Sleeves） | 2.73% | 5.51% | 0.168 | $-17.48\%$ |
+| 波动率匹配后的合并排名 | 2.21% | 5.51% | — | — |
+
+要点：
+
+- 价值与动量两条独立腿的收益相关性约 $-0.349$；独立组合把两条腿的负相关完整保留下来，波动降到 $5.51\%$、最大回撤压到 $-17.48\%$（合并排名为 $-26.61\%$）；
+- 合并排名的绝对收益更高（$3.01\%$ vs $2.73\%$），但波动与回撤也更大，Sharpe 反而略低（$0.157$ vs $0.168$）；
+- 在波动率匹配到同一水平后，独立组合年化 $2.73\%$、合并排名 $2.21\%$，**独立组合多出约 52bp/年**——但这只是零现金收益缩放口径（$3.01 \times 5.51/7.71 = 2.15\%$，与 $2.21\%$ 接近）；按 27 年复利，\$100 变为约 \$207 vs \$180；
+- 由报告数字反推，Sharpe 按约 $1.80\%$ 的无风险利率计超额收益（$2.73-0.168\times5.51\approx1.80$，$3.01-0.157\times7.71\approx1.80$）。若按一致的 $rf$ 口径，合并排名降杠杆至 $5.51\%$ 波动时应给释放的约 $28.5\%$ 现金计 $rf$：$1.80 + 0.7147 \times (3.01 - 1.80) = 2.67\%$，而非 $2.21\%$；此时真实风险调整差约 **+6bp**（$\Delta\text{Sharpe}=0.011 \times 5.51\% \approx 6\text{bp}$），且在 27 年样本内远不显著（Sharpe 标准误约 $0.19$）。
+
+### 信号层 Separate Sleeves 与执行层内部轧差不是一回事
+
+这是最容易混淆的地方，必须分开：
+
+| 层次 | 做什么 | 对持仓/成本的影响 |
+|---|---|---|
+| **信号层：混合排名** | 先把价值分与动量分加权成一个综合分，再按综合分选每边 100 只 | 改变选股与暴露结构，丢掉两条腿的独立尾部与负相关 |
+| **信号层：独立组合** | 价值腿单独选 100 多/100 空并定权 $w_i^V$；动量腿单独选 100 多/100 空并定权 $w_i^M$ | 最终持仓是两条腿的并集，保留各自暴露与负相关；每边最多 200 只 |
+| **执行层：内部轧差** | 两腿已经各自定权后，汇总净目标 $w_i^{\text{net}}=w_i^V+w_i^M$，只交易相对当前持仓的净变动 $\Delta w_i^{\text{net}}=\Delta w_i^V+\Delta w_i^M$ | 净权重不变，但毛敞口从 2.2 降至 0.8（若按毛敞口定波动目标会触发再缩放）；同一股票上两腿反向订单互相抵消，换手与冲击成本下降 |
+
+两者不仅不矛盾，一个可行的工程范式是**信号层分离 + 执行层轧差**（仍须权衡更高持仓数与换手代价）：先在信号层用独立组合保留两条腿各自的选股与负相关性，再在下单前把两腿的目标权重相加、按净额交易来降低换手。混合排名则是在信号层就把两条腿揉成一个分数，不能用执行层轧差补救。本卡“摩擦与容量现实”里的 $w_i^{\text{net}}=w_i^V+w_i^M$ 说的是后一层——执行层轧差，不是信号层混合排名。
+
+玩具算例（3 只股票，目标权重占组合净值）：
+
+```python
+import numpy as np
+V = np.array([0.6, -0.4, -0.2])   # 价值腿目标权重
+M = np.array([-0.3, 0.5, -0.2])   # 动量腿目标权重
+net = V + M                       # 执行层净目标权重
+print(net)                        # [ 0.3  0.1 -0.4]
+print(abs(V).sum() + abs(M).sum(), abs(net).sum())  # 2.2 0.8
+# 下一期两腿反向微调、净目标不变：V2=(0.5,-0.3,-0.2), M2=(-0.2,0.4,-0.2)
+V2 = np.array([0.5, -0.3, -0.2]); M2 = np.array([-0.2, 0.4, -0.2])
+print(abs(V2 - V).sum() + abs(M2 - M).sum(), abs((V2 + M2) - net).sum())  # 0.4 0.0
+```
+
+从空仓建仓时，两腿分别下单的绝对名义额为 $1.2+1.0=2.2$，执行层轧差后只需交易 $|0.3|+|0.1|+|-0.4|=0.8$，节省约 $63.6\%$ 的成交名义额（玩具示例重叠率高，远高于真实股票组合，仅作机制演示，不能外推到实盘降本比例）；下一期两腿各自换手 $0.4$，但净目标完全没变，轧差后成交为 $0$。这就是“信号层分离保留 Alpha、执行层轧差降低成本”的直观含义。
+
 ## 摩擦与容量现实
 
-- **内部轧差降本（Netting Advantage）**：实盘切忌将价值与动量放在两个独立子账户分别下单。当某标的处于动量买单、价值卖单时，在组合层先汇总净权重 $w_i^{\text{net}} = w_i^V + w_i^M$ 再执行，可将个股腿年化换手与冲击成本压低 25% 以上。
+- **内部轧差降本（Netting Advantage）**：实盘切忌将价值与动量放在两个独立子账户分别下单。当某标的处于动量买单、价值卖单时，在组合层先汇总净权重 $w_i^{\text{net}} = w_i^V + w_i^M$ 再执行，可降低个股腿年化换手与冲击成本（经验估计区间约 20%–35%，无引用；玩具算例 63.6% 高于真实股票重叠率，不能直接外推）。注意这里的轧差发生在**执行层**：信号层仍应先分别选股定权（见上节“信号层合成”），不要把执行层净额化误当成信号层混合排名。
 - **跨资产摩擦分层**：宏观腿（股指、G10 国债、FX 远期、主流商品期货）买卖价差仅 1–4 bps、无融券难题、保证金效率高，容量可达数十至上百亿美元；个股多空腿的空头融券费率（小盘高波动股特殊费率可达 2%–10%+）与市场冲击是收益折损主因，实务中通常限定在各市场市值前 17%–30% 的高流动性股票池内运行。
 - **宏观期货展期与期限结构耦合**：商品的“5 年价格反转价值”与期限结构升贴水高度相关，若不剥离展期收益（Roll Yield），在深度贴水/升水期可能承担非预期的基差风险。
 
@@ -131,4 +180,4 @@ $$r_t^{\text{ARP}} = \sum_{s} b_s \frac{\sigma_{\text{target}}}{\hat{\sigma}_{s,
 
 ## 关联卡片
 
-[时间序列动量（趋势跟踪）](time-series-momentum.md) · [双动量](dual-momentum.md) · [风险平价](risk-parity.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md) · [横截面动量](../equities/cross-sectional-momentum.md) · [价值（账面市值比）](../equities/value-book-to-market.md) · [外汇价值](../currencies/currency-value.md) · [外汇动量](../currencies/currency-momentum.md) · [商品动量](../commodities/commodity-momentum.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)
+[时间序列动量（趋势跟踪）](time-series-momentum.md) · [双动量](dual-momentum.md) · [风险平价](risk-parity.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [系统宏观与宏观动量](systematic-global-macro-and-macro-momentum.md) · [横截面动量](../equities/cross-sectional-momentum.md) · [因子动量与择时标尺](../equities/factor-momentum-and-timing-rulers.md) · [价值（账面市值比）](../equities/value-book-to-market.md) · [外汇价值](../currencies/currency-value.md) · [外汇动量](../currencies/currency-momentum.md) · [商品动量](../commodities/commodity-momentum.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md)

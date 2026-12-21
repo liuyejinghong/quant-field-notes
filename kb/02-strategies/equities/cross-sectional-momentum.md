@@ -14,7 +14,7 @@ sources:
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "Li, Z., Liu, L. X., Liu, X. & Wei, K. C. J. (2024). *Replicating and Digesting Anomalies in the Chinese A-Share Market.* Management Science, 70(8), 5066–5090. DOI: 10.1287/mnsc.2023.4904"
   - "Liu, J., Stambaugh, R. F. & Yuan, Y. (2019). *Size and Value in China.* Journal of Financial Economics, 134(1), 48–69. DOI: 10.1016/j.jfineco.2019.03.008"
-updated: 2026-12-11
+updated: 2026-12-21
 summary: "买入过去 12-1 个月相对强势股并做空弱势股的经典异象，百年跨市场稳健，但隐含熊市末期极端负 Beta 与看涨期权空头结构；不经波动率管理与行业/风格中性化极易遭遇毁灭性动量崩盘。"
 ---
 
@@ -74,6 +74,7 @@ $$\hat{\sigma}_{\text{WML},t}^2 = \frac{252}{126} \sum_{d=0}^{125} r_{\text{WML}
 2. **微盘假象与小盘成本吞噬**：等权全市场回测的超高年化收益（12%–15%）高度依赖市值后 3% 的微盘股；一旦限定在美股前 500–1000 流动性大盘股内按市值加权，1999 年之后原生横截面动量的毛夏普大幅回落至 $0.2$–$0.4$，若不控制换手极易被成本吞噬。
 3. **A 股与部分新兴市场的动量口径需要复核**：中国 A 股常被描述为“月度与年度弱动量甚至强反转”（散户占比高、涨跌停板约束、投机炒作导致过度反应而非反应不足），但这一结论对分组断点与加权方式高度敏感：Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，而等权 + 全 A 断点下的显著性主要来自被过度加权的微盘股。把 12-1 价格动量用于 A 股之前，应先按该口径复核：既不要假设美股结论可以直接迁移，也不要把等权微盘回测的“有效”或“无效”当作定论；实务中更多改用基本面动量（盈利超预期）或剔除特质波动率后的路径平滑动量。详见[案例拆解：A 股异象复现](../../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md)。
 4. **结构性高频化与信号衰减**：2010 年代以来，简单 12-1 价格动量已被 Smart Beta ETF（如 MTUM）高度商品化，信号拥挤导致常规年份溢价变薄、回撤期踩踏更陡峭。
+5. **因子动量、流动性风险与月内窗口的边界**：个股动量与共同因子的时序自相关高度纠缠（见 [因子动量与择时标尺](factor-momentum-and-timing-rulers.md)），动量暴露与市场聚合流动性风险 beta 也不是同一维度（见 [流动性风险定价](liquidity-risk-pastor-stambaugh.md)）；月内动量周期（PreTOM）在 2013 年后行业 ETF 版本扣费后几近归零（见 [月内动量周期](intramonth-momentum-cycle.md)），提示日历窗口动量同样脆弱。
 
 ## 原始研究与文献
 
@@ -86,4 +87,4 @@ $$\hat{\sigma}_{\text{WML},t}^2 = \frac{252}{126} \sum_{d=0}^{125} r_{\text{WML}
 
 ## 关联卡片
 
-[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [案例拆解：A 股异象复现](../../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+[残差动量](residual-momentum.md) · [行业 / 板块动量](industry-momentum.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [52 周新高动量](52-week-high.md) · [短期反转](short-term-reversal.md) · [因子动量与择时标尺](factor-momentum-and-timing-rulers.md) · [流动性风险定价](liquidity-risk-pastor-stambaugh.md) · [月内动量周期](intramonth-momentum-cycle.md) · [价值（账面市值比）](value-book-to-market.md) · [波动率管理组合](../multi-asset/volatility-targeting.md) · [2009 年动量崩盘复盘](../../07-postmortems-cases/case-momentum-crash-2009.md) · [案例拆解：A 股异象复现](../../07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md) · [换手缓冲与交易限速](../../05-risk-portfolio/buffering-and-turnover-speed-limit.md)

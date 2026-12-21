@@ -114,8 +114,8 @@
 - [股票市场中性（EMN）：因子中性化与特质波动率定仓](kb/02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)
 - [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](kb/02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md)
 - [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md) · [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](kb/06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md)
-- [横截面动量](kb/02-strategies/equities/cross-sectional-momentum.md) · [残差动量](kb/02-strategies/equities/residual-momentum.md) · [52 周新高动量](kb/02-strategies/equities/52-week-high.md) · [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md)
-- [价值（账面市值比）](kb/02-strategies/equities/value-book-to-market.md) · [质量 / 毛利率](kb/02-strategies/equities/quality-profitability.md) · [Piotroski F 分数](kb/02-strategies/equities/piotroski-f-score.md) · [应计异象](kb/02-strategies/equities/accrual-anomaly.md) · [资产增长效应](kb/02-strategies/equities/asset-growth.md)
+- [横截面动量](kb/02-strategies/equities/cross-sectional-momentum.md) · [残差动量](kb/02-strategies/equities/residual-momentum.md) · [52 周新高动量](kb/02-strategies/equities/52-week-high.md) · [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md) · [因子动量与因子择时标尺](kb/02-strategies/equities/factor-momentum-and-timing-rulers.md) · [月内动量周期与 6 日窗口复核](kb/02-strategies/equities/intramonth-momentum-cycle.md)
+- [价值（账面市值比）](kb/02-strategies/equities/value-book-to-market.md) · [质量 / 毛利率](kb/02-strategies/equities/quality-profitability.md) · [Piotroski F 分数](kb/02-strategies/equities/piotroski-f-score.md) · [应计异象](kb/02-strategies/equities/accrual-anomaly.md) · [资产增长效应](kb/02-strategies/equities/asset-growth.md) · [净股票发行与预注册留出期复现](kb/02-strategies/equities/net-share-issuance-and-preregistered-holdout.md) · [流动性风险因子（Pástor–Stambaugh）](kb/02-strategies/equities/liquidity-risk-pastor-stambaugh.md)
 - [押注低贝塔（BAB）](kb/02-strategies/equities/betting-against-beta.md) · [低波动异象](kb/02-strategies/equities/low-volatility.md) · [规模（小盘股溢价）](kb/02-strategies/equities/size-small-caps.md) · [短期反转](kb/02-strategies/equities/short-term-reversal.md)
 - [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md) · [ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理](kb/06-research-systems/ml4t-end-to-end-pipeline.md) · [RD-Agent 与量化研究自动化层的定位边界](kb/06-research-systems/rd-agent-and-research-automation.md)
 
@@ -124,7 +124,7 @@
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
 - [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](kb/06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md)
-- [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md) · [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md)
+- [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md) · [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md) · [ML 组合的交易成本放置位置](kb/05-risk-portfolio/ml-portfolio-trading-cost-placement.md)
 - [时点数据 PIT、拆股分红复权与退市偏差](kb/03-backtesting-validation/point-in-time-and-corporate-actions.md) · [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](kb/06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md)
 - [美股融券做空微结构：Reg SHO（T+1 强平日历）、Short Rebate 负返息、Recall 强制买回与合成做空 / PIL 边界](kb/04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md) · [空头头寸信号](kb/02-strategies/equities/short-interest.md)
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](kb/03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md) · [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](kb/03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md) · [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md) · [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md) · [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](kb/02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md) · [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](kb/06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md)
@@ -199,7 +199,7 @@
 ### 4.3 公司行为、信息扩散与另类文本事件
 - [事件研究方法论与统计防坑：CAR/BHAR、日历时间组合与聚簇检验](kb/03-backtesting-validation/event-study-methodology-and-pitfalls.md)
 - [公司行为事件套利：并购负偏态、消失的指数效应与分拆强制抛售](kb/02-strategies/equities/corporate-events-ma-rebalance-spinoff.md) · [零股要约收购套利：Rule 13e-4 的优先配售缝隙与 99 股容量硬顶](kb/02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md)
-- [财报公布后漂移（PEAD）](kb/02-strategies/equities/post-earnings-drift.md) · [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md)
+- [财报公布后漂移（PEAD）](kb/02-strategies/equities/post-earnings-drift.md) · [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md) · [分析师预期修正与评级调整](kb/02-strategies/equities/analyst-estimate-revisions.md)
 - [法定披露事件：SEC Form 4 内部人集群买入、13D 举牌、8-K 与股票回购甄别](kb/02-strategies/equities/regulatory-filings-insider-and-buybacks.md)
 - [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md)
 - [信息扩散与动量溢出（Information Diffusion）：供应链、复杂集团、地理与共享分析师传导](kb/02-strategies/equities/information-diffusion-and-lead-lag-spillovers.md)
@@ -237,7 +237,7 @@
 ### 5.2 核心趋势、宏观与跨资产配置策略
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](kb/02-strategies/multi-asset/time-series-momentum.md) · [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) · [短周期 CTA、STTI 与反趋势策略谱系](kb/02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md)
 - [跨资产套息与全球套息因子（Cross-Asset Carry / GCAR）](kb/02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md) · [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md)
-- [系统宏观与宏观动量（Systematic Global Macro / Macro Momentum）](kb/02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md) · [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md)
+- [系统宏观与宏观动量（Systematic Global Macro / Macro Momentum）](kb/02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md) · [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](kb/06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md) · [全球宏观策略的分层机器学习](kb/06-research-systems/hierarchical-ml-global-macro.md)
 - [风险平价（Risk Parity / Equal Risk Contribution）](kb/02-strategies/multi-asset/risk-parity.md) · [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md) · [固定权重机构月末/季末再平衡流：TDF 与养老金逆向对冲](kb/02-strategies/multi-asset/fixed-weight-rebalancing-tdf-and-pension-flows.md)
 - [双动量](kb/02-strategies/multi-asset/dual-momentum.md) · [趋势过滤资产配置（10 个月均线）](kb/02-strategies/multi-asset/trend-filter-asset-allocation.md) · [宏观日历与期权结构事件：Pre-FOMC 漂移衰减、CPI/NFP 波动率塌缩与 OpEx 钉扎](kb/02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md)
 

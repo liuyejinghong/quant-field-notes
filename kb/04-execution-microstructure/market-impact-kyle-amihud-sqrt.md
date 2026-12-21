@@ -11,11 +11,12 @@ sources:
   - "Albert S. Kyle (1985), Continuous Auctions and Insider Trading, Econometrica"
   - "Lawrence R. Glosten & Paul R. Milgrom (1985), Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders, Journal of Financial Economics, 14(1), 71–100"
   - "Yakov Amihud (2002), Illiquidity and Stock Returns, Journal of Financial Markets"
+  - "Pástor, Ľ. & Stambaugh, R. F. (2003), Liquidity Risk and Expected Stock Returns, Journal of Political Economy, 111(3), 642–685"
   - "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices"
   - "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498"
   - "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization"
   - "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）"
-updated: 2026-12-20
+updated: 2026-12-21
 summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前定量估算策略的真实资金容量天花板。"
 ---
 
@@ -34,6 +35,8 @@ summary: "市场冲击非线性增长且存在跨市场普适的平方根定律�
 | **Glosten-Milgrom 价差模型** | $A - B = \frac{4\pi p(1-p)(V_H - V_L)}{1 - \pi^2(2p-1)^2}$（对称先验 $p=\frac{1}{2}$ 时半价差 $= \pi\Delta$，其中 $\Delta = \frac{V_H - V_L}{2}$） | 做市商向所有交易者收取的逆向选择贝叶斯补偿 | 理解为何突发新闻前流动性撤离、价差瞬间拉宽 |
 
 > **Glosten–Milgrom（1985，*JFE* 14(1), 71–100）序贯贝叶斯定价机制**：设资产真实价值 $V \in \{V_L, V_H\}$（半幅 $\Delta = \frac{V_H - V_L}{2}$）、先验概率 $P(V_H) = p$，市场中比例 $\pi$ 为知情交易者、$1-\pi$ 为等概率随机买卖（各占 $1/2$）的噪音交易者。竞争性零利润做市商必须按条件期望报价 $A = \mathbb{E}[V \mid \text{Buy}]$ 与 $B = \mathbb{E}[V \mid \text{Sell}]$，用噪音流赚到的价差恰好弥补被知情流打穿的逆向选择损失——一旦知情占比 $\pi$ 在财报/宏观公布前飙升或信息分歧 $\Delta$ 扩大，最优价差必然非线性拉宽甚至出现报价真空。
+
+**与 Pástor–Stambaugh 流动性风险的区分**：上表的 Amihud 指标度量的是**个股非流动性水平与价格冲击**；Pástor 与 Stambaugh（2003）度量的是个股对**市场聚合流动性创新**的系统性暴露（风险 beta），两者不是同一个量。高 Amihud 的难交易小盘股未必有高流动性 beta，反之亦然；详见 [流动性风险定价](../02-strategies/equities/liquidity-risk-pastor-stambaugh.md)。
 
 ---
 
@@ -105,3 +108,4 @@ $$\text{Cost}_{\text{impact}}(x)=\lvert x\rvert\cdot\frac{\Delta P}{P}=Y\,\sigma
 - [ETF 一二级市场套利与授权参与人（AP）申赎机制](../02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md)
 - [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md)
 - [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](../06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md)
+- [流动性风险定价（Pástor–Stambaugh）：聚合流动性创新与系统性流动性 beta](../02-strategies/equities/liquidity-risk-pastor-stambaugh.md)

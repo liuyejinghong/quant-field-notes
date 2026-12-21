@@ -44,7 +44,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [136]
+### 02-strategies — 策略家族百科 (Strategy Library) [141]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
@@ -79,6 +79,7 @@
 - [伦敦开盘区间突破与跨时区流动性释放](kb/02-strategies/currencies/london-session-breakout.md): 利用亚洲盘低波动窄幅箱体与伦敦开盘（08:00 London）机构订单集中释放的结构断层，捕捉早盘单边突破。
 - [52 周新高动量](kb/02-strategies/equities/52-week-high.md): 以当前股价与过去 252 日最高价之比刻画投资者锚定偏差，能在不产生长期均值反转的前提下解释大部分经典动量收益；但与低波动率高度共线性且在熊市反弹期同样面临显著崩盘。
 - [应计异象](kb/02-strategies/equities/accrual-anomaly.md): 高应计利润因持续性低于现金流且常隐含过度扩张或激进会计确认而长期跑输，但美股经典营运资本应计异象在 2000 年代中期后显著衰减，实盘须升级为现金营业利润或广义净经营资产口径。
+- [分析师预期修正：一致预期、个体分析师同人匹配与评级调整](kb/02-strategies/equities/analyst-estimate-revisions.md): 分析师预期修正（一致预期/个体分析师/评级调整）是覆盖非财报月的前瞻信号，但与季度 SUE 的独立增量仍待补英文经典；A 股券商回测强但仅二手摘要且无公开代码，核心风险在 PIT 入库时点、复权口径与 2020 后衰减待核。
 - [资产增长效应](kb/02-strategies/equities/asset-growth.md): 总资产同比激进扩张的企业后续长期跑输保守扩张企业，构成 FF5 投资因子 CMA 与 q 因子模型核心，但实盘须区分内生高回报再投资与外延股权融资扩张，并严防小盘集中与行业偏置。
 - [押注低贝塔（BAB）](kb/02-strategies/equities/betting-against-beta.md): 通过杠杆放大低贝塔多头并缩减高贝塔空头构建零贝塔组合，收割市场杠杆约束导致的证券市场线平坦化溢价，但实盘高度依赖估值估计、融券成本与融资流动性。
 - [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](kb/02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md): 中国量化股票策略分指增、中性、CTA 与执行算法四类，共同命门是微盘流动性、股指期货贴水与杠杆资金；2024 年一季度微盘拥挤、雪球敲入、IM/IC 深度贴水与约 4 倍杠杆 DMA 强平形成级联（DMA 日均成交约占全市场 3%）。
@@ -90,15 +91,19 @@
 - [币股（DAT / Digital Asset Treasury）：mNAV 溢价、每股含币增速与融资稀释飞轮](kb/02-strategies/equities/digital-asset-treasury-mnav-and-dilution.md): 币股 = 上市公司持币 + 以高于净值的价格增发/发债买币的反射性飞轮：只有“每股含币增速 > 完全稀释股数增速”时融资才增值；mNAV 跌向 1 的瞬间飞轮反转，增发变毁灭性摊薄。
 - [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md): 股票在预期财报公告前后数日平均录得显著高于非公告期的超额收益，但该策略极度依赖无前视偏差的预期公告日历，且面临极高换手成本、季报日历集中与公告跳空尾险。
 - [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md): 结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的高换手跳空爆发（Episodic Pivot），捕捉机构建仓启动段。
+- [因子动量与因子择时标尺：时序因子动量、估值逆向择时与拥挤度](kb/02-strategies/equities/factor-momentum-and-timing-rulers.md): 因子收益存在正自相关，低参数时序因子动量可行并部分解释个股动量；其夏普低于静态等权 65 因子（0.84 vs 1.07），但对等权组合仍有 10.3%/年显著 alpha（t=4.6），应叠加而非替代；A 股三标尺仅作打折对照。
 - [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md): 在行业或细分板块横截面上买强卖弱，可用低成本 ETF 直接捕捉宏观盈利周期轮动；其统计显著性高度依赖最近 1 个月的行业续涨而非 12-1，且窄池集中度与样本外回撤不可低估。
 - [信息扩散与动量溢出（Information Diffusion）：供应链、复杂集团、地理与共享分析师传导](kb/02-strategies/equities/information-diffusion-and-lead-lag-spillovers.md): 由于投资者注意力有限与机构研究分割，基本面新闻不会瞬间传遍全部关联公司；供应链客户、行业龙头、专利技术邻居、同城跨行业公司与复杂集团单业同行均存在系统性领先滞后，并可由共享卖方分析师覆盖网络统一解释。
 - [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md): 用单根 K 线收盘价在日内高低点中的相对位置 IBS=(C-L)/(H-L) 度量尾盘失衡，低位买入、高位平仓捕捉隔日反弹。
+- [月内动量周期（Intramonth Momentum Cycle）](kb/02-strategies/equities/intramonth-momentum-cycle.md): 月内动量周期把美股动量策略的累积超额收益集中在月末前 4 天结束的 6 日窗口（D-10..D-5）；原论文称 1980–2025 占动量溢价 63%（基准化 47–48%）、2002 年以来几乎全部；但 2013 年后行业 ETF 版扣 2bp 仅 1.05%/年、Sharpe 0.12。
 - [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md): 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。
 - [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md): 即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。
+- [流动性风险定价（Pástor–Stambaugh）：聚合流动性创新与系统性流动性 beta](kb/02-strategies/equities/liquidity-risk-pastor-stambaugh.md): 市场流动性是定价状态变量：对聚合流动性创新敏感度高的股票要求约 7.5%/年溢价（1966–1999 四因子调整），但依赖 1962–1999 美股样本与复杂日频回归；官方数据已更新至 2025-12 且 LIQ_V 为简化 traded 口径。
 - [低波动异象](kb/02-strategies/equities/low-volatility.md): 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。
 - [LPPLS 泡沫奇点做空：混合参数拟合、物理约束与回撤风险](kb/02-strategies/equities/lppls-bubble-singularity-shorting.md): 7 参数 LPPLS 拟合 100 日对数价格（4 线性加权 OLS + 3 非线性多起点 3D 优化），条件 tc<30 天、R²>0.7、m<1；QC 学生研究复现 Sharpe 0.503，但回撤 51.7%、PSR 12.5%，做空奇点时机误差极大。
 - [股票市场中性（EMN）：因子中性化与特质波动率定仓](kb/02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md): EMN 只承担特质风险：用协方差因子分解 V = XFX' + D 剥离因子暴露，把 alpha 按 IC 与特质波动率标定，再按逆特质波动率定仓；组合端因子约束与信号端残差化不等价，空头券源与借券费决定真实容量。
 - [横截面机器学习的资产定价：零基准样本外 R²、IPCA 与无套利 SDF](kb/02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md): 横截面 ML 的胜负不在模型容量，而在零基准样本外 R²、动态 beta 与无套利 SDF 的经济约束；扣掉微盘/困境股与卖空摩擦后，多数『高 alpha』迅速消失。
+- [净股票发行与预注册留出期：回购多、大额增发空的样本外检验](kb/02-strategies/equities/net-share-issuance-and-preregistered-holdout.md): Pontiff–Woodgate 净股票发行异象在 FidetoLabs 预注册留出期（2008-04 至 2026-08）通过：FF3 alpha 0.61%/月 t=2.54，保留 94%；但 >85% 来自空头、FF5 解释约 40%、裸收益不显著且未计借券费，独立多空仍待定。
 - [零股要约收购套利：Rule 13e-4 的优先配售缝隙与 99 股容量硬顶](kb/02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md): Rule 13e-4(f)(3)(i) 允许（而非强制）发行人在部分要约中对全额交存的零股（≤99 股）先于按比例配售成交：收益由要约价差驱动、盈亏由撤回概率定生死，容量硬顶 99 股。
 - [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](kb/02-strategies/equities/opening-range-breakout.md): 以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。
 - [隔夜收益、隔夜漂移消失实证与日内突破时段互补](kb/02-strategies/equities/overnight-vs-intraday.md): 将日收益率拆解为隔夜与日内两段，区分全隔夜（Close-to-Open）、美东 2–3 a.m. 欧盘漂移与横截面拔河因子；NY Fed 2026 追踪证实 2–3 a.m. 漂移已在 2021–2025 接近归零，并与日内突破组合面临宏观跳空双边连杀风险。
@@ -290,7 +295,7 @@
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 - [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](kb/04-execution-microstructure/us-equities-23-5-overnight-market-structure.md): 截至 2026-12-06，四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX）已上线 23/5 隔夜交易；24X 已获批并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时后备启动日；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [33]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [34]
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md): 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md): 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。
 - [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](kb/05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md): 高杠杆下满仓复利的终点是零：一次穿仓、一次交易所暴雷或一次情绪失控就清空此前全部收益。把“交易所账面数字”换成不可回撤的场外净值，靠的是战役完结定比提现、场内余额硬上限与场外储备 ≥ 场内风险金三条机械规则。
@@ -309,6 +314,7 @@
 - [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md): 优化器输出的连续目标权重无法直接下单；逐标的朴素四舍五入在小资金或高单手名义额下会破坏现金/保证金上限并制造严重净敞口漂移，必须按离散整手、最低佣金与敞口容差做联合取整与残差审计。
 - [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md): 信息比率由预测精度（IC）、约束传递系数（TC）与独立下注宽度（√BR）共同决定；但现实中标的横截面相关性、信号自相关、IC 时变策略风险与交易成本会迅速击穿理论上的 √N 放大幻觉。
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md): HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。
+- [ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则](kb/05-risk-portfolio/ml-portfolio-trading-cost-placement.md): 约 19,000 只美股、113 特征上，毛 Sharpe 1.86 的 ML 多空组合月成本 219bp、净 Sharpe 为负；流动性加权持仓降至 79bp，再叠加交易阈值规则降至 33bp、净 Sharpe 0.42，远优于训练期向流动股重加权。
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md): 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md): MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md): 同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。
@@ -325,7 +331,7 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [70]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [71]
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md): 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md): 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。
 - [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md): TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。
@@ -377,6 +383,7 @@
 - [行情数据过滤链 L0–L3 与 SIP/直连经济学：Non-Display 费率、DBN 字节布局与加密数据的历史缺口](kb/06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md): 数据层级的每一级都在用延迟换带宽：SIP 与直连 NBBO 实测差约 1.5 ms、报价上报延迟 1.13 ms，但按 SIP 吃单者的均值优势只有每股 0.0002 美元；真正的门槛是 Non-Display 许可费与端口费，而加密端根本买不到逐事件 L2 增量历史。
 - [深度学习限价订单簿预测（DeepLOB / TLOB）：架构演进与实盘落地边界](kb/06-research-systems/deep-lob-and-transformer-microstructure.md): 梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–75% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。
 - [自回归扩散生成订单簿事件：事件分类头、流匹配与原子平滑](kb/06-research-systems/autoregressive-diffusion-orderbook-event-generation.md): 订单簿事件兼具离散动作与连续价格/时延：自回归扩散在 4 年美股逐事件上验证，DDPM/DDIM 轨迹爆炸（88–95% 越 8σ），流匹配加原子平滑改善边际与判别，但多步 rollout 仍漂移，尚不能当真实市场模拟器。
+- [分层机器学习全球宏观：国家/国家组/全球三层收缩](kb/06-research-systems/hierarchical-ml-global-macro.md): 在 18 个货币区、12 个宏观因子面板上把国家系数向国家组与全球锚收缩，三种线性模型长期 Sharpe 0.7–0.8（分层 Ridge 在上端）、较单国/面板平均高约 0.6%/年；但依赖 JPMaQS 订阅，naive PnL 未扣成本，且 PIT/标准化默认值需逐项审计。
 - [强化学习用于拆单执行、做市报价与深度对冲：MDP 建模、离线防外推与三类结构性死穴](kb/06-research-systems/rl-for-execution-market-making-and-portfolio-control.md): RL 只在物理边界清晰、可合成高保真交互环境的窄控制问题上占优；静态回放训练、奖励设计与样本效率三道坎决定了它无法替代解析随机控制。
 - [时间序列基础模型（TSFM）在量化中的实证边界：Chronos、TimesFM 源码机制与收益/波动率分化](kb/06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md): 零样本时间序列基础模型（Chronos/TimesFM）在低信噪比金融超额收益上普遍不敌强基线；在已实现波动率这类正值长记忆序列上，作为一类仍难整体战胜 Log-HAR，须靠增量微调或与计量模型等权融合，并严控缩放截断、对称漂移与预训练时间污染。
 - [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md): 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。

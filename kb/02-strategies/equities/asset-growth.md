@@ -11,8 +11,10 @@ sources:
   - "Cooper, M. J., Gulen, H. & Schill, M. J. (2008). *Asset Growth and the Cross-Section of Stock Returns.* Journal of Finance, 63(4)."
   - "Fama, E. F. & French, K. R. (2015). *A Five-Factor Asset Pricing Model.* Journal of Financial Economics, 116(1)."
   - "Hou, K., Xue, C. & Zhang, L. (2015). *Digesting Anomalies: An Investment Approach.* Review of Financial Studies, 28(3)."
+  - "Pontiff, J. & Woodgate, A. (2008). *Share Issuance and Cross-Sectional Returns.* Journal of Finance, 63(2), 921–945."
+  - "FidetoLabs (2026-10-14). *Buybacks minus heavy issuers: the anomaly that survived publication.* https://www.fidetolabs.com/out-of-sample/net-share-issuance-holdout（primary，预注册留出期全文数据）"
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "总资产同比激进扩张的企业后续长期跑输保守扩张企业，构成 FF5 投资因子 CMA 与 q 因子模型核心，但实盘须区分内生高回报再投资与外延股权融资扩张，并严防小盘集中与行业偏置。"
 ---
 
@@ -52,6 +54,10 @@ $$\text{CMA}_t = \frac{1}{2}\bigl(R_{S/C,t} + R_{B/C,t}\bigr) - \frac{1}{2}\bigl
 | **资本开支异常 $\Delta\text{CapEx}$** | $\text{CapEx}_t / \overline{\text{CapEx}}_{t-3:t-1} - 1$ | 仅固定资产开支 | 适用于能源、制造、半导体等重资产周期行业 |
 | **外部融资增量 XFIN** | $(\Delta\text{Equity} + \Delta\text{Debt}) / \overline{\text{AT}}$ | 纯外部融资金额 | 精准剔除高 ROIC 龙头靠留存现金扩张引起的误杀 |
 
+### 净股票发行（NSI）的预注册留出期证据
+
+FidetoLabs（2026-10-14）用 Ken French 的拆股调整股本口径（$NI = \Delta\log$ 股本，FY $t-2 \to t-1$，每年 6 月按 NYSE 断点构建，单独划分 $NI<0$ 回购、$NI=0$ 未变与五分位/十分位）做预注册留出期复现：多 $NI<0$ 回购股、空 Hi 10 大额增发股，市值加权，每年 7 月换仓单边 `20 bp/leg`，HAC 12 滞后，FF3 alpha 为主指标。样本内 1970-01 至 2008-03 的 FF3 alpha 为 `0.649%/月`（$t=4.81$），留出期 2008-04 至 2026-08 为 `0.613%/月`（$t=2.54$），保留约 `94%`；但 FF5 alpha 仅 `0.355%/月`（$t=1.72$）不显著（FF5 解释约 `40%`），裸收益 `0.425%/月`（$t=1.59$）不显著，且超过 `85%` 的留出期 alpha 来自空头端（Hi 10 为 `-0.555%/月`，$t=-2.60$；回购端仅 `0.089%/月`），回测未计借券费，仅覆盖美股样本。注意该构造是 Ken French 数据口径，不是 Pontiff–Woodgate（2008）原论文自身构造。详见 [净股票发行与预注册留出期](net-share-issuance-and-preregistered-holdout.md)。
+
 ## PIT 滞后处理、中性化与组合构造
 
 1. **PIT 财报滞后与财年对齐**：
@@ -83,4 +89,4 @@ $$\text{CMA}_t = \frac{1}{2}\bigl(R_{S/C,t} + R_{B/C,t}\bigr) - \frac{1}{2}\bigl
 
 ## 关联卡片
 
-[应计异象](accrual-anomaly.md) · [质量 / 毛利率](quality-profitability.md) · [价值（账面市值比）](value-book-to-market.md) · [Piotroski F 分数](piotroski-f-score.md) · [规模（小盘股溢价）](size-small-caps.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+[应计异象](accrual-anomaly.md) · [质量 / 毛利率](quality-profitability.md) · [价值（账面市值比）](value-book-to-market.md) · [Piotroski F 分数](piotroski-f-score.md) · [规模（小盘股溢价）](size-small-caps.md) · [净股票发行与预注册留出期](net-share-issuance-and-preregistered-holdout.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)

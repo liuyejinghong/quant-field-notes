@@ -12,7 +12,8 @@ sources:
   - "Macrosynergy Research / Lasse de la Porte Simonsen (2026-10-24), Macroeconomic power factors for investors（5 个宏观 Power Factors 公开免费，覆盖 31–32 个货币区并回溯至 2000 年，底层数百个 JPMaQS 指标需订阅）, https://macrosynergy.com/research/free-and-easy-macroeconomic-power-factors-for-investors/"
   - "macrosynergy/macrosynergy（BSD-3-Clause）源码结构：develop 分支 macrosynergy/ 下含 8 个子包（download、learning、management、panel、pnl、securities、signal、visuals；master 仅前 7 个）；management/simulate 提供 make_qdf 与 VintageData 构造历史版本面板；panel/make_zn_scores.py 的 sequential 默认 True、min_obs 默认 261、iis 默认 True（初始 min_obs 窗口默认用窗口内样本内估计回填，仅设 iis=False 才舍弃初始预热期实现严格冷启动无前视），neutral level 与 mean absolute deviation（MAD）顺序估计；signal 子包含 SignalReturnRelations 与 target_positions, https://github.com/macrosynergy/macrosynergy"
   - "J.P. Morgan DataQuery 为 JPMaQS 商用数据接入渠道（J.P. Morgan Macrosynergy Quantamental System, 2023 年推出），开源库只提供方法与流程外壳，不含完整 PIT 数据"
-updated: 2026-12-13
+  - "Sueppel & Swandel (2026-12-12), Hierarchical machine learning for global macro trading strategies, Macrosynergy Research, https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/（primary 研究文章，非同行评审）"
+updated: 2026-12-21
 summary: "宏观回测的前视不在信号里，而在数据版本里：必须用 X(t_obs, t_pub) 双时态矩阵按实际发布时刻截断，再做顺序标准化；即便完全 PIT，2000 年至今仅约 2–3 个利率周期，低频小样本仍会吃掉高维模型的自由度。"
 ---
 
@@ -54,7 +55,7 @@ $$Z_c(\tau) = \frac{Q_c(\tau) - \mu_{\text{seq}}(\tau)}{\sigma_{\text{seq}}(\tau
 
 其中 $\mu_{\text{seq}}$ 与 $\sigma_{\text{seq}}$ 只能由 $\{\tau' \le \tau\}$ 的信息估计。这一条比看起来严格得多：如果标准化用了全样本均值与标准差，即使 $Q_c$ 本身完全 PIT，$Z_c$ 也已经含未来信息——截面上"这个国家的通胀是不是异常高"的判定标准，会被未来二十年的数据校准。对以阈值触发（$|Z| > 1$）的规则策略，这种泄露直接改变交易次数。
 
-顺序估计还有一个极易踩中的冷启动默认坑：Macrosynergy 的 `make_zn_scores` 虽然默认 `sequential=True`、`min_obs=261`（约一个交易年，并用中性值与平均绝对偏差 MAD 估计尺度），但其 `iis`（initial in-sample）参数**默认为 `True`**——源码明确把初始 `min_obs` 窗口用该窗口自身的样本内估计向前回填以避免丢失历史，这意味着**默认配置下第一年仍含窗口内轻微前视**。只有显式设置 **`iis=False`**，前 261 个观测才真正不给值、回测起点推迟约一年——这才是用样本长度换严格无前视的显式定价；把 `min_obs` 调小或保留默认 `iis=True` 来保住首年历史，等于把前视重新买回来。
+顺序估计还有一个极易踩中的冷启动默认坑：Macrosynergy 的 `make_zn_scores` 虽然默认 `sequential=True`、`min_obs=261`（约一个交易年，并用中性值与平均绝对偏差 MAD 估计尺度），但其 `iis`（initial in-sample）参数**默认为 `True`**——源码明确把初始 `min_obs` 窗口用该窗口自身的样本内估计向前回填以避免丢失历史，这意味着**默认配置下第一年仍含窗口内轻微前视**。只有显式设置 **`iis=False`**，前 261 个观测才真正不给值、回测起点推迟约一年——这才是用样本长度换严格无前视的显式定价；把 `min_obs` 调小或保留默认 `iis=True` 来保住首年历史，等于把前视重新买回来。同样的默认值风险也适用于分层宏观 ML：Macrosynergy 2026-12-12 的分层机器学习全球宏观研究未明确声明是否显式设 `iis=False`，复用 JPMaQS 面板与 `make_zn_scores` 时必须逐项核查，详见 [分层机器学习全球宏观](hierarchical-ml-global-macro.md)。
 
 ---
 
@@ -134,3 +135,4 @@ JPMaQS 自 2000 年起提供日频状态序列，看起来有二十六年、约�
 - [体制识别与结构断点](../03-backtesting-validation/regime-detection-and-structural-breaks.md)
 - [证券主数据与历史标识映射](security-master-and-historical-identifiers.md)
 - [行情接入、LOB 同步与交易日历](market-data-ingestion-lob-sync-and-trading-calendars.md)
+- [分层机器学习全球宏观：国家/国家组/全球三层收缩](hierarchical-ml-global-macro.md)

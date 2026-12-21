@@ -12,7 +12,7 @@ sources:
   - "Livnat, J. & Mendenhall, R. R. (2006). *Comparing the Post-Earnings Announcement Drift for Surprises Calculated from Analyst and Time Series Forecasts.* Journal of Accounting Research, 44(1)."
   - "Martineau, C. (2022). *Rest in Peace Post-Earnings Announcement Drift.* Critical Finance Review, 11(3–4)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "盈余超预期后的价格漂移源于投资者对季度盈余自相关的反应不足与有限注意力，但现代美股大盘股漂移已基本在公告当日消化完毕，残余 Alpha 高度集中于中小盘、高交易摩擦与营收/指引复合意外。"
 ---
 
@@ -31,6 +31,8 @@ Ball & Brown（1968）最早观察到盈余公布后的持续同向收益，Bern
 - **低估季度盈余的正自相关结构**：季度盈余变动在滞后 1、2、3 季呈显著正自相关（滞后 4 季轻度负自相关），而投资者天真地假设盈余遵循季节性随机游走，未能将本季超预期充分映射到未来三个季度的盈利预测中，导致下一次财报公告窗集中再现同向意外。
 - **有限注意力与分析师保守主义**：Hirshleifer, Lim & Teoh（2009）证明，在同日扎堆发布财报的高峰期（如季报季周三/周四盘后），市场注意力被稀释，公告日即时反应偏弱，后续漂移显著更强；DellaVigna & Pollet（2009）进一步证实周五财报公告的即时反应比周中低 15%、而后续延迟漂移高 70%（详见[有限注意力与“懒惰价格”卡](lazy-prices-and-limited-attention-signals.md)）；同时卖方分析师修正目标价存在锚定效应，机构买方建仓与尽调亦需数周消化。
 - **动量的底层基本面引擎**：Chan, Jegadeesh & Lakonishok（1996）与 Novy-Marx（2015）指出，[横截面动量](cross-sectional-momentum.md)的大部分收益可被盈余动量（SUE 与公告日超额收益）解释。
+
+**与分析师预期修正的信号边界**：本卡的季度 SUE/PEAD 基于已公布财报的滞后盈余意外，而前瞻一致预期修正、个体分析师同人匹配修正与评级调整是另一条更高频、可覆盖非财报月的信号链，详见 [分析师预期修正](analyst-estimate-revisions.md)；两者可以叠加，但不可混用口径，预期数据同样受 PIT 入库时点与数据口径影响。
 
 ## 精确财务定义与公式
 
@@ -90,4 +92,4 @@ $$\text{Score}_{i,q}^{\text{PEAD}} = 0.4\,z\bigl(\text{SUE}_{i,q}^{\text{AF}}\bi
 
 ## 关联卡片
 
-[财报公告溢价](earnings-announcement-premium.md) · [有限注意力与“懒惰价格”](lazy-prices-and-limited-attention-signals.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [横截面动量](cross-sectional-momentum.md) · [残差动量](residual-momentum.md) · [空头头寸信号](short-interest.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)
+[财报公告溢价](earnings-announcement-premium.md) · [有限注意力与“懒惰价格”](lazy-prices-and-limited-attention-signals.md) · [信息扩散与动量溢出](information-diffusion-and-lead-lag-spillovers.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [分析师预期修正](analyst-estimate-revisions.md) · [横截面动量](cross-sectional-momentum.md) · [残差动量](residual-momentum.md) · [空头头寸信号](short-interest.md) · [PIT 数据与公司行动](../../03-backtesting-validation/point-in-time-and-corporate-actions.md)

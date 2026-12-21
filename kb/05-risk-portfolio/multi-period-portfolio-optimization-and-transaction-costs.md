@@ -16,7 +16,8 @@ sources:
   - "cvxgrp/cvxportfolio cvxportfolio/policies.py 源码审计（MultiPeriodOptimization / SinglePeriodOptimization）"
   - "cvxgrp/cvxportfolio cvxportfolio/risks.py 与 cvxportfolio/constraints/constraints.py 源码审计（FactorModelCovariance / FactorNeutral / FixedFactorLoading / MarketNeutral / TurnoverLimit）"
   - "cvxgrp/cvxportfolio cvxportfolio/simulator.py 源码审计（MarketSimulator.optimize_hyperparameters / StockMarketSimulator）"
-updated: 2026-12-11
+  - "Daniele Bianchi & Jiao (2026), Trading Costs and Machine-Learning Return Forecasts, SSRN 7617338（preprint；primary）"
+updated: 2026-12-21
 summary: "把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。"
 ---
 
@@ -55,6 +56,10 @@ $$\operatorname{tc}(x)=a\lvert x\rvert+\frac{b\,\sigma\,\lvert x\rvert^{3/2}}{\s
 $$\text{cost}_{\text{weight}}(z)=a\lvert z\rvert+b\,\sigma\left(\frac{PV}{\hat V}\right)^{1/2}\lvert z\rvert^{3/2}$$
 
 同一个权重变动，规模越大成本越高，且按 $\sqrt{PV}$ 放大——这就是容量测算必须在优化器内部完成、而不能事后统一扣点的原因。
+
+### 成本放置的上下游关系
+
+Bianchi & Jiao (2026) 比较的是**训练期重加权**与**组合/交易规则层成本控制**：仅按流动性加权持仓将月成本从 219bp 降至 79bp（净 Sharpe $-0.38 \to -0.30$），在此基础上叠加交易阈值规则（只有预测超过半价差才调仓，**双规则并用**）将换手从 $49\%$ 降到 $20\%$、月成本从 79bp 降到 33bp、净 Sharpe 从 $-0.30$ 提到 $0.42$，而训练期向流动股重加权的增益不显著甚至为负。本卡的多期凸优化则处理第三层：在给定预测与成本函数后，把比例成本与冲击成本写进目标函数，求最优调仓速度。三者是上下游互补——训练期决定预测质量，交易规则层过滤不值得支付的微调，凸优化决定剩余调仓的路径与速度；阈值规则不能替代凸优化，凸优化也不能自动修复一个换手过高、预测噪声过大的信号。完整实验见 [ML 组合的交易成本放置](ml-portfolio-trading-cost-placement.md)。
 
 ## 2. Gârleanu–Pedersen：部分调仓与 aim portfolio
 
@@ -131,6 +136,7 @@ DeMiguel、Martín-Utrera、Nogales 与 Uppal（2020，*Review of Financial Stud
 
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](buffering-and-turnover-speed-limit.md)
+- [ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则](ml-portfolio-trading-cost-placement.md)
 - [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](discrete-portfolio-rounding-and-lot-constraints.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 收缩与 Black-Litterman](mvo-shrinkage-and-black-litterman.md)
 - [EMN 因子中性化与特质波动率定仓](../02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md)

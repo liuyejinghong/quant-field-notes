@@ -13,7 +13,8 @@ sources:
   - "Campbell, J. Y., Pflueger, C. & Viceira, L. M. (2020). *Macroeconomic Drivers of Bond and Equity Risks.* Journal of Political Economy, 128(8), 3148-3185."
   - "Brixton, A., Brooks, J., Hecht, P., Ilmanen, A., Maloney, T. & McQuinn, N. (2023). *A Changing Stock-Bond Correlation: Drivers and Implications.* Journal of Portfolio Management, 49(4), 64-80."
   - "Ilmanen, A. (2011). *Expected Returns: An Investor's Guide to Harvesting Market Rewards.* Wiley."
-updated: 2026-12-11
+  - "Sueppel & Swandel (2026-12-12), Hierarchical machine learning for global macro trading strategies, Macrosynergy Research, https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/（primary 研究文章，非同行评审）"
+updated: 2026-12-21
 summary: "用商业周期（增长与通胀）、国际贸易、货币政策与风险情绪四个宏观主题替代价格趋势，在四类资产上同时建多空与方向性组合；与趋势跟踪相关性约 0.4、与分散风格溢价约 0.2，尾部互补，但全部业绩为假设性毛收益且事后偏差显著。"
 ---
 
@@ -172,6 +173,10 @@ Brooks (2017) 的样本为 1970-01 至 2016-12，全部为**假设性、未扣�
 
 与现有策略的关系：趋势跟踪与宏观动量相关性 $0.4$，50/50 把最大回撤从 $-23.5\%$ / $-21.6\%$ 压到 $-12.8\%$；两者最大的 5 段回撤互不重叠（例：1999-04 至 2000-12 宏观动量 $-22\%$ 而趋势 $+17\%$），1987-08 至 1987-11 崩盘中趋势大幅亏损而宏观动量获利。与分散风格溢价相关性 $0.2$，50/50 最大回撤 $-10.8\%$。对 DJCS 全球宏观指数（1994–2016）与 15 家最大机构（1991–2016）的六因子回归中，两者均显著暴露 S&P 500（beta $0.17$ / $0.09$）与 Barclays Global Aggregate（$0.30$ / $0.36$）；四个主题中仅货币政策在两组回归中均显著为正（$0.14$，$t = 2.6$ / $0.22$，$t = 3.8$），其余主题载荷方向不一（Top 15 回归中国际贸易显著为正 $0.11$，$t = 2.2$，而商业周期显著为负 $-0.12$，$t = -2.2$），总 $R^2$ 仅 $15.3\%$ 与 $14.1\%$。
 
+### 与跨国分层 ML 宏观的区别
+
+Brooks (2017) 的宏观动量是**主题策略**：4 个宏观主题 × 4 类资产 × 2 种形态（多空/方向性）= 32 个子组合，靠手工符号矩阵与等权合成，业绩为 1970–2016 的假设性毛收益。Macrosynergy 的 Sueppel 与 Swandel (2026-12-12) 则是**跨国面板 ML 方法**：18 个本币股指期货、12 个宏观概念因子、月频、数据自 2000 年起（PnL 2004–2026-11），用国家/国家组/全球三层收缩（分层 Ridge、RF、LightGBM）直接学习因子到收益的映射，不依赖手工符号矩阵。其长期 naive Sharpe 为 0.7–0.8、较单国/面板平均高约 0.6%/年，但未扣交易成本、依赖 JPMaQS 商业订阅。两者都属系统宏观，但一个是主题动量规则，一个是面板收缩 ML，不能把两者的夏普直接并列。详见 [分层机器学习全球宏观](../../06-research-systems/hierarchical-ml-global-macro.md)。
+
 ## 失效方式与反面证据
 
 1. **假设性毛收益与事后偏差（Footnote 14）**：全文收益为 hypothetical 且 gross of fees and transaction costs，作者明确承认即使调整后回测夏普仍很可能被不可避免的事后偏差高估。任何把它当作可实现业绩的配置决策都高估了收益、低估了回撤。
@@ -191,4 +196,4 @@ Brooks (2017) 的样本为 1970-01 至 2016-12，全部为**假设性、未扣�
 
 ## 关联卡片
 
-[时间序列动量（TSMOM）](time-series-momentum.md) · [管理期货 CTA 基金层架构](managed-futures-cta-architecture.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [国债现券-期货基差与资金套利](treasury-cash-futures-basis-and-fi-arbitrage.md) · [外汇套息与美元套息](../currencies/fx-carry.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [宏观日历与期权结构事件](macro-calendar-fomc-cpi-opex.md) · [波动率管理组合](volatility-targeting.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md) · [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](../../06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md)
+[时间序列动量（TSMOM）](time-series-momentum.md) · [管理期货 CTA 基金层架构](managed-futures-cta-architecture.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [跨资产套息与全球套息因子](cross-asset-carry-and-global-carry-factor.md) · [国债现券-期货基差与资金套利](treasury-cash-futures-basis-and-fi-arbitrage.md) · [外汇套息与美元套息](../currencies/fx-carry.md) · [价值 + 动量无处不在](value-and-momentum-everywhere.md) · [风险平价](risk-parity.md) · [宏观日历与期权结构事件](macro-calendar-fomc-cpi-opex.md) · [波动率管理组合](volatility-targeting.md) · [相关性崩塌与分散化失效](../../05-risk-portfolio/correlation-breakdown-and-diversification.md) · [宏观时点状态变量：双时态 Vintage 矩阵、顺序标准化与 JPMaQS 工程边界](../../06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md) · [分层机器学习全球宏观：国家/国家组/全球三层收缩](../../06-research-systems/hierarchical-ml-global-macro.md)
