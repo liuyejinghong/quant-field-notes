@@ -2910,5 +2910,11 @@
     "zero gamma",
     "gamma flip",
     "dealer gex"
+  ],
+  [
+    "propamm",
+    "metric.xyz",
+    "主动做市池",
+    "curator费用分成"
   ]
 ]

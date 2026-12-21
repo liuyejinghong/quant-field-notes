@@ -104,3 +104,4 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 - [深度学习限价订单簿预测（DeepLOB / TLOB）与实盘落地边界](../06-research-systems/deep-lob-and-transformer-microstructure.md)
 - [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md)
 - [被动追价执行微结构与 Maker-to-Taker 最优切换](limit-chasing-and-maker-to-taker-optimal-switching.md)
+- [PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配](metric-xyz-propamm-markout-lp-economics.md)

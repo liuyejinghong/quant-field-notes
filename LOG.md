@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **X 18 条热门量化长文波次（11 条已在库免重复；#15 拼盘 Skip；净增 1 新卡 + 5 处存量合入，全库 465 张 → 466 张，`STYLES.md` 100% 覆盖）**：
+  - `exec-metric-xyz-propamm-markout-lp-economics`（新建，#13）：Metric.xyz 官方文档确认主动池/费用三分/无时间锁改费率机制，隔离 `@zea2D_` 上线 42 天窗口下的 10s Markout 快照（分母/样本窗口分开标明）（`21.8%` 留存率、分母未披露、curator 无视 markout 拿分成）。
+  - 精准合入 5 张存量卡：`llm-backtest-temporal-contamination-and-pit-evaluation`（#10 `arXiv:2611.18934v1` 75 篇交易测试 51% 零成本 + #11 Citadel GQS 记忆探针与截止后功效算术）、`llm-alpha-mining-process-audit-and-single-holdout`（#10 Man AHL AlphaTrend 好/坏/宽校准）、`turtle-donchian-breakout`（#1 加密海龟 179.2%→430.6% 与 56.2% 资金费 `practitioner-unverified`）、`outlier-dominated-returns-and-right-tail-verification`（#4 Rank IC 正但约 4 年累计 −74% 与 EVAA 空头右尾案例）、`monte-carlo-and-permutation-tests`（#17 跨币种 4H 块自助及 `20/20` 表面 p 值失效警示）。
+
 - **2026-12-21** `[expand]`：完成 **Grok Build（`grok-4.7`）11 条 X 线索初筛入库（2/11 通过，全库 464 张 → 465 张，`STYLES.md` 100% 覆盖）**：
   - `case-drift-v1-abandoned-refund-vault-2026`（新建）：2026-12-17 Drift V1 废弃退款金库 540,258.53→162.10 USDC（2026-12-21 主网 RPC 直查 `0.003021 USDC`），证实 `authority = FdtiepBtP98oU2uPNgAzUoGwggUDdRXwJH2KJo3oUaix` 非 null，解剖会计守恒破缺与退役入口盲区（4 张双向互链）。
   - `bt-ashare-pit-slow-variables-industry-and-universe-pitfalls`（合入）：新增 `AlphaPilotHQ/apilot` `consumer_tech.ipynb` 四路前视对照反例与三条隐藏缺陷；并去重修正 `bt-point-in-time-and-corporate-actions` L35 对 10.96 年 `34.6%` 年化与 `26×` 的自洽性误判。

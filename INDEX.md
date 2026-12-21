@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **465** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **466** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -17,7 +17,7 @@ python3 scripts/kb.py map
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 147 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 76 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 34 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 71 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 25 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (318) · `futures` (225) · `crypto-perp` (223) · `multi-asset` (173) · `crypto-spot` (129) · `options` (63) · `fx` (53) · `commodities` (19) · `defi` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (166) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (26) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (318) · `futures` (225) · `crypto-perp` (223) · `multi-asset` (173) · `crypto-spot` (130) · `options` (63) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (166) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -306,6 +306,7 @@ python3 scripts/kb.py map
 | [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](kb/04-execution-microstructure/pro-rata-matching-overquoting-and-queue-games.md) | `matching-mechanisms` | `concept` | `empirical` | Pro-Rata 把同价位成交份额从排队位置改为挂单占比，诱发超额挂单与慢撤单逆向选择；CME Algorithm K 的 Split、FIFO Exception 与 Leveling 决定实际分配和风险上界。 |
 | [隐含订单与多腿订单簿微结构：CME 隐含引擎、美股期权 COB 与加密组合簿](kb/04-execution-microstructure/implied-orders-and-multi-leg-orderbook-microstructure.md) | `multi-leg-orderbook` | `concept` | `empirical` | CME 隐含订单把单腿流动性派生为多腿深度，但无时间优先且会瞬间蒸发；美股期权 COB 按交易所分裂为 Pro-Rata 与 Time Priority；加密组合簿则是无隐含注入的独立原子 CLOB。 |
 | [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](kb/04-execution-microstructure/defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md) | `onchain` | `concept` | `empirical` | DeFi 借贷的风险不在静态 LTV 数字，而在利率曲线拐点、利用率锁死、健康因子与清算激励的耦合；E-Mode 循环贷把脱锚容忍度压到约 3.5%，预言机/清算冲击则决定坏账由孤立市场存款人还是跨市场承担。 |
+| [PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配](kb/04-execution-microstructure/metric-xyz-propamm-markout-lp-economics.md) | `onchain` | `case-study` | `practitioner` | PropAMM 主动池把选价与分仓解耦，官方确认分成比例可无锁修改、notional fee 仅归协议；非审计 10s markout 快照显示账面价差约 21.8% 净留 LP，收益指标分属上线 42 天/近四周/本样本三套窗口，逆向选择与跳空风险由 LP 独担。 |
 | [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md) | `onchain` | `concept` | `peer-reviewed` | 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。 |
 | [链上 backrun 竞争与 1inch 限价单接流：从抢区块到做被成交方](kb/04-execution-microstructure/onchain-backrun-and-1inch-limit-order-arbitrage.md) | `onchain` | `case-study` | `practitioner` | CEX-DEX 价差被 builder 位置与 backrun 机器人截获，普通 RPC 轮询看不到可执行价差；作者提出、尚未经实盘验证的转向是链下签名 1inch 限价买单让回补机器人主动成交，并用 CEX 永续开空对冲，但仍有逆向选择、单腿裸露与 72h 不收敛风险。 |
 | [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md) | `onchain` | `concept` | `practitioner` | 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。 |

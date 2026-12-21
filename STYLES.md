@@ -268,7 +268,7 @@
 
 ### 6.2 做市报价、毒流监测与冲击动力学
 - [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](kb/04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md) · [多资产协同做市：协方差交叉库存偏斜、内部化与外部 Taker 对冲边界](kb/04-execution-microstructure/multi-asset-market-making-cross-skew-and-hedging.md) · [期权自动做市（OMM）：无套利 SVI 曲面、组合 Greeks 偏斜与 Mass Quote/MMP 保护](kb/04-execution-microstructure/automated-option-market-making-svi-mass-quote-mmp.md)
-- [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](kb/04-execution-microstructure/markout-and-adverse-selection-audit.md)
+- [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](kb/04-execution-microstructure/markout-and-adverse-selection-audit.md) · [PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配](kb/04-execution-microstructure/metric-xyz-propamm-markout-lp-economics.md)
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md)
 - [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md) · [进阶盘口微结构指标：多档 OFI（MLOFI）、Hawkes 自激过程与 Queue-Reactive 模型](kb/09-indicators-factors/multilevel-ofi-hawkes-and-queue-reactive.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](kb/04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)

@@ -2,11 +2,13 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（465 篇）
+## Unreleased · 2026-12-21（466 篇）
 
 - **新增（Drift V1 废弃退款金库尸检）**：`case-drift-v1-abandoned-refund-vault-2026`（Grok Build `grok-4.7` 筛查 11 条 X 线索放行 1 新建 + 1 并入；结合 Solana 主网 RPC 直查确认 `authority` 非 null 与金库余额近归零，补退役合约会计守恒与遗留资金清单）
 - **优化与去重（A 股 PIT 四路前视反例）**：`bt-ashare-pit-slow-variables-industry-and-universe-pitfalls` 合入 `AlphaPilotHQ/apilot` 四路对照与三条隐藏缺陷，`bt-point-in-time-and-corporate-actions` 改为准确短指针并修正 10.96 年 `34.6%` vs `26×` 自洽性误判
 
+- **新增（Metric.xyz PropAMM 主动池与 LP 经济学）**：`exec-metric-xyz-propamm-markout-lp-economics`（X 18 条精选波次：11 条已在库、#15 拼盘跳过；本卡拆解官方文档机制与 10s markout 毒性快照（区分上线 42 天/近四周/本样本口径））
+- **优化与合入（5 张验证与策略卡）**：用 `arXiv:2611.18934v1` 一手 91 篇审计升级 LLM 成本统计，并入 Citadel GQS 记忆召回探针、Man AHL AlphaTrend 校准、海龟加密广度/资金费、Rank IC 正但空头右尾爆亏及跨币种 4H 块自助压测
 - **新增（伽马入门、趋势 vs 期权凸性与中国期权对冲实证三卡）**：`found-gamma-positive-negative-primer` · `strat-trend-following-vs-options-gamma-convexity` · `strat-china-options-gamma-scalping-and-dealer-hedging`（伽马专题 #14–#25：厘清三层语义、纳入 F&H/Merton/Man 1M vs 3M 周期与兴证 Theta 三数并列勘误）
 - **优化与合入（3 张 GEX/0DTE/波动率曲面卡）**：补齐 SqueezeMetrics 四假设、QuantDaddy 24 年正负 GEX（含负 GEX 均值更高反直觉提示）、Cboe `0.04%–0.17%` 反面证据、同期 ES 换算对照与 Buis et al. (2024) 常态/压力不对称模拟
 - **新增（国内商品期货趋势实证、信号等价性与 ML 趋势三卡）**：`strat-china-commodity-futures-trend-empirical` · `strat-trend-signal-equivalence-and-signature-plots` · `strat-deep-momentum-changepoint-and-network-momentum`（CTA 缺口 #1–#13：补齐 JFM 摘要锚点与天风/中金 `secondary` 实证、Levine–Pedersen 线性等价性及 Oxford-Man 三篇 1–3bp 成本审计）

@@ -225,7 +225,7 @@
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
-### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [75]
+### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [76]
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](kb/04-execution-microstructure/multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md): 非原子多腿套利的生死是先打薄腿控断腿、按买卖方向与费率闭环判三角、并用凸优化处理 CFMM 滑点与固定 Gas；忽视拥挤竞赛与链上 MEV 分润会吞掉毛利。
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md): A 股涨停不是稳定动量：磁吸效应放大波动，打板资金在涨停日推板、次日向散户派发，而封板排队让能成交的样本天然偏向弱板，龙虎榜只是盘后披露而非次日确定性信号。
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md): 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。
@@ -275,6 +275,7 @@
 - [Pro-Rata 撮合、超额挂单博弈与一跳市场队列控制](kb/04-execution-microstructure/pro-rata-matching-overquoting-and-queue-games.md): Pro-Rata 把同价位成交份额从排队位置改为挂单占比，诱发超额挂单与慢撤单逆向选择；CME Algorithm K 的 Split、FIFO Exception 与 Leveling 决定实际分配和风险上界。
 - [隐含订单与多腿订单簿微结构：CME 隐含引擎、美股期权 COB 与加密组合簿](kb/04-execution-microstructure/implied-orders-and-multi-leg-orderbook-microstructure.md): CME 隐含订单把单腿流动性派生为多腿深度，但无时间优先且会瞬间蒸发；美股期权 COB 按交易所分裂为 Pro-Rata 与 Time Priority；加密组合簿则是无隐含注入的独立原子 CLOB。
 - [DeFi 借贷协议微结构：利率曲线拐点、清算激励、循环贷与坏账边界](kb/04-execution-microstructure/defi-lending-microstructure-irm-liquidations-looping-and-bad-debt.md): DeFi 借贷的风险不在静态 LTV 数字，而在利率曲线拐点、利用率锁死、健康因子与清算激励的耦合；E-Mode 循环贷把脱锚容忍度压到约 3.5%，预言机/清算冲击则决定坏账由孤立市场存款人还是跨市场承担。
+- [PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配](kb/04-execution-microstructure/metric-xyz-propamm-markout-lp-economics.md): PropAMM 主动池把选价与分仓解耦，官方确认分成比例可无锁修改、notional fee 仅归协议；非审计 10s markout 快照显示账面价差约 21.8% 净留 LP，收益指标分属上线 42 天/近四周/本样本三套窗口，逆向选择与跳空风险由 LP 独担。
 - [提议者-构建者分离 PBS、私有 RPC 与 DEX-CEX 套利机制](kb/04-execution-microstructure/mev-pbs-and-orderflow-protection.md): 链上公共内存池的交易排序透明性催生了三明治抢跑与 DEX-CEX 套利；在 PBS 架构下，链上执行策略必须通过私有 RPC 隐藏订单流，并精确核算构建者贿赂与滑点保护。
 - [链上 backrun 竞争与 1inch 限价单接流：从抢区块到做被成交方](kb/04-execution-microstructure/onchain-backrun-and-1inch-limit-order-arbitrage.md): CEX-DEX 价差被 builder 位置与 backrun 机器人截获，普通 RPC 轮询看不到可执行价差；作者提出、尚未经实盘验证的转向是链下签名 1inch 限价买单让回补机器人主动成交，并用 CEX 永续开空对冲，但仍有逆向选择、单腿裸露与 72h 不收敛风险。
 - [链上数据与 PIT 实证边界](kb/04-execution-microstructure/onchain-data.md): 区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。

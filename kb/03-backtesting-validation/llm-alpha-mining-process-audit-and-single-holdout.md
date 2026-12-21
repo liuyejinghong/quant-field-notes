@@ -11,7 +11,8 @@ sources:
   - "Bai et al. (2026), Beyond the Final IC: Recording and Benchmarking the Process of LLM Alpha Mining with QBX, arXiv:2612.10760v1 (cs.CE, 07 Dec 2026; AAAI 2027 FinFM workshop accepted; CC BY 4.0)"
   - "Henry Zhang (2026), Hard to Fool: A Bounded LLM Research Loop for Quantitative Finance, and What Two Dozen Campaigns Found, arXiv:2611.06607v1 (q-fin.CP, 04 Nov 2026; CC BY 4.0)"
   - "henryzhangpku/autonomous-quant-researcher (GitHub, MIT) — 源码审计：research/v3/{hypothesis,stage_store,campaign}.py、research/evidence/store.py、research/autoresearch.py、research/control/gate.yaml（实测 11 stars）"
-updated: 2026-12-20
+  - "Martin Luk, Tarek Abou Zeid & Otto van Hemert (2026-02-11), A Trend Following Deep Dive: AlphaTrend and Agentic Research Workflows, Man Group Insights, https://www.man.com/insights/alphatrend-agentic-research-workflows（2015-12-31 截断示意，非实盘、非同行评审）"
+updated: 2026-12-21
 summary: "LLM Alpha 挖掘不能只交最终 IC：QBX 把过程/完整性/结果分为 11 项指标并做 staged referee，Hard to Fool 用物理隔离三段切分、绝对 gate 合取、消费即毁的单次 holdout 与 hash-chained ledger；两者均属作者自报、未独立复现。"
 ---
 
@@ -71,6 +72,18 @@ holdout 在绝对 gate 合取下 8/9 未全过即被拒（论文未指明失败�
 
 小 star 数不是质量背书；已读文件也不等于全部历史 campaign 可复现或数据可得。
 
+### 1.4 Man Group AHL AlphaTrend：提案质量三类自检校准（2015 截断示意）
+
+Martin Luk, Tarek Abou Zeid & Otto van Hemert (2026-02-11, Man Group Insights) 介绍 AlphaTrend 的固定步骤图与自检实验。作者取一个简化突破信号并移除一个已知改进，用三类提示词让系统提案，得到以下**示意性** Sharpe 分布（图表截断于 `2015-12-31`，非实盘、非同行评审，不能外推为当前表现）：
+
+| 提示类别 | 相对基准 SR `~0.95` 的提案分布 | 含义 |
+| :--- | :---: | :--- |
+| 好想法（描述被移除的响应机制） | 集中在 `~1.05`（多数提案改善） | 具体机制可被系统重新发现 |
+| 坏想法（pivot points） | 集中在 `~0.80`（几乎全部跑输） | 失败校准说明系统能报告坏结果 |
+| 宽泛模糊提示 | `0.70–1.00`，中位 `~0.85` | 跨体制不稳定（2012–2016 对 2000–2008），抬高过拟合风险 |
+
+同主题提案相关性观察：`Claude 4.0 Sonnet` 提案两两相关多 `>0.85`、聚成紧簇；`GPT-5` 提案相关 `0.75–1.0`、出现多个簇。**据此不得推断哪个模型更好**；开放程度越高的问题越易抬高过拟合风险。
+
 ---
 
 ## 2. 可操作协议：LLM Alpha / 策略研究过程审计清单
@@ -112,6 +125,7 @@ holdout 在绝对 gate 合取下 8/9 未全过即被拒（论文未指明失败�
 - **gate 阈值是设计选择**：绝对 edge 大于 0、块自助法下界大于 0、family quota 等均为作者协议参数，不是普适统计定理；不同成本口径、块长、样本长度会改变通过率，引用时必须连同口径一起报告。
 - **QBX §4.5 的 gate 效力自述**：多数 confirmation 拒绝来自 pooled daily ICIR 不下降规则；三个预声明 single-family references 全部未过 gate（含后来新股票得分最高的 order-flow 模型）；63 个 confirmation days 分辨不了千分之几的 IC 差异（'at this effect size it protects against little while using about a fifth of the available days'）。因此 gate 阈值是设计选择、并非已验证有效的迁移增益机制。
 - **执行边界**：`research_only` 与 `execution_authorized=false` 是硬边界；授权标记不能替代确定性风控与下单网关，参见[AI Agent 确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)。
+- **产业博客自检示意不是实盘业绩**：Man Group 的 `1.05 / 0.80 / 0.85` 是 2015-12-31 截断的示意校准，非实盘、非同行评审；只可说明“固定流程 + 好/坏/宽提示对照 + 公开失败率”的评估协议，不得外推为跨资产收益或模型能力排名（Claude 与 GPT 的相关性只是同主题提案多样性观察）。
 
 ## 关联卡片
 

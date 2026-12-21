@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "e6f755a853400beb",
-  "card_count": 465,
+  "fingerprint": "e89c3a6ea69f3c08",
+  "card_count": 466,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -21,7 +21,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 75
+      "count": 76
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -6219,12 +6219,13 @@
         "Donchian, R. D. (1960). *High Finance in Copper.* Financial Analysts Journal.",
         "ringoshinnytech/tqsdk-strategies (GitHub open-source reference)",
         "Faith, C. (2003). *The Original Turtle Trading Rules* (original rulebook PDF).",
-        "Schwager, J. D. (1989/2012). *Market Wizards* (interview text re Richard Dennis & William Eckhardt)."
+        "Schwager, J. D. (1989/2012). *Market Wizards* (interview text re Richard Dennis & William Eckhardt).",
+        "量化Alin (@alin_alphapilot) (2026-12-18), 一个参数都没改，海龟策略的收益从 179% 变成了 431%, X post 2133788371160019328（practitioner-unverified：未公开代码/逐笔数据、含会员墙；仅作作者自报量级案例）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。",
       "path": "kb/02-strategies/multi-asset/turtle-donchian-breakout.md",
-      "lines": 126,
+      "lines": 138,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -7946,17 +7947,19 @@
       "sources": [
         "Bai et al. (2026), Beyond the Final IC: Recording and Benchmarking the Process of LLM Alpha Mining with QBX, arXiv:2612.10760v1 (cs.CE, 07 Dec 2026; AAAI 2027 FinFM workshop accepted; CC BY 4.0)",
         "Henry Zhang (2026), Hard to Fool: A Bounded LLM Research Loop for Quantitative Finance, and What Two Dozen Campaigns Found, arXiv:2611.06607v1 (q-fin.CP, 04 Nov 2026; CC BY 4.0)",
-        "henryzhangpku/autonomous-quant-researcher (GitHub, MIT) — 源码审计：research/v3/{hypothesis,stage_store,campaign}.py、research/evidence/store.py、research/autoresearch.py、research/control/gate.yaml（实测 11 stars）"
+        "henryzhangpku/autonomous-quant-researcher (GitHub, MIT) — 源码审计：research/v3/{hypothesis,stage_store,campaign}.py、research/evidence/store.py、research/autoresearch.py、research/control/gate.yaml（实测 11 stars）",
+        "Martin Luk, Tarek Abou Zeid & Otto van Hemert (2026-02-11), A Trend Following Deep Dive: AlphaTrend and Agentic Research Workflows, Man Group Insights, https://www.man.com/insights/alphatrend-agentic-research-workflows（2015-12-31 截断示意，非实盘、非同行评审）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "LLM Alpha 挖掘不能只交最终 IC：QBX 把过程/完整性/结果分为 11 项指标并做 staged referee，Hard to Fool 用物理隔离三段切分、绝对 gate 合取、消费即毁的单次 holdout 与 hash-chained ledger；两者均属作者自报、未独立复现。",
       "path": "kb/03-backtesting-validation/llm-alpha-mining-process-audit-and-single-holdout.md",
-      "lines": 125,
+      "lines": 139,
       "headings": [
         "1. 两项工作的证据与关键数字",
         "1.1 QBX：过程记录、typed specification 与 staged referee",
         "1.2 Hard to Fool：单次 holdout、绝对 gate 与 hash-chained ledger",
         "1.3 开源脚手架：`henryzhangpku/autonomous-quant-researcher`",
+        "1.4 Man Group AHL AlphaTrend：提案质量三类自检校准（2015 截断示意）",
         "2. 可操作协议：LLM Alpha / 策略研究过程审计清单",
         "3. 反例与红队问题",
         "4. 失效边界、样本限制与反面证据",
@@ -7990,22 +7993,27 @@
         "Rasmussen et al. (2025), Zep: A Temporal Knowledge Graph Architecture for Agent Memory, arXiv:2501.13956",
         "getzep/graphiti (Apache-2.0) — graphiti_core 源码审计：EntityEdge、SearchFilters、normalize_future_temporal_bounds",
         "LLMQuant/quant-mind (MIT) — 存量定位对照：带时间戳引用的类型化知识 ETL / RAG 层",
-        "Aperiodic Quant reads weekly #1 (2026-11-27), https://blog.aperiodic.io/p/quant-reads-weekly-1-llm-trading-costs（博客二手汇总：75 篇含交易测试的 LLM 论文成本与窗口统计）"
+        "Henry Zhang (2026-11), Short Windows, Unmodelled Costs, Unknown Cutoffs: A Pre-Registered Evidence Audit of 91 LLM Trading Papers, arXiv:2611.18934v1",
+        "Citadel Global Quantitative Strategies (2026-12-08, updated 2026-12-10), What Do LLMs Remember About the Markets?, Citadel Careers Career Perspectives blog（行业博客，非同行评审，无公开数据/代码/模型名）",
+        "OpenAI (2026-12), GPT-6.3 Astra model card & pricing docs（knowledge cutoff 2026-05-18，模型快照仅作案例时间戳）",
+        "@zostaff (2026-12-13), GPT-6.3 Astra Already Saw Your Backtest, X post 2132129014101725475（practitioner-unverified：未采纳其推广，仅作协议骨架）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "LLM 回测最大的前视不是特征错位，而是模型权重记住了训练截止日前已实现的历史；历史回测只能测出记忆存在的下界，绩效证据必须来自真截止日后或双时态 as_of 检索。",
       "path": "kb/03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md",
-      "lines": 136,
+      "lines": 168,
       "headings": [
         "1. 参数记忆污染与传统前视偏差的本质差异",
-        "2. 两项经典实证：记忆、干扰效应与遮蔽失效",
+        "2. 三项经典实证：记忆、干扰效应与遮蔽失效",
         "2.1 Glasserman & Lin (2023)：匿名化反而可能提高收益",
         "2.2 Lopez-Lira, Tang & Zhu (2025)：伪截止实验与真实截止后的坍塌",
+        "2.3 Citadel GQS（2026-12）：记忆召回探针与提示词伪截止失效",
         "3. 双时态知识图谱与 PIT 外部记忆防线",
         "3.1 `getzep/graphiti`（Apache-2.0）源码落点",
         "3.2 PIT `as_of` 查询条件",
         "3.3 基准与定位边界",
         "4. LLM 策略严格 PIT 评估协议（四道门禁）",
+        "4.1 从业者提出的协议骨架：身份剥离测试阶梯与增量归因",
         "5. 失效方式与边界",
         "关联卡片"
       ]
@@ -8076,15 +8084,17 @@
         "Halbert White (2000), A Reality Check for Data Snooping, Econometrica",
         "Peter R. Hansen (2005), A Test for Superior Predictive Ability, JBES",
         "Ernst, M. D. (2004). Permutation Methods: A Basis for Exact Inference. Statistical Science, 19(4), 676–685.",
-        "Timothy Masters, Permutation and Randomization Tests for Trading System Development"
+        "Timothy Masters, Permutation and Randomization Tests for Trading System Development",
+        "Cyber浅予 (@plkiouyhh) (2026-11-28), 从 v1.0 过拟合踩坑到 v2.2 定版：我这套加密量化策略的真实进化史, X post 2126547289720148305（practitioner-unverified：未披露参数/代码/数据，无法独立复核）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "单条回测曲线的夏普和回撤极度依赖历史偶然路径；通过交易重排、块自助法（Block Bootstrap）与价格序列置换检验，可剥离幸运成分并量化真实统计显著性。",
       "path": "kb/03-backtesting-validation/monte-carlo-and-permutation-tests.md",
-      "lines": 105,
+      "lines": 117,
       "headings": [
         "1. 三类核心非参数检验方法",
         "2. 块自助法（Stationary / Circular Block Bootstrap）关键细节",
+        "2.1 跨币种联合 4H 块自助案例（practitioner-unverified）",
         "3. White 现实检验（WRC）与 Hansen SPA 检验",
         "4. 信号对照零检验：反向信号测试（Flip Test）与随机入场基准（Random Entry Test）",
         "5. 条件分层置换检验：验证条件缩仓排序力 vs 降杠杆幻觉",
@@ -8173,18 +8183,20 @@
         "Opdyke, J. D. (2007), Comparing Sharpe ratios: So where are the p-values?, Journal of Asset Management, 8(5), 308–336",
         "Ledoit, O. & Wolf, M. (2008), Robust performance hypothesis testing with the Sharpe ratio, Journal of Empirical Finance, 15(5), 850–859",
         "Taleb, N. N. (2020; v4 2025), Statistical Consequences of Fat Tails, arXiv:2001.10488",
-        "Bessembinder, H. (2018), Do Stocks Outperform Treasury Bills?, Journal of Financial Economics, 129(3), 440–457"
+        "Bessembinder, H. (2018), Do Stocks Outperform Treasury Bills?, Journal of Financial Economics, 129(3), 440–457",
+        "量化Alin (@alin_alphapilot) (2026-12-21), 只喂K线给AI，永远写不出赚钱的量化策略, X post 2134856207735116237（practitioner-unverified：平台方自报、未独立审计；其 AlphaPilot 推广与因子收益/回测业绩主张不采用，仅取 Rank IC 与空头右尾损益机制案例）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "趋势与尾部策略天然由少数右尾赢家覆盖小额止损；把固定比例单边删尾均值当作期望估计会系统性低估真实正偏收益，固定小 Top-K 仅作集中度探针，须联合非正态 PSR、HHI、LOEO 与对称缩尾夏普审计。",
       "path": "kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md",
-      "lines": 143,
+      "lines": 155,
       "headings": [
         "1. 右尾策略的统计悖论与单边删尾偏误",
         "2. 非正态与序列相关下的夏普推断",
         "3. 工程判别工具：集中度、LOEO 与四象限联合矩阵",
-        "4. Python 数值验算",
-        "5. 失效方式与边界",
+        "4. 机制案例：Rank IC 为正但空头右尾逼空（practitioner-unverified）",
+        "5. Python 数值验算",
+        "6. 失效方式与边界",
         "关联卡片"
       ]
     },
@@ -10222,7 +10234,7 @@
       "updated": "2026-12-20",
       "summary": "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。",
       "path": "kb/04-execution-microstructure/markout-and-adverse-selection-audit.md",
-      "lines": 106,
+      "lines": 107,
       "headings": [
         "1. 精确定义与盈亏分解方程",
         "2. 四种典型 Markout 曲线形态与诊断含义",
@@ -10273,6 +10285,49 @@
         "3. ANcerno >800 万笔机构母单：冲击慢衰减实证",
         "4. 对执行算法与回测建模的 4 条落地准则",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "exec-metric-xyz-propamm-markout-lp-economics",
+      "title": "PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配",
+      "domain": "04-execution-microstructure",
+      "subdomain": "onchain",
+      "kind": "case-study",
+      "markets": [
+        "defi",
+        "crypto-spot"
+      ],
+      "tags": [
+        "propamm",
+        "metric-xyz",
+        "markout",
+        "adverse-selection",
+        "lp-economics",
+        "curator-incentives",
+        "tokenized-stocks",
+        "order-flow-toxicity"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Metric Docs (2026), Introduction / Fees / Curators / Contract addresses, https://docs.metric.xyz/start-here/readme.md ; https://docs.metric.xyz/use-metric/fees.md ; https://docs.metric.xyz/use-metric/provide-and-manage-liquidity/public-pools-and-curation.md ; https://docs.metric.xyz/reference/supported-chains-and-deployments.md (accessed 2026-12-21)",
+        "zea (@zea2D_) (2026-11-27), Metric.xyz! Order Flow, Adverse Selection and LP Economics, X post 2126391461105070290（上线 42 天窗口订单流与 Binance 10s markout 快照，部分指标分别为近四周/本样本口径；个人分析、非官方披露、未独立审计、未公开 SQL）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "PropAMM 主动池把选价与分仓解耦，官方确认分成比例可无锁修改、notional fee 仅归协议；非审计 10s markout 快照显示账面价差约 21.8% 净留 LP，收益指标分属上线 42 天/近四周/本样本三套窗口，逆向选择与跳空风险由 LP 独担。",
+      "path": "kb/04-execution-microstructure/metric-xyz-propamm-markout-lp-economics.md",
+      "lines": 123,
+      "headings": [
+        "1. 官方文档确认的机制：主动池、报价内嵌费用与可变分成",
+        "1.1 定价与分仓解耦",
+        "1.2 费用结构与分成默认值（官方口径）",
+        "1.3 策展人验证、扩展与路由层边界",
+        "2. 订单流与 10s Markout 快照：三套披露窗口（secondary，非官方、未审计）",
+        "2.1 总账：账面价差与净留存",
+        "2.2 毒性来源拆分",
+        "2.3 结构性错配：谁收分成、谁担逆向选择",
+        "3. 可迁移的评估与风控约束",
+        "4. 失效边界与局限",
         "关联卡片"
       ]
     },
