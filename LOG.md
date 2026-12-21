@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **伽马 / 正伽马 / 负伽马专题扫库（#14–#25，全库 461 张 → 464 张，`STYLES.md` 100% 覆盖）**：
+  - `found-gamma-positive-negative-primer`（新建，#14–#15）：从零讲清 Gamma 三层语义（期权希腊字母 / 头寸多空曲率 / 做市商净伽马四格对冲方向），隔离社媒未核验点位。
+  - `strat-trend-following-vs-options-gamma-convexity`（新建，#21–#23）：Delta 复制映射、Merton (1981) / Fung & Hsieh (2001) PMTS vs PTFS 跨式基石、Newfound 凸性 vs trading impact 分解与 Man Institute 1M/3M 测量周期反转（拆分实盘 SG Trend 净值 vs 假设跨式测算）。
+  - `strat-china-options-gamma-scalping-and-dealer-hedging`（新建，#24–#25）：兴证期货 IO/PTA 短样本实证（并列 Theta `-1.8515 / -1.9315 / ≈-1.91` 勘误）、Yuan & Li (2022) 50ETF 尾盘对冲动量、刘逖等 (2020) 双情景抛压测算与 Chen et al. (`SSRN 5815942` `abstract-only`) 边界。
+  - 深度合入 3 张存量卡：`dealer-inventory-identification-gex-vanna-charm`（#16 SqueezeMetrics 四假设与 Cboe 历史统计 + #17 QuantDaddy 24 年正负 GEX 对照 + #19 TRACE 口径与 sell-side 警示 + #20 Buis et al. 2024 JEDC 模拟常态/压力不对称）、`spx-0dte-microstructure-and-dealer-hedging-flows`（#18 Cboe `0.04%–0.17%` + #19 同期 `ES≈4,450` vs 2026 跨期换算警示）、`vol-surface-rv-forward-vol-vvix-and-dealer-flows`（Buis 模拟补充）。
+
 - **2026-12-21** `[expand]`：完成 **CTA 趋势交易剩余缺口扫库（#1–#13，全库 458 张 → 461 张，`STYLES.md` 100% 覆盖）**：
   - `strat-china-commodity-futures-trend-empirical`（新建，#1–#7）：Li–Zhang–Zhou (2017) 与 Zheng et al. (2025) 两个 JFM `abstract-only` 锚点 + 天风专题（二/十一/十二/十四）与中金择时（`+0.49pp`/`+0.03`）`secondary` 实证，区分策略配置层择时与动态速度择时。
   - `strat-trend-signal-equivalence-and-signature-plots`（新建，#8）：Levine & Pedersen (2016) 线性滤波等价映射 $c_s$、trend signature plot 与方差比区分，58 品种 1985–2015 交叉回归 $R^2=81\%–86\%$。

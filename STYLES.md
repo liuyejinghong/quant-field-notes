@@ -299,13 +299,13 @@
 **解决的核心问题**：将波动率、偏度与相关性作为独立资产类别定价与交易，精确对冲高阶 Greeks，同时严防负偏态尾部跳跃与期权清算断腿事故。
 
 ### 7.1 数理定价、波动率预测与曲面动力学
-- [交易者的期权数学](kb/01-foundations/options-math.md) · [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md)
+- [交易者的期权数学](kb/01-foundations/options-math.md) · [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md) · [伽马、正伽马与负伽马入门：三层语义与对冲方向](kb/01-foundations/gamma-positive-negative-primer.md)
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md) · [局部波动率、粗糙波动率与局部随机波动率（LSV）曲面动态](kb/01-foundations/local-rough-and-local-stochastic-volatility.md)
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md) · [分位数回归与 CAViaR：Pinball 损失、动态 VaR、分位交叉修正与 (VaR, ES) 联合评分](kb/01-foundations/quantile-regression-caviar-and-tail-modeling.md)
 - [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md) · [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) · [波动率期限结构：事件方差清洗、Shadow Theta 与期货期权 h²](kb/02-strategies/options-volatility/vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 
 ### 7.2 波动率策略谱系与交易台闭环
-- [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md) · [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](kb/02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md) · [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md)
+- [波动率风险溢价（卖出看跌期权 / VRP）](kb/02-strategies/options-volatility/volatility-risk-premium.md) · [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](kb/02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md) · [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md) · [趋势跟踪与期权伽马/凸性对照](kb/02-strategies/options-volatility/trend-following-vs-options-gamma-convexity.md) · [中国期权 Gamma Scalping 与做市商对冲实证](kb/02-strategies/options-volatility/china-options-gamma-scalping-and-dealer-hedging.md)
 - [跨式 Straddle 与宽跨式 Strangle 波动率交易](kb/02-strategies/options-volatility/options-straddle-and-strangle.md) · [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md)
 - [波动率偏度 Skew 交易与尾部保护策略](kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md) · [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) · [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md)
 - [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) · [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md) · [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](kb/02-strategies/options-volatility/crypto-options-four-dimensional-selector.md)

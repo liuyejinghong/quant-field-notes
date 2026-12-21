@@ -15,7 +15,7 @@
 - [sources/README.md](sources/README.md): External source registry and licenses.
 
 ## Knowledge Domains
-### 01-foundations — 数理基础与术语 (Foundations & Glossary) [27]
+### 01-foundations — 数理基础与术语 (Foundations & Glossary) [28]
 - [因果因子投资与去偏机器学习：DAG、DML 与不变预测](kb/01-foundations/causal-factor-investing-and-debiased-ml.md): 因子研究的相关性不等于因果效应：混淆、碰撞与 M-bias 会让控制变量越加越错；DML 用 Neyman 正交得分与交叉拟合去除正则化偏差，ICP 用跨 regime 不变性做保守因果检验，但都不解决未观测时变混淆。
 - [金融特征重要性与替代效应：MDI / MDA / SFI 与聚类特征重要性](kb/01-foundations/feature-importance-mdi-mda-sfi.md): 金融特征高度共线会导致严重替代效应，稀释单个特征的树分裂权重；MDA 必须在样本外计算，而聚类特征重要性通过先分组再打乱解决共线性稀释问题。
 - [分数阶差分：在平稳性与历史记忆之间寻找平衡](kb/01-foundations/fractional-differentiation.md): 传统一阶整数差分虽能使价格序列平稳，却彻底抹去了长期支撑阻力与趋势记忆；固定窗口分数阶差分通过寻找最小平稳阶数 d*，同时保留最大历史记忆。
@@ -23,6 +23,7 @@
 - [在线学习、概念漂移检测与专家聚合：遗忘因子 RLS、FTRL、Hedge 与金融假阳性](kb/01-foundations/online-learning-concept-drift-and-expert-aggregation.md): 在线学习的收益来自单步适应，代价是把方差与换手一并放大；遗忘因子、混合地板与漂移阈值三个旋钮决定了它是稳健自适应还是噪声放大器。
 - [重叠标签并发度、样本唯一性与序列自助抽样](kb/01-foundations/sample-weights-and-uniqueness.md): 金融标签跨越多个连续时间步且彼此重叠，违反了经典 ML 的 IID 假设；通过并发度加权与序列自助抽样（Sequential Bootstrap）可防止高度冗余样本主导模型训练。
 - [三栏位标签 Triple-Barrier 与元标签 Meta-Labeling 框架](kb/01-foundations/triple-barrier-and-meta-labeling.md): 三栏位标签用动态波动率止盈/止损与最大持仓时间取代固定周期收益率标签；元标签则把方向预测与仓位大小（是否过滤该信号）解耦为两阶段模型。
+- [Gamma 入门：从期权希腊字母到做市商正负 Gamma 的三层语义](kb/01-foundations/gamma-positive-negative-primer.md): Gamma 是 Delta 对价格的导数；期权买方 Gamma 恒为正，正负 Gamma 描述头寸曲率或做市商净库存，只决定波动幅度与路径特征，不决定涨跌方向。
 - [粗糙波动率、Dupire 局部波动率与 LSV 曲面动态](kb/01-foundations/local-rough-and-local-stochastic-volatility.md): Dupire 局部波动率能完美拟合静态微笑，却因 wrong-way 微笑动态与有限一维边际匹配在障碍、远期起始与自动赎回上失效；rough volatility 用短端偏斜幂律补上动态，但 H 估计、分数阶求解与 LSV 杠杆函数爆破都必须设边界。
 - [交易者的期权数学](kb/01-foundations/options-math.md): 期权本质是对未来已实现波动率与分布偏度的定价合约；掌握看涨看跌平价、Black-Scholes 希腊字母及 Gamma-Theta 动态对冲盈亏方程，才能把波动率差价转化为稳定策略。
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md): 突破 BSM 常数波动率假设必须引入随机波动率（Heston）与微笑参数化（SABR），但两者在工程落地中分别面临复对数分支割线跳跃（Little Heston Trap）与深度虚值负概率密度陷阱；拆解维护 26 年的开源标准库 QuantLib 的核心定价解耦架构与使用边界。
@@ -44,7 +45,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [145]
+### 02-strategies — 策略家族百科 (Strategy Library) [147]
 - [国内商品期货趋势跟踪实证：复权与活跃近月、截面因子与微增择时边界](kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md): 国内商品期货趋势获两篇 JFM 摘要与天风/中金券商回测支持，但收益高度依赖复权连续与活跃近月合约；单品种显著趋势性不足三成，券商择时增益仅 +0.49pp/年，不能当作同行评审或实盘净收益。
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
@@ -169,6 +170,7 @@
 - [0DTE 买方：限价执行、权利金预算置换与凸性叠加](kb/02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md): 0DTE 买方用权利金预算置换正股止损风险，靠进出双边限价与凸性叠加控制摩擦；虚值权利金经常归零，单笔数倍收益覆盖多次失败，卖方回测则须补齐未披露口径。
 - [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md): 0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。
 - [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md): 自动赎回与雪球发行人的经济头寸是 long DIP 减条件票息；障碍附近 DOP 消失、超调 Delta 回归与集中平多期货会把敲入事件放大为跨市场贴水踩踏，同时远期股息敞口在股息取消潮中二次冲击对冲账本。
+- [中国期权 Gamma Scalping 与做市商对冲：兴证短样本、50ETF 证据与商品期权缺口](kb/02-strategies/options-volatility/china-options-gamma-scalping-and-dealer-hedging.md): 国内 Gamma Scalping 回测显示静态跨式易被 IV 压缩与 Theta 侵蚀，动态换行权价与 Vega 对冲可改善但样本仅约 3 个月；50ETF 证据支持做市商负 Gamma 尾盘对冲。
 - [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md): 由看涨-看跌平价可知，同到期同行权价的备兑看涨（Covered Call）与现金担保看跌（CSP）风险收益完全等价，车轮策略并非无风险收租机器；AQR 实证将其拆解为权益风险溢价、波动率风险溢价及占总风险约 25% 却几乎零补偿的朴素反转赌注。
 - [跨标的与横截面期权波动率溢价：行业/油金 VRP 与个股期权因子](kb/02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md): VRP 不是常数：30 日历日 IV 与 20 交易日 RV 的对齐可能影响结论；商品 ETF 代理 VRP 较高且分布更窄，个股期权因子受保证金与中点成交明显高估。
 - [币本位反向期权 Inverse Options 的非线性 Delta 与损益结构](kb/02-strategies/options-volatility/crypto-inverse-options.md): 币本位反向期权以 USD 计价但以 BTC/ETH 结算，导致币本位损益曲线呈现非线性双曲特征，现货与永续对冲时必须扣除期权自身的币本位价值 Delta。
@@ -185,6 +187,7 @@
 - [期权相对价值交易台闭环：跨截面 VRP 漏斗、非线性定仓与机构流拥挤边界](kb/02-strategies/options-volatility/relative-value-vol-trading-desk-workflow-and-sizing.md): 交易台相对价值不是找最高 IV，而是统一 VRP 风险尺度：相同 +20% 比值溢价下，等 Vega 卖低波毛边际仅高波 1/5，等 Theta 加张则承担 5 倍 Vega 与 25 倍 Gamma 跳空；定仓须用偏态对数效用并跟踪机构供给拥挤。
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md): 滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。
 - [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](kb/02-strategies/options-volatility/systematic-option-supply-jheqx-collar-and-covered-call-etfs.md): JHEQX 季度 Put-Spread Collar（-5%/-20% 认沽价差 + 卖 3%–5% 虚值 Call）与快速扩容的备兑/Buffer ETF 构成透明可预测的期权结构性供给；因行权价与展期日高度公开，交易台会提前数周定价消化，单靠“季度末盯领口行权价”极易在宏观跳空穿位时反向踩踏。
+- [趋势跟踪 vs 期权 Gamma 凸性：Delta 复制、理论基石与测量周期](kb/02-strategies/options-volatility/trend-following-vs-options-gamma-convexity.md): 用 Delta 复制看，趋势跟踪与期权凸性共享同一套 Greek 映射；但凸性不等于收益来源，测量周期（1 个月 vs 滚动 3 个月）与付费方式决定胜负。
 - [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md): 交易 VIX 期货期限结构相对现货 VIX 的升贴水基差，升水时做空近月期货并用股指期货对冲股票 Beta 收割正展期收益，倒挂时反手做多；最大致命伤是波动率单日翻倍引发的强平与流动性断层。
 - [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md): VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。
 - [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md): 曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。

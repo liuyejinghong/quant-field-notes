@@ -2,8 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（461 篇）
+## Unreleased · 2026-12-21（464 篇）
 
+- **新增（伽马入门、趋势 vs 期权凸性与中国期权对冲实证三卡）**：`found-gamma-positive-negative-primer` · `strat-trend-following-vs-options-gamma-convexity` · `strat-china-options-gamma-scalping-and-dealer-hedging`（伽马专题 #14–#25：厘清三层语义、纳入 F&H/Merton/Man 1M vs 3M 周期与兴证 Theta 三数并列勘误）
+- **优化与合入（3 张 GEX/0DTE/波动率曲面卡）**：补齐 SqueezeMetrics 四假设、QuantDaddy 24 年正负 GEX（含负 GEX 均值更高反直觉提示）、Cboe `0.04%–0.17%` 反面证据、同期 ES 换算对照与 Buis et al. (2024) 常态/压力不对称模拟
 - **新增（国内商品期货趋势实证、信号等价性与 ML 趋势三卡）**：`strat-china-commodity-futures-trend-empirical` · `strat-trend-signal-equivalence-and-signature-plots` · `strat-deep-momentum-changepoint-and-network-momentum`（CTA 缺口 #1–#13：补齐 JFM 摘要锚点与天风/中金 `secondary` 实证、Levine–Pedersen 线性等价性及 Oxford-Man 三篇 1–3bp 成本审计）
 - **优化与合入（3 张 CTA 存量卡）**：`trend-following-convexity-variance-and-signal-saturation` 合入 Sepp & Lucic (2026) 闭式夏普/白噪声偏度与 Carver/Aspect 偏度周期依赖；`cta-schools` 并列 Quantica (2025Q1) 容量研究；`cta-industry-landscape` 增补 GestaltU 费率估算预览与边界
 - **新增（股息率、总派息率与股东回报率）**：`strat-dividend-payout-and-shareholder-yield`（覆盖三种派息口径、SEC Rule 10b-18、财税〔2012〕85 号与〔2015〕101 号分段税率及高股息陷阱，互链 8 张存量卡）

@@ -216,3 +216,4 @@ $T=1$ 时为 0，$T\ge2$ 为正，峰值靠近 $\text{span}/2$。用 span $=100$
 - [跨式与宽跨式期权组合](../options-volatility/options-straddle-and-strangle.md)
 - [风险平价（Risk Parity / Equal Risk Contribution）](risk-parity.md)
 - [波动率管理组合](volatility-targeting.md)
+- [趋势跟踪与期权伽马/凸性对照](../options-volatility/trend-following-vs-options-gamma-convexity.md)

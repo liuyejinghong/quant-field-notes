@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "fingerprint": "879a366b1f7d4046",
-  "card_count": 461,
+  "fingerprint": "b0a27e10ec622248",
+  "card_count": 464,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
       "en": "Foundations & Glossary",
-      "count": 27
+      "count": 28
     },
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 145
+      "count": 147
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -313,6 +313,55 @@
         "实战应用",
         "失效方式与常见误区",
         "Python 验算（纯 numpy/stdlib）",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "found-gamma-positive-negative-primer",
+      "title": "Gamma 入门：从期权希腊字母到做市商正负 Gamma 的三层语义",
+      "domain": "01-foundations",
+      "subdomain": "derivatives-pricing",
+      "kind": "concept",
+      "markets": [
+        "options",
+        "equities",
+        "multi-asset"
+      ],
+      "tags": [
+        "gamma",
+        "delta",
+        "options-greeks",
+        "dealer-gamma",
+        "gamma-exposure",
+        "convexity",
+        "volatility"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Abdelmessih, K. (2022-04-27), Moontower on Gamma, https://moontower.ai/blog/moontower-on-gamma",
+        "Abdelmessih, K. (2025-07-16), Using elementary school geometry to explain gamma, https://moontower.substack.com/p/using-elementary-school-geometry",
+        "X posts @lifumq (2026-12-19, https://x.com/lifumq/status/2134102653450010759) and @JuanUS0914 (2026-12-18, https://x.com/JuanUS0914/status/2133923863083819381) — unverified social captures; conceptual illustrations only, specific figures and levels not verified and omitted.",
+        "SpotGamma (2026-03-03, rev. 2026-12-01), Gamma Exposure (GEX), https://spotgamma.com/gamma-exposure-gex — methodology note: long calls and long puts are both positive gamma; call-positive/put-negative is an inventory convention."
+      ],
+      "updated": "2026-12-19",
+      "summary": "Gamma 是 Delta 对价格的导数；期权买方 Gamma 恒为正，正负 Gamma 描述头寸曲率或做市商净库存，只决定波动幅度与路径特征，不决定涨跌方向。",
+      "path": "kb/01-foundations/gamma-positive-negative-primer.md",
+      "lines": 123,
+      "headings": [
+        "1. 第一层：期权希腊字母 Gamma",
+        "1.1 定义与符号：Call 与 Put 买方 Gamma 恒为正",
+        "1.2 形态与缩放：平值峰、随 $S/T/\\sigma$ 变化",
+        "2. 第二层：头寸/策略的多头 Gamma 与空头 Gamma",
+        "2.1 曲率盈亏与 Theta 租金",
+        "2.2 Moontower BP 算例：20 手 Call",
+        "2.3 跨式几何算例：0.20 Gamma、+\\$3、\\$10 Theta",
+        "2.4 Gamma/Theta 不是常数：路径依赖与 Vega 残差",
+        "3. 第三层：做市商净 Gamma（Positive / Long Gamma vs Negative / Short Gamma）",
+        "3.1 从期权库存到对冲流",
+        "3.2 四格对冲方向表",
+        "3.3 三个常见误区",
+        "3.4 社媒示例与来源边界",
+        "4. 误区与失效边界",
         "关联卡片"
       ]
     },
@@ -6091,7 +6140,7 @@
       "updated": "2026-12-21",
       "summary": "趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。",
       "path": "kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md",
-      "lines": 218,
+      "lines": 219,
       "headings": [
         "1. 从价格路径到累计盈亏：一个恒等式",
         "2. 多尺度方差与 signature plot",
@@ -6427,6 +6476,50 @@
         "5. 模型选型与对冲执行边界",
         "失效方式与反面证据",
         "缩写与术语对照",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-china-options-gamma-scalping-and-dealer-hedging",
+      "title": "中国期权 Gamma Scalping 与做市商对冲：兴证短样本、50ETF 证据与商品期权缺口",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "futures",
+        "china-a"
+      ],
+      "tags": [
+        "options",
+        "gamma-scalping",
+        "china-options",
+        "dealer-hedging",
+        "volatility",
+        "commodity-options",
+        "50etf",
+        "empirical"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "兴证期货研究咨询部 (2024-01-30), 期权 Gamma Scalping 策略实证研究, 林玲 (F3067533/Z0014903)、周立朝 (F03088989/Z0018135), https://www.xzfutures.com/files/document/20240130/6384223325427539066635562.pdf",
+        "Yuan, X. & Li, X. (2022), Delta-hedging demand and intraday momentum: Evidence from China, Physica A: Statistical Mechanics and its Applications 600, 127508, DOI 10.1016/j.physa.2022.127508 (abstract/highlights/introduction/data snippets only).",
+        "刘逖、司徒大年、李炬澎、杨旸 (2020-09), 期权对冲行为对现货市场影响的理论与实证, 证券市场导报 2020年9月号, 55–59.",
+        "Chen, J., Ewald, C. O., Guo, W. & Yu, Q. (2025-11-26, posted 2025-12-01), Volatility Measurement and Its Impact on P&L of Option Hedging Strategies in the Chinese Commodity Market, SSRN 5815942, DOI 10.2139/ssrn.5815942 (abstract only)."
+      ],
+      "updated": "2026-12-19",
+      "summary": "国内 Gamma Scalping 回测显示静态跨式易被 IV 压缩与 Theta 侵蚀，动态换行权价与 Vega 对冲可改善但样本仅约 3 个月；50ETF 证据支持做市商负 Gamma 尾盘对冲。",
+      "path": "kb/02-strategies/options-volatility/china-options-gamma-scalping-and-dealer-hedging.md",
+      "lines": 104,
+      "headings": [
+        "1. 兴证期货 IO 股指期权回测（2023-10 至 2024-01-08）",
+        "2. 兴证期货 PTA 商品期权回测（2023-08 至 2023-10）",
+        "3. 报告勘误与证据折价",
+        "4. 中国 50ETF / 股指期权对冲实证对照",
+        "4.1 Yuan & Li (2022)：负 Gamma 对冲需求与尾盘 30 分钟动量",
+        "4.2 刘逖等（2020）：50ETF 做市商仓位与抛压测算",
+        "5. 中国商品期权高频对冲的研究缺口",
+        "6. 失效边界与使用限制",
         "关联卡片"
       ]
     },
@@ -7054,12 +7147,14 @@
         "itsfabtrading/Gex-Multi (Apache-2.0, https://github.com/itsfabtrading/Gex-Multi — gex_multi.py:215)",
         "Ni, Pearson & Poteshman (2005), JFE 78(1), 49-87",
         "Ni, Pearson, Poteshman & White (2021), RFS 34(4), 1952-1986",
-        "Baltussen, Da, Lammers & Martens (2021), JFE 142(1), 377-403"
+        "Baltussen, Da, Lammers & Martens (2021), JFE 142(1), 377-403",
+        "Cboe / Xu, M. (2023-09-08), Volatility Insights: Much Ado About 0DTEs: Evaluating the Market Impact of SPX 0DTE Options, https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/ (exchange research; SPX 0DTE only).",
+        "X post @TapeWise_pro (2026-12-13, https://x.com/TapeWise_pro/status/2132003337595683219) — unverified social capture, ES conversion illustration only."
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-19",
       "summary": "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。",
       "path": "kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md",
-      "lines": 187,
+      "lines": 215,
       "headings": [
         "1. SPXW 0DTE 合约制度与 VIX1D 业务分钟时钟",
         "2. 到期奇异性与无分红 PDE 下的 Speed / Charm 抵消",
@@ -7070,6 +7165,8 @@
         "3.1 先区分持仓与成交，再看对冲符号",
         "3.2 三个研究问题，三个不同的比较基准",
         "3.3 日内复盘时序（常规交易日，ET）",
+        "3.4 Cboe / Mandy Xu (2023-09-08)：交易所口径的反面证据",
+        "3.5 ES 手数换算示例（同期换算 vs 社媒跨期套用）",
         "4. 日内 U 型定价核、上行方差溢价与微笑定价边界",
         "5. 失效方式与反面证据",
         "关联卡片"
@@ -7111,6 +7208,52 @@
         "2. 需求驱动定价下的供给端事件链",
         "3. 投资者收益结构真相与 ELN / 直接备兑差异",
         "4. 失效边界与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-trend-following-vs-options-gamma-convexity",
+      "title": "趋势跟踪 vs 期权 Gamma 凸性：Delta 复制、理论基石与测量周期",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "concept",
+      "markets": [
+        "options",
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "trend-following",
+        "gamma",
+        "convexity",
+        "delta-hedging",
+        "options",
+        "straddle",
+        "lookback-straddle",
+        "measurement-horizon"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Bhansali, V. & Holdom, J. (2024-11-06), Relationship Between Trend-Following and Options, LongTail Alpha, https://www.longtailalpha.com/wp-content/uploads/2024/11/Relationship-Between-Trend-Following-And-Options-2024.11.06.pdf",
+        "Merton, R. C. (1981), On Market Timing and Investment Performance. I. An Equilibrium Theory of Value for Market Forecasts, Journal of Business 54(3), 363-406, DOI 10.1086/296137 (content via Fung & Hsieh 2001 and Bhansali & Holdom 2024; original not read in full).",
+        "Fung, W. & Hsieh, D. A. (2001), The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers, Review of Financial Studies 14(2), 313-341.",
+        "Newfound Research / Corey Hoffstein (2019-02-11), Trend: Convexity & Premium, https://blog.thinknewfound.com/2019/02/trend-convexity-premium/",
+        "Bruder, B. & Gaussel, N. (2011), Risk-Return Analysis of Dynamic Investment Strategies, SSRN 2465623 (SSRN abstract via Newfound summary).",
+        "Jusselin, P. et al. (2017), Understanding the Momentum Risk Premium, SSRN 3042173 (SSRN abstract via Newfound summary).",
+        "van Dooijeweert, P. / Man Institute (2022-11), Creating Portfolio Convexity: Trend Versus Options, https://www.man.com/documents/download/d722a-1c8cf-67657-7edb5/Man_Perspective_Creating_Portfolio_Convexity%3A_Trend_Versus_Options_English_17-11-2022.pdf ; HTML: https://www.man.com/insights/creating-portfolio-convexity"
+      ],
+      "updated": "2026-12-19",
+      "summary": "用 Delta 复制看，趋势跟踪与期权凸性共享同一套 Greek 映射；但凸性不等于收益来源，测量周期（1 个月 vs 滚动 3 个月）与付费方式决定胜负。",
+      "path": "kb/02-strategies/options-volatility/trend-following-vs-options-gamma-convexity.md",
+      "lines": 101,
+      "headings": [
+        "1. Delta 复制视角：趋势与期权的 Greek 映射",
+        "2. 理论基石：择时收益与回望跨式",
+        "2.1 Merton (1981)：择时收益等价于票据加期权",
+        "2.2 Fung & Hsieh (2001)：PMTS 与 PTFS",
+        "3. 凸性 ≠ 收益来源：Newfound 与动态策略分解",
+        "4. 测量周期决定胜负：Man Institute 的 1M vs 3M 对照",
+        "5. 失效边界与反面证据",
         "关联卡片"
       ]
     },
@@ -7222,12 +7365,13 @@
         "Abdelmessih, K. (moontower.ai). Forward Volatility and Variance-Time Frameworks (practitioner notes).",
         "Eifert, B. / QVR Advisors. Structured Products, Overwrite Supply and Tail-Hedging Monetization (practitioner notes).",
         "Abdelmessih, K. (2025-02-06), How an option trader extracts earnings from a vol term structure, Moontower Meta, https://moontowermeta.com/how-an-option-trader-extracts-earnings-from-a-vol-term-structure/",
-        "Abdelmessih, K. (2025-04-13), The inverted term structure trap, Moontower Meta, https://moontowermeta.com/the-inverted-term-structure-trap/"
+        "Abdelmessih, K. (2025-04-13), The inverted term structure trap, Moontower Meta, https://moontowermeta.com/the-inverted-term-structure-trap/",
+        "Buis, B., Pieterse-Bloem, M., Verschoor, W. F. C. & Zwinkels, R. C. J. (2024), Gamma positioning and market quality, Journal of Economic Dynamics and Control 164, Article 104880, DOI 10.1016/j.jedc.2024.104880 (simulation)."
       ],
       "updated": "2026-12-19",
       "summary": "曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。",
       "path": "kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md",
-      "lines": 172,
+      "lines": 177,
       "headings": [
         "曲面无套利：日历约束、蝶式约束与远期方差",
         "事件方差剥离与方差时间",
@@ -9347,23 +9491,32 @@
       "evidence": "empirical",
       "sources": [
         "Gârleanu, N., Pedersen, L. H. & Poteshman, A. M. (2009), Demand-Based Option Pricing, Review of Financial Studies 22(10), pp. 4259-4299, DOI 10.1093/rfs/hhp005.",
-        "Barbon, A. & Buraschi, A. (2021), Gamma Fragility, Working Paper (abarbon.com / unisg.ch).",
+        "Barbon, A. & Buraschi, A. (2021), Gamma Fragility, Working Paper, SSRN 3725454 (abarbon.com / unisg.ch).",
         "SEC (2021-10), Staff Report on Equity and Options Market Structure Conditions in Early 2021 (sec.gov).",
         "Glosten, L. R., Mitts, J., Battalio, R., Brogaard, J., Cain, M. & Kochuba, B. (2022-02), Academic Critique of the SEC's GameStop Report, CLS Blue Sky Blog (columbia.edu).",
         "rs-monographs/0dte-options-gex-python (Dual License: Code MIT / Editorial ARR), audited scripts/zero-gamma-flip-level-calculation.py & scripts/dealer-gamma-exposure-gex-formula-units.py.",
-        "itsfabtrading/Gex-Multi (Apache-2.0), audited gamma_exposure.py."
+        "itsfabtrading/Gex-Multi (Apache-2.0), audited gamma_exposure.py.",
+        "SqueezeMetrics (2016-03, rev. 2017-12), Gamma Exposure (GEX): Quantifying hedge rebalancing in SPX options, white paper, https://squeezemetrics.com/download/white_paper.pdf (vendor white paper, non-peer-reviewed).",
+        "SpotGamma (2026-03-03, rev. 2026-12-01), Gamma Exposure (GEX), https://spotgamma.com/gamma-exposure-gex ; SpotGamma support, GEX (Gamma Exposure) Explained, https://support.spotgamma.com/hc/en-us/articles/15214161607827-GEX-Gamma-Exposure-Explained-What-It-Is-and-How-SpotGamma-Uses-It — proprietary TRACE commercial sell-side vendor, methodology statements only; formula cited from pillar page only; support page formula omits ×0.01 (100× discrepancy) and its sign section is self-contradictory, not adopted.",
+        "X post @spotgamma (2026-12-03, https://x.com/spotgamma/status/2128293291263176988) — unverified social capture, levels not verified.",
+        "QuantDaddy / I ♡ VOL (2026-10-24), Negative Gamma, Bigger Moves: 24 Years of SPX Dealer Gamma, https://ilovevol.app/blog/negative-gamma-bigger-moves (vendor self-study on own data, not peer-reviewed).",
+        "Buis, B., Pieterse-Bloem, M., Verschoor, W. F. C. & Zwinkels, R. C. J. (2024), Gamma positioning and market quality, Journal of Economic Dynamics and Control 164, Article 104880, DOI 10.1016/j.jedc.2024.104880 (simulation)."
       ],
       "updated": "2026-12-19",
       "summary": "做市商正负 Gamma 方向取决于真实净库存而非 Total OI。公开 GEX 硬编码 Call=+1、Put=-1，在散户追涨买 Call 或 0DTE 卖波潮中会反转符号；开源脚本常冻结平坦 IV 求 Flip，Vanna/Charm 叙事仍缺顶刊独立证实。",
       "path": "kb/04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md",
-      "lines": 106,
+      "lines": 153,
       "headings": [
         "1. 带符号库存下的精确 Delta 对冲流分解",
         "2. GEX 与 Gamma Flip Point：单位约定与开源源码实读审计",
         "2.1 真实带符号口径 vs 朴素 OI 启发式口径",
         "2.2 开源 GEX 仓库源码审计",
-        "3. 如何识别真实库存：Signed Open-Close 与 2021 GME 争议",
-        "4. 失效边界与反面证据",
+        "3. 公开 GEX 口径谱系与正反证据对照",
+        "3.1 朴素 OI、Signed Open-Close 与 SpotGamma TRACE",
+        "3.2 QuantDaddy / I ♡ VOL：24 年朴素 GEX 证据（供应方自有数据一手自测，未同行评审）",
+        "3.3 Buis 等（2024）：零智能订单簿模拟的因果机制隔离",
+        "4. 如何识别真实库存：Signed Open-Close 与 2021 GME 争议",
+        "5. 失效边界与反面证据",
         "关联卡片"
       ]
     },

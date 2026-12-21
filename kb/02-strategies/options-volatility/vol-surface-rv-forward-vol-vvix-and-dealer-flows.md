@@ -16,6 +16,7 @@ sources:
   - "Eifert, B. / QVR Advisors. Structured Products, Overwrite Supply and Tail-Hedging Monetization (practitioner notes)."
   - "Abdelmessih, K. (2025-02-06), How an option trader extracts earnings from a vol term structure, Moontower Meta, https://moontowermeta.com/how-an-option-trader-extracts-earnings-from-a-vol-term-structure/"
   - "Abdelmessih, K. (2025-04-13), The inverted term structure trap, Moontower Meta, https://moontowermeta.com/the-inverted-term-structure-trap/"
+  - "Buis, B., Pieterse-Bloem, M., Verschoor, W. F. C. & Zwinkels, R. C. J. (2024), Gamma positioning and market quality, Journal of Economic Dynamics and Control 164, Article 104880, DOI 10.1016/j.jedc.2024.104880 (simulation)."
 updated: "2026-12-19"
 summary: "曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。"
 ---
@@ -115,6 +116,8 @@ Ni, Pearson, Poteshman & White (2021, *RFS* 34(4), 1952-1986) 的实证表明：
 
 Baltussen, Da, Lammers & Martens (2021, *JFE* 142(1), 377-403) 补充了跨资产证据：股票、债券、商品与外汇期货上普遍存在显著的**日内动量**——早盘至午后收益正向预测尾盘最后 30 分钟收益，核心机制是做市商负 Gamma 对冲与杠杆 ETF 的尾盘机械再平衡。
 
+**市场质量模拟证据（Buis 等, 2024, *JEDC* 164, 104880）**：零智能订单簿模拟（非真实 SPX 实证）显示，正 Gamma 降低波动并在压力情景下维持流动性、降低市场失败概率；常态下负 Gamma 平均流动性反而更好（买卖价差 **0.403 vs 0.681**，LOS **2.534 vs 1.892**），仅在**压力情景下**负 Gamma 才耗尽流动性并提高市场失败概率；价格发现总体随 $|\Gamma|$ 仓位增大而变差，但在无新闻基准（表 A1）下正 Gamma 反而改善价格发现。机制与模拟参数见 [期权做市商持仓识别](../../04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md)。
+
 Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失效边界详见 [宏观日历、FOMC / CPI 与 OpEx](../multi-asset/macro-calendar-fomc-cpi-opex.md)。
 
 结构推论：期权持仓越集中在少数到期与行权价，机械对冲流对路径的扭曲越大——这为同一宏观消息在不同 OpEx 周被市场吸收或放大提供了一种候选机制。
@@ -157,6 +160,8 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 
 ## 关联卡片
 
+- [Gamma 入门：从期权希腊字母到做市商正负 Gamma 的三层语义](../../01-foundations/gamma-positive-negative-primer.md)
+- [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](../../04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md)
 - [CBOE 无模型 VIX 计算与方差互换复制](vix-model-free-calculation.md)
 - [VIX 期货基差](vix-futures-basis.md)
 - [离散度交易（相关性风险溢价）](dispersion-trading.md)

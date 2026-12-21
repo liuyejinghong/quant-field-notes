@@ -2897,5 +2897,18 @@
     "changepoint detection",
     "network momentum",
     "gmom"
+  ],
+  [
+    "正伽马",
+    "负伽马",
+    "long gamma",
+    "short gamma",
+    "做市商净伽马"
+  ],
+  [
+    "squeezemetrics",
+    "zero gamma",
+    "gamma flip",
+    "dealer gex"
   ]
 ]

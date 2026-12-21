@@ -9,11 +9,16 @@ tags: [gex, gamma-flip, dealer-inventory, vanna, charm, open-close, gamma-fragil
 evidence: empirical
 sources:
   - "Gârleanu, N., Pedersen, L. H. & Poteshman, A. M. (2009), Demand-Based Option Pricing, Review of Financial Studies 22(10), pp. 4259-4299, DOI 10.1093/rfs/hhp005."
-  - "Barbon, A. & Buraschi, A. (2021), Gamma Fragility, Working Paper (abarbon.com / unisg.ch)."
+  - "Barbon, A. & Buraschi, A. (2021), Gamma Fragility, Working Paper, SSRN 3725454 (abarbon.com / unisg.ch)."
   - "SEC (2021-10), Staff Report on Equity and Options Market Structure Conditions in Early 2021 (sec.gov)."
   - "Glosten, L. R., Mitts, J., Battalio, R., Brogaard, J., Cain, M. & Kochuba, B. (2022-02), Academic Critique of the SEC's GameStop Report, CLS Blue Sky Blog (columbia.edu)."
   - "rs-monographs/0dte-options-gex-python (Dual License: Code MIT / Editorial ARR), audited scripts/zero-gamma-flip-level-calculation.py & scripts/dealer-gamma-exposure-gex-formula-units.py."
   - "itsfabtrading/Gex-Multi (Apache-2.0), audited gamma_exposure.py."
+  - "SqueezeMetrics (2016-03, rev. 2017-12), Gamma Exposure (GEX): Quantifying hedge rebalancing in SPX options, white paper, https://squeezemetrics.com/download/white_paper.pdf (vendor white paper, non-peer-reviewed)."
+  - "SpotGamma (2026-03-03, rev. 2026-12-01), Gamma Exposure (GEX), https://spotgamma.com/gamma-exposure-gex ; SpotGamma support, GEX (Gamma Exposure) Explained, https://support.spotgamma.com/hc/en-us/articles/15214161607827-GEX-Gamma-Exposure-Explained-What-It-Is-and-How-SpotGamma-Uses-It — proprietary TRACE commercial sell-side vendor, methodology statements only; formula cited from pillar page only; support page formula omits ×0.01 (100× discrepancy) and its sign section is self-contradictory, not adopted."
+  - "X post @spotgamma (2026-12-03, https://x.com/spotgamma/status/2128293291263176988) — unverified social capture, levels not verified."
+  - "QuantDaddy / I ♡ VOL (2026-10-24), Negative Gamma, Bigger Moves: 24 Years of SPX Dealer Gamma, https://ilovevol.app/blog/negative-gamma-bigger-moves (vendor self-study on own data, not peer-reviewed)."
+  - "Buis, B., Pieterse-Bloem, M., Verschoor, W. F. C. & Zwinkels, R. C. J. (2024), Gamma positioning and market quality, Journal of Economic Dynamics and Control 164, Article 104880, DOI 10.1016/j.jedc.2024.104880 (simulation)."
 updated: 2026-12-19
 summary: "做市商正负 Gamma 方向取决于真实净库存而非 Total OI。公开 GEX 硬编码 Call=+1、Put=-1，在散户追涨买 Call 或 0DTE 卖波潮中会反转符号；开源脚本常冻结平坦 IV 求 Flip，Vanna/Charm 叙事仍缺顶刊独立证实。"
 ---
@@ -33,6 +38,8 @@ summary: "做市商正负 Gamma 方向取决于真实净库存而非 Total OI。
 $$
 \text{HedgeFlow}_{\text{USD}} = -S\,\Delta(\Delta_{\text{port}}) \approx -S\sum_k N_k M_k \Big[\underbrace{\Gamma_k\,\Delta S}_{\text{Gamma 流}} + \underbrace{\text{Vanna}_k\,\Delta\sigma_k}_{\text{Vanna 流}} + \underbrace{\text{Charm}_k\,\Delta t}_{\text{Charm 流}} + \underbrace{\text{Vanna}_k\frac{\partial\sigma_k}{\partial S}\,\Delta S}_{\text{曲面联动项}}\Big]
 $$
+
+其中 $\Delta\sigma_k$ 为固定 $S$ 下的外生冲击，避免与 $\text{Vanna}_k\frac{\partial\sigma_k}{\partial S}\Delta S$ 曲面联动项重复计入 Vanna。
 
 **量纲与符号数值校验**（标准 BSM，无跳空）：
 - $\Gamma_k = \partial\Delta_k/\partial S$（单位：$\text{USD}^{-1}$）；当做市商净多 Gamma 时，上涨 $\Delta S > 0$ 对应 $\text{HedgeFlow}_{\text{USD}} < 0$（涨卖跌买）。
@@ -66,6 +73,12 @@ $$
 
 Call 与 Put 多头自身的 $\Gamma$ **恒为正**，公式里的负号纯粹来自经验假设。**Zero-Gamma Flip** 即满足 $\text{GEX}_{1\%}(S_{\text{flip}}) = 0$ 的标的价位根。
 
+**SqueezeMetrics 原始白皮书口径**（2016-03，rev. 2017-12；供应商白皮书，非同行评审）：将 Call 与 Put 的 Gamma 敞口分别写为
+
+$$\text{Call GEX}=\Gamma\cdot \text{OI}\cdot100,\qquad \text{Put GEX}=\Gamma\cdot \text{OI}\cdot(-100)$$
+
+并对所有行权价与到期日求和，SPX 以美元计价；折算成每 1% 变动的美元量纲为 $\Gamma\cdot \text{OI}\cdot100\cdot S^2\cdot 0.01$（此为卡片量纲折算，非白皮书原文公式）。白皮书明确列出四条核心假设：① 所有成交期权都由 Delta 对冲者承接；② Call 由投资者卖出、做市商买入（备兑开仓/领口等供给）；③ Put 由投资者买入、做市商卖出（保护性看跌与偏斜需求）；④ 做市商精确对冲至期权 Delta，忽略真实对冲带宽。这四条是模型假设而非经验事实；白皮书**引用 Cboe 历史统计**（预测未来 30 日 RV 相关性 `0.75`、与上月 RV `0.85`）；其四分位 1 日标准差 **0.55% vs 0.85%** 对应 **GEX 最高 vs 次高四分位**（不是 VIX 四分位，也不是最高 vs 最低四分位；VIX 最低/次低四分位为 `0.51% vs 0.66%`），仅作历史参考，非 2016/2017 年测度，也不能当作当前 SPX 证据。
+
 ### 2.2 开源 GEX 仓库源码审计
 
 | 仓库 / 许可证 | 实读文件与具体实现 | 审计发现（机制与隐患） |
@@ -75,7 +88,40 @@ Call 与 Put 多头自身的 $\Gamma$ **恒为正**，公式里的负号纯粹�
 
 ---
 
-## 3. 如何识别真实库存：Signed Open-Close 与 2021 GME 争议
+## 3. 公开 GEX 口径谱系与正反证据对照
+
+### 3.1 朴素 OI、Signed Open-Close 与 SpotGamma TRACE
+
+公开未平仓量（OI）是前一交易日收盘后的静态快照，不含当日开平仓与买卖方向；朴素 GEX 只能按“客户卖 Call、买 Put”的约定给 Call 赋正号、Put 赋负号。SpotGamma 为 TRACE 商业卖方立场；其官方方法论称，TRACE 口径在公开 OI 之外加入专有的 Options Inventory Model 与日内成交流（含 0DTE），并按 $\text{Dollar GEX}_{1\%}=\Gamma\cdot\text{modeled dealer position}\cdot\text{multiplier}\cdot S^2\cdot 0.01$ 计算。该模型不可审计，只能引用其方法论陈述；其 support 页公式缺 $\times 0.01$（与 pillar 页差 100 倍）且符号段自相矛盾，本卡不采用，公式仅引 pillar 页。其官方示例为：\$200 股票、Gamma 0.02、做多 1,000 张、乘数 100，对应每 1% 变动 \$800,000。关键语义是：**做多 Call 与做多 Put 的 Gamma 都为正，做空 Call 与做空 Put 的 Gamma 都为负；Call 正、Put 负只是库存符号假设**，不是期权数学（三层语义见 [Gamma 入门](../01-foundations/gamma-positive-negative-primer.md)）。SpotGamma 还强调零 Gamma 会随假想现价重新计算，GEX 描述的是波动率与市场结构而非方向。社媒流传的两种口径零伽马点位差异（`7,357` vs `7,500`）仅属未核验社媒示意，不可复现，也不作为事实引用。
+
+### 3.2 QuantDaddy / I ♡ VOL：24 年朴素 GEX 证据（供应方自有数据一手自测，未同行评审）
+
+QuantDaddy / I ♡ VOL（2026-10-24）用 2002-02-08 至 2026-10-23 的日频 SPX 收盘期权链，按“做市商多 Call、空 Put”的朴素假设计算净 GEX 占毛 Gamma 的比例。其报告称：
+
+- 3,404 个正 GEX 交易日的次日年化波动均值为 **11.9%**，2,801 个负 GEX 交易日为 **25.1%**（约 2.11 倍）；
+- 次日涨跌幅超过 $\pm2\%$ 的频率为 **2.3%** vs **13.4%**（下跌 1.6%→7.1%，上涨 0.7%→6.3%，约 5.83 倍，原文标题取整为 **5.9×**）；
+- 分位两端次日波动为 **36.9%** vs **7.8%**（约 4.73 倍）；
+- 反直觉警示：负 GEX 次日平均年化收益为 **12.0%**，反而高于正 GEX 的 **4.5%**——大波动不等于看跌；
+- 体制聚集：2008 年全年为负 GEX、最长连续 **217** 个交易日为负，2022 年约 **82%** 交易日为负；
+- 作者还报告 VIX 分层（VIX<15 时 8% vs 12%，VIX 20–25 时 15% vs 20%）、预测**未来 5 日**对数已实现波动率的 $R^2$ 从 0.511 升至 0.545/0.567，以及 1 日方差卖方按 GEX 过滤的示意（每日 0.33bp/日、Sharpe 1.2、最大回撤 -542bp；仅 GEX≥0 时 0.32bp/日、Sharpe 5.0、最大回撤 -34bp；VIX<18 时 0.22bp/日、Sharpe 5.0、最大回撤 -20bp）。
+
+证据折价：该文为数据供应方自有数据的一手自测，未同行评审，采用朴素 OI 符号假设、未经独立复核、未计交易成本与期限结构，且用 30 日 VIX 对照 1 日已实现波动存在期限错配；绝对 Sharpe 高估，不能当作可交易 Alpha 外推。
+
+### 3.3 Buis 等（2024）：零智能订单簿模拟的因果机制隔离
+
+Buis、Pieterse-Bloem、Verschoor & Zwinkels（2024，*Journal of Economic Dynamics and Control* 164，104880）用零智能订单簿模拟研究 Gamma 仓位与市场质量：单一动态对冲者滚动持有常青平值跨式，Gamma 仓位范围为 $[-80, 80]$ 张合约，参数为 $N=100$ 条路径、$T=20$ 个交易日、$H=10$ 个区间、$Q=4$ 个子区间。结果：
+
+- 常态下负 Gamma 流动性反而更好（买卖价差 **0.403 vs 0.681**，LOS **2.534 vs 1.892**）；仅在压力情景下负 Gamma 才耗尽流动性并提高市场失败概率，正 Gamma 则降低波动、维持流动性（防止市场失败）；
+- 价格发现总体随 $|\Gamma|$ 仓位增大而变差，但在无新闻基准（表 A1）下正 Gamma 反而改善价格发现；
+- 非正 Gamma 首次穿越需 11–12 个子区间，而正 Gamma 下最长可达 53 个子区间；
+- 冲击自相关从无对冲基线的 **-0.254** 变为负 Gamma 的 **+0.091**、正 Gamma 的 **-0.347**；
+- 订单簿挂单量在 +80 张多头时增加 **+205%**；在 $-80$ 张时，未失败路径上平均挂单量更高（**+137%**）；正 Gamma 在即时性需求参数 $i=0.4$（市价单占比）下也能避免失败。
+
+该文是模拟研究而非真实 SPX 实证，不能把模拟幅度直接外推到真实市场；参数与设定必须与结论一并引用。政策含义是引导净 Gamma 可能改善市场质量。
+
+---
+
+## 4. 如何识别真实库存：Signed Open-Close 与 2021 GME 争议
 
 - **学术基准（Gârleanu, Pedersen & Poteshman, 2009 *RFS*）**：使用带交易方方向标签的签名持仓数据建立需求驱动期权定价模型，证实终端客户需求压力通过做市商**不可完全对冲的方差/协方差**进入定价核，系统性塑造指数与个股期权的昂贵度与 Skew。该文样本早于 0DTE 与免佣散户期权时代，**不可僵化外推为“2020s 个股做市商永远净多 Gamma”**。
 - **交易所签名数据边界**：真实库存重构需依赖区分客户 / 专业客户 / 自营 / 经纪商 / 做市商身份与开平仓方向的 **Signed Open-Close 数据**（逐笔累加至到期清零）。但 SPX 等单一交易所独家品种覆盖度高，而 **SPY 与个股分散在十余家美股期权交易所**——只买单所 Open-Close 无法看见跨所另一腿对冲，依然会产生错误净库存。
@@ -84,18 +130,19 @@ Call 与 Put 多头自身的 $\Gamma$ **恒为正**，公式里的负号纯粹�
 
 ---
 
-## 4. 失效边界与反面证据
+## 5. 失效边界与反面证据
 
 1. **Naïve GEX 系统性符号反转**：散户追涨狂买 Call（高动量科技股 / Meme 股）时做市商实为 Short Call（负 Gamma 加速区），但启发式公式仍标为“正 Gamma Call Wall 阻力”；指数端客户净卖 Put / 0DTE 双边平衡流时同理会将支撑误标为崩盘区。
 2. **冻结平坦 IV 求 Gamma Flip**：真实股指偏斜显著向下倾斜；在假想现价 $S'$ 下不更新 $\sigma(S')$ 会系统性偏移 Gamma Flip 根的位置。
 3. **假设做市商“每跳必瞬时对冲”**：真实交易台普遍采用容忍带、跨期限净额抵消与策略性择时对冲（事件先后顺序为：终端客户下单 → 做市商建库存 → 现价/IV/时间变动 → 做市商权衡滑点与库存风险择时对冲），并非每 1 美分就机械扫单。
-4. **Vanna / Charm 社媒叙事缺乏顶刊独立因果证实**：现有核心顶刊实证（Gârleanu et al. 2009、Barbon & Buraschi 2021 等）聚焦需求压力与 Gamma 对冲流；剥离常规月末再平衡与宏观事件日历后的“每日固定 Vanna/Charm 必买 X 亿美元”说法缺乏大样本同行评审 $t$ 检验支撑，常态下也易被期货/ETF 大额流动性淹没。
+4. **Vanna / Charm 社媒叙事缺乏顶刊独立因果证实**：现有核心顶刊实证（Gârleanu et al. 2009）与工作论文（Barbon & Buraschi 2021，working paper，SSRN 3725454）聚焦需求压力与 Gamma 对冲流；剥离常规月末再平衡与宏观事件日历后的“每日固定 Vanna/Charm 必买 X 亿美元”说法缺乏大样本同行评审 $t$ 检验支撑，常态下也易被期货/ETF 大额流动性淹没。
 5. **用单一静态 Gamma 指标做方向择时**：即使真实净 Gamma 为负，它刻画的是**波动放大倾向与自相关符号**，而非“必然下跌或必然上涨”；忽视基本面与流动性深度直接押注方向极易在逼空或震荡中受损。
 
 ---
 
 ## 关联卡片
 
+- [Gamma 入门：从期权希腊字母到做市商正负 Gamma 的三层语义](../01-foundations/gamma-positive-negative-primer.md)
 - [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](../02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md)
 - [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](../02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md)
 - [动态对冲的影子希腊字母：曲面动态、Vanna-Volga 与已实现波动率估计器](../02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md)
