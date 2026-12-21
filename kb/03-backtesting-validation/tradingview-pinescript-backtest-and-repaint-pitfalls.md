@@ -13,7 +13,9 @@ sources:
   - "LuxAlgo/PineTS（AGPL-3.0）— 外部 Pine 运行时，仅作转译器版本差异说明"
   - "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)；README 一致性基准为厂商自报"
   - "roan-maverick/tradingview-indicator-for-ai-agents（MIT, Copyright 2026 roan-maverick）源码审计：LICENSE、ai-agent-lens.pine、README.md、agent/AGENT_PROMPT.md"
-updated: 2026-12-16
+  - "TradingView Pine Script v6 官方文档：timeframe.in_seconds()（2026-12-22 核对：无参返回图表当前周期秒数，传入周期字符串返回对应秒数，用于拦截 request.security 同级或低级周期误配）"
+  - "迪迪 (@0xDididi) (2026-12-14), X Article 2132273820811903386《如何把 TradingView K 线转成结构化 JSON 喂给 GPT？》（practitioner-unverified：所引上游仓 RohOnChain/tradingview-indicator-for-GPT-6.3-ASTRA 于 2026-12-22 实测 HTTP 404，未审计源码）"
+updated: 2026-12-22
 summary: "Strategy Tester 的漂亮曲线常由撮合器默认假设制造：4 tick 合成路径裁定同根止盈止损先后、不偏移的高周期请求搭配 lookahead_on 把未来收盘注入历史、Heikin-Ashi 合成价成交、成交后重算偷看收盘；迁移前须逐项核销。"
 ---
 
@@ -129,6 +131,23 @@ if signal
 2. **中性 HTF 因子仍得 10/20 分**：`htfValid = false` 时 `htfBias = 0`，但 `lHtf` / `sHtf` 对 0 仍给 10 分；图表周期不小于 HTF 时，所谓中性因子实际上白送 10/20 分。
 3. **T1 后止损不移保本且无摩擦**：`TARGET_1_HIT` 后只改状态、不清仓，`tStop` 从不移动，后续止损仍按原始 ATR 止损；入场价取确认 bar 的 `close`，且没有手续费与滑点模型。
 4. **JSON 裸拼接未转义动态字符串**：`f_packet()` 用字符串拼接 JSON，只有 `f_num(na)` 转成 `"null"`，`symbol` / `timeframe` / `htf` 等动态字符串未做 JSON 转义。此项为**静态代码风险**（未见具体导致解析失败的 ticker 实例），不能声称已在实盘复现。
+
+### 5.3 第三方 Pine v6 指标审计的 3 类打分与止损状态机坑点（@0xDididi，未核验原码）
+
+@0xDididi（2026-12-14）记录了第三方 Pine v6 指标审计中常见的 3 类打分/止损状态机坑点（**与 §5.2 `roan-maverick/tradingview-indicator-for-ai-agents` 审计发现的 1–3 条高度同构，可互作独立从业者旁证**）；其引用的上游仓库 `RohOnChain/tradingview-indicator-for-GPT-6.3-ASTRA` 在 2026-12-22 实测返回 HTTP 404，据作者称源码仅在 Discord 分发，以下为作者经验总结，**未独立核验原码**：
+
+1. **无成交量品种 `na(relVol)` 未判空仍加分**：相对成交量在成交量数据缺失或均量为 0 时为 `na`，若打分逻辑未先判空，会把缺失值当作中性或顺势条件继续加分，使无量标的获得虚假量能确认。
+2. **图表周期不小于 HTF 周期时过滤失效仍给分**：用 `request.security()` 取高周期（HTF）数据时，若图表周期等于或高于 HTF 周期，高周期过滤失去意义却仍双边给分；官方文档建议请求前用 `timeframe.in_seconds()` 拦截同级或低级周期误配（官方示例常用 `runtime.error()` 硬拦；若如下静默返回 `na`，下游打分必须先判空以避免重现第 1 条问题）：
+
+   ```pine
+   htfTf = "D"
+   htfValid = timeframe.in_seconds(htfTf) > timeframe.in_seconds()
+   htfBias = htfValid ? request.security(syminfo.tickerid, htfTf, close[1], lookahead = barmerge.lookahead_on) : na
+   ```
+
+3. **HUD 宣称 T1 后移保本但 `tStop` 未更新**：界面文案显示触及第一目标后止损移至保本，源码里的 `tStop` 变量却从未重赋值，后续仍按原始 ATR 止损出场；同时追踪逻辑按零成本、零滑点记账，会系统性高估胜率与盈亏比。
+
+审计时应对照 HUD 文案逐变量核对状态转移，并在无成交量、周期误配与触达 T1 三类边界上各跑一遍最小复现。
 
 ---
 

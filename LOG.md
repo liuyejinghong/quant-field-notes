@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-22** `[expand]`：完成 **2 条 X 精选长文入库（全库 467 张 → 468 张，`STYLES.md` 100% 覆盖）**：
+  - `ind-crypto-positioning-and-taker-flow-factors`（新建）：Binance USDⓈ-M 四大定位/主动买卖端点规范（`Top 20%` 保证金口径与 30 天滚动保留窗），隔离 `@alin_alphapilot` 自报未独立复现数据，并附正 Rank IC vs 右尾逼空 Python 算例（20/27 胜率、IC `+0.7857` 仍亏 `-13.98%`）。
+  - `bt-tradingview-pinescript-backtest-and-repaint-pitfalls`（合入）：精简增补 `@0xDididi` 3 条 Pine v6 审计坑点（`na(relVol)`、`timeframe.in_seconds()` 守卫、HUD 宣称移保本但 `tStop` 未动；上游 `RohOnChain` 仓实测 404 未核验源码）。
+
 - **2026-12-21** `[expand]`：完成 **实战强关联核心波次（1 新建 + 5 旗舰薄卡加厚 + 4 组 X 私域实战补丁，全库 466 张 → 467 张，`STYLES.md` 100% 覆盖）**：
   - `ind-trade-direction-classification-lee-ready-tick-bvc`（新建）：Lee–Ready (1991)、Tick Rule、BVC (ELO 2012) 与 Chakrabarty–Pascual–Shkilko (2015) 口径及原生 `m`/`side` 误差向 CVD/Footprint/VPIN 污染分析。
   - 加厚 5 张核心薄卡至 148–173 行：`bt-trade-loss-forensics`（对齐 `ethan-diagnose` M0–M7 真实契约与 Perold/WW/HM 来源）、`exec-maker-first-and-adverse-selection`（Glosten–Milgrom / A-S / Moallemi–Yuan 队列估值与挂单状态机）、`exec-vpin-and-order-flow-toxicity`（补 Andersen–Bondarenko 2014 与 ELO 往复争鸣）、`risk-var-cvar-and-stress-testing`（修正 Fissler–Ziegel 2016 联合可引出归因，补 RU 凸优化、Acerbi–Székely ES 回测与 BCBS d457）、`sys-crypto-factor-layer`（LT 2021 / LTW 2022 / SST 2026 Crypto Carry 与动态 `funding_interval_hours` 数据契约）。

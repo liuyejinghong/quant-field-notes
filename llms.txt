@@ -452,7 +452,7 @@
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 - [策略搜索目标函数套利、投研第二大脑与标的池变更账本](kb/08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md): 自动策略搜索会被“利润 / 闭仓回撤”目标套利：头部样本 29 笔、93% 胜率、净利 58,696 美元，闭仓回撤 46 美元却藏 8,796 美元浮亏（约 190×）；另有 277/500 个结果贴近每金属 24 笔下限（24–26 笔），需 MTM 回撤、全量假设与标的池变更账本。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [46]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [47]
 - [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](kb/09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md): 单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICIR 与 PLS 间权衡估计误差，用 Löwdin 对称正交去顺序依赖，按 Gârleanu–Pedersen 对齐快慢衰减，以 GBDT 排序目标对齐 Rank IC，并用 TC 核算转化漏损。
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md): Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。
 - [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md): 2024-05-13 与 2024-08-19 两阶段改制按现行规则取消北向实时与每日净买入/托管持股明细，截至审计日未恢复；2023-10 至 2024-07 八步收紧暂停转融券并提高融券保证金，跨断档拼接或零成本做空 Bottom Decile 的回测均失真。
@@ -483,6 +483,7 @@
 - [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md): 技术指标是无量纲特征提取器而非策略：放弃二值金叉，改做因果连续标准化与饱和压缩，按正交功能槽去共线，用吸收率、VIX 期货基差与 GZ 信用溢价做平滑门控；跨库必须对齐种子与平滑核差异。
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md): 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。
 - [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md): 利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。
+- [加密合约持仓多空比与主动买盘因子：API 口径、30 天保留窗与空头右尾陷阱](kb/09-indicators-factors/crypto-positioning-and-taker-flow-factors.md): Binance 多空比与主动买卖接口仅保留 30 天滚动窗且 Top 20% 指保证金前 20% 账户而非巨鲸；从业者自报的正 Rank IC 因子仍会在空头右尾逼空中造成深度亏损。
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](kb/09-indicators-factors/chan-theory-formalization-and-repainting-audit.md): 缠论可写成六级递归几何状态机，但分型、笔、线段、中枢与买卖点都带确认滞后；把静态回溯端点当成交价会白送反弹并压扁止损，开源实现的虚笔弹出与虚线段回滚正是重绘的工程证据。
 - [经典几何图表形态：核回归算法、前视泄露与跨时代实证](kb/09-indicators-factors/classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md): 形式化 LMW 核回归十类几何形态与 PIP/斜率包络算法，证明双边核权重存在未来前视，并汇总 1962–2023 跨时代顶刊实证与 5 个开源库源码审计。
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](kb/09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md): 艾略特波浪的三条硬规则可检验，但极值点采样、例外形态与容差带三重自由度让数浪事前无唯一解、事后永远自洽；斐波那契区间覆盖率制造命中率幻觉，扣费与多重检验校正后无稳健盈利证据。

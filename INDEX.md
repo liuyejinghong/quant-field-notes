@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **467** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **468** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -22,13 +22,13 @@ python3 scripts/kb.py map
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 71 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 25 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 46 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 47 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (319) · `futures` (226) · `crypto-perp` (224) · `multi-asset` (173) · `crypto-spot` (131) · `options` (63) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (167) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (319) · `futures` (226) · `crypto-perp` (225) · `multi-asset` (173) · `crypto-spot` (132) · `options` (63) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (168) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -534,6 +534,7 @@ python3 scripts/kb.py map
 | [技术指标工程化装配法：连续标准化、去共线性、平滑状态门控与跨市场体制开关](kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md) | `pitfalls` | `concept` | `peer-reviewed` | 技术指标是无量纲特征提取器而非策略：放弃二值金叉，改做因果连续标准化与饱和压缩，按正交功能槽去共线，用吸收率、VIX 期货基差与 GZ 信用溢价做平滑门控；跨库必须对齐种子与平滑核差异。 |
 | [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](kb/09-indicators-factors/technical-indicator-computation-pitfalls.md) | `pitfalls` | `pitfall` | `empirical` | 系统梳理技术指标与量化因子从回测到实盘最常见的 6 类工程事故：TA-Lib 预热期漂移、事后重绘、多指标高度共线性、时间戳未对齐、浮点精度抵消与不可交易合成价。 |
 | [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md) | `positioning` | `indicator` | `empirical` | 利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。 |
+| [加密合约持仓多空比与主动买盘因子：API 口径、30 天保留窗与空头右尾陷阱](kb/09-indicators-factors/crypto-positioning-and-taker-flow-factors.md) | `positioning` | `concept` | `practitioner` | Binance 多空比与主动买卖接口仅保留 30 天滚动窗且 Top 20% 指保证金前 20% 账户而非巨鲸；从业者自报的正 Rank IC 因子仍会在空头右尾逼空中造成深度亏损。 |
 | [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](kb/09-indicators-factors/chan-theory-formalization-and-repainting-audit.md) | `price-action` | `indicator` | `heuristic` | 缠论可写成六级递归几何状态机，但分型、笔、线段、中枢与买卖点都带确认滞后；把静态回溯端点当成交价会白送反弹并压扁止损，开源实现的虚笔弹出与虚线段回滚正是重绘的工程证据。 |
 | [经典几何图表形态：核回归算法、前视泄露与跨时代实证](kb/09-indicators-factors/classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md) | `price-action` | `indicator` | `peer-reviewed` | 形式化 LMW 核回归十类几何形态与 PIP/斜率包络算法，证明双边核权重存在未来前视，并汇总 1962–2023 跨时代顶刊实证与 5 个开源库源码审计。 |
 | [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](kb/09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md) | `price-action` | `indicator` | `peer-reviewed` | 艾略特波浪的三条硬规则可检验，但极值点采样、例外形态与容差带三重自由度让数浪事前无唯一解、事后永远自洽；斐波那契区间覆盖率制造命中率幻觉，扣费与多重检验校正后无稳健盈利证据。 |

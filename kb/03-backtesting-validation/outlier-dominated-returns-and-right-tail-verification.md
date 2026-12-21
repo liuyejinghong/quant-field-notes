@@ -153,3 +153,4 @@ print("HHI", round(hhi, 4), "N_eff", round(1/hhi, 3),
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
 - [信号所与执行所分离：跨所价格发现（IS/CS）、瞬时基差跳脱与解耦净滑点](../04-execution-microstructure/cross-venue-signal-execution-decoupling-and-price-discovery.md)
 - [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](../06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md)
+- [加密合约持仓多空比与主动买盘因子：API 口径、30 天保留窗与空头右尾陷阱](../09-indicators-factors/crypto-positioning-and-taker-flow-factors.md)

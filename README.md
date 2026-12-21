@@ -1,7 +1,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
 
 **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**  
-由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **467 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **468 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -188,7 +188,7 @@ python3 scripts/kb.py lint --strict
 
 ---
 
-## 九大知识主题（467 篇）
+## 九大知识主题（468 篇）
 
 > **双视图导航**：下表按**研发职能层**正交分类（适合按阶段查漏与 AI 精准检索）；若想按**量化流派**（系统工程 / 多因子 EMN / 指标工具箱 / 统套事件 / CTA 宏观 / 做市执行 / 期权波动率 / 加密与预测市场 / 固收利率）端到端精读，请直达 **[量化流派与实战路线图（STYLES.md）](STYLES.md)**。想在浏览器里直接翻阅、看交互式知识图谱和悬停概念卡片？点右侧链接直达在线网页版对应版块。
 
@@ -202,7 +202,7 @@ python3 scripts/kb.py lint --strict
 | **量化系统与架构** | 零到一系统蓝图、夹缝市场理论（机构规模递减与 10k–500k 美元小资金甜蜜区）、国内外量化研究与策略平台情报图谱、公开量化信息源、交流社区与 2025–2026 热门流派地图、轻量级六边形回测-实盘同构与 IBKR/CCXT 实盘陷阱、证券主数据与历史身份映射（PERMNO/FIGI/代码复用）、HFT 市场数据过滤链 L0–L3 与 SIP/直连/Non-Display 经济学、7×24 Raw-First 行情录盘与 6 大开源采集器源码审计、采集侧微突发/Linux 四层 RX 丢包/NVMe 耐久与 PTP 时钟同步、kdb+tick 到热温冷分级存储与 S3/R2/B2 对象存储 TCO、实时行情接入/L2 订单簿重建/交易日历与特征同源、跨标的实时截面冻结与 Watermark、实盘 OMS 对账恢复、内联事前风控网关（15c3-5/在途预扣/四级 Kill Switch）、多策略虚拟子账本与内部净额化/反逆向选择转移定价、交易所网关限频治理与 P0 预留撤单优先队列、多交易所统一抽象层语义泄露与显式能力矩阵、事件溯源不可变复式交易总账（双时态/红字冲正/TigerBeetle vs PostgreSQL）、定点数值精度与确定性取整（float64 失效/int64-int128 升宽溢出/方向性舍入/RoundingVariance）、确定性事件回放与影子镜像（五类非确定性根因/四支柱/意图差分）、Mock 交易所混沌测试与不变量断言（十二类毒药注入/DST/安全与活性对偶）、FIX/SBE/ITCH-OUCH 线协议恢复与四级低延迟网络调优 ROI、整机级灾备演练与单一执行实例防脑裂（RTO/RPO/Fencing Token）、策略四阶段孵化/序贯衰减检验（SPRT/CUSUM）与人工干预双账本、实盘可观测性/防疲劳告警与交易所死人开关（CoD）、交易基础设施安全（OpSec/机密隔离/供应链防盗）、PMS 组合再平衡与求解器降级、双时态 Feature Store/DAG 与多周期重采样因果契约/全球交易日历/DST 防线、盘后 T+1 四方清算对账、盘中实时风险与 Greeks 流式引擎、强化学习拆单/做市/深度对冲与离线 RL 边界、时间序列基础模型（Chronos/TimesFM）收益与波动率实证边界、Jane Street 工程范式与 Incremental DAG/高性能剖析与消息总线索引、自回归扩散订单簿事件生成、宏观时点状态变量（JPMaQS）、Alpha 工厂因子池全生命周期治理与动态合成边界、WorldQuant/多经理因子中台与全球复现开源基准全景、Pod Shop vs Single Book 机构架构、GitHub 开源全景、国内期货 CTA 与 QMT/miniQMT 券商终端、Passivbot/Nautilus/HftBacktest/LEAN/AlephTX、撮合引擎三代演进与 Raft 高可用复制/订单簿内存结构、一人对冲基金与中低频策略容量上限（平方根冲击与最薄腿瓶颈）、多 Agent LLM 交易框架（TradingAgents / FinRobot）与确定性执行边界、Polymarket 实盘对账（6 位小数 Overfill / 结算状态机 / Protocol V2 权限）、K 线绘图渲染栈与 OHLC-Safe 降采样/视觉防前视契约、Pine Script v6 计算语义与无重绘绘图上限规范、Polymarket 历史订单簿归档数据层与 9 大统计陷阱 | 71 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
 | **真实暴雷与实证复盘** | Knight Capital、LTCM、Volmageddon XIV、2010 闪崩、2014 一篮子期权监管复盘、Archegos 2021（TRS 隐匿杠杆与多 PB 火售）、2020 WTI 负油价与 2022 LME 镍逼空撤单、加密 3·12/FTX、2024 日元套息、2025 JELLY 预言机与 10·11 USDe 级联、公开实盘亏损复盘、A 股异象复现审计、网络维护六重缺陷/超时不取消惊群重连尸检、2022 英国 LDI 与金边债危机、链上聪明钱跟单 OOS 审计、Drift V1 废弃退款金库 | 25 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |
 | **AI 辅助研究工作流** | 7 步量化研究流水线、独立挑刺审查清单、实盘安全护栏、数据质量 SOP、变更控制规范、策略搜索目标函数套利与标的池变更账本 | 11 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/08-agent-workflows/) |
-| **技术指标与因子库** | WQ101/Alpha158/GTJA Alpha191、因子预处理/再标准化/中性化流水线、Alpha 因子合成加权/多期限衰减/GBDT 截面排序与实盘归因、公式化因子自动挖掘（GP/RL/LLM）、协同式 RL 与人机交互 Alpha 谱系（AlphaGen/AlphaQCM/AlphaForge/Alpha-GPT）、A 股北向资金与两融 2024 断档及做空约束收紧、强类型遗传规划 STGP 与 NSGA-II 多目标演化、LLM 演化因子挖掘 AST 去重与序贯在线 FDR（AlphaAgent/R&D-Agent-Quant/LORD/SAFFRON）、高维金融特征提取（高频降频聚合/路径签名/因果小波/跨资产图溢出）、截面排序损失/共形预测/因子拥挤对称正交、技术指标连续化/去共线性/平滑状态门控与 Kritzman 吸收率、五大指标库批流一致性源码审计（TA-Lib/talipp/ta-rs/Polars）、ZigZag/TD 九转/谐波/零延迟均线网红指标避雷、量价确认与缩量减仓、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、江恩摆动图、缠论六级递归状态机与重绘审计、威科夫三大定律与无前视事件重构、艾略特波浪与斐波那契不可证伪性证伪、日本蜡烛图形态跨市场实证与 TA-Lib 源码排雷、足迹图与网红指标排雷、CoCo-Alpha 与 QuantaAlpha v4 的 Agent 演化 Alpha 挖掘及版本修订、流式指标 O(1) 数值稳定性与无重绘市场结构原语、非时间价格图表族（P&F/Kagi/TLB/Range Bars/Equivolume）、经典几何图表形态核回归算法与跨时代实证、交易方向分类（Tick Rule/Lee-Ready/BVC） | 46 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
+| **技术指标与因子库** | WQ101/Alpha158/GTJA Alpha191、因子预处理/再标准化/中性化流水线、Alpha 因子合成加权/多期限衰减/GBDT 截面排序与实盘归因、公式化因子自动挖掘（GP/RL/LLM）、协同式 RL 与人机交互 Alpha 谱系（AlphaGen/AlphaQCM/AlphaForge/Alpha-GPT）、A 股北向资金与两融 2024 断档及做空约束收紧、强类型遗传规划 STGP 与 NSGA-II 多目标演化、LLM 演化因子挖掘 AST 去重与序贯在线 FDR（AlphaAgent/R&D-Agent-Quant/LORD/SAFFRON）、高维金融特征提取（高频降频聚合/路径签名/因果小波/跨资产图溢出）、截面排序损失/共形预测/因子拥挤对称正交、技术指标连续化/去共线性/平滑状态门控与 Kritzman 吸收率、五大指标库批流一致性源码审计（TA-Lib/talipp/ta-rs/Polars）、ZigZag/TD 九转/谐波/零延迟均线网红指标避雷、量价确认与缩量减仓、多档 OFI/Hawkes/Queue-Reactive、Ehlers 滤波、江恩摆动图、缠论六级递归状态机与重绘审计、威科夫三大定律与无前视事件重构、艾略特波浪与斐波那契不可证伪性证伪、日本蜡烛图形态跨市场实证与 TA-Lib 源码排雷、足迹图与网红指标排雷、CoCo-Alpha 与 QuantaAlpha v4 的 Agent 演化 Alpha 挖掘及版本修订、流式指标 O(1) 数值稳定性与无重绘市场结构原语、非时间价格图表族（P&F/Kagi/TLB/Range Bars/Equivolume）、经典几何图表形态核回归算法与跨时代实证、交易方向分类（Tick Rule/Lee-Ready/BVC）、加密合约多空比与主动买盘定位因子 | 47 | [网页版直达](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
 
 ---
 

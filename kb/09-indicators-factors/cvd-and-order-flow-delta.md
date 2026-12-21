@@ -117,3 +117,4 @@ print("sqrt(2)-1 =", round((math.sqrt(2) - 1) * 100, 2), "% ; sqrt(5)-sqrt(4) ="
 - [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](../05-risk-portfolio/intraday-prop-risk-dll-flat-overnight-and-session-gating.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)
 - [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)
+- [加密合约持仓多空比与主动买盘因子：API 口径、30 天保留窗与空头右尾陷阱](crypto-positioning-and-taker-flow-factors.md)

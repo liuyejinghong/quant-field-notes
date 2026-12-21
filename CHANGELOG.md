@@ -2,7 +2,12 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（467 篇）
+## Unreleased · 2026-12-22（468 篇）
+
+- **新增（加密合约多空比与主动买盘定位因子）**：`ind-crypto-positioning-and-taker-flow-factors`（Binance 官方四大端点口径与 30 天保留窗、Top 20% 非巨鲸警示、正 Rank IC 遇空头右尾逼空深度亏损合成算例，隔离作者自报未独立复现业绩）
+- **优化（Pine v6 打分/止损审计坑点）**：`bt-tradingview-pinescript-backtest-and-repaint-pitfalls` 增补 `na(relVol)`、`timeframe.in_seconds()` 周期守卫与 `tStop` 未更新 3 条排雷（标明上游仓 404）
+
+## 2026-12-21（467 篇）
 
 - **新增（交易方向分类基础卡）**：`ind-trade-direction-classification-lee-ready-tick-bvc`（Lee–Ready / Tick Rule / BVC 口径、CPS 2015 排序、交易所原生 taker 字段校验与 CVD/Footprint/VPIN 污染审计）
 - **加厚（5 张实战核心旗舰薄卡 → 148–173 行）**：`bt-trade-loss-forensics` · `exec-maker-first-and-adverse-selection` · `exec-vpin-and-order-flow-toxicity`（补 Andersen–Bondarenko 2014 争鸣） · `risk-var-cvar-and-stress-testing`（修正 Fissler–Ziegel 2016 联合可引出归因） · `sys-crypto-factor-layer`（补 Schmeling 2026 Crypto Carry 与动态资金费契约）

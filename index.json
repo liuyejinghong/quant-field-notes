@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "f3e8de84b47ae359",
-  "card_count": 467,
+  "fingerprint": "614d9169892f9a8b",
+  "card_count": 468,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -46,7 +46,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 46
+      "count": 47
     }
   },
   "cards": [
@@ -8193,7 +8193,7 @@
       "updated": "2026-12-21",
       "summary": "趋势与尾部策略天然由少数右尾赢家覆盖小额止损；把固定比例单边删尾均值当作期望估计会系统性低估真实正偏收益，固定小 Top-K 仅作集中度探针，须联合非正态 PSR、HHI、LOEO 与对称缩尾夏普审计。",
       "path": "kb/03-backtesting-validation/outlier-dominated-returns-and-right-tail-verification.md",
-      "lines": 155,
+      "lines": 156,
       "headings": [
         "1. 右尾策略的统计悖论与单边删尾偏误",
         "2. 非正态与序列相关下的夏普推断",
@@ -8572,12 +8572,14 @@
         "Alorse/pinescript-strategies（gh api 核对：仓库无 LICENSE 文件，package.json 声明 MIT，GitHub 许可证字段为空；仅引用 BACKTEST.md、scripts/backtest.mjs、scripts/lib/pine-when-transform.mjs 与 data/backtest-results.json 的统计，零代码摘录）",
         "LuxAlgo/PineTS（AGPL-3.0）— 外部 Pine 运行时，仅作转译器版本差异说明",
         "PyneSys/pynecore（Apache-2.0，309 stars as of 2026-12-11）源码审计：src/pynecore/core/lookahead.py、script_runner.py::_set_path_bar、docs/cli/compile.md、docs/advanced/bar-magnifier.md、docs/overview/ecosystem.md 与 NOTICE §4(d)；README 一致性基准为厂商自报",
-        "roan-maverick/tradingview-indicator-for-ai-agents（MIT, Copyright 2026 roan-maverick）源码审计：LICENSE、ai-agent-lens.pine、README.md、agent/AGENT_PROMPT.md"
+        "roan-maverick/tradingview-indicator-for-ai-agents（MIT, Copyright 2026 roan-maverick）源码审计：LICENSE、ai-agent-lens.pine、README.md、agent/AGENT_PROMPT.md",
+        "TradingView Pine Script v6 官方文档：timeframe.in_seconds()（2026-12-22 核对：无参返回图表当前周期秒数，传入周期字符串返回对应秒数，用于拦截 request.security 同级或低级周期误配）",
+        "迪迪 (@0xDididi) (2026-12-14), X Article 2132273820811903386《如何把 TradingView K 线转成结构化 JSON 喂给 GPT？》（practitioner-unverified：所引上游仓 RohOnChain/tradingview-indicator-for-GPT-6.3-ASTRA 于 2026-12-22 实测 HTTP 404，未审计源码）"
       ],
-      "updated": "2026-12-16",
+      "updated": "2026-12-22",
       "summary": "Strategy Tester 的漂亮曲线常由撮合器默认假设制造：4 tick 合成路径裁定同根止盈止损先后、不偏移的高周期请求搭配 lookahead_on 把未来收盘注入历史、Heikin-Ashi 合成价成交、成交后重算偷看收盘；迁移前须逐项核销。",
       "path": "kb/03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md",
-      "lines": 158,
+      "lines": 177,
       "headings": [
         "1. Broker Emulator 的 4-Tick 合成路径与 Bar Magnifier",
         "2. `request.security()` 的 lookahead × 偏移四象限重绘矩阵",
@@ -8586,6 +8588,7 @@
         "5. 社区策略的实证基线与外部转译器及运行时（PineTS / PyneCore）审计",
         "5.1 PyneCore：默认关闭 lookahead 的开源 Pine 运行时",
         "5.2 AI 信号桥接脚本源码审计案例（ai-agent-lens.pine）",
+        "5.3 第三方 Pine v6 指标审计的 3 类打分与止损状态机坑点（@0xDididi，未核验原码）",
         "6. 迁移边界与上线前 6 条生产门禁",
         "关联卡片"
       ]
@@ -19078,13 +19081,50 @@
       "updated": "2026-12-20",
       "summary": "利用 CFTC COT 商业套保盘与投机盘持仓分化（以及加密市场 OI/资金费率/多空比），识别极端一致预期下的拥挤平仓风险，但需严格处理周频发布延迟。",
       "path": "kb/09-indicators-factors/cot-and-sentiment-positioning.md",
-      "lines": 77,
+      "lines": 78,
       "headings": [
         "1. 传统期货 COT 口径与加密映射",
         "A. CFTC COT 持仓报告（每周五美东 15:30 发布，数据截至周二）",
         "B. 加密永续合约高频拥挤度代理",
         "2. 实战用法与参数边界",
         "3. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "ind-crypto-positioning-and-taker-flow-factors",
+      "title": "加密合约持仓多空比与主动买盘因子：API 口径、30 天保留窗与空头右尾陷阱",
+      "domain": "09-indicators-factors",
+      "subdomain": "positioning",
+      "kind": "concept",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot"
+      ],
+      "tags": [
+        "positioning",
+        "taker-flow",
+        "long-short-ratio",
+        "crypto-perp",
+        "rank-ic",
+        "short-squeeze",
+        "data-retention"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Binance USDⓈ-M Futures API Docs: /futures/data/{globalLongShortAccountRatio,topLongShortAccountRatio,topLongShortPositionRatio,takerlongshortRatio}（2026-12-22 核对：端点参数、Top 20% 定义与 30 天滚动保留窗）",
+        "量化Alin (@alin_alphapilot), 2026-12-21, X Article 2134856207735116237《只喂K线给AI，永远写不出赚钱的量化策略》（practitioner-unverified：作者自报，客户端渲染页面无法抓取底表，未独立复现；仅作研究线索，不作已核实结论）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "Binance 多空比与主动买卖接口仅保留 30 天滚动窗且 Top 20% 指保证金前 20% 账户而非巨鲸；从业者自报的正 Rank IC 因子仍会在空头右尾逼空中造成深度亏损。",
+      "path": "kb/09-indicators-factors/crypto-positioning-and-taker-flow-factors.md",
+      "lines": 132,
+      "headings": [
+        "1. Binance USDⓈ-M 官方定位与主动买卖接口规范",
+        "2. 现货 vs 合约主动买盘与多空比实证观察（从业者自报，未独立复现）",
+        "3. 核心陷阱：正 Rank IC 却账户大亏（逼空右尾偏斜机制）",
+        "4. Python 合成算例：27 币空头篮子",
+        "5. 失效边界与实盘采集检查清单",
         "关联卡片"
       ]
     },
@@ -19116,7 +19156,7 @@
       "updated": "2026-12-21",
       "summary": "Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。",
       "path": "kb/09-indicators-factors/cvd-and-order-flow-delta.md",
-      "lines": 119,
+      "lines": 120,
       "headings": [
         "1. 精确定义与计算口径",
         "2. 实战用法与两类核心形态",
