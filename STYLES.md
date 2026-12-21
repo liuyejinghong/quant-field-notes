@@ -229,7 +229,7 @@
 ### 5.1 CTA 架构与趋势凸性原理
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补](kb/02-strategies/multi-asset/managed-futures-cta-architecture.md)
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场，与最大夏普/最大危机凸性的取舍](kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
-- [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md)
+- [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md) · [趋势信号等价性与特征曲线（Levine & Pedersen）](kb/02-strategies/multi-asset/trend-signal-equivalence-and-signature-plots.md) · [中国商品期货趋势实证与合约选择](kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md) · [深度动量网络、拐点检测与跨资产网络动量](kb/02-strategies/multi-asset/deep-momentum-changepoint-and-network-momentum.md)
 - [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md) · [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md)
 - [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md) · [CTA 拥挤调仓足迹、换月冲击与执行跨度](kb/04-execution-microstructure/cta-crowding-rebalancing-footprint-and-roll-congestion.md)
 - [CTA 机构图谱、权威基准（SG/BTOP50）、CFTC COT 拥挤度与数据库偏差治理](kb/02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md) · [CTA 资金与产品机制：名义资金、抵押品现金收益与复制 ETF（DBMF/KMLM）](kb/02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md)

@@ -18,7 +18,8 @@ sources:
   - "CFTC Commitments of Traders (official hub), Disaggregated COT Explanatory Notes & Traders in Financial Futures Explanatory Notes, https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
   - "CFTC Public Reporting Environment, Commitments of Traders data, https://publicreporting.cftc.gov/stories/s/r4w3-av2u"
   - "Bhardwaj, G., Gorton, G. B. & Rouwenhorst, K. G. (2014). Fooling Some of the People All of the Time: The Inefficient Performance and Persistence of Commodity Trading Advisors. Review of Financial Studies, 27(11), 3099-3132 (NBER WP 14424)."
-updated: 2026-12-20
+  - "Adam Butler (@GestaltU) (2026-11-27), Will the real managed futures track record please stand up?, X Article / LinkedIn 公开全文（已核对；作者为 ReSolve CIO，属 Tier 3 观点）"
+updated: 2026-12-21
 summary: "SG 系与 BTOP50 各有筛选口径，CFTC COT 仅是美国监管期货的周频滞后分类；再叠加自愿上报与幸存者偏差，看 CTA 业绩前必须先校正基准与数据库。"
 ---
 
@@ -71,6 +72,8 @@ Bhardwaj、Gorton & Rouwenhorst (2014, *Review of Financial Studies* 27(11), 309
 
 因此，从原始数据库直接计算“CTA 行业平均收益”会高估净收益与波动率（原始夏普 0.73 远高于校正后的 0.09）；而报告费前数字又会隐藏费用对超额收益的吞噬。该结论针对 1994–2007 年 Lipper-TASS 自愿上报样本，不能外推为当前所有 CTA 或低费率复制 ETF 的固定预期。
 
+**费用侵蚀的近期口径补充（Adam Butler / @GestaltU, 2026-11-27, X Article / LinkedIn 公开全文）**：2000-01 至 2026-09 期间，传统对冲基金 2-and-20 费率分别吃掉两只 SG 旗舰指数超额现金收益的约 **48%（SG CTA Index，约 2.6pp）** 与约 **40%（SG Trend Index，约 2.9pp）**；两者指数报告的费后夏普均为 **0.34**。原文披露的费率假设路径为 `2%/20% → 1.75%/19% → 1.25%/17%`；**假设费率表影响的是费前回推，0.34 是指数报告的费后值**，不是从费后反推出来的。**口径与利益相关提示**：该文属本卡 §1 定义的 **Tier 3** 从业者评论，作者为 ReSolve 的 CIO，其“现代费率更低、类别夏普更高”的论点与低费率产品存在潜在利益相关；模型对整个指数使用单一高水位标记、各管理人盈亏先互抵再计激励费，可能低估实际费用；结果属假设性、非审计估算。另需注意，这一百分比是费用对指数超额收益的侵蚀，与 Bhardwaj（2014）按 4.52pp / 5.37%≈84% 计的费前超额收益费用侵蚀口径不同，二者不能直接比大小。
+
 ## 4. CFTC COT 持仓拥挤度：口径、时滞与标准化
 
 CFTC 持仓报告提供商品与金融期货的分类持仓，是研究 CTA 拥挤度的公开代理，但必须先锁定口径与时点：
@@ -108,6 +111,7 @@ flowchart TD
 - **基准筛选偏差**：SG 与 BTOP50 的 AUM、对外开放、日净值门槛会系统排除封闭式、非日频或小型管理人；把指数收益当作“所有 CTA 的中位数”会误判行业整体水平。
 - **数据库自愿上报与幸存者偏差**：差基金停止上报、清盘基金被删除，偏差同时抬高平均收益与波动率（11.8% → 9.7%），使夏普比率从 0.73 骤降至 0.09；不作剔除回填等校正时，回测中的“行业基准”本身就不可信。
 - **费前/费后混淆**：费前 5.4% 与费后 85 bps 的差距说明费用可吞掉绝大部分超额；引用任何 CTA 收益数字时必须标明费前/费后及相对基准（如 US T-bills）。
+- **近期费率侵蚀并未消失**：GestaltU (2026-11-27) 的 LinkedIn 公开全文显示，2000-01 至 2026-09 传统 2-and-20 费率吃掉 SG CTA Index 超额现金收益约 48%（约 2.6pp）、SG Trend Index 约 40%（约 2.9pp），两者指数报告费后夏普均为 0.34；费率假设为 `2%/20% → 1.75%/19% → 1.25%/17%`。**注意口径方向**：假设费率表影响的是费前回推（40%–48% 与费前夏普估算），0.34 是指数报告的费后值；该文属 Tier 3 且作者为 ReSolve 的 CIO，存在潜在利益相关，单一指数级高水位标记可能低估费用，整体为非审计估算，只能作方向性参照。其 40%–48% 是费用对指数超额现金收益的侵蚀，与 Bhardwaj 的 4.52pp / 5.37%≈84% 费用侵蚀口径不可直接比大小。
 - **COT 分类与市场边界**：Managed Money 与 Leveraged Funds 是监管账户分类，不是精确的 CTA 持仓名单；COT 不含欧洲交易所、OTC 与加密永续，不能把美国期货拥挤度直接外推到其他市场。
 - **发布时滞与 TFF 回套偏差**：COT 统计周二持仓、周五发布；TFF 自 2006-06-13 起的历史数据采用 **backcasting**（用现行交易商分类回套历史持仓），构成隐性前视偏差；节假日会顺延发布日，回测须按实际发布时间戳对齐，不能用周二时间戳拼接信号。
 - **极端持仓可继续极端**：高 Z-score 只说明一致性预期拥挤，不构成反转时点；拥挤延续与逼空机制见 [CFTC COT 与拥挤度指标](../../09-indicators-factors/cot-and-sentiment-positioning.md)。

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "c7e065c6b6a3eae0",
-  "card_count": 458,
+  "fingerprint": "879a366b1f7d4046",
+  "card_count": 461,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 142
+      "count": 145
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -4967,6 +4967,51 @@
       ]
     },
     {
+      "id": "strat-china-commodity-futures-trend-empirical",
+      "title": "国内商品期货趋势跟踪实证：复权与活跃近月、截面因子与微增择时边界",
+      "domain": "02-strategies",
+      "subdomain": "commodities",
+      "kind": "strategy",
+      "markets": [
+        "commodities",
+        "futures"
+      ],
+      "tags": [
+        "china-futures",
+        "commodity-futures",
+        "trend-following",
+        "tsmom",
+        "cross-sectional-momentum",
+        "contract-selection",
+        "timing-overlay",
+        "cta"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Li, B., Zhang, D. & Zhou, Y. (2017). Do trend following strategies work in Chinese futures markets? Journal of Futures Markets, 37(12), 1226-1254. DOI: 10.1002/fut.21856 (online 2017-06-30)",
+        "Zheng, Y., Zhang, X., Lien, D. & Yu, X. (2025). Evaluating Trend-Based Strategies in Chinese Commodity Futures Markets. Journal of Futures Markets, 45(12), 2282-2313. DOI: 10.1002/fut.70033 (online 2025-09-10)",
+        "天风证券研究所 (2021-06-21). 《商品期货CTA专题报告（十二）：趋势策略在时间序列和横截面上的应用》（分析师 吴先兴、何青青）",
+        "天风证券研究所 (2020-03-26). 《商品期货CTA专题报告（十一）：信号来源与交易合约选择下的横截面策略改进》（BigQuant 摘要转述，待回查原 PDF）",
+        "中金公司研究部 (2022-05-23). 《策略配置系列（1）：如何对CTA趋势策略进行“择时”？》（分析师 宋唯实/周萧潇/刘均伟；新浪财经 2022-05-25 转载）",
+        "天风证券研究所 (2023-04-07). 《商品期货CTA专题报告（十四）：各类CTA策略在哪些情景下表现更优？基于不同宏观环境和基本面状态的分析》（分析师 吴先兴、何青青；BigQuant 摘要转述，待回查原 PDF）",
+        "天风证券研究所 (2017-03-09). 《商品期货CTA专题报告（二）：日间趋势策略初探》（BigQuant 摘要转述，待回查原 PDF）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "国内商品期货趋势获两篇 JFM 摘要与天风/中金券商回测支持，但收益高度依赖复权连续与活跃近月合约；单品种显著趋势性不足三成，券商择时增益仅 +0.49pp/年，不能当作同行评审或实盘净收益。",
+      "path": "kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md",
+      "lines": 94,
+      "headings": [
+        "1. 学术锚点：两篇 JFM 摘要（abstract-only）",
+        "2. 券商回测主证：天风报告（十二）（2021-06-21，secondary）",
+        "3. 合约选择与截面因子：天风报告（十一）（2020-03-26，secondary）",
+        "4. 策略配置层择时：中金公司（2022-05-23《策略配置系列（1）》，secondary）",
+        "5. 宏观与期限结构情景：天风报告（十四）（2023-04-07，secondary）",
+        "6. 早期背景（不作普遍证据）：天风报告（二）（2017-03-09，secondary）",
+        "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-china-convertible-bonds-clauses-double-low-and-credit-risk",
       "title": "A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷",
       "domain": "02-strategies",
@@ -5178,12 +5223,13 @@
         "NFA Interpretive Notice 9054, NFA Compliance Rule 2-34: Performance Reporting and Disclosures, https://www.nfa.futures.org/rulebook/rules.aspx?RuleID=9054&Section=9",
         "CFTC Commitments of Traders (official hub), Disaggregated COT Explanatory Notes & Traders in Financial Futures Explanatory Notes, https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
         "CFTC Public Reporting Environment, Commitments of Traders data, https://publicreporting.cftc.gov/stories/s/r4w3-av2u",
-        "Bhardwaj, G., Gorton, G. B. & Rouwenhorst, K. G. (2014). Fooling Some of the People All of the Time: The Inefficient Performance and Persistence of Commodity Trading Advisors. Review of Financial Studies, 27(11), 3099-3132 (NBER WP 14424)."
+        "Bhardwaj, G., Gorton, G. B. & Rouwenhorst, K. G. (2014). Fooling Some of the People All of the Time: The Inefficient Performance and Persistence of Commodity Trading Advisors. Review of Financial Studies, 27(11), 3099-3132 (NBER WP 14424).",
+        "Adam Butler (@GestaltU) (2026-11-27), Will the real managed futures track record please stand up?, X Article / LinkedIn 公开全文（已核对；作者为 ReSolve CIO，属 Tier 3 观点）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "SG 系与 BTOP50 各有筛选口径，CFTC COT 仅是美国监管期货的周频滞后分类；再叠加自愿上报与幸存者偏差，看 CTA 业绩前必须先校正基准与数据库。",
       "path": "kb/02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md",
-      "lines": 128,
+      "lines": 132,
       "headings": [
         "1. CTA 研究图谱与信噪比分层",
         "2. 基准指数编制对比与口径限定",
@@ -5258,18 +5304,58 @@
         "Kaufman, P. J. (1995). *Smarter Trading.* McGraw-Hill.",
         "Clenow, A. F. (2013). *Following the Trend.* Wiley.",
         "Carver, R. (2025-10), Is degradation of trend following a cohort effect, instrument decay, or environment?, qoppac, https://qoppac.blogspot.com/2025/10/is-degradation-of-trend-following.html",
-        "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html"
+        "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html",
+        "Quantica Capital (2025-03), When Trend-Following Hits Capacity: A Case Study on Commodities, Quarterly Insights 2025Q1 (PDF #21 MARCH 2025)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。",
       "path": "kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md",
-      "lines": 117,
+      "lines": 123,
       "headings": [
         "1. 轴一：发散型 vs 收敛型",
         "2. 轴二：纯价格趋势 vs 多策略 + 另类市场",
         "3. 核心取舍：最大夏普 vs 最大危机凸性",
         "4. 独立/零售建设者的结构边界",
         "5. 趋势退化归因与低流动性期货（practitioner）",
+        "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-deep-momentum-changepoint-and-network-momentum",
+      "title": "深度学习趋势演化：DMN、变点检测与网络动量及费前成本审计",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "futures",
+        "multi-asset"
+      ],
+      "tags": [
+        "deep-learning",
+        "lstm",
+        "time-series-momentum",
+        "changepoint-detection",
+        "network-momentum",
+        "transaction-cost",
+        "turnover-regularization",
+        "cta"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Lim, B., Zohren, S. & Roberts, S. (2019). Enhancing Time Series Momentum Strategies Using Deep Neural Networks. Journal of Financial Data Science, 1(4), 19-38. DOI: 10.3905/jfds.2019.1.015 (arXiv:1904.04912)",
+        "Wood, K., Roberts, S. & Zohren, S. (2022). Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and Changepoint Detection. Journal of Financial Data Science, 4(1), 111-129. DOI: 10.3905/jfds.2021.1.081 (online 2021-12-09; arXiv:2105.13727)",
+        "Pu, X., Roberts, S., Dong, X. & Zohren, S. (2023). Network Momentum across Asset Classes. arXiv:2308.11294（arXiv 预印本；SSRN 4540651 未独立核验）",
+        "Quantitativo (2026-07-25), 关于 GMOM 跨时区异步收盘前视偏差的公开复现（博客，非同行评审；未重跑原 Pinnacle 数据）"
+      ],
+      "updated": "2026-12-21",
+      "summary": "Oxford-Man 三篇 ML 趋势（DMN、CPD、网络动量）主结果均为费前夏普，2.8/2.16/1.51 不可当实盘净收益；胜负集中在 1–3bp 成本阈值与换手正则化。",
+      "path": "kb/02-strategies/multi-asset/deep-momentum-changepoint-and-network-momentum.md",
+      "lines": 75,
+      "headings": [
+        "1. 三篇论文横向总表（主结果均为费前）",
+        "2. 演化脉络：从直接学收益到学状态与学网络",
+        "3. 成本审计：费前夏普与 bps 临界点",
         "失效方式与反面证据",
         "关联卡片"
       ]
@@ -5612,7 +5698,7 @@
       "updated": "2026-12-20",
       "summary": "CTA 不是一条 TSMOM 信号，而是基金层架构：跨四大资产的多市场广度 × 快中慢多速度趋势集成 × 逆波动率缩放与组合波动率目标 × Carry 等互补袖套，产出危机 Alpha 与正偏度；指数复制省费用，却拿不到展期、执行与小众市场 Alpha。",
       "path": "kb/02-strategies/multi-asset/managed-futures-cta-architecture.md",
-      "lines": 202,
+      "lines": 204,
       "headings": [
         "1. 从单信号到基金层：四个叠加维度",
         "2. 危机 Alpha 与正偏度",
@@ -5997,12 +6083,15 @@
       "sources": [
         "Dao, T.-L., Nguyen, T.-T., Deremble, C., Lempérière, Y., Bouchaud, J.-P. & Potters, M. (2017). *Tail Protection for Long Investors: Trend Convexity at Work.* Journal of Investment Strategies, 7(1), 61-84 (arXiv:1607.02410).",
         "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274).",
-        "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
+        "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341.",
+        "Artur Sepp & Lucic, V. (2026), The Science and Practice of Trend-Following Systems, arXiv:2607.19497 (2026-07-21，工作论文); GitHub ArturSepp/TrendFollowingSystems (MIT，自 v1.3.1.post1 起), docs/closed_form_analytics, docs/sharpe_ratio_closed_form, docs/aggregated_skewness, docs/futures_universe_and_costs, docs/case_study_futures_evidence",
+        "Carver, R. (2019-02-28), Skew and Trend following, qoppac blog",
+        "Aspect Capital (2026-11-11), Trend following delivers a positively skewed return distribution - Fact or Fiction?, Insight Paper"
       ],
-      "updated": "2026-12-17",
+      "updated": "2026-12-21",
       "summary": "趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。",
       "path": "kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md",
-      "lines": 176,
+      "lines": 218,
       "headings": [
         "1. 从价格路径到累计盈亏：一个恒等式",
         "2. 多尺度方差与 signature plot",
@@ -6012,7 +6101,48 @@
         "6. Fung-Hsieh 的期权式因子：PTFS",
         "7. 两百年独立证据与信号饱和",
         "8. 回撤时长：$1/S^2$ 律",
+        "9. 闭式夏普、成本最优跨度与白噪声偏度（Sepp & Lucic 2026）",
+        "10. 正偏度依赖测量周期（Carver 2019 / Aspect 2026）",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-trend-signal-equivalence-and-signature-plots",
+      "title": "趋势信号等价性与 Trend Signature Plot：线性滤波的同一张脸",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "concept",
+      "markets": [
+        "multi-asset",
+        "futures"
+      ],
+      "tags": [
+        "trend-following",
+        "signal-equivalence",
+        "trend-signature-plot",
+        "moving-average-crossover",
+        "tsmom",
+        "linear-filter",
+        "cta",
+        "diversification"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Levine, A. & Pedersen, L. H. (2016). Which Trend Is Your Friend? Financial Analysts Journal, 72(3), 51-66. DOI: 10.2469/faj.v72.n3.3"
+      ],
+      "updated": "2026-12-21",
+      "summary": "TSMOM、MACROSS、HP/Kalman/OLS 等线性趋势滤波可精确换算为同一组滞后收益权重，实证交叉回归 R² 81%–86%；把不同写法当独立分散来源会重复计风险预算。",
+      "path": "kb/02-strategies/multi-asset/trend-signal-equivalence-and-signature-plots.md",
+      "lines": 102,
+      "headings": [
+        "1. 一般线性滤波的精确等价性",
+        "1.1 收益空间与价格空间",
+        "1.2 算例：MACROSS(20,260) 换算成收益空间权重",
+        "1.3 覆盖哪些经典趋势滤波器",
+        "2. Trend Signature Plot：滞后权重曲线",
+        "3. 实证：1985–2015 年 58 个全球期货与货币远期的交叉回归",
+        "4. 实战意义与失效边界",
         "关联卡片"
       ]
     },

@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **458** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **461** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 27 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 142 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 145 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 34 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (317) · `crypto-perp` (223) · `futures` (220) · `multi-asset` (169) · `crypto-spot` (128) · `options` (60) · `fx` (53) · `commodities` (18) · `defi` (18) · `china-a` (14) · `fixed-income` (14) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (163) · `strategy` (123) · `architecture` (74) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (317) · `futures` (223) · `crypto-perp` (223) · `multi-asset` (171) · `crypto-spot` (128) · `options` (60) · `fx` (53) · `commodities` (19) · `defi` (18) · `china-a` (14) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (164) · `strategy` (125) · `architecture` (74) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -68,6 +68,7 @@ python3 scripts/kb.py map
 
 | 卡片 | 子类 | 类型 | 证据等级 | 一句话核心判断 |
 | :--- | :--- | :--- | :--- | :--- |
+| [国内商品期货趋势跟踪实证：复权与活跃近月、截面因子与微增择时边界](kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md) | `commodities` | `strategy` | `empirical` | 国内商品期货趋势获两篇 JFM 摘要与天风/中金券商回测支持，但收益高度依赖复权连续与活跃近月合约；单品种显著趋势性不足三成，券商择时增益仅 +0.49pp/年，不能当作同行评审或实盘净收益。 |
 | [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md) | `commodities` | `strategy` | `peer-reviewed` | 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。 |
 | [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md) | `commodities` | `strategy` | `peer-reviewed` | 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。 |
 | [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md) | `commodities` | `strategy` | `peer-reviewed` | 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。 |
@@ -166,6 +167,7 @@ python3 scripts/kb.py map
 | [CTA 机构图谱、权威基准指数（SG / BTOP50）、CFTC COT 拥挤度与数据库偏差治理](kb/02-strategies/multi-asset/cta-industry-landscape-benchmarks-cot-and-database-biases.md) | `multi-asset` | `concept` | `empirical` | SG 系与 BTOP50 各有筛选口径，CFTC COT 仅是美国监管期货的周频滞后分类；再叠加自愿上报与幸存者偏差，看 CTA 业绩前必须先校正基准与数据库。 |
 | [CTA 资金与产品机制：Notional Funding、Collateral Yield 与复制 ETF](kb/02-strategies/multi-asset/cta-notional-funding-collateral-yield-and-replication-etfs.md) | `multi-asset` | `concept` | `practitioner` | 名义资金放大收益、回撤与按名义规模计提的费用，抵押品利息在高利率期会制造零 alpha 正收益幻觉；复制 ETF 的回归型与规则型路线各有滞后与模型风险。 |
 | [CTA 流派分岔：纯价格趋势 vs 多策略另类市场，与最大夏普/最大危机凸性的取舍](kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) | `multi-asset` | `concept` | `practitioner` | CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。 |
+| [深度学习趋势演化：DMN、变点检测与网络动量及费前成本审计](kb/02-strategies/multi-asset/deep-momentum-changepoint-and-network-momentum.md) | `multi-asset` | `strategy` | `peer-reviewed` | Oxford-Man 三篇 ML 趋势（DMN、CPD、网络动量）主结果均为费前夏普，2.8/2.16/1.51 不可当实盘净收益；胜负集中在 1–3bp 成本阈值与换手正则化。 |
 | [双动量](kb/02-strategies/multi-asset/dual-momentum.md) | `multi-asset` | `strategy` | `peer-reviewed` | 双动量将跨市场相对强弱与绝对超额收益过滤串联，本质是仅含两只风险资产与一只避险债的极简门控轮动；低换手、容量大，但极度依赖少数历史熊市切换且对单一避险债的股债同跌高度脆弱。 |
 | [Dual Thrust 日内区间突破策略](kb/02-strategies/multi-asset/dual-thrust.md) | `multi-asset` | `strategy` | `practitioner` | 基于前 N 日振幅与开盘价构建上下动态突破阈值，允许不对称系数 $K_1, K_2$ 适配多空结构差异。 |
 | [Rob Carver EWMAC 多速度均线差趋势预测](kb/02-strategies/multi-asset/ewmac-trend-forecast.md) | `multi-asset` | `strategy` | `practitioner` | 用多组快慢指数均线差除以价格波动率生成连续预测值，经标准乘数缩放到绝对值均值 10、封顶 ±20 后加权合成仓位。 |
@@ -183,6 +185,7 @@ python3 scripts/kb.py map
 | [国债现券-期货基差与资金套利（CTD、IRR 与杠杆基差交易）](kb/02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md) | `multi-asset` | `strategy` | `peer-reviewed` | 现券-期货基差把交付期权价格、回购融资成本与 CTD 选择压缩进净基差与 IRR 两个数字；裸基差收益 100 天常不足 50bp，必须靠 17 倍级金融杠杆放大，代价是回购展期风险叠加期货追加保证金的流动性螺旋。 |
 | [趋势跟踪的凸性引擎：方差差恒等式、单日跳空盲区与信号饱和](kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md) | `multi-asset` | `concept` | `peer-reviewed` | 趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。 |
 | [趋势过滤资产配置（10 个月均线）](kb/02-strategies/multi-asset/trend-filter-asset-allocation.md) | `multi-asset` | `strategy` | `peer-reviewed` | 以月度 10 个月均线对五大类资产独立实施多头/现金二值择时，核心价值是利用波动率聚集截断漫长熊市回撤而非跑赢牛市；高频震荡与 V 型反转是其结构性成本。 |
+| [趋势信号等价性与 Trend Signature Plot：线性滤波的同一张脸](kb/02-strategies/multi-asset/trend-signal-equivalence-and-signature-plots.md) | `multi-asset` | `concept` | `peer-reviewed` | TSMOM、MACROSS、HP/Kalman/OLS 等线性趋势滤波可精确换算为同一组滞后收益权重，实证交叉回归 R² 81%–86%；把不同写法当独立分散来源会重复计风险预算。 |
 | [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) | `multi-asset` | `strategy` | `practitioner` | 以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。 |
 | [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md) | `multi-asset` | `strategy` | `peer-reviewed` | 在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。 |
 | [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md) | `multi-asset` | `strategy` | `peer-reviewed` | 利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。 |

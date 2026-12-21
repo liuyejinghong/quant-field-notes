@@ -11,7 +11,10 @@ sources:
   - "Dao, T.-L., Nguyen, T.-T., Deremble, C., Lempérière, Y., Bouchaud, J.-P. & Potters, M. (2017). *Tail Protection for Long Investors: Trend Convexity at Work.* Journal of Investment Strategies, 7(1), 61-84 (arXiv:1607.02410)."
   - "Lempérière, Y., Deremble, C., Seager, P., Potters, M. & Bouchaud, J.-P. (2014). *Two Centuries of Trend Following.* Journal of Investment Strategies, 3(3), 41-61 (arXiv:1404.3274)."
   - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
-updated: 2026-12-17
+  - "Artur Sepp & Lucic, V. (2026), The Science and Practice of Trend-Following Systems, arXiv:2607.19497 (2026-07-21，工作论文); GitHub ArturSepp/TrendFollowingSystems (MIT，自 v1.3.1.post1 起), docs/closed_form_analytics, docs/sharpe_ratio_closed_form, docs/aggregated_skewness, docs/futures_universe_and_costs, docs/case_study_futures_evidence"
+  - "Carver, R. (2019-02-28), Skew and Trend following, qoppac blog"
+  - "Aspect Capital (2026-11-11), Trend following delivers a positively skewed return distribution - Fact or Fiction?, Insight Paper"
+updated: 2026-12-21
 summary: "趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。"
 ---
 
@@ -150,6 +153,42 @@ Lempérière et al. (2014) 提出第二重检验：这条收益是否真的长�
 
 夏普为 $S$ 的策略，回撤的典型持续时间约为 $1/S^2$ 年。$S=0.7$ 对应约 2 年，4 年横盘并不异常。原文据此否定了“长趋势已被拥挤交易消灭”的流行判断，并指出 CTA 只占市场成交量的几个百分点；同时也给出反方向的一条证据：3 日级别的短周期趋势自 1990 年代起持续衰减、2003 年后基本消失，而约 5 个月级别的长趋势没有统计显著的衰减。**短周期在消失、长周期在存活**，是本卡最需要持续跟踪的一条分叉。
 
+## 9. 闭式夏普、成本最优跨度与白噪声偏度（Sepp & Lucic 2026）
+
+Sepp & Lucic (2026, arXiv:2607.19497，**工作论文、未同行评审**；GitHub `ArturSepp/TrendFollowingSystems`, MIT，许可证仅自 v1.3.1.post1 起) 把趋势系统分为 European / American / TSMOM 三类，在 EWMA 权重下给出闭式矩与成本优化。以下为原文口径，数值仅用于说明量级：
+
+- **EWMA 参数化**：平滑常数 $\nu=1-\frac{2}{\text{span}+1}$，方差保持权重 $\ell=\sqrt{\frac{1+\nu}{1-\nu}}$（span $=100$ 时 $\nu=99/101\approx0.9802$、$\ell=10$）。
+- **谱摘要量**：$\Psi_\nu=\sum_{m\ge1}\nu^m\rho(m)$，$A_\nu=\frac{(1-\nu)\Psi_\nu}{\nu}$，$B_\nu=\frac{1-\nu}{1+\nu}(1+2\Psi_\nu)$。对 AR(1) 相关 $\rho(m)=\varphi^m$、$\varphi=0.05$、span $=100$：$\Psi_\nu\approx0.0515$、$A_\nu\approx0.00104$、$B_\nu\approx0.0110$。
+- **毛夏普闭式 (5.12)**：
+
+$$\text{SR}_{\text{gross}}=\frac{\sqrt{a}\,A_\nu+(\mu^z_{an})^2/\sqrt{a}}{\sqrt{B_\nu+A_\nu^2+\kappa K_\nu+(\mu^z_{an})^2/a\,(1+B_\nu+2A_\nu)}}$$
+
+其中 $\mu^z_{an}$ 为年化漂移参数、$a$ 为年化尺度参数（算例取 $a=260$），$\kappa K_\nu$ 项按原文保留、本卡不展开。**净夏普 (5.13)** 在毛夏普基础上按单位波动率归一化换手成本 $c$ 扣除。
+- **零漂移条件**：定义 Poisson 核加权谱质量参数 $\Phi_\nu$（核加权谱质量写作 $2\Phi_\nu-1$）；零漂移下要获得正盈利需满足 $2\Phi_\nu-1>1$（等价于 $\Phi_\nu>1$）。
+- **白噪声（含漂移，首阶近似）**：以下为小 $\mu^z_{an}$、短 span 首阶近似：$\text{SR}\approx(\mu^z_{an})^2\sqrt{\text{span}/a}$，净夏普再减单位波动率归一化换手成本项（$c$ 定义见下条）：
+
+$$\text{SR}_{\text{net}}\approx(\mu^z_{an})^2\sqrt{\frac{\text{span}}{a}}-2ac\sqrt{\frac{2}{\pi\,\text{span}}}$$
+
+例如 $a=260$、span $=100$、$c=20\text{bp}$ 时首阶近似给出成本项约 0.083；若 $\mu^z_{an}=1$，毛夏普约 0.620、净夏普约 0.537。这两值是**首阶近似值，高估约 18%**。按精确闭式 (5.12)/(5.13) 复算（白噪声下 $A_\nu=0$、$B_\nu=1/\text{span}$）：**毛夏普 0.526、成本拖累 0.070、净夏普 0.456**。
+- **AR(1) 与盈亏平衡成本**：$\text{SR}\approx2\varphi\sqrt{a/\text{span}}$；一阶近似置零得 $\varphi\sqrt{\pi/(2a)}\approx38.9\text{bp}$，而带 $1/(1-\varphi)$ 的 $c^*_\infty=\frac{\varphi}{1-\varphi}\sqrt{\frac{\pi}{2a}}\approx40.9\text{bp}$ 来自精确 AR(1) 闭式（Appendix C）。当 $\varphi=0.05$、$a=260$ 时原文报告 37–41bp；这里的现实常见 40–60bp 摩擦是**每单位波动率归一化换手成本** $c=k/\sigma_{\text{annual}}$（如股指名义 $6\text{bp}/16\%=37.5\text{bp}$、商品 $10\text{bp}/25\%=40\text{bp}$），不是同节下一段的名义 bp。$c^*_\infty$ 贴近/低于 40–60bp 区间下沿——AR(1) 趋势在这组参数下几乎没有安全边际。
+- **ARFIMA 长记忆**：大成本下最优 span $\propto c^{1/(2d)}$，净/毛夏普趋近 $\frac{4d}{1+2d}$（$d$ 为 ARFIMA 记忆参数）。
+- **白噪声聚合偏度 (D.2)**：
+
+$$\varsigma(T)=\frac{6\nu\left[T(1-\nu^2)-(1-\nu^{2T})\right]}{(1-\nu^2)^{3/2}T^{3/2}}$$
+
+$T=1$ 时为 0，$T\ge2$ 为正，峰值靠近 $\text{span}/2$。用 span $=100$ 验算：$T=55$ 得 2.354、$T=56$ 达峰 2.354，与原文“100 日 span 实证偏度中位 2.33（55 日）对闭式 2.35”一致；100bp 成本对偏度的影响小于 0.002。
+- **84 个期货的费后实证（1959–2026，资产/时期名义成本如股指 34→11→6bp、商品 58→19→10bp，注意不同于上段的单位波动率归一化 $c$）**：1999-12-31 至 2026-07-10，扣除成本与 2%/20% 费用后夏普为 European 0.47、American 0.50、TSMOM 0.55，对比 SG Trend 0.47；原文 $p=0.96/0.82/0.62$ 为对 SG Trend 的 Ledoit–Wolf 差异检验（截至 2026-06-30），未拒绝不等于等价，且 SG Trend 含利息收入。European 与 American 相关性 95%，三者与 SG Trend 平均相关 80%；European 250/20 口径年化成本 1.7%，American 换手低约 50%。
+- **样本内 ACF 归因（非样本外预测）**：原文的样本内 ACF 归因显示 European 合并相关 0.99/斜率 0.96、TSMOM 0.89/0.73、American 0.92/0.61（>1 月）；EWMA 滞后 1 自相关从 1990 年代约 0.04 降至 2010 年后约 0.01。**这些是样本内拟合归因，不能当作样本外预测或可交易信号。**
+
+## 10. 正偏度依赖测量周期（Carver 2019 / Aspect 2026）
+
+> **口径**：以下两条均为 practitioner / 机构研究（secondary）——Carver 为博客、Aspect 仅作说明——不是同行评审独立实证，不能把单数据集偏度值当普适常数。
+
+- **Carver (2019-02-28, qoppac, secondary)**：约 40 个期货、EWMAC 2,8 至 64,256、5 年子期。**日度偏度中位**依次为 `2_8 -0.04`、`4_16 -0.07`、`8_32 -0.51`、`16_64 -0.73`、`32_128 -0.94`、`64_256 -0.82`；把测量周期从日→周→月→年拉长，偏度转为正：快规则在月度是甜蜜点，慢规则要到年度才显正偏。机制解释是慢规则持有期长、继承标的资产本身偏度（偏多负偏资产），快规则则因偏度均值回归而反向。3 个月日度偏度可预测未来 3 个月年化夏普：负偏组 +0.33 对正偏组 -0.016（$p=0.01$）。回撤算例（SR 0.5、25% 波动、10% 最坏回撤）：零偏 9.3%、+1 偏 11%、-2 偏 3.7%；成本主要左移均值、对偏度影响小。
+- **Aspect Capital (2026-11-11, secondary)**：偏度随测量窗口拉长而上升；日度收益看不到正偏，只有测量窗口与策略反应时间相当或更长时才显强正偏；股票等传统资产历史负偏；前景理论可解释持有体验。原文正文未给出 Figure 3 的具体偏度数值，本卡不编造。
+
+**与凸性/偏度机制的衔接**：第 1 节的方差差恒等式说明累计趋势盈亏 $G_T$ 在同尺度上天然正偏；但日度收益继承标的偏度、快慢规则的反应时间不同，所以“正偏度”必须绑定测量周期来谈。同一策略在日度看是负偏、在月度/年度看可能正偏；拿日度偏度否定趋势凸性，或拿组合分散后的单滤波偏度当普适常数，都是口径错误。Sepp & Lucic (2026) 另给出偏度的理论值与实证值：白噪声闭式下 LS(250,20) 的偏度 1.7 低于单滤波的 2.3；实证口径下则是 2000 年后 0.5 对全历史 1.8。
+
 ## 失效方式与反面证据
 
 1. **单日跳空与隔夜跳变是结构性盲区**：$\Pi_0=0$ 加“必须在 $t-1$ 日收盘前建仓”这两件事决定趋势吃不到建仓前的冲击。原文措辞值得抄下来：期待一个 6–9 个月趋势、周频再平衡的系统去对冲只持续几天的崩盘，是错的。
@@ -160,6 +199,8 @@ Lempérière et al. (2014) 提出第二重检验：这条收益是否真的长�
 6. **成本与样本口径**：1960 年起的期货部分是名义 PnL，不含任何交易成本；1960 年前的现货序列不含展期收益与融资成本，因此 1800–1950 的夏普不能当可交易净收益读。
 7. **样本截止与外推边界**：CTA 复现（$>80\%$ 相关性、$R^2=0.18$）止于 2015 年 10 月，复现器不含展期择时、执行 alpha 与另类市场；不得把这些结论外推为当前的实盘 CTA 夏普。
 8. **短周期趋势的结构性消失**：Lempérière et al. (2014) 记录 3 日级别短周期期货趋势自 1990 年代起持续衰减、2003 年后基本消失，不能把数月尺度的两百年稳健性直接外推到超短周期趋势策略。
+9. **闭式夏普的样本内归因与成本阈值不可外推**：Sepp & Lucic (2026) 为工作论文，其 ACF 归因 0.99/0.96 等是样本内拟合，不是样本外预测；AR(1) 盈亏平衡成本约 41bp 按每单位波动率归一化换手成本 $c=k/\sigma_{\text{annual}}$ 计，贴近/低于现实常见的 40–60bp 区间下沿（不能把 37–41bp 与名义成本 bp 直接比较，也不能当普适成本阈值）；84 个流动期货的费后夏普也不能外推到所有市场。
+10. **正偏度不是日度属性**：Carver (2019) 显示偏度随测量周期由负转正；Aspect (2026) 仅指出日度看不到正偏、测量窗口与策略反应时间相当或更长时才显强正偏。只引用日度偏度会误判趋势凸性；二者分别为博客与机构说明，均非同行评审，具体偏度值不能当普适常数。
 
 ## 关联卡片
 
@@ -168,6 +209,7 @@ Lempérière et al. (2014) 提出第二重检验：这条收益是否真的长�
 - [管理期货 CTA 基金层架构：多资产 × 多速度趋势集成、波动率目标、危机 Alpha 与 Carry+趋势互补](managed-futures-cta-architecture.md)
 - [CTA 流派分岔：纯价格趋势 vs 多策略另类市场](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md)
 - [时间序列动量（TSMOM / 跨资产趋势跟踪）](time-series-momentum.md)
+- [趋势信号等价性与 Trend Signature Plot：线性滤波的同一张脸](trend-signal-equivalence-and-signature-plots.md)
 - [Rob Carver 信号标准化、封顶与 FDM/IDM 框架](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)
 - [赫斯特指数、方差比检验与趋势/均值回归体制判别](../../01-foundations/hurst-exponent-and-variance-ratio.md)
 - [CBOE 无模型 VIX 计算与方差互换复制](../options-volatility/vix-model-free-calculation.md)

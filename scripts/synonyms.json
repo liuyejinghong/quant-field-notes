@@ -2884,5 +2884,18 @@
     "time-series factor momentum",
     "csfm",
     "因子择时"
+  ],
+  [
+    "trend signature plot",
+    "趋势特征曲线",
+    "信号等价性",
+    "macross"
+  ],
+  [
+    "deep momentum network",
+    "dmn",
+    "changepoint detection",
+    "network momentum",
+    "gmom"
   ]
 ]

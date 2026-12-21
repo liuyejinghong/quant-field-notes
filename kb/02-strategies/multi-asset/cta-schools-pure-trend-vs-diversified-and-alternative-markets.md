@@ -14,7 +14,8 @@ sources:
   - "Clenow, A. F. (2013). *Following the Trend.* Wiley."
   - "Carver, R. (2025-10), Is degradation of trend following a cohort effect, instrument decay, or environment?, qoppac, https://qoppac.blogspot.com/2025/10/is-degradation-of-trend-following.html"
   - "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html"
-updated: 2026-12-20
+  - "Quantica Capital (2025-03), When Trend-Following Hits Capacity: A Case Study on Commodities, Quarterly Insights 2025Q1 (PDF #21 MARCH 2025)"
+updated: 2026-12-21
 summary: "CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。"
 ---
 
@@ -90,7 +91,11 @@ Perry Kaufman 的效率比 / KAMA 与 Clenow 的公开方法论把经典趋势�
 - **趋势长期退化**：回测从 1972 年的 11 个品种（7 农产品、2 外汇、2 金属）起步，如今常用流动性品种约百余个。作者转述 AFTS 的口径：1970 年代非复利累计收益超过 500%，随后三个十年各超过 200%，2010 年后平均收益大约减半。跨 EWMAC 2,8 到 64,256 的 cohort 检验未见 cohort 效应支持，只有个别证据指向品种衰减（1991 cohort 仅约 7 个品种，存疑）；总体更像环境效应加噪声。Carry 略偏向品种衰减。作者仍选择继续跑多品种、多因子，押注环境会回归。
 - **低流动性期货没有明显稳健溢价**：205 个期货、约 12 年成交量数据（2013 年起），以 EWMAC16,64 在扣成本前 SR 观测；流动性度量为 30 日均成交量（百万美元年化风险单位，取对数）。按该度量分组后，低于 \$1m/日的组扣成本后 SR 相对其余品种的差值：中位约 +0.04、均值 +0.12，统计上不显著；成本随流动性下降而上升，约到 \$20m/日 后趋平。低成交量与高成交量组 IDM 几乎无差（等权 2.30 vs 2.28，手工权重 2.10 vs 2.14）。因此 alt-CTA 的优势更可能来自非期货市场/分散化或运气，而不是“低流动性期货趋势更好”；被引用 alt 基金近 5 年跟踪记录也并不突出。
 
-本段证据边界：单一速度（EWMAC16,64）、税前/抽样买卖价差成本口径、样本内估计的 IDM；作者自述研究，非同行评审。
+**并列证据（Quantica Capital 2025-03，PDF #21 MARCH 2025，secondary）**：样本 2015-01 至 2024-12，采用季度半衰期 EWMA、12% 目标波动，并剔除中国商品期货；业绩为假设性、未经第三方审计。69 个商品期货中，前 10 大流动性品种约占全池流动性的 70%，能源占 55%–65%。扣成本后，Quantica 同样未发现流动性-历史盈利的清晰关系（与 Carver 在“无流动性溢价”上同向）；但低流动性市场的趋势收益相关性更低，使 69 个市场的理论夏普接近前 10 大流动性市场的 2 倍（原文另给单市场平均夏普约 0.15–0.2±0.1）。容量侧，原文报告 \$1B 商品配置（对应约 \$3–4B 全分散项目，以单市场夏普 0.2 为前提且不含规模带来的额外交易成本）的夏普估计下降约 17%，在 12% 目标波动下年化拖累约 -1.6%；趋势 ETF 的 4% 费前结构性拖累是“少于 10 个商品”的 ETF 相对 \$1B 容量最优组合的差值。两项数字均为原文口径，本卡只并列、不自行推导或断言矛盾。
+
+**口径差异**：Quantica 的分散化渠道是嵌套宇宙（前 10 → 69 个商品）的理论夏普比较，Carver 是按成交量分组的 IDM（等权 2.30 对 2.28）；两文设计不同，只在“低流动性无稳健溢价”上同向，不能把分散化乘数互相套用。
+
+证据边界：Carver 段为单一速度（EWMAC16,64）、税前/抽样买卖价差成本口径、样本内估计的 IDM；Quantica 段为管理人自述、假设性未审计业绩，依赖其专有流动性模型假设，且样本剔除中国商品期货；两项均非同行评审，不能把 17% / -1.6% 外推到所有 CTA。
 
 ## 失效方式与反面证据
 
@@ -112,6 +117,7 @@ Perry Kaufman 的效率比 / KAMA 与 Clenow 的公开方法论把经典趋势�
 - [Rob Carver EWMAC 多速度均线差趋势预测](ewmac-trend-forecast.md)
 - [EMA/HMA/KAMA/VWMA/SuperTrend 等自适应均线](../../09-indicators-factors/adaptive-moving-averages.md)
 - [Rob Carver 信号标准化、封顶与 FDM/IDM 框架](../../05-risk-portfolio/carver-forecast-scaling-and-idm.md)
+- [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](../../06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md)
 - [风险平价（Risk Parity / Equal Risk Contribution）](risk-parity.md)
 - [波动率管理组合](volatility-targeting.md)
 - [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)

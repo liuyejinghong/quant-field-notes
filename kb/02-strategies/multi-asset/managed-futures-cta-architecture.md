@@ -200,3 +200,5 @@ Lempérière et al. (2014) 用 $n=5$ 月的 EMA 偏离信号在 1960–2013 年�
 - [国内期货 CTA 引擎工程：vnpy_ctastrategy](../../06-research-systems/china-futures-cta-engineering-vnpy.md)
 - [GitHub 量化开源生态全景与选型](../../06-research-systems/open-source-quant-projects-landscape.md)
 - [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
+- [深度动量网络、拐点检测与跨资产网络动量](deep-momentum-changepoint-and-network-momentum.md)
+- [中国商品期货趋势实证与合约选择](china-commodity-futures-trend-empirical.md)

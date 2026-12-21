@@ -2,6 +2,12 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **CTA 趋势交易剩余缺口扫库（#1–#13，全库 458 张 → 461 张，`STYLES.md` 100% 覆盖）**：
+  - `strat-china-commodity-futures-trend-empirical`（新建，#1–#7）：Li–Zhang–Zhou (2017) 与 Zheng et al. (2025) 两个 JFM `abstract-only` 锚点 + 天风专题（二/十一/十二/十四）与中金择时（`+0.49pp`/`+0.03`）`secondary` 实证，区分策略配置层择时与动态速度择时。
+  - `strat-trend-signal-equivalence-and-signature-plots`（新建，#8）：Levine & Pedersen (2016) 线性滤波等价映射 $c_s$、trend signature plot 与方差比区分，58 品种 1985–2015 交叉回归 $R^2=81\%–86\%$。
+  - `strat-deep-momentum-changepoint-and-network-momentum`（新建，#11）：Oxford-Man 三篇 ML 趋势演化（DMN → CPD → Network Momentum）与费前/费后 `1–3bp` 摩擦审计。
+  - 深度合入 3 张存量卡：`trend-following-convexity-variance-and-signal-saturation`（#9 Sepp & Lucic 闭式夏普/最优跨度/白噪声偏度 + #12 Carver/Aspect 偏度测量周期）、`cta-schools-pure-trend-vs-diversified-and-alternative-markets`（#10 Quantica 容量与 Carver 并列）、`cta-industry-landscape-benchmarks-cot-and-database-biases`（#13 GestaltU 40–48% 费率估算与边界）。
+
 - **2026-12-21** `[expand]`：完成 **Grok 内容缺口最终收口（股息/总股东回报率专卡 + 8 张 `01-foundations` 薄卡定向加厚 + 4 路分片盲审，全库 457 张 → 458 张，`STYLES.md` 100% 覆盖）**：
   - `strat-dividend-payout-and-shareholder-yield`（新建）：Dividend / Total Payout / Shareholder Yield 口径、Boudoukh (2007) / Fama–French (1988) / Grullon–Michaely (2002) / Welch–Goyal (2008) / Stambaugh (1999)、SEC Rule 10b-18 与 A 股个人股息税分段（财税〔2012〕85号 5% → 财税〔2015〕101号 >1 年免税），含 `ttm_asof` 12 个月窗口纯 Python 验算与 8 处双向互链。
   - **8 张 `01-foundations` 薄卡加厚**（71–79 行 → ~145–155 行）：`cointegration`（EG 临界值边界、`lags=0` 实跑）、`EVT/Copula`（GPD 矩门槛、$\xi\to 0$ 极限、t-Copula）、`kalman`（Joseph 更新、共同缩放不变性边界与尺度 MLE）、`garch-har-rv`（GJR/EGARCH 符号、Corsi 2009 开方口径、双幂变差与 QLIKE）、`hurst-vr`（渐近无偏 $1-q/T$、Lo 1991 归一化、多 $T$ 收缩）、`triple-barrier`（以 $p^*$ 为中心仓位映射、末端截断 NaN）、`OU`（Marriott–Pope vs 单位根拆分、真实残差方差核验、Elliott 2005 摘要边界）、`fractional-differentiation`（修正符号/制表符/空断言并实证截断泄漏假平稳 `d*=0.05`）。
