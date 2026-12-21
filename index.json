@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "fingerprint": "863ff8a619723837",
+  "fingerprint": "f3e8de84b47ae359",
   "card_count": 467,
   "domains": {
     "01-foundations": {
@@ -13698,7 +13698,7 @@
       "updated": "2026-12-21",
       "summary": "VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。",
       "path": "kb/05-risk-portfolio/var-cvar-and-stress-testing.md",
-      "lines": 175,
+      "lines": 174,
       "headings": [
         "1. VaR 的三大致命缺陷",
         "2. CVaR / Expected Shortfall（期望损失）",

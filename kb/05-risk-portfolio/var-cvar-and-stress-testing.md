@@ -54,8 +54,7 @@ $$\text{CVaR}_\alpha(L) = \min_{\zeta \in \mathbb{R}} \left\{ \zeta + \frac{1}{1
   组合权重线性进入目标后即为标准 LP/凸优化，可直接用于 CVaR 最小化与带尾部风险约束的配置。
 - **Euler 边际 ES 分解**：ES 为正齐次风险度量，在可微（或连续分布）情形下满足
 
-$$\text{CVaR}_\alpha(L(w)) = \sum_i w_i \frac{\partial \text{CVaR}_\alpha(L(w))}{\partial w_i}, \qquad
-\frac{\partial \text{CVaR}_\alpha}{\partial w_i} = \mathbb{E}\left[ L_i \mid L > \text{VaR}_\alpha \right]$$
+$$\text{CVaR}_\alpha(L(w)) = \sum_i w_i \frac{\partial \text{CVaR}_\alpha(L(w))}{\partial w_i}, \qquad \frac{\partial \text{CVaR}_\alpha}{\partial w_i} = \mathbb{E}\left[ L_i \mid L > \text{VaR}_\alpha \right]$$
 
   离散经验分布存在结（ties）与分位点非唯一时，导数应取方向导数/次梯度并用有限差分核对总量守恒（见第 4 节算例）。
 
