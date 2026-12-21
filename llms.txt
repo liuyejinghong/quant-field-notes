@@ -42,7 +42,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [135]
+### 02-strategies — 策略家族百科 (Strategy Library) [136]
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
 - [商品动量（横截面期货动量）](kb/02-strategies/commodities/commodity-momentum.md): 在能源、金属与农产品期货横截面上，按过去 6–12 个月展期调整后超额收益排序，做多强趋势商品、做空弱势商品并等波动率加权；与商品期限结构套息高度互补，但受小样本截面噪声与现货展期成本制约。
@@ -155,6 +155,7 @@
 - [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md): 以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。
 - [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md): 在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。
 - [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md): 利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。
+- [0DTE 买方：限价执行、权利金预算置换与凸性叠加](kb/02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md): 0DTE 买方用权利金预算置换正股止损风险，靠进出双边限价与凸性叠加控制摩擦；虚值权利金经常归零，单笔数倍收益覆盖多次失败，卖方回测则须补齐未披露口径。
 - [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md): 0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。
 - [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md): 自动赎回与雪球发行人的经济头寸是 long DIP 减条件票息；障碍附近 DOP 消失、超调 Delta 回归与集中平多期货会把敲入事件放大为跨市场贴水踩踏，同时远期股息敞口在股息取消潮中二次冲击对冲账本。
 - [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md): 由看涨-看跌平价可知，同到期同行权价的备兑看涨（Covered Call）与现金担保看跌（CSP）风险收益完全等价，车轮策略并非无风险收租机器；AQR 实证将其拆解为权益风险溢价、波动率风险溢价及占总风险约 25% 却几乎零补偿的朴素反转赌注。
@@ -287,7 +288,7 @@
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 - [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](kb/04-execution-microstructure/us-equities-23-5-overnight-market-structure.md): 截至 2026-12-06，四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX）已上线 23/5 隔夜交易；24X 已获批并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时后备启动日；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [32]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [33]
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md): 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md): 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。
 - [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](kb/05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md): 高杠杆下满仓复利的终点是零：一次穿仓、一次交易所暴雷或一次情绪失控就清空此前全部收益。把“交易所账面数字”换成不可回撤的场外净值，靠的是战役完结定比提现、场内余额硬上限与场外储备 ≥ 场内风险金三条机械规则。
@@ -299,6 +300,7 @@
 - [现金流口径下的净值会计：TWR、MWR 与份额化 NAV](kb/05-risk-portfolio/cash-flow-and-nav-accounting-twr-mwr.md): 同一行情、同一账户，TWR 可 +20% 而 MWR 为 −14.49%：TWR 按外部现金流日切分连乘，衡量策略能力；MWR 解 IRR，衡量真实资金体验；份额化 NAV 是 TWR 的会计实现。
 - [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](kb/05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md): Brinson 三分解是不会错的恒等式，会错的是把它当能力归因；主动收益要能被事前风险因子解释，并用 TC 平方显式扣掉约束摩擦。
 - [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](kb/05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md): 实时 PnL 的全部正确性集中在两处：成本法只决定已实现与浮动的切分而不决定总额，以及任何穿越零仓的成交换手必须原子拆成平仓腿与开仓腿。
+- [多策略资金池复利分叉与非复利回撤口径](kb/05-risk-portfolio/capital-pool-compounding-and-noncompounding-drawdown.md): 多策略账户有两种资本记账：独立子账户各自复利在盈利路径上让合计杠杆从 2× 上限向 1× 衰减，亏损时则上升；共享权益池按总权益重算（上限 2×；恒为 2× 是算例假设两腿满仓时的会计化解释）；非复利口径下固定初始本金回撤可跌破 −100%。
 - [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](kb/05-risk-portfolio/cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md): 杠杆 ETF 具有负已实现方差暴露与日度再平衡同向流，做多做空并不对称；跨资产组合须用聚类风险平价避免逆波动率重复计数相关簇风险，联合保证金并发必须按危机相关性重算强平安全缓冲。
 - [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md): 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。
 - [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md): CTA 名义品种数不等于有效独立押注数：单因子冲击令 PCA 熵 ENB 坍塌、相关性骤升；标的层波动率缩放须配合带符号相关性因子或双速协方差包络，无约束动态速度择时样本外跑输静态等权（Pure Trend）。
@@ -393,7 +395,7 @@
 - [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md): 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。
 - [Pine Script v6 计算语义与无重绘绘图上限规范](kb/06-research-systems/pine-script-v6-computation-and-drawing-specification.md): 汇总 Pine Script v6 布尔/短路惰性求值/动态请求语义破坏性变更与 64 plot counts、500 对象、100 polyline、10000/500 bar 偏移硬上限（xloc.bar_index 按保守 9,999 建模），并给出顶层预计算与 FIFO 定长绘图模板。
 
-### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [23]
+### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [24]
 - [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md): Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。
 - [案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击](kb/07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md): 用 S1→S5 五级消融阶梯、累计试验数 N 校正与平方根市场冲击模型，定量剥离加密量化回测中由成本低估、数据窥探和流动性容量制造的虚假夏普。
 - [学术争论尸检：复杂度之美（Kelly et al. vs 简约原则的高维岭回归边界）](kb/07-postmortems-cases/case-virtue-of-complexity-debate.md): 2024 年 JF 论文宣称参数量远超样本量的高维岭回归能提升美股择时样本外夏普，引发学界激烈反驳：后续复现揭示其收益高度依赖隐式杠杆波动率放大、极小样本窗口与正态特征生成假设。
@@ -410,6 +412,7 @@
 - [案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md): 1998 年 LTCM 以 25:1 以上高杠杆运行全球固定收益收敛套利，在俄罗斯违约引发的流动性踩踏中遭遇跨策略相关性趋 1，4 个月亏损 46 亿美元并触发系统性救助。
 - [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](kb/07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md): JELLY 用碎片化现货污染预言机，把巨亏空头转嫁给共享抵押的 HLP；10·11 全网约 190–200 亿美元爆仓中，Binance 盘内 USDe 砸至 0.65 美元而链上近 1 美元，内部价折算抵押品触发被动加杠杆级联。
 - [案例尸检：2010 美股闪电崩盘（无价限执行算法、做市商撤单与跨市场流动性真空）](kb/07-postmortems-cases/case-flash-crash-2010.md): 2010 年 5 月 6 日，某基金用无价格限制的成交量比例算法抛售 41 亿美元 E-mini 标普期货，引发做市商库存饱和撤单与跨市场传导，道指在 20 分钟内暴跌近千点并出现 1 美分成交荒诞报价。
+- [案例尸检：链上聪明钱跟单 OOS 审计——4,721 笔样本、刷量清洗与 3 天新系统](kb/07-postmortems-cases/case-onchain-smart-money-copy-trading-oos-audit.md): 从业者自述链上聪明钱审计：钱包级近 30 天盈利占比 63.4%，扣掉当日捕获暴涨币后 32.2%（中位亏 214 美元）；另 4,721 笔 OOS 跟单回测早鸟 −18.1%、KOL −15.5%、PVP −21.9%，新系统仅 3 天且 A 级 0。
 - [案例尸检：Knight Capital 2012（废弃开关复用与漏部署致 45 分钟亏 4.4 亿美元）](kb/07-postmortems-cases/case-knight-capital-2012.md): 2012 年 Knight Capital 因复用废弃功能开关且 8 台路由服务器漏部署 1 台，开盘 45 分钟内向纽交所狂发数百万笔错单亏损 4.4 亿美元并濒临破产。
 - [假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试](kb/07-postmortems-cases/case-falsification-log.md): 以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。
 - [案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）](kb/07-postmortems-cases/case-forex-postmortem.md): 公开 7 个月外汇 ECN 模拟盘亏损账本尸检：事前写死量化退出门禁，并用“同入场 + 事后上帝视角最优出场”反事实上限，证伪该样本下达成目标期望的可行性并果断关停。
@@ -418,7 +421,7 @@
 - [案例尸检：网络维护暴露的六重缺陷——超时不取消、非原子资源与惊群重连](kb/07-postmortems-cases/case-network-partition-six-bugs-and-thundering-herd.md): 网络分区 15–25 分钟触发六重缺陷链：glibc 半初始化崩溃、bind 失败漏关 UDP socket、Async 14 年 DNS 超时缺口、Kafka 重试不取消、bootstrap 重复查询与 FD 上限降 8 倍；预测 27,000 连接惊群与日志 27,898/27,786 吻合。
 - [案例尸检：2018 波动率末日 XIV 归零（做空波动率反身性踩踏与清算条款）](kb/07-postmortems-cases/case-volmageddon-xiv-2018.md): 2018 年 2 月 5 日标普仅跌 4.1%，但 VIX 飙升 115% 触发反向波动率产品 XIV 盘后机械式巨量追买 VIX 期货，引发反身性踩踏并导致 XIV 盘后指示性净值暴跌逾 95%（较前日收盘跌超 96%）触发清算条款。
 
-### 08-agent-workflows — AI 辅助量化工作流与护栏 (Agent Workflows & Safety Guardrails) [10]
+### 08-agent-workflows — AI 辅助量化工作流与护栏 (Agent Workflows & Safety Guardrails) [11]
 - [行情与因子数据入库前的 8 项质量审计 SOP](kb/08-agent-workflows/data-quality-audit-sop.md): 量化研发中 80% 的虚幻高夏普源自脏数据：行情与因子入库前必须完成时间戳单调性、前视泄露、复权与展期跳空、幸存者偏差、缺失值与极值刺点等 8 项自动化门禁审计。
 - [交易前纪律门禁与仓位检查表](kb/08-agent-workflows/pre-trade-discipline-gate.md): 实盘发单前必须逐项通过的 7 步硬门禁：论据与失效条件核验、波动率目标定仓、单笔与组合风险预算校验、事件日历避险与盘口流动性检查，防止情绪化与错单入场。
 - [量化模型 MLOps 治理：数据版本、漂移监控、阴影运行与退役门槛](kb/08-agent-workflows/mlops-governance-for-trading.md): 量化 ML 模型在实盘比传统规则策略更容易静默退化：必须建立训练数据快照锁死、特征与概念漂移日监控、阴影模式并行验证以及事前写死的强制退役门槛四层治理闭环。
@@ -429,6 +432,7 @@
 - [量化策略与回测的独立挑刺审查清单（Skeptic Review）](kb/08-agent-workflows/hostile-quant-review-checklist.md): 以挑剔量化基金经理视角对策略规格、回测代码与实验结果进行冷酷审计的标准化核查清单，要求明确给出 PASS / FIX / REJECT 裁定与下一步必跑测试。
 - [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md): 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
+- [策略搜索目标函数套利、投研第二大脑与标的池变更账本](kb/08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md): 自动策略搜索会被“利润 / 闭仓回撤”目标套利：头部样本 29 笔、93% 胜率、净利 58,696 美元，闭仓回撤 46 美元却藏 8,796 美元浮亏（约 190×）；另有 277/500 个结果贴近每金属 24 笔下限（24–26 笔），需 MTM 回撤、全量假设与标的池变更账本。
 
 ### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [45]
 - [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](kb/09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md): 单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICIR 与 PLS 间权衡估计误差，用 Löwdin 对称正交去顺序依赖，按 Gârleanu–Pedersen 对齐快慢衰减，以 GBDT 排序目标对齐 Rank IC，并用 TC 核算转化漏损。

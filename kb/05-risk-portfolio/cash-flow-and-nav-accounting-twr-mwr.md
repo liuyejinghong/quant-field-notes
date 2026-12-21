@@ -219,3 +219,4 @@ print([round(x, 4) for x in series], round(series[-1] / series[0] - 1, 6))
 - [交易亏损取证](../03-backtesting-validation/trade-loss-forensics.md)：把账面亏损拆到“策略亏”还是“申赎时点亏”，需要这套现金流口径作为前置。
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](../06-research-systems/event-sourced-double-entry-trading-ledger.md)：为份额化 NAV 提供不可变、逐币种借贷平衡的底层现金与权益底账。
 - [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)：承接组合级净值会计向下钻取至逐笔实时已实现/未实现盈亏与多币种 FX 归因。
+- [多策略资金池复利分叉与非复利回撤口径](capital-pool-compounding-and-noncompounding-drawdown.md)

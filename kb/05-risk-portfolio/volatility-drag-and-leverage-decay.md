@@ -99,3 +99,4 @@ $$g_p = \sum_i w_i g_i + \frac{1}{2}\left(\sum_i w_i\sigma_i^2 - \sigma_p^2\righ
 - [缓冲区与换手限速](buffering-and-turnover-speed-limit.md)
 - [杠杆 / 反向 ETF 尾盘再平衡流、跨资产耦合增益与非弹性市场边界](../04-execution-microstructure/leveraged-etf-rebalancing-flows-and-inelastic-markets.md)
 - [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md)
+- [多策略资金池复利分叉与非复利回撤口径](capital-pool-compounding-and-noncompounding-drawdown.md)

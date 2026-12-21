@@ -10,7 +10,9 @@ evidence: empirical
 sources:
   - "Connors, L. & Alvarez, C. (2009). *Short Term Trading Strategies That Work.* TradingMarkets Publishing."
   - "Connors, L. & Alvarez, C. (2012). *How Markets Really Work: A Quantitative Guide to Stock Market Behavior.* Bloomberg Press."
-updated: 2026-12-10
+  - "Peter - Cracking Markets (@SystematicPeter) (2026-12-15), X post 2132859734948737085 (practitioner self-report; QQQ z-score 变体)"
+  - "Peter - Cracking Markets (@SystematicPeter) (2026-11-19), X post 2123438701711962557 (practitioner self-report; IV 择时变体)"
+updated: 2026-12-21
 summary: "在 200 日均线确认长期多头趋势的前提下，利用极短周期 RSI(2) 极度超卖（<10）捕捉短期流动性踩踏后的快速反弹。"
 ---
 
@@ -54,6 +56,11 @@ summary: "在 200 日均线确认长期多头趋势的前提下，利用极短�
 - 后复权日线 OHLC（处理分红与拆股），若交易个股需使用无幸存者偏差的历史成分股池（如历史 S&P 500 成分股）。
 - 若回测美股 ETF 组合，建议同时验证过去 20 年不同利率环境（低利率牛市 vs 高利率震荡市）下的分样本夏普稳定性。
 - 实盘中若使用多个相关性高的股指 ETF（如 SPY、QQQ、DIA），需合并统计总风险敞口，避免同日触发共振信号导致隐性满仓。
+
+## 相邻均值回归变体（practitioner 自述，非 RSI(2) 规则）
+
+- **QQQ z-score 分批**：仅做多，z-score 低于 $-1$ 入场，最多分 3 批、每批价格低于上一批加仓，收盘价站上 5 日均线离场；作者称 2003 年以来回测平均资金敞口仅 21%。未披露 z-score 回看窗口、收益、夏普与回撤，不应与本卡 Connors RSI(2) 规则等同。
+- **IV 择时与隔夜敞口**：作者称主多头均值回归策略用隐含波动率择时入场，2020 年以来大致跟上标普 500，平均隔夜敞口仅 5.11%，从不使用杠杆；目前正用 Databento 期权价格计算 IV 测试日内版本，早期结果被描述为有希望。未给出精确规则、夏普或回撤，属作者自报，不能据此认定 IV 本身是因果 Alpha。
 
 ## 失效方式与反面证据
 

@@ -14,7 +14,8 @@ sources:
   - "Donier, J., Bonart, J., Mastromatteo, I. & Bouchaud, J.-P. (2015), A fully consistent, minimal model for non-linear market impact, Quantitative Finance, 15(7), 1109–1121"
   - "Sato, Y. & Kanazawa, K. (2025), Strict Universality of the Square-Root Law in Price Impact across Stocks: A Complete Survey of the Tokyo Stock Exchange, Physical Review Letters, 135(25), 257401 (arXiv:2411.13965v3)"
   - "Maitrier, G., Loeper, G., Kanazawa, K. & Bouchaud, J.-P. (2026), The double square-root law: Evidence for the mechanical origin of market impact using Tokyo Stock Exchange data, Quantitative Finance, 26(4), 491–503 (arXiv:2502.16246)"
-updated: 2026-12-20
+  - "Avramov, D., Bongaerts, D., Crego, J. A. & Kvaerner, J. S. (2026), The Capacity of Equity Anomalies, SSRN Working Paper 7524338 (working paper; 经 Quantpedia 摘要核验，未同行评审)"
+updated: 2026-12-21
 summary: "平方根冲击律给出中低频策略容量的闭式理论上限：净夏普随 AUM 按平方根下降，换手翻 4 倍令盈亏平衡容量降至 1/64，实际可部署容量还受单笔参与率与最薄腿有效流动性封顶。"
 ---
 
@@ -32,6 +33,10 @@ $$\mathbb{E}\!\left[\frac{\Delta p}{p}\right]=Y\,\sigma_d\sqrt{\frac{Q}{V}}.$$
 - **最新严格普适性证据**：Sato & Kanazawa (2025, *PRL* 135(25):257401) 覆盖东京证交所全部账户、全流动性股票约 8 年数据，在交易员个体层得到冲击幂指数 $\delta$ 的样本均值 $\langle\delta^{(i)}\rangle=0.493\pm0.0050$、离散度 $\sigma=0.177$；股票层与个体层均支持 $\delta=1/2$ 严格普适，并拒绝 GGPS 与 FGLW 非普适模型。但指数普适不等于前置系数 $c_s$ 或 $Y$ 全市场相同；不得把股票样本系数直接套用于加密薄盘。
 - **双重平方根与机械起源**：Maitrier et al. (2026, *Quantitative Finance* 26(4):491–503) 提出双重平方根律：子单层冲击对成交量平方根，元订单层再经逆平方根聚合，支持价格冲击的机械起源，与强调信息含量的解释相反；其样本细节不能外推为所有市场常数。
 - **实盘成本与异象费用**：Frazzini, Israel & Moskowitz (2018, SSRN 3229719) 使用 `1.7 万亿美元` 实盘成交数据，覆盖 `21` 个发达股票市场、`19` 年；其低成本来自耐心拆单与主动提供流动性，不能外推到散户、激进 Taker 或加密山寨币；分策略容量结果依赖其样本与执行假设，不能当作通用容量表。Novy-Marx & Velikov (2016, *RFS* 29(1):104–147) 系统研究异象扣交易成本后的表现与成本缓释技术，说明毛 Alpha 必须扣除真实换手摩擦后才可讨论容量，但精确美元容量表同样受样本与执行假设约束。
+
+### 异象容量实证（工作论文）
+
+Avramov, Bongaerts, Crego & Kvaerner (2026, SSRN Working Paper 7524338) 用 NYSE TAQ 2010–2023 的股票-日价差、价格冲击与流动性补充估计，测算 35 个特征异象与多空因子的容量（扣除交易成本后市场对冲收益仍高于现金前可部署的资本）。结果显示：毛 Alpha 最高的多头腿各自仅支撑不到 \$20 亿，而毛 Alpha 较低的盈利能力（profitability）与现金流（cash-flow）因子策略可支撑 \$200–330 亿；正容量因子中位数为 \$15.3 亿。价格冲击通过换手与流动性造成分化：短期反转月换手 1.8 次、在 \$100 亿规模下月冲击 1.6%；Amihud 月换手仅 0.12 次，但因流动性差月冲击仍达 1.2%。允许更慢的部分调整（$\tau<1$）会把因子容量中位数提高 13 倍，价值加权 ML 组合从 \$1.77 亿升至 \$190 亿，等权从 \$1,300 万升至 \$13 亿，排名相关系数 0.93。该文为非同行评审工作论文，数字经 Quantpedia 摘要核验；美元容量结论仅限美国股票与 TAQ 样本，不能当作普适容量表。
 
 ## 2. 净夏普随 AUM 衰减的严格推导
 

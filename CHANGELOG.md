@@ -2,8 +2,13 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（444 篇）
+## Unreleased · 2026-12-21（448 篇）
 
+- **新增（0DTE 买方执行与凸性叠加）**：`strat-0dte-buyer-execution-premium-budget-and-convexity`（权利金预算置换正股止损、限价执行与 SPX 破翼蝶式回测审读，practitioner 自述）
+- **新增（多策略资金池复利分叉与非复利回撤）**：`risk-capital-pool-compounding-and-noncompounding-drawdown`（独立子账 vs 共享权益池算例、亏损杠杆上升警示与固定本金回撤可破 −100% 口径）
+- **新增（策略搜索目标函数套利与投研审计轨迹）**：`wf-strategy-search-objective-gaming-and-audit-trail`（3 亿策略利润/闭仓回撤漏洞、LLM 第二大脑工作流与动态标的池变更账本）
+- **新增（链上聪明钱跟单 OOS 尸检）**：`case-onchain-smart-money-copy-trading-oos-audit`（近 3 天选样窗 63.4%→32.2%、4,721 笔 OOS 滑点盲跟全负、6 层反捆绑与 3 天新系统准出边界）
+- **优化与合入（11 张存量卡 + 8 处互链）**：并入噪声 RF 洗牌泄漏、A 股龙头幸存者偏差、永续漏计资金费、BTC 投降日基准率、篮子配对三因归类、ORB 18 日空窗、QQQ z-score/IV 择时、国债 vs 标普期货融资加点、Avramov et al. 2026 异象容量（SSRN 7524338）与 Quantpedia HMM 体制研究
 - **结构与检索治理（Batch 1 + Batch 2）**：拆分动量/趋势同义词并补齐 IC、分层回测、Fama-MacBeth 别名；修复连字符拆词与跨词 bigram 误命中；清零重复 tag、补齐缺失 `subdomain`、统一 `fx`/`etf`/`china-a`/`hk-equities` 市场标签与 5 处 ID 前缀、对齐 `04` 领域名称；`index.json` 瘦身 **−83.9%**（5.95 MiB → 0.96 MiB）；合并重复永续机制卡至 `exec-perp-funding-mark-algorithm-design-and-adl`
 - **新增（重叠标签 IC 序列自相关与 HAC 检验）**：`found-overlapping-horizon-ic-hac-and-hansen-hodrick`（推导慢因子 × 重叠 $h$ 期标签的 VIF 闭式放大与 Bartlett 低估偏差，对比 Newey-West 自动滞后 / `h` / `2h`、Hansen-Hodrick 均匀截断与不重叠抽样 `IC[::h]`，附 `statsmodels` 源码陷阱与负方差守卫 Python 实现，互链 4 张存量卡）
 

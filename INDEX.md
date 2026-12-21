@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **444** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **448** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,20 +15,20 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 25 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 135 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 136 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 75 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 32 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 33 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 70 |
-| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 23 |
-| `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 10 |
+| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 24 |
+| `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 45 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (304) · `crypto-perp` (221) · `futures` (218) · `multi-asset` (164) · `crypto-spot` (127) · `options` (58) · `fx` (52) · `commodities` (18) · `defi` (17) · `fixed-income` (14) · `china-a` (13) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (159) · `strategy` (116) · `architecture` (73) · `indicator` (31) · `case-study` (24) · `pitfall` (20) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (307) · `crypto-perp` (223) · `futures` (219) · `multi-asset` (166) · `crypto-spot` (128) · `options` (60) · `fx` (52) · `commodities` (18) · `defi` (18) · `fixed-income` (14) · `china-a` (13) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (160) · `strategy` (117) · `architecture` (73) · `indicator` (31) · `case-study` (25) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -178,6 +178,7 @@ python3 scripts/kb.py map
 | [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) | `multi-asset` | `strategy` | `practitioner` | 以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。 |
 | [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md) | `multi-asset` | `strategy` | `peer-reviewed` | 在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。 |
 | [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md) | `multi-asset` | `strategy` | `peer-reviewed` | 利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。 |
+| [0DTE 买方：限价执行、权利金预算置换与凸性叠加](kb/02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md) | `options-volatility` | `strategy` | `practitioner` | 0DTE 买方用权利金预算置换正股止损风险，靠进出双边限价与凸性叠加控制摩擦；虚值权利金经常归零，单笔数倍收益覆盖多次失败，卖方回测则须补齐未披露口径。 |
 | [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md) | `options-volatility` | `strategy` | `empirical` | 0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。 |
 | [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md) | `options-volatility` | `concept` | `peer-reviewed` | 自动赎回与雪球发行人的经济头寸是 long DIP 减条件票息；障碍附近 DOP 消失、超调 Delta 回归与集中平多期货会把敲入事件放大为跨市场贴水踩踏，同时远期股息敞口在股息取消潮中二次冲击对冲账本。 |
 | [备兑看涨（Covered Call）、现金担保看跌（CSP）、车轮策略与领口保护：平价等价性与收益归因](kb/02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md) | `options-volatility` | `strategy` | `peer-reviewed` | 由看涨-看跌平价可知，同到期同行权价的备兑看涨（Covered Call）与现金担保看跌（CSP）风险收益完全等价，车轮策略并非无风险收租机器；AQR 实证将其拆解为权益风险溢价、波动率风险溢价及占总风险约 25% 却几乎零补偿的朴素反转赌注。 |
@@ -334,6 +335,7 @@ python3 scripts/kb.py map
 | [现金流口径下的净值会计：TWR、MWR 与份额化 NAV](kb/05-risk-portfolio/cash-flow-and-nav-accounting-twr-mwr.md) | `nav-accounting` | `concept` | `peer-reviewed` | 同一行情、同一账户，TWR 可 +20% 而 MWR 为 −14.49%：TWR 按外部现金流日切分连乘，衡量策略能力；MWR 解 IRR，衡量真实资金体验；份额化 NAV 是 TWR 的会计实现。 |
 | [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](kb/05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md) | `pnl-attribution` | `concept` | `peer-reviewed` | Brinson 三分解是不会错的恒等式，会错的是把它当能力归因；主动收益要能被事前风险因子解释，并用 TC 平方显式扣掉约束摩擦。 |
 | [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](kb/05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md) | `pnl-attribution` | `architecture` | `practitioner` | 实时 PnL 的全部正确性集中在两处：成本法只决定已实现与浮动的切分而不决定总额，以及任何穿越零仓的成交换手必须原子拆成平仓腿与开仓腿。 |
+| [多策略资金池复利分叉与非复利回撤口径](kb/05-risk-portfolio/capital-pool-compounding-and-noncompounding-drawdown.md) | `portfolio-construction` | `concept` | `practitioner` | 多策略账户有两种资本记账：独立子账户各自复利在盈利路径上让合计杠杆从 2× 上限向 1× 衰减，亏损时则上升；共享权益池按总权益重算（上限 2×；恒为 2× 是算例假设两腿满仓时的会计化解释）；非复利口径下固定初始本金回撤可跌破 −100%。 |
 | [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](kb/05-risk-portfolio/cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 杠杆 ETF 具有负已实现方差暴露与日度再平衡同向流，做多做空并不对称；跨资产组合须用聚类风险平价避免逆波动率重复计数相关簇风险，联合保证金并发必须按危机相关性重算强平安全缓冲。 |
 | [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md) | `portfolio-construction` | `pitfall` | `empirical` | 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。 |
 | [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) | `portfolio-construction` | `concept` | `empirical` | CTA 名义品种数不等于有效独立押注数：单因子冲击令 PCA 熵 ENB 坍塌、相关性骤升；标的层波动率缩放须配合带符号相关性因子或双速协方差包络，无约束动态速度择时样本外跑输静态等权（Pure Trend）。 |
@@ -453,6 +455,7 @@ python3 scripts/kb.py map
 | [案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md) | `leverage-crisis` | `case-study` | `empirical` | 1998 年 LTCM 以 25:1 以上高杠杆运行全球固定收益收敛套利，在俄罗斯违约引发的流动性踩踏中遭遇跨策略相关性趋 1，4 个月亏损 46 亿美元并触发系统性救助。 |
 | [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](kb/07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md) | `market-structure-failure` | `case-study` | `empirical` | JELLY 用碎片化现货污染预言机，把巨亏空头转嫁给共享抵押的 HLP；10·11 全网约 190–200 亿美元爆仓中，Binance 盘内 USDe 砸至 0.65 美元而链上近 1 美元，内部价折算抵押品触发被动加杠杆级联。 |
 | [案例尸检：2010 美股闪电崩盘（无价限执行算法、做市商撤单与跨市场流动性真空）](kb/07-postmortems-cases/case-flash-crash-2010.md) | `microstructure` | `case-study` | `empirical` | 2010 年 5 月 6 日，某基金用无价格限制的成交量比例算法抛售 41 亿美元 E-mini 标普期货，引发做市商库存饱和撤单与跨市场传导，道指在 20 分钟内暴跌近千点并出现 1 美分成交荒诞报价。 |
+| [案例尸检：链上聪明钱跟单 OOS 审计——4,721 笔样本、刷量清洗与 3 天新系统](kb/07-postmortems-cases/case-onchain-smart-money-copy-trading-oos-audit.md) | `onchain` | `case-study` | `practitioner` | 从业者自述链上聪明钱审计：钱包级近 30 天盈利占比 63.4%，扣掉当日捕获暴涨币后 32.2%（中位亏 214 美元）；另 4,721 笔 OOS 跟单回测早鸟 −18.1%、KOL −15.5%、PVP −21.9%，新系统仅 3 天且 A 级 0。 |
 | [案例尸检：Knight Capital 2012（废弃开关复用与漏部署致 45 分钟亏 4.4 亿美元）](kb/07-postmortems-cases/case-knight-capital-2012.md) | `ops-disaster` | `case-study` | `empirical` | 2012 年 Knight Capital 因复用废弃功能开关且 8 台路由服务器漏部署 1 台，开盘 45 分钟内向纽交所狂发数百万笔错单亏损 4.4 亿美元并濒临破产。 |
 | [假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试](kb/07-postmortems-cases/case-falsification-log.md) | `postmortem` | `case-study` | `empirical` | 以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。 |
 | [案例拆解：djctwo/forex-postmortem（7 个月外汇 ECN 模拟盘系统尸检）](kb/07-postmortems-cases/case-forex-postmortem.md) | `postmortem` | `case-study` | `empirical` | 公开 7 个月外汇 ECN 模拟盘亏损账本尸检：事前写死量化退出门禁，并用“同入场 + 事后上帝视角最优出场”反事实上限，证伪该样本下达成目标期望的可行性并果断关停。 |
@@ -476,6 +479,7 @@ python3 scripts/kb.py map
 | [量化策略与回测的独立挑刺审查清单（Skeptic Review）](kb/08-agent-workflows/hostile-quant-review-checklist.md) | `review` | `checklist` | `practitioner` | 以挑剔量化基金经理视角对策略规格、回测代码与实验结果进行冷酷审计的标准化核查清单，要求明确给出 PASS / FIX / REJECT 裁定与下一步必跑测试。 |
 | [实盘信号复盘与交易日志归因模板](kb/08-agent-workflows/signal-postmortem-and-journal.md) | `review` | `checklist` | `practitioner` | 每次实盘亏损或周度复盘必须把总盈亏拆解为信号方向 Alpha、执行滑点与手续费损耗、意外延迟与违规操作四部分，严禁用事后看图说话替代定量归因。 |
 | [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md) | `safety` | `checklist` | `practitioner` | 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。 |
+| [策略搜索目标函数套利、投研第二大脑与标的池变更账本](kb/08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md) | `workflow` | `pitfall` | `practitioner` | 自动策略搜索会被“利润 / 闭仓回撤”目标套利：头部样本 29 笔、93% 胜率、净利 58,696 美元，闭仓回撤 46 美元却藏 8,796 美元浮亏（约 190×）；另有 277/500 个结果贴近每金属 24 笔下限（24–26 笔），需 MTM 回撤、全量假设与标的池变更账本。 |
 
 <a id="09-indicators-factors"></a>
 ## 09-indicators-factors · 技术指标与量化因子库 (Indicators & Alpha Factors)

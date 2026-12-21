@@ -13,7 +13,8 @@ sources:
   - "Zarattini, C., Barbon, A. & Aziz, A. (2024). *A Profitable Day Trading Strategy For The U.S. Equity Market.* SSRN 4729284."
   - "MK27MK/orb_paper_reproduction (MIT), orb/{strategy.py, portfolio.py} 源码审计"
   - "QuantConnect Research, Opening Range Breakout for Stocks in Play, https://www.quantconnect.com/research/18444/opening-range-breakout-for-stocks-in-play/"
-updated: 2026-12-20
+  - "Peter - Cracking Markets (@SystematicPeter) (2026-11-26/12-17/12-18), X posts 2125975118371561756, 2133586523165712442, 2133674285613113406, 2133947654107484531 (practitioner self-report)"
+updated: 2026-12-21
 summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。"
 ---
 
@@ -88,6 +89,10 @@ summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；�
 
 ---
 
+## 实盘变体：Open ± ATR 与上下文过滤（practitioner 自述）
+
+作者自述自 2024 年 5 月起在 Interactive Brokers 账户以同一参数实盘交易日内波动率突破，使用 0DTE 期权作为执行工具，期间未调参。规则为：等待开盘，以 Open ± ATR 设置波动带；仅当上下文过滤显示趋势概率较高时，取当日任一方向首次突破；使用紧止损或收盘离场。作者称该模型约每 4 个交易日交易 1 次，平均连续无交易日 3.8 天；曾连续 18 个交易日无交易，并称若没有上下文过滤该段会亏钱，于当日（2026-12-17）恢复交易并创净值新高。作者还称其收益与标普 500 相关性很低、近年空头贡献更多，并修复了一个报告小 bug：某 ETF 拆股导致单日仓位规模计算错误。上下文过滤定义、ATR 长度、止损阈值/具体规则细节、盈亏与净值曲线未披露，18 日空窗为单次实盘观察，IB 图表未独立审计。
+
 ## 失效方式与反面证据
 
 1. **无催化剂股票与宽基指数的均值回归**：在缺乏财报、并购或宏观催化的常规交易日，早盘 5 分钟突破后极易迅速回归 VWAP；全市场基础版仅 `0.48` 的夏普在计入真实早盘宽价差后极易转负。
@@ -105,3 +110,4 @@ summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；�
 - [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md)
 - [回测引擎真实度 6 大失真陷阱](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推边界](../multi-asset/market-intraday-momentum-first-to-last-half-hour.md)
+- [0DTE 买方：限价执行、权利金预算置换与凸性叠加](../../02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md)

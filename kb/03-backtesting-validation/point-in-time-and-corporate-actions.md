@@ -14,7 +14,8 @@ sources:
   - "hello245m/free-stockdb (MIT; `pybao/stock_sdk.py::_apply_fq_in_memory` 源码审计)"
   - "AlphaPilot Data Catalog（`alphapilot.tech/data`，截至 2026-12-14 公开 48 表 Schema 与样本行实读：同平台真/伪 PIT 对照反例）"
   - "A 股慢变量细则转引：中证网 (2021-12-22)、东方财富财富号 (2022-02-14)、《上海证券交易所股票上市规则（2026年4月修订）》（上证发〔2026〕42号）、microsoft/qlib、akfamily/akshare（来源等级与源码行号见 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）"
-updated: "2026-12-19"
+  - "量化Alin (@alin_alphapilot) (2026-12-20), X post 2134569596275531896 (practitioner self-report; AlphaPilot 平台方自述，未独立复现)"
+updated: 2026-12-21
 summary: "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。"
 ---
 
@@ -31,6 +32,7 @@ summary: "非时点基本面数据、错误的向前/向后复权方式与缺失
   1. **发布滞后（Reporting Lag）缺失**：Q4 财报虽然周期截止 12 月 31 日，但实际要到次年 2–3 月才披露。直接按财报期对齐等于提前 60 天偷看业绩。
   2. **财报重述（Restatement）**：普通行情终端往往只保留经过审计修正后的最终版本；PIT 数据库保留每次修正的快照历史，确保回测看到的是当时市场真正看到的数字。
   3. **指数成分股回溯（Index Membership Lookahead）**：用“今天”的标普 500 或沪深 300 名单去回测 10 年前，天然剔除了所有后来破产或被踢出的失败公司（幸存者偏差）。
+     - **A 股实证反例**（平台方自述，未独立复现）：作者称某 A 股消费科技轮动策略挑今天 20 个龙头回测过去 10 年，得到年化 34.6%、10 年 26 倍（作者自报年化 34.6% 与 10 年 26× 互不自洽：26× 对应年化约 38.5%，34.6% 对应约 19.5×）；承认这是前视加幸存者偏差。规则一字不改、仅把股票池换成每日真实沪深 300 历史成分股后，结果只剩总收益 1.18 倍、最大回撤 $-65.4\%$。作者称源码与历史成分数据已公开，但该结果未独立复现。
   4. **同平台异构 PIT 与“伪公告日”塌缩（跨市场聚合源高频暗坑）**：切忌因同一数据平台的部分表满足 PIT 就假定全目录均满足 PIT。以公开多市场聚合目录 `alphapilot.tech/data`（48 表样本实读）为例，同一平台内同时存在三类高危混装：
      - **真历史成分股 vs 当前快照混装**：`index_members/cn` 提供 4 列 `['index', 'symbol', 'start', 'end']` 历史区间（如 `csi1000` 成分股起止日），而同目录 `index_members/us` 仅有 `['index', 'symbol']` 2 列且无起止日期；`metrics_ttm/us`（单日 `date`、标明 as of today）与 `metrics_ttm/{cn,hk}`（102 列无日期列、标明最新估值指标）均为当前截面快照，若不看 Schema 直接拼入历史回测即成全样本前视泄露；
      - **伪公告日零滞后塌缩（`filingDate == period_end`）**：同目录 `financials/us` 具备 SEC 精确到秒的 `available` 时间戳与 `accn`/`form`、`financials/cn` 明确分离报告期 `end` 与公告日 `announced`（如 `2025-12-31` 对应 `2026-03-21`）；但港股 `income/hk` 与 `balance/hk` 虽带有 `acceptedDate` 和 `filingDate` 两列，公开预览的 5 组样本行（`0035.HK`、`0052.HK`、`0057.HK`、`0129.HK`、`0150.HK`）全部塌缩为 `acceptedDate = '2026-09-30 00:00:00'`、`date = '2026-09-30'`、`filingDate = '2026-09-30'`。盲信列名写 `as_of >= filingDate` 会让回测静默提前 1–3 个月偷看财报；

@@ -13,7 +13,8 @@ sources:
   - "rolling-panda-san/notebooks (MIT)"
   - "Carver, R. (2026-11), Introducing True Backtesting, qoppac, https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html"
   - "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）"
-updated: 2026-12-20
+  - "Vertox (@Vertox_DF) (2026-12-12), X post 2131766855534580119 (practitioner self-report; 纯噪声合成实验，无数据集/种子/代码)"
+updated: 2026-12-21
 summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。"
 ---
 
@@ -28,6 +29,8 @@ summary: "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动�
 1. **序列相关性（Serial Correlation）**：相邻 K 线的收益率、波动率与因子值高度相关，随机打乱切分会让测试集样本的“近邻”留在训练集里。
 2. **标签跨期重叠（Overlapping Labels）**：例如 Triple-Barrier 或未来 $H$ 根 K 线收益率作为标签时，第 $t$ 笔交易的持仓区间 $[t, t+H]$ 与邻近训练样本直接重叠，导致严重前视泄漏。
 3. **单路径运气偏差**：传统单次 Train/Test 切分只给出 1 条样本外路径，无法区分策略是真有效还是恰好撞上某一段顺风体制。
+
+**纯噪声反例**（practitioner 自述）：作者称用随机森林从纯噪声预测 24 小时收益，打乱切分的交叉验证给出 $R^2 = 57.7\%$，同一数据改用滚动前推却为 $-27.7\%$（原文未注明 $-27.7\%$ 对应的具体评估指标，并列句式易被误读为 $R^2$），原因是重叠标签在洗牌时泄漏。该实验未披露数据集、随机种子与代码，只能作为机制示意，不能当作可复现基准。
 
 ---
 

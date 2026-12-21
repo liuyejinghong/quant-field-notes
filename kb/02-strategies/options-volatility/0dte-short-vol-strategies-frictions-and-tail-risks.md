@@ -158,3 +158,4 @@ $$
 - [期权行权、指派、Pin Risk 与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [假设证伪日志与可执行回归测试](../../07-postmortems-cases/case-falsification-log.md)
 - [回测引擎真实度陷阱：为何离线盈利一上实盘就失效](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [0DTE 买方：限价执行、权利金预算置换与凸性叠加](0dte-buyer-execution-premium-budget-and-convexity.md)

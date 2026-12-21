@@ -12,7 +12,8 @@ sources:
   - "Brunnermeier, M. K. & Pedersen, L. H. (2009). *Market Liquidity and Funding Liquidity.* Review of Financial Studies (杠杆螺旋理论基础)."
   - "CoinGlass Legend Indicators Documentation (2026-12-17), https://www.coinglass.com/legend/indicators/liquidation-heatmap"
   - "Bybit Wiki (2026-12-17), How to Read a BTC Liquidation Map, https://www.bybit.com/en/wiki/article/how-to-read-a-btc-liquidation-map-in-5-steps/"
-updated: 2026-12-19
+  - "dima (@dima_quant) (2026-12-09), X thread 2130793630164291650 (practitioner self-report; 21 个历史事件、非预测)"
+updated: 2026-12-21
 summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。"
 ---
 
@@ -69,6 +70,10 @@ summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与�
 - **CEX 强平热力图是假设杠杆的估算模型，不是真实委托簿**：CoinGlass / Bybit 2026 口径明确，CEX 不公开单账户入场价、全仓抵押品与逐仓杠杆，热力图仅按假设杠杆档位（10x/25x/50x/100x）与历史价格区间成交量/OI 增量估算理论强平带；不同数据供应商算法与覆盖口径常不一致，往往给出彼此分歧的强平带，严禁把亮带当成精确挂单墙狙击。
 - **Hyperliquid 链上公开仓位强平图可验证性更高但仍有漂移**：其构建于链上公开持仓数据，基于链上公开持仓估算、可验证性显著高于 CEX；但大户仍可在触及强平价前实时追加保证金，使强平价随时漂移，不能当作静态必触磁铁。
 - **与订单流指标联合判别**：强平、OI 与 CVD 联合判断时需区分真实平仓与跨所套保/现货多 + 永续空 Carry 开仓的污染，参见 [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](../../09-indicators-factors/cvd-and-order-flow-delta.md) 与 [成交量分布（Volume Profile）与足迹图（Footprint）微结构](../../09-indicators-factors/volume-profile-and-footprint-microstructure.md)。
+
+### BTC 投降日历史基准率（practitioner 自述，非预测）
+
+作者按“7 日内跌 20%+ 且距一年高点回撤 30% 以上”筛出 2011 年以来 22 次事件，并复盘此前 21 次投降：崩盘日收盘价仅 6/21 保持在 90 日低点，通常随后还低约 18%；未来 90 日 52% 反弹、14% 震荡、33% 继续下跌，中位收益 +8%（任意距高点 30% 以上的交易日为 43%/14%/43%，中位 +1%）；2017 年后且已距高点回撤 40% 以上的 9 次中，5 次先再跌 20%、仅 3 次先反弹（反弹/下跌判定阈值：+25% first vs −20% first），90 日中位 $-3\%$。作者同时记录当次事件（2026-12 样本）Binance 现货成交量为常态 6.4 倍，接近 2018-11 的 7.9 倍与 2020-03 的 7.2 倍；当次永续资金费率仅 $-4\%$ APR（2020-03 为 $-139\%$、FTX 时为 $-93\%$），当次 BTC 持仓量（以 BTC 计）自 12 月 2 日反增 7%。作者明确声明这是对 21 个历史事件的研究、不是预测，也不定价当前叙事与宏观。样本小且事件相互重叠，基准率不能当作预测概率，也不应把当前事件结果纳入统计。
 
 ## 关联卡片
 

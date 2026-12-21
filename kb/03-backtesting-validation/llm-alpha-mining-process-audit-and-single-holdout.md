@@ -122,3 +122,4 @@ holdout 在绝对 gate 合取下 8/9 未全过即被拒（论文未指明失败�
 - [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](../06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md)
 - [AI Agent 加密量化技术栈与确定性边界](../06-research-systems/ai-agent-quant-boundaries.md)
 - [RD-Agent 与量化研究自动化层的定位边界](../06-research-systems/rd-agent-and-research-automation.md)
+- [策略搜索目标函数套利、投研第二大脑与标的池变更账本](../08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md)

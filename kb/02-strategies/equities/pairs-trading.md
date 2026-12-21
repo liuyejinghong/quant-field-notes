@@ -16,7 +16,8 @@ sources:
   - "Yang, J.-W., Tsai, S.-Y., Shyu, S.-D. & Chang, C.-C. (2016), Pairs trading: The performance of a stochastic spread model with regime switching-evidence from the S&P 500, International Review of Economics and Finance, 43, 139–150, https://www.sciencedirect.com/science/article/abs/pii/S1059056015001860"
   - "RobotWealth, Moneyball: Finding Undervalued Pairs Using Unconventional Metrics, https://robotwealth.com/moneyball-finding-undervalued-pairs-using-unconventional-metrics/"
   - "RobotWealth, The Winter of our Pairs Trading Discontent: Problems, limitations, frustrations, https://robotwealth.com/the-winter-of-our-pairs-trading-discontent-problems-limitations-frustrations/"
-updated: 2026-12-20
+  - "@therobotjames (2026-12-02), X thread 2127969637786927580 (practitioner self-report; Substack 案例未读，无量化回测)"
+updated: 2026-12-21
 summary: "捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。"
 ---
 
@@ -100,6 +101,7 @@ $$\ln P_{A,t} = \alpha + \beta \ln P_{B,t} + s_t$$
 3. **2002 年后美股简单配对交易的系统性衰减（Do & Faff, 2010）**：Do & Faff 将 Gatev 等人的样本延伸至 2009 年并计入真实佣金与融券成本后发现，美股简单距离配对交易的年化超额收益自 1990 年代的约 11% 断崖式跌落至 2002–2009 年的不足 1%（扣费后为负），核心原因包括高频统计套利基金普及、十进制化压缩价差，以及市场效率提升使发散后不收敛比例大幅上升。
 4. **“协整止损悖论”与滑点侵蚀**：对均值回归策略加紧止损（如 $z=3.0$）会在正常波动尾端被反复洗出、显著拉低夏普；不加止损又面临协整破裂的无限风险。因此机构必须在**组合层面严格限制单对权重上限**（如单对风险预算 $\le 1\%$–$2\%$），并用基本面新闻/财报暂停机制配合宽止损（$z=4.0$–$4.5$）及时间止损，而非寄望于完美单对止损点。
 5. **双体制复现的配对池集中风险**：QC 复现结果主要取决于当月选出的配对池（多为公用事业与公寓 REITs），换回看窗口等于换一组股票；8 个月回看仅 2.3%，且未做协整筛选/行业中性/盘中成交；不要把它当作稳定全市场 alpha。
+6. **篮子配对与价差发散三因归类（practitioner 自述）**：作者把配对推广为篮子交易——选一组相关标的，每日找出相对强弱并押注收敛；价差发散主要来自三类原因：(1) 大额、愚蠢、被迫或不耐烦的交易把价格推离，较可能反转、值得交易；(2) 标的本身发生真实信息变化，较可能不会反转；(3) 比较对象选错，两者本非同质，较可能不会反转。策略只应交易第一类并规避后两类；作者称文章给出 3 个篮子案例：杠杆 ETF 与两笔商品期货篮子案例，但未披露量化回测或具体规则，文章未读，不能据此声称可盈利。
 
 ## 原始研究与文献
 

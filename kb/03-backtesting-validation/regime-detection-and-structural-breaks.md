@@ -12,7 +12,8 @@ sources:
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "James D. Hamilton (1989), A New Approach to the Economic Analysis of Nonstationary Time Series, Econometrica"
   - "Carver, R. (2026-06), Breaking Badly: finding structural breaks in parameter estimates, qoppac, https://qoppac.blogspot.com/2026/06/breaking-badly-finding-structural.html"
-updated: "2026-12-19"
+  - "Julián Jalšovský (Quantpedia quant analyst) (2026), Does More History Help? A Market-Regime HMM and the Trouble with Out-of-Sample Evaluation, Quantpedia (非同行评审原创研究；Quantpedia @quantpedia 2026-10-14 X post 2110290912932667854)"
+updated: 2026-12-21
 summary: "金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。"
 ---
 
@@ -74,6 +75,7 @@ Carver 给出一个用于检测参数估计失效的从业者算法（作者自�
 - **用 `hmmlearn` 对全历史样本 `fit_predict`**：这是最隐蔽的未来函数之一，模型用 2024 年的数据学到了 2020 年的状态划分。
 - **把体制数量（$K=4, 5, 6$）当超参数穷举**：状态越多越容易把特定历史年份死记硬背成独立“体制”，样本外毫无泛化能力。
 - **忽略体制切换瞬间的转移成本**：若体制信号每天都在“牛市/震荡”间来回跳变，按体制频繁清仓换仓产生的手续费与滑点会直接吃光过滤收益。
+- **只用样本外似然挑 HMM 训练窗会偏向短历史**（Julián Jalšovský，Quantpedia quant analyst，非同行评审期刊文章）：4 个四状态高斯 HMM 仅在训练起点（1970/1980/1990/2000）不同、在同一测试期评估，输入 5 个反映波动率、回撤、信用条件与行业轮动的市场特征。训练池为 1962–2009、测试期为 2010–2023、2024 年起为封存 holdout。结果按样本外似然单独选模型会偏向较短训练历史，从而漏掉危机体制；改用体制稳定性、经济可解释性与策略指标评估时，最长历史模型泛化更好、更不易过拟合。关键反面结果：该 HMM 体制策略本质是降风险而非择时（de-risks; it does not time），未能跑赢波动率目标孪生组合，置换检验未拒绝。该结论不能外推为“任何模型类别中更长历史都更好”。
 
 ---
 

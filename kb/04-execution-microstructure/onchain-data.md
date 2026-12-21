@@ -86,3 +86,4 @@ def filter_pit_entity_events(transfers, label_registry, decision_ts):
 - [加密永续资金费率与基差套利](../02-strategies/crypto/funding-rate-basis.md)
 - [时点数据与公司行为处理](../03-backtesting-validation/point-in-time-and-corporate-actions.md)
 - [数据源与券商接口全景](../06-research-systems/data-sources-and-brokers.md)
+- [案例尸检：链上聪明钱跟单 OOS 审计——4,721 笔样本、刷量清洗与 3 天新系统](../07-postmortems-cases/case-onchain-smart-money-copy-trading-oos-audit.md)

@@ -2,6 +2,13 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **Grok 筛选 X/Twitter 量化实战干货扫库（24/24 原文经 `fxembed-x` 抓取核验 + 3 路双轨盲审，全库 444 张 → 448 张，`STYLES.md` 100% 覆盖）**：
+  - `strat-0dte-buyer-execution-premium-budget-and-convexity`（新建）：0DTE 买方限价执行、权利金预算置换正股止损买凸性与 SPX 破翼蝶式回测审读（practitioner 自述）。
+  - `risk-capital-pool-compounding-and-noncompounding-drawdown`（新建）：2× 杠杆下独立子账户复利 vs 共享权益池分叉（含纯 Python 验算与亏损杠杆上升警示）及固定本金非复利回撤口径（可超 −100%）。
+  - `wf-strategy-search-objective-gaming-and-audit-trail`（新建）：3 亿策略按利润/闭仓回撤被规则套利（29 笔头部 vs 277/500 下限聚集）、LLM 投研第二大脑工作流与人工裁量标的池变更账本。
+  - `case-onchain-smart-money-copy-trading-oos-audit`（新建）：BSC/Solana 链上聪明钱 30 天钱包盈利（63.4%→32.2%）与 4,721 笔 OOS 跟单（−15.5% 至 −21.9%）尸检、6 层反捆绑与 3 天新系统边界。
+  - 增量合并 11 张存量卡（A 级 15 条，含 Avramov et al. 2026 SSRN 7524338 异象容量与 Quantpedia Julián Jalšovský HMM 体制研究），并补齐 8 处 `xlink` 双向回链。
+
 - **2026-12-21** `[maintain]`：完成 **结构与检索治理整包（Grok 9 项核验修复，全库净数 445 张 → 444 张，`index.json` 5.95 MiB → 0.96 MiB）**：
   - **检索与同义词**：拆分 `momentum`/`trend`，新增 `ic`/`信息系数`、`分层回测`/`quantile-sort`、`fama-macbeth`/`两步截面回归` 并收窄 `危机`→`危机alpha`（334→338 组，2,166 词）；`scripts/kb.py` 增补连字符/下划线短语归一化、拆词权重降权（`0.35`）与无监督 CJK 跨词边界 bigram 降权（`0.15`），解决 `cross-sectional momentum`、`Fama-MacBeth` 与 `因子分层回测` 误命中。
   - **元数据与命名**：清零 5 组单复数重复 tag（`doctor` 72→66 告警）、补齐 10 张（+新 IC 卡）缺失 `subdomain` 并归并 `portfolio`/`sizing`/`risk`、`markets` 统一 `currencies→fx`/`etfs→etf` 并为 13 张 A 股卡补 `china-a`、1 张港股卡补 `hk-equities`，对齐 5 处异常 ID 前缀（`exec-`/`risk-`/`ind-×3`）与 `README.md` `04` 领域名称。

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "f6927e0e6b9c85ad",
-  "card_count": 444,
+  "fingerprint": "585282a838f88c30",
+  "card_count": 448,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 135
+      "count": 136
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 32
+      "count": 33
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -36,12 +36,12 @@
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
       "en": "Postmortems & Empirical Case Studies",
-      "count": 23
+      "count": 24
     },
     "08-agent-workflows": {
       "zh": "AI 辅助量化工作流与护栏",
       "en": "Agent Workflows & Safety Guardrails",
-      "count": 10
+      "count": 11
     },
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
@@ -1566,12 +1566,14 @@
       "evidence": "peer-reviewed",
       "sources": [
         "Liu, Y., Tsyvinski, A. & Wu, X. (2022). *Common Risk Factors in Cryptocurrency.* Journal of Finance, 77(2), 1133-1177.",
-        "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
+        "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)",
+        "Vertox (@Vertox_DF) (2026-12-13), X post 2131904144973983794 (practitioner self-report; 未披露样本期/币池/调仓频率/代码)",
+        "量化Alin (@alin_alphapilot) (2026-12-13), X post 2131968369960382763 (practitioner self-report; AlphaPilot 平台创始人自报并带商业推广，未独立审计)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。",
       "path": "kb/02-strategies/crypto/crypto-cross-sectional-factors.md",
-      "lines": 94,
+      "lines": 100,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号公式与数学定义",
@@ -1659,12 +1661,13 @@
         "Soska, K. et al. (2021). *Towards Understanding Cryptocurrency Derivatives: A Case Study of BitMEX.* FC / arXiv.",
         "Brunnermeier, M. K. & Pedersen, L. H. (2009). *Market Liquidity and Funding Liquidity.* Review of Financial Studies (杠杆螺旋理论基础).",
         "CoinGlass Legend Indicators Documentation (2026-12-17), https://www.coinglass.com/legend/indicators/liquidation-heatmap",
-        "Bybit Wiki (2026-12-17), How to Read a BTC Liquidation Map, https://www.bybit.com/en/wiki/article/how-to-read-a-btc-liquidation-map-in-5-steps/"
+        "Bybit Wiki (2026-12-17), How to Read a BTC Liquidation Map, https://www.bybit.com/en/wiki/article/how-to-read-a-btc-liquidation-map-in-5-steps/",
+        "dima (@dima_quant) (2026-12-09), X thread 2130793630164291650 (practitioner self-report; 21 个历史事件、非预测)"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-21",
       "summary": "利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。",
       "path": "kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md",
-      "lines": 78,
+      "lines": 83,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -1674,6 +1677,7 @@
         "4. 数据需求",
         "失效方式与反面证据",
         "强平热力图与链上公开仓位的口径边界（增补）",
+        "BTC 投降日历史基准率（practitioner 自述，非预测）",
         "关联卡片"
       ]
     },
@@ -2655,12 +2659,14 @@
       "evidence": "empirical",
       "sources": [
         "Connors, L. & Alvarez, C. (2009). *Short Term Trading Strategies That Work.* TradingMarkets Publishing.",
-        "Connors, L. & Alvarez, C. (2012). *How Markets Really Work: A Quantitative Guide to Stock Market Behavior.* Bloomberg Press."
+        "Connors, L. & Alvarez, C. (2012). *How Markets Really Work: A Quantitative Guide to Stock Market Behavior.* Bloomberg Press.",
+        "Peter - Cracking Markets (@SystematicPeter) (2026-12-15), X post 2132859734948737085 (practitioner self-report; QQQ z-score 变体)",
+        "Peter - Cracking Markets (@SystematicPeter) (2026-11-19), X post 2123438701711962557 (practitioner self-report; IV 择时变体)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "在 200 日均线确认长期多头趋势的前提下，利用极短周期 RSI(2) 极度超卖（<10）捕捉短期流动性踩踏后的快速反弹。",
       "path": "kb/02-strategies/equities/connors-rsi2-mean-reversion.md",
-      "lines": 73,
+      "lines": 80,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -2668,6 +2674,7 @@
         "2. 分批加仓与出场规则",
         "3. 常见参数变体与实盘细节",
         "4. 数据需求",
+        "相邻均值回归变体（practitioner 自述，非 RSI(2) 规则）",
         "失效方式与反面证据",
         "原始研究与文献（参考）",
         "关联卡片"
@@ -3339,12 +3346,13 @@
         "Zarattini, C. & Aziz, A. (2023). *Can Day Trading Really Be Profitable?* SSRN 4416622.",
         "Zarattini, C., Barbon, A. & Aziz, A. (2024). *A Profitable Day Trading Strategy For The U.S. Equity Market.* SSRN 4729284.",
         "MK27MK/orb_paper_reproduction (MIT), orb/{strategy.py, portfolio.py} 源码审计",
-        "QuantConnect Research, Opening Range Breakout for Stocks in Play, https://www.quantconnect.com/research/18444/opening-range-breakout-for-stocks-in-play/"
+        "QuantConnect Research, Opening Range Breakout for Stocks in Play, https://www.quantconnect.com/research/18444/opening-range-breakout-for-stocks-in-play/",
+        "Peter - Cracking Markets (@SystematicPeter) (2026-11-26/12-17/12-18), X posts 2125975118371561756, 2133586523165712442, 2133674285613113406, 2133947654107484531 (practitioner self-report)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。",
       "path": "kb/02-strategies/equities/opening-range-breakout.md",
-      "lines": 107,
+      "lines": 113,
       "headings": [
         "1. 核心机制与文献脉络",
         "2. 精确规则、基础版基准与 RVOL 过滤",
@@ -3352,6 +3360,7 @@
         "2.2 全市场基础版实证 vs Stocks in Play（RVOL）",
         "2.3 QC Stocks-in-Play 复现：1,000 股宇宙 + Top-20 RVOL（仅 2016 回测）",
         "3. 开源复现审计与撮合陷阱（`MK27MK/orb_paper_reproduction`）",
+        "实盘变体：Open ± ATR 与上下文过滤（practitioner 自述）",
         "失效方式与反面证据",
         "关联卡片"
       ]
@@ -3430,12 +3439,13 @@
         "QuantConnect Research, Regime Switching Pairs Trading in the S&P 500, https://www.quantconnect.com/research/21678/regime-switching-pairs-trading-in-the-s-amp-p-500/",
         "Yang, J.-W., Tsai, S.-Y., Shyu, S.-D. & Chang, C.-C. (2016), Pairs trading: The performance of a stochastic spread model with regime switching-evidence from the S&P 500, International Review of Economics and Finance, 43, 139–150, https://www.sciencedirect.com/science/article/abs/pii/S1059056015001860",
         "RobotWealth, Moneyball: Finding Undervalued Pairs Using Unconventional Metrics, https://robotwealth.com/moneyball-finding-undervalued-pairs-using-unconventional-metrics/",
-        "RobotWealth, The Winter of our Pairs Trading Discontent: Problems, limitations, frustrations, https://robotwealth.com/the-winter-of-our-pairs-trading-discontent-problems-limitations-frustrations/"
+        "RobotWealth, The Winter of our Pairs Trading Discontent: Problems, limitations, frustrations, https://robotwealth.com/the-winter-of-our-pairs-trading-discontent-problems-limitations-frustrations/",
+        "@therobotjames (2026-12-02), X thread 2127969637786927580 (practitioner self-report; Substack 案例未读，无量化回测)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "捕捉经济同源双资产相对价差均值回归的经典市场中性策略；静态距离法与普通协整在 2002 年后阿尔法已大幅衰减，实盘成败取决于基本面同源筛选、半衰期检验、融券可行性与发散止损纪律。",
       "path": "kb/02-strategies/equities/pairs-trading.md",
-      "lines": 112,
+      "lines": 114,
       "headings": [
         "核心机制与经济逻辑",
         "直接度量配对质量与单人资本约束（practitioner）",
@@ -5768,6 +5778,47 @@
       ]
     },
     {
+      "id": "strat-0dte-buyer-execution-premium-budget-and-convexity",
+      "title": "0DTE 买方：限价执行、权利金预算置换与凸性叠加",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "0dte",
+        "options-buying",
+        "limit-order",
+        "convexity",
+        "premium-budget",
+        "theta",
+        "spx",
+        "broken-wing-butterfly",
+        "execution"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Peter - Cracking Markets (@SystematicPeter) (2026-12-04/08/10), X posts 2128875479805620593, 2130323520676933829, 2131048549383299530 (practitioner self-report; 未独立复现或审计)",
+        "Peter - Cracking Markets, Almost the Same Loss, Many Times the Profit: Why I Trade Breakouts with Options (2026-12-08 推文链接博客), https://www.crackingmarkets.com/almost-the-same-loss-many-times-the-profit-why-i-trade-breakouts-with-options/ (作者自述附 IB 实盘账户截图/对账单；未经独立审计)"
+      ],
+      "updated": "2026-12-21",
+      "summary": "0DTE 买方用权利金预算置换正股止损风险，靠进出双边限价与凸性叠加控制摩擦；虚值权利金经常归零，单笔数倍收益覆盖多次失败，卖方回测则须补齐未披露口径。",
+      "path": "kb/02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md",
+      "lines": 131,
+      "headings": [
+        "1. 策略定位：同一突破信号，换一种执行载体",
+        "2. 权利金预算：把正股止损风险换算成期权最大亏损",
+        "3. 执行链：Python + IB 自动化与进出双边限价",
+        "4. 组合定位：小账户低门槛 vs 大组合凸性叠加",
+        "5. SPX 破翼蝶式卖方方案审读（2026-12-10 推文）",
+        "6. 实盘审读清单",
+        "7. 失效方式与边界",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-0dte-short-vol-strategies-frictions-and-tail-risks",
       "title": "0DTE 卖波策略：半价差量纲、强平与左尾风险",
       "domain": "02-strategies",
@@ -5802,7 +5853,7 @@
       "updated": "2026-12-13",
       "summary": "0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。",
       "path": "kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md",
-      "lines": 160,
+      "lines": 161,
       "headings": [
         "1. 0DTE 卖波的收益分布：高胜率、正中位数与负偏左尾",
         "1.1 从铁鹰的一笔交易拆解均值",
@@ -6500,7 +6551,7 @@
       "updated": "2026-12-12",
       "summary": "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。",
       "path": "kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md",
-      "lines": 186,
+      "lines": 187,
       "headings": [
         "1. SPXW 0DTE 合约制度与 VIX1D 业务分钟时钟",
         "2. 到期奇异性与无分红 PDE 下的 Speed / Charm 抵消",
@@ -7008,7 +7059,7 @@
       "updated": "2026-12-20",
       "summary": "单看年化收益或毛夏普毫无意义；严谨的回测评审必须联合检验净收益/毛收益衰减、样本外留存、t 统计量、水下时间、换手摩擦与尾部偏度。",
       "path": "kb/03-backtesting-validation/backtest-metrics.md",
-      "lines": 69,
+      "lines": 70,
       "headings": [
         "1. 四维核心指标速查表",
         "2. 回测结果对照审读流程",
@@ -7204,7 +7255,7 @@
       "updated": "2026-12-10",
       "summary": "实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。",
       "path": "kb/03-backtesting-validation/live-backtest-discrepancy-debugging.md",
-      "lines": 79,
+      "lines": 80,
       "headings": [
         "1. 第一层：时钟与行情数据同源排查",
         "2. 第二层：信号与策略状态机对齐（零摩擦基线）",
@@ -7246,7 +7297,7 @@
       "updated": "2026-12-20",
       "summary": "LLM Alpha 挖掘不能只交最终 IC：QBX 把过程/完整性/结果分为 11 项指标并做 staged referee，Hard to Fool 用物理隔离三段切分、绝对 gate 合取、消费即毁的单次 holdout 与 hash-chained ledger；两者均属作者自报、未独立复现。",
       "path": "kb/03-backtesting-validation/llm-alpha-mining-process-audit-and-single-holdout.md",
-      "lines": 124,
+      "lines": 125,
       "headings": [
         "1. 两项工作的证据与关键数字",
         "1.1 QBX：过程记录、typed specification 与 staged referee",
@@ -7594,12 +7645,13 @@
         "tradermonty/claude-trading-skills (MIT)",
         "hello245m/free-stockdb (MIT; `pybao/stock_sdk.py::_apply_fq_in_memory` 源码审计)",
         "AlphaPilot Data Catalog（`alphapilot.tech/data`，截至 2026-12-14 公开 48 表 Schema 与样本行实读：同平台真/伪 PIT 对照反例）",
-        "A 股慢变量细则转引：中证网 (2021-12-22)、东方财富财富号 (2022-02-14)、《上海证券交易所股票上市规则（2026年4月修订）》（上证发〔2026〕42号）、microsoft/qlib、akfamily/akshare（来源等级与源码行号见 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）"
+        "A 股慢变量细则转引：中证网 (2021-12-22)、东方财富财富号 (2022-02-14)、《上海证券交易所股票上市规则（2026年4月修订）》（上证发〔2026〕42号）、microsoft/qlib、akfamily/akshare（来源等级与源码行号见 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）",
+        "量化Alin (@alin_alphapilot) (2026-12-20), X post 2134569596275531896 (practitioner self-report; AlphaPilot 平台方自述，未独立复现)"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-21",
       "summary": "非时点基本面数据、错误的向前/向后复权方式与缺失退市股票收益，会让股票多因子与选股回测产生严重虚高；必须用 PIT 数据库、总收益复权与强制退市惩罚。",
       "path": "kb/03-backtesting-validation/point-in-time-and-corporate-actions.md",
-      "lines": 87,
+      "lines": 89,
       "headings": [
         "1. 时点数据（Point-in-Time, PIT）与财报重述陷阱",
         "2. 拆股、分红复权的正确姿势",
@@ -7673,12 +7725,13 @@
         "Marcos López de Prado (2018), Advances in Financial Machine Learning (Ch. 17)",
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "James D. Hamilton (1989), A New Approach to the Economic Analysis of Nonstationary Time Series, Econometrica",
-        "Carver, R. (2026-06), Breaking Badly: finding structural breaks in parameter estimates, qoppac, https://qoppac.blogspot.com/2026/06/breaking-badly-finding-structural.html"
+        "Carver, R. (2026-06), Breaking Badly: finding structural breaks in parameter estimates, qoppac, https://qoppac.blogspot.com/2026/06/breaking-badly-finding-structural.html",
+        "Julián Jalšovský (Quantpedia quant analyst) (2026), Does More History Help? A Market-Regime HMM and the Trouble with Out-of-Sample Evaluation, Quantpedia (非同行评审原创研究；Quantpedia @quantpedia 2026-10-14 X post 2110290912932667854)"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-21",
       "summary": "金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。",
       "path": "kb/03-backtesting-validation/regime-detection-and-structural-breaks.md",
-      "lines": 88,
+      "lines": 90,
       "headings": [
         "1. 四类核心体制识别与断点检验工具",
         "2. 严格因果的体制分层审计法",
@@ -8023,12 +8076,13 @@
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "rolling-panda-san/notebooks (MIT)",
         "Carver, R. (2026-11), Introducing True Backtesting, qoppac, https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html",
-        "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）"
+        "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）",
+        "Vertox (@Vertox_DF) (2026-12-12), X post 2131766855534580119 (practitioner self-report; 纯噪声合成实验，无数据集/种子/代码)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。",
       "path": "kb/03-backtesting-validation/walk-forward-and-cpcv.md",
-      "lines": 86,
+      "lines": 89,
       "headings": [
         "1. 为什么标准 K-Fold 在金融回测中失效",
         "2. 滚动前推（WFO）的两种模式与适用边界",
@@ -10040,7 +10094,7 @@
       "updated": "2026-12-10",
       "summary": "区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。",
       "path": "kb/04-execution-microstructure/onchain-data.md",
-      "lines": 88,
+      "lines": 89,
       "headings": [
         "PIT 链上指标分类与实证强度",
         "核心量化构造与标准化公式",
@@ -11513,6 +11567,44 @@
       ]
     },
     {
+      "id": "risk-capital-pool-compounding-and-noncompounding-drawdown",
+      "title": "多策略资金池复利分叉与非复利回撤口径",
+      "domain": "05-risk-portfolio",
+      "subdomain": "portfolio-construction",
+      "kind": "concept",
+      "markets": [
+        "multi-asset",
+        "equities",
+        "crypto-perp"
+      ],
+      "tags": [
+        "capital-pool",
+        "compounding",
+        "leverage-decay",
+        "drawdown",
+        "margin",
+        "portfolio-accounting",
+        "risk-management"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Peter - Cracking Markets (@SystematicPeter) (2026-12-16), X post 2133224134624850323 (practitioner self-report; 未独立复现或审计)",
+        "pedma (@pedma7) (2026-12-15), X post 2132763402749534291 (practitioner self-report; 未独立复现或审计)"
+      ],
+      "updated": "2026-12-21",
+      "summary": "多策略账户有两种资本记账：独立子账户各自复利在盈利路径上让合计杠杆从 2× 上限向 1× 衰减，亏损时则上升；共享权益池按总权益重算（上限 2×；恒为 2× 是算例假设两腿满仓时的会计化解释）；非复利口径下固定初始本金回撤可跌破 −100%。",
+      "path": "kb/05-risk-portfolio/capital-pool-compounding-and-noncompounding-drawdown.md",
+      "lines": 141,
+      "headings": [
+        "1. 两种多策略资本记账（Peter，2026-12-16 推文）",
+        "2. 数值算例：正交收益下的杠杆衰减与回撤放大",
+        "3. 非复利回撤的两种口径（pedma，2026-12-15 推文）",
+        "4. 工程含义与检查清单",
+        "5. 失效方式与边界",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-capital-tier-leverage-ladder-and-venue-migration",
       "title": "资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择",
       "domain": "05-risk-portfolio",
@@ -11624,7 +11716,7 @@
       "updated": "2026-12-12",
       "summary": "同一行情、同一账户，TWR 可 +20% 而 MWR 为 −14.49%：TWR 按外部现金流日切分连乘，衡量策略能力；MWR 解 IRR，衡量真实资金体验；份额化 NAV 是 TWR 的会计实现。",
       "path": "kb/05-risk-portfolio/cash-flow-and-nav-accounting-twr-mwr.md",
-      "lines": 221,
+      "lines": 222,
       "headings": [
         "1. 先把现金流分层：外部 vs 内部",
         "2. TWR 的日切分与连乘（GIPS 口径）",
@@ -11699,16 +11791,18 @@
       "sources": [
         "Longin & Solnik (2001), Extreme Correlation of International Equity Markets",
         "Ang & Bekaert (2002), International Asset Allocation with Regime Shifts",
-        "pst-group/pysystemtrade (GPL-3.0)"
+        "pst-group/pysystemtrade (GPL-3.0)",
+        "Peter - Cracking Markets (@SystematicPeter) (2026-12-07), X post 2129960881782211016 (practitioner self-report; 30 年回测使用代理基金，未独立复现)"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。",
       "path": "kb/05-risk-portfolio/correlation-breakdown-and-diversification.md",
-      "lines": 72,
+      "lines": 79,
       "headings": [
         "1. 为什么相关性会在危机中突然趋近于 1？",
         "2. 区分“表面多资产”与“真正低相关多策略”",
         "3. 构建抗危机低相关组合的四条工程准则",
+        "低频双策略组合基准（practitioner 自述）",
         "4. 失效方式与局限边界",
         "关联卡片"
       ]
@@ -12632,12 +12726,13 @@
         "Return Stacked 官方风险披露页（叠加腿必须跑赢融资成本、双腿亏损可叠加、分散化在最需要时可能失效）, https://www.returnstacked.com/what-is-return-stacking-for-diversification/",
         "Corey Hoffstein, Daniel Justin Sibears & Nathan Faber (2019), Rebalance Timing Luck: The Difference between Hired and Fired, The Journal of Index Investing, 10(1), 27–36, DOI 10.3905/jii.2019.1.070",
         "Corey Hoffstein, Nathan Faber & Steven Braun (2020-08), Rebalance Timing Luck: The (Dumb) Luck of Smart Beta, SSRN 3673910",
-        "Steven Braun, Corey Hoffstein, Roni Israelov & David Nze Ndong (2023), The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck, The Journal of Alternative Investments, 26(2), 60–74, DOI 10.3905/jai.2023.1.196；Newfound Research 评论 https://blog.thinknewfound.com/2019/11/the-dumb-timing-luck-of-smart-beta/"
+        "Steven Braun, Corey Hoffstein, Roni Israelov & David Nze Ndong (2023), The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck, The Journal of Alternative Investments, 26(2), 60–74, DOI 10.3905/jai.2023.1.196；Newfound Research 评论 https://blog.thinknewfound.com/2019/11/the-dumb-timing-luck-of-smart-beta/",
+        "Corey Hoffstein (@choffstein) (2026-11-24), X post 2125243401926746369 (practitioner self-report; 融资加点计算细节未披露)"
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-21",
       "summary": "同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。",
       "path": "kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md",
-      "lines": 152,
+      "lines": 155,
       "headings": [
         "1. Return Stacking：净收益方程与融资的会计抵消",
         "2. 方差分解与降波的充分条件",
@@ -12840,7 +12935,7 @@
       "updated": "2026-12-20",
       "summary": "几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。",
       "path": "kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md",
-      "lines": 101,
+      "lines": 102,
       "headings": [
         "1. 波动率拖累的连续时间数学",
         "2. 杠杆 ETF 与路径依赖损耗（Beta Slippage）",
@@ -15722,14 +15817,16 @@
         "Toth, B., Lemperiere, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. & Bouchaud, J.-P. (2011), Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets, Physical Review X, 1(2), 021006",
         "Donier, J., Bonart, J., Mastromatteo, I. & Bouchaud, J.-P. (2015), A fully consistent, minimal model for non-linear market impact, Quantitative Finance, 15(7), 1109–1121",
         "Sato, Y. & Kanazawa, K. (2025), Strict Universality of the Square-Root Law in Price Impact across Stocks: A Complete Survey of the Tokyo Stock Exchange, Physical Review Letters, 135(25), 257401 (arXiv:2411.13965v3)",
-        "Maitrier, G., Loeper, G., Kanazawa, K. & Bouchaud, J.-P. (2026), The double square-root law: Evidence for the mechanical origin of market impact using Tokyo Stock Exchange data, Quantitative Finance, 26(4), 491–503 (arXiv:2502.16246)"
+        "Maitrier, G., Loeper, G., Kanazawa, K. & Bouchaud, J.-P. (2026), The double square-root law: Evidence for the mechanical origin of market impact using Tokyo Stock Exchange data, Quantitative Finance, 26(4), 491–503 (arXiv:2502.16246)",
+        "Avramov, D., Bongaerts, D., Crego, J. A. & Kvaerner, J. S. (2026), The Capacity of Equity Anomalies, SSRN Working Paper 7524338 (working paper; 经 Quantpedia 摘要核验，未同行评审)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "平方根冲击律给出中低频策略容量的闭式理论上限：净夏普随 AUM 按平方根下降，换手翻 4 倍令盈亏平衡容量降至 1/64，实际可部署容量还受单笔参与率与最薄腿有效流动性封顶。",
       "path": "kb/06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md",
-      "lines": 146,
+      "lines": 151,
       "headings": [
         "1. 平方根冲击律与机械起源证据",
+        "异象容量实证（工作论文）",
         "2. 净夏普随 AUM 衰减的严格推导",
         "3. 三种容量定义与闭式解",
         "4. 多标的篮子最薄腿瓶颈与有效流动性折算",
@@ -16966,6 +17063,45 @@
       ]
     },
     {
+      "id": "case-onchain-smart-money-copy-trading-oos-audit",
+      "title": "案例尸检：链上聪明钱跟单 OOS 审计——4,721 笔样本、刷量清洗与 3 天新系统",
+      "domain": "07-postmortems-cases",
+      "subdomain": "onchain",
+      "kind": "case-study",
+      "markets": [
+        "defi",
+        "crypto-spot"
+      ],
+      "tags": [
+        "onchain",
+        "copy-trading",
+        "smart-money",
+        "wash-trading",
+        "survivorship-bias",
+        "out-of-sample",
+        "meme-coins",
+        "bsc",
+        "solana"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "我叫地瓜 (@DGLL7777) (2026-12-20), X post 2134566869591789660 (practitioner self-report; 无公开逐笔数据，未独立复现或审计)"
+      ],
+      "updated": "2026-12-21",
+      "summary": "从业者自述链上聪明钱审计：钱包级近 30 天盈利占比 63.4%，扣掉当日捕获暴涨币后 32.2%（中位亏 214 美元）；另 4,721 笔 OOS 跟单回测早鸟 −18.1%、KOL −15.5%、PVP −21.9%，新系统仅 3 天且 A 级 0。",
+      "path": "kb/07-postmortems-cases/case-onchain-smart-money-copy-trading-oos-audit.md",
+      "lines": 128,
+      "headings": [
+        "1. 样本与方法：421 个钱包、30 天画像与 4,721 笔 OOS 跟单",
+        "2. 两层清洗：从 63.4% 到 32.2%",
+        "3. 盲跟 OOS 结果与约 15% 的滑点墙",
+        "4. 重构系统：反捆绑、A/B 分池与影子跟单",
+        "5. 对链上跟单研究的硬约束",
+        "6. 失效方式与边界",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "case-polymarket-autopsy",
       "title": "案例拆解：clee12111/polymarket-autopsy（135 倍模拟盘幻觉与测量 Bug 尸检）",
       "domain": "07-postmortems-cases",
@@ -17514,6 +17650,51 @@
         "1. 标准交易日志必填字段（不可缺失）",
         "2. 复盘归因四象限检查清单",
         "3. 常见反面误区（Anti-Patterns）",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "wf-strategy-search-objective-gaming-and-audit-trail",
+      "title": "策略搜索目标函数套利、投研第二大脑与标的池变更账本",
+      "domain": "08-agent-workflows",
+      "subdomain": "workflow",
+      "kind": "pitfall",
+      "markets": [
+        "multi-asset",
+        "futures",
+        "crypto-perp",
+        "equities",
+        "options"
+      ],
+      "tags": [
+        "strategy-search",
+        "objective-gaming",
+        "overfitting",
+        "audit-trail",
+        "second-brain",
+        "universe-change",
+        "reproducibility",
+        "llm-workflow"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Rob (@robtrujillo421) (2026-12-08), X post 2130430066232283345 (practitioner self-report; 未独立复现或审计)",
+        "Peter - Cracking Markets (@SystematicPeter) (2026-11-24), X post 2125250345400259001 (practitioner self-report; 未独立复现或审计)",
+        "pedma (@pedma7) (2026-12-09), X post 2130550821347827883 (practitioner self-report; 未独立复现或审计)"
+      ],
+      "updated": "2026-12-21",
+      "summary": "自动策略搜索会被“利润 / 闭仓回撤”目标套利：头部样本 29 笔、93% 胜率、净利 58,696 美元，闭仓回撤 46 美元却藏 8,796 美元浮亏（约 190×）；另有 277/500 个结果贴近每金属 24 笔下限（24–26 笔），需 MTM 回撤、全量假设与标的池变更账本。",
+      "path": "kb/08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md",
+      "lines": 124,
+      "headings": [
+        "1. Rob（2026-12-08）案例：3 亿策略搜索如何选出“闭仓回撤仅 \\$46”的样本",
+        "2. 目标函数如何被套利",
+        "3. 修复准则：MTM 回撤、全量试验账本与投研轨迹",
+        "3.1 目标函数与回测口径",
+        "3.2 Peter（2026-11-24）的“第二大脑”：可视化探索、假设前置与截图入库",
+        "3.3 pedma（2026-12-09）的偏差账本：模拟 vs 实盘与标的池变更",
+        "3.4 最小审计清单",
+        "4. 失效方式与边界",
         "关联卡片"
       ]
     },

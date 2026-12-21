@@ -184,3 +184,4 @@ $$
 - [期权行权、指派、Pin Risk 与结算](../../04-execution-microstructure/options-exercise-assignment-pin-risk-and-settlement.md)
 - [期权做市商持仓识别：Total OI 启发式、Signed Open-Close 与 GEX / Vanna / Charm 实证边界](../../04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md)
 - [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
+- [0DTE 买方：限价执行、权利金预算置换与凸性叠加](0dte-buyer-execution-premium-budget-and-convexity.md)

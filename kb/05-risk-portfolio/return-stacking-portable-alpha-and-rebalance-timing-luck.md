@@ -13,7 +13,8 @@ sources:
   - "Corey Hoffstein, Daniel Justin Sibears & Nathan Faber (2019), Rebalance Timing Luck: The Difference between Hired and Fired, The Journal of Index Investing, 10(1), 27–36, DOI 10.3905/jii.2019.1.070"
   - "Corey Hoffstein, Nathan Faber & Steven Braun (2020-08), Rebalance Timing Luck: The (Dumb) Luck of Smart Beta, SSRN 3673910"
   - "Steven Braun, Corey Hoffstein, Roni Israelov & David Nze Ndong (2023), The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck, The Journal of Alternative Investments, 26(2), 60–74, DOI 10.3905/jai.2023.1.196；Newfound Research 评论 https://blog.thinknewfound.com/2019/11/the-dumb-timing-luck-of-smart-beta/"
-updated: 2026-12-13
+  - "Corey Hoffstein (@choffstein) (2026-11-24), X post 2125243401926746369 (practitioner self-report; 融资加点计算细节未披露)"
+updated: 2026-12-21
 summary: "同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。"
 ---
 
@@ -38,6 +39,8 @@ $$R_{\text{overlay}}^{\text{excess}} > s_{\text{fin}} + \frac{c_{\text{fee}}}{w_
 举个具体量级：全组合费率 $c_{\text{fee}} = 0.90\%$、叠加权重 $w_{\text{stack}} = 0.3$，则费率项折算到叠加腿上是 $0.90\%/0.3 = 3.0\%$；再加 $s_{\text{fin}} = 0.5\%$，门槛为 3.5% 的**超额**收益。这个数字比任何"长期年化"宣传都更能解释为什么高费率叠加产品在净收益上往往所剩无几——分散化策略的长期超额收益（从业者经验区间常在低个位数百分点）扣掉融资利差与按 $1/w_{\text{stack}}$ 放大的费率门槛后很容易被吃穿。
 
 相反，若用券商融资买入现货资产叠加（或总收益互换买现货），则 $r_f$ 不再抵消：你直接支付 $r_f + s_{\text{broker}}$，此时高利率环境会**直接**抬高门槛。这两条路径的差别，是 2022 年之后关于"叠加策略是否还成立"的争论里最常被混淆的一点。
+
+**期货融资加点实测对照**（practitioner 自述）：2021-10-31 至 2026-10-31，等权 2 年、5 年、10 年与长期（30 年）国债期货（long bond）梯子的成本为 SOFR+17–29bp，标普 500 期货为 SOFR+54–59bp，且成本随时间变化。作者据此认为更适合叠加（better place to stack），但提醒国债期货隐含做空期权属性，且对美国国债指数的跟踪误差更高。成本估算方法未披露，仅为单一 5 年窗口，不能外推到其他时期或所有债券期货梯子。
 
 $c_{\text{drag}}$ 常被忽略但真实存在：期货保证金占用降低了对核心资产的资金利用效率，而再平衡时核心与叠加腿的双向调仓会产生额外换手与税负（应税账户尤甚）。把它当作小项处理，等于把成本从方程里删掉而不是消除。
 
