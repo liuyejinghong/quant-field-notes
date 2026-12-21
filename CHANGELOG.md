@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（464 篇）
+## Unreleased · 2026-12-21（465 篇）
+
+- **新增（Drift V1 废弃退款金库尸检）**：`case-drift-v1-abandoned-refund-vault-2026`（Grok Build `grok-4.7` 筛查 11 条 X 线索放行 1 新建 + 1 并入；结合 Solana 主网 RPC 直查确认 `authority` 非 null 与金库余额近归零，补退役合约会计守恒与遗留资金清单）
+- **优化与去重（A 股 PIT 四路前视反例）**：`bt-ashare-pit-slow-variables-industry-and-universe-pitfalls` 合入 `AlphaPilotHQ/apilot` 四路对照与三条隐藏缺陷，`bt-point-in-time-and-corporate-actions` 改为准确短指针并修正 10.96 年 `34.6%` vs `26×` 自洽性误判
 
 - **新增（伽马入门、趋势 vs 期权凸性与中国期权对冲实证三卡）**：`found-gamma-positive-negative-primer` · `strat-trend-following-vs-options-gamma-convexity` · `strat-china-options-gamma-scalping-and-dealer-hedging`（伽马专题 #14–#25：厘清三层语义、纳入 F&H/Merton/Man 1M vs 3M 周期与兴证 Theta 三数并列勘误）
 - **优化与合入（3 张 GEX/0DTE/波动率曲面卡）**：补齐 SqueezeMetrics 四假设、QuantDaddy 24 年正负 GEX（含负 GEX 均值更高反直觉提示）、Cboe `0.04%–0.17%` 反面证据、同期 ES 换算对照与 Buis et al. (2024) 常态/压力不对称模拟

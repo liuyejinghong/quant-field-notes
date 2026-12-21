@@ -411,7 +411,7 @@
 - [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md): 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。
 - [Pine Script v6 计算语义与无重绘绘图上限规范](kb/06-research-systems/pine-script-v6-computation-and-drawing-specification.md): 汇总 Pine Script v6 布尔/短路惰性求值/动态请求语义破坏性变更与 64 plot counts、500 对象、100 polyline、10000/500 bar 偏移硬上限（xloc.bar_index 按保守 9,999 建模），并给出顶层预计算与 FIFO 定长绘图模板。
 
-### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [24]
+### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [25]
 - [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md): Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。
 - [案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击](kb/07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md): 用 S1→S5 五级消融阶梯、累计试验数 N 校正与平方根市场冲击模型，定量剥离加密量化回测中由成本低估、数据窥探和流动性容量制造的虚假夏普。
 - [学术争论尸检：复杂度之美（Kelly et al. vs 简约原则的高维岭回归边界）](kb/07-postmortems-cases/case-virtue-of-complexity-debate.md): 2024 年 JF 论文宣称参数量远超样本量的高维岭回归能提升美股择时样本外夏普，引发学界激烈反驳：后续复现揭示其收益高度依赖隐式杠杆波动率放大、极小样本窗口与正态特征生成假设。
@@ -422,6 +422,7 @@
 - [案例尸检：2007 年 8 月量化地震（拥挤多因子策略的连环去杠杆踩踏）](kb/07-postmortems-cases/case-quant-quake-2007.md): 2007 年 8 月初，在美股大盘风平浪静的情况下，众多高杠杆市场中性量化多因子基金因持仓高度重叠，遭遇单一玩家强平引发的 3 天 -20%~-30% 踩踏式回撤，随后迅速 V 型反转。
 - [案例尸检：加密 3/12 与 5/19 连环清算（宕机、API 限频与跨所脱锚下的风控失效）](kb/07-postmortems-cases/case-crypto-312-and-519-cascades.md): 2020 年 3 月 12 日与 2021 年 5 月 19 日加密暴跌中，永续合约连环强平引爆交易所撮合拥堵、API 限频、插针脱锚与保证金转账堵塞，暴露了纯理想化执行假设在极端拥堵下的全面失效。
 - [案例尸检：LUNA/UST 死亡螺旋（算法稳定币套利失效与链上预言机延迟教训）](kb/07-postmortems-cases/case-defi-luna-ust-depeg-2022.md): 2022 年 5 月算法稳定币 UST 脱离 1 美元锚定，因内生铸销机制在信心崩溃时触发 LUNA 无限增发死亡螺旋，同时多协议预言机喂价延迟被套利者掏空池子，一周蒸发逾 400 亿美元市值。
+- [案例尸检：Drift V1 废弃退款金库被抽空（2026，状态不变量破缺与退役入口盲区）](kb/07-postmortems-cases/case-drift-v1-abandoned-refund-vault-2026.md): Drift V1 停运约四年半后，未关闭的退款入口叠加领取后内部余额未清零，使约 54 万 USDC 遗留金库被反复申领抽空；退役合约同样受会计守恒与升级权限治理约束。
 - [案例尸检：大宗商品交割与逼空双极值（2020 WTI 负油价与 2022 LME 镍逼空撤单）](kb/07-postmortems-cases/case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022.md): 两次极值分别击穿两个假设：原油证明价格可以为负、对数正态定价会整体崩溃；LME 镍证明交易所可以追溯撤单，使跨场所套利的对冲腿变成裸敞口。
 - [案例尸检：2009 动量崩盘与 Daniel-Moskowitz 动态波动率缩放补救](kb/07-postmortems-cases/case-momentum-crash-2009.md): 2009 年 3–5 月美股危机见底反弹时，传统赢家减输家动量组合因做空高 Beta 崩盘股暴亏逾 40%；Daniel & Moskowitz 揭示其期权性左尾结构并提出动态波动率缩放补救，使夏普几乎翻倍。
 - [案例尸检：2022 英国 LDI 与金边债危机（久期杠杆、保证金螺旋与临时购债）](kb/07-postmortems-cases/case-ldi-gilt-crisis-2022.md): 2022-09-23 至 2022-10-14 英国 LDI-PI 部门净卖出超 £36bn 金边债，BoE 于 2022-09-28 至 10-14 买入 £19.3bn；杠杆久期缺口在收益率上行时触发保证金—抛售正反馈，教训是久期、杠杆与抵押品须联合压测。

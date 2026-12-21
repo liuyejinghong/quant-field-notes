@@ -13,6 +13,7 @@ sources:
   - "akfamily/akshare（MIT，23,800 stars，pushed 2026-12-19）源码审计：index/index_cons.py（L87–120, L126–157, L160–193）、stock/research/stock_industry_sw.py（L17–43）、index/index_sw.py（L38–93）"
   - "microsoft/qlib（MIT，51,198 stars，pushed 2026-12-09）源码审计：qlib/data/pit.py（L24–60, L62–71）、scripts/data_collector/pit/{README.md,collector.py}（L95–166, L202–203, L227–239, L241–242）、scripts/data_collector/cn_index/collector.py（L20–26, L123–180）、scripts/data_collector/index.py（L204–236）"
   - "Elio｜量化交易实战 (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（从业者经验法则，非同行评审）"
+  - "AlphaPilotHQ/apilot（Apache-2.0，156 stars，pushed 2026-12-21）源码与文档审计：examples/consumer_tech.ipynb、src/apilot/strategies/backtest.py、constant.py、datafeed/universe.py、bars.py、docs/reference.md、DATA_KNOWN_ISSUES.zh-CN.md、README.md（四路数字为作者 notebook 自报，未独立重跑）"
 updated: 2026-12-21
 summary: "A 股最隐蔽的前视不在算子而在慢变量：用 2021 申万表回填 2014–2020、按报告期取财报、用最新指数成分或当前 ST 名称倒推历史；必须双时态行业映射、ann_date as-of、历史成分与状态表，并正确区分 PE 排序陷阱与 EP 口径。"
 ---
@@ -112,6 +113,42 @@ TTM 盈利必须按公告日滚动拼接，不能用未来季度或重述后的�
 - `akshare` 的 `index_stock_cons`（`index_cons.py` L87–120）文档字符串为“最新股票指数的成份股目录”，抓取新浪的最新技术成分；`index_stock_cons_csindex`（L126–157）文档字符串为“最新指数的成份股”，读取中证指数公司当前的 `cons.xls`；`index_stock_cons_weight_csindex`（L160–193）文档字符串为“最新指数的成份股权重”，读取当前 `closeweight.xls`。三者都是**最新快照**，不能当作历史 PIT 成分区间。
 - `qlib` 的 `scripts/data_collector/cn_index/collector.py`（L20–26、L123–180）使用中证指数 `cons.xls` 与公告检索 URL，解析调入/调出变更并生成 `symbol`/`date`/`type` 记录；`scripts/data_collector/index.py` L204–236 的 `parse_instruments` 可写出含 `symbol`、`start_date`、`end_date` 的区间文件。但仓库默认下载的数据包不在代码库中，其历史成分完整性未经验证，不能仅凭代码能力推断数据包已完整覆盖历史 CSI 成分。
 - 指数规则与生效日应直接以指数公司公告为准；任何把当前名单回填历史的做法都会产生幸存者偏差，与[时点数据与公司行为卡](point-in-time-and-corporate-actions.md)同源。
+
+### AlphaPilotHQ/apilot 消费科技四路对照反例（作者自报，未独立重跑）
+
+AlphaPilotHQ/apilot（Apache-2.0，156 stars，pushed 2026-12-21）的 `examples/consumer_tech.ipynb` 以 2016-01-01 至 2026-12-16 为回测区间、本金 1,000,000，每周五调仓；筛选条件为 ROE > 0.05 且营收或盈利同比 > 0.05，按 8 个信号加权 `pct_cs` 之和的 score 取前 3 等权。**作者 notebook 自报**的四路对照结果如下（指标顺序为总收益 / 年化 / 最大回撤 / Sharpe，未独立重跑）：
+
+| 组合口径 | 总收益 | 年化 | 最大回撤 | Sharpe |
+| :--- | ---: | ---: | ---: | ---: |
+| Rules 20 picked | +2498% | +34.6% | -43.5% | 1.10 |
+| Hold 20 | +363% | +15.0% | -35.2% | 0.74 |
+| Rules CSI300 | +18% | +1.5% | -65.4% | 0.21 |
+| Hold CSI300 | +1% | +0.1% | -38.8% | 0.10 |
+
+三条隐藏缺陷解释了为何这组数字不能当作可实盘复制的 Alpha：
+
+1. **缺陷一**（事后选股）：20 只标的（notebook `PICKED`）是 2026 年事后挑选的消费与科技龙头，不是 2016 年时点可识别的股票池；用今天的已知赢家回填过去十年，天然剔除失败与退市公司，属于前视加幸存者偏差。
+2. **缺陷二**（全样本挑参）：策略权重是从同一 2016–2026 区间尝试过的 20 多个版本中挑出的最佳版本，未保留未查看的样本外区间，也未对同区间 20 多次版本择优做多重检验/试验数校正，存在明显回测过拟合风险。
+3. **缺陷三**（成本与口径缺失）：`constant.py` 的 `FRICTION_RATE=0.0003` 为单边手续费与滑点合计，`backtest.py` 的 `_record_fill` 按 `notional × friction_rate` 扣费，信号 bar 按 close 原子成交、零滑点，且不含 A 股印花税（仓库文档也明示默认值应替换为真实成本）；`bars.py` 的 `_split_adjusted` 按 splits 换算到今天股数口径，价格按送转/配股调整但不含现金分红，`docs/reference.md` 明示 A 股 `splits/cn` 含送股与配股、不含现金分红；CSI300 只是宽基对照，并非同行业消费科技时点池，`universe.py` 的 `_index_members` 读取 `index_members/cn.parquet` 的 `start`/`end` 区间并在 D 日取当时成分、过滤无日线标的，但 `DATA_KNOWN_ISSUES` 注明 `end` 当天已不是成分，且 A 股数据起点为 2015 年；`financials/cn` 按 `announced` 保留版本，但约 308 期报表未读出净利润，撤回重发报告的公告日偏晚，`splits/cn` 也不含破产重整转增，因此不能宣称拥有完整无缺口的 PIT 财务与公司行为数据。
+
+按 2016-01-01 至 2026-12-16 的真实日历天数复算，$26^{1/10.96}-1\approx 0.346$，年化 34.6% 与 10 年 26 倍自洽；同样 10.96 年口径下，4.63 倍对应约 15.0%，1.18 倍对应约 1.5%，四路数字内部彼此自洽（问题在选股与调参，不在复利算术）：
+
+```python
+from datetime import date
+
+days = (date(2026, 12, 16) - date(2016, 1, 1)).days
+years = days / 365.25
+assert round(years, 2) == 10.96
+for multiple, expected in [(26, 0.346), (4.63, 0.150), (1.18, 0.015)]:
+    cagr = multiple ** (1 / years) - 1
+    print(f"{multiple}x over {days} days ({years:.4f} years) -> {cagr:.2%}")
+    assert abs(cagr - expected) < 0.002
+assert abs(26 ** (1 / 10.96) - 1 - 0.346) < 0.001
+assert abs(4.63 ** (1 / 10.96) - 1 - 0.150) < 0.001
+assert abs(1.18 ** (1 / 10.96) - 1 - 0.015) < 0.001
+```
+
+**来源边界**：本卡不引用、亦未核验同名论文 `arXiv:2610.15488`（与该仓库的隶属关系未核实）；四路结果的通用 PIT、复权与幸存者偏差框架见[时点数据与公司行为卡](point-in-time-and-corporate-actions.md)。
 
 ## 5. A 股换手、成本与实盘准入补充边界
 

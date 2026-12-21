@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "b0a27e10ec622248",
-  "card_count": 464,
+  "fingerprint": "e6f755a853400beb",
+  "card_count": 465,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -36,7 +36,7 @@
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
       "en": "Postmortems & Empirical Case Studies",
-      "count": 24
+      "count": 25
     },
     "08-agent-workflows": {
       "zh": "AI 辅助量化工作流与护栏",
@@ -7555,12 +7555,13 @@
         "《上海证券交易所股票上市规则（2026年4月修订）》（上证发〔2026〕42号，2026-04-24 发布并施行）",
         "akfamily/akshare（MIT，23,800 stars，pushed 2026-12-19）源码审计：index/index_cons.py（L87–120, L126–157, L160–193）、stock/research/stock_industry_sw.py（L17–43）、index/index_sw.py（L38–93）",
         "microsoft/qlib（MIT，51,198 stars，pushed 2026-12-09）源码审计：qlib/data/pit.py（L24–60, L62–71）、scripts/data_collector/pit/{README.md,collector.py}（L95–166, L202–203, L227–239, L241–242）、scripts/data_collector/cn_index/collector.py（L20–26, L123–180）、scripts/data_collector/index.py（L204–236）",
-        "Elio｜量化交易实战 (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（从业者经验法则，非同行评审）"
+        "Elio｜量化交易实战 (2026-12-19)《A股量化入门实战（二）：因子挖掘，Alpha158、Alpha101 和自动挖因子到底怎么用》（从业者经验法则，非同行评审）",
+        "AlphaPilotHQ/apilot（Apache-2.0，156 stars，pushed 2026-12-21）源码与文档审计：examples/consumer_tech.ipynb、src/apilot/strategies/backtest.py、constant.py、datafeed/universe.py、bars.py、docs/reference.md、DATA_KNOWN_ISSUES.zh-CN.md、README.md（四路数字为作者 notebook 自报，未独立重跑）"
       ],
       "updated": "2026-12-21",
       "summary": "A 股最隐蔽的前视不在算子而在慢变量：用 2021 申万表回填 2014–2020、按报告期取财报、用最新指数成分或当前 ST 名称倒推历史；必须双时态行业映射、ann_date as-of、历史成分与状态表，并正确区分 PE 排序陷阱与 EP 口径。",
       "path": "kb/03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md",
-      "lines": 147,
+      "lines": 184,
       "headings": [
         "1. 申万 2021 行业切换与双时态行业中性化",
         "切换事实与来源等级",
@@ -7573,6 +7574,7 @@
         "3. PE 负值、TTM 断崖与 EP 替代",
         "4. 股票池 PIT 硬掩码：次新、ST、停牌与指数成分",
         "指数成分与行业接口的时点边界",
+        "AlphaPilotHQ/apilot 消费科技四路对照反例（作者自报，未独立重跑）",
         "5. A 股换手、成本与实盘准入补充边界",
         "6. 失效边界与反面证据",
         "关联卡片"
@@ -10844,7 +10846,7 @@
       "updated": "2026-12-17",
       "summary": "链上量化与 DeFi 交易的最大本金损失往往来自底层基建而非策略亏损：系统梳理 EIP-2612 离线签名授权钓鱼、稳定币黑名单冻结与脱锚、预言机陈旧/操纵、L2 排序器停机强制逃生舱、跨链桥信任模型及蜜罐代币排雷清单。",
       "path": "kb/04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md",
-      "lines": 94,
+      "lines": 95,
       "headings": [
         "1. 钱包授权与签名安全（ERC-20 Approval & EIP-2612 Permit）",
         "2. 稳定币三类架构风险：脱锚、冻结与银行传导",
@@ -17079,7 +17081,7 @@
       "updated": "2026-12-19",
       "summary": "JELLY 用碎片化现货污染预言机，把巨亏空头转嫁给共享抵押的 HLP；10·11 全网约 190–200 亿美元爆仓中，Binance 盘内 USDe 砸至 0.65 美元而链上近 1 美元，内部价折算抵押品触发被动加杠杆级联。",
       "path": "kb/07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md",
-      "lines": 150,
+      "lines": 151,
       "headings": [
         "1. 案例事实与关键数据",
         "1.1 案例一：2025-03-26 Hyperliquid JELLY 预言机围猎 HLP",
@@ -17407,7 +17409,7 @@
       "updated": "2026-12-10",
       "summary": "2022 年 5 月算法稳定币 UST 脱离 1 美元锚定，因内生铸销机制在信心崩溃时触发 LUNA 无限增发死亡螺旋，同时多协议预言机喂价延迟被套利者掏空池子，一周蒸发逾 400 亿美元市值。",
       "path": "kb/07-postmortems-cases/case-defi-luna-ust-depeg-2022.md",
-      "lines": 70,
+      "lines": 71,
       "headings": [
         "1. 事故经过与关键数据",
         "2. 根因解剖",
@@ -17415,6 +17417,56 @@
         "2.2 链上与链下基础设施瓶颈放大恐慌",
         "2.3 忽略“稳定币非恒定 1 美元”与预言机边界条件",
         "3. 可迁移的工程与风控铁律",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "case-drift-v1-abandoned-refund-vault-2026",
+      "title": "案例尸检：Drift V1 废弃退款金库被抽空（2026，状态不变量破缺与退役入口盲区）",
+      "domain": "07-postmortems-cases",
+      "subdomain": "defi-security",
+      "kind": "case-study",
+      "markets": [
+        "crypto-spot",
+        "defi"
+      ],
+      "tags": [
+        "postmortem",
+        "defi",
+        "solana",
+        "refund-vault",
+        "accounting-invariant",
+        "state-machine",
+        "upgrade-authority",
+        "abandoned-contract",
+        "onchain-forensics"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "[D1] Solana Mainnet RPC 直查（2026-12-21，slot 484221619–484221621；公开主网 RPC 端点 https://api.mainnet-beta.solana.com）",
+        "[D2] Ben | Circular.fi（@bencirc），Drift V1 退款金库事件时间线与机制分析（2026-12-17），原帖 https://x.com/bencirc/status/2133603439007666499 与 https://x.com/bencirc/status/2133651105376796874",
+        "[D3] Anceta Research (2026-12-17), Two sets of wallets emptied Drift's old vault. Neither has moved the money since, https://anceta.com/research/drift-v1-refund-vault-540k-traced",
+        "[D4] PandaSecurity (2026-12-17), Drift v1 Exploit: Refund Bug Drains 540,096 USDC, https://www.panda-security.xyz/blog/drift-v1-refund-claim-balance-drain",
+        "[D5] AiCoin/BlockBeats (2026-12-15), Drift, which will be shut down in five years, and Solana..., https://www.aicoin.com/en/article/562857"
+      ],
+      "updated": "2026-12-21",
+      "summary": "Drift V1 停运约四年半后，未关闭的退款入口叠加领取后内部余额未清零，使约 54 万 USDC 遗留金库被反复申领抽空；退役合约同样受会计守恒与升级权限治理约束。",
+      "path": "kb/07-postmortems-cases/case-drift-v1-abandoned-refund-vault-2026.md",
+      "lines": 343,
+      "headings": [
+        "1. 事件与链上时间线",
+        "停运背景与资金规模",
+        "关键时间线（UTC）",
+        "两套归集钱包 vs 单一剧本叙事",
+        "链上直查状态与升级权限冲突",
+        "公开回应与警告",
+        "2. 机制解剖：退款状态机的不变量破缺",
+        "状态机与资金流示意",
+        "正确的会计守恒不变量",
+        "3. 与存量案例的边界对比",
+        "4. 工程防护：协议退役与遗留资金检查清单",
+        "5. Python 验算：守恒不变量单元测试与资金对账",
+        "6. 边界、未独立确认项与反面证据",
         "关联卡片"
       ]
     },
@@ -17599,7 +17651,7 @@
       "updated": "2026-12-10",
       "summary": "2012 年 Knight Capital 因复用废弃功能开关且 8 台路由服务器漏部署 1 台，开盘 45 分钟内向纽交所狂发数百万笔错单亏损 4.4 亿美元并濒临破产。",
       "path": "kb/07-postmortems-cases/case-knight-capital-2012.md",
-      "lines": 73,
+      "lines": 74,
       "headings": [
         "1. 事故经过与关键数据",
         "2. 根因解剖",

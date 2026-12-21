@@ -68,3 +68,4 @@ Terra 链每日铸销额度受协议参数上限（Tobin Tax 与每日铸造池�
 - [链上数据分析与监控](../04-execution-microstructure/onchain-data.md)
 - [案例尸检：FTX 2022 暴雷（对手方风险）](case-ftx-2022-counterparty-risk.md)
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
+- [案例尸检：Drift V1 废弃退款金库被抽空（2026）](case-drift-v1-abandoned-refund-vault-2026.md)

@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **Grok Build（`grok-4.7`）11 条 X 线索初筛入库（2/11 通过，全库 464 张 → 465 张，`STYLES.md` 100% 覆盖）**：
+  - `case-drift-v1-abandoned-refund-vault-2026`（新建）：2026-12-17 Drift V1 废弃退款金库 540,258.53→162.10 USDC（2026-12-21 主网 RPC 直查 `0.003021 USDC`），证实 `authority = FdtiepBtP98oU2uPNgAzUoGwggUDdRXwJH2KJo3oUaix` 非 null，解剖会计守恒破缺与退役入口盲区（4 张双向互链）。
+  - `bt-ashare-pit-slow-variables-industry-and-universe-pitfalls`（合入）：新增 `AlphaPilotHQ/apilot` `consumer_tech.ipynb` 四路前视对照反例与三条隐藏缺陷；并去重修正 `bt-point-in-time-and-corporate-actions` L35 对 10.96 年 `34.6%` 年化与 `26×` 的自洽性误判。
+
 - **2026-12-21** `[expand]`：完成 **伽马 / 正伽马 / 负伽马专题扫库（#14–#25，全库 461 张 → 464 张，`STYLES.md` 100% 覆盖）**：
   - `found-gamma-positive-negative-primer`（新建，#14–#15）：从零讲清 Gamma 三层语义（期权希腊字母 / 头寸多空曲率 / 做市商净伽马四格对冲方向），隔离社媒未核验点位。
   - `strat-trend-following-vs-options-gamma-convexity`（新建，#21–#23）：Delta 复制映射、Merton (1981) / Fung & Hsieh (2001) PMTS vs PTFS 跨式基石、Newfound 凸性 vs trading impact 分解与 Man Institute 1M/3M 测量周期反转（拆分实盘 SG Trend 净值 vs 假设跨式测算）。

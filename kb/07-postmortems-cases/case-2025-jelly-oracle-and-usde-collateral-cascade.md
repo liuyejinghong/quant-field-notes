@@ -148,3 +148,4 @@ $$E' = E - d \cdot C_{\text{col}},\qquad L' = \frac{N}{E'} \quad \text{s.t.} \qu
 - [案例尸检：加密 3/12 与 5/19 连环清算](case-crypto-312-and-519-cascades.md)
 - [案例尸检：LUNA/UST 死亡螺旋](case-defi-luna-ust-depeg-2022.md)
 - [案例尸检：FTX 2022 暴雷（对手方风险）](case-ftx-2022-counterparty-risk.md)
+- [案例尸检：Drift V1 废弃退款金库被抽空（2026）](case-drift-v1-abandoned-refund-vault-2026.md)
