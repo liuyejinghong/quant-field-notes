@@ -9,8 +9,9 @@ tags: [cvd, delta, order-flow, absorption, taker-volume, microstructure]
 evidence: empirical
 sources:
   - "Easley, D., López de Prado, M., & O'Hara, M. (2012), Flow Toxicity and Liquidity in a High-Frequency World (VPIN)"
+  - "Donier, J. & Bouchaud, J.-P. (2015), Why Do Markets Crash? Bitcoin Data Offers Unprecedented Insights, PLOS ONE 10(10):e0139356, https://doi.org/10.1371/journal.pone.0139356"
   - "Practitioner order-flow & perp-vs-spot CVD divergence studies"
-updated: 2026-12-19
+updated: 2026-12-21
 summary: "Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。"
 ---
 
@@ -32,6 +33,8 @@ $$\text{Delta}_t = V_{\text{buy}, t} - V_{\text{sell}, t}, \quad \text{CVD}_t = 
 | **Tick Rule / BVC（Bulk Volume Classification）** | 近似估计 | 高频震荡盘整期分类误差显著增大 |
 | **仅 OHLCV 估算（如 `(C-L)-(H-C)` 拆分）** | **粗糙代理** | 上下影线剧烈时与真实 Taker Delta 严重背离，不可当作真订单流 |
 
+逐笔方向口径、误差非零均值如何系统污染 CVD，以及 Tick Rule / Lee-Ready / BVC 的三方验算见 [交易方向分类：Tick Rule、Lee-Ready 与 BVC 的口径、误差传播与审计](trade-direction-classification-lee-ready-tick-bvc.md)。
+
 ```python
 # 严禁直接用绝对 CVD 做因子；应使用滚动净主动买卖占比（Order Flow Ratio）
 net_delta_ratio = delta.rolling(n).sum() / (volume.rolling(n).sum() + 1e-12)
@@ -49,7 +52,45 @@ delta_z = (delta - delta.rolling(m).mean()) / (delta.rolling(m).std() + 1e-12)
 
 ---
 
-## 3. 失效方式与反面证据
+## 3. 待验证替代机制：OTC 大单永续对冲、基差传导与平方根律下的“假吸收”
+
+> **口径声明**：本节的“OTC 大单永续对冲 → 基差传导现货 → 平方根律制造假吸收”是**待验证的替代生成过程假设**，用于解释 CVD 假吸收图形的一种可能来源，**不是** Donier & Bouchaud (2015) 的实证结论。
+
+**文献可核验部分**：Donier & Bouchaud (2015) 使用 MtGox 比特币逐笔成交与完整订单簿（2011-12 至 2014-01）研究 2013-04-10 数小时内跌超 50% 的闪崩，结论是买方流动性枯竭/买方缺失驱动，而非单看卖压本身；其 Eq.(4) 平方根冲击律为
+
+$$I(Q) \approx Y \cdot \sigma_d \cdot \sqrt{\frac{Q}{V_d}}$$
+
+其中 $Y$ 为量级 1 的无量纲常数，$\sigma_d$ 为日波动率，$V_d$ 为日成交量；边际冲击随母单量 $Q$ 递减。该文只能预测潜在崩盘幅度、不能预测发生时点；且这只是 MtGox 现货 BTC 样本的经验规律，不能当作永续、OTC 或所有极端行情的普适定理。
+
+**待验证的替代生成过程（假设）**：
+
+1. 机构需要大额卖出，直接在单一现货盘口砸出全部数量会留下明显冲击与 K 线痕迹；
+2. 先在永续建立空头对冲，对冲盘与基差变化沿套利链条传导到现货报价，由现货/永续挂单共同吸收第一波卖压；
+3. OTC 大单分批执行时，平方根律下每批的边际冲击递减——同样规模的后一批只再打低 $(\sqrt{n+1}-\sqrt{n})$ 比例的基准冲击，价格显得“砸不动了”；
+4. 图表上于是出现“主动卖 CVD 持续走低、价格却跌不动”的图案，与“巨额被动买盘在做 Absorption”几乎同形；若据此抄底，可能正好接走 OTC 剩单。
+
+**证伪与风控**：必须联合永续/现货基差、资金费率、跨所 CVD 与可见 OTC/链上流量核对；缺少基差与跨市场流向证据时，不能把“砸不动”归因于 OTC 对冲（同样不能排除真实被动买盘）。平方根律下的边际递减本身只是假设算例，不代表任何真实机构执行曲线。
+
+```python
+import math
+
+base = 1.0  # 标定：1000 BTC 基准冲击 = 1.00% = 100 bp
+
+def impact_bp(q_btc):
+    return base * 100.0 * math.sqrt(q_btc / 1000.0)
+
+for a, b in [(1000, 2000), (4000, 5000)]:
+    inc = impact_bp(b) - impact_bp(a)
+    rel = inc / impact_bp(a) * 100.0
+    print(f"{a}->{b} BTC: I({a})={impact_bp(a):.2f}bp I({b})={impact_bp(b):.2f}bp 增量={inc:.2f}bp 相对前{a}BTC累计冲击={rel:.2f}%")
+print("sqrt(2)-1 =", round((math.sqrt(2) - 1) * 100, 2), "% ; sqrt(5)-sqrt(4) =", round((math.sqrt(5) - 2) * 100, 2), "%")
+```
+
+算例输出：1000→2000 BTC 的增量约 41.42 bp（占基准冲击 $(\sqrt{2}-1)\approx 41.42\%$）；4000→5000 BTC 的增量约 23.61 bp（$(\sqrt{5}-\sqrt{4})\approx 23.61\%$），仅相当于前 4000 BTC 累计冲击（200 bp）的 11.80%；若与前一批 3000→4000 BTC 的增量 26.79 bp 相比则约 88.1%（分母不可混用）。同一份“砸不动”的图形在两种机制下无需区分即可被误读，这是假吸收陷阱的算术根源。
+
+---
+
+## 4. 失效方式与反面证据
 
 - **跨交易所对冲污染单市场 CVD**：做市商与套利者常在 A 交易所市价吃单平仓或对冲，同时在 B 交易所或期权端挂被动单，导致单一交易所的 CVD 出现持续“单边背离”，实则毫无方向性预测能力。
 - **累积误差漂移（Non-Stationarity）**：CVD 是非平稳累积序列，随时间推移绝对值受早期累积影响；做量化因子时严禁直接用绝对 CVD 水平，必须使用**滚动窗口净 Delta 占比**（如 $\sum_{d} \text{Delta} / \sum_{d} V$）或对 CVD 做滚动 Z-Score 标准化。
@@ -66,6 +107,7 @@ delta_z = (delta - delta.rolling(m).mean()) / (delta.rolling(m).std() + 1e-12)
 
 ## 关联卡片
 
+- [交易方向分类：Tick Rule、Lee-Ready 与 BVC 的口径、误差传播与审计](trade-direction-classification-lee-ready-tick-bvc.md)
 - [VWAP、Anchored VWAP 与机构成交基准偏离](vwap-and-anchored-vwap.md)
 - [订单簿失衡（OBI）策略](../02-strategies/market-microstructure/order-book-imbalance.md)
 - [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)
@@ -74,3 +116,4 @@ delta_z = (delta - delta.rolling(m).mean()) / (delta.rolling(m).std() + 1e-12)
 - [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](../04-execution-microstructure/l3-mbo-iceberg-detection-and-passive-absorption.md)
 - [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](../05-risk-portfolio/intraday-prop-risk-dll-flat-overnight-and-session-gating.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)
+- [市场冲击理论：Kyle's Lambda、Amihud 非流动性与平方根冲击定律](../04-execution-microstructure/market-impact-kyle-amihud-sqrt.md)

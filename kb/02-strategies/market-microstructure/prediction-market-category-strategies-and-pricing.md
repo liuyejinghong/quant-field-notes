@@ -12,7 +12,8 @@ sources:
   - "Bürgi, C., Deng, W. & Whelan, K. T. (2025/2026). *Makers and Takers: The Economics of the Kalshi Prediction Market.* SSRN 5502658 / CESifo Working Paper (2026-01-27)"
   - "Snowberg, E. & Wolfers, J. (2010). *Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions?* Journal of Political Economy, 118(4), 723–746."
   - "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards"
-updated: 2026-12-10
+  - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+updated: 2026-12-21
 summary: "系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。"
 ---
 
@@ -51,7 +52,9 @@ Jonathan Becker（SSRN 7217640，覆盖 2021-06 至 2025-11-25 已结算且名�
 
 ---
 
-## 2. Polymarket 官方分类费率与流动性激励约束
+## 2. 官方费率与流动性激励约束
+
+### 2.1 Polymarket 分类费率与激励
 
 任何策略在 Polymarket 落地前必须先过官方费率公式（`docs.polymarket.com`，2026-12-10 核实）：
 
@@ -66,6 +69,54 @@ $$\text{fee} = C \times \text{feeRate} \times p(1 - p)$$
 | **Geopolitics（地缘政治）** | **`0`** | `$0` | **免手续费市场不产生 Maker/Taker 返佣** |
 
 **核心工程含义**：在 `feeRate = 0.05` 的品类里，50¢ 附近主动吃单（Taker）隐含单边 `1.25¢` 摩擦（占本金 `2.5%`），足以击穿绝大多数微弱 Alpha——此类品类原则上**只能走被动限价（`post-only`）**，或结合 **Liquidity Rewards** 平方评分函数 $S(v, s) = \left(\frac{v - s}{v}\right)^2 b$ 赚取做市补贴（详见 [预测市场 CLOB 做市](prediction-market-clob-market-making.md)）。
+
+### 2.2 Kalshi 官方费率（2026-07-07 生效）
+
+Kalshi 官方费率表（effective 2026-07-07）给出两条按价格凹化的公式（`M` 为 series 级乘数，`C` 为成交张数，`P` 为成交价）：
+
+- **Taker 费**（仅对立即与订单簿挂单撮合的订单收取）：`round up(M * 0.07 * C * P * (1-P))`
+- **Maker 费**（仅对 resting 订单成交时收取）：`round up(M * 0.0175 * C * P * (1-P))`
+- **Taker 的 `M` 默认 `1`**（未列名 series 仍按标准公式 `round up(0.07*C*P*(1-P))` 收费）；**Maker 的 `M` 默认 `0`**（免费），除非费率表对该 series 另行列出；无 settlement fee 与 membership fee。费用按官方公式向上取整到分；按订单还是按 fill 取整官方 PDF 未明确，部分成交须实测。
+
+| Series 举例 | Taker `M` | Maker `M` | 含义 |
+| :--- | ---: | ---: | :--- |
+| 默认（未列名 series） | `1` | `0` | taker 按标准公式收费，maker 免费 |
+| `KXBTCMAX150` | `1` | `1` | 双边均按公式收费 |
+| `KXMVECombos` | `1` | `2` | Taker `M=1`；Maker 为 taker 的 50%（`$0.04–$0.88`，对应系数 `0.035`，即 Maker `M=2`）；若引用官方 PDF 扁平列序，其列序为 `Maker, Taker`，以官方网页版费率说明为准 |
+| `KXFED` / `KXCPIYOY` | `1` | `1` | 双边均按公式收费（官方 PDF 为 `1/1`） |
+| `KXBTCY` / `KXETHY` 等官方全免系列 | `0` | `0` | 免费 |
+
+**向上取整的规模差异**（`P=0.50`、`M=1`；示例将 `C=1` 视为逐张 fill 口径，实际按订单还是按 fill 取整未明确）：
+
+- `C=100` 单笔：taker 原始费 `0.07 × 100 × 0.25 = $1.75` → 取整后 `$1.75`（`1.75¢/张`）；maker 原始费 `0.0175 × 100 × 0.25 = $0.4375` → 向上取整 `$0.44`。
+- `C=1` 逐张：taker 原始费 `0.07 × 1 × 0.25 = $0.0175` → 向上取整 `$0.02/张`（100 张拆成逐张成交合计 `$2.00`，比单笔 100 张的 `$1.75` 贵 `$0.25`）；maker `$0.01/张`。
+
+**盈亏平衡算例**（`C=100`、`P=0.50`、`M=1`，本金 `$50`）：3 个回合、每回合 2 次吃单共 6 次 taker fill，手续费 `6 × $1.75 = $10.50`（占本金 21%）；若每回合需跨 1¢ 价差成交（隐含假设：价差 1¢、每次吃单付半价差 0.5¢，每回合 2 次吃单合计 1¢），3 回合价差成本 `3 × 100 × $0.01 = $3.00`（6%）；合计 `$13.50`，占本金 **27%**。即每回合需覆盖 `$4.50`（本金 9%）的毛优势才能打平，不计价差时每回合需 7%（`$3.50`）。另外，maker 免费只对默认 `M=0`（未列名）的 series 成立：列名 series 如 `KXBTCMAX150` 在 `M=1` 时 100 张 50¢ 的 maker 费为 `$0.44`，并非永久免费。费率表随日期与 series 更新，上线前必须复核实时 schedule。
+
+```python
+import math
+
+def round_up_cent(x):
+    return math.ceil(round(x * 100, 9)) / 100.0
+
+def taker_fee(M, C, P):
+    return round_up_cent(M * 0.07 * C * P * (1 - P))
+
+def maker_fee(M, C, P):
+    return round_up_cent(M * 0.0175 * C * P * (1 - P))
+
+print("taker M=1 C=100 P=0.50 =", taker_fee(1, 100, 0.50))
+print("maker M=1 C=100 P=0.50 =", maker_fee(1, 100, 0.50))
+print("taker M=1 C=1   P=0.50 =", taker_fee(1, 1, 0.50))
+fees = 6 * taker_fee(1, 100, 0.50)
+spread = 3 * 100 * 0.01
+principal = 100 * 0.50
+print("6 fills fees =", fees, "spread =", spread, "total =", fees + spread)
+print("total pct = %.1f%%" % ((fees + spread) / principal * 100))
+print("breakeven per round pct = %.1f%% ; no spread pct = %.1f%%" % ((fees + spread) / 3 / principal * 100, fees / 3 / principal * 100))
+```
+
+验算输出：taker `M=1, C=100` 为 `$1.75`、maker 为 `$0.44`、`C=1` taker 为 `$0.02`；6 次吃单手续费 `$10.50` + 3 回合 1¢ 价差 `$3.00` = `$13.50`，占 `$50` 本金 27.0%；每回合打平毛优势 9.0%，无价差时 7.0%。
 
 ---
 

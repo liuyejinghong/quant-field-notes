@@ -13,7 +13,7 @@ sources:
   - "Oxford-Man Institute Empirical Studies on Passive Fill Probability vs. Post-Fill Returns in Perpetual Swaps"
   - "QuestDB & ClickHouse Post-Trade Markout ASOF JOIN Engineering Patterns"
   - "External Public On-Chain Perp DEX Market-Making Ledger Observation (Anonymized, 4.5-day / 6,200+ fills sample)"
-updated: 2026-12-20
+updated: 2026-12-21
 summary: "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。"
 ---
 
@@ -74,7 +74,7 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 ## 5. 工程落地：构建生产级 Markout 审计管道
 
 1. **必须用原生主动成交标志，禁用启发式猜方向**：
-   - 在加密与衍生品交易所中，务必记录交易所原生推送的 `is_buyer_maker` / 主动方字段；使用 Lee-Ready 或 Tick Rule 推断方向在高频波动期会产生 10%–25% 的符号误判，足以扭曲整条 Markout 曲线。
+   - 在加密与衍生品交易所中，务必记录交易所原生推送的 `is_buyer_maker` / 主动方字段；使用 Lee-Ready 或 Tick Rule 推断方向在高频波动期可能产生约 10%–25% 的符号误判（从业经验估计，未获原文献准确率数字核验；分类口径与误差结构见 [交易方向分类](../09-indicators-factors/trade-direction-classification-lee-ready-tick-bvc.md)），足以扭曲整条 Markout 曲线。
 2. **用 `ASOF JOIN` 批量对齐多窗口中间价**：
    - 在 ClickHouse、QuestDB 或 DuckDB 中，用成交时间戳加上偏移量（如 `ts + INTERVAL 1 SECOND`）与 `mid_price` 流做向前 `ASOF JOIN`，避免 Python 循环逐笔查找导致千万级成交回溯卡死。
 3. **按条件切片归因，而不是只看全局均值**：
@@ -82,7 +82,31 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 
 ---
 
-## 6. 失效方式与常见陷阱
+## 6. 工程状态机模式：亏损速率熔断 vs 累计回撤水位熔断
+
+Markout 曲线的恶化往往先表现为持续的小幅负漂移，再演化为急性毒流。实盘护栏需要两种互补的熔断器：**亏损速率熔断（loss-velocity breaker）** 盯滚动窗口内的已实现亏损斜率，**累计回撤水位熔断（drawdown-level breaker）** 盯距高水位（HWM）的累计回撤水位。分层回撤与恢复路径的通用设计见 [分层回撤熔断机制 vs 净值曲线择时陷阱](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)。
+
+| 维度 | 亏损速率熔断 loss-velocity breaker | 累计回撤水位熔断 drawdown-level breaker |
+| :--- | :--- | :--- |
+| 触发量 | 滚动时间窗内已实现亏损 / 时间斜率（或窗口净亏损 ≤ 阈值） | 账户权益距 HWM 的回撤水位（$\text{Equity}/\text{HWM} - 1 \le -D$） |
+| 捕捉对象 | 急性失血、毒流爆发、Markout 短窗断崖 | 累计生存红线、长期结构性亏损 |
+| 主要盲区 | 低样本/低成交时噪声大，震荡行情易误触发 | 慢速持续失血可能长期不过阈值；HWM 虚高会扭曲水位 |
+| 最小样本 / 时间窗下限 | 同时满足最小成交笔数 $N_{\min}$ 与最短时间窗 $T_{\min}$ 才评估斜率，低于下限不触发；无自身成交是常态，样本不足时弃权并保持当前状态 | 至少覆盖最小回合数或最短运行时间，避免首笔成交即触发 |
+| 滞回与冷却 | 触发后进入冷却期 $T_{\text{cool}}$（降速或暂停挂新单）；触发阈值与解除阈值分离 | 触发降档后，回到阈值上方需先满足滞回带，不因单次反弹直接复位 |
+| 显式恢复条件 | 冷却结束后，需至少一个不重叠的新窗口满足亏损速率回落阈值且样本量重新达标，才逐级恢复 | 需权益回升至滞回带上方并完成人工或自动核查，才解除降档；L3 红线的恢复必须人工授权 |
+
+状态机实现要点（`NORMAL → REDUCE → HALT → COOLING → RAMP → NORMAL`）：
+
+1. **先检查样本下限，再评估速率**：$N < N_{\min}$ 或 $\Delta T < T_{\min}$ 时返回“样本不足”而不是“安全”；冷却与恢复同样要求重新积累最小样本。
+2. **第一触发者优先**：两类熔断并行评估、取更严格的状态；低成交时段由水位熔断兜底，急跌时段由速率熔断提前降速。
+3. **禁止自动直跳回 NORMAL**：从 HALT 恢复必须经 COOLING 与显式恢复事件（重新达标的新窗口/人工确认），并记录带时间戳的状态迁移日志；进程重启不得重置状态。
+4. **区分「无自身成交」与「数据断流」**：无自身成交（滚动窗口内成交笔数 $N=0$ 或样本不足）是常态，速率熔断应返回「样本不足/弃权」并保持当前状态，不能当作数据故障永久停挂；而行情心跳超时、盘口/中间价陈旧或权益/成交账本断流属于数据故障，走 fail-safe——标记未知、暂停新挂单并告警，恢复后按冷却与恢复条件回到正常，避免死锁在 HALT。
+5. **快慢指标互补**：仅用已实现亏损会滞后于库存浮亏（亏损尚未平仓时速率熔断看不到），可加入 mark-to-mid 或短窗 Markout 作为快腿，与已实现亏损共同评估滚动斜率；快腿同样须按数据新鲜度校验，避免陈旧中间价触发假熔断。
+6. **阈值按账户校准**：最小样本、窗口、冷却时长与阈值均由账户波动、成交量与风险预算标定，上面的符号只是工程骨架，不是普适常数。
+
+---
+
+## 7. 失效方式与常见陷阱
 
 - **用本地慢盘口 `Mid-Price` 算 Markout 造成自欺**：在小所或链上 DEX 上，成交后 500ms 本地盘口还没来得及跟跌，表面看 Markout 为正；一旦对齐高流动性主场（如币安现货/永续）的同步中间价，才发现成交瞬间就已经亏了 2 bps。
 - **忽略撤单失败（Cancel-Reject）的幸存偏差**：盘口剧烈跳动时，你发出撤单但因网络抖动被拒绝而被动成交的那批单子，往往贡献了全场最毒的负 Markout，必须在审计中单独标红归类。
@@ -105,3 +129,4 @@ $$\text{MO}(\Delta t) = \underbrace{s \cdot \frac{P_{\text{mid}}(t_0) - P_{\text
 - [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md)
 - [被动追价执行微结构与 Maker-to-Taker 最优切换](limit-chasing-and-maker-to-taker-optimal-switching.md)
 - [PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配](metric-xyz-propamm-markout-lp-economics.md)
+- [分层回撤熔断机制 vs 净值曲线择时陷阱](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)

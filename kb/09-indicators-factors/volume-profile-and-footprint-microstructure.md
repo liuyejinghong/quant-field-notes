@@ -94,5 +94,6 @@ Footprint 将单根 K 线内部每个价位拆分为 **主动卖（Bid 成交，
 - [知情交易概率 PIN/VPIN 与订单流毒性预警](../04-execution-microstructure/vpin-and-order-flow-toxicity.md)
 - [Maker-First 被动限价执行与逆向选择](../04-execution-microstructure/maker-first-and-adverse-selection.md)
 - [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](../04-execution-microstructure/l3-mbo-iceberg-detection-and-passive-absorption.md)
+- [交易方向分类：Tick Rule、Lee-Ready 与 BVC 的口径、误差传播与审计](trade-direction-classification-lee-ready-tick-bvc.md)
 - [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推证伪](../02-strategies/multi-asset/market-intraday-momentum-first-to-last-half-hour.md)
 - [加密永续合约强平瀑布与去杠杆后流动性反弹](../02-strategies/crypto/crypto-liquidation-cascade-reversal.md)

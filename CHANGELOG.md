@@ -2,7 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-21（466 篇）
+## Unreleased · 2026-12-21（467 篇）
+
+- **新增（交易方向分类基础卡）**：`ind-trade-direction-classification-lee-ready-tick-bvc`（Lee–Ready / Tick Rule / BVC 口径、CPS 2015 排序、交易所原生 taker 字段校验与 CVD/Footprint/VPIN 污染审计）
+- **加厚（5 张实战核心旗舰薄卡 → 148–173 行）**：`bt-trade-loss-forensics` · `exec-maker-first-and-adverse-selection` · `exec-vpin-and-order-flow-toxicity`（补 Andersen–Bondarenko 2014 争鸣） · `risk-var-cvar-and-stress-testing`（修正 Fissler–Ziegel 2016 联合可引出归因） · `sys-crypto-factor-layer`（补 Schmeling 2026 Crypto Carry 与动态资金费契约）
+- **优化（4 组 X 私域实战补丁）**：CVD 平方根假吸收替代机制、Kalshi 2026-07-07 官方费率表（含 3 回合 27% 算例）、UMA 争议风控提示与做市亏损速率熔断状态机
 
 - **新增（Drift V1 废弃退款金库尸检）**：`case-drift-v1-abandoned-refund-vault-2026`（Grok Build `grok-4.7` 筛查 11 条 X 线索放行 1 新建 + 1 并入；结合 Solana 主网 RPC 直查确认 `authority` 非 null 与金库余额近归零，补退役合约会计守恒与遗留资金清单）
 - **优化与去重（A 股 PIT 四路前视反例）**：`bt-ashare-pit-slow-variables-industry-and-universe-pitfalls` 合入 `AlphaPilotHQ/apilot` 四路对照与三条隐藏缺陷，`bt-point-in-time-and-corporate-actions` 改为准确短指针并修正 10.96 年 `34.6%` vs `26×` 自洽性误判

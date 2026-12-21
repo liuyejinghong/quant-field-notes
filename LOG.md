@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-21** `[expand]`：完成 **实战强关联核心波次（1 新建 + 5 旗舰薄卡加厚 + 4 组 X 私域实战补丁，全库 466 张 → 467 张，`STYLES.md` 100% 覆盖）**：
+  - `ind-trade-direction-classification-lee-ready-tick-bvc`（新建）：Lee–Ready (1991)、Tick Rule、BVC (ELO 2012) 与 Chakrabarty–Pascual–Shkilko (2015) 口径及原生 `m`/`side` 误差向 CVD/Footprint/VPIN 污染分析。
+  - 加厚 5 张核心薄卡至 148–173 行：`bt-trade-loss-forensics`（对齐 `ethan-diagnose` M0–M7 真实契约与 Perold/WW/HM 来源）、`exec-maker-first-and-adverse-selection`（Glosten–Milgrom / A-S / Moallemi–Yuan 队列估值与挂单状态机）、`exec-vpin-and-order-flow-toxicity`（补 Andersen–Bondarenko 2014 与 ELO 往复争鸣）、`risk-var-cvar-and-stress-testing`（修正 Fissler–Ziegel 2016 联合可引出归因，补 RU 凸优化、Acerbi–Székely ES 回测与 BCBS d457）、`sys-crypto-factor-layer`（LT 2021 / LTW 2022 / SST 2026 Crypto Carry 与动态 `funding_interval_hours` 数据契约）。
+  - 4 组 X 私域实战补丁：`ind-cvd-and-order-flow-delta`（Donier–Bouchaud 2015 平方根冲击假吸收替代过程）、`strat-prediction-market-category-strategies-and-pricing`（Kalshi 2026-07-07 官方费率公式与 27% 三回合盈亏平衡）、`exec-polymarket-arbitrage-negrisk-and-oracle-risk`（UMA 旧标题争议风控提示并同步 Kalshi 官方费率）、`exec-markout-and-adverse-selection-audit`（亏损速率熔断 vs 水位熔断状态机）。
+
 - **2026-12-21** `[expand]`：完成 **X 18 条热门量化长文波次（11 条已在库免重复；#15 拼盘 Skip；净增 1 新卡 + 5 处存量合入，全库 465 张 → 466 张，`STYLES.md` 100% 覆盖）**：
   - `exec-metric-xyz-propamm-markout-lp-economics`（新建，#13）：Metric.xyz 官方文档确认主动池/费用三分/无时间锁改费率机制，隔离 `@zea2D_` 上线 42 天窗口下的 10s Markout 快照（分母/样本窗口分开标明）（`21.8%` 留存率、分母未披露、curator 无视 markout 拿分成）。
   - 精准合入 5 张存量卡：`llm-backtest-temporal-contamination-and-pit-evaluation`（#10 `arXiv:2611.18934v1` 75 篇交易测试 51% 零成本 + #11 Citadel GQS 记忆探针与截止后功效算术）、`llm-alpha-mining-process-audit-and-single-holdout`（#10 Man AHL AlphaTrend 好/坏/宽校准）、`turtle-donchian-breakout`（#1 加密海龟 179.2%→430.6% 与 56.2% 资金费 `practitioner-unverified`）、`outlier-dominated-returns-and-right-tail-verification`（#4 Rank IC 正但约 4 年累计 −74% 与 EVAA 空头右尾案例）、`monte-carlo-and-permutation-tests`（#17 跨币种 4H 块自助及 `20/20` 表面 p 值失效警示）。

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "e89c3a6ea69f3c08",
-  "card_count": 466,
+  "fingerprint": "863ff8a619723837",
+  "card_count": 467,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -46,7 +46,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 45
+      "count": 46
     }
   },
   "cards": [
@@ -940,12 +940,13 @@
         "Chernozhukov, V., Fernández-Val, I. & Galichon, A. (2010). Quantile and Probability Curves Without Crossing. Econometrica 78(3), 1093-1125.",
         "Romano, Y., Patterson, E. & Candès, E. J. (2019). Conformalized Quantile Regression. NeurIPS 32.",
         "Fissler, T. & Ziegel, J. F. (2016). Higher Order Elicitability and Osband's Principle. Annals of Statistics 44(4), 1680-1707.",
+        "Gneiting (2011)（ES 单独不可引出的前人结果，转述见 §4.4）",
         "Patton, A. J., Ziegel, J. F. & Chen, R. (2019). Dynamic Semiparametric Models for Expected Shortfall (and Value-at-Risk). Journal of Econometrics 211(2), 388-413."
       ],
       "updated": "2026-12-11",
       "summary": "OLS 只看条件均值且对单调变换不等变；分位数回归用 Pinball 损失直接估计任意条件分位（含尾部），对数收益分位可无损映射回价格，但极端分位样本稀疏，须交给 EVT 或共形校正。",
       "path": "kb/01-foundations/quantile-regression-caviar-and-tail-modeling.md",
-      "lines": 163,
+      "lines": 164,
       "headings": [
         "1. Pinball 损失：把“求一个条件分位”变成线性规划",
         "2. CAViaR：不做分布假设的动态尾部分位",
@@ -4908,16 +4909,19 @@
         "Becker, J. (2026). *The Microstructure of Wealth Transfer in Prediction Markets.* SSRN 7217640 / jbecker.dev; Jon-Becker/prediction-market-analysis (MIT), src/analysis/kalshi/maker_vs_taker_returns.py 源码审计",
         "Bürgi, C., Deng, W. & Whelan, K. T. (2025/2026). *Makers and Takers: The Economics of the Kalshi Prediction Market.* SSRN 5502658 / CESifo Working Paper (2026-01-27)",
         "Snowberg, E. & Wolfers, J. (2010). *Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions?* Journal of Political Economy, 118(4), 723–746.",
-        "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards"
+        "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards",
+        "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-21",
       "summary": "系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。",
       "path": "kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md",
-      "lines": 138,
+      "lines": 189,
       "headings": [
         "1. 微观实证基准与源码级防误读",
         "1.1 Kalshi 72.1M 笔成交实证（Becker, 2026 & Bürgi et al., 2025/2026）",
-        "2. Polymarket 官方分类费率与流动性激励约束",
+        "2. 官方费率与流动性激励约束",
+        "2.1 Polymarket 分类费率与激励",
+        "2.2 Kalshi 官方费率（2026-07-07 生效）",
         "3. 全品类定价公式与跨市场套利框架",
         "3.1 加密价格盘口（Crypto：One-Touch 障壁 / Digital Call / FDV 区间）",
         "3.2 体育与电竞（Sports & Esports）",
@@ -8510,18 +8514,29 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
-        "Perold (1988), The Implementation Shortfall: Paper versus Reality, JPM",
+        "Perold (1988), The Implementation Shortfall: Paper versus Reality, Journal of Portfolio Management 14(3):4–9, https://doi.org/10.3905/jpm.1988.409150",
         "John Sweeney (1985/1996), Maximum Adverse Excursion (MAE/MFE)",
         "Curtis Faith (2007), Way of the Turtle (Edge Ratio)",
+        "Wald & Wolfowitz (1940), On a Test Whether Two Samples are from the Same Population, Annals of Mathematical Statistics 11(2):147–162, https://doi.org/10.1214/aoms/1177731909",
+        "Hanley & McNeil (1982), The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve, Radiology 143(1):29–36, https://doi.org/10.1148/radiology.143.1.7063747",
         "López de Prado (2018), Advances in Financial Machine Learning (Purged K-Fold & Meta-Labeling)",
         "Companion open-source CLI & skill: https://github.com/liuyejinghong/trade-autopsy"
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-21",
       "summary": "实盘或回测出现亏损时，切忌凭直觉盲目改止损或加过滤；应先通过执行缺口对账、MAE/MFE 死因分型、入场优势比、插针审计、连亏聚簇与因果元标签定位真正病因。",
       "path": "kb/03-backtesting-validation/trade-loss-forensics.md",
-      "lines": 52,
+      "lines": 169,
       "headings": [
-        "七大诊断模块（先定病因，再谈改动）",
+        "脚本真实契约：M0–M7 总览",
+        "M0：数据卫生、交易经济与实盘对账",
+        "M1：MAE/MFE 五桶优先级与默认阈值",
+        "M2：Exit-Independent Entry Edge Ratio（E-Ratio）",
+        "M3：候选止损对账、同 bar 歧义与离场后追踪",
+        "M4：连亏聚簇游程检验、多域 Holm 与因果条件期望",
+        "M5：反向开仓 Whipsaw 归因矩阵",
+        "M6：因果门禁、Purged+Embargo K-Fold 与三层证据",
+        "M7：脚本另有 `worst_periods`",
+        "纯 stdlib Python 验算",
         "常见误诊与失效边界",
         "可执行配套工具与关联卡片"
       ]
@@ -10144,16 +10159,23 @@
       "evidence": "practitioner",
       "sources": [
         "Practitioner execution design notes (desensitized engineering heuristics; verify on target venue with paired taker baseline)",
-        "Cont, Stoikov & Talreja (2010) / Avellaneda & Stoikov (2008) limit-order execution & adverse selection literature"
+        "Glosten & Milgrom (1985), Bid, ask and transaction prices in a specialist market with heterogeneously informed traders, Journal of Financial Economics 14(1):71–100, https://doi.org/10.1016/0304-405X(85)90044-3",
+        "Avellaneda & Stoikov (2008), High-frequency trading in a limit order book, Quantitative Finance 8(3):217–224, https://doi.org/10.1080/14697680701381228",
+        "Moallemi & Yuan (2017), A Model for Queue Position Valuation in a Limit Order Book, SSRN 2996221 (working paper；首发 2016-12，修订 2017-06)",
+        "Cont, Stoikov & Talreja (2010), A stochastic model for order book dynamics（limit-order execution literature reference）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "对中高换手策略，将开仓与计划止盈由市价 Taker 切换为受控的 Maker-First 被动限价，可通过降费与少跨价差改善净收益，但须对未成交机会成本与逆向选择做配对回放验证，且保护性止损严禁改被动单。",
       "path": "kb/04-execution-microstructure/maker-first-and-adverse-selection.md",
-      "lines": 62,
+      "lines": 150,
       "headings": [
         "1. 适用边界：哪些单能做 Maker，哪些绝对不能",
         "2. 核心设计参数与权衡",
-        "3. 逆向选择陷阱、失效边界与配对评估方法",
+        "3. 微观结构机制：知情流、库存与队列位置",
+        "4. Maker vs Taker 盈亏平衡成交率",
+        "5. Post-Only → ACK → 重挂 → 撤单在途 → 超时回退状态机",
+        "6. 配对评估方法与失效边界",
+        "7. 纯 stdlib Python 验算",
         "关联卡片"
       ]
     },
@@ -10231,17 +10253,18 @@
         "QuestDB & ClickHouse Post-Trade Markout ASOF JOIN Engineering Patterns",
         "External Public On-Chain Perp DEX Market-Making Ledger Observation (Anonymized, 4.5-day / 6,200+ fills sample)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。",
       "path": "kb/04-execution-microstructure/markout-and-adverse-selection-audit.md",
-      "lines": 107,
+      "lines": 132,
       "headings": [
         "1. 精确定义与盈亏分解方程",
         "2. 四种典型 Markout 曲线形态与诊断含义",
         "3. 加密永续的硬核实证发现",
         "4. 反直觉实证模式：「高胜率但毛亏」的链上做市账本解剖",
         "5. 工程落地：构建生产级 Markout 审计管道",
-        "6. 失效方式与常见陷阱",
+        "6. 工程状态机模式：亏损速率熔断 vs 累计回撤水位熔断",
+        "7. 失效方式与常见陷阱",
         "关联卡片"
       ]
     },
@@ -11254,15 +11277,17 @@
       "sources": [
         "Polymarket/py-clob-client (MIT), py_clob_client/order_builder/{builder.py::create_order, get_order_amounts, ROUNDING_CONFIG; helpers.py::round_down/round_up/round_normal} 源码审计（gh api, 2026-12-10）",
         "ImMike/polymarket-arbitrage, core/cross_platform_arb.py::{MarketMatcher (L168/L299/L344), CrossPlatformArbitrageEngine.__init__ (L592-609)}、core/risk_manager.py::RiskConfig、config.yaml 源码审计（gh api 读码记录）",
-        "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）",
+        "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）",
         "FMZ Digest 10887, Polymarket 二元对冲套利：从思路到实盘的完整拆解, ianzeng123, https://www.fmz.com/digest-topic/10887（作者实盘/模拟自述，未经独立审计；Redeem 接口行为未独立核对官方文档）",
         "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 PR #5951（merged 2026-12-19）、#5967（open，Deposit Wallet reservation deadline）（状态截至 2026-12-20）",
-        "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码"
+        "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码",
+        "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+        "Practitioner public account of resolution-proposal behavior (@polymarketbet, 2026-12-19, https://x.com/polymarketbet/status/2134224053728657847) — 未经独立审计的对手行为机制描述，无链上提案哈希"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "summary": "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。",
       "path": "kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md",
-      "lines": 201,
+      "lines": 204,
       "headings": [
         "1. 二元拆分 / 合并与 NegRisk 多结局荷兰账本",
         "1.1 二元互补：原子的是支付，不是时间",
@@ -12222,18 +12247,29 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
-        "David Easley, Marcos López de Prado & Maureen O'Hara (2012), Flow Toxicity and Liquidity in a High-Frequency World, Review of Financial Studies",
-        "stefan-jansen/machine-learning-for-trading (MIT)"
+        "David Easley, López de Prado & O'Hara (2012a), Flow Toxicity and Liquidity in a High-Frequency World, Review of Financial Studies 25(5):1457–1493, https://doi.org/10.1093/rfs/hhs053",
+        "David Easley, López de Prado & O'Hara (2012b), The Volume Clock: Insights into the High-Frequency Paradigm, The Journal of Portfolio Management 39(1):19–29, https://doi.org/10.3905/jpm.2012.39.1.019",
+        "David Easley, López de Prado & O'Hara (2012b), The Volume Clock, SSRN 2150876 / 作者 slide（工作论文与演讲材料，间接引证、摘要级）",
+        "David Easley, López de Prado & O'Hara (2016), Journal of Financial Economics 120(2):269–285（据 Panayides 等 2019 引述使用 Student-t，基线 df=0.25；全文细节未复核）",
+        "Panayides et al. (2019)（二手引述 ELO 2016 的 Student-t CDF 使用与 df=0.25 基线）",
+        "Andersen & Bondarenko (2014), VPIN and the flash crash, Journal of Financial Markets 17:1–46, https://doi.org/10.1016/j.finmar.2013.05.005",
+        "David Easley, López de Prado & O'Hara (2014), VPIN and the Flash Crash: A rejoinder, Journal of Financial Markets 17:47–52, https://doi.org/10.1016/j.finmar.2013.06.007",
+        "Andersen & Bondarenko (2014), Reflecting on the VPIN dispute, Journal of Financial Markets 17:53–64, https://doi.org/10.1016/j.finmar.2013.08.002",
+        "Chakrabarty, Pascual & Shkilko (2015), Evaluating trade classification algorithms: Bulk volume classification versus the tick rule and the Lee-Ready algorithm, Journal of Financial Markets 25:52–79, https://doi.org/10.1016/j.finmar.2015.06.001"
       ],
-      "updated": "2026-12-10",
-      "summary": "当市场出现大量单边知情交易时，做市商与被动挂单方会持续遭受逆向选择损失；VPIN 在成交量时钟下实时度量买卖不平衡占比，用于提前预警流动性枯竭与闪崩。",
+      "updated": "2026-12-21",
+      "summary": "VPIN 在成交量时钟下度量买卖失衡与订单流毒性，但增量预测力、闪崩前极值与分类依赖存在同行评审争议；工程使用须绑定桶完成时点、显式声明分布口径并配合降速状态机。",
       "path": "kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md",
-      "lines": 70,
+      "lines": 161,
       "headings": [
-        "1. 从静态 PIN 到实时 VPIN",
-        "2. 实战落地：毒性预警与做市保护",
-        "3. 工程实现细节与参数校准",
-        "失效方式与常见陷阱",
+        "1. 从静态 PIN 到 Volume Clock 与 VPIN",
+        "2. 同行评审争鸣：闪崩前 VPIN 是否有效",
+        "2.1 ELO 阵营的主张",
+        "2.2 Andersen & Bondarenko（2014，*JFM* 17:1–46）的反证",
+        "2.3 Reflecting on the VPIN dispute（*JFM* 17:53–64）与当前口径",
+        "3. 实战落地：工程参数与动态降速状态机",
+        "4. 纯 stdlib Python 验算：BVC 正态 vs t 分布与滚动 VPIN",
+        "5. 失效方式、反证与常见陷阱",
         "关联卡片"
       ]
     },
@@ -12698,7 +12734,7 @@
       "updated": "2026-12-17",
       "summary": "净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。",
       "path": "kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md",
-      "lines": 114,
+      "lines": 115,
       "headings": [
         "0. 回撤的数学不对称与恢复代价",
         "1. 净值曲线择时（Equity Curve Trading）为何常常是陷阱？",
@@ -13653,19 +13689,27 @@
       "evidence": "peer-reviewed",
       "sources": [
         "Artzner, Delbaen, Eber & Heath (1999), Coherent Measures of Risk",
-        "Rockafellar & Uryasev (2000), Optimization of Conditional Value-at-Risk",
-        "Basel III Fundamental Review of the Trading Book (FRTB)"
+        "Rockafellar & Uryasev (2000), Optimization of Conditional Value-at-Risk, The Journal of Risk 2(3):21–42（Crossref 元数据列 21–41）, https://doi.org/10.21314/JOR.2000.038",
+        "Acerbi & Székely (2014), Backtesting Expected Shortfall, Risk 27(11):76–81；同主题 MSCI Research Insight white paper（Oct 2014）",
+        "Fissler & Ziegel (2016), Higher order elicitability and Osband's principle, Annals of Statistics 44(4):1680–1707, https://doi.org/10.1214/16-AOS1439",
+        "BCBS (2019), Minimum capital requirements for market risk, d457, January 2019 (corrected 25 Feb 2019), effective 1 January 2022",
+        "Gneiting (2011)（ES 单独不可引出的前人结果，转述见 §2.2）"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-21",
       "summary": "VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。",
       "path": "kb/05-risk-portfolio/var-cvar-and-stress-testing.md",
-      "lines": 80,
+      "lines": 175,
       "headings": [
         "1. VaR 的三大致命缺陷",
         "2. CVaR / Expected Shortfall（期望损失）",
+        "2.1 一致性、凸优化表示与 Euler 边际分解",
+        "2.2 可引出性归因：ES 单独不可引出 ≠ Fissler–Ziegel 的结论",
+        "2.3 ES 不可引出 ≠ 不可回测：Acerbi–Székely 三类非参数检验",
+        "2.4 BCBS d457（2019）监管口径与边界",
         "3. 历史模拟、参数法与压力测试框架",
         "实盘压力测试必测三类情景",
-        "4. 失效方式与局限边界",
+        "4. 纯 Python / numpy 验算：同 VaR 不同 CVaR 与 R-U 目标函数",
+        "5. 失效方式与局限边界",
         "关联卡片"
       ]
     },
@@ -14186,17 +14230,25 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "Liu & Tsyvinski (2021), Risks and Returns of Cryptocurrency, Review of Financial Studies 34(6):2689–2727, https://doi.org/10.1093/rfs/hhaa113",
+        "Liu, Tsyvinski & Wu (2022), Common Risk Factors in Cryptocurrency, Journal of Finance 77(2):1133–1177, https://doi.org/10.1111/jofi.13119",
+        "Schmeling, Schrimpf & Todorov (2026), Crypto Carry, Management Science 72(12):11042–11059, https://doi.org/10.1287/mnsc.2024.05069",
         "Practitioner data-contract specification for CEX crypto-native factor families",
         "Cross-referenced with kb/04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md (variable funding cadence)"
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-21",
       "summary": "加密量化不应机械照搬股票因子库，而应以动量、波动、流动性为主干，叠加 funding、basis、open interest 等加密原生状态变量，并严格区分方向性 Alpha 与拥挤度风控叠层。",
       "path": "kb/06-research-systems/crypto-factor-layer.md",
-      "lines": 62,
+      "lines": 173,
       "headings": [
-        "1. 五大核心因子家族",
-        "2. 因子研究的数据契约最低要求",
-        "3. CTA 时间序列 vs 横截面多空与失效边界",
+        "1. 学术证据：加密专属因子结构（摘要级）",
+        "2. 五大核心因子家族",
+        "3. 可执行工程规格：因子公式、动态周期与 UTC PIT 契约",
+        "3.1 因子公式口径",
+        "3.2 动态 `funding_interval_hours` 契约",
+        "3.3 UTC PIT 数据契约 Schema（最低字段）",
+        "4. CTA 时间序列 vs 横截面多空与失效边界",
+        "5. 纯 Python / numpy 验算：截面变换、动态费率年化与退市缺失污染",
         "关联卡片"
       ]
     },
@@ -19058,16 +19110,18 @@
       "evidence": "empirical",
       "sources": [
         "Easley, D., López de Prado, M., & O'Hara, M. (2012), Flow Toxicity and Liquidity in a High-Frequency World (VPIN)",
+        "Donier, J. & Bouchaud, J.-P. (2015), Why Do Markets Crash? Bitcoin Data Offers Unprecedented Insights, PLOS ONE 10(10):e0139356, https://doi.org/10.1371/journal.pone.0139356",
         "Practitioner order-flow & perp-vs-spot CVD divergence studies"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-21",
       "summary": "Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。",
       "path": "kb/09-indicators-factors/cvd-and-order-flow-delta.md",
-      "lines": 76,
+      "lines": 119,
       "headings": [
         "1. 精确定义与计算口径",
         "2. 实战用法与两类核心形态",
-        "3. 失效方式与反面证据",
+        "3. 待验证替代机制：OTC 大单永续对冲、基差传导与平方根律下的“假吸收”",
+        "4. 失效方式与反面证据",
         "工程接入清单",
         "关联卡片"
       ]
@@ -20342,6 +20396,56 @@
       ]
     },
     {
+      "id": "ind-trade-direction-classification-lee-ready-tick-bvc",
+      "title": "交易方向分类：Tick Rule、Lee-Ready 与 BVC 的口径、误差传播与审计",
+      "domain": "09-indicators-factors",
+      "subdomain": "order-flow",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "futures",
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "trade-classification",
+        "lee-ready",
+        "tick-rule",
+        "bulk-volume-classification",
+        "aggressor",
+        "order-flow",
+        "cvd",
+        "vpin"
+      ],
+      "evidence": "peer-reviewed",
+      "sources": [
+        "Lee, C. M. C. & Ready, M. J. (1991), Inferring Trade Direction from Intraday Data, Journal of Finance 46(2):733–746, https://doi.org/10.1111/j.1540-6261.1991.tb02683.x",
+        "Easley, D., López de Prado, M. & O'Hara, M. (2012), Flow Toxicity and Liquidity in a High-frequency World, Review of Financial Studies 25(5):1457–1493, https://doi.org/10.1093/rfs/hhs053",
+        "Easley, D., López de Prado, M. & O'Hara, M. (2012), The Volume Clock: Insights into the High-Frequency Paradigm, The Journal of Portfolio Management 39(1):19–29, https://doi.org/10.3905/jpm.2012.39.1.019",
+        "Chakrabarty, B., Pascual, R. & Shkilko, A. (2015), Evaluating trade classification algorithms: Bulk volume classification versus the tick rule and the Lee-Ready algorithm, Journal of Financial Markets 25:52–79, https://doi.org/10.1016/j.finmar.2015.06.001",
+        "Binance Developer Docs（Aggregate Trades 与行情流，字段 m / isBuyerMaker）, https://developers.binance.com",
+        "Hyperliquid Docs（WebSocket subscriptions 的 WsTrade 字段 side/users，userFills 字段 crossed）, https://hyperliquid.gitbook.io/hyperliquid-docs"
+      ],
+      "updated": "2026-12-21",
+      "summary": "逐笔成交方向分类的三种口径（Tick Rule、Lee-Ready、BVC）与原生 taker 标志校验；非零均值分类误差会线性污染 CVD、Footprint 与 VPIN。",
+      "path": "kb/09-indicators-factors/trade-direction-classification-lee-ready-tick-bvc.md",
+      "lines": 186,
+      "headings": [
+        "1. Aggressor 定义与分类对象",
+        "2. Tick Rule 与 Lee-Ready（1991）",
+        "2.1 Tick Rule",
+        "2.2 Lee-Ready 算法",
+        "3. BVC：桶内按价格变化 CDF 分配体积",
+        "4. 实证排序与原生标志校验",
+        "4.1 Tick Rule / Lee-Ready vs BVC",
+        "4.2 交易所原生字段：Binance 与 Hyperliquid",
+        "5. 分类误差如何系统污染 CVD、Footprint 与 VPIN",
+        "6. 可执行验算：Tick Rule vs Lee-Ready vs BVC",
+        "7. 失效边界与审计清单",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "ind-typed-gp-and-multiobjective-alpha-mining",
       "title": "强类型遗传规划与多目标演化因子挖掘：量纲约束、抗树膨胀、NSGA-II 与 GP-LLM 混合架构",
       "domain": "09-indicators-factors",
@@ -20470,7 +20574,7 @@
       "updated": "2026-12-19",
       "summary": "按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。",
       "path": "kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md",
-      "lines": 98,
+      "lines": 99,
       "headings": [
         "1. Volume Profile 核心结构与量化口径",
         "量化特征构造要点",

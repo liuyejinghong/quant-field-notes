@@ -10,11 +10,13 @@ evidence: practitioner
 sources:
   - "Polymarket/py-clob-client (MIT), py_clob_client/order_builder/{builder.py::create_order, get_order_amounts, ROUNDING_CONFIG; helpers.py::round_down/round_up/round_normal} 源码审计（gh api, 2026-12-10）"
   - "ImMike/polymarket-arbitrage, core/cross_platform_arb.py::{MarketMatcher (L168/L299/L344), CrossPlatformArbitrageEngine.__init__ (L592-609)}、core/risk_manager.py::RiskConfig、config.yaml 源码审计（gh api 读码记录）"
-  - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（Kalshi 费用曲线、仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）"
+  - "Practitioner field notes on CLOB conditional-token markets, NegRisk adapter bundles and optimistic-oracle resolution（仓位上限与措辞缓冲阈值为 practitioner 经验口径，落地前须核对官方文档）"
   - "FMZ Digest 10887, Polymarket 二元对冲套利：从思路到实盘的完整拆解, ianzeng123, https://www.fmz.com/digest-topic/10887（作者实盘/模拟自述，未经独立审计；Redeem 接口行为未独立核对官方文档）"
   - "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 PR #5951（merged 2026-12-19）、#5967（open，Deposit Wallet reservation deadline）（状态截至 2026-12-20）"
   - "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码"
-updated: 2026-12-20
+  - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  - "Practitioner public account of resolution-proposal behavior (@polymarketbet, 2026-12-19, https://x.com/polymarketbet/status/2134224053728657847) — 未经独立审计的对手行为机制描述，无链上提案哈希"
+updated: 2026-12-21
 summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
 ---
 
@@ -105,7 +107,7 @@ Polymarket 正从 v1 CTF 走向双轨兼容：NautilusTrader 适配器文档同�
 | 维度 | Polymarket | Kalshi |
 |---|---|---|
 | 结算层 | 链上条件代币；撮合在链下 CLOB，结算上链 | CFTC 监管的指定合约市场（DCM），法币 USD |
-| 费用 | 官方公式 `fee = C × feeRate × p(1 - p)`（仅 Taker 付费，Maker 恒为 0；Geopolitics `0`，常规 `0.01`，BTC 短周期/Sports/Finance/Tech/Elections/Combos `0.05`，见 [全品类策略卡](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)） | 从业口径：按成交额计费、费率约为 $p(1-p)$ 型凹函数，50¢ 附近达峰、两端趋零（practitioner，未核对官方费率表） |
+| 费用 | 官方公式 `fee = C × feeRate × p(1 - p)`（仅 Taker 付费，Maker 恒为 0；Geopolitics `0`，常规 `0.01`，BTC 短周期/Sports/Finance/Tech/Elections/Combos `0.05`，见 [全品类策略卡](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)） | 官方费率（2026-07-07 生效）：taker `round up(M × 0.07 × C × P × (1-P))`、maker `round up(M × 0.0175 × C × P × (1-P))`；Kalshi taker `M` 默认 `1`（按标准公式收费）、maker `M` 默认 `0`（免费）；列名 series 按表覆盖（含 `0/0` 如 `KXBTCY`/`KXETHY`、`1/1` 如 `KXFED`/`KXCPIYOY`、`KXMVECombos` 按官方网页版为 taker `1` / maker `2` 即 taker 的 50%）；官方 PDF 未写明按订单还是按 fill 取整，部分成交须实测；算例与细则见 [全品类策略卡](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md) |
 | 仓位上限 | 以市场规则为准 | 从业口径：单市场仓位上限量级约 \$25k（practitioner，未核对） |
 | 结算源 | UMA Optimistic Oracle | 交易所规则文档指定的结算源 |
 | 资金路径 | USDC（Polygon） | 银行转账 / USD |
@@ -119,7 +121,7 @@ $$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
 ### 3.1 `ImMike/polymarket-arbitrage` 的费用模型错误（反面教材）
 
 - `CrossPlatformArbitrageEngine.__init__`（L592–595）：`min_edge=0.02`、`polymarket_taker_fee=0.015`、`kalshi_taker_fee=0.01`（注释 "~1% estimate"）、`gas_cost=0.02`/单；净边缘 = 价差 −（`poly_yes_ask × 0.015 + kalshi_yes_bid × 0.01 + gas_cost × 2`），再与 `min_edge` 比较。
-- 两处结构性错误：① Kalshi 费用被建成常数比例，而真实费用在 50¢ 附近达峰、在 5¢ / 95¢ 附近接近零——常数 1% 会在极端价格上**放弃本可执行的套利**、在中间价格上**高估净边缘**；② 对 CLOB 订单计固定 gas，而签名订单由运营方撮合上链、签名者不付 gas（practitioner 口径，本卡未审计结算路径），每单固定 \$0.02 的摩擦同样扭曲排序。
+- 两处结构性错误：① Kalshi 费用被建成常数比例，而真实费用按 `C × P(1-P)` 随价格凹化：在 5¢ 腿上按官方公式 100 张为 `$0.34`（占价格 6.8%，1 张为 `$0.01` 占 20%），并非「接近零」——简单按价 1% 在 5¢ 会**低估费用（制造假机会）**、在 95¢ 会**高估费用（放弃真机会）**；② 对 CLOB 订单计固定 gas，而签名订单由运营方撮合上链、签名者不付 gas（practitioner 口径，本卡未审计结算路径），每单固定 \$0.02 的摩擦同样扭曲排序。
 - 仓位与风控（`RiskConfig` / `config.yaml`）：`max_position_per_market=200`、`max_global_exposure=5000`、`max_daily_loss=500`、`max_drawdown_pct=0.10`、`min_24h_volume=10000`、`default_order_size: 5`（"\$50 budget"）、`mm_enabled: false`（注释 "markets too efficient"）——玩具级仓位，且日损上限等于全局敞口的 10%。
 
 ### 3.2 语义错配：`MarketMatcher` 的 0.6 阈值
@@ -135,8 +137,9 @@ $$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
 1. **非对称结算分歧**：同一事件在 UMA 投票与受监管交易所结算源下可以有不同答案。跨平台"对冲"在一边被裁决 Yes、另一边为 No 时是本金全损，而不是 0。
 2. **投票人利益冲突**：DVM 投票者可能持有相关仓位，UMA 代币持有者不等于中立裁判；奖励机制能否压过利益冲突取决于争议规模。
 3. **多周资金锁定**：争议期间不能赎回、不能平仓；锁定期的机会成本（无风险利率 + 不能再部署）必须计入套利边缘，用结算时间的分布而不是名义结算日计算资金占用。
+4. **锁定盘上的“旧标题/旧法令”争议提议与社媒放量出货（从业者未经独立审计的指控，仅作机制提示）**：有从业者公开描述过一条对手行为链：挑已锁定结果的市场 → 挖出不符合 resolution criteria 的旧标题、官员旧法令等素材 → 低价悄悄买入 `Yes` → 提交 `Yes` 结算提议并在大社媒账号造势 → 关注与成交放量、价格上冲 → 在平台澄清前卖出 `Yes` 或用小号转向另一侧 → 平台澄清后价格跌回。该描述未给出链上提案哈希、市场地址或独立审计数据，所涉市场数量与价格幅度均未复核，不得据此断言具体主体操纵或把相关数字当作定量事实。
 
-工程上把"预言机争议"当作与腿风险同等级的一等风险源：对结算规则含糊（措辞依赖主观判断、无明确数据源）的市场不做"无风险"套利；跨平台对冲两边都要读结算源文本。
+工程上把"预言机争议"当作与腿风险同等级的一等风险源：对结算规则含糊（措辞依赖主观判断、无明确数据源）的市场不做"无风险"套利；跨平台对冲两边都要读结算源文本。对“结果已无悬念却突然放量、价格急涨”的已锁定市场，先核对 resolution criteria 原文与 UMA 提案/争议状态，不在澄清前追价或充当出货对手盘；此类行情按流动性/叙事风险处理，而不是套利边缘。
 
 ---
 
@@ -180,7 +183,7 @@ leg2Price = SUM_TARGET - leg1Price
 4. **费用模型错误**：固定百分比费用 + 对 CLOB 计 gas（`ImMike` 仓库）会把机会排序排错——极端价格上漏掉真机会，中间价格上做出假机会。
 5. **取整隐式成本**：`get_order_amounts` 的向下份额与重算金额使每笔订单有至多一个精度单位的偏差；1–2¢ 级别的边缘会被 tick 与精度一起吃掉。
 6. **资金锁定与提前退出折价**：远期市场锁定全部本金（见[预测市场微结构卡](prediction-markets.md)的贴现公式），争议期再叠加多周不可平仓；纸面年化要按真实占用天数折算。
-7. **平台规则与监管变更**：费率、仓位上限、地域限制与结算源规则可在无通知下变化，套利边界随之漂移；本卡的 Kalshi 费用曲线与 \$25k 上限是从业口径，落地前必须核对官方文档。
+7. **平台规则与监管变更**：费率、仓位上限、地域限制与结算源规则可在无通知下变化，套利边界随之漂移；本卡的 Kalshi 费率已按官方费率表（2026-07-07 生效）核对，单市场约 \$25k 仓位上限仍为从业口径，落地前必须核对官方文档。
 8. **LLM 语义组合不可独立成策略**：语义"违例"的措辞等价需要人工确认，可交易深度薄、执行失败率高，只适合做候选过滤器。
 
 ## 关联卡片

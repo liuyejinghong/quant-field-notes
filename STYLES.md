@@ -164,7 +164,7 @@
 - [江恩摆动图（Gann Swing Chart）、HiLo Activator 与波段突破陷阱](kb/09-indicators-factors/gann-swing-chart-and-pivot-breakout.md)
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](kb/09-indicators-factors/chan-theory-formalization-and-repainting-audit.md)
 - [ICT/SMC 量化形式化：FVG、PD Array、Killzone 与重绘审计](kb/09-indicators-factors/smart-money-concepts-fvg-ob.md)
-- [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](kb/09-indicators-factors/cvd-and-order-flow-delta.md) · [成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构](kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md)
+- [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](kb/09-indicators-factors/cvd-and-order-flow-delta.md) · [交易方向分类：Tick Rule、Lee-Ready 与 BVC 的口径、误差传播与审计](kb/09-indicators-factors/trade-direction-classification-lee-ready-tick-bvc.md) · [成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构](kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md)
 
 ### 3.4 典型规则化日内 / 波段策略与风控纪律
 - [开盘区间突破（ORB）：经典 Crabel 形态与美股个股 RVOL 筛选](kb/02-strategies/equities/opening-range-breakout.md) · [Concretum Noise Area 与指数日内动量（IMOM）](kb/02-strategies/equities/concretum-noise-area-intraday-momentum.md) · [市场日内动量（IMOM）：首尾半小时预测、跨市场分化与纯 OHLCV 证伪](kb/02-strategies/multi-asset/market-intraday-momentum-first-to-last-half-hour.md) · [隔夜收益、隔夜漂移消失实证与日内突破时段互补](kb/02-strategies/equities/overnight-vs-intraday.md) · [月末效应](kb/02-strategies/equities/turn-of-the-month.md)

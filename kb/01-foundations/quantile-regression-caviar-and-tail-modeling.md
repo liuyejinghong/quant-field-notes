@@ -15,6 +15,7 @@ sources:
   - "Chernozhukov, V., Fernández-Val, I. & Galichon, A. (2010). Quantile and Probability Curves Without Crossing. Econometrica 78(3), 1093-1125."
   - "Romano, Y., Patterson, E. & Candès, E. J. (2019). Conformalized Quantile Regression. NeurIPS 32."
   - "Fissler, T. & Ziegel, J. F. (2016). Higher Order Elicitability and Osband's Principle. Annals of Statistics 44(4), 1680-1707."
+  - "Gneiting (2011)（ES 单独不可引出的前人结果，转述见 §4.4）"
   - "Patton, A. J., Ziegel, J. F. & Chen, R. (2019). Dynamic Semiparametric Models for Expected Shortfall (and Value-at-Risk). Journal of Econometrics 211(2), 388-413."
 updated: 2026-12-11
 summary: "OLS 只看条件均值且对单调变换不等变；分位数回归用 Pinball 损失直接估计任意条件分位（含尾部），对数收益分位可无损映射回价格，但极端分位样本稀疏，须交给 EVT 或共形校正。"
@@ -131,7 +132,7 @@ Romano, Patterson & Candès (2019)：用任意分位回归器拟合 $\hat q_{\ma
 
 ### 4.4 (VaR, ES) 联合可引出性与 FZ0 损失
 
-Fissler & Ziegel (2016) 证明期望损失 ES 单独不可引出（不存在以真 ES 为唯一最小值点的评分函数），但二元组 (VaR, ES) 联合可引出。常用的 FZ0 损失（损益约定：$y$ 为损益，$v$ 为 VaR，$e$ 为 ES，$e \le v < 0$）：
+Gneiting (2011) 证明期望损失 ES 单独不可引出（不存在以真 ES 为唯一最小值点的严格一致评分函数）；Fissler & Ziegel (2016) 证明 $(\mathrm{VaR}_\alpha, \mathrm{ES}_\alpha)$ 在温和条件下联合可引出。常用的 FZ0 损失（损益约定：$y$ 为损益，$v$ 为 VaR，$e$ 为 ES，$e \le v < 0$）：
 
 $$
 S(v, e, y) = -\frac{1}{\alpha e}\,\mathbf{1}\{y \le v\}\,(v - y) + \frac{v}{e} + \log(-e) - 1

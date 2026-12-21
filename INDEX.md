@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **466** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **467** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -22,13 +22,13 @@ python3 scripts/kb.py map
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 71 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 25 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 45 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 46 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (318) · `futures` (225) · `crypto-perp` (223) · `multi-asset` (173) · `crypto-spot` (130) · `options` (63) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (166) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (319) · `futures` (226) · `crypto-perp` (224) · `multi-asset` (173) · `crypto-spot` (131) · `options` (63) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (167) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -321,7 +321,7 @@ python3 scripts/kb.py map
 | [期权自动做市（OMM）：无套利 SVI 曲面、组合 Greeks 偏斜与 Mass Quote/MMP 保护](kb/04-execution-microstructure/automated-option-market-making-svi-mass-quote-mmp.md) | `options-market-making` | `concept` | `practitioner` | 期权自动做市必须以无套利 SSVI 曲面统一整条链的理论价，用组合 Delta/Vega/Gamma 偏斜联动报价，并把批量 Mass Quote 与交易所侧 MMP 熔断作为抵御毒流扫链的最后防线。 |
 | [L3/MBO 原生冰山单检测、合成冰山删失与价位被动吸收统计量](kb/04-execution-microstructure/l3-mbo-iceberg-detection-and-passive-absorption.md) | `order-flow` | `concept` | `peer-reviewed` | 基于 CME MDP 3.0 持久 OrderID 可确定性检测原生冰山单并反推峰值规模；合成冰山逾半在完全成交前撤单造成删失；价位被动吸收统计量刻画主动吃单被隐藏/补单原地消化，但冰山不等于知情毒流。 |
 | [整数关口止损簇与真假突破盘口辨别：补单率、OFI 衰减与 OI 分解](kb/04-execution-microstructure/round-number-clustering-and-breakout-orderflow-discrimination.md) | `order-flow` | `concept` | `empirical` | 整数关口存在跨市场订单聚类与左位效应；突破瞬间用补单率、OFI 衰减、吸收效率与永续 Delta OI/强平占比四维可观测指标区分真突破与流动性扫荡，阈值须分场所校准。 |
-| [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md) | `order-flow` | `concept` | `peer-reviewed` | 当市场出现大量单边知情交易时，做市商与被动挂单方会持续遭受逆向选择损失；VPIN 在成交量时钟下实时度量买卖不平衡占比，用于提前预警流动性枯竭与闪崩。 |
+| [知情交易概率 PIN/VPIN 与订单流毒性预警](kb/04-execution-microstructure/vpin-and-order-flow-toxicity.md) | `order-flow` | `concept` | `peer-reviewed` | VPIN 在成交量时钟下度量买卖失衡与订单流毒性，但增量预测力、闪崩前极值与分类依赖存在同行评审争议；工程使用须绑定桶完成时点、显式声明分布口径并配合降速状态机。 |
 | [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](kb/04-execution-microstructure/multi-venue-sor-latency-equalization-and-collateral-routing.md) | `order-routing` | `architecture` | `practitioner` | 原始 NBBO 只是名义价格；真正的路由目标是费率与标记修正后的有效净价，再叠加到达时序约束、抵押品占用与资金费率的影子成本——所有成本项必须显式换算到同一报价币量纲再比较。 |
 | [自成交预防（STP/SMP）与洗售合规：两层次防御、跨场所原生规格矩阵与防环状态机](kb/04-execution-microstructure/self-trade-prevention-stp-smp-and-wash-trade-compliance.md) | `order-routing` | `concept` | `practitioner` | 同一受益所有人在多策略账户里双向在场，穿价量越过自有挂单前的排队队列即必然相撞；本地内存拦截无法保证原子性，必须结合本地预检与交易所原生 STP，并把 STP 终止当作独立终态。 |
 | [美股订单路由、Wholesaler 内部化与 PFOF：价格改善、Make-Take 利益冲突与 Rule 605 审计](kb/04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md) | `order-routing` | `concept` | `peer-reviewed` | 零佣金不等于零成本：零售单被批发商以次美分内部化通常可获 NBBO 内侧价格改善（E/Q < 1），但跨券商来回执行损耗仍相差近 6.5 倍，叠加 Make-Take 返佣路由冲突与 BJZZ 方向误判，必须用 Rule 605/606 实测审计。 |
@@ -525,6 +525,7 @@ python3 scripts/kb.py map
 | [进阶盘口微结构指标：多档 OFI（MLOFI）、Hawkes 自激过程与 Queue-Reactive 模型](kb/09-indicators-factors/multilevel-ofi-hawkes-and-queue-reactive.md) | `microstructure` | `indicator` | `peer-reviewed` | 超越单档买一/卖一的进阶盘口微结构工具箱：多档 OFI（MLOFI）抗假单并捕捉深层撤墙，Stoikov 马尔可夫微价格提供无偏标签，Hawkes 分支比预警自激闪崩，Queue-Reactive 修正排队成交失真。 |
 | [核回归（Nadaraya-Watson）与在线 k-NN（Lorentzian）指标的原理与重绘/过拟合陷阱](kb/09-indicators-factors/kernel-regression-and-knn-indicators.md) | `nonparametric-ml` | `indicator` | `empirical` | 拆解图表社区最热门的两类统计/ML 指标：居中核回归本质是未来函数重绘（改为因果即退化为加权均线）；洛伦兹距离 k-NN 对历史窗口与超参高度敏感，极易样本内过拟合。 |
 | [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](kb/09-indicators-factors/cvd-and-order-flow-delta.md) | `order-flow` | `indicator` | `empirical` | Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。 |
+| [交易方向分类：Tick Rule、Lee-Ready 与 BVC 的口径、误差传播与审计](kb/09-indicators-factors/trade-direction-classification-lee-ready-tick-bvc.md) | `order-flow` | `concept` | `peer-reviewed` | 逐笔成交方向分类的三种口径（Tick Rule、Lee-Ready、BVC）与原生 taker 标志校验；非零均值分类误差会线性污染 CVD、Footprint 与 VPIN。 |
 | [成交量分布 Volume Profile（POC/VA）与 Footprint 足迹图微结构](kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md) | `order-flow` | `indicator` | `practitioner` | 按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。 |
 | [MACD、PPO 与动量震荡指标 Awesome Oscillator](kb/09-indicators-factors/macd-and-awesome-oscillator.md) | `oscillators` | `indicator` | `practitioner` | MACD 本质是双均线差值的二阶导数（动量加速度），PPO 通过百分比化解决跨资产/跨年代不可比问题；单靠金叉死叉在震荡市磨损严重。 |
 | [经典 RSI、2 周期 Connors RSI 与日内位置指标 IBS](kb/09-indicators-factors/rsi-connors-and-ibs.md) | `oscillators` | `indicator` | `empirical` | 对比 14 周期经典 RSI、超短周期 RSI(2)/Connors RSI 与无参数 IBS；短周期震荡指标在均值回归中显著优于长周期 RSI(14)，但必须配合大趋势过滤以防接飞刀。 |

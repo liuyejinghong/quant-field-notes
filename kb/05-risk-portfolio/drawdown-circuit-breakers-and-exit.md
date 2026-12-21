@@ -112,3 +112,4 @@ $$r_{\text{recover}} = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}$$
 - [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](../06-research-systems/trading-observability-alerting-and-dead-mans-switch.md)
 - [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)
 - [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](intraday-prop-risk-dll-flat-overnight-and-session-gating.md)
+- [Markout 曲线与逆向选择实证审计：做市商与限价执行的生死诊断](../04-execution-microstructure/markout-and-adverse-selection-audit.md)
