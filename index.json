@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "614d9169892f9a8b",
-  "card_count": 468,
+  "fingerprint": "877e35d517dc9076",
+  "card_count": 474,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 147
+      "count": 151
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -21,7 +21,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 76
+      "count": 77
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -31,7 +31,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 71
+      "count": 72
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -2017,12 +2017,13 @@
         "X 帖文 @NeoWeb3Nova 关于 xyz:EWY-USDC 盘口与资金费率快照（单帖从业者自述，未经交易所或链上独立复核）",
         "FMZ Digest 11099, 发明者模拟实盘：零成本摸清跨所机制与除息套利实战, ianzeng123, https://www.fmz.com/digest-topic/11099（作者模拟盘自述，未经独立审计）",
         "FMZ Digest 11084, ANT 这波价差，别光等收敛，吃它的晃动, ianzeng123, https://www.fmz.com/digest-topic/11084（作者实盘/模拟自述，未经独立审计）",
-        "FMZ Digest 10993, 套利新玩法：海力士套利狂热之后，还有机会藏在 EWY 里, ianzeng123, https://www.fmz.com/digest-topic/10993（作者模拟盘自述；iShares EWY 持仓权重为作者引用口径，未独立复核）"
+        "FMZ Digest 10993, 套利新玩法：海力士套利狂热之后，还有机会藏在 EWY 里, ianzeng123, https://www.fmz.com/digest-topic/10993（作者模拟盘自述；iShares EWY 持仓权重为作者引用口径，未独立复核）",
+        "glassnode (@glassnode) (2026-12-21), X post 2135067472462073894（TradFi 永续持仓与换手数据，practitioner/data provider 自述；2026-12-22 经二手转录核验帖文，未独立复核底层数据）"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。",
       "path": "kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md",
-      "lines": 238,
+      "lines": 246,
       "headings": [
         "1. 核心矛盾：7×24 永续 vs 5×6.5 传统现货闭市",
         "2. 周末预言机与标记价围栏模式",
@@ -2042,6 +2043,7 @@
         "5.1 特别除息跨所规则差与 Net Edge（11099）",
         "5.2 Pre-IPO Rebase 股本口径与双周期网格（11084）",
         "5.3 EWY / 三星电子 / SK 海力士三腿回归与数据陷阱（10993）",
+        "5.4 TradFi 永续持仓与换手对比（glassnode 2026-12）",
         "6. 失效方式与常见陷阱",
         "关联卡片"
       ]
@@ -2476,12 +2478,13 @@
         "Lustig, H., Roussanov, N. & Verdelhan, A. (2014). *Countercyclical Currency Risk Premia.* Journal of Financial Economics, 111(3), 527-553.",
         "Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1).",
         "Du, W., Tepper, A. & Verdelhan, A. (2018). *Deviations from Covered Interest Rate Parity.* Journal of Finance, 73(3), 915-957.",
+        "Fan, M. & Liu, J. (2026). *Forward-Liquidity Commonality and Currency Risk Premia.* Working Paper, SSRN 7747438 (2026-12-04; 摘要级核验，SSRN 全文 403 未打开)",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "利用无抛补利率平价（UIP）系统性违背，横截面做多高息货币、做空低息融资货币，并结合 Lustig-Roussanov-Verdelhan 美元套息动态择时美元净敞口；长期稳健但存在日元/瑞郎套息踩踏式负偏崩盘尾部。",
       "path": "kb/02-strategies/currencies/fx-carry.md",
-      "lines": 125,
+      "lines": 134,
       "headings": [
         "核心机制与经济逻辑",
         "精确信号公式与数学定义",
@@ -2489,6 +2492,7 @@
         "组合构建、权重与执行规则",
         "市场摩擦与数据需求",
         "学术与实证表现边界",
+        "远期流动性共同性 beta（Fan & Liu 2026）",
         "失效方式与反面证据",
         "原始研究与文献",
         "关联卡片"
@@ -3228,6 +3232,43 @@
       ]
     },
     {
+      "id": "strat-fundamental-volatility",
+      "title": "财报输入波动率（Fundamental Volatility）：14 项报表输入的波动、盈利渠道与八季度持续性",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "factor",
+        "fundamental-volatility",
+        "low-volatility",
+        "accounting",
+        "profitability",
+        "cross-section"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Tien, H., Yao, T. & Zhang, X. (2026). *Fundamental Volatility.* Working Paper, SSRN 7753885; FoFI 2026 PDF: https://wp.lancs.ac.uk/fofi2026/files/2026/03/FoFI-2026-150-Hsianghung-Tien.pdf（2026-12-22 读原文核验；样本 1976Q4–2024）",
+        "Noax Capital (@iblanco_finance), 2026-12-16, X post 2133141061115498833（仅作发现线索，practitioner 转述）",
+        "Shumway, T. (1997). *The Delisting Bias in CRSP Data.* Journal of Finance, 52(1), 327–340.（经论文转引）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "以 14 项财务报表输入的滚动波动构造 FVOL，低减高组合月均 0.93%（t=4.09），FF5 与 q-factor alpha 为 0.73%/0.67% 且持续 8 个季度；控制 IVOL 后仍显著，论文未计交易成本。",
+      "path": "kb/02-strategies/equities/fundamental-volatility.md",
+      "lines": 103,
+      "headings": [
+        "1. 核心机制：生产函数凹性与边际收益递减",
+        "2. 精确度量：14 项报表输入与 FVOL_A",
+        "3. 实证结果：收益、alpha 与八季度持续性",
+        "4. 数值算例（Check 0）",
+        "5. 失效边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-industry-momentum",
       "title": "行业 / 板块动量",
       "domain": "02-strategies",
@@ -3384,6 +3425,48 @@
       ]
     },
     {
+      "id": "strat-ivol-size-decomposition-and-borrow-costs",
+      "title": "特质波动率异象的市值分层与借券成本：溢价集中在微盘空头，成本与借券费吃光净收益",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "strategy",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "ivol",
+        "idiosyncratic-volatility",
+        "microcap",
+        "borrow-cost",
+        "transaction-cost",
+        "liquidity",
+        "size"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Noax Capital (2026-12-04). *The idiosyncratic volatility puzzle lives in small stocks.* https://www.noaxcapital.com/research/ivol-across-size（2026-12-22 读原文核验；JKP Global Factor Data 美国 CRSP/Compustat 1966–2025）",
+        "Ang, A., Hodrick, R. J., Xing, Y. & Zhang, X. (2006). *The Cross-Section of Volatility and Expected Returns.* Journal of Finance, 61(1), 259–299.",
+        "Stambaugh, R. F., Yu, Y. & Yuan, Y. (2015). *Arbitrage Asymmetry and the Idiosyncratic Volatility Puzzle.* Journal of Finance, 70(5), 1903–1948.（经 Noax 原文参考文献转引）",
+        "Corwin, S. A. & Schultz, P. (2012). *A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices.* Journal of Finance, 67(2), 719–760.",
+        "Muravyev, D., Pearson, N. D. & Pollet, J. M. (2025). *Anomalies and Their Short-Sale Costs.* Journal of Finance, 80, 3639–3694.",
+        "D'Avolio, G. (2002). *The Market for Borrowing Stock.* Journal of Financial Economics, 66, 271–306.",
+        "Novy-Marx, R. & Velikov, M. (2016). *A Taxonomy of Anomalies and Their Trading Costs.* Review of Financial Studies, 29(1), 104–147."
+      ],
+      "updated": "2026-12-22",
+      "summary": "IVOL 异象按 NYSE 市值四组拆开后集中在微盘：微盘低减高年化 19.6%、SR 0.92，small 9.8% 亦显著，mega 仅 1.3%；18.3pp 差距中 13.8pp 来自高波股跑输本组；半价差成本使四组转负，慢信号微盘扣费剩 7.8% 再被 7.8% 借券费归零。",
+      "path": "kb/02-strategies/equities/ivol-size-decomposition-and-borrow-costs.md",
+      "lines": 106,
+      "headings": [
+        "1. 核心机制：为什么溢价集中在微盘空头",
+        "2. 数据与方法",
+        "3. 实证结果",
+        "4. 数值算例（Check 0）",
+        "5. 失效边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-kalman-filter-pairs-trading",
       "title": "卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整",
       "domain": "02-strategies",
@@ -3417,6 +3500,47 @@
         "2. 无量纲交易信号与动态调仓",
         "3. 数据需求",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-kapm-kolmogorov-arnold-factor-zoo",
+      "title": "Kolmogorov–Arnold 资产定价模型（KAPM）：因子动物园的两层非线性压缩与三因子结构",
+      "domain": "02-strategies",
+      "subdomain": "equities",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "equities",
+        "asset-pricing",
+        "factor-zoo",
+        "kolmogorov-arnold",
+        "kan",
+        "machine-learning",
+        "cross-section",
+        "dimensionality"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Liu, P., Wang, M., Xu, Y. & Zhang, H. (2026). *The Hidden Structure of the Factor Zoo: When Asset Pricing Meets Kolmogorov–Arnold.* Working Paper, arXiv:2611.41373 (2026-11-30); SMU working paper Nov 16, 2026 PDF（2026-12-22 读原文核验）",
+        "Jensen, T. I., Kelly, B. & Pedersen, L. H. (2023). *Is There a Replication Crisis in Finance?* Journal of Finance, 78(5), 2465–2518.",
+        "Gu, S., Kelly, B. & Xiu, D. (2020). *Empirical Asset Pricing via Machine Learning.* Review of Financial Studies, 33(5), 2223–2273.",
+        "Barillas, F. & Shanken, J. (2018). *Comparing Asset Pricing Models.* Journal of Finance, 73(2), 715–754.（经论文转引）",
+        "Kolmogorov, A. N. (1957); Arnold, V. I. (1957) — Kolmogorov–Arnold representation theorem（经论文转引）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "用两层 Kolmogorov–Arnold 模型压缩因子动物园：内层把 152 个异象特征聚合为合成因子，外层映射预期收益；1987–2023 样本外 VW 年化 20.2%、FF6 alpha 1.74%/月，贝叶斯筛选后三因子即够，未计交易成本。",
+      "path": "kb/02-strategies/equities/kapm-kolmogorov-arnold-factor-zoo.md",
+      "lines": 102,
+      "headings": [
+        "1. 模型结构：两层 Kolmogorov–Arnold 表示",
+        "2. 数据与样本外设计",
+        "3. 样本外结果",
+        "4. 非线性来自哪里：内层加性变换已足够",
+        "5. 数值算例（Check 0）",
+        "6. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -3519,18 +3643,21 @@
         "Baker, M., Bradley, B. & Wurgler, J. (2011). *Benchmarks as Limits to Arbitrage: Understanding the Low-Volatility Anomaly.* Financial Analysts Journal, 67(1).",
         "Bali, T. G., Cakici, N. & Whitelaw, R. F. (2011). *Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns.* Journal of Financial Economics, 99(2).",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)",
-        "QuantConnect Research, The MAX Effect with VIX Based Leverage Scaling, https://www.quantconnect.com/research/20886/the-max-effect-with-vix-based-leverage-scaling/"
+        "QuantConnect Research, The MAX Effect with VIX Based Leverage Scaling, https://www.quantconnect.com/research/20886/the-max-effect-with-vix-based-leverage-scaling/",
+        "Noax Capital (2026-12-04). *The idiosyncratic volatility puzzle lives in small stocks.* https://www.noaxcapital.com/research/ivol-across-size（JKP Global Factor Data 美国 1966–2025；2026-12-22 读原文核验）",
+        "Muravyev, D., Pearson, N. D. & Pollet, J. M. (2025). *Anomalies and Their Short-Sale Costs.* Journal of Finance, 80, 3639–3694."
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。",
       "path": "kb/02-strategies/equities/low-volatility.md",
-      "lines": 99,
+      "lines": 114,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
         "PIT 滞后处理、中性化与组合构造",
         "衰减、拥挤度与交易摩擦现实",
         "相邻异象实现：MAX 效应长多组合与 VIX 杠杆缩放（QC 1998–2026）",
+        "2026 复现：IVOL 异象的市值分层与成本归零（Noax / JKP 1966–2025）",
         "失效方式与反面证据",
         "原始研究与文献",
         "关联卡片"
@@ -3642,12 +3769,13 @@
         "Kelly, B. T., Pruitt, S., & Su, Y. (2019). Characteristics are Covariances: A Unified Model of Risk and Return. Journal of Financial Economics, 134(3), 501–524.",
         "Chen, L., Pelger, M., & Zhu, J. (2024). Deep Learning in Asset Pricing. Management Science, 70(2), 714–750.",
         "Avramov, D., Cheng, S., & Metzker, L. (2023). Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability. Management Science, 69(5), 2587–2619.",
-        "Nagel, S. (2021). Machine Learning in Asset Pricing. Princeton University Press."
+        "Nagel, S. (2021). Machine Learning in Asset Pricing. Princeton University Press.",
+        "Liu, P., Wang, M., Xu, Y. & Zhang, H. (2026). *The Hidden Structure of the Factor Zoo: When Asset Pricing Meets Kolmogorov–Arnold.* arXiv:2611.41373 (2026-11-30)"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-22",
       "summary": "横截面 ML 的胜负不在模型容量，而在零基准样本外 R²、动态 beta 与无套利 SDF 的经济约束；扣掉微盘/困境股与卖空摩擦后，多数『高 alpha』迅速消失。",
       "path": "kb/02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md",
-      "lines": 293,
+      "lines": 295,
       "headings": [
         "1. 三层递进的问题链",
         "2. 零基准样本外 $R^2$：先固定分母",
@@ -5596,14 +5724,16 @@
         "Hayashi, T. & Yoshida, N. (2005), On covariance estimation of non-synchronously observed diffusion processes, Bernoulli, 11(2), 359-379, https://doi.org/10.3150/bj/1116340299",
         "Epps, T. W. (1979), Comovements in Stock Prices in the Very Short Run, Journal of the American Statistical Association, 74(366), 291-298",
         "Aït-Sahalia, Y., Fan, J. & Xiu, D. (2010), High-Frequency Covariance Estimates With Noisy and Asynchronous Financial Data, Journal of the American Statistical Association, 105(492), 1504-1517, https://doi.org/10.1198/jasa.2010.tm10163",
-        "Roll, R. (1984), A Simple Implicit Measure of the Effective Bid-Ask Spread in an Efficient Market, Journal of Finance, 39(4), 1127-1139"
+        "Roll, R. (1984), A Simple Implicit Measure of the Effective Bid-Ask Spread in an Efficient Market, Journal of Finance, 39(4), 1127-1139",
+        "Databento Docs (2026). *Implied SPX index from ES futures curve.* https://databento.com/docs/examples/indices/implied-spx-index（GLBX.MDP3 ES.v.0/ES.v.1 bbo-1s 与 DBIX.CORE SPX bbo-1m，2026-01-05 样本；2026-12-22 读原文核验）"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "指数期现公允价须把股息复利至交割日并叠加抽样跟踪误差与成本带；ADR/DLC 受转换与不可互转约束；分钟级 StatArb 受 Epps 效应、异步协方差与价差反弹失真，必须使用中点/微价格并扣足双边摩擦。",
       "path": "kb/02-strategies/multi-asset/index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect.md",
-      "lines": 85,
+      "lines": 98,
       "headings": [
         "1. 指数期现公允价与无套利带",
+        "1.1 双 ES 合约反推 SPX 隐含现货（Databento 2026 示例）",
         "2. ADR 平价、转换摩擦与不可互转 DLC",
         "3. 高频 StatArb：Epps 效应、Hayashi-Yoshida 与价差反弹",
         "4. 失效方式与反面证据",
@@ -7010,12 +7140,13 @@
         "Bhansali, V. (2014). *Tail Risk Hedging*.",
         "Eifert, B. / QVR Advisors. Tail-Hedging Monetization and Structural Volatility Flows (practitioner notes).",
         "Abdelmessih, K. (2026-07-05), Delta-hedged risk reversals, Moontower Meta, https://moontowermeta.com/delta-hedged-risk-reversals/",
-        "Abdelmessih, K. (2026-11-29), Vol affects the strike, not the payoff, Moontower Meta, https://moontowermeta.com/vol-affects-the-strike-not-the-payoff/"
+        "Abdelmessih, K. (2026-11-29), Vol affects the strike, not the payoff, Moontower Meta, https://moontowermeta.com/vol-affects-the-strike-not-the-payoff/",
+        "Zhang, M. & Olmo, J. (2026). *The Tail Risk Premium in Index Options.* Working Paper, SSRN 7771784 (2026-12-11; 摘要级核验)"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。",
       "path": "kb/02-strategies/options-volatility/options-skew-and-tail-hedging.md",
-      "lines": 100,
+      "lines": 102,
       "headings": [
         "核心公式与直觉",
         "1. 波动率偏度（Volatility Skew）的量化度量",
@@ -7259,6 +7390,44 @@
         "3. 凸性 ≠ 收益来源：Newfound 与动态策略分解",
         "4. 测量周期决定胜负：Man Institute 的 1M vs 3M 对照",
         "5. 失效边界与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-truncated-kurtosis-swaps-tail-risk",
+      "title": "截断峰度互换与尾部风险因子：把严重亏损从方差和偏度里拆出来",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "strategy",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "options",
+        "volatility",
+        "tail-risk",
+        "kurtosis-swap",
+        "risk-premium",
+        "drawdown",
+        "spx"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Zhang, M. & Olmo, J. (2026). *The Tail Risk Premium in Index Options.* Working Paper, SSRN 7771784（2026-12-11 发布；2026-12-22 通过 SSRN 元数据与 ML-Quant 摘要核验，SSRN 全文返回 403 未打开）",
+        "ML-Quant (2026-12-12), Quant Letter No. 143 / paper summary: https://www.ml-quant.com/papers/ssrn/7771784（CC BY 4.0 摘要；仅作二手摘要核验）",
+        "Zhang, M. & Olmo, J. (2026). *The Term Structure of Implied Moments Premia.* FoFI 2026 Working Paper（相关但未读全文）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "截断峰度互换把期权收益限制在严重亏损区间，从方差与偏度之外单独复制尾部风险；由其合成的 Tail Risk Factor 与严重市场亏损关系更强，日频调节股票敞口可降最大回撤并提高相对 SPX 的收益（SSRN 7771784，细节未核实）。",
+      "path": "kb/02-strategies/options-volatility/truncated-kurtosis-swaps-and-tail-risk-premium.md",
+      "lines": 83,
+      "headings": [
+        "1. 机制：为什么需要“截断”的峰度",
+        "2. 论文报告的核心发现（摘要级，未读全文）",
+        "3. 与现有波动率策略的关系",
+        "4. 数值算例（Check 0，合成示意，非论文公式）",
+        "5. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -8233,17 +8402,18 @@
         "Bailey et al. (2017), The Probability of Backtest Overfitting (CSCV/PBO), Journal of Computational Finance",
         "Hansen (2005), A Test for Superior Predictive Ability (SPA), JBES",
         "Companion open-source CLI & skill: https://github.com/liuyejinghong/overfit-guard",
-        "Vertox (2026-12-14), My Paper on Backtest Overfitting (公开博文预览), https://www.vertoxquant.com/p/my-paper-on-backtest-overfitting（博文附 SSRN 链接，未打开核验；高斯相依前提）",
-        "Galwey (2009), 经 Vertox (2026-12-14) 博文预览转引（原期刊卷期页码未独立核验）"
+        "Zwetzich, D. (2026). *An Axiomatic Characterization of the Effective Number of Tests under Gaussian Dependence.* Working Paper, SSRN 7730618; VertoxQuant blog (2026-12-14), https://www.vertoxquant.com/p/my-paper-on-backtest-overfitting（2026-12-22 读博文全文与 SSRN 元数据核验；SSRN PDF 全文未打开）",
+        "Galwey (2009), 经 Zwetzich (2026-12-14) 博文转引（原期刊卷期页码未独立核验）",
+        "Moskvina, V. & Schmidt, K. M. (2008). *On multiple-testing correction in genome-wide association studies.* Genetic Epidemiology, 32(6), 567–573, DOI: 10.1002/gepi.20331（经 Zwetzich 博文转引）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。",
       "path": "kb/03-backtesting-validation/overfitting-six-layer-audit.md",
-      "lines": 82,
+      "lines": 84,
       "headings": [
         "为什么传统“样本内 + 样本外”仍然不够",
         "6 层防御架构（自下而上逐层过滤）",
-        "L4 补充：有效试验次数 $N_{\\text{eff}}$ 的单调性陷阱（Vertox 2026-12-14 博文预览）",
+        "L4 补充：有效试验次数 $N_{\\text{eff}}$ 的单调性陷阱（Zwetzich 2026）",
         "失效边界与实操铁律",
         "可执行配套工具与关联卡片",
         "关联卡片"
@@ -10211,12 +10381,13 @@
         "Jean-Philippe Bouchaud et al. (2018), Trades, Quotes and Prices",
         "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498",
         "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization",
-        "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）"
+        "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）",
+        "Davis, C., Kargar, M. & Li, J. (2026). *Proportional Portfolio Adjustment and the Price Impact of Flows.* Working Paper, SSRN 7721058 (ML-Quant 标注 Released 2026-11-18; 作者页摘要核验，全文 403 未打开)"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前定量估算策略的真实资金容量天花板。",
       "path": "kb/04-execution-microstructure/market-impact-kyle-amihud-sqrt.md",
-      "lines": 111,
+      "lines": 113,
       "headings": [
         "1. 三大经典市场冲击与非流动性度量",
         "2. 跨市场普适的平方根冲击定律（Square-Root Law）",
@@ -11397,6 +11568,43 @@
         "4. 动态随机控制：不可控跳跃与市价止损对冲",
         "5. 工程落地与回测建模要点",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "exec-proportional-portfolio-adjustment-price-impact",
+      "title": "按持仓百分比调仓的价格冲击：为什么大小盘的价格乘数相近",
+      "domain": "04-execution-microstructure",
+      "subdomain": "market-impact",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "market-impact",
+        "price-impact",
+        "flows",
+        "portfolio-adjustment",
+        "institutional",
+        "capacity",
+        "transaction-cost"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Davis, C., Kargar, M. & Li, J. (2026). *Proportional Portfolio Adjustment and the Price Impact of Flows.* Working Paper, SSRN 7721058 (ML-Quant 标注 Released 2026-11-18；2026-12-22 读作者页摘要核验，SSRN 全文返回 403 未打开)",
+        "Noax Capital (@iblanco_finance), 2026-12-02, X post 2128068206413726126（practitioner 转述论文数字：1% 流通股对应季度价格变动 2.7%–4.5% 等；未独立核验原文）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "机构按持仓百分比而非固定美元调仓，经典均值方差模型预测的大小盘价格乘数差异在实证中不成立；调整成本取决于仓位百分比变化，更贴合资金流冲击与容量约束（具体冲击数字为从业者转述，原文未核）。",
+      "path": "kb/04-execution-microstructure/proportional-portfolio-adjustment-and-flow-price-impact.md",
+      "lines": 89,
+      "headings": [
+        "1. 问题：均值方差模型预测了什么",
+        "2. 模型：按持仓百分比变化的调整成本",
+        "3. 实证数字（practitioner 转述，待原文核验）",
+        "4. 对执行与容量的含义",
+        "5. 数值算例（Check 0）",
+        "6. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -14281,6 +14489,7 @@
       "evidence": "practitioner",
       "sources": [
         "Ken French Data Library / FRED / SEC EDGAR / Binance Vision / CCXT Official Documentation",
+        "Vertox (@Vertox_DF) (2026-12-11), X post 2131395871984201920 与数据指南 https://www.vertoxquant.com/p/quant-data-guide（practitioner：data.binance.vision 含 165 个已下架 USDT 本位加密永续、目录约定与 5 分钟 metrics 列名；2026-12-22 核验帖文与指南，未独立下载核验）",
         "Chen, A. Y. & Zimmermann, T. (2022). *Open Source Cross-Sectional Asset Pricing.* Critical Finance Review, 11(2), 207–264. DOI: 10.1561/104.00000112; OpenSourceAP/CrossSection (GPL-2.0)",
         "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, cleaned and restructured)",
         "hello245m/free-stockdb (MIT; `cpp/src/server.cpp`、`cpp/src/updater.cpp`、`sync_url.txt` 源码审计)",
@@ -14291,10 +14500,10 @@
         "financial-datasets/mcp-server（MIT, Copyright 2025 Financial Datasets）源码审计：LICENSE、server.py、pyproject.toml",
         "akfamily/akshare (MIT) 与 microsoft/qlib (MIT) 源码审计：stock_hsgt_em.py、index/index_cons.py、stock/research/stock_industry_sw.py、scripts/data_collector/pit/{collector.py,README.md}（详见 ashare-northbound-margin-factors-and-2024-regime-breaks.md 与 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。",
       "path": "kb/06-research-systems/data-sources-and-brokers.md",
-      "lines": 114,
+      "lines": 115,
       "headings": [
         "1. 按资产类别的核心数据源地图",
         "股票、基本面与学术因子基准",
@@ -15551,12 +15760,13 @@
         "TauricResearch/TradingAgents (GitHub, Apache-2.0) — 仓库与源码审计：README.md、package.json、src/agents/loop.ts、CHANGELOG.md（实测 126,835 stars）",
         "Yang et al. (2024), FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models, arXiv:2405.14767v2 (q-fin.ST, 27 May 2024; comments FinRobot Whitepaper V1.0)",
         "AI4Finance-Foundation/FinRobot (GitHub, Apache-2.0) — 源码审计：README.md、finrobot_autogen/finrobot/agents/workflow.py、finrobot_desktop/finrobot/engine/backtest/{strategy_agent,backtrader_adapter}.py（实测 8,618 stars）",
-        "Qiyu Zhang (2026), Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree, arXiv:2611.38503v1"
+        "Qiyu Zhang (2026), Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree, arXiv:2611.38503v1",
+        "Ang, A., Azimbayev, N. & Kim, A. (2026). *The Self Driving Portfolio: Agentic Architecture for Institutional Asset Management.* arXiv:2604.02279; Financial Analysts Journal, 2026-11-30"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。",
       "path": "kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md",
-      "lines": 141,
+      "lines": 143,
       "headings": [
         "1. TradingAgents：七类角色辩论与约 3 个月模拟回测",
         "1.1 角色架构与推理链",
@@ -16651,6 +16861,43 @@
         "3. 最小双时态 Security Master 数据模型（DuckDB / SQL）",
         "4. 四项跨源映射冲突与重放门禁（上线必检）",
         "5. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "sys-self-driving-portfolio-agentic-asset-management",
+      "title": "Self-Driving Portfolio：受投资政策声明（IPS）约束的机构资产配置多代理流水线",
+      "domain": "06-research-systems",
+      "subdomain": "agent-workflows",
+      "kind": "architecture",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "agentic-ai",
+        "llm",
+        "multi-agent",
+        "asset-allocation",
+        "ips",
+        "governance",
+        "institutional",
+        "portfolio-construction"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Ang, A., Azimbayev, N. & Kim, A. (2026). *The Self Driving Portfolio: Agentic Architecture for Institutional Asset Management.* arXiv:2604.02279 (v1 2026-04-02; v2 2026-09-21); Financial Analysts Journal, 2026-11-30, DOI 10.1080/0015198X.2026.2745575（2026-12-22 读 arXiv 摘要与 FAJ 开放获取全文核验）",
+        "CFA Institute RPC, 2026-11-30, The Self-Driving Portfolio 研究摘要与 Key Takeaways（明确指出单一示例运行、业绩优势未证实）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "把战略资产配置写成受 IPS 约束的多代理流水线：44 个专业代理生成资本市场假设，21 种竞争方法构建组合并互相评审投票，研究代理提新方法，元代理按已实现收益重写代码与提示词；仅单次示例运行，业绩优势未证实。",
+      "path": "kb/06-research-systems/self-driving-portfolio-agentic-asset-management.md",
+      "lines": 103,
+      "headings": [
+        "1. 流水线架构",
+        "2. 治理设计：IPS 作为约束文件",
+        "3. 论文证据状态（重要）",
+        "4. 数值算例（Check 0）",
+        "5. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -17885,12 +18132,14 @@
       "evidence": "peer-reviewed",
       "sources": [
         "Daniel, K. & Moskowitz, T. J. (2016): Momentum Crashes (Journal of Financial Economics)",
-        "Barroso, P. & Santa-Clara, P. (2015): Momentum Has Its Moments (Journal of Financial Economics)"
+        "Barroso, P. & Santa-Clara, P. (2015): Momentum Has Its Moments (Journal of Financial Economics)",
+        "Noax Capital (2026-12-18). *Momentum warns you before it crashes.* https://www.noaxcapital.com/research/momentum-with-managed-risk（Kenneth French 美国动量因子 1927–2026-10 样本外复现；2026-12-22 读原文核验）",
+        "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020): On the Performance of Volatility-Managed Portfolios (Journal of Financial Economics)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "2009 年 3–5 月美股危机见底反弹时，传统赢家减输家动量组合因做空高 Beta 崩盘股暴亏逾 40%；Daniel & Moskowitz 揭示其期权性左尾结构并提出动态波动率缩放补救，使夏普几乎翻倍。",
       "path": "kb/07-postmortems-cases/case-momentum-crash-2009.md",
-      "lines": 70,
+      "lines": 91,
       "headings": [
         "1. 事故经过与关键数据",
         "2. 根因解剖",
@@ -17898,6 +18147,7 @@
         "2.2 静态等权仓位无视体制（Regime）剧变",
         "2.3 仅靠“月度调仓”无法应对周内暴力轧空",
         "3. 可迁移的工程与风控铁律",
+        "4. 2026 样本外复现：波动率缩放延伸到 2026-10（Noax）",
         "关联卡片"
       ]
     },

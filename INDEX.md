@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **468** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **474** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,11 +15,11 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 147 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 151 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 76 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 77 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 34 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 71 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 72 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 25 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 47 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (319) · `futures` (226) · `crypto-perp` (225) · `multi-asset` (173) · `crypto-spot` (132) · `options` (63) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (168) · `strategy` (126) · `architecture` (74) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (324) · `futures` (226) · `crypto-perp` (225) · `multi-asset` (174) · `crypto-spot` (132) · `options` (64) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (170) · `strategy` (129) · `architecture` (75) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -118,11 +118,14 @@ python3 scripts/kb.py map
 | [财报公告溢价](kb/02-strategies/equities/earnings-announcement-premium.md) | `equities` | `strategy` | `peer-reviewed` | 股票在预期财报公告前后数日平均录得显著高于非公告期的超额收益，但该策略极度依赖无前视偏差的预期公告日历，且面临极高换手成本、季报日历集中与公告跳空尾险。 |
 | [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM 成长动量选股](kb/02-strategies/equities/episodic-pivot-and-canslim.md) | `equities` | `strategy` | `practitioner` | 结合 CANSLIM 基本面高成长筛选与财报/重磅催化触发的高换手跳空爆发（Episodic Pivot），捕捉机构建仓启动段。 |
 | [因子动量与因子择时标尺：时序因子动量、估值逆向择时与拥挤度](kb/02-strategies/equities/factor-momentum-and-timing-rulers.md) | `equities` | `strategy` | `peer-reviewed` | 因子收益存在正自相关，低参数时序因子动量可行并部分解释个股动量；其夏普低于静态等权 65 因子（0.84 vs 1.07），但对等权组合仍有 10.3%/年显著 alpha（t=4.6），应叠加而非替代；A 股三标尺仅作打折对照。 |
+| [财报输入波动率（Fundamental Volatility）：14 项报表输入的波动、盈利渠道与八季度持续性](kb/02-strategies/equities/fundamental-volatility.md) | `equities` | `strategy` | `empirical` | 以 14 项财务报表输入的滚动波动构造 FVOL，低减高组合月均 0.93%（t=4.09），FF5 与 q-factor alpha 为 0.73%/0.67% 且持续 8 个季度；控制 IVOL 后仍显著，论文未计交易成本。 |
 | [行业 / 板块动量](kb/02-strategies/equities/industry-momentum.md) | `equities` | `strategy` | `peer-reviewed` | 在行业或细分板块横截面上买强卖弱，可用低成本 ETF 直接捕捉宏观盈利周期轮动；其统计显著性高度依赖最近 1 个月的行业续涨而非 12-1，且窄池集中度与样本外回撤不可低估。 |
 | [信息扩散与动量溢出（Information Diffusion）：供应链、复杂集团、地理与共享分析师传导](kb/02-strategies/equities/information-diffusion-and-lead-lag-spillovers.md) | `equities` | `strategy` | `peer-reviewed` | 由于投资者注意力有限与机构研究分割，基本面新闻不会瞬间传遍全部关联公司；供应链客户、行业龙头、专利技术邻居、同城跨行业公司与复杂集团单业同行均存在系统性领先滞后，并可由共享卖方分析师覆盖网络统一解释。 |
 | [IBS 日内相对收盘位置均值回归策略](kb/02-strategies/equities/internal-bar-strength.md) | `equities` | `strategy` | `empirical` | 用单根 K 线收盘价在日内高低点中的相对位置 IBS=(C-L)/(H-L) 度量尾盘失衡，低位买入、高位平仓捕捉隔日反弹。 |
 | [月内动量周期（Intramonth Momentum Cycle）](kb/02-strategies/equities/intramonth-momentum-cycle.md) | `equities` | `strategy` | `empirical` | 月内动量周期把美股动量策略的累积超额收益集中在月末前 4 天结束的 6 日窗口（D-10..D-5）；原论文称 1980–2025 占动量溢价 63%（基准化 47–48%）、2002 年以来几乎全部；但 2013 年后行业 ETF 版扣 2bp 仅 1.05%/年、Sharpe 0.12。 |
+| [特质波动率异象的市值分层与借券成本：溢价集中在微盘空头，成本与借券费吃光净收益](kb/02-strategies/equities/ivol-size-decomposition-and-borrow-costs.md) | `equities` | `strategy` | `empirical` | IVOL 异象按 NYSE 市值四组拆开后集中在微盘：微盘低减高年化 19.6%、SR 0.92，small 9.8% 亦显著，mega 仅 1.3%；18.3pp 差距中 13.8pp 来自高波股跑输本组；半价差成本使四组转负，慢信号微盘扣费剩 7.8% 再被 7.8% 借券费归零。 |
 | [卡尔曼滤波动态对冲比率配对交易 vs 静态 OLS 协整](kb/02-strategies/equities/kalman-filter-pairs-trading.md) | `equities` | `strategy` | `peer-reviewed` | 将对冲比率 β_t 视为随时间随机游走的隐藏状态，通过卡尔曼滤波在线递推估计价差均值与方差，克服静态 OLS 协整漂移。 |
+| [Kolmogorov–Arnold 资产定价模型（KAPM）：因子动物园的两层非线性压缩与三因子结构](kb/02-strategies/equities/kapm-kolmogorov-arnold-factor-zoo.md) | `equities` | `concept` | `empirical` | 用两层 Kolmogorov–Arnold 模型压缩因子动物园：内层把 152 个异象特征聚合为合成因子，外层映射预期收益；1987–2023 样本外 VW 年化 20.2%、FF6 alpha 1.74%/月，贝叶斯筛选后三因子即够，未计交易成本。 |
 | [有限注意力与“懒惰价格”（Lazy Prices）：财报文本变动、分心日与周五效应](kb/02-strategies/equities/lazy-prices-and-limited-attention-signals.md) | `equities` | `strategy` | `peer-reviewed` | 即使全部信息早已公开在 SEC 财报原文中，投资者因注意力稀缺仍只看数字表而忽视长文本改写与扎堆公告；Cohen-Malloy-Nguyen (2020) 证实 10-K/10-Q 文本大幅改动显著预测未来负超额，而财报扎堆日与周五公告会放大后续漂移。 |
 | [流动性风险定价（Pástor–Stambaugh）：聚合流动性创新与系统性流动性 beta](kb/02-strategies/equities/liquidity-risk-pastor-stambaugh.md) | `equities` | `strategy` | `peer-reviewed` | 市场流动性是定价状态变量：对聚合流动性创新敏感度高的股票要求约 7.5%/年溢价（1966–1999 四因子调整），但依赖 1962–1999 美股样本与复杂日频回归；官方数据已更新至 2025-12 且 LIQ_V 为简化 traded 口径。 |
 | [低波动异象](kb/02-strategies/equities/low-volatility.md) | `equities` | `strategy` | `peer-reviewed` | 低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。 |
@@ -211,6 +214,7 @@ python3 scripts/kb.py map
 | [SPX 0DTE 微结构：VIX1D 时钟、到期奇异性与做市商对冲流](kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md) | `options-volatility` | `concept` | `empirical` | 滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。 |
 | [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](kb/02-strategies/options-volatility/systematic-option-supply-jheqx-collar-and-covered-call-etfs.md) | `options-volatility` | `concept` | `practitioner` | JHEQX 季度 Put-Spread Collar（-5%/-20% 认沽价差 + 卖 3%–5% 虚值 Call）与快速扩容的备兑/Buffer ETF 构成透明可预测的期权结构性供给；因行权价与展期日高度公开，交易台会提前数周定价消化，单靠“季度末盯领口行权价”极易在宏观跳空穿位时反向踩踏。 |
 | [趋势跟踪 vs 期权 Gamma 凸性：Delta 复制、理论基石与测量周期](kb/02-strategies/options-volatility/trend-following-vs-options-gamma-convexity.md) | `options-volatility` | `concept` | `practitioner` | 用 Delta 复制看，趋势跟踪与期权凸性共享同一套 Greek 映射；但凸性不等于收益来源，测量周期（1 个月 vs 滚动 3 个月）与付费方式决定胜负。 |
+| [截断峰度互换与尾部风险因子：把严重亏损从方差和偏度里拆出来](kb/02-strategies/options-volatility/truncated-kurtosis-swaps-and-tail-risk-premium.md) | `options-volatility` | `strategy` | `empirical` | 截断峰度互换把期权收益限制在严重亏损区间，从方差与偏度之外单独复制尾部风险；由其合成的 Tail Risk Factor 与严重市场亏损关系更强，日频调节股票敞口可降最大回撤并提高相对 SPX 的收益（SSRN 7771784，细节未核实）。 |
 | [VIX 期货基差与展期收益](kb/02-strategies/options-volatility/vix-futures-basis.md) | `options-volatility` | `strategy` | `peer-reviewed` | 交易 VIX 期货期限结构相对现货 VIX 的升贴水基差，升水时做空近月期货并用股指期货对冲股票 Beta 收割正展期收益，倒挂时反手做多；最大致命伤是波动率单日翻倍引发的强平与流动性断层。 |
 | [CBOE 无模型 VIX 指数计算与方差互换复制](kb/02-strategies/options-volatility/vix-model-free-calculation.md) | `options-volatility` | `concept` | `peer-reviewed` | VIX 并非某一个平值期权的隐含波动率，而是利用全行权价虚值期权以 1/K^2 加权静态复制 30 天方差互换的无模型隐含方差平方根。 |
 | [波动率曲面无套利、远期方差、VVIX 与做市商 Gamma 流向](kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md) | `options-volatility` | `concept` | `peer-reviewed` | 曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。 |
@@ -286,6 +290,7 @@ python3 scripts/kb.py map
 | [延迟套利竞赛与市场设计：CLOB 结构性租金、租金测度与批次拍卖 / Speed Bump / D-Limit 响应谱](kb/04-execution-microstructure/latency-arbitrage-races-and-market-design.md) | `market-design` | `concept` | `peer-reviewed` | 连续限价订单簿把「谁的价格更好」的竞争降级为「谁先到达」的竞争，必然产生机械延迟套利租金（单一 ES/SPY 配对约每年 7,500 万美元量级、全球约 50 亿美元/年）；批次拍卖、非对称速度缓冲与 D-Limit 是制度层压回这笔租金的三条不同路径。 |
 | [新一代链上 CLOB 架构横评：BFT 链上撮合、ABCI++ Memclob、ZK 可验证执行与链上 FBA](kb/04-execution-microstructure/onchain-clob-architectures-consensus-zk-verifiable-and-fba.md) | `market-design` | `architecture` | `practitioner` | 链上 CLOB 分四代：BFT 原生链上撮合、验证者内存簿 ABCI++、链下快速撮合加 ZK 证明、以及按区块统一价 FBA；ZK 只证明撮合规则，不证明无刷量、无审查或冻结期可平仓。 |
 | [链上订单簿的验证者/排序器 MEV 实证审计与 L1 逃生舱（Escape Hatch）风控边界](kb/04-execution-microstructure/onchain-clob-validator-mev-and-l1-escape-hatch-mechanics.md) | `market-design` | `pitfall` | `empirical` | 验证者高 MEV 差异值常源于陈旧内存池、软升级滞后与批量报单造成的传播延迟而非恶意；链上反 MEV 依赖销毁优先费与撤单优先，但 L1 逃生舱只防托管挪用，不保护冻结期内的杠杆仓位。 |
+| [按持仓百分比调仓的价格冲击：为什么大小盘的价格乘数相近](kb/04-execution-microstructure/proportional-portfolio-adjustment-and-flow-price-impact.md) | `market-impact` | `concept` | `empirical` | 机构按持仓百分比而非固定美元调仓，经典均值方差模型预测的大小盘价格乘数差异在实证中不成立；调整成本取决于仓位百分比变化，更贴合资金流冲击与容量约束（具体冲击数字为从业者转述，原文未核）。 |
 | [跨族群规则化资金流同步耦合：CTA、Vol-Control、Risk Parity 与联合去杠杆反应函数](kb/04-execution-microstructure/systematic-cohorts-coupled-flows-and-deleveraging.md) | `market-impact` | `concept` | `empirical` | CTA、Vol-Control、风险平价、杠杆 ETF 与负 Gamma 做市商共享同一价格与波动率输入，却在 T+0 至 T+10+ 分批错峰触发；卖方静态触发价位表易因缓冲区、申赎抵消与参数离散失真，低波起点叠加股债正相关才是最危险的共振态。 |
 | [做市核心模型：Avellaneda-Stoikov 与 GLFT 库存偏斜报价](kb/04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md) | `market-making` | `concept` | `peer-reviewed` | 做市商的核心矛盾是赚取买卖价差与承担单边库存暴露之间的权衡；Avellaneda-Stoikov 与 GLFT 通过保留价格（Reservation Price）动态偏斜双边报价，在最优价差下主动消化库存风险。 |
 | [加密 CEX/DEX 订单流分层、RPI（零售价格改善）双轨盘口与链上防毒流工具箱](kb/04-execution-microstructure/crypto-rpi-orderflow-segmentation-and-anti-toxic-design.md) | `market-making` | `concept` | `empirical` | 交易所原生的 RPI 把价差按订单流毒性拆成零售/API 双轨：没有第三方 PFOF，却用可见性差异、最低优先级与 API 不可成交污染盘口，并把防毒流执行推向链上优先级与隐藏降级规则。 |
@@ -382,6 +387,7 @@ python3 scripts/kb.py map
 | [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md) | `accounting-ledger` | `architecture` | `practitioner` | 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。 |
 | [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md) | `accounting-ledger` | `architecture` | `practitioner` | 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。 |
 | [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md) | `agent-frameworks` | `architecture` | `practitioner` | TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。 |
+| [Self-Driving Portfolio：受投资政策声明（IPS）约束的机构资产配置多代理流水线](kb/06-research-systems/self-driving-portfolio-agentic-asset-management.md) | `agent-workflows` | `architecture` | `practitioner` | 把战略资产配置写成受 IPS 约束的多代理流水线：44 个专业代理生成资本市场假设，21 种竞争方法构建组合并互相评审投票，研究代理提新方法，元代理按已实现收益重写代码与提示词；仅单次示例运行，业绩优势未证实。 |
 | [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](kb/06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md) | `alpha-factory` | `concept` | `peer-reviewed` | 因子池治理的难点不是挖因子而是处决因子：六态状态机把叙事变成门禁，CUSUM 只做复审触发器不做一键清仓，动态合成的每一次权重更新都在消耗样本外的自由度。 |
 | [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](kb/06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md) | `alpha-factory` | `architecture` | `empirical` | 机构 Alpha 工厂的本质是把弱信号装配线、因子风险中台与可审计的复现基准叠在一起；照抄参数而不建风险模型，是把工厂的三根支柱拆成三张海报。 |
 | [AI Agent 加密量化技术栈与确定性边界](kb/06-research-systems/ai-agent-quant-boundaries.md) | `architecture` | `architecture` | `practitioner` | AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。 |

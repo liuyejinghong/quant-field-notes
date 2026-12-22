@@ -13,7 +13,8 @@ sources:
   - "Yang et al. (2024), FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models, arXiv:2405.14767v2 (q-fin.ST, 27 May 2024; comments FinRobot Whitepaper V1.0)"
   - "AI4Finance-Foundation/FinRobot (GitHub, Apache-2.0) — 源码审计：README.md、finrobot_autogen/finrobot/agents/workflow.py、finrobot_desktop/finrobot/engine/backtest/{strategy_agent,backtrader_adapter}.py（实测 8,618 stars）"
   - "Qiyu Zhang (2026), Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree, arXiv:2611.38503v1"
-updated: 2026-12-20
+  - "Ang, A., Azimbayev, N. & Kim, A. (2026). *The Self Driving Portfolio: Agentic Architecture for Institutional Asset Management.* arXiv:2604.02279; Financial Analysts Journal, 2026-11-30"
+updated: 2026-12-22
 summary: "TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。"
 ---
 
@@ -139,3 +140,4 @@ FinRobot（Yang et al., 2024, `arXiv:2405.14767v2`，comments 为 FinRobot White
 - [LLM 回测的时间污染：参数记忆、匿名化失真与双时态知识图谱 PIT 评估](../03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md)
 - [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)
 - [相关陪审团与打分撕裂：Unanimously Bullish 的 LLM 交易信号审计](../03-backtesting-validation/llm-ensemble-correlated-bias-and-scoring-mismatch.md)
+- [Self-Driving Portfolio：受投资政策声明（IPS）约束的机构资产配置多代理流水线](self-driving-portfolio-agentic-asset-management.md)

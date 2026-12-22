@@ -14,7 +14,8 @@ sources:
   - "Eifert, B. / QVR Advisors. Tail-Hedging Monetization and Structural Volatility Flows (practitioner notes)."
   - "Abdelmessih, K. (2026-07-05), Delta-hedged risk reversals, Moontower Meta, https://moontowermeta.com/delta-hedged-risk-reversals/"
   - "Abdelmessih, K. (2026-11-29), Vol affects the strike, not the payoff, Moontower Meta, https://moontowermeta.com/vol-affects-the-strike-not-the-payoff/"
-updated: "2026-12-19"
+  - "Zhang, M. & Olmo, J. (2026). *The Tail Risk Premium in Index Options.* Working Paper, SSRN 7771784 (2026-12-11; 摘要级核验)"
+updated: 2026-12-22
 summary: "波动率偏度反映市场对左尾崩盘与右尾逼空的不对称定价；偏度交易与尾部保护通过结构化价差在正常期降低持仓租金，并在危机爆发时提供凸性赔付。"
 ---
 
@@ -98,3 +99,4 @@ $$\Delta V_{\text{OTM Put}} \approx \Delta\,\Delta S + \frac{1}{2}\Gamma(\Delta 
 - [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](../../05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md)
 - [币本位反向期权：非线性 Delta 与损益结构](crypto-inverse-options.md)
 - [期权定仓、情景尾部对冲与保险成本包络](option-sizing-tail-hedge-and-hedging-cost.md)
+- [截断峰度互换与尾部风险因子：把严重亏损从方差和偏度里拆出来](truncated-kurtosis-swaps-and-tail-risk-premium.md)

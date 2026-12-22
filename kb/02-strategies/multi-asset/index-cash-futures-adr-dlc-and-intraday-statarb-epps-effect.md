@@ -15,7 +15,8 @@ sources:
   - "Epps, T. W. (1979), Comovements in Stock Prices in the Very Short Run, Journal of the American Statistical Association, 74(366), 291-298"
   - "Aït-Sahalia, Y., Fan, J. & Xiu, D. (2010), High-Frequency Covariance Estimates With Noisy and Asynchronous Financial Data, Journal of the American Statistical Association, 105(492), 1504-1517, https://doi.org/10.1198/jasa.2010.tm10163"
   - "Roll, R. (1984), A Simple Implicit Measure of the Effective Bid-Ask Spread in an Efficient Market, Journal of Finance, 39(4), 1127-1139"
-updated: 2026-12-19
+  - "Databento Docs (2026). *Implied SPX index from ES futures curve.* https://databento.com/docs/examples/indices/implied-spx-index（GLBX.MDP3 ES.v.0/ES.v.1 bbo-1s 与 DBIX.CORE SPX bbo-1m，2026-01-05 样本；2026-12-22 读原文核验）"
+updated: 2026-12-22
 summary: "指数期现公允价须把股息复利至交割日并叠加抽样跟踪误差与成本带；ADR/DLC 受转换与不可互转约束；分钟级 StatArb 受 Epps 效应、异步协方差与价差反弹失真，必须使用中点/微价格并扣足双边摩擦。"
 ---
 
@@ -42,6 +43,18 @@ $$F_{\text{fair}} = 5000 e^{0.01} - 5 e^{0.004} \approx 5050.2508 - 5.0200 = 504
 $$F \in \left[F_{\text{fair}} - c_{\text{low}},\; F_{\text{fair}} + c_{\text{high}}\right]$$
 
 只有报价跌出下沿（做多期货/卖出现货篮子）或冲出上沿（做空期货/买入篮子）才构成可执行信号；带内的偏离属于成本与股息不确定性，MacKinlay & Ramaswamy (1988) 将其刻画为由交易成本、股息不确定性与卖空限制界定的无套利带，并指出偏离持续性与剩余到期时间正相关。
+
+### 1.1 双 ES 合约反推 SPX 隐含现货（Databento 2026 示例）
+
+当利率 $R$ 与股息率 $D$ 难以实时获取时，可用前两个到期月的 ES 期货价格比消去未知现货，反推净持有成本 $R-D$ 与隐含现货 $S$。假设连续复利净持有成本在两个近月合约间近似相同：
+
+$$F_i = S e^{(R-D)T_i} \quad\Rightarrow\quad R-D = \frac{\ln(F_2/F_1)}{T_2-T_1}, \qquad S = \frac{F_1}{\exp\bigl((R-D)T_1\bigr)}$$
+
+Databento 文档给出可复核的完整实现：用 `GLBX.MDP3` 的 `bbo-1s` 取 `ES.v.0` / `ES.v.1` 连续合约的 BBO 中点，用 `definition` schema 取到期日换算 $T_i$，再与 `DBIX.CORE` 的 SPX `bbo-1m` 对照（2026-01-05 00:00–21:00 UTC 样本）：
+
+- 首行示例：ES 近月 6907.125、次月 6958.375，隐含现货 6864.96；
+- 误差：RMSE **0.6386** 点、平均偏高（bias）**0.517** 点、扣除偏差后标准差 **0.375** 点（$\text{RMSE}^2=\text{Bias}^2+\sigma^2$）；
+- 边界：文档明确说明该假设简化了真实持有成本——股息按离散日期发放且季度分布不均、利率按期限分段，常数净持有成本可能引入结构性偏差；该代理适合盘外现货、ATM 行权价定位与逐笔已实现波动率计算，不能当作无偏的指数报价。
 
 ## 2. ADR 平价、转换摩擦与不可互转 DLC
 

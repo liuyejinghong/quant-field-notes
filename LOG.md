@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-22** `[expand]`：完成 **Grok 扫描 X 热门量化长文波次（15 条候选，6 新建 + 8 存量合入，全库 468 张 → 474 张，`STYLES.md` 100% 覆盖）**：
+  - 新建 6 卡：`strat-fundamental-volatility`（14 项财报输入波动 FVOL，月均 0.93%、8 季度持续、控制 IVOL 后仍显著）、`strat-ivol-size-decomposition-and-borrow-costs`（IVOL 异象只在微盘，半价差与借券费吃光净收益）、`strat-kapm-kolmogorov-arnold-factor-zoo`（两层 KAPM/KAN 压缩因子动物园，KAPM8 VW 年化 20.19%）、`strat-truncated-kurtosis-swaps-tail-risk`（截断峰度互换与 TRF，摘要级核验）、`exec-proportional-portfolio-adjustment-price-impact`（按持仓百分比调仓的价格乘数，SSRN 7721058）、`sys-self-driving-portfolio-agentic-asset-management`（IPS 约束的 44 代理 SAA 流水线，FAJ 2026）。
+  - 合入 8 张存量卡：`bt-overfitting-six-layer-audit`（补 SSRN 7730618、Moskvina–Schmidt 唯一性与无信号模拟）、`strat-low-volatility`（补 Noax 2026 IVOL 市值分层与成本）、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`（补双 ES 合约反推 SPX，RMSE 0.64）、`case-momentum-crash-2009`（补 1927–2026-10 波动率缩放样本外）、`sys-data-sources-and-brokers`（补 data.binance.vision 165 个下架永续与 5 分钟 metrics 列）、`strat-fx-carry`（补 Fan & Liu 2026 FLB）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（补 glassnode TradFi 永续持仓/换手）。
+  - 拒收：Vertox 资金费 160%→45%（无样本/币数/换手，不可核实）、572 币回撤公式（公式在登录墙后）。
+
 - **2026-12-22** `[expand]`：完成 **2 条 X 精选长文入库（全库 467 张 → 468 张，`STYLES.md` 100% 覆盖）**：
   - `ind-crypto-positioning-and-taker-flow-factors`（新建）：Binance USDⓈ-M 四大定位/主动买卖端点规范（`Top 20%` 保证金口径与 30 天滚动保留窗），隔离 `@alin_alphapilot` 自报未独立复现数据，并附正 Rank IC vs 右尾逼空 Python 算例（20/27 胜率、IC `+0.7857` 仍亏 `-13.98%`）。
   - `bt-tradingview-pinescript-backtest-and-repaint-pitfalls`（合入）：精简增补 `@0xDididi` 3 条 Pine v6 审计坑点（`na(relVol)`、`timeframe.in_seconds()` 守卫、HUD 宣称移保本但 `tStop` 未动；上游 `RohOnChain` 仓实测 404 未核验源码）。

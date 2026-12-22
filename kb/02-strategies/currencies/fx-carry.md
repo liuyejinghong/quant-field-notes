@@ -12,8 +12,9 @@ sources:
   - "Lustig, H., Roussanov, N. & Verdelhan, A. (2014). *Countercyclical Currency Risk Premia.* Journal of Financial Economics, 111(3), 527-553."
   - "Brunnermeier, M. K., Nagel, S. & Pedersen, L. H. (2008). *Carry Trades and Currency Crashes.* NBER Macroeconomics Annual, 23(1)."
   - "Du, W., Tepper, A. & Verdelhan, A. (2018). *Deviations from Covered Interest Rate Parity.* Journal of Finance, 73(3), 915-957."
+  - "Fan, M. & Liu, J. (2026). *Forward-Liquidity Commonality and Currency Risk Premia.* Working Paper, SSRN 7747438 (2026-12-04; 摘要级核验，SSRN 全文 403 未打开)"
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-20
+updated: 2026-12-22
 summary: "利用无抛补利率平价（UIP）系统性违背，横截面做多高息货币、做空低息融资货币，并结合 Lustig-Roussanov-Verdelhan 美元套息动态择时美元净敞口；长期稳健但存在日元/瑞郎套息踩踏式负偏崩盘尾部。"
 ---
 
@@ -104,6 +105,14 @@ def fx_and_dollar_carry_weights(fd_series, vol_series, k=3, cs_share=0.65):
 ## 学术与实证表现边界
 
 Lustig, Roussanov & Verdelhan (2011) 对 1983–2009 年 35 种货币检验显示：横截面 FX Carry（做多最高息五分位、做空最低息五分位）年化超额收益约 $8.5\%$、夏普比率约 $0.85$（仅 G10 池子夏普约 $0.55\text{–}0.70$），但月度收益偏度高达 $-0.7$ 至 $-1.2$。Lustig et al. (2014) 进一步验证 **Dollar Carry** 在 1983–2010 年录得约 $5.3\%$ 年化收益与 $0.65$ 夏普比率，且与横截面套息相关性接近于零。2010–2021 年全球零利率时代（ZIRP）大幅压缩了 G10 利差空间，套息夏普显著下滑；2022–2025 年美日/美瑞利差重回 $4\%\text{–}5\%$ 后收益重启，但伴随剧烈的干预与踩踏波动。
+
+## 远期流动性共同性 beta（Fan & Liu 2026）
+
+Fan 与 Liu（2026，SSRN 7747438）提出**远期流动性共同性 beta**（forward-liquidity commonality beta，FLB）：某货币的相对远期买卖价差对总体远期非流动性的敏感度。
+
+- **溢价来源**：高 FLB 货币获得更高的超额收益；买入高 FLB、卖出低 FLB 的横截面货币组合有显著溢价，且在控制标准货币因子后仍持续存在（摘要级结论）。
+- **与套息的区别**：这里的溢价来自“远期盘口随全市场流动性一起变差”的流动性 beta，而不是利差或现货动量；它可与套息、动量、价值并列作为一条独立的货币风险维度。
+- **边界**：仅读到摘要级信息，样本货币、样本期与溢价点数均未核实；SSRN 全文返回 403 未打开。不要据此直接构造实盘组合，须先核对原始论文与交易成本。
 
 ## 失效方式与反面证据
 

@@ -16,7 +16,8 @@ sources:
   - "Andrea Frazzini, Ronen Israel & Tobias J. Moskowitz (2018), Trading Costs, AQR / SSRN 3229719; & (2012) Trading Costs of Asset Pricing Anomalies, SSRN 2294498"
   - "Boyd, S., Busseti, E., Diamond, S., Kahn, R. N. et al. (2017), Multi-Period Trading via Convex Optimization, Foundations and Trends in Optimization"
   - "cvxgrp/cvxportfolio (GPL-3.0) cvxportfolio/costs.py 源码审计（TransactionCost：a|x| + b*sigma*|x|^1.5/sqrt(V) + c*x，exponent 默认 1.5）"
-updated: 2026-12-21
+  - "Davis, C., Kargar, M. & Li, J. (2026). *Proportional Portfolio Adjustment and the Price Impact of Flows.* Working Paper, SSRN 7721058 (ML-Quant 标注 Released 2026-11-18; 作者页摘要核验，全文 403 未打开)"
+updated: 2026-12-22
 summary: "市场冲击非线性增长且存在跨市场普适的平方根定律；利用 Kyle's Lambda、Amihud 非流动性比率与平方根冲击公式，可在上线前定量估算策略的真实资金容量天花板。"
 ---
 
@@ -109,3 +110,4 @@ $$\text{Cost}_{\text{impact}}(x)=\lvert x\rvert\cdot\frac{\Delta P}{P}=Y\,\sigma
 - [瞬态冲击与无动态套利：Obizhaeva-Wang 韧性执行、Gatheral NDA 与一般订单簿形状](transient-impact-obizhaeva-wang-and-no-dynamic-arbitrage.md)
 - [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](../06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md)
 - [流动性风险定价（Pástor–Stambaugh）：聚合流动性创新与系统性流动性 beta](../02-strategies/equities/liquidity-risk-pastor-stambaugh.md)
+- [按持仓百分比调仓的价格冲击：为什么大小盘的价格乘数相近](proportional-portfolio-adjustment-and-flow-price-impact.md)

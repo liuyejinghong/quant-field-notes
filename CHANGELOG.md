@@ -2,8 +2,16 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-22（468 篇）
+## Unreleased · 2026-12-22（474 篇）
 
+- **新增（Grok 扫描 X 热门量化长文波次，6 卡）**：
+  - `strat-fundamental-volatility`：14 项财报输入波动 FVOL，月均 0.93%（t=4.09）、8 季度持续，控制 IVOL 后仍显著（未计成本）。
+  - `strat-ivol-size-decomposition-and-borrow-costs`：IVOL 异象按市值四组拆解，只活在微盘；半价差成本与 7.8% 借券费吃光净收益。
+  - `strat-kapm-kolmogorov-arnold-factor-zoo`：Kolmogorov–Arnold 两层资产定价模型，152 个异象特征压成 8/3 个合成因子，VW 年化 20.19%。
+  - `strat-truncated-kurtosis-swaps-tail-risk`：截断峰度互换与 Tail Risk Factor（SSRN 7771784，摘要级核验，全文 403 未打开）。
+  - `exec-proportional-portfolio-adjustment-price-impact`：按持仓百分比调仓的价格乘数，大小盘价格乘数相近（SSRN 7721058）。
+  - `sys-self-driving-portfolio-agentic-asset-management`：IPS 约束的 44 代理战略资产配置流水线（arXiv 2604.02279 / FAJ 2026，单次示例运行）。
+- **优化（8 张存量卡合入）**：`bt-overfitting-six-layer-audit`（SSRN 7730618 与 Moskvina–Schmidt 唯一性）、`strat-low-volatility`（Noax 2026 IVOL 市值分层与成本）、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`（双 ES 合约反推 SPX）、`case-momentum-crash-2009`（1927–2026-10 波动率缩放样本外）、`sys-data-sources-and-brokers`（Binance Vision 165 个下架永续与 5 分钟 metrics 列）、`strat-fx-carry`（Fan & Liu 2026 FLB）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（glassnode TradFi 永续持仓/换手）。
 - **新增（加密合约多空比与主动买盘定位因子）**：`ind-crypto-positioning-and-taker-flow-factors`（Binance 官方四大端点口径与 30 天保留窗、Top 20% 非巨鲸警示、正 Rank IC 遇空头右尾逼空深度亏损合成算例，隔离作者自报未独立复现业绩）
 - **优化（Pine v6 打分/止损审计坑点）**：`bt-tradingview-pinescript-backtest-and-repaint-pitfalls` 增补 `na(relVol)`、`timeframe.in_seconds()` 周期守卫与 `tStop` 未更新 3 条排雷（标明上游仓 404）
 

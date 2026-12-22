@@ -13,7 +13,9 @@ sources:
   - "Bali, T. G., Cakici, N. & Whitelaw, R. F. (2011). *Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns.* Journal of Financial Economics, 99(2)."
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
   - "QuantConnect Research, The MAX Effect with VIX Based Leverage Scaling, https://www.quantconnect.com/research/20886/the-max-effect-with-vix-based-leverage-scaling/"
-updated: 2026-12-21
+  - "Noax Capital (2026-12-04). *The idiosyncratic volatility puzzle lives in small stocks.* https://www.noaxcapital.com/research/ivol-across-size（JKP Global Factor Data 美国 1966–2025；2026-12-22 读原文核验）"
+  - "Muravyev, D., Pearson, N. D. & Pollet, J. M. (2025). *Anomalies and Their Short-Sale Costs.* Journal of Finance, 80, 3639–3694."
+updated: 2026-12-22
 summary: "低总波动与低特质波动股票在风险调整后长期跑赢高波动股，源于杠杆约束、基准跟踪误差限制与彩票偏好，但实盘高度暴露于防御行业集中、利率久期与盈利质量重叠风险。"
 ---
 
@@ -79,6 +81,17 @@ $$\min_{\mathbf{w}} \; \mathbf{w}^\top \hat{\Sigma}_{\text{LW}} \mathbf{w} \quad
 - **VIX 杠杆函数**：$L(\text{VIX})=1.5$ if VIX≤15；$=1.5-\frac{\text{VIX}-15}{15}\times0.5$ if 15<VIX<30；$=1$ if VIX≥30；月初调仓按杠杆缩放权重，月内 VIX 穿越 15/30 时也调整。
 - **结果**：1998-01 至 2026-06 Sharpe **0.57** vs SPY **0.335**；参数池（平均的最高日收益个数 3–7 步长 1 × 持股 15–35 步长 5）=25 组，**25/25（100%）** 胜基准；Sharpe 范围 **0.474–0.585**；top_returns 最敏感，平均 4–5 个最强，向 7 下降；组合规模影响较小，20 只多数行最好，越大越稀释低 MAX 名字；默认 MAX5/25 只；默认点在网格内而非边角。
 
+## 2026 复现：IVOL 异象的市值分层与成本归零（Noax / JKP 1966–2025）
+
+Noax Capital（2026-12-04）用 JKP 数据复现 Ang et al. (2006) 并把市值按 NYSE 断点拆成四组（mega/large/small/micro），结论对“IVOL 低波溢价”的实盘边界有直接修正（详见 [特质波动率异象的市值分层与借券成本](ivol-size-decomposition-and-borrow-costs.md)）：
+
+- 全市场复现：1966–2000 年高减低月收益差 −1.13%（t=−3.5，原文 −1.06%）；2001–2025 年 −0.48%（t=−1.1）。
+- 1966–2025 年低减高年化：mega 1.3%（SR 0.08）、large 4.5%、small 9.8%、micro 19.6%（SR 0.92）；微盘与 mega 的 18.3pp 差距中 13.8pp 来自高波动股跑输本组。
+- 成本：1 个月信号单腿月换手 50%–65%，半价差成本年化 7.8%–23.2%，扣费后四组 Sharpe −0.41 到 −0.17；改用 252 日慢信号后微盘扣费剩 7.8%/年（SR 0.31，t=2.4），但微盘空头腿 56% 股价低于 \$5，7.8%/年借券费即可把净收益归零。
+- 对照：Muravyev, Pearson & Pollet (2025) 发现 162 个已发表异象的平均多空收益在扣除借券费后消失。
+
+**对低波/IVOL 策略的含义**：不要把全市场 IVOL 多空回测当成可交易 Alpha；先按市值分层，再计入价差与借券成本，否则微盘空头腿的纸面溢价会被成本吃光。另见财报输入波动率 [Fundamental Volatility](fundamental-volatility.md)：用报表输入而非收益残差构造的 FVOL 在控制 IVOL 后仍有独立 alpha。
+
 ## 失效方式与反面证据
 
 1. **利率骤升与类债券回撤（Bond-Proxy Risk）**：无行业约束的低波组合隐含显著正利率久期，在 2022 年美联储激进加息等利率跳升期，公用事业与高息防御股遭遇估值重挫，防御属性明显弱化。
@@ -97,3 +110,5 @@ $$\min_{\mathbf{w}} \; \mathbf{w}^\top \hat{\Sigma}_{\text{LW}} \mathbf{w} \quad
 
 [押注低贝塔（BAB）](betting-against-beta.md) · [质量 / 毛利率](quality-profitability.md) · [波动率目标化](../multi-asset/volatility-targeting.md) · [波动率拖累与杠杆衰减](../../05-risk-portfolio/volatility-drag-and-leverage-decay.md) · [短期反转](short-term-reversal.md) · [协方差收缩与 Black-Litterman](../../05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
 - [股息率、总派息率与股东回报率：口径、回购替代与 A 股税后检验](dividend-payout-and-shareholder-yield.md)
+- [特质波动率异象的市值分层与借券成本](ivol-size-decomposition-and-borrow-costs.md)
+- [财报输入波动率（Fundamental Volatility）](fundamental-volatility.md)

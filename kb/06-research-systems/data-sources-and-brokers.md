@@ -9,6 +9,7 @@ tags: [data-sources, brokers, apis, tooling, free-data, pit-data, xtquant, a-sha
 evidence: practitioner
 sources:
   - "Ken French Data Library / FRED / SEC EDGAR / Binance Vision / CCXT Official Documentation"
+  - "Vertox (@Vertox_DF) (2026-12-11), X post 2131395871984201920 与数据指南 https://www.vertoxquant.com/p/quant-data-guide（practitioner：data.binance.vision 含 165 个已下架 USDT 本位加密永续、目录约定与 5 分钟 metrics 列名；2026-12-22 核验帖文与指南，未独立下载核验）"
   - "Chen, A. Y. & Zimmermann, T. (2022). *Open Source Cross-Sectional Asset Pricing.* Critical Finance Review, 11(2), 207–264. DOI: 10.1561/104.00000112; OpenSourceAP/CrossSection (GPL-2.0)"
   - "Based on awesome-claude-trading by @RitOnchain (CC BY 4.0, cleaned and restructured)"
   - "hello245m/free-stockdb (MIT; `cpp/src/server.cpp`、`cpp/src/updater.cpp`、`sync_url.txt` 源码审计)"
@@ -18,7 +19,7 @@ sources:
   - "Hithink-Tech-Org/Financial-API（MIT, Copyright 2026 HiThink-Tech）审计：LICENSE、README.md、.env.example、skills/hithink-finance-mcp/references/authentication.md、docs/api/a-share/prices.md"
   - "financial-datasets/mcp-server（MIT, Copyright 2025 Financial Datasets）源码审计：LICENSE、server.py、pyproject.toml"
   - "akfamily/akshare (MIT) 与 microsoft/qlib (MIT) 源码审计：stock_hsgt_em.py、index/index_cons.py、stock/research/stock_industry_sw.py、scripts/data_collector/pit/{collector.py,README.md}（详见 ashare-northbound-margin-factors-and-2024-regime-breaks.md 与 ashare-pit-slow-variables-industry-and-universe-pitfalls.md）"
-updated: "2026-12-19"
+updated: 2026-12-22
 summary: "系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。"
 ---
 
@@ -48,7 +49,7 @@ summary: "系统梳理股票、宏观、期货期权与加密货币的主流免�
 
 | 数据源 | 成本 | 核心覆盖 | 主要数据陷阱 |
 |---|---|---|---|
-| **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比 | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异 |
+| **`data.binance.vision`（官方归档）** | 免费 | 现货/永续 1m K 线、`aggTrades` 逐笔、`bookTicker`、资金费率、OI/多空比；历史覆盖所有曾上市永续（含 165 个已下架 USDT 本位加密永续，不含 `TRADIFI_PERPETUAL` 股票永续与零成交合约，可做无生存者偏差样本）；按交易对分目录，已完成月份用月文件、最近日期用日文件；5 分钟 metrics 含 `sum_open_interest`、`sum_open_interest_value`、`count_toptrader_long_short_ratio`、`sum_toptrader_long_short_ratio`、`count_long_short_ratio`、`sum_taker_long_short_vol_ratio` | 合约指标（OI/多空比）历史深度短于 K 线；需核对 USDT 与 USDC 合约上线时间与费率差异；下架合约留在归档中但需自行清洗下架日与交割 |
 | **CCXT（100+ 交易所统一接口）** | 开源免费 | 实时/历史 K 线、盘口、资金费率与下单执行 | 各交易所 REST 历史深度有限、时间戳单位与 `isBuyerMaker` 语义存在差异 |
 | **DefiLlama / CoinGecko / 链上 RPC** | 免费层 / 付费 | TVL、稳定币净流入、DEX 池子与协议收入 | 链上钱包标签常为事后标注；需警惕非交易性内部转账污染 |
 

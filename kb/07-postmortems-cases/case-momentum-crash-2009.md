@@ -10,7 +10,9 @@ evidence: peer-reviewed
 sources:
   - "Daniel, K. & Moskowitz, T. J. (2016): Momentum Crashes (Journal of Financial Economics)"
   - "Barroso, P. & Santa-Clara, P. (2015): Momentum Has Its Moments (Journal of Financial Economics)"
-updated: 2026-12-10
+  - "Noax Capital (2026-12-18). *Momentum warns you before it crashes.* https://www.noaxcapital.com/research/momentum-with-managed-risk（Kenneth French 美国动量因子 1927–2026-10 样本外复现；2026-12-22 读原文核验）"
+  - "Cederburg, S., O'Doherty, M. S., Wang, F. & Yan, X. S. (2020): On the Performance of Volatility-Managed Portfolios (Journal of Financial Economics)"
+updated: 2026-12-22
 summary: "2009 年 3–5 月美股危机见底反弹时，传统赢家减输家动量组合因做空高 Beta 崩盘股暴亏逾 40%；Daniel & Moskowitz 揭示其期权性左尾结构并提出动态波动率缩放补救，使夏普几乎翻倍。"
 ---
 
@@ -62,9 +64,28 @@ summary: "2009 年 3–5 月美股危机见底反弹时，传统赢家减输家�
 
 ---
 
+## 4. 2026 样本外复现：波动率缩放延伸到 2026-10（Noax）
+
+Noax Capital（2026-12-18）在 Kenneth French 美国动量因子上把 Barroso & Santa-Clara 规则延长到 2026 年 10 月，新增了论文未见过的 15 年样本外检验：
+
+| 指标 | 普通动量 | 波动率缩放动量 |
+| :--- | :--- | :--- |
+| 1927–2026-10，配平波动 16.3% 后年化收益 | 7.3% | 14.2% |
+| 同期 Sharpe | 0.45 | 0.87 |
+| 最差单月 / 最大回撤 | −53% / −78% | −27% / −40% |
+| 1932-08 / 2009-04 单月 | −53% / −34% | −21% / −10% |
+| 2012–2026 年化 / Sharpe | 2.3% / 0.17 | 3.9% / 0.37 |
+| 2012–2026 最差单月 | −16% | −9% |
+
+- **规则**：用过去 126 个交易日日收益波动预测下月风险，目标波动按全样本配平；样本内 1927–2011 Sharpe 0.49→0.94（原文 0.53→0.97，动量组合构造略有差异）。
+- **为什么只对动量有效**：按预测波动五等分，动量最平静组年化 13.0%（Sharpe 1.64）、最动荡组 −2.1%；市场最平静组 6.5%、最动荡组 10.4%，价值因子也无此规律。同规则下市场 Sharpe 0.45→0.52、价值 0.35→0.41，2011 年后两者反而略差（与 Cederburg et al. 2020 一致：波动率管理对多数因子没有样本外增益）。
+- **杠杆与成本边界**：缩放后敞口范围 0.25–4.2 倍普通仓位，19% 的月份超过 2 倍；上限设为 2 倍时 Sharpe 仍 0.83。全部数字为**毛收益**，未扣交易成本与杠杆融资成本；2012–2026 两个 Sharpe 的 t 统计量仅 0.6 与 1.4，样本外改善在统计上并不强。缩放后的市场组合最差单月反而更差（1940-05 为 −38%），因为平静期杠杆更高。
+
 ## 关联卡片
 
 - [仓位管理与风险平价](../05-risk-portfolio/kelly-criterion.md)
 - [回撤与崩盘数学](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
 - [案例尸检：2007 年 8 月量化地震](case-quant-quake-2007.md)
 - [案例尸检：2024 日元套息平仓冲击](case-carry-trade-unwind-yen-2024.md)
+- [横截面动量](../02-strategies/equities/cross-sectional-momentum.md)
+- [波动率目标化](../02-strategies/multi-asset/volatility-targeting.md)

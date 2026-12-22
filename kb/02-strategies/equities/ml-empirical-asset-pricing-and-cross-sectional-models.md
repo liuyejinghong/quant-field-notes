@@ -13,7 +13,8 @@ sources:
   - "Chen, L., Pelger, M., & Zhu, J. (2024). Deep Learning in Asset Pricing. Management Science, 70(2), 714–750."
   - "Avramov, D., Cheng, S., & Metzker, L. (2023). Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability. Management Science, 69(5), 2587–2619."
   - "Nagel, S. (2021). Machine Learning in Asset Pricing. Princeton University Press."
-updated: 2026-12-11
+  - "Liu, P., Wang, M., Xu, Y. & Zhang, H. (2026). *The Hidden Structure of the Factor Zoo: When Asset Pricing Meets Kolmogorov–Arnold.* arXiv:2611.41373 (2026-11-30)"
+updated: 2026-12-22
 summary: "横截面 ML 的胜负不在模型容量，而在零基准样本外 R²、动态 beta 与无套利 SDF 的经济约束；扣掉微盘/困境股与卖空摩擦后，多数『高 alpha』迅速消失。"
 ---
 
@@ -291,3 +292,4 @@ micro_net=-0.0510 large_net=0.0351
 - [PCA 统计套利](pca-statistical-arbitrage.md)
 - [规模因子与小盘股](size-small-caps.md)
 - [案例拆解：Nefedov (2026) 虚幻夏普的 4 项硬伤](../../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)
+- [Kolmogorov–Arnold 资产定价模型（KAPM）：因子动物园的两层非线性压缩与三因子结构](kapm-kolmogorov-arnold-factor-zoo.md)

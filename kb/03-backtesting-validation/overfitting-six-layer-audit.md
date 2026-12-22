@@ -12,9 +12,10 @@ sources:
   - "Bailey et al. (2017), The Probability of Backtest Overfitting (CSCV/PBO), Journal of Computational Finance"
   - "Hansen (2005), A Test for Superior Predictive Ability (SPA), JBES"
   - "Companion open-source CLI & skill: https://github.com/liuyejinghong/overfit-guard"
-  - "Vertox (2026-12-14), My Paper on Backtest Overfitting (公开博文预览), https://www.vertoxquant.com/p/my-paper-on-backtest-overfitting（博文附 SSRN 链接，未打开核验；高斯相依前提）"
-  - "Galwey (2009), 经 Vertox (2026-12-14) 博文预览转引（原期刊卷期页码未独立核验）"
-updated: 2026-12-20
+  - "Zwetzich, D. (2026). *An Axiomatic Characterization of the Effective Number of Tests under Gaussian Dependence.* Working Paper, SSRN 7730618; VertoxQuant blog (2026-12-14), https://www.vertoxquant.com/p/my-paper-on-backtest-overfitting（2026-12-22 读博文全文与 SSRN 元数据核验；SSRN PDF 全文未打开）"
+  - "Galwey (2009), 经 Zwetzich (2026-12-14) 博文转引（原期刊卷期页码未独立核验）"
+  - "Moskvina, V. & Schmidt, K. M. (2008). *On multiple-testing correction in genome-wide association studies.* Genetic Epidemiology, 32(6), 567–573, DOI: 10.1002/gepi.20331（经 Zwetzich 博文转引）"
+updated: 2026-12-22
 summary: "单看全样本复利收益和夏普极易自欺；任何策略改动或新参数上线前，必须依次通过复利去偏、样本外分期、离群刀切、多重检验(DSR/PBO/SPA)、参数高原与未触碰跨标的零重调 6 层守门。"
 ---
 
@@ -43,14 +44,15 @@ summary: "单看全样本复利收益和夏普极易自欺；任何策略改动�
 | **L5 1D/2D 参数高原** | 检查最优参数邻域的通过率（NPR）与收益保持比（PRR） | 孤立“针尖”参数，稍微偏移就断崖下跌 | 邻域出现剧烈悬崖（`cliff = True`） |
 | **L6 摩擦压测与跨标的测谎** | 施加 `1.5×/2×` 成本摩擦；把同一套规则**零重调**放到从未参与寻优的同家族标的 | 脆弱的微结构过拟合或单标的巧合 | `2×` 摩擦下优势归零，或未触碰标的迁移比 $TR \le 0$ |
 
-### L4 补充：有效试验次数 $N_{\text{eff}}$ 的单调性陷阱（Vertox 2026-12-14 博文预览）
+### L4 补充：有效试验次数 $N_{\text{eff}}$ 的单调性陷阱（Zwetzich 2026）
 
-以下内容仅来自笔名 Vertox 的公开博文预览（2026-12-14），论文 *An Axiomatic Characterization of the Effective Number of Tests under Gaussian Dependence* 的 SSRN 全文、abstract id、作者实名、唯一性定理与完整证明均未核实；模型假设为高斯相依，不覆盖厚尾或尾部相关。
+以下内容基于 SSRN 7730618（David Zwetzich, 2026）与作者 2026-12-14 公开博文全文（2026-12-22 核验）；SSRN PDF 全文未打开，模型假设为高斯相依，不覆盖厚尾或尾部相关。
 
 - **三条要求**：Calibration（若 $F_\Sigma(t)\le G(t)^x$ 对所有 $t$ 成立，则 $N\ge x$；反向则 $N\le x$）、Detection（$N(\Sigma)=K \Rightarrow \Sigma=I_K$）、Monotonicity（若 $F_\Sigma\ge F_{\Sigma'}$ 对所有 $t$ 成立，则 $N(\Sigma)\le N(\Sigma')$）；加入检验不降计数、复制已有检验不改变计数。
 - **Index Curve 区间校验**：定义 $r_\Sigma(t)=\ln F_\Sigma(t)/\ln G(t)$；完全独立时 $r(t)=K$，非零相关时一般随阈值 $t$ 变化。合法计数应落在 $[\inf_t r(t),\sup_t r(t)]$ 或 $r_{\min}\dots K$ 区间，而不是单一相关折减系数。
-- **Galwey (2009) 复制策略反例**：$M_{\text{eff}}=(\sum_i\sqrt{\lambda_i})^2/\sum_i\lambda_i$；1 个独立策略 A 加 $n$ 个与 A 独立但彼此复制的 B 时，特征值为 $n,1,0,\dots$，于是 $M_{\text{eff}}=(1+\sqrt n)^2/(n+1)$：$n=1/10/100$ 得 2.00 / 1.57 / 1.20，$n\to\infty$ 趋近 1。加入重复变体反而把有效计数从 2 拖向 1，违背单调性，也可被用来操纵 DSR 门槛。
-- **作者自报示例**：50 个无信号策略、两两相关 0.8、1 年日频、$\alpha=0.95$ 时，作者报告计数 9.8、$r_{\min}=6.0$，对应所需夏普 1.96（单次）、2.79（计数 9.8）、2.63（$r_{\min}$）、3.28（忽略相关 $K=50$）。9.8/6.0 为博文基于估计相关矩阵的模拟结果（直接代入 $\rho=0.8$ 为约 10.3/6.2）。该数值为作者自报模拟，非独立复核结果。
+- **Galwey (2009) 复制策略反例**：$M_{\text{eff}}=(\sum_i\sqrt{\lambda_i})^2/\sum_i\lambda_i$；1 个独立策略 A 加 $n$ 个与 A 独立但彼此复制的 B 时，特征值为 $n,1,0,\dots$，于是 $M_{\text{eff}}=(1+\sqrt n)^2/(n+1)$：$n=1/2/10/100$ 得 2.00 / 1.94 / 1.57 / 1.20，$n\to\infty$ 趋近 1。加入重复变体反而把有效计数从 2 拖向 1，违背单调性，也可被用来操纵 DSR 门槛。
+- **无信号模拟（作者报告）**：1 年日频、5,000 次模拟：单策略 Sharpe 超过 2 的比例 2.3%；50 个不相关策略最佳 Sharpe 均值 2.26、超过 2 的比例 69.2%；两两相关 0.8 时均值 1.01、比例 13.7%。不相关与相关矩阵下，固定 $\alpha$ 的有效计数唯一解都是 Moskvina–Schmidt (2008) 的读数；作者证明满足三条要求的计数只能来自 index curve。
+- **作者自报示例**：50 个无信号策略、两两相关 0.8、1 年日频、置信水平 95%（单次临界值 1.96，双侧）时，作者报告计数 9.8、$r_{\min}=6.0$，对应所需夏普 1.96（单次）、2.79（计数 9.8）、2.63（$r_{\min}$）、3.28（忽略相关 $K=50$）。9.8/6.0 为博文基于估计相关矩阵的模拟结果（直接代入 $\rho=0.8$ 为约 10.3/6.2）。该数值为作者自报模拟，非独立复核结果。
 
 实践上，$N_{\text{eff}}$ 应同时报告 Index Curve 区间上下界，或用极值分布 / 块自助法给出稳健性上下界；不要漏记已做试验或使用会被复制变体拖低的计数（如 Galwey 公式）来压低 DSR 门槛；也不要把高度相关或复制变体直接当成独立试验（那会高估 $N_{\text{eff}}$、抬高门槛并过度惩罚真实策略）。相关新卡见 [PEG-Bench 审计](peg-bench-forecast-to-action-ranking-audit.md) 与 [相关陪审团与打分撕裂](llm-ensemble-correlated-bias-and-scoring-mismatch.md)。
 

@@ -2916,5 +2916,41 @@
     "metric.xyz",
     "主动做市池",
     "curator费用分成"
+  ],
+  [
+    "fundamental volatility",
+    "fvol",
+    "财报输入波动率",
+    "基本面波动率"
+  ],
+  [
+    "kapm",
+    "kolmogorov-arnold",
+    "kolmogorov-arnold asset pricing model",
+    "因子动物园压缩"
+  ],
+  [
+    "truncated kurtosis swap",
+    "截断峰度互换",
+    "tail risk factor",
+    "尾部风险因子"
+  ],
+  [
+    "forward-liquidity commonality",
+    "forward liquidity beta",
+    "远期流动性共同性",
+    "currency risk premia"
+  ],
+  [
+    "proportional portfolio adjustment",
+    "按持仓百分比调仓",
+    "price multiplier",
+    "价格乘数"
+  ],
+  [
+    "self-driving portfolio",
+    "agentic asset management",
+    "自驱动组合",
+    "ips约束"
   ]
 ]
