@@ -2,7 +2,7 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-22（480 篇）
+## Unreleased · 2026-12-22（483 篇）
 
 - **新增（Gemini 公域高价值波次：买方机构 / 学术前沿 / 聚合雷达 / 开源工程，6 卡）**：
   - `strat-iv-surface-gaussian-field-theory`：IV 曲面二维高斯场论，5 参数局部算符复现 153 节点 11,628 对相关（除天然气外典型误差 1.3%、14 标的均值 1.5%）。
@@ -23,6 +23,12 @@
 - **优化（8 张存量卡合入）**：`bt-overfitting-six-layer-audit`（SSRN 7730618 与 Moskvina–Schmidt 唯一性）、`strat-low-volatility`（Noax 2026 IVOL 市值分层与成本）、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`（双 ES 合约反推 SPX）、`case-momentum-crash-2009`（1927–2026-10 波动率缩放样本外）、`sys-data-sources-and-brokers`（Binance Vision 165 个下架永续与 5 分钟 metrics 列）、`strat-fx-carry`（Fan & Liu 2026 FLB）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（glassnode TradFi 永续持仓/换手）。
 - **新增（加密合约多空比与主动买盘定位因子）**：`ind-crypto-positioning-and-taker-flow-factors`（Binance 官方四大端点口径与 30 天保留窗、Top 20% 非巨鲸警示、正 Rank IC 遇空头右尾逼空深度亏损合成算例，隔离作者自报未独立复现业绩）
 - **优化（Pine v6 打分/止损审计坑点）**：`bt-tradingview-pinescript-backtest-and-repaint-pitfalls` 增补 `na(relVol)`、`timeframe.in_seconds()` 周期守卫与 `tStop` 未更新 3 条排雷（标明上游仓 404）
+
+- **新增（X 关键词波次：币安事件合约 / 5 分钟 BTC 结算 / LLM Kyle 响应规则，3 卡）**：
+  - `strat-binance-event-contracts-ai-elliott-wave-framework`：币安事件合约官方机制（10 分钟–1 日到期、无 API、每日亏损上限 10,000 USDT）、从业者 AI 数浪+RSI 框架、0.8 赔率盈亏平衡 55.6%。
+  - `exec-polymarket-5m-btc-settlement-chainlink-twap`：Polymarket 5m BTC 改用 Chainlink 60 秒 TWAP 结算、最后 60 秒 Brier 反转、未调基差方向不一致率 17.63%→调整后 1.80%、99¢ 尾盘赔率。
+  - `sys-llm-informed-trader-kyle-response-rule`：LLM 在 Kyle (1985) 中误判自身价格冲击（1/5–1/3 订单超 5 倍优势），补一句做市商响应规则可修复。
+- **优化（7 张存量卡合入/互链）**：`ind-elliott-wave-and-fibonacci-empirical-falsification`（AI 数浪从业者应用）、`exec-polymarket-arbitrage-negrisk-uma`（2026-11 结算源切换与 5m 微结构）、`exec-prediction-markets`、`strat-prediction-market-category-strategies-and-pricing`（互链）、`sys-multi-agent-llm-trading-frameworks-tradingagents-finrobot`（TradingTeam arXiv:2612.23566）、`bt-llm-backtest-temporal-contamination-and-pit-evaluation`（Trading-R1 评估协议 arXiv:2612.17389）、`sys-ai-agent-quant-boundaries`（互链）。
 
 ## 2026-12-21（467 篇）
 

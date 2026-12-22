@@ -14,12 +14,13 @@ sources:
   - "Tsinaslanidis, P. E., Guijarro, F. & Voukelatos, N. (2022), Automatic identification and evaluation of Fibonacci retracements: Empirical evidence from three equity markets, Expert Systems with Applications, 187(1), 115893, DOI: 10.1016/j.eswa.2021.115893"
   - "Lo, A. W., Mamaysky, H. & Wang, J. (2000), Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation, Journal of Finance, 55(4), 1705-1765, DOI: 10.1111/0022-1082.00265"
   - "Park, C.-H. & Irwin, S. H. (2007), What Do We Know About the Profitability of Technical Analysis?, Journal of Economic Surveys, 21(4), 786-826, DOI: 10.1111/j.1467-6419.2007.00519.x"
+  - "@0xJason_btc (2026-12-21), X post 2134962151630496056（从业者自述：AI 数浪 + RSI + 调整浪 + 浪型纠偏框架；未公开可回放规则与样本外成绩）"
   - "Bajgrowicz, P. & Scaillet, O. (2012), Technical trading revisited: False discoveries, persistence tests, and transaction costs, Journal of Financial Economics, 106(3), 473-491, DOI: 10.1016/j.jfineco.2012.06.001"
   - "Gurrib, I., Nourani, M. & Bhaskaran, R. K. (2022), Energy crypto currencies and leading U.S. energy stock prices: are Fibonacci retracements profitable?, Financial Innovation, 8(1), 8, DOI: 10.1186/s40854-021-00311-8"
   - "D'Angelo, E. & Grimaldi, G. (2017), The Effectiveness of the Elliott Waves Theory to Forecast Financial Markets: Evidence from the Currency Market, International Business Research, 10(6), 1-18, DOI: 10.5539/ibr.v10n6p1"
   - "Shanaev, S. & Gibson, R. (2022), Can Returns Breed Like Rabbits? Econometric Tests for Fibonacci Retracements, SSRN Working Paper（未获全文核验）"
   - "drstevendev/ElliottWaveAnalyzer, https://github.com/drstevendev/ElliottWaveAnalyzer —— 仓库根目录无 LICENSE 文件，未声明开源许可，仅作数浪组合空间机制引用，未摘录任何代码"
-updated: 2026-12-13
+updated: 2026-12-22
 summary: "艾略特波浪的三条硬规则可检验，但极值点采样、例外形态与容差带三重自由度让数浪事前无唯一解、事后永远自洽；斐波那契区间覆盖率制造命中率幻觉，扣费与多重检验校正后无稳健盈利证据。"
 ---
 
@@ -129,6 +130,10 @@ $DD_t$ 是距 $N$ 日高点的回撤比例，$Z_t$ 分子分母同为无量纲�
 
 ---
 
+## 6. 从业者应用：AI 数浪与「浪型纠偏」（2026-12）
+
+2026-12-21，事件合约交易者 @0xJason_btc 公开其「波浪理论 + RSI + AI 数浪」框架：让 AI 学习波浪理论并判断每一重浪型，利润主要来自调整浪，避开美股时段与新闻事件；若连续错单或出现浪型硬规则错误则做「浪型纠偏」，并称最多连对 9 单。该框架未公开可回放规则、样本外成绩或失效阈值，与本卡所述「例外形态 + 事后重标」不可证伪结构同类、因规则未公开而无法检验；详见 [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](../02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md)。
+
 ## 关联卡片
 
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](chan-theory-formalization-and-repainting-audit.md)
@@ -141,3 +146,4 @@ $DD_t$ 是距 $N$ 日高点的回撤比例，$Z_t$ 分子分母同为无量纲�
 - [回测核心评估指标体系与解读陷阱](../03-backtesting-validation/backtest-metrics.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](../03-backtesting-validation/walk-forward-and-cpcv.md)
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](technical-indicator-computation-pitfalls.md)
+- [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](../02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md)

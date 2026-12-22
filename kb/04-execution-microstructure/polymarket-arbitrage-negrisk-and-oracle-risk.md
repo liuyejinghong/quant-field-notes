@@ -14,9 +14,13 @@ sources:
   - "FMZ Digest 10887, Polymarket 二元对冲套利：从思路到实盘的完整拆解, ianzeng123, https://www.fmz.com/digest-topic/10887（作者实盘/模拟自述，未经独立审计；Redeem 接口行为未独立核对官方文档）"
   - "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 PR #5951（merged 2026-12-19）、#5967（open，Deposit Wallet reservation deadline）（状态截至 2026-12-20）"
   - "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码"
+  - "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 改用 Chainlink Data Streams 60 秒 TWAP 结算）"
+  - "@0xvacola (2026-12-16), X post 2133102595803611481 / 2133202628641210851（称 5m/15m/4h 结算于 Chainlink 60s TWAP；24h 采集 Binance 与 Chainlink 基差约 37–39 美元、未调基差 17.63% 窗口方向不一致、调整后 1.80%）"
+  - "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：最后 20 秒反转、最后 5 秒 PM 中价 Brier 0.0014 vs Binance 代理 0.0119）"
+  - "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 尾盘 99¢ 限价 vs 市价：限价约 226:1、市价约 89:1 且优势为 0；自述无成交审计）"
   - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
   - "Practitioner public account of resolution-proposal behavior (@polymarketbet, 2026-12-19, https://x.com/polymarketbet/status/2134224053728657847) — 未经独立审计的对手行为机制描述，无链上提案哈希"
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
 ---
 
@@ -173,6 +177,12 @@ leg2Price = SUM_TARGET - leg1Price
 - [ ] 跨平台：逐字比对规则文本、费率按价格函数计算、仓位上限与地域规则先查官方文档；
 - [ ] 预言机：读结算源文本，含糊市场不做；争议期资金锁定计入年化。
 
+## 7. 2026-11 结算源切换：Chainlink 60 秒 TWAP 与 5 分钟盘微结构
+
+- 2026-11-18 起，Polymarket 小时与日度加密 Up or Down 市场改用 **Chainlink Data Streams 60 秒 TWAP** 结算（crypto.news 报道）；@0xvacola 称 5m/15m/4h 盘同样结算于该源（2026-08-07 从单点快照改 30 秒 TWAP，2026-08-14 改 60 秒 TWAP）。
+- 60 秒均值使最后 60 秒的每一秒都锁进历史：剩 20 秒已锁定 66.7%，剩 10 秒锁定 83.3%。@Oliver_Asyou 的分段 Brier 实测显示最后 20 秒盘口反超 Binance 代理价并停止跟随；@0xvacola 的 24 小时采集显示未调基差的 Binance 比 Chainlink 高约 \$37–39（约 8 bp），17.63% 的 5 分钟窗口与结算方向不一致，基差调整后降至 1.80%。
+- 尾盘 99¢ 限价与市价买 99¢ 卖单的对手方不同（限价接提前离场者，市价接做市商报价），盈亏平衡胜率高达 99%——详见 [Polymarket 5 分钟 BTC 结算微结构：Chainlink 60 秒 TWAP、Binance 基差与最后 60 秒 Brier 反转](polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md)。
+
 ---
 
 ## 失效方式与反面证据
@@ -202,3 +212,4 @@ leg2Price = SUM_TARGET - leg1Price
 - [量化数据源、券商 API 与数据卫生清单](../06-research-systems/data-sources-and-brokers.md)
 - [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](../06-research-systems/prediction-market-live-reconciliation-overfills-and-settlement.md)
 - [Polymarket 历史订单簿归档数据层：V1–V3.1 语料分级、9 大统计陷阱与回放边界](../06-research-systems/polymarket-orderbook-archive-data-layer-and-nine-traps.md)
+- [Polymarket 5 分钟 BTC 结算微结构：Chainlink 60 秒 TWAP、Binance 基差与最后 60 秒 Brier 反转](polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md)

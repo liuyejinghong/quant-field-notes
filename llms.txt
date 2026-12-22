@@ -45,7 +45,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [153]
+### 02-strategies — 策略家族百科 (Strategy Library) [154]
 - [国内商品期货趋势跟踪实证：复权与活跃近月、截面因子与微增择时边界](kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md): 国内商品期货趋势获两篇 JFM 摘要与天风/中金券商回测支持，但收益高度依赖复权连续与活跃近月合约；单品种显著趋势性不足三成，券商择时增益仅 +0.49pp/年，不能当作同行评审或实盘净收益。
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
@@ -57,6 +57,7 @@
 - [商品基本面量化：仓储理论、显性库存与 LME 仓单、EIA/WASDE 官方报告 PIT 预期差](kb/02-strategies/commodities/quantamental-inventories-eia-wasde-lme-and-pit-surprises.md): 商品基本面量化的硬核不是猜库存方向，而是把仓储无套利恒等式、显性仓单制度与官方供需报告的首次发布时点变成可复现状态变量：低库存抬升便利收益凸性，EIA/WASDE 须拆解首次预期差与后续修订，LME 仓单必须叠加排队规则与库外库存盲区解读。
 - [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](kb/02-strategies/crypto/24h-rollout-display-window-effect.md): 交易界面 24h 涨跌幅由 24h 前旧价移出决定，可提前算出未来 Shock(h)；它只是注意力催化而非方向预测，必须用 24h 与 20–23h 安慰剂验证，并把 Maker 成交、费率与新闻覆盖计入失效边界。
 - [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md): APFF 把多品种永续因子工厂拆成 4h 因子、8h 决策、7d 调权与 30d 候选四个时间尺度，以预算保留、双重成本晋升、Rank IC 收缩和订单对账防止缺因子时放大风险；文中参数仅为作者原型，不代表实盘收益。
+- [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](kb/02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md): 币安事件合约是平台定价兑付的二元高/低合约，结构上与平台对赌（10 分钟–1 日到期、下单锁定固定 payout、每日亏损上限 10,000 USDT、仅 App 无 API）；从业者 AI 数浪+RSI 框架未公开可复现成绩，0.8 赔率下盈亏平衡胜率 55.6%。
 - [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](kb/02-strategies/crypto/boros-funding-rate-spread-hedging.md): Boros 把浮动资金费率换成固定 APR 或两所费率差；四腿锁定跨所费率差，三腿用 Spread 市场表达同一差额，须按同一到期、名义与计费起点逐期算净额并显式扣除全部成本。
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md): 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。
 - [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。
@@ -231,7 +232,7 @@
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
-### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [78]
+### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [79]
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](kb/04-execution-microstructure/multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md): 非原子多腿套利的生死是先打薄腿控断腿、按买卖方向与费率闭环判三角、并用凸优化处理 CFMM 滑点与固定 Gas；忽视拥挤竞赛与链上 MEV 分润会吞掉毛利。
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md): A 股涨停不是稳定动量：磁吸效应放大波动，打板资金在涨停日推板、次日向散户派发，而封板排队让能成交的样本天然偏向弱板，龙虎榜只是盘后披露而非次日确定性信号。
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md): 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。
@@ -305,6 +306,7 @@
 - [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL 流动性风险](kb/04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md): HIP-3 把永续 DEX 部署权交给质押者，但罚没销毁不补偿用户、预言机靠硬钳位防失真、且 Backstop 只承接全仓资产，薄盘口与 haltTrading 会制造对冲断腿。
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](kb/04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md): 永续引擎核心机制：三套价格体系（Last/Index/Mark）、阶梯维持保证金率与部分强平、资金费率（clamp 与 8/N 结算）、清算瀑布三阶段与官方分段 ADL 排名，决定持仓成本、爆仓价与强平顺序。
 - [组合预测市场套利：边际多面体、Bregman 投影与 Polymarket 链上实证纠偏](kb/04-execution-microstructure/combinatorial-prediction-market-arbitrage.md): 组合预测市场的无套利价格须落在由整数规划刻画的边际多面体内；Bregman/KL 投影仅严格适用于 LMSR 等平滑成本函数 AMM，而 Polymarket 实为 CLOB 订单簿，且 AFT 2025 约 4,000 万美元套利估算含 1 小时滚动窗与零费率口径。
+- [Polymarket 5 分钟 BTC 结算微结构：Chainlink 60 秒 TWAP、Binance 基差与最后 60 秒 Brier 反转](kb/04-execution-microstructure/polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md): Polymarket 加密小时与日度 Up/Down 盘自 2026-11-18 改用 Chainlink 60 秒 TWAP 结算；最后 60 秒 Binance 代理价由领先转为失准（最后 5 秒 Brier 差约 8.5 倍），未调基差时 17.63% 的 5 分钟窗口方向不一致。
 - [Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险](kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md): Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。
 - [做市商侧 RFQ 定价引擎：五态删失 Hit-Ratio、赢家诅咒与聚合器晋升门控](kb/04-execution-microstructure/rfq-dealer-pricing-engine-hit-ratio-and-winners-curse.md): 做市商 RFQ 定价须用含删失的五态似然估计胜率、按竞标家数与名义量叠加赢家诅咒折价，并警惕预印本模型下聚合器陡峭胜率门控诱发 Campaign/Harvest 双稳态与低分内卷。
 - [美股融券做空微结构：Reg SHO（T+1 强平日历）、Short Rebate 负返息、Recall 强制买回与合成做空 / PIL 边界](kb/04-execution-microstructure/us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md): 做空成本不是单一年化费率，而是「借券费 × 盯市市值」与「法定强平日历 × Recall」两段非线性叠加；T+1 生效后所有 S+k 型 Rule 204 死线整体前移一个营业日。
@@ -347,10 +349,11 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [74]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [75]
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md): 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md): 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。
 - [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md): TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。
+- [LLM 知情交易者与 Kyle 响应规则：算得出价格冲击，不等于懂对手盘如何读单](kb/06-research-systems/llm-informed-trader-kyle-response-rule.md): 把推理 LLM 放进 Kyle (1985) 内幕交易者位置：给定价格影响系数能解出最优单，只告知贝叶斯做市商读订单流时却常预测自己不影响价格，1/5–1/3 的订单超过其优势 5 倍；补一句做市商响应规则即可修复。
 - [Self-Driving Portfolio：受投资政策声明（IPS）约束的机构资产配置多代理流水线](kb/06-research-systems/self-driving-portfolio-agentic-asset-management.md): 把战略资产配置写成受 IPS 约束的多代理流水线：44 个专业代理生成资本市场假设，21 种竞争方法构建组合并互相评审投票，研究代理提新方法，元代理按已实现收益重写代码与提示词；仅单次示例运行，业绩优势未证实。
 - [Alpha 工厂因子池治理：全生命周期状态机、拥挤衰减检测与动态合成的过拟合边界](kb/06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md): 因子池治理的难点不是挖因子而是处决因子：六态状态机把叙事变成门禁，CUSUM 只做复审触发器不做一键清仓，动态合成的每一次权重更新都在消耗样本外的自由度。
 - [公式化 Alpha 工厂机构架构与开源因子基准全景：WorldQuant、多经理因子中台与全球复现代码库](kb/06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md): 机构 Alpha 工厂的本质是把弱信号装配线、因子风险中台与可审计的复现基准叠在一起；照抄参数而不建风险模型，是把工厂的三根支柱拆成三张海报。

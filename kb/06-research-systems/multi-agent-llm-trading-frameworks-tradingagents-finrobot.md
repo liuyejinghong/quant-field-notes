@@ -14,6 +14,8 @@ sources:
   - "AI4Finance-Foundation/FinRobot (GitHub, Apache-2.0) — 源码审计：README.md、finrobot_autogen/finrobot/agents/workflow.py、finrobot_desktop/finrobot/engine/backtest/{strategy_agent,backtrader_adapter}.py（实测 8,618 stars）"
   - "Qiyu Zhang (2026), Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree, arXiv:2611.38503v1"
   - "Ang, A., Azimbayev, N. & Kim, A. (2026). *The Self Driving Portfolio: Agentic Architecture for Institutional Asset Management.* arXiv:2604.02279; Financial Analysts Journal, 2026-11-30"
+  - "Zhang, S., Meng, S. & Fan, J. (2026). *TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making.* arXiv:2612.23566v1 (2026-12-15), https://arxiv.org/abs/2612.23566（2026-12-22 对照论文 HTML 全文表格核验）"
+  - "@chop_trader (2026-12-18), X post 2133785726059721195（TradingTeam 基准与消融数字转述；数字已对照论文 HTML 全文表格核验，FINSABER 对照 37.8/10.0 由 Table 1 五只标的 CR 均值复算为 37.76/9.98）"
 updated: 2026-12-22
 summary: "TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。"
 ---
@@ -106,6 +108,19 @@ FinRobot（Yang et al., 2024, `arXiv:2405.14767v2`，comments 为 FinRobot White
 | 实盘交易智能体 | 应接在确定性执行网关之后 | 由独立确定性主控制面负责 | AI 只做辅助侧车，不能让 LLM 直接掌控下单权 |
 
 架构边界与[AI Agent 加密量化技术栈与确定性边界](ai-agent-quant-boundaries.md)一致：LLM 可以承担研究、假设生成、报告汇总和只读诊断；**信号计算、下单状态机、仓位限额、风控熔断、对账与异常恢复必须由 100% 确定性的代码与人审流程主控**。多 Agent 开会辩论不会凭空创造正期望 Alpha，也不能替代复权、滑点、成本与风险约束；把辩论结论直接接到券商接口，会把提示注入、幻觉与延迟风险放大为真实资金损失。
+
+### 3.1 2026-12 更新：TradingTeam 的金融 IR 与确定性算子消融
+
+2026-12-15 的 arXiv:2612.23566（Zhang, Meng & Fan）提出 **TradingTeam**：每日决策点由元代理从共享代理池实例化当日专家团队；编排代理在金融中间表示（financial IR）上生成可执行程序，节点把代理调用与**确定性金融算子**交错编排；反思代理根据此前决策与后续行情更新代理池与 IR 算子。
+
+@chop_trader 转述的论文结果（同一 GPT-5.5 骨干；数字已对照论文 HTML 全文表格核验）：
+
+- FINSABER 平均累计收益 57.2%（对照 TradingGroup 37.8%、TradingAgents 10.0%）；
+- TA-Bench 33.00%、InvestorBench 54.2%、FinCon 68.6%；StockBench 收益 4.77%、最大回撤 −6.4%（单独 GPT-5.5 为 1.5% / −9.1%）；
+- 消融：去掉金融算子程序、改回 LLM 自由融合后，TA-Bench 从 33.0% 降到 8.6%，StockBench 从 4.77% 降到 2.18%；
+- 帖文同时指出：论文给出的 GitHub 仓库当时为 404（未公开），且没有实盘手续费与滑点分析。
+
+与 §3 的判定一致：LLM 适合组队、提假设与抽取信号；**仓位合成与失效条件应锁定在可回放的确定性算子里**，而不是让 LLM 在自由文本会议里临时心算。
 
 ---
 

@@ -13,7 +13,7 @@ sources:
   - "Snowberg, E. & Wolfers, J. (2010). *Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions?* Journal of Political Economy, 118(4), 723–746."
   - "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards"
   - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。"
 ---
 
@@ -187,3 +187,5 @@ print("breakeven per round pct = %.1f%% ; no spread pct = %.1f%%" % ((fees + spr
 - [Polymarket 实盘解剖：135 倍模拟盘幻觉](../../07-postmortems-cases/case-polymarket-autopsy.md)
 - [凯利公式与仓位管理](../../05-risk-portfolio/kelly-criterion.md)
 - [交易者的概率论](../../01-foundations/probability.md)
+- [Polymarket 5 分钟 BTC 结算微结构：Chainlink 60 秒 TWAP、Binance 基差与最后 60 秒 Brier 反转](../../04-execution-microstructure/polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md)
+- [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](../crypto/binance-event-contracts-ai-elliott-wave-framework.md)
