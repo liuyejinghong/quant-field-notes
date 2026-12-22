@@ -8,6 +8,7 @@ markets: [options, equities, futures]
 tags: [0dte, spx, options, gamma-exposure, dealer-flows, vix1d, microstructure, charm, vanna, vrp]
 evidence: empirical
 sources:
+  - "Quantpedia (2026-09-14). *From Barrier Crossings to Terminal Distributions: A Skellam-Based Options Pricing Framework for 0-DTE Markets.* https://quantpedia.com/from-barrier-crossings-to-terminal-distributions-a-skellam-based-options-pricing-framework-for-0-dte-markets/（摘要来源 SSRN 7029658；2026-12-22 读全文核验）"
   - "Cboe Global Indices, Cboe 1-Day Volatility Index (VIX1D) Methodology & SPX/SPXW Product Specifications"
   - "Adams, Dim, Eraker, Fontaine, Ornthanalai & Vilkov (2026), Do S&P 500 Options Increase Market Volatility? Evidence from 0DTEs, Working Paper (SSRN 4692190)"
   - "Amaya, Garcia-Ares, Pearson & Vasquez (2025), 0DTE Index Options and Market Volatility: How Large is Their Impact?, Working Paper (SSRN 5113405 / Cboe Research Grant)"
@@ -20,7 +21,7 @@ sources:
   - "Baltussen, Da, Lammers & Martens (2021), JFE 142(1), 377-403"
   - "Cboe / Xu, M. (2023-09-08), Volatility Insights: Much Ado About 0DTEs: Evaluating the Market Impact of SPX 0DTE Options, https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/ (exchange research; SPX 0DTE only)."
   - "X post @TapeWise_pro (2026-12-13, https://x.com/TapeWise_pro/status/2132003337595683219) — unverified social capture, ES conversion illustration only."
-updated: 2026-12-19
+updated: 2026-12-22
 summary: "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。"
 ---
 
@@ -199,6 +200,10 @@ Cboe 样本（2023 年，SPX 约 4,451）的 \$170M–\$670M 是 2023 年样本�
 2. **库存不可见**：重建实时净仓依赖非公开的 Cboe Open-Close 带方向流量。免费日频 OI 只能生成假设情景，不能识别盘中新仓是否抵消旧仓。
 3. **孤立解释 Charm**：若未核对实际二次变差、IV 变化与带符号库存，就无法从尾盘时间流逝推出机械拉盘；单计 Charm 还会漏掉 Speed 抵消。
 4. **外推研究体制**：核心 0DTE 结果来自工作论文或待刊研究。到期安排、参与者结构或政策环境改变后应重新估计，历史反事实均值不是流动性冲击时的上界。
+
+## 6. 观察池：Skellam 跨障定价 0-DTE（Pellathy 2026，未独立验证）
+
+Quantpedia（2026-09-14）介绍 Pellathy（SSRN 7029658）的 Skellam 定价：用上下跨障独立泊松计数之差（Skellam 分布）作为终端分布，仅以跨障不对称比 $\varphi=N^+/N^-$ 生成偏斜，无需期权 IV 曲面。2025 年 SPY 93,449 条 1 分钟线、655 个实值到期（**剔除两个黑天鹅日**）报告均值误差 −\$0.02、MAE \$1.87。作者运营 Gamma Capture 商业指标套件（NinjaTrader / TradingView），存在利益冲突；含黑天鹅日、虚值误差、与 BSM/SVI 同本对照及样本外检验缺失，故仅列观察池、不单建策略卡。
 
 ## 关联卡片
 

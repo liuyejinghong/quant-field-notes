@@ -8,12 +8,13 @@ markets: [equities, futures, crypto-perp, crypto-spot]
 tags: [deeplob, tlob, transformer, limit-order-book, deep-learning, hft, alpha-decay, execution]
 evidence: peer-reviewed
 sources:
+  - "Shabashev, F. (2026). *Fine-Tuning an Order-Flow Foundation Model for Sub-Second Forecasting.* arXiv:2611.14117 (2026-11-10), https://arxiv.org/abs/2611.14117（2026-12-22 读摘要与 arXiv HTML 正文核验）"
   - "Zhang, Z., Zohren, S., & Roberts, S. (2019), DeepLOB: Deep Convolutional Neural Networks for Limit Order Books, IEEE Transactions on Signal Processing"
   - "Berti, L., & Kasneci, G. (2025), TLOB: A Novel Transformer Model with Dual Attention for Stock Price Trend Prediction with Limit Order Book Data"
   - "Wallbridge, J. (2020), Transformers for Limit Order Books (TransLOB)"
   - "Nagy, P. et al. (2025), LOB-Bench: Benchmarking Generative and Predictive Limit Order Book Models"
   - "Ke Wang & Yangyang Liang (2026), PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance, arXiv:2612.23048v1"
-updated: 2026-12-20
+updated: 2026-12-22
 summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–75% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。"
 ---
 
@@ -62,6 +63,15 @@ summary: "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示�
 - **必须进逐笔队列回测器验收**：将模型预测接入支持 L2/L3 队列位置与双边延迟仿真的引擎（如 `hftbacktest`）并画出多窗口 **Markout 曲线**，通过后再小额上实盘。
 
 ---
+
+## 5. 2026 增量：L3 订单流基础模型的 LoRA 微调（Shabashev 2026）
+
+arXiv:2611.14117（2026-11-10）在 Bitstamp 与 Bitfinex 的 Level-3 订单流上预训练一个 300M 参数自回归生成模型，再用 LoRA 微调预测微价格收益与已实现波动率：
+
+- 微调后在亚秒级（200ms–500ms；正文另评 1–30 秒）预测微价格收益上击败手工特征 + 梯度提升等经典基线；
+- 预测能力可零样本迁移到未微调资产；
+- 由于预测的微价格变动小于买卖价差加手续费，论文将执行与做市列为自然应用（而不是方向性交易）；
+- 摘要未给出样本窗口与跨交易所稳健性细节；正文指出数秒级后经典基线追平或反超（LoRA 为 rank-16 attention adapters，约占 0.7% 权重）。
 
 ## 关联卡片
 

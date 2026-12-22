@@ -8,6 +8,7 @@ markets: [crypto-perp, equities, commodities]
 tags: [rwa-perp, stock-perp, weekend-oracle, basis-arbitrage, adr, funding-cap, cross-market]
 evidence: practitioner
 sources:
+  - "Seo, D. et al. (2026). *Basis-Only Funding Is Not Dividend Fair: Settlement Design in Crypto Equity Perpetuals.* arXiv:2610.22839 (2026-10-16), https://arxiv.org/abs/2610.22839（2026-12-22 读摘要核验）"
   - "suoha888/Trader-Archives (MIT) — agintender (@agintender), yourQuantGuy (@yourQuantGuy), metabape (@Metabape), cj (@gch_enbsbxbs)"
   - "Hyperliquid Docs, HIP-3: Builder-deployed perpetuals (GitBook, fetched 2026), https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals"
   - "X 帖文 @NeoWeb3Nova 关于 xyz:EWY-USDC 盘口与资金费率快照（单帖从业者自述，未经交易所或链上独立复核）"
@@ -230,6 +231,14 @@ glassnode（2026-12-21）给出的一组数据点：2026 年 12 月 Binance 与 
 - **独立部署池盘口倾斜度与退出成本前置核查**：HIP-3 这类部署者自管预言机与独立订单簿的市场，必须在下单前核查卖墙/买盘深度比、标记价与预言机偏离、小时费率符号与表观成交/OI 的匹配度；只看看板成交额与 OI 就重仓，多腿容易落入“价格被卖墙锁死 + 平仓踩穿稀薄买盘”的退出陷阱，空腿则直接暴露于极端负费率抽血。
 
 ---
+
+## 7. 股息原子与纯基差资金费率的测度障碍（Seo et al. 2026）
+
+Seo 等（arXiv:2610.22839, 2026-10-16；arXiv 预印本，未同行评审；本卡仅读摘要）指出：股票永续连续交易却参照分红股票——多头在除息日承受除息下跌却拿不到股息。以当前基差 $e_t=P_t-S_t$ 而非 carry 目标定价的资金费率架构无法为任意时点进出的交易者复制股东现金流：
+
+- 资金费同时承担基差控制与结算两个角色；对无股息加密资产两者重合，对股票则分离；
+- 决定性障碍是测度论意义的：可预测的股息是一个**原子**（atom），任何绝对连续的纯基差资金费路径都无法在持有区间复制一个原子（即使在弱极限下），公平性必须用原子对原子（事件信用）匹配；
+- 交易所原生数据确认：在覆盖的每个除息日，一家交易所挂出离散资金费原子 $-D/(\mathrm{Mark}-D)$，而标准 premium-index 交易所不挂——仅凭原生资金费就把股息跨所转移，无需外部现货。
 
 ## 关联卡片
 

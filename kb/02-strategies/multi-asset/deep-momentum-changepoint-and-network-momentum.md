@@ -8,11 +8,12 @@ markets: [futures, multi-asset]
 tags: [deep-learning, lstm, time-series-momentum, changepoint-detection, network-momentum, transaction-cost, turnover-regularization, cta]
 evidence: peer-reviewed
 sources:
+  - "Pollok, A. & Robik, K. (2026). *End-to-End Parametric Portfolio Policies for Cross-Asset Futures Timing: When Do AI Models Beat Simple Rules?* arXiv:2607.00475 (2026-07-01), https://arxiv.org/abs/2607.00475（2026-12-22 读摘要与 arXiv HTML 正文核验）"
   - "Lim, B., Zohren, S. & Roberts, S. (2019). Enhancing Time Series Momentum Strategies Using Deep Neural Networks. Journal of Financial Data Science, 1(4), 19-38. DOI: 10.3905/jfds.2019.1.015 (arXiv:1904.04912)"
   - "Wood, K., Roberts, S. & Zohren, S. (2022). Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and Changepoint Detection. Journal of Financial Data Science, 4(1), 111-129. DOI: 10.3905/jfds.2021.1.081 (online 2021-12-09; arXiv:2105.13727)"
   - "Pu, X., Roberts, S., Dong, X. & Zohren, S. (2023). Network Momentum across Asset Classes. arXiv:2308.11294（arXiv 预印本；SSRN 4540651 未独立核验）"
   - "Quantitativo (2026-07-25), 关于 GMOM 跨时区异步收盘前视偏差的公开复现（博客，非同行评审；未重跑原 Pinnacle 数据）"
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "Oxford-Man 三篇 ML 趋势（DMN、CPD、网络动量）主结果均为费前夏普，2.8/2.16/1.51 不可当实盘净收益；胜负集中在 1–3bp 成本阈值与换手正则化。"
 ---
 
@@ -60,9 +61,17 @@ summary: "Oxford-Man 三篇 ML 趋势（DMN、CPD、网络动量）主结果均�
 2. **换手正则化只是把坑填浅，不是免费午餐**：Lim 的换手正则 LSTM 在 10bp 下为 0.912，仅略高于 Sgn 的 0.861；且换手正则直接用扣成本收益训练，对成本假设敏感。
 3. **CPD 的快速反转分量怕成本**：Wood 在 2bp 以上表现迅速恶化，且未做换手正则实验；论文建议在 >1bp 时就把扣成本收益放入损失函数。不能宣称 2bp 以上仍净胜。
 4. **样本与资产池不可混比**：三篇分别使用 88（1990–2015）、50（1990–2020）、64（1990–2022）个流动连续期货，样本期与市场池不同，跨论文直接比较 2.8 / 2.16 / 1.51 的大小并不严谨；均不能外推到非流动期货、其他资产或无成本假设下的加密永续。
-5. **预印本与核验边界**：Pu et al. (2023) 为 arXiv:2308.11294（三篇中唯一的 arXiv 预印本），常见转述所附 SSRN 4540651 未独立核验；Wood et al. 的 online 日期为 2021-12-09（期刊卷期 2022）。引用时保留版本信息，不把预印本当已独立复现。
+5. **预印本与核验边界**：Pu et al. (2023) 为 arXiv:2308.11294（前三篇中唯一的 arXiv 预印本；§4 的 Pollok & Robik 2026 同为预印本），常见转述所附 SSRN 4540651 未独立核验；Wood et al. 的 online 日期为 2021-12-09（期刊卷期 2022）。引用时保留版本信息，不把预印本当已独立复现。
 6. **跨时区异步收盘的前视质疑（2026 年公开复现）**：Quantitativo（2026-07-25，非同行评审博客，未重跑原 Pinnacle 数据）在 48 个美股时段合约上重跑网络动量，报告 GMOM 夏普从 `2.10` 降至 `0.97`（LinReg 为 `1.07`）；作者质疑 Pu et al. 原样本混含 DAX、CAC、FTSE、恒生、SPI 等异步收盘时区合约，收盘价未对齐会引入前视。该复现不是定论，但使用 `22.2%/1.511` 前务必核验收盘时区对齐与数据时间戳。
 7. **模型复杂度与过拟合风险**：三篇均为学术回测（样本外区间/扩展窗口），深度网络结构、超参数与特征选择仍可能带来数据窥探与实现偏差；本卡不把任何一篇的费前夏普外推为当前实盘预期。
+
+## 4. 2026 增量：端到端可微夏普跨资产期货择时（Pollok & Robik 2026）
+
+arXiv:2607.00475（工作论文，非同行评审）在 16 个最高流动性 CME 期货上，用可微夏普损失把市场状态**直接映射到组合权重**（端到端），对比等权（1/N）、风险平价（RP）与时间序列动量（TSMOM）：
+
+- 学习策略在池化跨资产组合与若干子资产类别上优于规则策略，但并不均匀（利率与外汇等部分子类仍落后）；
+- 毛收益上 LSTM 与 Transformer 样本外表现相当，但考虑交易成本后分化：Transformer 交易少得多，在中等成本下仍能匹配或超过等权；
+- 含义：端到端学习能替代部分「先预测收益再优化权重」的流程，但净收益的关键仍是换手与成本控制；具体分资产类别数字以论文表格为准（本卡未逐表核对）。
 
 ## 关联卡片
 

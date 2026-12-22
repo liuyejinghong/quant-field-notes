@@ -8,10 +8,11 @@ markets: [crypto-spot, crypto-perp, defi]
 tags: [onchain, microstructure, onchain-data, point-in-time, data-leakage, crypto-signals]
 evidence: practitioner
 sources:
+  - "Neo, H. M. (2026-10-12). *Does Whale Activity Predict Bitcoin? A Pre-Registered Machine Learning Test.* QuantInsti EPAT Project, https://blog.quantinsti.com/does-whale-activity-predict-bitcoin-a-pre-registered-machine-learning-test-epat-project/（2026-12-22 读全文核验）"
   - "Cong, L. W., Li, X., Tang, K., & Yang, Y. (2023). Crypto Wash Trading. Management Science."
   - "Liu, Y., Tsyvinski, A., & Wu, X. (2022). Common Risk Factors in Cryptocurrency. Journal of Finance."
   - "Practitioner field notes on PIT blockchain indexing and entity-label look-ahead bias"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。"
 ---
 
@@ -77,6 +78,10 @@ def filter_pit_entity_events(transfers, label_registry, decision_ts):
 2. **交易所冷热钱包内部整理制造假巨鲸报警**：交易所定期把用户归集地址资金转入新冷钱包，链上监控会误报「数亿美元大额转入/转出交易所」，引发跟风程序在毫无真实卖压的情况下反向吃单止损。
 3. **区块重组（Reorg）、确认延迟与 Mempool 幻觉**：在 PoS/高吞吐链上使用未终局（Unfinalized）区块或 Mempool 待确认交易触发策略，既可能遭遇交易被替换/回滚，又极易被套利机器人用虚假大额挂单/转账钓鱼诱多。
 4. **女巫空投刷量与 DEX 洗盘扭曲活跃度**：激励挖矿与积分空投期，链上日活地址、TVL（循环借贷重复计算）与 DEX 成交量可被虚增 $3\text{--}10$ 倍；未剥离递归质押与刷量地址的链上因子在空投快照结束后会断崖失灵。
+
+## 2026 增量：BTC 巨鲸活动的预注册 ML 证伪（QuantInsti 2026-10-12）
+
+QuantInsti（Hui Min Neo, 2026-10-12）预注册 30 组配置（3 模型 × 5 特征组 × 2 阈值），2020-11-15–2026-05-07 共 1,747 个交易日、20 折扩展前推、15 bps/边：开发期 15 组常规阈值全负；胜出组合逐折中位净 Sharpe +0.125（logistic regression + derivatives 特征，阈值 0.58/0.42；15 组全负为 0.55/0.45 阈值下的开发期结果），远低于 $N=30$ 的 DSR 门槛 +0.836；锁定留出期（197 天）净 Sharpe −1.37（毛 −1.07，95% CI −2.86 至 +0.28），仅约 3% 时间在场造成 −6.1% 低回撤幻觉。结论：在该设计（次日方向、15 bps/边）下未证实免费链上代理（非实体标签巨鲸流）对 BTC 有可用预测力，作者亦说明阴性结果不能证明巨鲸数据无用。
 
 ## 关联卡片
 

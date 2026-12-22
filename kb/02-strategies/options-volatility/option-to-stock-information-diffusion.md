@@ -8,11 +8,12 @@ markets: [options, equities]
 tags: [option-to-stock, information-diffusion, put-call-parity, volatility-spread, volatility-smirk, os-ratio, informed-trading]
 evidence: peer-reviewed
 sources:
+  - "Kelly, B., Kuznetsov, B., Malamud, S. & Xu, T. A. (2026). *Deep Learning from Implied Volatility Surfaces.* Journal of Investment Management, 24(4), AQR Research, https://www.aqr.com/Insights/Research/Journal-Article/Deep-Learning-from-Implied-Volatility-Surfaces（2026-12-22 读 AQR 摘要核验；付费墙内净夏普/alpha 表未核）"
   - "David Easley, Maureen O'Hara & P. S. Srinivas (1998), Option Volume and Stock Prices: Evidence on Where Informed Traders Trade, Journal of Finance, 53(2), 431-465"
   - "Martijn Cremers & David Weinbaum (2010), Deviations from Put-Call Parity and Stock Return Predictability, Journal of Financial and Quantitative Analysis, 45(2), 335-367"
   - "Yuhang Xing, Xiaoyan Zhang & Rui Zhao (2010), What Does the Individual Option Volatility Smirk Tell Us About Future Equity Returns?, Journal of Financial and Quantitative Analysis, 45(3), 641-662"
   - "Travis L. Johnson & Eric C. So (2012), The Option to Stock Volume Ratio and Future Returns, Journal of Financial Economics, 106(2), 262-286"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "由于期权提供高隐含杠杆并可规避股票现货的高额融券限制，掌握私有信息的交易者常率先在期权市场建仓；看涨-看跌平价 IV 偏离、个股波动率偏斜陡峭度与期权/现货成交量比（O/S）是三大经顶刊验证的跨市场领先信号。"
 ---
 
@@ -88,6 +89,10 @@ def compute_iv_spread_and_smirk(chain_df: pd.DataFrame) -> dict[str, float]:
 3. **高频执行与换手成本**：`IV Spread` 预测力衰减很快（最强在 1–5 个交易日内），按日或周频高换手交易中小盘现货，扣除冲击成本与高额借券费后，纯线性多空极易变为净负；更适合作为现有股票多因子组合的**风险过滤或调仓择时叠加层**（避开 `IV Spread` 极负与 Smirk 极陡的雷区）。
 
 ---
+
+## 2026 增量：IV 曲面图像的 CNN 特征（Kelly et al. 2026）
+
+Kelly, Kuznetsov, Malamud & Xu（*Journal of Investment Management* 24(4), 2026-11-01；AQR 摘要）把个股 IV 曲面视作二维图像，用 CNN 集成提取波动率水平、斜率、偏度等传统度量无法捕捉的非线性局部模式：需要 **>100 个主线性特征**才能复现模型预测力；信号与现有期权隐含特征重叠很小，相对标准股票与期权因子有潜在显著 alpha（AQR 摘要措辞）。AQR 自述小盘股对业绩贡献显著，计入估算交易成本与卖空约束后部分模型仍显著；具体净夏普/alpha 表格在付费墙内，本卡未核对。
 
 ## 关联卡片
 

@@ -8,6 +8,7 @@ markets: [equities, crypto-spot, crypto-perp, macro]
 tags: [alternative-data, nlp, sentiment, llm, onchain, point-in-time, financial-text, mnpi, sec-enforcement]
 evidence: peer-reviewed
 sources:
+  - "QuantInsti (2026-12-16). *Crypto Sentiment Analysis in Python: Bitcoin, 2018 to 2026.* https://blog.quantinsti.com/crypto-sentiment-analysis/（2026-12-22 读全文核验）"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning"
   - "tradermonty/claude-trading-skills (MIT)"
@@ -15,7 +16,7 @@ sources:
   - "Tetlock, P. C. (2007). Giving Content to Investor Sentiment: The Role of Media in the Stock Market. The Journal of Finance, 62(3), 1139–1168."
   - "Zhu, C. (2019). Big Data as a Governance Mechanism. The Review of Financial Studies, 32(5), 2021–2061."
   - "U.S. Securities and Exchange Commission (2021). SEC Charges App Annie and its Founder with Securities Fraud. Press Release 2021-176, September 14, 2021."
-updated: 2026-12-11
+updated: 2026-12-22
 summary: "另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。"
 ---
 
@@ -108,6 +109,10 @@ Zhu (2019, *Review of Financial Studies*) 研究卫星与交易类另类数据�
 ### 6.2 边界声明
 
 上述内容是**预防性工程建议**，不构成法律意见；该案是执法**和解**，不是普遍适用的司法判例，也不代表监管对其他另类数据形态的立场已经确定。任何真实数据采购都应经所在法域的专业法律审查。
+
+## 7. 2026 增量：加密恐慌贪婪指数的证伪（QuantInsti 2026-12-16）
+
+QuantInsti（2026-12-16）对 Alternative.me 加密恐慌贪婪指数（2018-02–2026-12，3,229 天）做审计：过去 30 日相关 0.72，未来 30 日仅 0.12（90 日块自助 95% CI −0.08 至 +0.30）；价格/波动/回撤解释约 75% 的指数水平，残差对未来的相关仅 0.06；766 天极度恐慌合并为 15 个独立事件簇（10/15 在 30 天后下跌，样本太小）；两套规则净收益 −21.4% / −67.5%，仅胜 30% / 6% 的 5,000 次循环移位安慰剂。结论：该指数主要是滞后价格的重构，不是独立前瞻情绪信号。
 
 ## 关联卡片
 

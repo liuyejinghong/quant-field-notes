@@ -8,6 +8,7 @@ markets: [crypto-spot, crypto-perp, equities, futures, multi-asset]
 tags: [opsec, api-key-scope, secret-management, systemd-creds, supply-chain, symbol-allowlist, signer-isolation]
 evidence: practitioner
 sources:
+  - "freqtrade/freqtrade Issue #13814 (2026-12-11, open): remove orjson as dependency, https://github.com/freqtrade/freqtrade/issues/13814（2026-12-22 读 issue 核验；引用 Trail of Bits 2026-12-10 披露）"
   - "Binance REST API Docs: Ed25519 (recommended) / RSA / HMAC-SHA256 signing, system-generated HMAC keys without IP allowlist locked to read-only and auto-deleted after 30d idle"
   - "OKX API v5 Docs: Read/Trade/Withdraw scopes, up to 20 IP allowlist entries, unbound Trade/Withdraw keys auto-deleted after 14d idle, Trade scope can include internal funding transfers; 30s timestamp window (error 50102)"
   - "Coinbase CDP API Auth Docs: JWT Bearer with Portfolio scoping and IP Allowlist; App/Advanced Trade endpoints require ECDSA (ES256) and reject Ed25519"
@@ -18,7 +19,7 @@ sources:
   - "@solana/web3.js supply chain postmortem 2024-12-02: versions 1.95.6 and 1.95.7 backdoored ~5 hours via addToQueue hooking Keypair.fromSecretKey/fromSeed, exfiltration to sol-rpc[.]xyz, ~$130k-$160k+ stolen before 1.95.8"
   - "PyPI aiocpa malware analysis (Nov 2024): version 0.1.13 weaponized via obfuscated sync.py, tokens/wallet credentials exfiltrated to a Telegram bot, >12,000 downloads"
   - "gerrymanoim/exchange_calendars pyproject.toml:79 exclude-newer = '2 days' (uv lock-time cutoff, takes effect on re-lock) as an example of dependency cooldown tooling"
-updated: 2026-12-12
+updated: 2026-12-22
 summary: "“禁止提币”只能防资金被转出，防不了资产在交易所内部被反向交易抽干；真正的交易 OpSec 是权限边界、机密隔离、跨 UID 签名器与依赖冷却四件事的叠加，缺一层就等于没有。"
 ---
 
@@ -137,6 +138,10 @@ PrivateTmp=yes
 边界：本卡是防护结构而非合规结论。所有上限（名义、频率、冷却天数）需按自身资金规模与交易频率标定，并在上线后通过红队演练（模拟密钥泄露、模拟签名器被绕过）验证其真实有效性，而不是假设“配置了就等于生效”。
 
 ---
+
+## 6. 2026-12 案例：Freqtrade 钉死未修补 orjson（#13814）
+
+Freqtrade `requirements.txt:37` 钉死 `orjson==3.13.0`（受影响范围至少 3.10.6–3.13.0，issue 报告者称 2.0.10 起）；#13814（2026-12-11，open）指出 orjson 维护者拒绝修复并删除 issue/PR 区，Freqtrade 维护者 xmatthias 称在三种前提（攻击者控制网络流量、交易所恶意、可写策略文件）之外不可利用、暂无移除计划；Trail of Bits 于 2026-12-10 披露未修补高危漏洞。案例说明：依赖钉死不仅是版本兼容问题，也可能是供应链安全敞口；需在 lockfile/依赖策略中设置禁止已知未修补漏洞的门禁。
 
 ## 关联卡片
 

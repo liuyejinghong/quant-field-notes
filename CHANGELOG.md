@@ -2,7 +2,16 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-22（474 篇）
+## Unreleased · 2026-12-22（480 篇）
+
+- **新增（Gemini 公域高价值波次：买方机构 / 学术前沿 / 聚合雷达 / 开源工程，6 卡）**：
+  - `strat-iv-surface-gaussian-field-theory`：IV 曲面二维高斯场论，5 参数局部算符复现 153 节点 11,628 对相关（除天然气外典型误差 1.3%、14 标的均值 1.5%）。
+  - `strat-option-replication-price-impact-fixed-point`：含价格冲击的期权复制固定点与非线性 PDE，校准近到期 SPY 解释 85% 平值买卖价差。
+  - `case-ai-momentum-crash-july-2026`：2026 年 7 月 AI 拥挤动量崩盘，Barra 动量 +18.0%→−28.9%，聚合约束失效于 CSI 500 成分集中度。
+  - `sys-equity-anomaly-capacity-and-partial-adjustment`：35 个美股异象可移植容量（中位 \$1.53B），部分调仓 τ<1 提升 13×–107×。
+  - `exec-anomaly-crowding-market-quality`：153 个异象暴露 +1 SD 价差走阔 13%–14%、日内波动 +26%–27%、逆向选择 +13%。
+  - `sys-live-oms-reconciliation-races-stale-state`：LEAN #10372/#10298、NautilusTrader #5512、Hummingbot #8524、Passivbot #2413 等实盘对账竞态。
+- **优化（18 张存量卡合入/互链）**：`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（股息原子测度障碍 arXiv:2610.22839）、`strat-option-to-stock-information-diffusion`（IV 曲面 CNN，AQR JOIM）、`strat-deep-momentum-changepoint-and-network-momentum`（端到端可微夏普 arXiv:2607.00475）、`sys-deep-lob-and-transformer-microstructure`（L3 订单流基础模型 LoRA）、`sys-multi-manager-pod-shop-vs-single-book-architecture` 与 `strat-cta-schools-pure-trend-vs-diversified-and-alternative-markets`（CFM 2026-11 止损级联）、`risk-volatility-drag-and-leverage-decay` 与 `risk-cluster-risk-parity-letf-reversion-and-shared-margin-concurrency`（Murray–Sammon + Quantpedia 做空 LETF 借券费）、`bt-regime-detection-and-structural-breaks`（分段线性体制识别证伪）、`strat-spx-0dte-microstructure-and-dealer-hedging-flows`（Skellam 观察池）、`exec-onchain-data` 与 `case-falsification-log`（BTC 巨鲸预注册 ML 证伪）、`sys-alternative-data-and-nlp-sentiment`（加密恐慌贪婪指数证伪）、`sys-hftbacktest-architecture`（#345/#333）、`bt-vectorbt-simulation-assumptions`（#947/#934）、`sys-lean-engine-architecture`（#10372/#10298）、`sys-nautilus-trader-architecture`（#5512）、`sys-hummingbot-and-freqtrade-comparison`（#8524/#13814/#13576）、`sys-passivbot-architecture`（v9.0.0 / PR #2413）、`sys-trading-infrastructure-opsec-secrets-and-supply-chain`（orjson 钉死）。
 
 - **新增（Grok 扫描 X 热门量化长文波次，6 卡）**：
   - `strat-fundamental-volatility`：14 项财报输入波动 FVOL，月均 0.93%（t=4.09）、8 季度持续，控制 IVOL 后仍显著（未计成本）。

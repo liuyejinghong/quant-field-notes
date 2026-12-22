@@ -14,7 +14,7 @@ sources:
   - "pst-group/pysystemtrade (GPL-3.0, master): sysexecution/stack_handler/fills.py::process_fills_stack L23-381、stack_handler/checks.py::stackHandlerChecks L12-79、stack_handler/create_broker_orders_from_contract_orders.py::preprocess_contract_order L83-115、sysproduction/run_stack_handler.py L17-25、stack_handler/balance_trades.py::create_balance_trade L16-47"
   - "vnpy/vnpy (MIT): vnpy/trader/engine.py::OmsEngine L375-622；vnpy/vnpy_ctastrategy (MIT): vnpy_ctastrategy/engine.py L77/L103-110/L196-221/L693-699/L735-753/L846-861、template.py::get_variables L76-83 与 active_orderids L398/L485/L507"
   - "nautechsystems/nautilus_trader (LGPL-3.0, develop): Polymarket Issues #3221/#3450/#5939 与 PR #5962/#5951/#5967、RFC #4876/#5375（状态截至 2026-12-20：#5967 open PR，Deposit Wallet reservation deadline 释放；#4876 open RFC；#5375 closed/not_planned，无修复 PR）"
-updated: 2026-12-20
+updated: 2026-12-22
 summary: "本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。"
 ---
 
@@ -165,3 +165,4 @@ NautilusTrader 走的是另一条路：`generate_missing_orders=true` 时，对�
 - [Mock 交易所混沌测试与不变量断言：十二类故障注入矩阵、DST 架构与安全/活性对偶](mock-venue-chaos-testing-and-invariant-assertions.md)
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](post-trade-clearing-drop-copy-and-four-way-reconciliation.md)
 - [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](prediction-market-live-reconciliation-overfills-and-settlement.md)
+- [实盘 OMS 异步对账竞态与状态漂移：LEAN 期权误指派、NautilusTrader 卡死 ACCEPTED、Hummingbot 端口脑裂](live-oms-reconciliation-races-and-stale-state.md)

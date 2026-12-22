@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "877e35d517dc9076",
-  "card_count": 474,
+  "fingerprint": "c2b4b976ee6a0197",
+  "card_count": 480,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 151
+      "count": 153
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -21,7 +21,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 77
+      "count": 78
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -31,12 +31,12 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 72
+      "count": 74
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
       "en": "Postmortems & Empirical Case Studies",
-      "count": 25
+      "count": 26
     },
     "08-agent-workflows": {
       "zh": "AI 辅助量化工作流与护栏",
@@ -2012,6 +2012,7 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "Seo, D. et al. (2026). *Basis-Only Funding Is Not Dividend Fair: Settlement Design in Crypto Equity Perpetuals.* arXiv:2610.22839 (2026-10-16), https://arxiv.org/abs/2610.22839（2026-12-22 读摘要核验）",
         "suoha888/Trader-Archives (MIT) — agintender (@agintender), yourQuantGuy (@yourQuantGuy), metabape (@Metabape), cj (@gch_enbsbxbs)",
         "Hyperliquid Docs, HIP-3: Builder-deployed perpetuals (GitBook, fetched 2026), https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals",
         "X 帖文 @NeoWeb3Nova 关于 xyz:EWY-USDC 盘口与资金费率快照（单帖从业者自述，未经交易所或链上独立复核）",
@@ -2023,7 +2024,7 @@
       "updated": "2026-12-22",
       "summary": "股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。",
       "path": "kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md",
-      "lines": 246,
+      "lines": 255,
       "headings": [
         "1. 核心矛盾：7×24 永续 vs 5×6.5 传统现货闭市",
         "2. 周末预言机与标记价围栏模式",
@@ -2045,6 +2046,7 @@
         "5.3 EWY / 三星电子 / SK 海力士三腿回归与数据陷阱（10993）",
         "5.4 TradFi 永续持仓与换手对比（glassnode 2026-12）",
         "6. 失效方式与常见陷阱",
+        "7. 股息原子与纯基差资金费率的测度障碍（Seo et al. 2026）",
         "关联卡片"
       ]
     },
@@ -5480,6 +5482,7 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "Seager, P. (2026-11-25). *Should stop losses really be known as start losses?* CFM (The Edge), https://www.cfm.com/should-stop-losses-really-be-known-as-start-losses/（2026-12-22 读全文核验）",
         "Greyserman, A. & Kaminski, K. (2014). *Trend Following with Managed Futures: The Search for Crisis Alpha.* Wiley.",
         "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341.",
         "Kaufman, P. J. (1995). *Smarter Trading.* McGraw-Hill.",
@@ -5488,10 +5491,10 @@
         "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html",
         "Quantica Capital (2025-03), When Trend-Following Hits Capacity: A Case Study on Commodities, Quarterly Insights 2025Q1 (PDF #21 MARCH 2025)"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。",
       "path": "kb/02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md",
-      "lines": 123,
+      "lines": 128,
       "headings": [
         "1. 轴一：发散型 vs 收敛型",
         "2. 轴二：纯价格趋势 vs 多策略 + 另类市场",
@@ -5499,6 +5502,7 @@
         "4. 独立/零售建设者的结构边界",
         "5. 趋势退化归因与低流动性期货（practitioner）",
         "失效方式与反面证据",
+        "6. 2026 增量：拥挤多空与另类市场流动性（CFM 2026-11-25）",
         "关联卡片"
       ]
     },
@@ -5524,20 +5528,22 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "Pollok, A. & Robik, K. (2026). *End-to-End Parametric Portfolio Policies for Cross-Asset Futures Timing: When Do AI Models Beat Simple Rules?* arXiv:2607.00475 (2026-07-01), https://arxiv.org/abs/2607.00475（2026-12-22 读摘要与 arXiv HTML 正文核验）",
         "Lim, B., Zohren, S. & Roberts, S. (2019). Enhancing Time Series Momentum Strategies Using Deep Neural Networks. Journal of Financial Data Science, 1(4), 19-38. DOI: 10.3905/jfds.2019.1.015 (arXiv:1904.04912)",
         "Wood, K., Roberts, S. & Zohren, S. (2022). Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and Changepoint Detection. Journal of Financial Data Science, 4(1), 111-129. DOI: 10.3905/jfds.2021.1.081 (online 2021-12-09; arXiv:2105.13727)",
         "Pu, X., Roberts, S., Dong, X. & Zohren, S. (2023). Network Momentum across Asset Classes. arXiv:2308.11294（arXiv 预印本；SSRN 4540651 未独立核验）",
         "Quantitativo (2026-07-25), 关于 GMOM 跨时区异步收盘前视偏差的公开复现（博客，非同行评审；未重跑原 Pinnacle 数据）"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "Oxford-Man 三篇 ML 趋势（DMN、CPD、网络动量）主结果均为费前夏普，2.8/2.16/1.51 不可当实盘净收益；胜负集中在 1–3bp 成本阈值与换手正则化。",
       "path": "kb/02-strategies/multi-asset/deep-momentum-changepoint-and-network-momentum.md",
-      "lines": 75,
+      "lines": 84,
       "headings": [
         "1. 三篇论文横向总表（主结果均为费前）",
         "2. 演化脉络：从直接学收益到学状态与学网络",
         "3. 成本审计：费前夏普与 bps 临界点",
         "失效方式与反面证据",
+        "4. 2026 增量：端到端可微夏普跨资产期货择时（Pollok & Robik 2026）",
         "关联卡片"
       ]
     },
@@ -6945,6 +6951,80 @@
       ]
     },
     {
+      "id": "strat-iv-surface-gaussian-field-theory",
+      "title": "隐含波动率曲面的高斯场论与内禀度量：5 参数局部算符与 1.3% 相关张量误差",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "concept",
+      "markets": [
+        "equities",
+        "futures",
+        "options"
+      ],
+      "tags": [
+        "implied-volatility",
+        "volatility-surface",
+        "gaussian-field",
+        "correlation-tensor",
+        "cfm",
+        "calibration",
+        "options-risk",
+        "stylized-facts"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Le Coz, V., Ioselevich, P. & Bouchaud, J.-P. (2026). *Field theory and intrinsic metric of the implied volatility surface.* arXiv:2612.25552 (2026-12-15), https://arxiv.org/abs/2612.25552（2026-12-22 读 arXiv 摘要核验）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "把 IV 曲面日变动建模为由白噪声驱动的二维高斯场：刚度惩罚沿到期与行权的形变，5 参数局部算符即可复现 153 节点曲面 11,628 对相关（2012–2026 除天然气外典型误差 1.3%、14 标的均值 1.5%），任何期权组合都不再伪无风险。",
+      "path": "kb/02-strategies/options-volatility/iv-surface-gaussian-field-theory-intrinsic-metric.md",
+      "lines": 76,
+      "headings": [
+        "1. 问题：低秩因子模型留下伪无风险组合",
+        "2. 模型：5 参数局部算符",
+        "3. 实证校准（14 个高流动标的，2012–2026）",
+        "4. 数值自检（Check 0）",
+        "5. 失效边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-option-replication-price-impact-fixed-point",
+      "title": "含价格冲击的期权复制：对冲流反身性、不动点方程与 85% 买卖价差解释力",
+      "domain": "02-strategies",
+      "subdomain": "options-volatility",
+      "kind": "concept",
+      "markets": [
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "option-replication",
+        "price-impact",
+        "fixed-point",
+        "nonlinear-pde",
+        "execution-cost",
+        "bid-ask-spread",
+        "delta-hedging",
+        "spy"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Itkin, D. & Sánchez-Betancourt, L. (2026). *When Hedging Changes the Payoff: Option Replication with Price Impact and Execution Costs.* arXiv:2609.36257 (v1 2026-09-28; v2 2026-11-23), https://arxiv.org/abs/2609.36257（2026-12-22 读 arXiv 摘要与 HTML 正文核验；未复现代码）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "对冲交易产生价格冲击并改变期权到期收益，复制从线性 PDE 变成不动点方程与含隐式终值条件的非线性 PDE；单期二叉树校准近到期 SPY 看涨期权可解释平值附近 85% 的实测买卖价差。",
+      "path": "kb/02-strategies/options-volatility/option-replication-with-price-impact-fixed-point.md",
+      "lines": 81,
+      "headings": [
+        "1. 机制：对冲如何反过来改变被复制收益",
+        "2. 数值与实证结论",
+        "3. 数值自检（Check 0，示意）",
+        "4. 失效边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-option-sizing-tail-hedge-and-hedging-cost",
       "title": "期权定仓、情景尾部对冲与保险成本包络",
       "domain": "02-strategies",
@@ -7012,21 +7092,23 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "Kelly, B., Kuznetsov, B., Malamud, S. & Xu, T. A. (2026). *Deep Learning from Implied Volatility Surfaces.* Journal of Investment Management, 24(4), AQR Research, https://www.aqr.com/Insights/Research/Journal-Article/Deep-Learning-from-Implied-Volatility-Surfaces（2026-12-22 读 AQR 摘要核验；付费墙内净夏普/alpha 表未核）",
         "David Easley, Maureen O'Hara & P. S. Srinivas (1998), Option Volume and Stock Prices: Evidence on Where Informed Traders Trade, Journal of Finance, 53(2), 431-465",
         "Martijn Cremers & David Weinbaum (2010), Deviations from Put-Call Parity and Stock Return Predictability, Journal of Financial and Quantitative Analysis, 45(2), 335-367",
         "Yuhang Xing, Xiaoyan Zhang & Rui Zhao (2010), What Does the Individual Option Volatility Smirk Tell Us About Future Equity Returns?, Journal of Financial and Quantitative Analysis, 45(3), 641-662",
         "Travis L. Johnson & Eric C. So (2012), The Option to Stock Volume Ratio and Future Returns, Journal of Financial Economics, 106(2), 262-286"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "由于期权提供高隐含杠杆并可规避股票现货的高额融券限制，掌握私有信息的交易者常率先在期权市场建仓；看涨-看跌平价 IV 偏离、个股波动率偏斜陡峭度与期权/现货成交量比（O/S）是三大经顶刊验证的跨市场领先信号。",
       "path": "kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md",
-      "lines": 99,
+      "lines": 104,
       "headings": [
         "1. 理论机制：为什么知情资金先去期权，信息再流回现货",
         "2. 三大顶级期刊验证的期权→现货领先信号",
         "3. 严谨构造流程与关键清洗步骤",
         "决定策略生死的 3 道数据卫门",
         "失效方式与反面证据",
+        "2026 增量：IV 曲面图像的 CNN 特征（Kelly et al. 2026）",
         "关联卡片"
       ]
     },
@@ -7274,6 +7356,7 @@
       ],
       "evidence": "empirical",
       "sources": [
+        "Quantpedia (2026-09-14). *From Barrier Crossings to Terminal Distributions: A Skellam-Based Options Pricing Framework for 0-DTE Markets.* https://quantpedia.com/from-barrier-crossings-to-terminal-distributions-a-skellam-based-options-pricing-framework-for-0-dte-markets/（摘要来源 SSRN 7029658；2026-12-22 读全文核验）",
         "Cboe Global Indices, Cboe 1-Day Volatility Index (VIX1D) Methodology & SPX/SPXW Product Specifications",
         "Adams, Dim, Eraker, Fontaine, Ornthanalai & Vilkov (2026), Do S&P 500 Options Increase Market Volatility? Evidence from 0DTEs, Working Paper (SSRN 4692190)",
         "Amaya, Garcia-Ares, Pearson & Vasquez (2025), 0DTE Index Options and Market Volatility: How Large is Their Impact?, Working Paper (SSRN 5113405 / Cboe Research Grant)",
@@ -7287,10 +7370,10 @@
         "Cboe / Xu, M. (2023-09-08), Volatility Insights: Much Ado About 0DTEs: Evaluating the Market Impact of SPX 0DTE Options, https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/ (exchange research; SPX 0DTE only).",
         "X post @TapeWise_pro (2026-12-13, https://x.com/TapeWise_pro/status/2132003337595683219) — unverified social capture, ES conversion illustration only."
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。",
       "path": "kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md",
-      "lines": 215,
+      "lines": 220,
       "headings": [
         "1. SPXW 0DTE 合约制度与 VIX1D 业务分钟时钟",
         "2. 到期奇异性与无分红 PDE 下的 Speed / Charm 抵消",
@@ -7305,6 +7388,7 @@
         "3.5 ES 手数换算示例（同期换算 vs 社媒跨期套用）",
         "4. 日内 U 型定价核、上行方差溢价与微笑定价边界",
         "5. 失效方式与反面证据",
+        "6. 观察池：Skellam 跨障定价 0-DTE（Pellathy 2026，未独立验证）",
         "关联卡片"
       ]
     },
@@ -7545,7 +7629,7 @@
       "updated": "2026-12-19",
       "summary": "曲面无套利把期限结构锁成远期方差；事件方差可剥离、波动率之波动率单独定价，而做市商 Gamma 不平衡与结构化产品供给把期权持仓机械地灌回现货价格。",
       "path": "kb/02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md",
-      "lines": 177,
+      "lines": 178,
       "headings": [
         "曲面无套利：日历约束、蝶式约束与远期方差",
         "事件方差剥离与方差时间",
@@ -8562,16 +8646,17 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "Aligrithm (2026-09-14). *6.56 Piecewise-Linear Regime Identification (Interpretable, No Black Box).* https://aligrithm.com/piecewise-linear-regime-identification-interpretable-no-black-box/（2026-12-22 读全文核验；原论文 SSRN 6067668 未访问）",
         "Marcos López de Prado (2018), Advances in Financial Machine Learning (Ch. 17)",
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "James D. Hamilton (1989), A New Approach to the Economic Analysis of Nonstationary Time Series, Econometrica",
         "Carver, R. (2026-06), Breaking Badly: finding structural breaks in parameter estimates, qoppac, https://qoppac.blogspot.com/2026/06/breaking-badly-finding-structural.html",
         "Julián Jalšovský (Quantpedia quant analyst) (2026), Does More History Help? A Market-Regime HMM and the Trouble with Out-of-Sample Evaluation, Quantpedia (非同行评审原创研究；Quantpedia @quantpedia 2026-10-14 X post 2110290912932667854)"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。",
       "path": "kb/03-backtesting-validation/regime-detection-and-structural-breaks.md",
-      "lines": 90,
+      "lines": 95,
       "headings": [
         "1. 四类核心体制识别与断点检验工具",
         "2. 严格因果的体制分层审计法",
@@ -8579,6 +8664,7 @@
         "4. 在线监控仪表盘关键阈值",
         "5. 递归 t 检验断点算法：命中率与不可识别边界（practitioner）",
         "失效方式与常见陷阱",
+        "6. 2026 增量：分段线性体制识别的证伪（Aligrithm 2026-09-14）",
         "关联卡片"
       ]
     },
@@ -8885,12 +8971,14 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "polakowo/vectorbt Issue #947 (2026-12-13, open): required_return is read as an annual rate by omega_ratio but as a per-period rate by sortino_ratio, https://github.com/polakowo/vectorbt/issues/947（2026-12-22 读 issue 核验）",
+        "polakowo/vectorbt Issue #934 (2026-12-01, open): Drawdown ignores a loss in the first period, https://github.com/polakowo/vectorbt/issues/934（2026-12-22 读 issue 核验）",
         "polakowo/vectorbt (Apache-2.0 + Commons Clause v1.0, 10.1k★; `gh api` 源码审计 `vectorbt/portfolio/nb.py::{simulate_from_orders_nb, replace_inf_price_nb, execute_order_nb, process_order_nb}`、`base.py::from_orders/from_signals` 文档串、`LICENSE.md`、`README.md:63-68, 211-215`，2026-12-10)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。",
       "path": "kb/03-backtesting-validation/vectorbt-simulation-assumptions.md",
-      "lines": 143,
+      "lines": 150,
       "headings": [
         "1. 许可边界：Apache-2.0 + Commons Clause v1.0",
         "2. 撮合内核默认假设（`nb.py::simulate_from_orders_nb` 实读）",
@@ -8900,6 +8988,7 @@
         "6. 诊断信号：在已有结果里发现这些假设",
         "7. 把 VectorBT 安全地用作快速筛选层的检查清单",
         "失效方式与常见陷阱",
+        "8. 2026-12 新缺陷：#947 与 #934",
         "关联卡片"
       ]
     },
@@ -8989,6 +9078,47 @@
         "3. 实战落地抗侦测技巧",
         "4. 执行算法周期指纹：频谱成交量因子与 QC 实现",
         "失效方式与常见陷阱",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "exec-anomaly-crowding-market-quality",
+      "title": "异象拥挤与市场质量侵蚀：153 个异象暴露每 +1 SD 价差走阔 13%–14%、逆向选择 +13%",
+      "domain": "04-execution-microstructure",
+      "subdomain": "market-quality",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "anomaly-crowding",
+        "market-quality",
+        "bid-ask-spread",
+        "adverse-selection",
+        "intraday-volatility",
+        "factor-trading",
+        "transaction-cost",
+        "jkp"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Cooper, M. & Kim, H. (2026). *Anomaly Exposure and Market Quality.* Working Paper, SSRN 7260098 (posted 2026-08-12; 67 pages), https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7260098（SSRN 全文未读，2026-12-22 读 Alpha Architect / AT Pulse 摘要与引文核验）",
+        "Alpha Architect (2026-12-04). *When Everyone Chases the Same Signal, Markets Get Worse: New Evidence on Anomaly Trading and Liquidity.* https://alphaarchitect.com/anomaly-trading/（2026-12-22 经 r.jina.ai 读全文核验）",
+        "AT Pulse (2026-12-05). *Cooper–Kim working paper finds stocks favoured by many published anomaly strategies have wider spreads and higher volatility.* https://at-pulse.com/stories/13237（2026-12-22 读全文核验）",
+        "Jensen, Kelly & Pedersen (2023). *Is There a Replication Crisis in Finance?* Journal of Finance 78(5), DOI 10.1111/jofi.13249（153 个异象全球因子库；经 SSRN 7260098 摘要与 Alpha Architect 转述，原文未读）",
+        "Chen, A. Y. & Velikov, M. (2020). *Zeroing in on the Expected Returns of Anomalies.* FEDS 2020-039, https://www.federalreserve.gov/econres/feds/files/2020039pap.pdf（2026-12-22 读 PDF 核验：120 个异象，发表后平均支付价差 111 bps，毛收益约 30 bps/月，净 13 bps/月）",
+        "Novy-Marx & Velikov (2016). *A Taxonomy of Anomalies and Their Trading Costs.* Review of Financial Studies 29(1):104–147, 2016, DOI 10.1093/rfs/hhv063（经 AT Pulse 转述与 Crossref 核验，原文未读）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "用 153 个 JKP 异象构造个股暴露计数：暴露每升 1 SD，报价价差走阔约 13%–14%、日内波动升 26%–27%、逆向选择成本升约 13%；已发表异象与多空冲突股恶化更明显。",
+      "path": "kb/04-execution-microstructure/anomaly-crowding-and-market-quality-erosion.md",
+      "lines": 84,
+      "headings": [
+        "1. 度量与识别",
+        "2. 关键数字（每 +1 SD 暴露）",
+        "3. 对回测与成本模型的含义",
+        "4. 数值自检（Check 0）",
+        "5. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -11003,14 +11133,15 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "Neo, H. M. (2026-10-12). *Does Whale Activity Predict Bitcoin? A Pre-Registered Machine Learning Test.* QuantInsti EPAT Project, https://blog.quantinsti.com/does-whale-activity-predict-bitcoin-a-pre-registered-machine-learning-test-epat-project/（2026-12-22 读全文核验）",
         "Cong, L. W., Li, X., Tang, K., & Yang, Y. (2023). Crypto Wash Trading. Management Science.",
         "Liu, Y., Tsyvinski, A., & Wu, X. (2022). Common Risk Factors in Cryptocurrency. Journal of Finance.",
         "Practitioner field notes on PIT blockchain indexing and entity-label look-ahead bias"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "区块链公开透明不等于链上信号天然有效；真正可用的链上量化指标集中在解锁供应、杠杆强平与稳定币流动性，而实体地址标签的事后回填是链上回测最致命的前视泄露。",
       "path": "kb/04-execution-microstructure/onchain-data.md",
-      "lines": 89,
+      "lines": 94,
       "headings": [
         "PIT 链上指标分类与实证强度",
         "核心量化构造与标准化公式",
@@ -11019,6 +11150,7 @@
         "3. 交易所净流入标准化（防极端单笔内部归集干扰）",
         "实体地址标签的 PIT 过滤实现",
         "失效方式与反面证据",
+        "2026 增量：BTC 巨鲸活动的预注册 ML 证伪（QuantInsti 2026-10-12）",
         "关联卡片"
       ]
     },
@@ -12718,21 +12850,23 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "Belobrad, D. & Kalus, F. (2026-10-23). *Shorting Leveraged ETFs: The Role of Borrowing Costs and Rebalancing in Volatility-Decay Strategies.* Quantpedia, https://quantpedia.com/shorting-leveraged-etfs-the-role-of-borrowing-costs-and-rebalancing-in-volatility-decay-strategies/（2026-12-22 读全文核验）",
         "Cheng, M. & Madhavan, A. (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds, Journal of Investment Management 7(4):43–62",
         "Avellaneda, M. & Zhang, S. (2010), Path-Dependence of Leveraged ETF Returns, SIAM Journal on Financial Mathematics 1(1):586–603",
         "López de Prado, M. (2016), Building Diversified Portfolios that Outperform Out of Sample, Journal of Portfolio Management 42(4):59–69",
         "He, S., Manela, A., Ross, O. & von Wachter, V. (2022; this draft July 2024), Fundamentals of Perpetual Futures, arXiv:2212.06888"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "杠杆 ETF 具有负已实现方差暴露与日度再平衡同向流，做多做空并不对称；跨资产组合须用聚类风险平价避免逆波动率重复计数相关簇风险，联合保证金并发必须按危机相关性重算强平安全缓冲。",
       "path": "kb/05-risk-portfolio/cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md",
-      "lines": 143,
+      "lines": 148,
       "headings": [
         "1. 杠杆 ETF 的日线路径依赖与多空非对称",
         "2. 简单逆波动率（IV）的缺陷与聚类风险平价（CRP）",
         "3. 联合保证金并发：静态互斥锁槽 vs 动态风险预算接力",
         "4. Python 数值验算",
         "5. 失效方式与边界",
+        "6. 2026 增量：做空杠杆 ETF 对的借券费与执行时点",
         "关联卡片"
       ]
     },
@@ -13946,20 +14080,24 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "Murray, C. & Sammon, M. (2026-10). *Measuring Longer-Horizon Leveraged ETF Performance.* Working Paper, SSRN 7679821 (47 pages, posted 2026-10-29; author manuscript dated 2026-10-28)（原文未读）",
+        "Alpha Architect (2026-12-07). *A Positive Average Daily Return Can Hide a Loss.* https://alphaarchitect.com/leveraged-etf-performance/（2026-12-22 经 r.jina.ai 读全文核验，直连 403）",
+        "Belobrad, D. & Kalus, F. (2026-10-23). *Shorting Leveraged ETFs: The Role of Borrowing Costs and Rebalancing in Volatility-Decay Strategies.* Quantpedia, https://quantpedia.com/shorting-leveraged-etfs-the-role-of-borrowing-costs-and-rebalancing-in-volatility-decay-strategies/（2026-12-22 读全文核验）",
         "Edward O. Thorp (2006), The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market",
         "Cheng & Madhavan (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds",
         "Robert Carver (2015), Systematic Trading"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。",
       "path": "kb/05-risk-portfolio/volatility-drag-and-leverage-decay.md",
-      "lines": 102,
+      "lines": 110,
       "headings": [
         "1. 波动率拖累的连续时间数学",
         "2. 杠杆 ETF 与路径依赖损耗（Beta Slippage）",
         "3. 工程取舍与适用场景",
         "4. 对偶面：再平衡溢价 / 波动率收割（Shannon's Demon / Diversification Return）",
         "5. 失效方式与局限边界",
+        "6. 2026 增量：算术日均复利幻觉与做空杠杆 ETF 的借券费",
         "关联卡片"
       ]
     },
@@ -14166,6 +14304,7 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "QuantInsti (2026-12-16). *Crypto Sentiment Analysis in Python: Bitcoin, 2018 to 2026.* https://blog.quantinsti.com/crypto-sentiment-analysis/（2026-12-22 读全文核验）",
         "stefan-jansen/machine-learning-for-trading (MIT)",
         "Marcos López de Prado (2018), Advances in Financial Machine Learning",
         "tradermonty/claude-trading-skills (MIT)",
@@ -14174,10 +14313,10 @@
         "Zhu, C. (2019). Big Data as a Governance Mechanism. The Review of Financial Studies, 32(5), 2021–2061.",
         "U.S. Securities and Exchange Commission (2021). SEC Charges App Annie and its Founder with Securities Fraud. Press Release 2021-176, September 14, 2021."
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-22",
       "summary": "另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。",
       "path": "kb/06-research-systems/alternative-data-and-nlp-sentiment.md",
-      "lines": 120,
+      "lines": 125,
       "headings": [
         "1. 主流另类数据源与信号特征图谱",
         "2. 四大对齐陷阱（Alignment Pitfalls）",
@@ -14190,6 +14329,7 @@
         "6. SEC App Annie 案与另类数据合规红线",
         "6.1 预防性合规清单",
         "6.2 边界声明",
+        "7. 2026 增量：加密恐慌贪婪指数的证伪（QuantInsti 2026-12-16）",
         "关联卡片"
       ]
     },
@@ -14540,21 +14680,23 @@
       ],
       "evidence": "peer-reviewed",
       "sources": [
+        "Shabashev, F. (2026). *Fine-Tuning an Order-Flow Foundation Model for Sub-Second Forecasting.* arXiv:2611.14117 (2026-11-10), https://arxiv.org/abs/2611.14117（2026-12-22 读摘要与 arXiv HTML 正文核验）",
         "Zhang, Z., Zohren, S., & Roberts, S. (2019), DeepLOB: Deep Convolutional Neural Networks for Limit Order Books, IEEE Transactions on Signal Processing",
         "Berti, L., & Kasneci, G. (2025), TLOB: A Novel Transformer Model with Dual Attention for Stock Price Trend Prediction with Limit Order Book Data",
         "Wallbridge, J. (2020), Transformers for Limit Order Books (TransLOB)",
         "Nagy, P. et al. (2025), LOB-Bench: Benchmarking Generative and Predictive Limit Order Book Models",
         "Ke Wang & Yangyang Liang (2026), PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance, arXiv:2612.23048v1"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "梳理从 DeepLOB 到 TLOB 的订单簿深度学习演进，并揭示实盘最大真相：60%–75% 的离线方向准确率几乎全部死在价差、手续费与排队优先权上，唯一靠谱的落地定位是做市公允价偏斜或最优执行择时。",
       "path": "kb/06-research-systems/deep-lob-and-transformer-microstructure.md",
-      "lines": 74,
+      "lines": 84,
       "headings": [
         "1. 三代开源架构演进与设计哲学",
         "2. 失效边界：为什么“离线 70% 准确率”一上实盘就暴毙？",
         "3. 真正可落地的两种生产级用法",
         "4. 工程落地验真清单",
+        "5. 2026 增量：L3 订单流基础模型的 LoRA 微调（Shabashev 2026）",
         "关联卡片"
       ]
     },
@@ -14600,6 +14742,42 @@
         "4. 影子镜像：无状态意图差分 vs 闭环反事实仿真",
         "5. 时间旅行调试与 CI 确定性门禁",
         "6. 失效边界与反面证据：策略位精确不等于撮合引擎保真",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "sys-equity-anomaly-capacity-and-partial-adjustment",
+      "title": "美股异象容量基准与部分调仓：35 个异象的中位容量 1.53B 美元与 13×–107× 扩容",
+      "domain": "06-research-systems",
+      "subdomain": "capacity",
+      "kind": "concept",
+      "markets": [
+        "equities"
+      ],
+      "tags": [
+        "capacity",
+        "anomalies",
+        "transaction-cost",
+        "price-impact",
+        "partial-adjustment",
+        "turnover",
+        "liquidity",
+        "portfolio-construction"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Avramov, D., Bongaerts, D., Crego, J. & Kvaerner, J. (2026). *The Capacity of Equity Anomalies.* Working Paper, SSRN 7524338, https://ssrn.com/abstract=7524338（SSRN 全文未读，2026-12-22 读 Quantpedia 2026-11-12 摘要与引文核验）",
+        "Quantpedia (2026-11-12). *The Capacity of Equity Anomalies.* https://quantpedia.com/the-capacity-of-equity-anomalies/（2026-12-22 读全文核验）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "用 NYSE TAQ 2010–2023 估算 35 个美股异象的可移植 Alpha 容量：正容量因子中位 1.53B 美元，高 alpha 长腿各不足 2B，低 alpha 盈利策略支持 20–33B；部分调仓 τ<1 使中位容量升 13×，VW ML 组合 177M→19B 美元。",
+      "path": "kb/06-research-systems/equity-anomaly-capacity-and-partial-adjustment.md",
+      "lines": 71,
+      "headings": [
+        "1. 定义与数据",
+        "2. 核心发现",
+        "3. 数值自检（Check 0）",
+        "4. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -15075,14 +15253,16 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "nkaz001/hftbacktest Issue #345 (2026-11-27, open): L3: an add order that crosses the book removes the opposite side for good (CME MBO from Databento, 2.4.4), https://github.com/nkaz001/hftbacktest/issues/345（2026-12-22 读 issue 核验）",
+        "nkaz001/hftbacktest Issue #333 (2026-09-28, open): ROIVectorMarketDepth.best_bid_qty / best_ask_qty return the price, not the quantity, https://github.com/nkaz001/hftbacktest/issues/333（2026-12-22 读 issue 核验）",
         "nkaz001/hftbacktest (MIT)",
         "0voice/Awesome-QuantDev-Learn",
         "FMZ Digest 5719, 基于逐笔成交的高频回测系统兼论K线回测的缺陷 (2020-06-04), 小草, https://www.fmz.com/digest-topic/5719（作者单品种工程样本，未经独立审计）"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "HftBacktest 专为高频做市与挂单策略设计，通过精确建模双向网络延迟与多种盘口队列位置模型，揭穿传统 K 线回测中“挂单必成交”的幻觉。",
       "path": "kb/06-research-systems/hftbacktest-architecture.md",
-      "lines": 101,
+      "lines": 108,
       "headings": [
         "1. 为什么传统回测对做市策略完全失效？",
         "2. HftBacktest 的核心仿真机制",
@@ -15092,6 +15272,7 @@
         "K 线回测的三大缺陷",
         "逐笔成交订单流回放机制",
         "5. 失效方式与局限边界",
+        "6. 2026 H2 实证缺陷：#345 与 #333",
         "关联卡片"
       ]
     },
@@ -15199,14 +15380,17 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "hummingbot/hummingbot Issue #8524 (2026-11-02 opened, 2026-11-19 closed): fix(okx): switch WebSocket endpoints from port 8443 to 443, https://github.com/hummingbot/hummingbot/issues/8524（2026-12-22 读 issue 核验）",
+        "freqtrade/freqtrade Issue #13814 (2026-12-11, open): remove orjson as dependency, https://github.com/freqtrade/freqtrade/issues/13814（2026-12-22 读 issue 核验）",
+        "freqtrade/freqtrade Issue #13576 (opened 2026-09-20, closed 2026-10-15 as not_planned): Bitget now rejects set_position_mode for copy-trading accounts (error 40731), https://github.com/freqtrade/freqtrade/issues/13576（2026-12-22 读 issue 元数据核验）",
         "hummingbot/hummingbot (Apache-2.0), strategy_v2/executors/{grid_executor, dca_executor}/*.{py}, controllers/generic/grid_strike.py, controllers/directional_trading/dman_v3.py 源码审计",
         "freqtrade/freqtrade (GPL-3.0), freqtrade/freqtradebot.py::check_and_call_adjust_trade_position 源码审计",
         "0voice/Awesome-QuantDev-Learn"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 围绕挂单生命周期与做市/套利控制器构建；网格/DCA 层面前者是策略回调槽位加仓，后者只有等差分层与逐层独立止盈。",
       "path": "kb/06-research-systems/hummingbot-and-freqtrade-comparison.md",
-      "lines": 89,
+      "lines": 98,
       "headings": [
         "1. 核心架构与范式对比",
         "2. 工程取舍与选型决策树",
@@ -15214,6 +15398,7 @@
         "Hummingbot（V2 Executors，已读 `grid_executor.py` / `dca_executor.py` / `grid_strike.py` / `dman_v3.py`）",
         "Freqtrade（已读 `freqtradebot.py::check_and_call_adjust_trade_position`）",
         "4. 失效方式与局限边界",
+        "5. 2026 H2 实盘缺陷与供应链问题：OKX 端口与 orjson 钉死",
         "关联卡片"
       ]
     },
@@ -15385,13 +15570,15 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "QuantConnect/Lean Issue #10372 (2026-12-17, open): Live: an expired option is settled on the next morning's pre-market price at the 07:45 ET holdings sync, https://github.com/QuantConnect/Lean/issues/10372（2026-12-22 读 issue 核验）",
+        "QuantConnect/Lean Issue #10298 (2026-12-07, open): A stale option notification after a partly filled and canceled order creates an early assignment, https://github.com/QuantConnect/Lean/issues/10298（2026-12-22 读 issue 核验）",
         "QuantConnect/Lean (Apache-2.0, C#/Python, 22.9k★; `gh api` 源码审计 2026-12-10)",
         "QuantConnect/Lean `Algorithm/QCAlgorithm.Framework.cs:271-365`、`Algorithm/Execution/ImmediateExecutionModel.cs:45-63`、`Brokerages/Backtesting/BacktestingBrokerage.cs::Scan`、`Algorithm.Framework/{Selection,Alphas,Portfolio,Execution,Risk}`、`readme.md:125-170`"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "LEAN 五阶段框架把信号、权重、下单与风控解耦，但撮合保真度受限于各资产 FillModel+FeeModel，且实盘连接器与历史数据不在主仓库，自托管维护成本显著高于 README 宣称。",
       "path": "kb/06-research-systems/lean-engine-architecture.md",
-      "lines": 131,
+      "lines": 138,
       "headings": [
         "1. 两套并存的编程范式",
         "2. 五阶段框架：接线方式与内置覆盖",
@@ -15400,6 +15587,7 @@
         "5. 自托管与部署摩擦",
         "6. 何时该选 Lean、何时不该",
         "失效方式与局限边界",
+        "7. 2026-12 实盘缺陷：#10372 与 #10298",
         "关联卡片"
       ]
     },
@@ -15434,10 +15622,10 @@
         "vnpy/vnpy (MIT): vnpy/trader/engine.py::OmsEngine L375-622；vnpy/vnpy_ctastrategy (MIT): vnpy_ctastrategy/engine.py L77/L103-110/L196-221/L693-699/L735-753/L846-861、template.py::get_variables L76-83 与 active_orderids L398/L485/L507",
         "nautechsystems/nautilus_trader (LGPL-3.0, develop): Polymarket Issues #3221/#3450/#5939 与 PR #5962/#5951/#5967、RFC #4876/#5375（状态截至 2026-12-20：#5967 open PR，Deposit Wallet reservation deadline 释放；#4876 open RFC；#5375 closed/not_planned，无修复 PR）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "本地订单与持仓只是交易所真相的缓存；实盘 OMS 的可靠性来自三件套——启动对账门禁、周期性 inflight / open / position 检查、按计数阈值升级的幂等查单，而不是每日终了报表。",
       "path": "kb/06-research-systems/live-oms-reconciliation-and-recovery.md",
-      "lines": 167,
+      "lines": 168,
       "headings": [
         "1. 未知回执分类与幂等查单矩阵",
         "2. 启动对账与周期对账机制对比",
@@ -15445,6 +15633,54 @@
         "4. 状态持久化分级与硬重启损失矩阵",
         "5. 外部手工单与仓位断层（Position Break）处置",
         "6. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "sys-live-oms-reconciliation-races-stale-state",
+      "title": "实盘 OMS 异步对账竞态与状态漂移：LEAN 期权误指派、NautilusTrader 卡死 ACCEPTED、Hummingbot 端口脑裂",
+      "domain": "06-research-systems",
+      "subdomain": "oms-reconciliation",
+      "kind": "pitfall",
+      "markets": [
+        "equities",
+        "options",
+        "crypto-perp"
+      ],
+      "tags": [
+        "oms",
+        "reconciliation",
+        "race-condition",
+        "lean",
+        "nautilus-trader",
+        "hummingbot",
+        "passivbot",
+        "stale-state",
+        "live-trading"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "QuantConnect/Lean Issue #10372 (opened 2026-12-17): Live: an expired option is settled on the next morning's pre-market price at the 07:45 ET holdings sync, so a contract that expired OTM is booked as assigned, https://github.com/QuantConnect/Lean/issues/10372（2026-12-22 读 issue 核验）",
+        "QuantConnect/Lean Issue #10298 (opened 2026-12-07): A stale option notification after a partly filled and canceled order creates an early assignment, https://github.com/QuantConnect/Lean/issues/10298（2026-12-22 读 issue 核验）",
+        "nautechsystems/nautilus_trader Issue #5512 (opened 2026-10-30, closed 2026-11-04): [Interactive Brokers] With reconciliation_lookback_mins set, the session's filled orders come back as ACCEPTED orders that never close, https://github.com/nautechsystems/nautilus_trader/issues/5512（2026-12-22 读 issue 核验）",
+        "hummingbot/hummingbot Issue #8524 (opened 2026-11-02, closed 2026-11-19): fix(okx): switch WebSocket endpoints from port 8443 to 443, https://github.com/hummingbot/hummingbot/issues/8524（2026-12-22 读 issue 核验；修复提交 15f359f4 经 PR #8550 于 2026-11-13 合入）",
+        "enarjord/passivbot PR #2413 (merged 2026-12-03): Fix Hyperliquid position replay after flips and partial closes, https://github.com/enarjord/passivbot/pull/2413（2026-12-22 读 PR 核验）",
+        "nkaz001/hftbacktest Issues #345 (2026-11-27) & #333 (2026-09-28): L3 crossing add hides opposite side permanently / ROIVectorMarketDepth.best_bid_qty returns price, https://github.com/nkaz001/hftbacktest/issues/345（2026-12-22 读 issue 核验）",
+        "polakowo/vectorbt Issues #947 (2026-12-13) & #934 (2026-12-01): required_return annual vs per-period; drawdown ignores first-period loss, https://github.com/polakowo/vectorbt/issues/947（2026-12-22 读 issue 核验）",
+        "freqtrade/freqtrade Issue #13814 (2026-12-11): remove orjson as dependency, https://github.com/freqtrade/freqtrade/issues/13814（2026-12-22 读 issue 核验）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "2026 H2 开源引擎实盘对账事故：LEAN 用次日盘前价误判期权到期指派、NautilusTrader 回溯窗口不一致把已成交单卡死 ACCEPTED、Hummingbot 硬编码端口致私有流断链但 REST 下单成功、Passivbot 翻转/部分平仓基数错账。",
+      "path": "kb/06-research-systems/live-oms-reconciliation-races-and-stale-state.md",
+      "lines": 101,
+      "headings": [
+        "1. 模式一：用错时刻的价格做行权判断（LEAN #10372）",
+        "2. 模式二：非对称回溯窗口导致已成交单卡死 ACCEPTED（NautilusTrader #5512）",
+        "3. 模式三：端口变更造成私有流断链 + REST 仍可下单的脑裂（Hummingbot #8524）",
+        "4. 模式四：翻转/部分平仓的成本基数对账（Passivbot PR #2413）",
+        "5. 同批次相邻缺陷（回测/指标层）",
+        "6. 数值自检（Check 0，示意）",
+        "7. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -15804,20 +16040,22 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "Seager, P. (2026-11-25). *Should stop losses really be known as start losses?* CFM (The Edge), https://www.cfm.com/should-stop-losses-really-be-known-as-start-losses/（2026-12-22 读全文核验）",
         "Goldman Sachs Prime Services & Barclays Prime Brokerage Multi-Manager / Pod Shop Architecture Research",
         "Jane Street Tech Blog: Real World Machine Learning & Flex Model (Event-Driven Feature Engineering)",
         "US Senate PSI (2014), Abuse of Structured Financial Products (Single Unified Trading System Findings)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。",
       "path": "kb/06-research-systems/multi-manager-pod-shop-vs-single-book-architecture.md",
-      "lines": 89,
+      "lines": 94,
       "headings": [
         "1. 三大机构范式全景对比",
         "2. Pod Shop 的三大“看不见的印钞机”：Center Book、内部撮合与因子中性",
         "3. 结构化做市与“反归纳”科研哲学（Jane Street 工程启示）",
         "4. 对中小量化团队与独立研究者的迁移边界",
         "失效方式与反面证据",
+        "2026-10 事件：拥挤多空与 Pod 硬止损级联（行业评论，CFM 2026-11-25）",
         "关联卡片"
       ]
     },
@@ -15962,18 +16200,20 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "nautechsystems/nautilus_trader Issue #5512 (2026-10-30 opened, 2026-11-04 closed): [Interactive Brokers] With reconciliation_lookback_mins set, the session's filled orders come back as ACCEPTED orders that never close, https://github.com/nautechsystems/nautilus_trader/issues/5512（2026-12-22 读 issue 核验）",
         "nautechsystems/nautilus_trader (LGPL-3.0)",
         "0voice/Awesome-QuantDev-Learn",
         "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 Polymarket 相关 Issues/PRs #3221/#3450/#5939/#5962/#5951（已合入或已关闭修复）、#5967 open PR（Deposit Wallet reservation deadline）、#4876 open RFC、#5375 closed/not_planned（状态截至 2026-12-20）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。",
       "path": "kb/06-research-systems/nautilus-trader-architecture.md",
-      "lines": 83,
+      "lines": 88,
       "headings": [
         "1. 核心分层架构与消息总线",
         "2. 工程取舍与适用场景",
         "3. 失效方式与局限边界",
+        "4. 2026-10 实盘对账缺陷：#5512",
         "关联卡片"
       ]
     },
@@ -16129,12 +16369,14 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "enarjord/passivbot Release v9.0.0 (2026-12-05), https://github.com/enarjord/passivbot/releases/tag/v9.0.0（2026-12-22 读 release 摘要核验）",
+        "enarjord/passivbot PR #2413 (merged 2026-12-03): Fix Hyperliquid position replay after flips and partial closes, https://github.com/enarjord/passivbot/pull/2413（2026-12-22 读 PR 核验）",
         "enarjord/passivbot (Unlicense), passivbot-rust/src/{entries.rs, closes.rs, dynamic.rs, limit_fills.rs, backtest.rs}, configs/examples/default_trailing_martingale_long.json, src/config/bot_defaults.py 源码审计（gh api, 2026-12-10）"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "Passivbot 是 Rust 核心的多币种 DCA/马丁类机器人标杆：钱包敞口硬上限、次几何加仓、动态间距与 unstuck 认亏构成能活下来的风控骨架，但其 K 线穿价成交、同根先止盈后入场与净值下限强平三项假设使回测系统性偏乐观。",
       "path": "kb/06-research-systems/passivbot-architecture.md",
-      "lines": 132,
+      "lines": 139,
       "headings": [
         "1. 分层与数据流",
         "2. 核心算法（函数级）",
@@ -16147,6 +16389,7 @@
         "5. 与 Hummingbot / Freqtrade 的 DCA 实现对照",
         "6. 参数审计清单",
         "失效方式与局限边界",
+        "7. 2026-12 更新：v9.0.0 与 PR #2413",
         "关联卡片"
       ]
     },
@@ -17187,6 +17430,7 @@
       ],
       "evidence": "practitioner",
       "sources": [
+        "freqtrade/freqtrade Issue #13814 (2026-12-11, open): remove orjson as dependency, https://github.com/freqtrade/freqtrade/issues/13814（2026-12-22 读 issue 核验；引用 Trail of Bits 2026-12-10 披露）",
         "Binance REST API Docs: Ed25519 (recommended) / RSA / HMAC-SHA256 signing, system-generated HMAC keys without IP allowlist locked to read-only and auto-deleted after 30d idle",
         "OKX API v5 Docs: Read/Trade/Withdraw scopes, up to 20 IP allowlist entries, unbound Trade/Withdraw keys auto-deleted after 14d idle, Trade scope can include internal funding transfers; 30s timestamp window (error 50102)",
         "Coinbase CDP API Auth Docs: JWT Bearer with Portfolio scoping and IP Allowlist; App/Advanced Trade endpoints require ECDSA (ES256) and reject Ed25519",
@@ -17198,10 +17442,10 @@
         "PyPI aiocpa malware analysis (Nov 2024): version 0.1.13 weaponized via obfuscated sync.py, tokens/wallet credentials exfiltrated to a Telegram bot, >12,000 downloads",
         "gerrymanoim/exchange_calendars pyproject.toml:79 exclude-newer = '2 days' (uv lock-time cutoff, takes effect on re-lock) as an example of dependency cooldown tooling"
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-22",
       "summary": "“禁止提币”只能防资金被转出，防不了资产在交易所内部被反向交易抽干；真正的交易 OpSec 是权限边界、机密隔离、跨 UID 签名器与依赖冷却四件事的叠加，缺一层就等于没有。",
       "path": "kb/06-research-systems/trading-infrastructure-opsec-secrets-and-supply-chain.md",
-      "lines": 148,
+      "lines": 153,
       "headings": [
         "1. 为什么“禁止提币”防不住资产流失",
         "2. 跨场所 API 认证与权限边界",
@@ -17209,6 +17453,7 @@
         "3. 运行时机密隔离：从 `.env` 到跨 UID 签名器",
         "4. 供应链投毒与四道防线",
         "5. 失效模式与边界",
+        "6. 2026-12 案例：Freqtrade 钉死未修补 orjson（#13814）",
         "关联卡片"
       ]
     },
@@ -17455,6 +17700,44 @@
         "4. 量化交易员防御清单",
         "5. 对量化研究与回测的硬约束",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "case-ai-momentum-crash-july-2026",
+      "title": "2026 年 7 月 AI 拥挤动量崩盘：Barra 动量单月 +18.0%→−28.9% 与 CSI 500 成分集中度失效",
+      "domain": "07-postmortems-cases",
+      "subdomain": "momentum-crash",
+      "kind": "case-study",
+      "markets": [
+        "equities",
+        "china-a-shares"
+      ],
+      "tags": [
+        "momentum-crash",
+        "ai-crowding",
+        "factor-reversal",
+        "csi-500",
+        "barra",
+        "concentration",
+        "risk-management",
+        "china-a-shares"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Yang, D., Buchanan, M. & Fang, Z. (2026-09-29). *Weathering July's Storms.* Man Group Insights, https://www.man.com/insights/weathering-july-storms（2026-12-22 读全文核验）",
+        "Gupta, M. & John Lidington (2026-12-11). *Is Momentum Hiding In Your Portfolio?* Man Group Insights, https://www.man.com/insights/momentum-hiding-in-portfolio（2026-12-22 读全文核验）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "2026 年 7 月全球与 A 股 AI 主题动量剧烈反转：A 股 Barra 动量 6 月 +18.0%、7 月 −28.9%，CSI 500 单月 −16.8%；5,000 个满足行业/风格聚合约束的模拟组合显示指数落在 99%/1% 分位，聚合风控抓不住成分级集中度。",
+      "path": "kb/07-postmortems-cases/case-ai-momentum-crash-july-2026.md",
+      "lines": 98,
+      "headings": [
+        "1. 时间线：窄幅 AI 上涨与 7 月反转",
+        "2. 机制：聚合约束为何失效",
+        "3. 数值自检（Check 0）",
+        "4. 教训与可操作含义",
+        "5. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -17851,15 +18134,16 @@
       ],
       "evidence": "empirical",
       "sources": [
+        "Neo, H. M. (2026-10-12). *Does Whale Activity Predict Bitcoin? A Pre-Registered Machine Learning Test.* QuantInsti EPAT Project, https://blog.quantinsti.com/does-whale-activity-predict-bitcoin-a-pre-registered-machine-learning-test-epat-project/（2026-12-22 读全文核验）",
         "raphaelbgr/falsification-log (https://github.com/raphaelbgr/falsification-log)",
         "Practitioner methodology on structured Quant Failure Libraries (10-class failure taxonomy & executable regression gate patterns)",
         "Practitioner case notes on FX/CFD broker client-agreement restrictions (profit revocation, account freeze, withdrawal disputes) — 未核实自述层，仅作反模式登记",
         "vilkovgr/0dte-strategies (MIT, https://github.com/vilkovgr/0dte-strategies — KNOWN-ISSUES.md & code/analysis/cost_units.py)"
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-22",
       "summary": "以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。",
       "path": "kb/07-postmortems-cases/case-falsification-log.md",
-      "lines": 131,
+      "lines": 136,
       "headings": [
         "1. 事前筛查：假设杀伤滤网（`raphaelbgr/falsification-log`）",
         "经典反面教训：K 线定价 vs 轮询执行的模型崩塌",
@@ -17869,6 +18153,7 @@
         "2.3 Class #5 交易成本量纲失控：只扣了 1/100 的半价差",
         "3. 失败资产化架构：从“事后叹气”到可执行回归测试",
         "失效方式与反面证据",
+        "2026 增量：BTC 巨鲸预注册 ML 证伪（QuantInsti 2026-10-12）",
         "关联卡片"
       ]
     },

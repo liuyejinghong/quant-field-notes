@@ -8,10 +8,13 @@ markets: [equities, crypto-perp, multi-asset]
 tags: [volatility-drag, leverage-decay, compounding, kelly, path-dependence, rebalancing-premium, volatility-harvesting]
 evidence: peer-reviewed
 sources:
+  - "Murray, C. & Sammon, M. (2026-10). *Measuring Longer-Horizon Leveraged ETF Performance.* Working Paper, SSRN 7679821 (47 pages, posted 2026-10-29; author manuscript dated 2026-10-28)（原文未读）"
+  - "Alpha Architect (2026-12-07). *A Positive Average Daily Return Can Hide a Loss.* https://alphaarchitect.com/leveraged-etf-performance/（2026-12-22 经 r.jina.ai 读全文核验，直连 403）"
+  - "Belobrad, D. & Kalus, F. (2026-10-23). *Shorting Leveraged ETFs: The Role of Borrowing Costs and Rebalancing in Volatility-Decay Strategies.* Quantpedia, https://quantpedia.com/shorting-leveraged-etfs-the-role-of-borrowing-costs-and-rebalancing-in-volatility-decay-strategies/（2026-12-22 读全文核验）"
   - "Edward O. Thorp (2006), The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market"
   - "Cheng & Madhavan (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds"
   - "Robert Carver (2015), Systematic Trading"
-updated: 2026-12-20
+updated: 2026-12-22
 summary: "几何复利增长率等于算术收益减去一半方差（g ≈ μ - σ²/2），加 L 倍杠杆会把方差拖累放大 L² 倍；同一恒等式反过来读就是再平衡溢价：常数权重组合比成分几何增长的加权平均多出 ½·Σ w_i w_j·var(r_i − r_j)。"
 ---
 
@@ -86,6 +89,11 @@ $$g_p = \sum_i w_i g_i + \frac{1}{2}\left(\sum_i w_i\sigma_i^2 - \sigma_p^2\righ
 3. **再平衡溢价不是免费午餐**：它只在“波动 + 多个不完全相关的正漂移资产 + 低换手成本”同时满足时为正；把单资产网格或马丁格尔摊平当成“波动率收割”，忽略的是成分只有一个是负漂移调整后的资产，$\sum_i w_i g_i$ 本身就可能是负的，见[马丁格尔 / DCA / 反马丁仓位卡](martingale-dca-anti-martingale-sizing.md)。
 
 ---
+
+## 6. 2026 增量：算术日均复利幻觉与做空杠杆 ETF 的借券费
+
+- **Murray & Sammon（2026-10，SSRN 7679821；Alpha Architect 2026-12-07 转述）**：把杠杆 ETF 多日偏离拆为凸性红利、波动率拖拽与产品成本；算术日均收益复利会制造幻觉（XIV 2011-11–2018-02 日均 +0.234% 复利出 \$40.25，而实际终值仅 \$0.94），应以事后已实现终值财富（realized terminal wealth）与事前对数收益评估。具体恒等式与韩国杠杆基金案例数字未逐表核对原文。
+- **Quantpedia（2026-10-23，Belobrad & Kalus）** 对 50/50 做空 TQQQ + SQQQ（2015-07-13–2026-08-08）：日频 EOD 无借券费年化 3.92%、Sharpe 0.77；计入真实借券费后降至 2.09%、SR 0.41；改为收盘前 10 分钟市价成交直接翻负 −1.30%、SR −0.57；10 日分批调仓 2.19%、SR 0.34。收益集中在少数高波动时期，普通行情基本中性。
 
 ## 关联卡片
 

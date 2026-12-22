@@ -8,11 +8,12 @@ markets: [crypto-spot, crypto-perp, equities, futures, prediction-markets]
 tags: [falsification, kill-filter, failure-library, failure-taxonomy, execution-realism, postmortem, microstructure]
 evidence: empirical
 sources:
+  - "Neo, H. M. (2026-10-12). *Does Whale Activity Predict Bitcoin? A Pre-Registered Machine Learning Test.* QuantInsti EPAT Project, https://blog.quantinsti.com/does-whale-activity-predict-bitcoin-a-pre-registered-machine-learning-test-epat-project/（2026-12-22 读全文核验）"
   - "raphaelbgr/falsification-log (https://github.com/raphaelbgr/falsification-log)"
   - "Practitioner methodology on structured Quant Failure Libraries (10-class failure taxonomy & executable regression gate patterns)"
   - "Practitioner case notes on FX/CFD broker client-agreement restrictions (profit revocation, account freeze, withdrawal disputes) — 未核实自述层，仅作反模式登记"
   - "vilkovgr/0dte-strategies (MIT, https://github.com/vilkovgr/0dte-strategies — KNOWN-ISSUES.md & code/analysis/cost_units.py)"
-updated: 2026-12-12
+updated: 2026-12-22
 summary: "以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。"
 ---
 
@@ -119,6 +120,10 @@ FTX 型风险（交易平台破产、挪用客户资产）只覆盖了 Class #9 
 1. **把失败案例库写成“情绪日记”而非可检索约束**：若记录只停留在“当时没忍住扛单了”而未提炼触发条件与自动化回归测试，半年后换个品种或由 Agent 重新研究时依然会 100% 复现同类亏损。
 2. **用单一环境证伪过度推广到全市场**：某策略在 A 股 T+1 或高费率小盘加密币上证伪，不等于在零费率期货或美股机构盘口必然无效；每条封箱记录必须锁定标的、费率口径与时间窗，市场结构发生实质变化时才允许解封复测。
 3. **混淆“未验证有效”与“已证伪无效”**：小样本（如几十笔交易）亏损可能是正常方差波动；在将方向标记为 `DEAD` 前须确认统计功效足以排除偶然噪声。
+
+## 2026 增量：BTC 巨鲸预注册 ML 证伪（QuantInsti 2026-10-12）
+
+QuantInsti 预注册 30 组配置（3 模型 × 5 特征组 × 2 阈值）、2020-11-15–2026-05-07 共 1,747 个交易日、20 折扩展前推、15 bps/边：开发期 15 组常规阈值全负；胜出组合逐折中位净 Sharpe +0.125 远低于 $N=30$ 的 DSR 门槛 +0.836；锁定留出期（197 天）净 Sharpe −1.37，仅约 3% 时间在场造成 −6.1% 低回撤幻觉。作为「预注册 + DSR 门禁 + 单次留出」的正面证伪样本，详见 [链上数据与 PIT 实证边界](../04-execution-microstructure/onchain-data.md)。
 
 ## 关联卡片
 

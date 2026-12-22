@@ -8,10 +8,11 @@ markets: [equities, futures, options, multi-asset]
 tags: [pod-shop, multi-manager, center-book, internal-crossing, pass-through, single-book, jane-street, architecture]
 evidence: practitioner
 sources:
+  - "Seager, P. (2026-11-25). *Should stop losses really be known as start losses?* CFM (The Edge), https://www.cfm.com/should-stop-losses-really-be-known-as-start-losses/（2026-12-22 读全文核验）"
   - "Goldman Sachs Prime Services & Barclays Prime Brokerage Multi-Manager / Pod Shop Architecture Research"
   - "Jane Street Tech Blog: Real World Machine Learning & Flex Model (Event-Driven Feature Engineering)"
   - "US Senate PSI (2014), Abuse of Structured Financial Products (Single Unified Trading System Findings)"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "系统拆解现代顶级量化机构的三种资本与研究组织范式：多经理 Pod Shop（硬止损、Center Book、内部撮合与 Pass-Through 费用）、单一大模型池（统一信号融合与执行）及结构化定价做市（ETF 申赎套利硬边界与事件驱动特征工程），并指出每种架构的内生风险与对中小团队的借鉴边界。"
 ---
 
@@ -77,6 +78,10 @@ Jane Street 在其技术博客（*Real World Machine Learning*、*Flex Model*）
 - **单一大模型池的“过度耦合”风险**：当单一统一模型同时主导全公司仓位时，若上游数据管道或核心特征发生静默污染（Silent Data Corruption），会瞬间传染整个账本而非隔离在单个 Pod 内。
 
 ---
+
+## 2026-10 事件：拥挤多空与 Pod 硬止损级联（行业评论，CFM 2026-11-25）
+
+CFM（Philip Seager, 2026-11-25）援引高盛数据（路透报道）：2026 年 10 月基本面多空与系统化股票对冲基金**自 2016 年有记录以来首次同时单月亏损超过 3%**；11 月压力延续，Walleye 缩减内部股票多空业务、Engineers Gate 裁减相当部分股票投资团队。CFM 指出：单个 Pod 的硬止损对自身是理性风控，但当许多经理持有重叠仓位、面临相似约束并对同一行情同时反应时，一家的强制卖出会推低价格、触发另一家逼近止损并继续去杠杆——风控机制本身成为全行业亏损的放大器。CFM 同时说明：并非所有 10 月亏损都由止损造成，也无法确知强制卖出放大了多少；其依据是条件可见（普遍亏损、快速去风险、裁员报道）而非归因分解。11 月这些策略出现反弹，但只有资本与风险预算充足的机构（或非 Pod 多策略）才能等到均值回归。
 
 ## 关联卡片
 

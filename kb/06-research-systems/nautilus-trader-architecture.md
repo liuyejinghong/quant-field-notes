@@ -8,10 +8,11 @@ markets: [crypto-spot, crypto-perp, futures, equities, fx]
 tags: [nautilus, rust, python, event-driven, backtest-live-parity, architecture]
 evidence: practitioner
 sources:
+  - "nautechsystems/nautilus_trader Issue #5512 (2026-10-30 opened, 2026-11-04 closed): [Interactive Brokers] With reconciliation_lookback_mins set, the session's filled orders come back as ACCEPTED orders that never close, https://github.com/nautechsystems/nautilus_trader/issues/5512（2026-12-22 读 issue 核验）"
   - "nautechsystems/nautilus_trader (LGPL-3.0)"
   - "0voice/Awesome-QuantDev-Learn"
   - "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 Polymarket 相关 Issues/PRs #3221/#3450/#5939/#5962/#5951（已合入或已关闭修复）、#5967 open PR（Deposit Wallet reservation deadline）、#4876 open RFC、#5375 closed/not_planned（状态截至 2026-12-20）"
-updated: 2026-12-20
+updated: 2026-12-22
 summary: "NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。"
 ---
 
@@ -70,6 +71,10 @@ NautilusTrader 采用经典六边形（Ports & Adapters）+ 高性能事件驱�
 3. **版本迭代较快**：核心 API 随 Rust 化迁移（从 Cython 逐步全面迁至 Rust/PyO3）仍在演进，生产升级需锁定版本并做完整回归。
 
 ---
+
+## 4. 2026-10 实盘对账缺陷：#5512
+
+Interactive Brokers 启动对账设置 `reconciliation_lookback_mins` 时，对**成交记录**按 `cmd.start` 截断、对**已完成订单**忽略 `cmd.start`：`reconciliation_lookback_mins=1` 返回已完成订单与 **0 笔成交**，`market_exit` 挂死；对照 `None` 时返回 10/8、19/12 正常对账。引擎路径把无价可推的已成交报告留在 `ACCEPTED`。issue 指出这是 Binance futures #4440（由 #4441 修复）的 IB 对应问题，共享同一引擎路径；2026-10-30 报告、2026-11-04 关闭。
 
 ## 关联卡片
 

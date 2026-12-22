@@ -8,12 +8,13 @@ markets: [equities, futures, crypto-perp, multi-asset]
 tags: [regime-detection, hmm, cusum, structural-break, volatility, correlation]
 evidence: peer-reviewed
 sources:
+  - "Aligrithm (2026-09-14). *6.56 Piecewise-Linear Regime Identification (Interpretable, No Black Box).* https://aligrithm.com/piecewise-linear-regime-identification-interpretable-no-black-box/（2026-12-22 读全文核验；原论文 SSRN 6067668 未访问）"
   - "Marcos López de Prado (2018), Advances in Financial Machine Learning (Ch. 17)"
   - "stefan-jansen/machine-learning-for-trading (MIT)"
   - "James D. Hamilton (1989), A New Approach to the Economic Analysis of Nonstationary Time Series, Econometrica"
   - "Carver, R. (2026-06), Breaking Badly: finding structural breaks in parameter estimates, qoppac, https://qoppac.blogspot.com/2026/06/breaking-badly-finding-structural.html"
   - "Julián Jalšovský (Quantpedia quant analyst) (2026), Does More History Help? A Market-Regime HMM and the Trouble with Out-of-Sample Evaluation, Quantpedia (非同行评审原创研究；Quantpedia @quantpedia 2026-10-14 X post 2110290912932667854)"
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "金融市场在低波牛市、高波震荡与危机崩盘之间切换；通过隐马尔可夫模型 HMM、CUSUM 变点检验与波动率-相关性分层，可提前识别体制漂移并隔离策略失效期。"
 ---
 
@@ -78,6 +79,10 @@ Carver 给出一个用于检测参数估计失效的从业者算法（作者自�
 - **只用样本外似然挑 HMM 训练窗会偏向短历史**（Julián Jalšovský，Quantpedia quant analyst，非同行评审期刊文章）：4 个四状态高斯 HMM 仅在训练起点（1970/1980/1990/2000）不同、在同一测试期评估，输入 5 个反映波动率、回撤、信用条件与行业轮动的市场特征。训练池为 1962–2009、测试期为 2010–2023、2024 年起为封存 holdout。结果按样本外似然单独选模型会偏向较短训练历史，从而漏掉危机体制；改用体制稳定性、经济可解释性与策略指标评估时，最长历史模型泛化更好、更不易过拟合。关键反面结果：该 HMM 体制策略本质是降风险而非择时（de-risks; it does not time），未能跑赢波动率目标孪生组合，置换检验未拒绝。该结论不能外推为“任何模型类别中更长历史都更好”。
 
 ---
+
+## 6. 2026 增量：分段线性体制识别的证伪（Aligrithm 2026-09-14）
+
+Aligrithm 博客（2026-09-14，非同行评审；原论文 SSRN 6067668 未访问）审计分段线性 / 1 隐层 ReLU 样条体制识别：全样本拟合存在事后泄露；AIC/BIC 在 $T\approx 253$、$K$ 到 15 时以超过 150–200 单位全选 $K_{\max}=15$（即使把参数计数修正为 $2K+2$ 仍如此）；200 条无漂移随机游走的中位样本内 $R^2$（$K=4$ 为 0.892）在每个 $K$ 都高于真实指数（瑞士 SLI，Swiss Leaders Index；0.861）——模型能把纯随机游走拟合成「体制」。结论：体制数必须靠样本外/因果检验与惩罚项（原文指向 Zhang–Siegmund 修正 BIC）约束，不能只看 AIC/BIC 或 $R^2$。
 
 ## 关联卡片
 

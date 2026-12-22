@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **474** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **480** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,20 +15,20 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 151 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 153 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 77 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 78 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 34 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 72 |
-| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 25 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 74 |
+| `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 47 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (324) · `futures` (226) · `crypto-perp` (225) · `multi-asset` (174) · `crypto-spot` (132) · `options` (64) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (170) · `strategy` (129) · `architecture` (75) · `indicator` (31) · `case-study` (27) · `pitfall` (21) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (330) · `futures` (227) · `crypto-perp` (226) · `multi-asset` (174) · `crypto-spot` (132) · `options` (67) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (12)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (174) · `strategy` (129) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -204,6 +204,8 @@ python3 scripts/kb.py map
 | [离散度交易（相关性风险溢价）](kb/02-strategies/options-volatility/dispersion-trading.md) | `options-volatility` | `strategy` | `peer-reviewed` | 卖出宽基指数波动率并按权买入成分股波动率，保持整体 Vega/Delta 近似中性以收割指数隐含相关性持续高于实际相关性的相关性风险溢价；属于多腿高摩擦专业交易台策略，核心风险是危机期相关性趋近 1。 |
 | [动态对冲的影子希腊字母：曲面动态、Vanna-Volga 与已实现波动率估计器](kb/02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md) | `options-volatility` | `strategy` | `peer-reviewed` | BSM 的 Delta 只在连续对冲与恒定波动率下正确：真实曲面的粘性行权价机制、Vanna/Volga 交叉敞口与离散对冲误差共同决定对冲比率，估计器必须与再平衡频率同档。 |
 | [Delta 中性 Gamma Scalping：已实现波动率 vs 隐含波动率套利](kb/02-strategies/options-volatility/gamma-scalping.md) | `options-volatility` | `strategy` | `peer-reviewed` | Gamma Scalping 通过对多头期权持续进行 Delta 中性再平衡，把标的日内震荡低买高卖转化为现金流，以覆盖 Theta 租金并赚取 RV 与 IV 之差。 |
+| [隐含波动率曲面的高斯场论与内禀度量：5 参数局部算符与 1.3% 相关张量误差](kb/02-strategies/options-volatility/iv-surface-gaussian-field-theory-intrinsic-metric.md) | `options-volatility` | `concept` | `empirical` | 把 IV 曲面日变动建模为由白噪声驱动的二维高斯场：刚度惩罚沿到期与行权的形变，5 参数局部算符即可复现 153 节点曲面 11,628 对相关（2012–2026 除天然气外典型误差 1.3%、14 标的均值 1.5%），任何期权组合都不再伪无风险。 |
+| [含价格冲击的期权复制：对冲流反身性、不动点方程与 85% 买卖价差解释力](kb/02-strategies/options-volatility/option-replication-with-price-impact-fixed-point.md) | `options-volatility` | `concept` | `empirical` | 对冲交易产生价格冲击并改变期权到期收益，复制从线性 PDE 变成不动点方程与含隐式终值条件的非线性 PDE；单期二叉树校准近到期 SPY 看涨期权可解释平值附近 85% 的实测买卖价差。 |
 | [期权定仓、情景尾部对冲与保险成本包络](kb/02-strategies/options-volatility/option-sizing-tail-hedge-and-hedging-cost.md) | `options-volatility` | `concept` | `practitioner` | 期权不是方向对就赢：按观点颗粒度选 Delta 等价或风险预算定仓，用情景缺口而非历史波动率选尾部行权价，再用含波动率拖累的成本包络判断保险值不值。 |
 | [期权到现货的信息扩散：平价偏离（IV Spread）、波动率偏斜（Smirk）与 O/S 成交量比](kb/02-strategies/options-volatility/option-to-stock-information-diffusion.md) | `options-volatility` | `strategy` | `peer-reviewed` | 由于期权提供高隐含杠杆并可规避股票现货的高额融券限制，掌握私有信息的交易者常率先在期权市场建仓；看涨-看跌平价 IV 偏离、个股波动率偏斜陡峭度与期权/现货成交量比（O/S）是三大经顶刊验证的跨市场领先信号。 |
 | [铁鹰价差 Iron Condor、日历价差与期限斜率交易](kb/02-strategies/options-volatility/options-iron-condor-and-calendar.md) | `options-volatility` | `strategy` | `practitioner` | 铁鹰价差通过买入外翼封顶裸卖宽跨式的尾部风险，而日历价差则通过近远月错配直接交易波动率期限结构的斜率回归。 |
@@ -303,6 +305,7 @@ python3 scripts/kb.py map
 | [个人小资金零费率高频做市：Lead-Lag 公允价、GLFT 偏斜、UFR 约束与容量边界](kb/04-execution-microstructure/retail-zero-fee-market-making.md) | `market-making` | `concept` | `empirical` | 零 Maker 费率（如 USDC 永续 0% 挂单或 0/0 链上订单簿）是个人小资金跨过高频做市费率死线的唯一门票；盈利依赖主场 Lead-Lag 公允价与 GLFT 偏斜，但受极低容量、UFR 限频与负偏态黑天鹅硬约束。 |
 | [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](kb/04-execution-microstructure/rwa-24x7-perp-market-making-and-cross-world-hedging.md) | `market-making` | `concept` | `empirical` | 24×7 RWA/美股永续把做市拆成 RTH、夜盘 ATS 与周末闭市三状态：预言机失联后切内部 EMA 定价，股票分红拆股不做调整而是下架结算，跨 TradFi/链上保证金隔离让中性组合仍会单腿爆仓。 |
 | [交易者三分法、零和对手方经济学与做市商价差分解（Harris 框架）](kb/04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md) | `market-making` | `concept` | `peer-reviewed` | 基于 Larry Harris（2003）第 8–14 章框架，将市场参与者按动机拆为功利型、逐利型与徒劳型，建立策略立项前的零和对手方审问、寄生型订单预测机制与做市商价差及库存漂移分解。 |
+| [异象拥挤与市场质量侵蚀：153 个异象暴露每 +1 SD 价差走阔 13%–14%、逆向选择 +13%](kb/04-execution-microstructure/anomaly-crowding-and-market-quality-erosion.md) | `market-quality` | `concept` | `empirical` | 用 153 个 JKP 异象构造个股暴露计数：暴露每升 1 SD，报价价差走阔约 13%–14%、日内波动升 26%–27%、逆向选择成本升约 13%；已发表异象与多空冲突股恶化更明显。 |
 | [A 股程序化交易报告制度与高频交易认定：报告字段、300 笔 / 秒阈值与四类异常监控（规则截至 2026-01）](kb/04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md) | `market-rules` | `concept` | `practitioner` | 程序化交易须先报告后交易、重大变更即报；高频交易按单账户申报加撤单每秒 ≥300 笔或单日 ≥20,000 笔认定，附带额外报告、更严监控与差异化收费；四类异常行为应在下单通道上用双窗口限流器事前拦截。 |
 | [税务批次（Tax Lots）、成本基础与券商年结对账规范](kb/04-execution-microstructure/tax-lots-cost-basis-and-broker-reconciliation.md) | `market-rules` | `checklist` | `practitioner` | 高换手与跨年实盘若缺少独立税务批次台账，极易在年结时与券商 1099-B 或分红预扣产生巨额差异；本卡梳理分辖区规则要点、FIFO 与特定批次成本基数核算、公司行动分摊及 5 项必查对账清单。 |
 | [美股账户、结算、保证金与熔断制度实务：T+1、PDT 改革、LULD 与洗售陷阱](kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md) | `market-rules` | `concept` | `practitioner` | 梳理美股（美国司法辖区）实盘最常触发限仓、强平与税务亏损的五大制度：T+1 与 GFV、FINRA 4210 废除 25,000 美元 PDT 门槛（券商迁移过渡期至 2027-10-20）、Reg T 与组合保证金、MWCB/LULD 熔断及 61 天洗售与增发稀释。 |
@@ -395,6 +398,7 @@ python3 scripts/kb.py map
 | [一人对冲基金（Solo Hedge Fund）：商业经济学、能力边界与多策略对冲架构](kb/06-research-systems/one-person-hedge-fund-economics-and-architecture.md) | `architecture` | `architecture` | `empirical` | 拆解 AI 时代“一人对冲基金”的真实逻辑：技术上个人已可搭建多策略+对冲+统一风控的准机构体系，并坐拥小资金容量甜蜜区；商业上外部募资仍受合规刚性成本与信任赤字约束，必须按资金规模匹配载体。 |
 | [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](kb/06-research-systems/zero-to-one-trading-system-blueprint.md) | `architecture` | `architecture` | `practitioner` | 从零搭交易系统而不重造轮子，关键是把范围严格三分：交易所适配器、指标内核、统计检验、队列仿真一律复用；PIT 数据、逐笔历史、低抖动 VPS 值得买；只有目标仓位到订单意图的翻译、幂等查单、对账循环、保护单绑定、硬风控网关与审计台账必须自己写。 |
 | [RD-Agent 与量化研究自动化层的定位边界](kb/06-research-systems/rd-agent-and-research-automation.md) | `automation` | `architecture` | `practitioner` | RD-Agent 不是直接接交易所的交易机器人，而是围绕“提假设→写代码→跑实验→看反馈→迭代”构建的研发自动化层；它必须架在诚实回测与严格反过拟合门禁之上。 |
+| [美股异象容量基准与部分调仓：35 个异象的中位容量 1.53B 美元与 13×–107× 扩容](kb/06-research-systems/equity-anomaly-capacity-and-partial-adjustment.md) | `capacity` | `concept` | `empirical` | 用 NYSE TAQ 2010–2023 估算 35 个美股异象的可移植 Alpha 容量：正容量因子中位 1.53B 美元，高 alpha 长腿各不足 2B，低 alpha 盈利策略支持 20–33B；部分调仓 τ<1 使中位容量升 13×，VW ML 组合 177M→19B 美元。 |
 | [中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈](kb/06-research-systems/strategy-capacity-ceiling-and-sqrt-impact-decay.md) | `capacity` | `concept` | `peer-reviewed` | 平方根冲击律给出中低频策略容量的闭式理论上限：净夏普随 AUM 按平方根下降，换手翻 4 倍令盈亏平衡容量降至 1/64，实际可部署容量还受单笔参与率与最薄腿有效流动性封顶。 |
 | [另类数据与金融文本情绪：财报/新闻/链上特征的对齐陷阱与 Alpha 衰减](kb/06-research-systems/alternative-data-and-nlp-sentiment.md) | `data` | `architecture` | `peer-reviewed` | 另类数据的成败不取决于模型参数量，而取决于严格的发布时间对齐（PIT）、领域词典校准与 LLM 训练语料前视污染；SEC 对 App Annie 的执法划出了 MNPI/PII 合规红线。 |
 | [跨标的实时截面冻结：Watermark、迟到事件与不可变决策快照](kb/06-research-systems/cross-sectional-realtime-snapshot-and-watermark.md) | `data-engineering` | `architecture` | `peer-reviewed` | 历史回测天然享有全截面同时到齐的上帝视角，而实盘多标的推送必然乱序与迟到；必须基于事件时间 Watermark、完成屏障与不可变决策快照冻结截面，消除“历史排名 ≠ 实盘排名”的隐蔽失真。 |
@@ -442,6 +446,7 @@ python3 scripts/kb.py map
 | [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](kb/06-research-systems/transformer-vs-tabular-in-quant.md) | `modeling` | `concept` | `empirical` | 低信噪比、非平稳且高度表格化的横截面因子预测，归纳偏置天然偏向强正则 GBDT 与轻量时序模型；重型 Transformer 在样本不足与体制漂移下极易拟合过期噪声，不能盲目迷信大模型。 |
 | [多策略虚拟子账户、内部净额化与归因：双账本不变量、反逆向选择转移定价与目标-增量聚合](kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md) | `multi-strategy` | `architecture` | `practitioner` | 多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。 |
 | [定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账](kb/06-research-systems/fixed-point-arithmetic-and-deterministic-rounding.md) | `numerical-kernel` | `architecture` | `practitioner` | 交易数值层的正确性不靠“小心处理浮点”，而靠三条结构约束：金额只走整数或十进制定点、乘除先加宽再回缩、每次取整的残差进独立方差科目。 |
+| [实盘 OMS 异步对账竞态与状态漂移：LEAN 期权误指派、NautilusTrader 卡死 ACCEPTED、Hummingbot 端口脑裂](kb/06-research-systems/live-oms-reconciliation-races-and-stale-state.md) | `oms-reconciliation` | `pitfall` | `practitioner` | 2026 H2 开源引擎实盘对账事故：LEAN 用次日盘前价误判期权到期指派、NautilusTrader 回溯窗口不一致把已成交单卡死 ACCEPTED、Hummingbot 硬编码端口致私有流断链但 REST 下单成功、Passivbot 翻转/部分平仓基数错账。 |
 | [Jane Street 高性能工程：消息总线索引、IPT 追踪剖析、分配器权衡与零分配热路径](kb/06-research-systems/jane-street-performance-engineering-profiling-allocators-and-message-bus.md) | `performance-engineering` | `architecture` | `practitioner` | Jane Street 性能工程四例：Aria 分区索引（staging 部分场景降 30% CPU）、magic-trace 抓 10ms Intel PT 控制流、best-fit GC 时空曲线、Flex Model 未装箱 float 单次 replay 尾延迟降约 25%。 |
 | [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](kb/06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md) | `portfolio-engineering` | `architecture` | `practitioner` | PMS 的核心不是解出 w*，而是把“求解失败”变成确定性降级路径、把“篮子下发”变成三资源原子预锁：求解器状态必须白名单校验并独立复验残差，硬约束绝不为凑可行解而松弛。 |
 | [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](kb/06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md) | `rate-limiting` | `architecture` | `practitioner` | 波动率飙升时先死的是 API 配额而不是保证金：FIFO 会让撤单排在开仓后面、多维耦合限制会让省 weight 的努力失效，唯一解是闭环校准限流器 + 独享撤单保留预算 + 四级降级阶梯。 |
@@ -479,6 +484,7 @@ python3 scripts/kb.py map
 | [案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md) | `leverage-crisis` | `case-study` | `empirical` | 1998 年 LTCM 以 25:1 以上高杠杆运行全球固定收益收敛套利，在俄罗斯违约引发的流动性踩踏中遭遇跨策略相关性趋 1，4 个月亏损 46 亿美元并触发系统性救助。 |
 | [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](kb/07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md) | `market-structure-failure` | `case-study` | `empirical` | JELLY 用碎片化现货污染预言机，把巨亏空头转嫁给共享抵押的 HLP；10·11 全网约 190–200 亿美元爆仓中，Binance 盘内 USDe 砸至 0.65 美元而链上近 1 美元，内部价折算抵押品触发被动加杠杆级联。 |
 | [案例尸检：2010 美股闪电崩盘（无价限执行算法、做市商撤单与跨市场流动性真空）](kb/07-postmortems-cases/case-flash-crash-2010.md) | `microstructure` | `case-study` | `empirical` | 2010 年 5 月 6 日，某基金用无价格限制的成交量比例算法抛售 41 亿美元 E-mini 标普期货，引发做市商库存饱和撤单与跨市场传导，道指在 20 分钟内暴跌近千点并出现 1 美分成交荒诞报价。 |
+| [2026 年 7 月 AI 拥挤动量崩盘：Barra 动量单月 +18.0%→−28.9% 与 CSI 500 成分集中度失效](kb/07-postmortems-cases/case-ai-momentum-crash-july-2026.md) | `momentum-crash` | `case-study` | `empirical` | 2026 年 7 月全球与 A 股 AI 主题动量剧烈反转：A 股 Barra 动量 6 月 +18.0%、7 月 −28.9%，CSI 500 单月 −16.8%；5,000 个满足行业/风格聚合约束的模拟组合显示指数落在 99%/1% 分位，聚合风控抓不住成分级集中度。 |
 | [案例尸检：链上聪明钱跟单 OOS 审计——4,721 笔样本、刷量清洗与 3 天新系统](kb/07-postmortems-cases/case-onchain-smart-money-copy-trading-oos-audit.md) | `onchain` | `case-study` | `practitioner` | 从业者自述链上聪明钱审计：钱包级近 30 天盈利占比 63.4%，扣掉当日捕获暴涨币后 32.2%（中位亏 214 美元）；另 4,721 笔 OOS 跟单回测早鸟 −18.1%、KOL −15.5%、PVP −21.9%，新系统仅 3 天且 A 级 0。 |
 | [案例尸检：Knight Capital 2012（废弃开关复用与漏部署致 45 分钟亏 4.4 亿美元）](kb/07-postmortems-cases/case-knight-capital-2012.md) | `ops-disaster` | `case-study` | `empirical` | 2012 年 Knight Capital 因复用废弃功能开关且 8 台路由服务器漏部署 1 台，开盘 45 分钟内向纽交所狂发数百万笔错单亏损 4.4 亿美元并濒临破产。 |
 | [假设证伪日志与量化失败案例库：从 10 类失败机制到可执行回归测试](kb/07-postmortems-cases/case-falsification-log.md) | `postmortem` | `case-study` | `empirical` | 以“主动证伪而非寻找证据”为核心的量化研究纪律：结合 8 步否决清单、12 项杀伤测试与 10 类失败机制分类表，将历史亏损转化为 Markdown + JSONL + Python 可执行回归资产，杜绝高算力下重复犯错。 |

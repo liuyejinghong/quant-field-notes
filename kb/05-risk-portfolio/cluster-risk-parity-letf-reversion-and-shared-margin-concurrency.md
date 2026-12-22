@@ -8,11 +8,12 @@ markets: [equities, crypto-perp, multi-asset]
 tags: [leveraged-etf, path-dependence, cluster-risk-parity, hrp, shared-margin, correlation-stress, liquidation-buffer]
 evidence: peer-reviewed
 sources:
+  - "Belobrad, D. & Kalus, F. (2026-10-23). *Shorting Leveraged ETFs: The Role of Borrowing Costs and Rebalancing in Volatility-Decay Strategies.* Quantpedia, https://quantpedia.com/shorting-leveraged-etfs-the-role-of-borrowing-costs-and-rebalancing-in-volatility-decay-strategies/（2026-12-22 读全文核验）"
   - "Cheng, M. & Madhavan, A. (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds, Journal of Investment Management 7(4):43–62"
   - "Avellaneda, M. & Zhang, S. (2010), Path-Dependence of Leveraged ETF Returns, SIAM Journal on Financial Mathematics 1(1):586–603"
   - "López de Prado, M. (2016), Building Diversified Portfolios that Outperform Out of Sample, Journal of Portfolio Management 42(4):59–69"
   - "He, S., Manela, A., Ross, O. & von Wachter, V. (2022; this draft July 2024), Fundamentals of Perpetual Futures, arXiv:2212.06888"
-updated: 2026-12-20
+updated: 2026-12-22
 summary: "杠杆 ETF 具有负已实现方差暴露与日度再平衡同向流，做多做空并不对称；跨资产组合须用聚类风险平价避免逆波动率重复计数相关簇风险，联合保证金并发必须按危机相关性重算强平安全缓冲。"
 ---
 
@@ -127,6 +128,10 @@ for rho in (0, 1):
 4. **教学权重不是历史实证**：本节 BTC/ETH/SOL/黄金的波动率、相关性与风险贡献为教学假设；真实市场需做滚动窗口、交易成本与再平衡敏感性检验。
 5. **联合保证金压力参数低估**：$\rho^{\text{stress}}$、$z_\alpha$、$B_{\text{ops}}$ 若用常态均值或历史平均相关性估计，会在危机中系统性高估剩余权益；资金费结算、跨币共动与交易所规则变更会同步冲击多个风险核。
 6. **静态锁槽的机会成本**：切回互斥锁槽虽然避免连坐强平，但会降低分散化与容量；动态并发接力必须配实时监控、自动降杠杆与账户级硬止损，否则只是把强平风险推迟到更拥挤的时刻。
+
+## 6. 2026 增量：做空杠杆 ETF 对的借券费与执行时点
+
+Quantpedia（2026-10-23）在 50/50 做空 TQQQ + SQQQ 的近似 Delta 中性组合上（2015-07-13–2026-08-08）：无借券费的 EOD 日频基准年化 3.92%、Sharpe 0.77；计入真实借券费后降至 2.09%、SR 0.41；改为收盘前 10 分钟市价成交直接翻负 −1.30%、SR −0.57（T−10m 下单、EOD 成交 −0.98%、SR −0.25）；10 日分批调仓 2.19%、SR 0.34；5 日分批 1.32%、SR 0.28。收益集中在 COVID、俄乌、Liberation Day 等少数高波动时期，普通行情基本中性。详见 [波动率拖累与杠杆衰减](volatility-drag-and-leverage-decay.md)。
 
 ## 关联卡片
 

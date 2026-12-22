@@ -54,6 +54,7 @@
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md) · [量化策略与回测的独立挑刺审查清单（Skeptic Review）](kb/08-agent-workflows/hostile-quant-review-checklist.md) · [策略搜索目标函数套利、投研第二大脑与标的池变更账本](kb/08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md)
 
 ### 1.4 实盘核心控制面、对账与系统级测试
+- [实盘 OMS 异步对账竞态与状态漂移：LEAN 期权误指派、NautilusTrader 卡死 ACCEPTED、Hummingbot 端口脑裂](kb/06-research-systems/live-oms-reconciliation-races-and-stale-state.md)
 - [实盘 OMS 对账与恢复：未知回执分类、启动与周期对账、保护单绑定与硬重启损失矩阵](kb/06-research-systems/live-oms-reconciliation-and-recovery.md) · [AlephTX 架构审计：Go+Rust 共享内存 Seqlock、Typestate OMS 与封存评估网关](kb/06-research-systems/aleph-tx-architecture.md) · [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](kb/06-research-systems/prediction-market-live-reconciliation-overfills-and-settlement.md)
 - [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](kb/06-research-systems/pre-trade-risk-gateway-15c3-5-and-kill-switches.md)
 - [执行引擎（EMS）母子单状态机、原生与合成冰山单及崩溃断点续传](kb/04-execution-microstructure/ems-parent-child-fsm-iceberg-and-crash-resumption.md)
@@ -120,6 +121,7 @@
 - [Qlib 方法论深度评析与加密市场迁移指南](kb/06-research-systems/qlib-methodology-and-crypto-migration.md) · [ML4T 机器学习交易全链路架构：从数据宇宙、特征工程、因果推断到实盘治理](kb/06-research-systems/ml4t-end-to-end-pipeline.md) · [RD-Agent 与量化研究自动化层的定位边界](kb/06-research-systems/rd-agent-and-research-automation.md)
 
 ### 2.4 组合优化、实盘摩擦与市场专有约束
+- [美股异象容量基准与部分调仓：35 个异象的中位容量 \$1.53B 与 13×–107× 扩容](kb/06-research-systems/equity-anomaly-capacity-and-partial-adjustment.md) · [异象拥挤与市场质量侵蚀：153 个异象暴露每 +1 SD 价差走阔 13%–14%、逆向选择 +13%](kb/04-execution-microstructure/anomaly-crowding-and-market-quality-erosion.md)
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md)
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md)
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md)
@@ -130,6 +132,7 @@
 - [A 股回测撮合真实度：T+1、分板涨跌停、集合竞价不可撤、填充 K 线与法定费率](kb/03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md) · [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](kb/03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md) · [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md) · [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md) · [中国量化策略图谱：指增、中性、CTA、执行算法与 2024 年一季度微盘 / DMA 流动性危机](kb/02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md) · [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](kb/06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md)
 
 ### 2.5 必读因子暴雷与证伪尸检
+- [2026 年 7 月 AI 拥挤动量崩盘：Barra 动量单月 +18.0%→−28.9% 与 CSI 500 成分集中度失效](kb/07-postmortems-cases/case-ai-momentum-crash-july-2026.md)
 - [案例尸检：2007 年 8 月量化地震（拥挤多因子策略的连环去杠杆踩踏）](kb/07-postmortems-cases/case-quant-quake-2007.md)
 - [案例尸检：2009 动量崩盘与 Daniel-Moskowitz 动态波动率缩放补救](kb/07-postmortems-cases/case-momentum-crash-2009.md)
 - [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md)
@@ -299,6 +302,7 @@
 **解决的核心问题**：将波动率、偏度与相关性作为独立资产类别定价与交易，精确对冲高阶 Greeks，同时严防负偏态尾部跳跃与期权清算断腿事故。
 
 ### 7.1 数理定价、波动率预测与曲面动力学
+- [隐含波动率曲面的高斯场论与内禀度量：5 参数局部算符与 1.3% 相关张量误差](kb/02-strategies/options-volatility/iv-surface-gaussian-field-theory-intrinsic-metric.md) · [含价格冲击的期权复制：对冲流反身性、不动点方程与 85% 买卖价差解释力](kb/02-strategies/options-volatility/option-replication-with-price-impact-fixed-point.md)
 - [交易者的期权数学](kb/01-foundations/options-math.md) · [随机微积分核心：布朗运动、伊藤引理与几何布朗运动 GBM](kb/01-foundations/stochastic-calculus-ito-gbm.md) · [伽马、正伽马与负伽马入门：三层语义与对冲方向](kb/01-foundations/gamma-positive-negative-primer.md)
 - [随机波动率模型（Heston / SABR）数值陷阱与 QuantLib 核心定价架构](kb/01-foundations/stochastic-volatility-heston-sabr-and-quantlib.md) · [局部波动率、粗糙波动率与局部随机波动率（LSV）曲面动态](kb/01-foundations/local-rough-and-local-stochastic-volatility.md)
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md) · [分位数回归与 CAViaR：Pinball 损失、动态 VaR、分位交叉修正与 (VaR, ES) 联合评分](kb/01-foundations/quantile-regression-caviar-and-tail-modeling.md)

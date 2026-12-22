@@ -8,9 +8,11 @@ markets: [equities, futures, options, fx, crypto-spot, multi-asset]
 tags: [lean, quantconnect, algorithm-framework, insight, execution-model, fill-model, backtesting, architecture]
 evidence: practitioner
 sources:
+  - "QuantConnect/Lean Issue #10372 (2026-12-17, open): Live: an expired option is settled on the next morning's pre-market price at the 07:45 ET holdings sync, https://github.com/QuantConnect/Lean/issues/10372（2026-12-22 读 issue 核验）"
+  - "QuantConnect/Lean Issue #10298 (2026-12-07, open): A stale option notification after a partly filled and canceled order creates an early assignment, https://github.com/QuantConnect/Lean/issues/10298（2026-12-22 读 issue 核验）"
   - "QuantConnect/Lean (Apache-2.0, C#/Python, 22.9k★; `gh api` 源码审计 2026-12-10)"
   - "QuantConnect/Lean `Algorithm/QCAlgorithm.Framework.cs:271-365`、`Algorithm/Execution/ImmediateExecutionModel.cs:45-63`、`Brokerages/Backtesting/BacktestingBrokerage.cs::Scan`、`Algorithm.Framework/{Selection,Alphas,Portfolio,Execution,Risk}`、`readme.md:125-170`"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "LEAN 五阶段框架把信号、权重、下单与风控解耦，但撮合保真度受限于各资产 FillModel+FeeModel，且实盘连接器与历史数据不在主仓库，自托管维护成本显著高于 README 宣称。"
 ---
 
@@ -117,6 +119,11 @@ AlphaModel.Update ──► Insight ──► PCM.CreateTargets ──► RiskMo
 6. **审计范围边界**：上述分析基于主仓库源码静态审计（未实际运行 Lean 引擎）；各 `FillModel` / `FeeModel` 的具体成交公式、lean-cli 打包的外部连接器清单及 Universe 数据层退市 / 幸存者偏差处理需在生产接入前结合目标版本实测核验。
 
 ---
+
+## 7. 2026-12 实盘缺陷：#10372 与 #10298
+
+- **#10372（2026-12-17，open）**：实盘持有到期的期权仓位在次日 **07:45 ET** 持仓同步（或模拟盘 08:00 ET 的 `Delisted` 事件）才入账，并用**当时**的标的价格判断是否价内；盘外实时行情把盘前成交推入价格，于是虚值到期的短 call 在隔夜跳空时被记为被指派、实值多头在反向跳空时被记为作废。issue 标注影响 1 个用户、自 2026-11-10 起 2 个部署。
+- **#10298（2026-12-07，open）**：部分成交后撤单（`Canceled`）叠加 10 秒内的陈旧期权持仓通知可触发**幽灵提前行权**；`BrokerageTransactionHandler.HandleOptionNotification` 的陈旧守卫只豁免 open / `Filled` / `PartiallyFilled`，不豁免 `Canceled`（即使其近期有成交）。
 
 ## 关联卡片
 

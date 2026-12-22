@@ -8,6 +8,7 @@ markets: [futures, multi-asset]
 tags: [cta, managed-futures, crisis-alpha, divergent-convergent, alternative-markets, diversification]
 evidence: practitioner
 sources:
+  - "Seager, P. (2026-11-25). *Should stop losses really be known as start losses?* CFM (The Edge), https://www.cfm.com/should-stop-losses-really-be-known-as-start-losses/（2026-12-22 读全文核验）"
   - "Greyserman, A. & Kaminski, K. (2014). *Trend Following with Managed Futures: The Search for Crisis Alpha.* Wiley."
   - "Fung, W. & Hsieh, D. A. (2001). *The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers.* Review of Financial Studies, 14(2), 313-341."
   - "Kaufman, P. J. (1995). *Smarter Trading.* McGraw-Hill."
@@ -15,7 +16,7 @@ sources:
   - "Carver, R. (2025-10), Is degradation of trend following a cohort effect, instrument decay, or environment?, qoppac, https://qoppac.blogspot.com/2025/10/is-degradation-of-trend-following.html"
   - "Carver, R. (2025-01), Do less liquid assets trend better or just more diversified?, qoppac, https://qoppac.blogspot.com/2025/01/do-less-liquid-assets-trend-better-or.html"
   - "Quantica Capital (2025-03), When Trend-Following Hits Capacity: A Case Study on Commodities, Quarterly Insights 2025Q1 (PDF #21 MARCH 2025)"
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "CTA 并非单一物种：机构研究普遍指出，纯价格趋势侧重危机凸性，多策略加另类市场侧重正交收益流与长期夏普，两者在组合配置中存在显式取舍。"
 ---
 
@@ -105,6 +106,10 @@ Perry Kaufman 的效率比 / KAMA 与 Clenow 的公开方法论把经典趋势�
 4. **流派谱系不能当业绩证据**：本卡引用的机构谱系是行业公认的组织事实，只用于说明策略取向。管理规模、基金级年化、费率与夏普不在本卡范围内，任何用这些数字反推“哪一流派更优”的论证都缺少一手披露支撑。
 5. **分类学本身是连续谱**：现实中的管理人绝大多数是混合体，两端只是标记而不是互斥国籍。用二分法给人贴标签再排序，是本卡最容易被误用的地方。
 6. **危机 Alpha 的时间尺度失配与流派无关**：无论哪一支，V 型冲击（位移持续时间远短于趋势滤波器尺度或短于再平衡周期）都会削弱甚至反转对冲效果；约束在速度与时间尺度，不在流派。
+
+## 6. 2026 增量：拥挤多空与另类市场流动性（CFM 2026-11-25）
+
+CFM（2026-11-25）指出：2026-10 高盛数据（路透转述）显示基本面多空与系统化股票对冲基金自 2016 年以来首次同时单月亏损 >3%，随后 Walleye 缩减内部股票多空业务、Engineers Gate 裁减股票投资团队；当许多经理持有重叠仓位并面临相似止损约束时，一家强制卖出会推低价格并触发另一家去杠杆，风控本身成为行业级亏损放大器。本卡推断（CFM 原文仅讨论股票多空 Pod，不涉及 CTA / 另类市场）：低流动性市场的历史超额可能混杂资金流自冲击，容量与退出设计比回测夏普更重要。
 
 ## 关联卡片
 

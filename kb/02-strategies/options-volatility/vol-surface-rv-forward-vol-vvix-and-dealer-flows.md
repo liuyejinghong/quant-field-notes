@@ -175,3 +175,4 @@ Gamma 墙、客户方向推断、0DTE 集中度等实务估算假设及经验失
 - [系统化期权供给端：JHEQX 季度领口展期、Covered-Call 与 Buffer ETF 的机械流及抢跑边界](systematic-option-supply-jheqx-collar-and-covered-call-etfs.md)
 - [波动率期限结构：事件方差、Shadow Theta 与期货期权 h²](vol-term-structure-events-shadow-theta-and-futures-gamma.md)
 - [加密期权四维选品器：凸性、期限、IV 曲面残差与执行流动性](./crypto-options-four-dimensional-selector.md)：把曲面、偏度与期限信号落到具体合约选择层的四维筛选与情景重定价。
+- [隐含波动率曲面的高斯场论与内禀度量：5 参数局部算符与 1.3% 相关张量误差](iv-surface-gaussian-field-theory-intrinsic-metric.md)

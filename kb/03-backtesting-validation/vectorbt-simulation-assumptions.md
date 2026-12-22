@@ -8,8 +8,10 @@ markets: [equities, crypto-spot, crypto-perp, futures, multi-asset]
 tags: [vectorbt, vectorized, simulation-assumptions, fill-realism, lookahead, cash-sharing, commons-clause, backtesting]
 evidence: practitioner
 sources:
+  - "polakowo/vectorbt Issue #947 (2026-12-13, open): required_return is read as an annual rate by omega_ratio but as a per-period rate by sortino_ratio, https://github.com/polakowo/vectorbt/issues/947（2026-12-22 读 issue 核验）"
+  - "polakowo/vectorbt Issue #934 (2026-12-01, open): Drawdown ignores a loss in the first period, https://github.com/polakowo/vectorbt/issues/934（2026-12-22 读 issue 核验）"
   - "polakowo/vectorbt (Apache-2.0 + Commons Clause v1.0, 10.1k★; `gh api` 源码审计 `vectorbt/portfolio/nb.py::{simulate_from_orders_nb, replace_inf_price_nb, execute_order_nb, process_order_nb}`、`base.py::from_orders/from_signals` 文档串、`LICENSE.md`、`README.md:63-68, 211-215`，2026-12-10)"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "VectorBT 开源版默认以当根收盘价成交、同 bar 卖出款在同一循环内被买单复用、PartialFill 是拒单而非成交且无成交量约束；它只适合做快速排雷层，且 Apache-2.0 + Commons Clause 禁止转售与托管服务。"
 ---
 
@@ -132,6 +134,11 @@ bar i+1 : 实盘最早只能在 open[i+1] 成交，且要付隔夜跳空与开�
 - **审计范围边界**：`rust/` 目录未读；`base.py` 只读文档串，未逐行核对 Python 层对 `nb.py` 默认参数的包装；`allow_partial` 在撮合辅助函数内的缩量公式未读；PRO 版功能边界只依据 README 自述。
 
 ---
+
+## 8. 2026-12 新缺陷：#947 与 #934
+
+- **#947（2026-12-13，open）**：`required_return` 被 `omega_ratio_1d_nb` 当作**年化率**（`(1 + required_return) ** (1 / ann_factor) - 1`），被 `sortino_ratio_1d_nb` / `downside_risk_1d_nb` 当作**单期率**直接相减；同一个 `Portfolio.stats` 传入 `settings` 的 `required_return` 会给出矛盾结果。例：364 个日收益交替 −1.5% / +2%、`year_freq='365D'`、`required_return=0.08` 时 Omega 1.301 而 Sortino −18.636（正确 Sortino 约 +4.066）。
+- **#934（2026-12-01，open）**：`ReturnsAccessor.drawdown()` / `max_drawdown()` 从首个累计值（已含首期收益）开始记峰，首期亏损被忽略：`[-0.5, 0.1, 0.1]` 的 `drawdown()` 全为 0、`max_drawdown()` 为 0，而 `total()` 为 −0.395；issue 报告 230/800 组随机序列与 `quantstats` / `empyrical` 不一致。
 
 ## 关联卡片
 

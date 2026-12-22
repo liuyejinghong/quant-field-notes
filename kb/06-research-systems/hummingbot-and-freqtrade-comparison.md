@@ -8,10 +8,13 @@ markets: [crypto-spot, crypto-perp]
 tags: [hummingbot, freqtrade, market-making, arbitrage, crypto, execution]
 evidence: practitioner
 sources:
+  - "hummingbot/hummingbot Issue #8524 (2026-11-02 opened, 2026-11-19 closed): fix(okx): switch WebSocket endpoints from port 8443 to 443, https://github.com/hummingbot/hummingbot/issues/8524（2026-12-22 读 issue 核验）"
+  - "freqtrade/freqtrade Issue #13814 (2026-12-11, open): remove orjson as dependency, https://github.com/freqtrade/freqtrade/issues/13814（2026-12-22 读 issue 核验）"
+  - "freqtrade/freqtrade Issue #13576 (opened 2026-09-20, closed 2026-10-15 as not_planned): Bitget now rejects set_position_mode for copy-trading accounts (error 40731), https://github.com/freqtrade/freqtrade/issues/13576（2026-12-22 读 issue 元数据核验）"
   - "hummingbot/hummingbot (Apache-2.0), strategy_v2/executors/{grid_executor, dca_executor}/*.{py}, controllers/generic/grid_strike.py, controllers/directional_trading/dman_v3.py 源码审计"
   - "freqtrade/freqtrade (GPL-3.0), freqtrade/freqtradebot.py::check_and_call_adjust_trade_position 源码审计"
   - "0voice/Awesome-QuantDev-Learn"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Hummingbot 围绕挂单生命周期与做市/套利控制器构建；网格/DCA 层面前者是策略回调槽位加仓，后者只有等差分层与逐层独立止盈。"
 ---
 
@@ -75,6 +78,12 @@ summary: "Freqtrade 围绕 K 线与 CCXT 打造方向性 CTA/ML 闭环，Humming
 7. **实盘对账与丢单恢复的源码级差异**：Hummingbot `ClientOrderTracker` 默认 `lost_order_count_limit=3` 且无独立 `LOST` 状态（置 `FAILED` + `_lost_orders`），Hyperliquid 永续连接器（Issue #8576，open）把瞬时 HTTP 5xx/429 一并送入 `process_order_not_found`，导致活单被判死后网格重复下单；Freqtrade `stoploss_on_exchange` 具备撤单重建、资金不足收编未知单（`SOLD_ON_EXCHANGE`）与 `InvalidOrder → emergency_exit` 三分支，但底层 SQLite WAL 未强制外键约束，详见[实盘 OMS 对账与恢复卡](live-oms-reconciliation-and-recovery.md)。
 
 ---
+
+## 5. 2026 H2 实盘缺陷与供应链问题：OKX 端口与 orjson 钉死
+
+- **Hummingbot #8524（2026-11-02 → 11-19 关闭）**：OKX 于 2026-10-31（公网）/ 2026-11-16（Colo）退役 WebSocket 端口 8443，私有流必须改用 443；Hummingbot 的 OKX 现货与永续连接器仍硬编码 `:8443`，导致 `WSLogin` 持续限频刷屏、私有流断开，但 **REST 下单仍成功**——形成「能下单、看不到回报」的单边脑裂。
+- **Freqtrade #13814（2026-12-11，open）**：`requirements.txt:37` 钉死 `orjson==3.13.0`（受影响范围至少 3.10.6–3.13.0，issue 报告者称 2.0.10 起），orjson 维护者拒绝修复并删除 issue/PR 区；Freqtrade 维护者 xmatthias 称在三种前提（攻击者控制网络流量、交易所恶意、可写策略文件）之外不可利用、暂无移除计划；issue 引述 Trail of Bits 2026-12-10 的未修补高危漏洞披露。
+- **Freqtrade #13576（2026-09-20 开，2026-10-15 以 not_planned 关闭）**：Bitget 跟单账户拒绝 `set_position_mode(False)`（error 40731），机器人无法在 lead trader 账户启动；维护者称跟单账户从未被明确支持，Bitget 文档亦未列 40731 限制。
 
 ## 关联卡片
 

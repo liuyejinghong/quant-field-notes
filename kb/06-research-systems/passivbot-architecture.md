@@ -8,8 +8,10 @@ markets: [crypto-perp, crypto-spot]
 tags: [passivbot, dca, martingale, grid-trading, rust, backtesting, crypto, execution-framework]
 evidence: practitioner
 sources:
+  - "enarjord/passivbot Release v9.0.0 (2026-12-05), https://github.com/enarjord/passivbot/releases/tag/v9.0.0（2026-12-22 读 release 摘要核验）"
+  - "enarjord/passivbot PR #2413 (merged 2026-12-03): Fix Hyperliquid position replay after flips and partial closes, https://github.com/enarjord/passivbot/pull/2413（2026-12-22 读 PR 核验）"
   - "enarjord/passivbot (Unlicense), passivbot-rust/src/{entries.rs, closes.rs, dynamic.rs, limit_fills.rs, backtest.rs}, configs/examples/default_trailing_martingale_long.json, src/config/bot_defaults.py 源码审计（gh api, 2026-12-10）"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "Passivbot 是 Rust 核心的多币种 DCA/马丁类机器人标杆：钱包敞口硬上限、次几何加仓、动态间距与 unstuck 认亏构成能活下来的风控骨架，但其 K 线穿价成交、同根先止盈后入场与净值下限强平三项假设使回测系统性偏乐观。"
 ---
 
@@ -120,6 +122,11 @@ $$\text{distance} = \text{base} + \max\left(0,\; r_{\text{we}} \cdot \text{slope
 3. **多币种联合尾部**：`max_positions = 10` 且各币种共享 1.5 倍钱包敞口，崩盘日相关性趋向 1 时账户级回撤远大于任一单币回测。
 4. **审计范围**：本卡基于 `entries.rs` / `closes.rs` / `dynamic.rs` / `limit_fills.rs` / `backtest.rs` 与默认配置的精读；`orchestrator.rs`、`risk.rs`、`hsl_*.rs`、`entry_cooldown.rs`、`coin_selection.rs` 与各策略 `spec.rs` 未精读，编排层与冷却 / 选币逻辑的事实不在本卡范围。
 5. **不是策略推荐**：去毒化后的 DCA 仍然是没有方向性期望的均值回归结构，正期望只能来自区间内均值回归强于费用或多头 β，见[网格交易卡](../02-strategies/crypto/crypto-grid-trading.md)与[马丁格尔 / DCA / 反马丁仓位卡](../05-risk-portfolio/martingale-dca-anti-martingale-sizing.md)。
+
+## 7. 2026-12 更新：v9.0.0 与 PR #2413
+
+- **v9.0.0（2026-12-05）**：破坏性重构配置 schema、波动率距离缩放、实盘风险行为与回测/优化器输入输出；v8 亏损门控激活时才强制确认已实现亏损门控记忆变更（`--acknowledge-realized-loss-gate-memory-change`）；v8 的 fitness 与检查点绑定旧评估契约，需重跑优化器。
+- **PR #2413（2026-12-03 合并）**：修复 Hyperliquid 翻转与部分平仓后的仓位回放——跨零成交先平旧方向再开剩余反方向，两腿保留稳定 ID；已实现 PnL 归平仓腿，执行费按规模分摊（开仓腿拿余数）；用原生精确数量与 PnL 隐含入场价区间核对部分平仓，原生与 CCXT PnL 矛盾时证明失效、保留现有基数；原生 `closedPnl` 为空时才回退使用 CCXT 报告的 `pnl`。
 
 ## 关联卡片
 

@@ -8,10 +8,12 @@ markets: [crypto-spot, crypto-perp, equities, futures]
 tags: [hftbacktest, lob, queue-position, latency-simulation, market-making, rust]
 evidence: practitioner
 sources:
+  - "nkaz001/hftbacktest Issue #345 (2026-11-27, open): L3: an add order that crosses the book removes the opposite side for good (CME MBO from Databento, 2.4.4), https://github.com/nkaz001/hftbacktest/issues/345（2026-12-22 读 issue 核验）"
+  - "nkaz001/hftbacktest Issue #333 (2026-09-28, open): ROIVectorMarketDepth.best_bid_qty / best_ask_qty return the price, not the quantity, https://github.com/nkaz001/hftbacktest/issues/333（2026-12-22 读 issue 核验）"
   - "nkaz001/hftbacktest (MIT)"
   - "0voice/Awesome-QuantDev-Learn"
   - "FMZ Digest 5719, 基于逐笔成交的高频回测系统兼论K线回测的缺陷 (2020-06-04), 小草, https://www.fmz.com/digest-topic/5719（作者单品种工程样本，未经独立审计）"
-updated: 2026-12-19
+updated: 2026-12-22
 summary: "HftBacktest 专为高频做市与挂单策略设计，通过精确建模双向网络延迟与多种盘口队列位置模型，揭穿传统 K 线回测中“挂单必成交”的幻觉。"
 ---
 
@@ -89,6 +91,11 @@ HftBacktest 之外，FMZ 5719（小草，2020-06-04）给出了一条更轻量�
 3. **交易所撮合优先级特例**：部分交易所对做市商 VIP 通道、Iceberg 单或特定类型订单有独立队列/费率规则，标准仿真器默认按标准价格-时间优先（Price-Time Priority）处理。
 
 ---
+
+## 6. 2026 H2 实证缺陷：#345 与 #333
+
+- **#345（2026-11-27，open）**：L3 队列模型（`l3_fifo_queue_model`）下，穿价加单撤单后不恢复对侧最优档——对侧订单被移除且永不回来，此后订单簿永久缺少真实档位且无警告；CME MBO（Databento，ES 期货）数据上 17/120 交易日报 `wait_next_feed` 错误 12。issue 引用 #236 的说明：对侧订单应留在簿内仅隐藏直到其 delete 到达，但实测并非如此。
+- **#333（2026-09-28，open）**：`ROIVectorMarketDepth.best_bid_qty` / `best_ask_qty` 误调价格函数 `roivecdepth_best_bid` / `roivecdepth_best_ask`，返回最优价而非数量（如 1.0419 而非 23266.0）；`HashMapMarketDepth` 正常。
 
 ## 关联卡片
 
