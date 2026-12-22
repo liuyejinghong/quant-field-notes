@@ -12,7 +12,9 @@ sources:
   - "Snowberg, E., & Wolfers, J. (2010). Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions? Journal of Political Economy."
   - "Practitioner field notes on CLOB binary event contracts and cross-venue resolution basis"
   - "FMZ Digest 10984, 我用了几千万 Token，折腾了一个 Polymarket ETH 15 分钟策略, 发明者量化-小小梦, https://www.fmz.com/digest-topic/10984（作者自述实践，未经独立审计）"
-updated: 2026-12-19
+  - "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 市场改用 Chainlink Data Streams 60 秒 TWAP 结算；经本库 2026-12-22 卡片转引，原帖未独立验证）"
+  - "@0xvacola (2026-12-16), X post 2133202628641210851（24h 采集：未调基差时 17.63% 的 5 分钟窗口方向不一致；经本库 2026-12-22 卡片转引，原帖未独立验证）"
+updated: 2026-12-22
 summary: "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。"
 ---
 
@@ -99,6 +101,7 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
 2. **低流动性造成的「纸面正 EV、实盘负滑点」**：很多冷门市场中价看似偏离公允概率 $8\%$，但卖一到卖三总深度不足 `$500`，市价扫货把成交均价推高 $6\%$，叠加提现/赎回摩擦后无利可图。
 3. **长锁定期的资金机会成本与提前平仓折价**：距离结算尚有 6–12 个月的远期合约，不仅锁定全部本金（无保证金杠杆，吃掉 $4\%\text{--}5\%$ 无风险利息），而且在到期前若想提前退出，往往要承受宽达 $2\text{--}5\text{ ¢}$ 的买卖价差惩罚。
 4. **相关事件簇的隐藏集中度爆仓**：交易者以为自己分散买了 15 个不同市场的「高概率稳赚单」，实则全挂钩于同一宏观利率决议或同一行业监管走向，一次意外结果导致多张合约同步归零。
+5. **结算源变更改变尾盘定价**：Polymarket 加密小时与日度 Up/Down 盘于 2026-11-18 改用 Chainlink Data Streams 60 秒 TWAP 结算（5m/15m/4h 盘据用户帖文同样结算于该源，切换日期未核），最后 20 秒 Binance 代理价不再跟随结算，未调基差的交易所价格会把 17.63% 的 5 分钟窗口方向推错——详见 [Polymarket 5 分钟 BTC 结算微结构](polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md)。
 
 ## 关联卡片
 
@@ -112,3 +115,4 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
 - [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](../02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md)
 - [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](../02-strategies/market-microstructure/prediction-market-clob-market-making.md)
 - [Polymarket 实盘解剖案例](../07-postmortems-cases/case-polymarket-autopsy.md)
+- [Polymarket 5 分钟 BTC 结算微结构：Chainlink 60 秒 TWAP、Binance 基差与最后 60 秒 Brier 反转](polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md)

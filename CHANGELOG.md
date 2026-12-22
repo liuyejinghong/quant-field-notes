@@ -2,9 +2,14 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-22（474 篇）
+## Unreleased · 2026-12-22（477 篇）
 
-- **新增（Grok 扫描 X 热门量化长文波次，6 卡）**：
+- **新增（X 关键词波次：币安事件合约 / 5 分钟 BTC 结算 / LLM Kyle 响应规则，3 卡）**：
+  - `strat-binance-event-contracts-ai-elliott-wave-framework`：币安事件合约官方机制（10 分钟–1 日到期、无 API、每日亏损上限 10,000 USDT）、从业者 AI 数浪+RSI 框架、0.8 赔率盈亏平衡 55.6%。
+  - `exec-polymarket-5m-btc-settlement-chainlink-twap`：Polymarket 5m BTC 改用 Chainlink 60 秒 TWAP 结算、最后 60 秒 Brier 反转、未调基差方向不一致率 17.63%→调整后 1.80%、99¢ 尾盘赔率。
+  - `sys-llm-informed-trader-kyle-response-rule`：LLM 在 Kyle (1985) 中误判自身价格冲击（1/5–1/3 订单超 5 倍优势），补一句做市商响应规则可修复。
+- **优化（7 张存量卡合入/互链）**：`ind-elliott-wave-and-fibonacci-empirical-falsification`（AI 数浪从业者应用）、`exec-polymarket-arbitrage-negrisk-uma`（2026-11 结算源切换与 5m 微结构）、`exec-prediction-markets`、`strat-prediction-market-category-strategies-and-pricing`（互链）、`sys-multi-agent-llm-trading-frameworks-tradingagents-finrobot`（TradingTeam arXiv:2612.23566）、`bt-llm-backtest-temporal-contamination-and-pit-evaluation`（Trading-R1 评估协议 arXiv:2612.17389）、`sys-ai-agent-quant-boundaries`（互链）。
+- **新增（X 热门量化长文波次，6 卡）**：
   - `strat-fundamental-volatility`：14 项财报输入波动 FVOL，月均 0.93%（t=4.09）、8 季度持续，控制 IVOL 后仍显著（未计成本）。
   - `strat-ivol-size-decomposition-and-borrow-costs`：IVOL 异象按市值四组拆解，只活在微盘；半价差成本与 7.8% 借券费吃光净收益。
   - `strat-kapm-kolmogorov-arnold-factor-zoo`：Kolmogorov–Arnold 两层资产定价模型，152 个异象特征压成 8/3 个合成因子，VW 年化 20.19%。

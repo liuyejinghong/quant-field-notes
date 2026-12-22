@@ -2,7 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
-- **2026-12-22** `[expand]`：完成 **Grok 扫描 X 热门量化长文波次（15 条候选，6 新建 + 8 存量合入，全库 468 张 → 474 张，`STYLES.md` 100% 覆盖）**：
+- **2026-12-22** `[expand]`：完成 **X 关键词波次（@0xJason_btc 事件合约+波浪/RSI/AI 关键词，20 条候选，3 新建 + 7 存量合入/互链，全库 474 张 → 477 张，`STYLES.md` 100% 覆盖）**：
+  - 新建 3 卡：`strat-binance-event-contracts-ai-elliott-wave-framework`（币安事件合约官方机制 + 对手方/停权案例 + 0.8 赔率盈亏平衡 55.6%）、`exec-polymarket-5m-btc-settlement-chainlink-twap`（Chainlink 60s TWAP 结算、最后 60 秒 Brier 反转、未调基差方向不一致率 17.63%→调整后 1.80%、99¢ 尾盘赔率）、`sys-llm-informed-trader-kyle-response-rule`（LLM 在 Kyle 模型中的响应规则失败与 5 倍过度交易）。
+  - 合入：`ind-elliott-wave-and-fibonacci-empirical-falsification`（AI 数浪从业者应用）、`exec-polymarket-arbitrage-negrisk-uma`（2026-11 结算源切换）、`exec-prediction-markets`、`strat-prediction-market-category-strategies-and-pricing`（互链）、`sys-multi-agent-llm-trading-frameworks-tradingagents-finrobot`（TradingTeam arXiv:2612.23566）、`bt-llm-backtest-temporal-contamination-and-pit-evaluation`（Trading-R1 评估协议 arXiv:2612.17389）、`sys-ai-agent-quant-boundaries`（互链）。
+  - 拒收：教科书波浪复述、无出处 LLM 护栏帖、5074 书签笔记本故事、在售信号/返佣帖、宏观数浪目标价。
+- **2026-12-22** `[expand]`：完成 **X 热门量化长文波次（15 条候选，6 新建 + 8 存量合入，全库 468 张 → 474 张，`STYLES.md` 100% 覆盖）**：
   - 新建 6 卡：`strat-fundamental-volatility`（14 项财报输入波动 FVOL，月均 0.93%、8 季度持续、控制 IVOL 后仍显著）、`strat-ivol-size-decomposition-and-borrow-costs`（IVOL 异象只在微盘，半价差与借券费吃光净收益）、`strat-kapm-kolmogorov-arnold-factor-zoo`（两层 KAPM/KAN 压缩因子动物园，KAPM8 VW 年化 20.19%）、`strat-truncated-kurtosis-swaps-tail-risk`（截断峰度互换与 TRF，摘要级核验）、`exec-proportional-portfolio-adjustment-price-impact`（按持仓百分比调仓的价格乘数，SSRN 7721058）、`sys-self-driving-portfolio-agentic-asset-management`（IPS 约束的 44 代理 SAA 流水线，FAJ 2026）。
   - 合入 8 张存量卡：`bt-overfitting-six-layer-audit`（补 SSRN 7730618、Moskvina–Schmidt 唯一性与无信号模拟）、`strat-low-volatility`（补 Noax 2026 IVOL 市值分层与成本）、`strat-index-cash-futures-adr-dlc-and-intraday-statarb-epps-effect`（补双 ES 合约反推 SPX，RMSE 0.64）、`case-momentum-crash-2009`（补 1927–2026-10 波动率缩放样本外）、`sys-data-sources-and-brokers`（补 data.binance.vision 165 个下架永续与 5 分钟 metrics 列）、`strat-fx-carry`（补 Fan & Liu 2026 FLB）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（补 glassnode TradFi 永续持仓/换手）。
   - 拒收：Vertox 资金费 160%→45%（无样本/币数/换手，不可核实）、572 币回撤公式（公式在登录墙后）。

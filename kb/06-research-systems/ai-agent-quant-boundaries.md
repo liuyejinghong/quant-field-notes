@@ -11,7 +11,7 @@ sources:
   - "Practitioner architecture guide for AI-assisted crypto quant systems"
   - "vnpy/vnpy_xt (MIT, v1.4.7) — vnpy_xt/xt_gateway.py 源码审计（回报过滤、市价回报丢弃、撤单映射与 T+1 可卖量）"
   - "alpacahq/alpaca-mcp-server (MIT, v2.4.1) 源码审计与 Interactive Brokers 官方 MCP（AI Partition）对比"
-updated: 2026-12-14
+updated: 2026-12-22
 summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。"
 ---
 
@@ -73,3 +73,4 @@ summary: "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车�
 - [QMT / miniQMT（xtquant）券商终端量化平台：双模块架构、T+1 可卖量与网关过滤陷阱](qmt-xtquant-broker-terminal-quant-platform.md)
 - [A 股程序化交易报告制度与高频交易认定](../04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md)
 - [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](multi-agent-llm-trading-frameworks-tradingagents-finrobot.md)
+- [LLM 知情交易者与 Kyle 响应规则：算得出价格冲击，不等于懂对手盘如何读单](llm-informed-trader-kyle-response-rule.md)

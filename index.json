@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "877e35d517dc9076",
-  "card_count": 474,
+  "fingerprint": "171745865119d0c7",
+  "card_count": 477,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 151
+      "count": 152
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -21,7 +21,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 77
+      "count": 78
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -31,7 +31,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 72
+      "count": 73
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -1643,6 +1643,52 @@
         "3. 生命周期、晋升与 Rank IC 收缩",
         "4. 风控阶梯、数据口径与订单对账",
         "5. 失效方式与边界",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-binance-event-contracts-ai-elliott-wave-framework",
+      "title": "币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto-perp",
+        "prediction-markets"
+      ],
+      "tags": [
+        "binance",
+        "event-contracts",
+        "binary-options",
+        "elliott-wave",
+        "rsi",
+        "ai-trading",
+        "payout-ratio",
+        "counterparty-risk",
+        "capacity"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Binance Official FAQ, What Are Binance Event Contracts and How to Use It? (updated 2026-10-28), https://www.binance.com/en/support/faq/detail/172247f1c4b8401ab106fb63900f3825（2026-12-22 读全文：10m/30m/1h/1d 到期、最低 5 USDT、BTCUSDT/ETHUSDT、payout ratio 由平台按波动与市场风险内部计算且下单时锁定、每日亏损上限 10,000 USDT、每再亏 50,000 USDT 触发 7 日冷静期、到期前不可平仓、仅 App 无 API、Binance 可自行裁量限制交易权限）",
+        "@0xJason_btc (2026-12-21), X post 2134862244504543695（自述：研究事件合约亏损 3 万余美元，AI 模拟出 70%+ 胜率信号后单日盈利 2 万美元，次日事件合约权限被停；无成交审计）",
+        "@0xJason_btc (2026-12-21), X post 2134962151630496056（波浪理论 + RSI + AI 数浪框架；未公开具体信号）",
+        "@0xJason_btc (2026-12-21), X post 2134906156480856207（称 RSI 90 时 Polymarket 看跌合约已到 58–60，计入手续费后盈亏比不足）",
+        "@0xJason_btc (2026-12-21), X post 2134895332970340862（可提现，但不能继续交易事件合约）",
+        "@kuke00 (2026-12-21), X post 2134897028857745656（读图口径：2780 张合约、胜率 55%、累计 −7760 USDT，单日 +2.37 万美元）",
+        "@PreventionPlanB (2026-12-21), X post 2134896486773334234（称事件合约与交易所做对手盘）",
+        "@zhi1118 (2026-12-21), X post 2135014340726235508（用户观察：单笔上限约 250 USDT，最后一秒仍可能反转）",
+        "@AL333crypto (2026-12-21), X post 2135051653741269113（周末日志：227 手、周六 85 胜 49 负、周日 58 胜 35 负、按 0.8 赔率系数净胜 +30.4 手；账号含返佣利益冲突）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "币安事件合约是平台定价兑付的二元高/低合约，结构上与平台对赌（10 分钟–1 日到期、下单锁定固定 payout、每日亏损上限 10,000 USDT、仅 App 无 API）；从业者 AI 数浪+RSI 框架未公开可复现成绩，0.8 赔率下盈亏平衡胜率 55.6%。",
+      "path": "kb/02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md",
+      "lines": 104,
+      "headings": [
+        "1. 产品机制（币安官方 FAQ 口径）",
+        "2. 从业者框架：AI 数浪 + RSI 调整浪 + 浪型纠偏（@0xJason_btc）",
+        "3. 对手方结构、停权案例与口径冲突",
+        "4. 赔率与盈亏平衡（Check 0）",
+        "5. 失效边界与风险",
         "关联卡片"
       ]
     },
@@ -5040,10 +5086,10 @@
         "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards",
         "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。",
       "path": "kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md",
-      "lines": 189,
+      "lines": 191,
       "headings": [
         "1. 微观实证基准与源码级防误读",
         "1.1 Kalshi 72.1M 笔成交实证（Becker, 2026 & Bürgi et al., 2025/2026）",
@@ -8169,12 +8215,14 @@
         "Henry Zhang (2026-11), Short Windows, Unmodelled Costs, Unknown Cutoffs: A Pre-Registered Evidence Audit of 91 LLM Trading Papers, arXiv:2611.18934v1",
         "Citadel Global Quantitative Strategies (2026-12-08, updated 2026-12-10), What Do LLMs Remember About the Markets?, Citadel Careers Career Perspectives blog（行业博客，非同行评审，无公开数据/代码/模型名）",
         "OpenAI (2026-12), GPT-6.3 Astra model card & pricing docs（knowledge cutoff 2026-05-18，模型快照仅作案例时间戳）",
-        "@zostaff (2026-12-13), GPT-6.3 Astra Already Saw Your Backtest, X post 2132129014101725475（practitioner-unverified：未采纳其推广，仅作协议骨架）"
+        "@zostaff (2026-12-13), GPT-6.3 Astra Already Saw Your Backtest, X post 2132129014101725475（practitioner-unverified：未采纳其推广，仅作协议骨架）",
+        "arXiv:2612.17389, *Evaluation Choices Account for the Reported Edge of an LLM Trading Pipeline*（v1, 2026-09-15 提交；2026-12-22 读 arXiv 摘要核验）",
+        "@vintcessun (2026-12-16), X post 2133022309581770989（摘要转述：平滑标签贡献 +0.202 IC、时点截面使 Sharpe 降约 0.99、校正后无信号双侧显著）"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "LLM 回测最大的前视不是特征错位，而是模型权重记住了训练截止日前已实现的历史；历史回测只能测出记忆存在的下界，绩效证据必须来自真截止日后或双时态 as_of 检索。",
       "path": "kb/03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md",
-      "lines": 168,
+      "lines": 184,
       "headings": [
         "1. 参数记忆污染与传统前视偏差的本质差异",
         "2. 三项经典实证：记忆、干扰效应与遮蔽失效",
@@ -8187,6 +8235,7 @@
         "3.3 基准与定位边界",
         "4. LLM 策略严格 PIT 评估协议（四道门禁）",
         "4.1 从业者提出的协议骨架：身份剥离测试阶梯与增量归因",
+        "4.2 2026-12 评估协议拆解：Trading-R1 的 IC 与 Sharpe 有多少来自标签、截面与时点",
         "5. 失效方式与边界",
         "关联卡片"
       ]
@@ -11427,6 +11476,48 @@
       ]
     },
     {
+      "id": "exec-polymarket-5m-btc-settlement-chainlink-twap",
+      "title": "Polymarket 5 分钟 BTC 结算微结构：Chainlink 60 秒 TWAP、Binance 基差与最后 60 秒 Brier 反转",
+      "domain": "04-execution-microstructure",
+      "subdomain": "prediction-markets",
+      "kind": "concept",
+      "markets": [
+        "prediction-markets",
+        "crypto-spot"
+      ],
+      "tags": [
+        "polymarket",
+        "chainlink",
+        "twap",
+        "binance",
+        "brier-score",
+        "settlement",
+        "oracle-risk",
+        "btc",
+        "short-horizon"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（2026-11-18 起小时与日度 Up or Down 市场改用 Chainlink Data Streams 结算，采用 60 秒 TWAP）",
+        "@0xvacola (2026-12-16), X post 2133102595803611481（称 5m/15m/4h 加密 Up/Down 结算于 Chainlink Data Streams 60s TWAP；2026-08-07 从单点快照改 30s TWAP、2026-08-14 改 60s TWAP；BRTI 为 Kalshi/CME 的 60s 均价）",
+        "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：60–25s Binance 代理略优、盘口跟随率 72%–88%；最后 20s 反转，70%–96% TWAP 已锁定，Binance–Chainlink 中位基差约 0.4 bp；最后 5s PM 中价 Brier 0.0014 vs Binance 代理 0.0119，跟随率 9%–44%）",
+        "@0xvacola (2026-12-16), X post 2133202628641210851（24h Dublin 采集：未调基差的 Binance 比 Chainlink 高约 \\$37–39（约 8 bp），5m 窗口结算方向不一致 17.63%，紧窗口 ≤\\$25 时 46.15%，基差调整后错误率 1.80%）",
+        "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 最后一分钟 99¢ 限价 vs 市价：限价约 226 胜 1 负、市价吃 99¢ 卖单约 89 胜 1 负且优势为 0；收盘后窗口 4,560 个仅 2 负；作者自述，无成交审计）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "Polymarket 加密小时与日度 Up/Down 盘自 2026-11-18 改用 Chainlink 60 秒 TWAP 结算；最后 60 秒 Binance 代理价由领先转为失准（最后 5 秒 Brier 差约 8.5 倍），未调基差时 17.63% 的 5 分钟窗口方向不一致。",
+      "path": "kb/04-execution-microstructure/polymarket-5m-btc-settlement-chainlink-twap-vs-binance.md",
+      "lines": 99,
+      "headings": [
+        "1. 规则变更：从单点快照到 Chainlink 60 秒 TWAP",
+        "2. 分段实测：最后 60 秒的领先权反转",
+        "3. 尾盘 99¢ 限价与市价的对手方差异",
+        "4. 数值验算（Check 0）",
+        "5. 失效边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "exec-polymarket-arbitrage-negrisk-uma",
       "title": "Polymarket 套利实战：NegRisk 多结局荷兰账本、py-clob-client 下单签名陷阱与跨平台 / UMA 预言机风险",
       "domain": "04-execution-microstructure",
@@ -11455,13 +11546,17 @@
         "FMZ Digest 10887, Polymarket 二元对冲套利：从思路到实盘的完整拆解, ianzeng123, https://www.fmz.com/digest-topic/10887（作者实盘/模拟自述，未经独立审计；Redeem 接口行为未独立核对官方文档）",
         "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 PR #5951（merged 2026-12-19）、#5967（open，Deposit Wallet reservation deadline）（状态截至 2026-12-20）",
         "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码",
+        "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 改用 Chainlink Data Streams 60 秒 TWAP 结算）",
+        "@0xvacola (2026-12-16), X post 2133102595803611481 / 2133202628641210851（称 5m/15m/4h 结算于 Chainlink 60s TWAP；24h 采集 Binance 与 Chainlink 基差约 \\$37–39、未调基差 17.63% 窗口方向不一致、调整后 1.80%）",
+        "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：最后 20 秒反转、最后 5 秒 PM 中价 Brier 0.0014 vs Binance 代理 0.0119）",
+        "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 尾盘 99¢ 限价 vs 市价：限价约 226:1、市价约 89:1 且优势为 0；自述无成交审计）",
         "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf",
         "Practitioner public account of resolution-proposal behavior (@polymarketbet, 2026-12-19, https://x.com/polymarketbet/status/2134224053728657847) — 未经独立审计的对手行为机制描述，无链上提案哈希"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。",
       "path": "kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md",
-      "lines": 204,
+      "lines": 215,
       "headings": [
         "1. 二元拆分 / 合并与 NegRisk 多结局荷兰账本",
         "1.1 二元互补：原子的是支付，不是时间",
@@ -11478,6 +11573,7 @@
         "4. UMA Optimistic Oracle 与 DVM 争议风险",
         "5. 单一二元市场互补腿执行：并发限价、末段停建与主动 Redeem（FMZ 10887 实操补丁）",
         "6. 套利落地检查清单",
+        "7. 2026-11 结算源切换：Chainlink 60 秒 TWAP 与 5 分钟盘微结构",
         "失效方式与反面证据",
         "关联卡片"
       ]
@@ -11507,12 +11603,14 @@
         "Hanson, R. (2007). Logarithmic Market Scoring Rules for Modular Combinatorial Information Aggregation. Journal of Prediction Markets.",
         "Snowberg, E., & Wolfers, J. (2010). Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions? Journal of Political Economy.",
         "Practitioner field notes on CLOB binary event contracts and cross-venue resolution basis",
-        "FMZ Digest 10984, 我用了几千万 Token，折腾了一个 Polymarket ETH 15 分钟策略, 发明者量化-小小梦, https://www.fmz.com/digest-topic/10984（作者自述实践，未经独立审计）"
+        "FMZ Digest 10984, 我用了几千万 Token，折腾了一个 Polymarket ETH 15 分钟策略, 发明者量化-小小梦, https://www.fmz.com/digest-topic/10984（作者自述实践，未经独立审计）",
+        "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 市场改用 Chainlink Data Streams 60 秒 TWAP 结算；经本库 2026-12-22 卡片转引，原帖未独立验证）",
+        "@0xvacola (2026-12-16), X post 2133202628641210851（24h 采集：未调基差时 17.63% 的 5 分钟窗口方向不一致；经本库 2026-12-22 卡片转引，原帖未独立验证）"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "summary": "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。",
       "path": "kb/04-execution-microstructure/prediction-markets.md",
-      "lines": 114,
+      "lines": 118,
       "headings": [
         "定价数学、套利边界与仓位公式",
         "1. 二元合约期望值与时间贴现",
@@ -13991,10 +14089,10 @@
         "vnpy/vnpy_xt (MIT, v1.4.7) — vnpy_xt/xt_gateway.py 源码审计（回报过滤、市价回报丢弃、撤单映射与 T+1 可卖量）",
         "alpacahq/alpaca-mcp-server (MIT, v2.4.1) 源码审计与 Interactive Brokers 官方 MCP（AI Partition）对比"
       ],
-      "updated": "2026-12-14",
+      "updated": "2026-12-22",
       "summary": "AI Agent 应该作为研究、诊断、监控与复盘的辅助侧车，而真正触碰资金的下单、风控与状态机必须由 100% 确定性代码作为主控制面。",
       "path": "kb/06-research-systems/ai-agent-quant-boundaries.md",
-      "lines": 75,
+      "lines": 76,
       "headings": [
         "1. 职责切分：AI 该做什么 vs 确定性代码该做什么",
         "2. 个人 / 小团队“最少后悔”准生产栈",
@@ -15449,6 +15547,43 @@
       ]
     },
     {
+      "id": "sys-llm-informed-trader-kyle-response-rule",
+      "title": "LLM 知情交易者与 Kyle 响应规则：算得出价格冲击，不等于懂对手盘如何读单",
+      "domain": "06-research-systems",
+      "subdomain": "agent-llm",
+      "kind": "concept",
+      "markets": [
+        "multi-asset"
+      ],
+      "tags": [
+        "llm",
+        "kyle-model",
+        "informed-trader",
+        "price-impact",
+        "market-microstructure",
+        "pre-registered",
+        "reasoning-models",
+        "response-rule"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Li, V. R. (2026). *The Missing Response Rule: How AI Informed Traders Misjudge Their Own Price Impact.* arXiv:2612.19340v1 (2026-12-11), https://arxiv.org/abs/2612.19340（2026-12-22 读摘要与 HTML 全文核验）",
+        "@vintcessun (2026-12-18), X post 2133752871477019004（论文结论概述；仅其末句提醒「实验不是实盘收益证据、交易成本与容量仍需另测」出自该帖）",
+        "Kyle, A. S. (1985). *Continuous Auctions and Insider Trading.* Econometrica, 53(6), 1315–1335.（2026-12-22 对照 Econometric Society 与论文参考文献核验；本卡仅用标准 Kyle 线性均衡做量纲示意）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "把推理 LLM 放进 Kyle (1985) 内幕交易者位置：给定价格影响系数能解出最优单，只告知贝叶斯做市商读订单流时却常预测自己不影响价格，1/5–1/3 的订单超过其优势 5 倍；补一句做市商响应规则即可修复。",
+      "path": "kb/06-research-systems/llm-informed-trader-kyle-response-rule.md",
+      "lines": 88,
+      "headings": [
+        "1. 研究设计：Kyle (1985) 内幕交易者的三步拆解",
+        "2. 理论背景：为什么「以为不影响价格」会亏钱",
+        "3. 对 AI 交易系统的含义",
+        "4. 失效边界与风险",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "sys-low-latency-cpp-rust-quant-basics",
       "title": "中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机",
       "domain": "06-research-systems",
@@ -15761,12 +15896,14 @@
         "Yang et al. (2024), FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models, arXiv:2405.14767v2 (q-fin.ST, 27 May 2024; comments FinRobot Whitepaper V1.0)",
         "AI4Finance-Foundation/FinRobot (GitHub, Apache-2.0) — 源码审计：README.md、finrobot_autogen/finrobot/agents/workflow.py、finrobot_desktop/finrobot/engine/backtest/{strategy_agent,backtrader_adapter}.py（实测 8,618 stars）",
         "Qiyu Zhang (2026), Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree, arXiv:2611.38503v1",
-        "Ang, A., Azimbayev, N. & Kim, A. (2026). *The Self Driving Portfolio: Agentic Architecture for Institutional Asset Management.* arXiv:2604.02279; Financial Analysts Journal, 2026-11-30"
+        "Ang, A., Azimbayev, N. & Kim, A. (2026). *The Self Driving Portfolio: Agentic Architecture for Institutional Asset Management.* arXiv:2604.02279; Financial Analysts Journal, 2026-11-30",
+        "Zhang, S., Meng, S. & Fan, J. (2026). *TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making.* arXiv:2612.23566v1 (2026-12-15), https://arxiv.org/abs/2612.23566（2026-12-22 对照论文 HTML 全文表格核验）",
+        "@chop_trader (2026-12-18), X post 2133785726059721195（TradingTeam 基准与消融数字转述；数字已对照论文 HTML 全文表格核验，FINSABER 对照 37.8/10.0 由 Table 1 五只标的 CR 均值复算为 37.76/9.98）"
       ],
       "updated": "2026-12-22",
       "summary": "TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。",
       "path": "kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md",
-      "lines": 143,
+      "lines": 158,
       "headings": [
         "1. TradingAgents：七类角色辩论与约 3 个月模拟回测",
         "1.1 角色架构与推理链",
@@ -15775,6 +15912,7 @@
         "2. FinRobot：Whitepaper 四层架构与两个演示",
         "2.1 仓库版本与回测适配器审计",
         "3. 核心判定：研报 / 研究 / 回测框架 ≠ 实盘交易智能体",
+        "3.1 2026-12 更新：TradingTeam 的金融 IR 与确定性算子消融",
         "4. 数值与口径自检",
         "5. 失效边界与反面证据",
         "关联卡片"
@@ -19486,16 +19624,17 @@
         "Tsinaslanidis, P. E., Guijarro, F. & Voukelatos, N. (2022), Automatic identification and evaluation of Fibonacci retracements: Empirical evidence from three equity markets, Expert Systems with Applications, 187(1), 115893, DOI: 10.1016/j.eswa.2021.115893",
         "Lo, A. W., Mamaysky, H. & Wang, J. (2000), Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation, Journal of Finance, 55(4), 1705-1765, DOI: 10.1111/0022-1082.00265",
         "Park, C.-H. & Irwin, S. H. (2007), What Do We Know About the Profitability of Technical Analysis?, Journal of Economic Surveys, 21(4), 786-826, DOI: 10.1111/j.1467-6419.2007.00519.x",
+        "@0xJason_btc (2026-12-21), X post 2134962151630496056（从业者自述：AI 数浪 + RSI + 调整浪 + 浪型纠偏框架；未公开可回放规则与样本外成绩）",
         "Bajgrowicz, P. & Scaillet, O. (2012), Technical trading revisited: False discoveries, persistence tests, and transaction costs, Journal of Financial Economics, 106(3), 473-491, DOI: 10.1016/j.jfineco.2012.06.001",
         "Gurrib, I., Nourani, M. & Bhaskaran, R. K. (2022), Energy crypto currencies and leading U.S. energy stock prices: are Fibonacci retracements profitable?, Financial Innovation, 8(1), 8, DOI: 10.1186/s40854-021-00311-8",
         "D'Angelo, E. & Grimaldi, G. (2017), The Effectiveness of the Elliott Waves Theory to Forecast Financial Markets: Evidence from the Currency Market, International Business Research, 10(6), 1-18, DOI: 10.5539/ibr.v10n6p1",
         "Shanaev, S. & Gibson, R. (2022), Can Returns Breed Like Rabbits? Econometric Tests for Fibonacci Retracements, SSRN Working Paper（未获全文核验）",
         "drstevendev/ElliottWaveAnalyzer, https://github.com/drstevendev/ElliottWaveAnalyzer —— 仓库根目录无 LICENSE 文件，未声明开源许可，仅作数浪组合空间机制引用，未摘录任何代码"
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-22",
       "summary": "艾略特波浪的三条硬规则可检验，但极值点采样、例外形态与容差带三重自由度让数浪事前无唯一解、事后永远自洽；斐波那契区间覆盖率制造命中率幻觉，扣费与多重检验校正后无稳健盈利证据。",
       "path": "kb/09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md",
-      "lines": 143,
+      "lines": 149,
       "headings": [
         "1. 原典结构：三条硬规则与一组拼装的比率",
         "2. 四重自由度爆炸与不可证伪性",
@@ -19509,6 +19648,7 @@
         "3.3 Shanaev 与 Gibson (2022)：未核验的冲突项",
         "4. 工程落地：淘汰数浪，改用无参数连续特征",
         "5. 失效边界：命中率不等于边际收益",
+        "6. 从业者应用：AI 数浪与「浪型纠偏」（2026-12）",
         "关联卡片"
       ]
     },
