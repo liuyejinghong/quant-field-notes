@@ -11,8 +11,10 @@ sources:
   - "Boehmer, E., Huszár, Z. R. & Jordan, B. D. (2010). *The Good News in Short Interest.* Journal of Financial Economics, 96(1)."
   - "Asquith, P., Pathak, P. A. & Ritter, J. R. (2005). *Short Interest, Institutional Ownership, and Stock Returns.* Journal of Financial Economics, 78(2)."
   - "Drechsler, I. & Drechsler, Q. F. (2016). *The Shorting Premium and Asset Pricing Anomalies.* NBER Working Paper No. 20282."
+  - "SEC (2026-12-11). *Proposed Rule: Short Position and Short Activity Reporting* (File No. S7-2026-43; Release No. 34-107135; FR 2026-12-17; comments due 2027-02-16), https://www.sec.gov/rules-regulations/2026/12/s7-2026-43（2026-12-22 读页面核验）"
+  - "SEC, *Fact Sheet: Proposed Amendments: Short Position and Short Activity Reporting* (Release No. 34-107135), https://www.sec.gov/files/34-107135-fact-sheet.pdf（2026-12-22 读全文核验）"
   - "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
-updated: 2026-12-10
+updated: 2026-12-22
 summary: "高空头头寸与高融券费率浓缩了知情卖空者的负面私有信息，使高做空股显著跑输而低做空股温和跑赢，但实盘直接跟空极易受 Special 高借券费、召回风险与散户逼空摧毁。"
 ---
 
@@ -66,6 +68,12 @@ $$\text{Utilization}_{i,t} = \frac{\text{SharesOnLoan}_{i,t}}{\text{LendableInve
 - **借券费吞噬毛利（The Shorting Premium）**：Drechsler & Drechsler（2016）指出，高借券费股票（Specials）虽然未来毛收益极差，但扣除每日实时借券费后，做空端的**净 Alpha 大幅压缩甚至归零**；真正的超额利润被出借股票的底层资产持有人（通过证券借贷收益分成）和主经纪商截留。
 - **社交媒体协同逼空常态化**：2021 年后，散户期权 Gamma 挤压（高频买入末日看涨期权迫使做市商追买正股）与高 $\text{SIR}$ 榜单公开化，使做空“全市场空头比率前 1%”从稳健 Alpha 变为极高右尾偏度的“捡钢镚”交易。
 - **纯多头应用的高性价比**：相比直接做空高 SIR 股，将空头头寸作为**纯多头组合的负向过滤项**（禁止买入高 SIR 或借券费突然跳升的标的，超配低 SIR + 低估/高质股）无需支付任何融券费，也完全免疫逼空与召回风险。
+
+## 2026 监管变化：SEC 拟撤销 Form SHO，转向券商每月两次汇总报送（S7-2026-43，提案阶段）
+
+- **提案内容**（SEC 2026-12-11 发布，Release No. 34-107135；2026-12-17 联邦公报刊登；File No. S7-2026-43；意见截止 2027-02-16）：修订 Exchange Act Rule 13f-2 并**撤销 Form SHO**。现行规则要求机构投资经理（Managers）向 SEC 申报总空头头寸与空头活动；提案改为由「covered broker-dealers」（注册全国性证券协会 RNSA 的会员经纪商）**每月两次**向 RNSA 汇总申报 Managers 账户中的权益证券总空头头寸（不含 17 CFR 230.144(a)(3) 定义的受限制证券），覆盖：客户为 Manager 且由该经纪商行使投资裁量或代客买卖的账户；以及经纪商自身为 Manager 的自营账户。RNSA 每月两次按证券汇总公布所有申报经纪商的数据，并同时公布上一期总空头、股数与百分比变动、当期日均成交量与预计回补天数。
+- **规则背景**：Exchange Act Section 13(f)(2)（Dodd-Frank §929X 加入）要求 SEC 制定至少每月公开披露空头数据的规则；2023-10 通过的 Rule 13f-2 / Form SHO 是现行制度。提案称重新评估了累计成本与市场影响，拟在减少暴露交易策略风险的同时以更低负担履行法定披露义务。
+- **对空头信号研究的影响**：Form SHO 的机构级月度空头数据若被撤销，依赖它构建的个券/经理级空头研究管道将失去数据源；替代口径为 RNSA 每月两次汇总披露（更接近 FINRA 现行每月两次空头头寸数据，但由经纪商汇总报送）+ FINRA 现行每月两次空头头寸 + 日频借券费与利用率。提案尚未生效，跟踪最终规则与合规日期，回测中不要把 Form SHO 当作长期稳定 PIT 数据源。
 
 ## 失效方式与反面证据
 

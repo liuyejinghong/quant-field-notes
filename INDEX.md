@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **483** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **484** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -18,7 +18,7 @@ python3 scripts/kb.py map
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 154 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 34 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 35 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (330) · `futures` (227) · `crypto-perp` (227) · `multi-asset` (175) · `crypto-spot` (133) · `options` (67) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `prediction-markets` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (176) · `strategy` (130) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (330) · `futures` (227) · `crypto-perp` (227) · `multi-asset` (175) · `crypto-spot` (133) · `options` (68) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `prediction-markets` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (130) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -349,6 +349,7 @@ python3 scripts/kb.py map
 
 | 卡片 | 子类 | 类型 | 证据等级 | 一句话核心判断 |
 | :--- | :--- | :--- | :--- | :--- |
+| [OCC STANS 折现曲线修正：SPX 盒式利率、深度实值期权定价与清算保证金](kb/05-risk-portfolio/occ-stans-discount-curve-and-option-margin.md) | `clearing-margin` | `concept` | `practitioner` | OCC 2026-08-03 获批在 STANS 折现曲线中增补 SPX 盒式利率（实施待 CFTC 40.6 认证与 OCC 公告）：盒式利率通常高于 SOFR 约 20–40 bp，典型日总清算保证金约降 1.41 亿美元（0.27%）。 |
 | [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md) | `covariance-cleaning` | `concept` | `peer-reviewed` | 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。 |
 | [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md) | `discretionary-practice` | `concept` | `practitioner` | 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。 |
 | [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](kb/05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md) | `discretionary-practice` | `checklist` | `practitioner` | 高杠杆下满仓复利的终点是零：一次穿仓、一次交易所暴雷或一次情绪失控就清空此前全部收益。把“交易所账面数字”换成不可回撤的场外净值，靠的是战役完结定比提现、场内余额硬上限与场外储备 ≥ 场内风险金三条机械规则。 |

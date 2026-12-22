@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-22** `[expand]`：完成 **Gemini 公域槽 4 补跑（交易所/监管规则变更与国内量化平台；1 新建 + 6 存量合入/互链，全库 483 张 → 484 张，`STYLES.md` 100% 覆盖）**：
+  - 新建 1 卡：`risk-occ-stans-discount-curve-and-option-margin`（OCC SR-OCC-2026-005：STANS 折现曲线纳入 SPX 盒式利率，20–40 bp、典型日总清算保证金约降 1.41 亿美元 / 0.27%）。
+  - 合入 6 项：`exec-us-equities-account-margin-settlement-and-luld-rules`（FINRA Notice 26-10/26-11 日内保证金 IML/IMD 机制）、`strat-short-interest`（SEC S7-2026-43 拟撤销 Form SHO 与 RNSA 每月两次汇总披露）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（CME 24/7 小型黄金/WTI/白银合约、Bybit 移仓 API、Binance 美股 API）、`strat-spx-0dte-microstructure-and-dealer-hedging-flows`（Cboe Q3 2026：0DTE 2,420 万张/日、占指数期权 56%、GTH 28.8 万张/日）、`exec-prediction-markets`（Hyperliquid HIP-4 全额抵押结果市场原语）、`bt-engine-realism-pitfalls`（RQAlpha 6.3.0 资金不足按配置部分成交，开源版 opt-in）；`risk-prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs` 补互链。
+  - 拒收/未核实：聚宽与掘金 2026 H2 官方更新未命中公开索引（可达性受限）；Binance 衍生品 2026 下半年官方变更日志定向检索为空；FINRA 过渡期内各券商具体切换时间表待逐家核查；OCC 原始 PDF 403，数字改用 SEC 批准令 34-106030 核验。
+
 - **2026-12-22** `[expand]`：完成 **Gemini 公域高价值波次（4 槽调查，3 槽成功 + 槽 4 失败；6 新建 + 18 存量合入/互链，合并后全库 477 张 → 483 张，`STYLES.md` 100% 覆盖）**：
   - 新建 6 卡：`strat-iv-surface-gaussian-field-theory`（CFM 高斯场论 5 参数算符，1.3% 相关张量误差）、`strat-option-replication-price-impact-fixed-point`（含冲击期权复制，85% SPY 价差解释）、`case-ai-momentum-crash-july-2026`（2026-07 AI 动量崩盘，Barra 动量 +18.0%→−28.9%，5,000 模拟组合 99%/1% 分位）、`sys-equity-anomaly-capacity-and-partial-adjustment`（35 异象容量中位 \$1.53B，部分调仓 13×–107×）、`exec-anomaly-crowding-market-quality`（153 异象暴露 +1 SD 价差 +13%–14% / 波动 +26%–27% / 逆向选择 +13%）、`sys-live-oms-reconciliation-races-stale-state`（LEAN/Nautilus/Hummingbot/Passivbot/HftBacktest/VectorBT/Freqtrade 实盘对账与回测缺陷）。
   - 合入 18 项：股息原子测度（arXiv:2610.22839）、IV 曲面 CNN（AQR JOIM 2026-11）、端到端可微夏普跨资产（arXiv:2607.00475）、L3 订单流基础模型 LoRA（arXiv:2611.14117）、CFM 2026-11 止损级联（Pod Shop 与 CTA）、Murray–Sammon 杠杆 ETF 复利幻觉与 Quantpedia 做空 LETF 借券费、分段线性体制识别证伪（SSRN 6067668）、Skellam 0-DTE 观察池（SSRN 7029658）、BTC 巨鲸预注册 ML 证伪与加密恐慌贪婪指数证伪（QuantInsti）、HftBacktest #345/#333、VectorBT #947/#934、LEAN #10372/#10298、NautilusTrader #5512、Hummingbot #8524、Freqtrade #13814/#13576、Passivbot v9.0.0/PR #2413。

@@ -14,6 +14,7 @@ sources:
   - "FMZ Digest 10984, 我用了几千万 Token，折腾了一个 Polymarket ETH 15 分钟策略, 发明者量化-小小梦, https://www.fmz.com/digest-topic/10984（作者自述实践，未经独立审计）"
   - "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 市场改用 Chainlink Data Streams 60 秒 TWAP 结算；经本库 2026-12-22 卡片转引，原帖未独立验证）"
   - "@0xvacola (2026-12-16), X post 2133202628641210851（24h 采集：未调基差时 17.63% 的 5 分钟窗口方向不一致；经本库 2026-12-22 卡片转引，原帖未独立验证）"
+  - "Hyperliquid Docs, HIP-4: Outcome markets, https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-4-outcome-markets（2026-12-22 读官方文档核验；提案发布日 2026-02-02 见 CoinDesk 报道 https://www.coindesk.com/markets/2026/02/02/hyperliquid-s-hype-higher-by-10-on-plans-to-add-prediction-markets-and-options）"
 updated: 2026-12-22
 summary: "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。"
 ---
@@ -94,6 +95,15 @@ def binary_kelly_and_arb(p_est, q_yes_ask, q_no_ask, fee_rt=0.005, t_years=0.25,
 - **小资金风险提醒**：作者特别指出，在其约 9 USDC 小账户示例中，1 USDC 的绝对金额虽小，仍可能构成 **11%+** 的最坏单笔风险；金额小不等于百分比风险低，仓位上限应按账户权益而非固定 USDC 设定。
 
 ---
+
+## Hyperliquid HIP-4：全额抵押结果市场原语（提案 2026-02-02；2026-12 读文档）
+
+Hyperliquid 的 HIP-4 把「结果市场」（outcome markets）做成通用原语，而非单一预测市场产品：
+
+- **合约定义**：Outcomes 是全额抵押、在固定区间内结算的合约，适用于预测市场与有界期权类工具，不涉及杠杆与强平。每个 outcome 有两个代币（通常 Yes/No），结算时 Yes 兑为 `settleFraction` 报价代币、No 兑为 `1 - settleFraction`；二元 Yes 的 `settleFraction = 1`，二元 No 为 0。
+- **合并订单簿与撮合**：同一 outcome 的 Yes/No 订单簿合并共享流动性（买 Yes@p 等价于卖 No@(1-p)）；合并价位上的价格-时间优先推广为「价格-方向-时间」优先——同一合并价位上被动卖单排在所有双单买单之前。用户可手动 split / merge outcomes 在 primary 与 dual 余额间转换。
+- **Questions 与多结果**：Question 是一组 outcome 的集合（恰有一个结算为 Yes）；各 outcome 独立订单簿，通过 negate / merge 操作联动；持有不同 outcome 的 No 可提前兑换为报价代币。多结果市场在初始主网上线时尚未支持，后续分阶段推出。
+- **首个市场**：一个每日 06:00 UTC 按 HyperCore BTC mark price 结算的周期性二元 outcome；交易 API 与现货类似，资产 ID 机制不同。
 
 ## 失效方式与反面证据
 

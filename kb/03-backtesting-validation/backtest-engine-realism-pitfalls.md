@@ -12,7 +12,9 @@ sources:
   - "Empirical backtest-engine ablation methodology (desensitized practitioner field notes)"
   - "enarjord/passivbot (Unlicense), passivbot-rust/src/{limit_fills.rs, backtest.rs} 源码审计（K 线撮合、同根顺序与净值下限强平的具体实现）"
   - "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）"
-updated: 2026-12-20
+  - "RiceQuant Docs, *RQAlpha Plus 更新履历*（v6.3.0 2026-07-23；v6.4.0 2026-09-18；v6.4.1 2026-09-24；v6.4.2 2026-10-09）, https://www.ricequant.com/doc/rqalpha-plus/doc/changelogs（2026-12-22 读全文核验）"
+  - "ricequant/rqalpha（GitHub）rqalpha/config.yml 中 `partial_fill_on_insufficient_cash: false`（默认关闭、opt-in、仅影响开仓单）与 CHANGELOG 6.3.0 条目, https://github.com/ricequant/rqalpha（2026-12-22 读仓库文件核验）"
+updated: 2026-12-22
 summary: "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。"
 ---
 
@@ -272,6 +274,12 @@ B vs A: extra_trades=28, return_ratio=0.30x, mdd_fullpath_ratio=0.33x, mdd_worst
 - **止损与机制边界**：移动止损 0.75 在当前合成路径未触发（`stopped=False`），因此该实验只隔离分段清零/重设网格基准与峰值重置效应，不检验止损触发后的路径；真实策略是否受影响取决于持仓、挂单与峰值是否跨段存在，实盘前仍应使用[滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)检验。
 
 ---
+
+## 9. 国内引擎口径变化：RQAlpha 6.3.0 资金不足按配置部分成交（开源版 opt-in）
+
+- **版本变化**：米筐 RQAlpha Plus 官方更新履历显示，v6.3.0（2026-07-23）新增「RQAlpha 支持资金不足时按配置进行订单部分成交」，同版本把最低 Python 支持提升至 3.8（不再支持 3.7）并改进 bundle 更新错误收集；v6.4.0（2026-09-18）新增 `base.market` 配置以及 ETF 默认类型、债券 ETF、货币 ETF 分类型佣金配置；v6.4.1（2026-09-24）新增中国市场时区工具 `china_now` / `china_today` 并修复 bundle 更新按本机日期判断、`history_bars` 指数上市前行情；v6.4.2（2026-10-09）支持 pandas 3.0。
+- **开源默认行为**：开源 `ricequant/rqalpha` 的 `rqalpha/config.yml` 中 `partial_fill_on_insufficient_cash: false`（默认关闭、opt-in，且仅影响开仓单），开源 CHANGELOG 6.3.0 已同步该条。因此并非默认口径漂移：只有显式打开该配置，或使用商业 RQAlpha Plus 且其默认值不同（Plus 商业版默认值未公开披露）时，同一份满仓轮动/多标的调仓代码才会从「资金不足拒单」变为部分成交，资金利用率、换手率与净值随之改变。
+- **如何防范**：回测对比前应锁定引擎版本与配置，并把「资金不足：拒单 vs 部分成交」作为显式假设记录，不能只比较版本号或升级后的结果曲线。
 
 ## 关联卡片
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "a105e33b25e4428e",
-  "card_count": 483,
+  "fingerprint": "cf5c6ca6c534de45",
+  "card_count": 484,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 34
+      "count": 35
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -2061,6 +2061,11 @@
         "Seo, D. et al. (2026). *Basis-Only Funding Is Not Dividend Fair: Settlement Design in Crypto Equity Perpetuals.* arXiv:2610.22839 (2026-10-16), https://arxiv.org/abs/2610.22839（2026-12-22 读摘要核验）",
         "suoha888/Trader-Archives (MIT) — agintender (@agintender), yourQuantGuy (@yourQuantGuy), metabape (@Metabape), cj (@gch_enbsbxbs)",
         "Hyperliquid Docs, HIP-3: Builder-deployed perpetuals (GitBook, fetched 2026), https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals",
+        "CME Group Press Release (2026-06-11), *CME Group Adds Smaller-Sized, 24/7 Contracts for WTI Crude Oil and Gold*, https://www.cmegroup.com/media-room/press-releases/2026/6/11/cme-group-to-expand247tradingforwticrudeoilandgold（2026-12-22 读全文核验）",
+        "CME Globex Notice 2026-07-13: 1-Ounce Gold Futures Expansion to 24/7 Trading; 10-Barrel WTI Crude Oil Futures with 24/7 Trading (August 30), https://www.cmegroup.com/notices/electronic-trading/2026/07/20260713.html（2026-12-22 读全文核验）",
+        "CME Globex Notice 2026-08-17: 100-Ounce Silver Futures Migration and Expansion to 24/7 Trading - August 30; 10-Barrel WTI Crude Oil Futures with 24/7 Trading, https://www.cmegroup.com/notices/electronic-trading/2026/08/20260817.html（2026-12-22 读全文核验）",
+        "Bybit V5 API Docs, 移仓（POST /v5/position/move-positions；TradFi 永续自 2026-08-06 起支持；页面横幅：2026-11-12 交易与撮合引擎迁至 AWS 东京 apne1-az4）, https://bybit-exchange.github.io/docs/zh-TW/v5/position/move-position（2026-12-22 读页面核验）",
+        "Binance Developer Docs, US Stocks Trading - Change Log (2026-07-20 首发至 2026-11-25 更新), https://developers.binance.com/en/docs/products/stocks/change-log（2026-12-22 读页面核验）",
         "X 帖文 @NeoWeb3Nova 关于 xyz:EWY-USDC 盘口与资金费率快照（单帖从业者自述，未经交易所或链上独立复核）",
         "FMZ Digest 11099, 发明者模拟实盘：零成本摸清跨所机制与除息套利实战, ianzeng123, https://www.fmz.com/digest-topic/11099（作者模拟盘自述，未经独立审计）",
         "FMZ Digest 11084, ANT 这波价差，别光等收敛，吃它的晃动, ianzeng123, https://www.fmz.com/digest-topic/11084（作者实盘/模拟自述，未经独立审计）",
@@ -2070,7 +2075,7 @@
       "updated": "2026-12-22",
       "summary": "股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。",
       "path": "kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md",
-      "lines": 255,
+      "lines": 267,
       "headings": [
         "1. 核心矛盾：7×24 永续 vs 5×6.5 传统现货闭市",
         "2. 周末预言机与标记价围栏模式",
@@ -2093,6 +2098,7 @@
         "5.4 TradFi 永续持仓与换手对比（glassnode 2026-12）",
         "6. 失效方式与常见陷阱",
         "7. 股息原子与纯基差资金费率的测度障碍（Seo et al. 2026）",
+        "8. 2026 基础设施更新：CME 小型合约 24/7 周末交易、Bybit 移仓与 Binance 美股 API",
         "关联卡片"
       ]
     },
@@ -4347,17 +4353,20 @@
         "Boehmer, E., Huszár, Z. R. & Jordan, B. D. (2010). *The Good News in Short Interest.* Journal of Financial Economics, 96(1).",
         "Asquith, P., Pathak, P. A. & Ritter, J. R. (2005). *Short Interest, Institutional Ownership, and Stock Returns.* Journal of Financial Economics, 78(2).",
         "Drechsler, I. & Drechsler, Q. F. (2016). *The Shorting Premium and Asset Pricing Anomalies.* NBER Working Paper No. 20282.",
+        "SEC (2026-12-11). *Proposed Rule: Short Position and Short Activity Reporting* (File No. S7-2026-43; Release No. 34-107135; FR 2026-12-17; comments due 2027-02-16), https://www.sec.gov/rules-regulations/2026/12/s7-2026-43（2026-12-22 读页面核验）",
+        "SEC, *Fact Sheet: Proposed Amendments: Short Position and Short Activity Reporting* (Release No. 34-107135), https://www.sec.gov/files/34-107135-fact-sheet.pdf（2026-12-22 读全文核验）",
         "Based on awesome-claude-trading by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed under CC BY 4.0 (adapted and restructured)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-22",
       "summary": "高空头头寸与高融券费率浓缩了知情卖空者的负面私有信息，使高做空股显著跑输而低做空股温和跑赢，但实盘直接跟空极易受 Special 高借券费、召回风险与散户逼空摧毁。",
       "path": "kb/02-strategies/equities/short-interest.md",
-      "lines": 85,
+      "lines": 93,
       "headings": [
         "核心机制与经济逻辑",
         "精确财务定义与公式",
         "PIT 滞后处理、中性化与组合构造",
         "衰减、拥挤度与交易摩擦现实",
+        "2026 监管变化：SEC 拟撤销 Form SHO，转向券商每月两次汇总报送（S7-2026-43，提案阶段）",
         "失效方式与反面证据",
         "原始研究与文献",
         "关联卡片"
@@ -7414,12 +7423,13 @@
         "Ni, Pearson, Poteshman & White (2021), RFS 34(4), 1952-1986",
         "Baltussen, Da, Lammers & Martens (2021), JFE 142(1), 377-403",
         "Cboe / Xu, M. (2023-09-08), Volatility Insights: Much Ado About 0DTEs: Evaluating the Market Impact of SPX 0DTE Options, https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/ (exchange research; SPX 0DTE only).",
+        "Cboe (2026-10-19), *State of the Options Industry Q3 2026: Volume Growth Concentrated in Index and ETF Options*, https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options（2026-12-22 读全文核验）",
         "X post @TapeWise_pro (2026-12-13, https://x.com/TapeWise_pro/status/2132003337595683219) — unverified social capture, ES conversion illustration only."
       ],
       "updated": "2026-12-22",
       "summary": "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。",
       "path": "kb/02-strategies/options-volatility/spx-0dte-microstructure-and-dealer-hedging-flows.md",
-      "lines": 220,
+      "lines": 231,
       "headings": [
         "1. SPXW 0DTE 合约制度与 VIX1D 业务分钟时钟",
         "2. 到期奇异性与无分红 PDE 下的 Speed / Charm 抵消",
@@ -7435,6 +7445,7 @@
         "4. 日内 U 型定价核、上行方差溢价与微笑定价边界",
         "5. 失效方式与反面证据",
         "6. 观察池：Skellam 跨障定价 0-DTE（Pellathy 2026，未独立验证）",
+        "7. 2026 Q3 市场结构数据：0DTE 占指数期权 56%，GTH 创 28.8 万张/日（Cboe 2026-10-19）",
         "关联卡片"
       ]
     },
@@ -7968,12 +7979,14 @@
         "Sergey Nefedov (2026), How Much Sharpe is Illusory? Quantifying Backtest Overfitting in Crypto Factor Strategies, SSRN 7350238",
         "Empirical backtest-engine ablation methodology (desensitized practitioner field notes)",
         "enarjord/passivbot (Unlicense), passivbot-rust/src/{limit_fills.rs, backtest.rs} 源码审计（K 线撮合、同根顺序与净值下限强平的具体实现）",
-        "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）"
+        "公开社交媒体截图与公开搜索片段（2026-12-12；image-derived/unverified，无稳定原文 URL/代码/数据），路径依赖策略分段回测再拼接偏差（仅讨论现象与机制边界，不评价作者实绩或动机）",
+        "RiceQuant Docs, *RQAlpha Plus 更新履历*（v6.3.0 2026-07-23；v6.4.0 2026-09-18；v6.4.1 2026-09-24；v6.4.2 2026-10-09）, https://www.ricequant.com/doc/rqalpha-plus/doc/changelogs（2026-12-22 读全文核验）",
+        "ricequant/rqalpha（GitHub）rqalpha/config.yml 中 `partial_fill_on_insufficient_cash: false`（默认关闭、opt-in、仅影响开仓单）与 CHANGELOG 6.3.0 条目, https://github.com/ricequant/rqalpha（2026-12-22 读仓库文件核验）"
       ],
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "summary": "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。",
       "path": "kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md",
-      "lines": 288,
+      "lines": 296,
       "headings": [
         "1. 止损跳空穿价幻影成交（Gap-Through Phantom Fill）",
         "2. 保护止损与限价止盈的费率极性倒置",
@@ -7983,6 +7996,7 @@
         "6. 强平费归零与常数维持保证金率",
         "7. 网格 / DCA 挂单型策略的专属幻觉",
         "8. 路径依赖策略分段回测再拼接偏差（合成网格复现）",
+        "9. 国内引擎口径变化：RQAlpha 6.3.0 资金不足按配置部分成交（开源版 opt-in）",
         "关联卡片"
       ]
     },
@@ -11737,12 +11751,13 @@
         "Practitioner field notes on CLOB binary event contracts and cross-venue resolution basis",
         "FMZ Digest 10984, 我用了几千万 Token，折腾了一个 Polymarket ETH 15 分钟策略, 发明者量化-小小梦, https://www.fmz.com/digest-topic/10984（作者自述实践，未经独立审计）",
         "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 市场改用 Chainlink Data Streams 60 秒 TWAP 结算；经本库 2026-12-22 卡片转引，原帖未独立验证）",
-        "@0xvacola (2026-12-16), X post 2133202628641210851（24h 采集：未调基差时 17.63% 的 5 分钟窗口方向不一致；经本库 2026-12-22 卡片转引，原帖未独立验证）"
+        "@0xvacola (2026-12-16), X post 2133202628641210851（24h 采集：未调基差时 17.63% 的 5 分钟窗口方向不一致；经本库 2026-12-22 卡片转引，原帖未独立验证）",
+        "Hyperliquid Docs, HIP-4: Outcome markets, https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-4-outcome-markets（2026-12-22 读官方文档核验；提案发布日 2026-02-02 见 CoinDesk 报道 https://www.coindesk.com/markets/2026/02/02/hyperliquid-s-hype-higher-by-10-on-plans-to-add-prediction-markets-and-options）"
       ],
       "updated": "2026-12-22",
       "summary": "预测市场是离散事件上的二元期权；超额收益来自优于市场的概率校准、互补合约与跨平台无风险套利以及长尾偏好偏差，但实盘生死往往取决于流动性冲击、资金锁定与结算条款争议。",
       "path": "kb/04-execution-microstructure/prediction-markets.md",
-      "lines": 118,
+      "lines": 128,
       "headings": [
         "定价数学、套利边界与仓位公式",
         "1. 二元合约期望值与时间贴现",
@@ -11752,6 +11767,7 @@
         "实证可捕捉的三类结构性错价",
         "可落地 Python 校准与仓位计算片段",
         "案例执行协议：Polymarket ETH 15 分钟方向概率（FMZ 10984 作者实践）",
+        "Hyperliquid HIP-4：全额抵押结果市场原语（提案 2026-02-02；2026-12 读文档）",
         "失效方式与反面证据",
         "关联卡片"
       ]
@@ -12557,16 +12573,21 @@
       "sources": [
         "SEC Rule 15c6-1 Amendments (T+1 Settlement Cycle, effective May 28, 2024)",
         "SEC Approval of SR-FINRA-2025-017 (FINRA Rule 4210 Pattern Day Trader Overhaul, effective June 4, 2026; broker transition through October 20, 2027)",
+        "FINRA Regulatory Notice 26-10 (2026-04-20): *FINRA Adopts New Intraday Margin Standards to Replace the Day Trading Margin Requirements*（effective 2026-06-04; phase-in through 2027-10-20）, https://www.finra.org/rules-guidance/notices/26-10（2026-12-22 读全文核验）",
+        "FINRA Regulatory Notice 26-11 (2026-05-19): *Margin Interpretation Updates*, https://www.finra.org/sites/default/files/2026-05/Regulatory-Notice-26-11.pdf（2026-12-22 读全文核验）",
+        "SEC Release No. 34-105226 (2026-04-14), 91 FR 20731 (2026-04-17), Order Approving SR-FINRA-2025-017（经 FINRA Notice 26-10 脚注 1 核验）",
+        "Cboe (2026-10-19), *State of the Options Industry Q3 2026: Volume Growth Concentrated in Index and ETF Options*, https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options（2026-12-22 读全文核验）",
         "SEC Market-Wide Circuit Breakers (MWCB) & NMS Plan to Address Extraordinary Market Volatility (LULD)",
         "IRS Internal Revenue Code Section 1091 & Rev. Rul. 2008-5 (Wash Sale 61-Day Window & IRA Permanent Disallowance)"
       ],
-      "updated": "2026-12-12",
+      "updated": "2026-12-22",
       "summary": "梳理美股（美国司法辖区）实盘最常触发限仓、强平与税务亏损的五大制度：T+1 与 GFV、FINRA 4210 废除 25,000 美元 PDT 门槛（券商迁移过渡期至 2027-10-20）、Reg T 与组合保证金、MWCB/LULD 熔断及 61 天洗售与增发稀释。",
       "path": "kb/04-execution-microstructure/us-equities-account-margin-settlement-and-luld-rules.md",
-      "lines": 93,
+      "lines": 120,
       "headings": [
         "1. T+1 结算与现金账户违规（Good Faith Violation）",
         "2. FINRA Rule 4210 变革：从 \\$25,000 PDT 门槛到实时盘中保证金",
+        "2.1 新规条文与核心计算（FINRA Notice 26-10 / 26-11）",
         "3. Reg T 保证金 vs 组合保证金（Portfolio Margin）",
         "4. 全市场熔断（MWCB）与个股涨跌停保护（LULD）",
         "5. 洗售税负（Wash Sale）与小盘股增发稀释",
@@ -13667,6 +13688,45 @@
       ]
     },
     {
+      "id": "risk-occ-stans-discount-curve-and-option-margin",
+      "title": "OCC STANS 折现曲线修正：SPX 盒式利率、深度实值期权定价与清算保证金",
+      "domain": "05-risk-portfolio",
+      "subdomain": "clearing-margin",
+      "kind": "concept",
+      "markets": [
+        "options"
+      ],
+      "tags": [
+        "occ",
+        "stans",
+        "discount-curve",
+        "box-spread",
+        "options-clearing",
+        "margin",
+        "sofr",
+        "deep-itm",
+        "put-call-parity"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "SEC Release No. 34-106030; File No. SR-OCC-2026-005 (2026-08-03): Order Approving Proposed Rule Change by The Options Clearing Corporation to Amend its System for Theoretical Analysis and Numerical Simulation Methodology Description to Incorporate Options Implied Interest Rates as an Additional Source of Interest Rates Inputs for Constructing the Interest Rate Discount Curve Used in Options Pricing, https://www.sec.gov/files/rules/sro/occ/2026/34-106030.pdf（2026-12-22 读全文核验）",
+        "SEC Release No. 34-105712 (2026-06-17), 91 FR 37461 (2026-06-23), File No. SR-OCC-2026-005（Notice of Filing；经 34-106030 引用核验元数据）",
+        "OCC Rule Filing SR-OCC-2026-005, https://www.theocc.com/getContentAsset/ab9c91ca-f031-47e2-8422-c719c030906d/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/sr_occ_2026_005.pdf（2026-12-22 直接访问被 Cloudflare 403，关键内容经 SEC 批准令 34-106030 核验）"
+      ],
+      "updated": "2026-12-22",
+      "summary": "OCC 2026-08-03 获批在 STANS 折现曲线中增补 SPX 盒式利率（实施待 CFTC 40.6 认证与 OCC 公告）：盒式利率通常高于 SOFR 约 20–40 bp，典型日总清算保证金约降 1.41 亿美元（0.27%）。",
+      "path": "kb/05-risk-portfolio/occ-stans-discount-curve-and-option-margin.md",
+      "lines": 90,
+      "headings": [
+        "1. STANS 与折现曲线的角色",
+        "2. 盒式价差与隐含利率",
+        "3. 规则修订内容与时间线",
+        "4. 影响测算与边界",
+        "5. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-optimal-stopping-scaling-out-and-single-slot-arbitration",
       "title": "分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误",
       "domain": "05-risk-portfolio",
@@ -13778,10 +13838,10 @@
         "SEC Release No. 33-11253 (2023-10-10, Schedule 13D/13G Modernization) & SEC 2025 Withdrawal of Proposed Rule 10B-1",
         "lballabio/QuantLib (Modified BSD 3-Clause): ql/instruments/equitytotalreturnswap.hpp (L74–L161)"
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-22",
       "summary": "保证金不是单一百分比，而是「法定情景网格 + 券商自有加码 - 跨腿抵扣」的可调函数；再抵押上限 140% 只在在岸实体成立，且 TRS 会把监管杠杆与披露同时搬到表外。",
       "path": "kb/05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md",
-      "lines": 150,
+      "lines": 151,
       "headings": [
         "1. 三层保证金体系：从静态百分比到多因子 HVaR",
         "2. 广义保证金方程：网格、抵扣与加码",

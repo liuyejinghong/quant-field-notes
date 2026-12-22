@@ -10,9 +10,13 @@ evidence: practitioner
 sources:
   - "SEC Rule 15c6-1 Amendments (T+1 Settlement Cycle, effective May 28, 2024)"
   - "SEC Approval of SR-FINRA-2025-017 (FINRA Rule 4210 Pattern Day Trader Overhaul, effective June 4, 2026; broker transition through October 20, 2027)"
+  - "FINRA Regulatory Notice 26-10 (2026-04-20): *FINRA Adopts New Intraday Margin Standards to Replace the Day Trading Margin Requirements*（effective 2026-06-04; phase-in through 2027-10-20）, https://www.finra.org/rules-guidance/notices/26-10（2026-12-22 读全文核验）"
+  - "FINRA Regulatory Notice 26-11 (2026-05-19): *Margin Interpretation Updates*, https://www.finra.org/sites/default/files/2026-05/Regulatory-Notice-26-11.pdf（2026-12-22 读全文核验）"
+  - "SEC Release No. 34-105226 (2026-04-14), 91 FR 20731 (2026-04-17), Order Approving SR-FINRA-2025-017（经 FINRA Notice 26-10 脚注 1 核验）"
+  - "Cboe (2026-10-19), *State of the Options Industry Q3 2026: Volume Growth Concentrated in Index and ETF Options*, https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options（2026-12-22 读全文核验）"
   - "SEC Market-Wide Circuit Breakers (MWCB) & NMS Plan to Address Extraordinary Market Volatility (LULD)"
   - "IRS Internal Revenue Code Section 1091 & Rev. Rul. 2008-5 (Wash Sale 61-Day Window & IRA Permanent Disallowance)"
-updated: 2026-12-12
+updated: 2026-12-22
 summary: "梳理美股（美国司法辖区）实盘最常触发限仓、强平与税务亏损的五大制度：T+1 与 GFV、FINRA 4210 废除 25,000 美元 PDT 门槛（券商迁移过渡期至 2027-10-20）、Reg T 与组合保证金、MWCB/LULD 熔断及 61 天洗售与增发稀释。"
 ---
 
@@ -41,6 +45,28 @@ summary: "梳理美股（美国司法辖区）实盘最常触发限仓、强平�
 | **核心限制逻辑** | 滚动 5 个交易日内执行 $\ge 4$ 次日内交易即触发 Pattern Day Trader 标记 | **废除机械日内次数计数与 \$25,000 统一净值门槛** |
 | **风控抓手** | 强制要求账户净值 `≥ $25,000`，否则冻结日内交易 90 天 | 转为**实时盘中保证金（Intraday Margin）标准**：按账户当前实时权益与实际持仓波动/敞口动态核定购买力 |
 | **实盘过渡注意** | — | SEC 给予券商至 **2027 年 10 月 20 日** 的分批迁移过渡期；**上线前务必核查所用券商是否已完成新规切换**，切勿假设所有券商已同步放开 |
+
+### 2.1 新规条文与核心计算（FINRA Notice 26-10 / 26-11）
+
+- **条文结构**：新增 Rule 4210(a)(17)–(19)（定义）、(d)(2)（日内保证金标准）与 (g)(1)(J)–(K)（组合保证金账户日内风险监控）；删除旧 (f)(8)(B) 日交易保证金条款，并在 Notice 26-11（2026-05-19）中删除 19 条旧日交易解释、在修订解释中废止旧 PDT 最低权益解释 `4210(b)(4)/025`。
+- **IML 与 IMD**：`intraday margin level`（IML）是客户在仍满足维持保证金要求时最多可提取的金额；`IML-reducing transaction` 是降低 IML 的交易（如开空或买入证券）；`intraday margin deficit`（IMD）是某日发生 IML-reducing 交易后维持保证金要求与账户权益之间的最高缺口。
+- **监控方式**：券商可实时监控并阻止会产生或扩大 IMD 的交易，但**不强制实时**；也可像日终维持保证金那样只做一次日终计算。若同日多项活动无法证明先后顺序，须按产生最大 IMD 的顺序假设计算。
+- **券商可采用的书面政策**：① 将券商运营的 FDIC 银行 Sweep 存款计为日内贷方余额（仅用于 IMD/IML 计算）；② 用比成交价或上一工作日收盘价更新的市价估值（前提是程序用于更准确估值，而非降低日内保证金）；③ 「as-of」项目分配到实际处理时间或记录的更早时间；④ 当日全部出入金及平掉日初已持仓位，视同于日初同时发生；⑤ 同一订单或几乎同时的多腿价差策略、当日行权/指派产生的仓位与当日平仓，可视同同时发生。
+- **缺口满足与 90 天冻结**：出现 IMD 后须「尽快」满足；从当日结束到后续某日结束的净存款或 IML 增加可用于满足（同一账户多笔 IMD 可共用净存款满足）。未满足的 IMD 持续到满足或第 15 个工作日收盘后终止；若客户形成不尽快补齐的「惯例」且未在第 5 个工作日收盘前满足，券商须用书面程序在之后 90 个日历日内禁止客户建立或增加空头/借记余额（平空除外），直至 IMD 满足。豁免：IMD ≤ min(账户权益的 5%, \$1,000)，或券商合理认定为非常情况。
+- **组合保证金账户**：(g)(1)(J)–(K) 要求券商书面风险分析方法包含日内风险监控制度；权益低于 **\$500 万** 的组合保证金账户须为日内风险维持与日终头寸「实质类似」的保证金（\$500 万门槛保持不变）。
+- **时间线与市场观察**：SEC 批准令 Release 34-105226（2026-04-14；91 FR 20731）；新规 2026-06-04 生效（公告后 45 天）；券商可分批迁移 18 个月至 2027-10-20。Cboe Q3 2026 报告提到 2026-06 PDT 规则取消后，零售订单流在 7–8 月回落后于 9 月回升至历史高位（观察性描述，非因果证明）。
+
+**de minimis 阈值算例**：
+
+```python
+# de minimis 阈值 = min(账户权益的 5%, 1000 美元)
+for equity, imd in ((10_000, 400), (10_000, 600), (30_000, 2_000)):
+    threshold = min(0.05 * equity, 1_000)
+    print(equity, threshold, "exempt" if imd <= threshold else "not exempt")
+# 10000 500.0 exempt（400 ≤ 500）
+# 10000 500.0 not exempt（600 > 500）
+# 30000 1000 not exempt（2000 > 1000）；权益达到 2 万美元后 5% 高于 1000，阈值封顶为 1000
+```
 
 ---
 
@@ -90,4 +116,5 @@ summary: "梳理美股（美国司法辖区）实盘最常触发限仓、强平�
 - [公司事件驱动：并购套利、指数调仓与分拆](../02-strategies/equities/corporate-events-ma-rebalance-spinoff.md)
 - [美股融券做空微结构：Reg SHO、Short Rebate 与强制买回](us-stock-loan-reg-sho-rebate-and-buy-in-mechanics.md)
 - [主经纪商融资与组合保证金架构：Reg T / TIMS / SPAN 2、140% 再抵押与 Equity TRS](../05-risk-portfolio/prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs.md)
+- [OCC STANS 折现曲线修正：SPX 盒式利率、深度实值期权定价与清算保证金](../05-risk-portfolio/occ-stans-discount-curve-and-option-margin.md)
 - [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](us-equities-23-5-overnight-market-structure.md)

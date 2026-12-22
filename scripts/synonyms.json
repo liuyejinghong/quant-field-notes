@@ -3014,5 +3014,37 @@
     "brier score",
     "brier 分数",
     "brier"
+  ],
+  [
+    "stans",
+    "occ stans",
+    "盒式利率",
+    "box rate"
+  ],
+  [
+    "intraday margin",
+    "日内保证金",
+    "imd",
+    "iml"
+  ],
+  [
+    "form sho",
+    "13f-2",
+    "short position reporting"
+  ],
+  [
+    "hip-4",
+    "outcome markets",
+    "结果市场"
+  ],
+  [
+    "partial fill",
+    "部分成交",
+    "资金不足"
+  ],
+  [
+    "discount curve",
+    "折现曲线",
+    "sofr 折现曲线"
   ]
 ]

@@ -11,6 +11,11 @@ sources:
   - "Seo, D. et al. (2026). *Basis-Only Funding Is Not Dividend Fair: Settlement Design in Crypto Equity Perpetuals.* arXiv:2610.22839 (2026-10-16), https://arxiv.org/abs/2610.22839（2026-12-22 读摘要核验）"
   - "suoha888/Trader-Archives (MIT) — agintender (@agintender), yourQuantGuy (@yourQuantGuy), metabape (@Metabape), cj (@gch_enbsbxbs)"
   - "Hyperliquid Docs, HIP-3: Builder-deployed perpetuals (GitBook, fetched 2026), https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals"
+  - "CME Group Press Release (2026-06-11), *CME Group Adds Smaller-Sized, 24/7 Contracts for WTI Crude Oil and Gold*, https://www.cmegroup.com/media-room/press-releases/2026/6/11/cme-group-to-expand247tradingforwticrudeoilandgold（2026-12-22 读全文核验）"
+  - "CME Globex Notice 2026-07-13: 1-Ounce Gold Futures Expansion to 24/7 Trading; 10-Barrel WTI Crude Oil Futures with 24/7 Trading (August 30), https://www.cmegroup.com/notices/electronic-trading/2026/07/20260713.html（2026-12-22 读全文核验）"
+  - "CME Globex Notice 2026-08-17: 100-Ounce Silver Futures Migration and Expansion to 24/7 Trading - August 30; 10-Barrel WTI Crude Oil Futures with 24/7 Trading, https://www.cmegroup.com/notices/electronic-trading/2026/08/20260817.html（2026-12-22 读全文核验）"
+  - "Bybit V5 API Docs, 移仓（POST /v5/position/move-positions；TradFi 永续自 2026-08-06 起支持；页面横幅：2026-11-12 交易与撮合引擎迁至 AWS 东京 apne1-az4）, https://bybit-exchange.github.io/docs/zh-TW/v5/position/move-position（2026-12-22 读页面核验）"
+  - "Binance Developer Docs, US Stocks Trading - Change Log (2026-07-20 首发至 2026-11-25 更新), https://developers.binance.com/en/docs/products/stocks/change-log（2026-12-22 读页面核验）"
   - "X 帖文 @NeoWeb3Nova 关于 xyz:EWY-USDC 盘口与资金费率快照（单帖从业者自述，未经交易所或链上独立复核）"
   - "FMZ Digest 11099, 发明者模拟实盘：零成本摸清跨所机制与除息套利实战, ianzeng123, https://www.fmz.com/digest-topic/11099（作者模拟盘自述，未经独立审计）"
   - "FMZ Digest 11084, ANT 这波价差，别光等收敛，吃它的晃动, ianzeng123, https://www.fmz.com/digest-topic/11084（作者实盘/模拟自述，未经独立审计）"
@@ -239,6 +244,13 @@ Seo 等（arXiv:2610.22839, 2026-10-16；arXiv 预印本，未同行评审；本
 - 资金费同时承担基差控制与结算两个角色；对无股息加密资产两者重合，对股票则分离；
 - 决定性障碍是测度论意义的：可预测的股息是一个**原子**（atom），任何绝对连续的纯基差资金费路径都无法在持有区间复制一个原子（即使在弱极限下），公平性必须用原子对原子（事件信用）匹配；
 - 交易所原生数据确认：在覆盖的每个除息日，一家交易所挂出离散资金费原子 $-D/(\mathrm{Mark}-D)$，而标准 premium-index 交易所不挂——仅凭原生资金费就把股息跨所转移，无需外部现货。
+
+## 8. 2026 基础设施更新：CME 小型合约 24/7 周末交易、Bybit 移仓与 Binance 美股 API
+
+- **CME 24/7 仅覆盖小型合约**：1-Ounce Gold 期货自 2026-07-24（周五）16:30 CT 首日周末盘开始（迁移生效日 2026-07-19，首日维护窗延长为 16:00–16:30 CT，之后周五常规 16:02 CT 开）；10-Barrel WTI 期货于 2026-08-30 挂牌（待监管审查）并支持 24/7；100-Ounce Silver 于 2026-08-30 迁移至 24/7 技术框架，周末盘自 2026-09-11（周五）16:30 CT 开始，新 Security Group `4S`、MDP 3.0 频道 329 / 市场段 74，并停止支持 block trades。1-Ounce Gold 与 100-Ounce Silver 的公告明确：周末与假日成交记入下一营业日，清算、结算与监管报送同样在下一营业日处理，且周末连续交易保留至少 2 小时的每周维护窗。
+- **锚定边界没有消失**：1-Ounce Gold 与 10-Barrel WTI 均为现金结算（COMEX / NYMEX）；主力标准合约（GC/SI/CL）与股指期货（ES/NQ）并未 24/7。小型 24/7 合约给链上黄金/白银/原油永续提供了受 CFTC 监管的周末参考价源，但其周末深度、流动性与周一收敛仍待检验；周末法币银行通道休市、FCM ↔ Perp DEX 跨世界补保仍无法实时完成。上文把周末无外部锚归因于 5×6.5 交易时段的结论，应限定为标准大合约与股票；小型 24/7 合约提供的是有限且有摩擦的锚。
+- **Bybit 东京迁移与跨账户移仓**：Bybit 官方文档横幅确认 2026-11-12 将交易与撮合引擎迁至 AWS 东京 `apne1-az4`（已在 [跨市场领先-滞后](../market-microstructure/cross-venue-lead-lag-arbitrage.md) 卡拆解）。V5 移仓接口 `POST /v5/position/move-positions` 自 2026-08-06 起支持 TradFi 永续（外汇、股票、大宗商品）：同一母子账户体系内迁移期货/期权/现货仓位，最多 25 腿，线性/反向合约价格须在标记价 ±5% 内；移仓不收手续费，也不出现在公共成交推送中（私有成交返回 `execType=MovePosition`）。对数据清洗的含义：TradFi 永续的 OI/仓位变化可能来自无公开成交记录的账户间迁移，不能把全部 OI 变动归因于二级市场交易。
+- **Binance 美股交易 API（US Stocks Trading）**：2026-07-20 首发 16 个 REST 端点与用户/行情 WebSocket 流（`/sapi/v1/equity/*`，支持 LIMIT/MARKET × BUY/SELL、`tradingSession`、可选 `tokenize`；tokenized mint 50 次/分钟，redeem 自 2026-07-30 起 200 次/分钟）；2026-11-24 增加 `tokenizedAssetSettleWalletType`（`MAIN` 现货钱包 / `CARD` 资金钱包，默认 `CARD`）；2026-11-25 新增公司行动记录（拆股、现金股息）查询端点；2026-08-12 从成交历史移除 `fee` 字段；2026-11-18 订单历史同时返回券商报告的 `limitPrice` 与 `avgFilledPrice`。以上仅为官方文档层面接口事实；可用地区与账户资质以平台公告为准。
 
 ## 关联卡片
 

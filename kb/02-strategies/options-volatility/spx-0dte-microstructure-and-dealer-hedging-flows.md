@@ -20,6 +20,7 @@ sources:
   - "Ni, Pearson, Poteshman & White (2021), RFS 34(4), 1952-1986"
   - "Baltussen, Da, Lammers & Martens (2021), JFE 142(1), 377-403"
   - "Cboe / Xu, M. (2023-09-08), Volatility Insights: Much Ado About 0DTEs: Evaluating the Market Impact of SPX 0DTE Options, https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/ (exchange research; SPX 0DTE only)."
+  - "Cboe (2026-10-19), *State of the Options Industry Q3 2026: Volume Growth Concentrated in Index and ETF Options*, https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options（2026-12-22 读全文核验）"
   - "X post @TapeWise_pro (2026-12-13, https://x.com/TapeWise_pro/status/2132003337595683219) — unverified social capture, ES conversion illustration only."
 updated: 2026-12-22
 summary: "滚入到期日的做市商正 Gamma 可缓冲波动，当日投机流和负 Gamma 却可放大冲击；判断尾盘对冲方向须同时看库存、实际路径和 IV 变化。"
@@ -204,6 +205,16 @@ Cboe 样本（2023 年，SPX 约 4,451）的 \$170M–\$670M 是 2023 年样本�
 ## 6. 观察池：Skellam 跨障定价 0-DTE（Pellathy 2026，未独立验证）
 
 Quantpedia（2026-09-14）介绍 Pellathy（SSRN 7029658）的 Skellam 定价：用上下跨障独立泊松计数之差（Skellam 分布）作为终端分布，仅以跨障不对称比 $\varphi=N^+/N^-$ 生成偏斜，无需期权 IV 曲面。2025 年 SPY 93,449 条 1 分钟线、655 个实值到期（**剔除两个黑天鹅日**）报告均值误差 −\$0.02、MAE \$1.87。作者运营 Gamma Capture 商业指标套件（NinjaTrader / TradingView），存在利益冲突；含黑天鹅日、虚值误差、与 BSM/SVI 同本对照及样本外检验缺失，故仅列观察池、不单建策略卡。
+
+## 7. 2026 Q3 市场结构数据：0DTE 占指数期权 56%，GTH 创 28.8 万张/日（Cboe 2026-10-19）
+
+Cboe（2026-10-19，Q3 报告）给出 2026 Q3 期权行业数据：
+
+- 全市场期权日均成交 **7,060 万张**（-4% vs Q2 纪录）；指数期权 610 万张（-3%）、ETF 期权 2,830 万张（+1%）、个股期权 3,270 万张（-8%）。
+- **0DTE 日均成交创纪录 2,420 万张**，Cboe 称约占全部期权成交 36%（按文中 24.2M / 70.6M 复算为 34.3%，与 36% 略有差异）；其中 0DTE 指数期权 340 万张/日，**占指数期权流 56%**；0DTE ETF 与个股合计约 2,080 万张/日，占该类流 **34%**。
+- **GTH 夜盘**（20:15–09:25 ET 的 SPX/XSP/VIX/RUT）9 月创纪录约 **288,000 张/日**，源文称约占指数期权活动近 3%（按 288,000 / 6.1M 复算约 4.7%，与源文口径不一致）；Cboe 同时上线 27 只高流动性股票/ETF 的盘前期权（07:30–09:25 ET，覆盖 53.4% 市场成交）。
+- FLEX 期权日均成交 +6% 至创纪录 233 万张，未平仓 >7,100 万张（约占市场 11%）；季末两家新交易所上线，行业总数达到 20 家、6 个运营商。
+- 报告提到 2026-06 PDT 规则取消后，零售订单流在 7–8 月回落后于 9 月回升至历史高位（观察性描述，非因果证明）。
 
 ## 关联卡片
 

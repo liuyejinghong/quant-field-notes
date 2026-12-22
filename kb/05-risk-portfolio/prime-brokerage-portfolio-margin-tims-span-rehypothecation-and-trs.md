@@ -13,7 +13,7 @@ sources:
   - "SEC Rule 15c3-3 (17 CFR § 240.15c3-3, Customer Protection Rule)"
   - "SEC Release No. 33-11253 (2023-10-10, Schedule 13D/13G Modernization) & SEC 2025 Withdrawal of Proposed Rule 10B-1"
   - "lballabio/QuantLib (Modified BSD 3-Clause): ql/instruments/equitytotalreturnswap.hpp (L74–L161)"
-updated: 2026-12-13
+updated: 2026-12-22
 summary: "保证金不是单一百分比，而是「法定情景网格 + 券商自有加码 - 跨腿抵扣」的可调函数；再抵押上限 140% 只在在岸实体成立，且 TRS 会把监管杠杆与披露同时搬到表外。"
 ---
 
@@ -146,5 +146,6 @@ SEC Release No. 33-11253（2023-10-10）现代化修订了 Schedule 13D/13G 的�
 - [案例尸检：LTCM 1998（高杠杆收敛套利与流动性枯竭）](../07-postmortems-cases/case-ltcm-1998.md)
 - [案例尸检：2014 一篮子期权杠杆与税务监管红线](../07-postmortems-cases/case-basket-options-tax-leverage-2014.md)
 - [期货与保证金仓位管理](futures-and-margin-sizing.md)
+- [OCC STANS 折现曲线修正：SPX 盒式利率、深度实值期权定价与清算保证金](occ-stans-discount-curve-and-option-margin.md)
 - [VaR、CVaR 与压力测试](var-cvar-and-stress-testing.md)
 - [可转债套利与慢速资本](../02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md)

@@ -2,7 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-22（483 篇）
+## Unreleased · 2026-12-22（484 篇）
+
+- **新增（Gemini 公域槽 4 补跑：交易所/监管规则变更，1 卡）**：
+  - `risk-occ-stans-discount-curve-and-option-margin`：OCC STANS 折现曲线增补 SPX 盒式利率（2026-08-03 批准），盒式利率高于 SOFR 约 20–40 bp，典型日总清算保证金约降 1.41 亿美元（0.27%）。
+- **优化（6 张存量卡合入/互链）**：`exec-us-equities-account-margin-settlement-and-luld-rules`（FINRA Notice 26-10/26-11 日内保证金 IML/IMD 机制）、`strat-short-interest`（SEC S7-2026-43 拟撤销 Form SHO）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（CME 24/7 小型黄金/WTI/白银合约、Bybit 移仓 API、Binance 美股 API）、`strat-spx-0dte-microstructure-and-dealer-hedging-flows`（Cboe Q3 2026：0DTE 占指数期权 56%）、`exec-prediction-markets`（Hyperliquid HIP-4）、`bt-engine-realism-pitfalls`（RQAlpha 6.3.0 部分成交口径，开源版 opt-in）。
 
 - **新增（Gemini 公域高价值波次：买方机构 / 学术前沿 / 聚合雷达 / 开源工程，6 卡）**：
   - `strat-iv-surface-gaussian-field-theory`：IV 曲面二维高斯场论，5 参数局部算符复现 153 节点 11,628 对相关（除天然气外典型误差 1.3%、14 标的均值 1.5%）。
