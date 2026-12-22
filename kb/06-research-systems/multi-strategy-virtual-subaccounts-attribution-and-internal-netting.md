@@ -270,3 +270,4 @@ $$\Delta q_{s,i}^{\text{ADL}} = -\sigma\,\frac{\max(\sigma\, q_{s,i},\, 0)}{\sum
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](event-sourced-double-entry-trading-ledger.md)
 - [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](../05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md)
 - [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](../05-risk-portfolio/cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md)
+- [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](../02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md)

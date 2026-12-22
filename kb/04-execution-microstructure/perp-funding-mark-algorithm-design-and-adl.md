@@ -188,3 +188,4 @@ $$\text{PNL\%} = \frac{\text{Unrealized PnL}}{\lvert \text{Position Notional} \r
 - [2025 加密永续引擎双尸检：JELLY 预言机围猎 HLP 与 10·11 USDe 抵押品级联](../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md)
 - [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)
 - [永续合约标记价触发止损的双刃剑：EMA 滞后穿仓、指数成分钳位与触发源切换](perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md)
+- [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](../02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md)

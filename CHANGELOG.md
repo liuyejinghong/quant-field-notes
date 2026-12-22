@@ -2,7 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-22（484 篇）
+## Unreleased · 2026-12-22（485 篇）
+
+- **新增（`Trader-Archives` 开源归档精选蒸馏：套利反猎杀，1 卡）**：
+  - `strat-crypto-altcoin-arb-traps-and-negative-funding-squeeze`：梳理低流通山寨与盘前永续的 4 类反杀结构（负费率借币逼空、指数硬钳位锁死、盘前单机盘 ADL 兑现、循环贷退出队列与分账孤立强平）及 6 条可执行准入门禁。
+- **优化（2 张存量卡增补 + 3 处互链）**：`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（§5.5 大宗永续换月 Rollover 漂移与资金费盈亏平衡）、`strat-turtle-donchian-breakout`（非线性逆 ATR 压缩期仓位缩放与跳空放大警告）；`strat-crypto-cross-exchange-funding-arb`、`exec-perp-funding-mark-algorithm-design-and-adl`、`sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting` 补互链。
 
 - **新增（Gemini 公域槽 4 补跑：交易所/监管规则变更，1 卡）**：
   - `risk-occ-stans-discount-curve-and-option-margin`：OCC STANS 折现曲线增补 SPX 盒式利率（2026-08-03 批准），盒式利率高于 SOFR 约 20–40 bp，典型日总清算保证金约降 1.41 亿美元（0.27%）。

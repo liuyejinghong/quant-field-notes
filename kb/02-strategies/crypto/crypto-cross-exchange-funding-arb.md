@@ -81,6 +81,7 @@ He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetua
 [永续合约无套利定价与 RMA 收敛收益](perpetual-futures-no-arbitrage-pricing-and-rma.md) · [期现资金费率基差套利](funding-rate-basis.md) · [加密强平瀑布与去杠杆后流动性反弹](crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](crypto-new-listing-momentum-and-short.md) · [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](crypto-perp-dex-mechanism-arb-and-points-ev.md) · [2025 双尸检：JELLY 与 10·11 抵押品级联](../../07-postmortems-cases/case-2025-jelly-oracle-and-usde-collateral-cascade.md) · [跨场所智能订单路由（SOR）：费率修正合并簿、延迟均衡化与抵押品影子成本路由](../../04-execution-microstructure/multi-venue-sor-latency-equalization-and-collateral-routing.md) · [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL](../../04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md) · [公开量化信息源与热门流派地图](../../06-research-systems/public-quant-communities-and-trend-map.md) · [GitHub 量化交易开源生态全景与选型指南](../../06-research-systems/open-source-quant-projects-landscape.md)
 
 - [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](./boros-funding-rate-spread-hedging.md)：对照浮动费率跨所套利与用三腿/四腿固定利率互换锁定费率差的路径差异。
+- [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](./crypto-altcoin-arb-traps-and-negative-funding-squeeze.md)：补充低流通山寨、盘前单机盘与负费率借币套利中的非对称尾险、指数钳位锁死与分账孤立强平。
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。跨所套利的最大风险不是方向看错，而是极端行情下保证金无法实时跨所划转导致的单腿爆仓。

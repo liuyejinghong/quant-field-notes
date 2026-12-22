@@ -3046,5 +3046,22 @@
     "discount curve",
     "折现曲线",
     "sofr 折现曲线"
+  ],
+  [
+    "pre-market perp",
+    "盘前合约",
+    "单机盘",
+    "adl 反猎杀"
+  ],
+  [
+    "negative funding squeeze",
+    "负费率借币",
+    "借币逼空",
+    "指数硬钳位"
+  ],
+  [
+    "rollover drift",
+    "大宗换月",
+    "原油永续换月"
   ]
 ]

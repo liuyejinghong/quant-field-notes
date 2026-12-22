@@ -14,7 +14,8 @@ sources:
   - "Faith, C. (2003). *The Original Turtle Trading Rules* (original rulebook PDF)."
   - "Schwager, J. D. (1989/2012). *Market Wizards* (interview text re Richard Dennis & William Eckhardt)."
   - "量化Alin (@alin_alphapilot) (2026-12-18), 一个参数都没改，海龟策略的收益从 179% 变成了 431%, X post 2133788371160019328（practitioner-unverified：未公开代码/逐笔数据、含会员墙；仅作作者自报量级案例）"
-updated: 2026-12-21
+  - "@dotyyds1234 (2025-11-12), X posts 1988649429705080972, 1988651018176098621 via suoha888/Trader-Archives (MIT) (practitioner-unverified: 非线性逆 ATR 仓位缩放思路，无公开参数与回测曲线)"
+updated: 2026-12-22
 summary: "以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。"
 ---
 
@@ -129,6 +130,22 @@ $$w_i^{\text{Turtle}} \sigma_{\text{ann},i} = \frac{0.01 K_i}{N_i/P_i}\sqrt{252}
 即 1 Unit 约贡献 `10%` 年化波动，4 Units 满仓约 `40%`；若误把日频 $N_i/P_i$ 当成年化 $\sigma_{\text{ann},i}$，单 Unit 风险会被低估约 $\sqrt{252} \approx 15.9$ 倍。
 
 这一桥接对应四个方向：多速度趋势预测见 [时间序列动量](time-series-momentum.md) 与 [EWMAC 趋势预测](ewmac-trend-forecast.md)；基金层的“广度 × 速度 × 风险缩放 × 袖套”见 [管理期货 CTA 基金层架构](managed-futures-cta-architecture.md)；监管基准与数据库偏差见 [CTA 机构图谱与基准指数](cta-industry-landscape-benchmarks-cot-and-database-biases.md)；名义资金与复制产品机制见 [CTA 资金与产品机制](cta-notional-funding-collateral-yield-and-replication-etfs.md)。
+
+### 非线性逆 ATR 压缩期仓位缩放变体（从业者思路）
+
+原版海龟仓位与 ATR 成线性反比（$w \propto \text{ATR}^{-1}$），目的是维持“每 Unit 固定风险预算”。部分加密趋势从业者（`@dotyyds1234`，`practitioner-unverified`，未公开具体函数与回测）提出改为非线性缩放，以聚焦“长期横盘低波动压缩 → 启动突破”这一类行情、在高波动噪音期近似空仓；以下以**幂函数 $p>1$ 作示意参数化**（非原作者公开形式）：
+
+$$w(t) = w_{\text{ref}} \cdot \left(\frac{\text{ATR}_{\text{ref}}}{\text{ATR}_t}\right)^p, \qquad p > 1$$
+
+| $\text{ATR}_t / \text{ATR}_{\text{ref}}$ | 线性海龟权重（$p=1$） | 平方缩放权重（$p=2$） | 若遭遇固定幅度 $2\cdot\text{ATR}_{\text{ref}}$ 跳空时的损失倍数（相对于 $p=1, \text{ratio}=1$） |
+| :---: | :---: | :---: | :---: |
+| $0.25$（极度压缩） | $4.00\times$ | **$16.00\times$** | $4.00\times$（线性） vs **$16.00\times$（平方）** |
+| $0.50$ | $2.00\times$ | $4.00\times$ | $2.00\times$ vs $4.00\times$ |
+| $1.00$（基准） | $1.00\times$ | $1.00\times$ | $1.00\times$ vs $1.00\times$ |
+| $2.00$ | $0.50\times$ | $0.25\times$ | $0.50\times$ vs $0.25\times$ |
+| $4.00$（高波动噪音） | $0.25\times$ | $0.06\times$ | $0.25\times$ vs $0.06\times$ |
+
+- **风险警告（尾部放大）**：非线性放大器在低波动末期极具破坏力。若市场并非“向上突破”，而是因突发利空直接从极度横盘状态（上表 $\text{ATR}_t/\text{ATR}_{\text{ref}} = 0.25$）跳空暴跌（例如绝对冲击达 $2\cdot\text{ATR}_{\text{ref}}$），平方缩放的亏损是基准仓位的 $16$ 倍（且高杠杆下易击穿保证金）。实盘若探索此类缩放，必须叠加**硬名义权重上限（cap）与 $\text{ATR}$ 地板保护**，避免波动率趋近零时仓位发散。
 
 ## 关联卡片
 

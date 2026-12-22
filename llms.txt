@@ -45,7 +45,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [154]
+### 02-strategies — 策略家族百科 (Strategy Library) [155]
 - [国内商品期货趋势跟踪实证：复权与活跃近月、截面因子与微增择时边界](kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md): 国内商品期货趋势获两篇 JFM 摘要与天风/中金券商回测支持，但收益高度依赖复权连续与活跃近月合约；单品种显著趋势性不足三成，券商择时增益仅 +0.49pp/年，不能当作同行评审或实盘净收益。
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
@@ -59,6 +59,7 @@
 - [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md): APFF 把多品种永续因子工厂拆成 4h 因子、8h 决策、7d 调权与 30d 候选四个时间尺度，以预算保留、双重成本晋升、Rank IC 收缩和订单对账防止缺因子时放大风险；文中参数仅为作者原型，不代表实盘收益。
 - [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](kb/02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md): 币安事件合约是平台定价兑付的二元高/低合约，结构上与平台对赌（10 分钟–1 日到期、下单锁定固定 payout、每日亏损上限 10,000 USDT、仅 App 无 API）；从业者 AI 数浪+RSI 框架未公开可复现成绩，0.8 赔率下盈亏平衡胜率 55.6%。
 - [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](kb/02-strategies/crypto/boros-funding-rate-spread-hedging.md): Boros 把浮动资金费率换成固定 APR 或两所费率差；四腿锁定跨所费率差，三腿用 Spread 市场表达同一差额，须按同一到期、名义与计费起点逐期算净额并显式扣除全部成本。
+- [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](kb/02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md): 低流通山寨与盘前永续的“高利差套利”常是针对套利者的猎杀结构：负费率借币做空面临无界逼空与自杀式平仓，指数硬钳位会锁死止损，盘前单机盘靠 ADL 兑现，锁仓循环贷存在队列退出错配。
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md): 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。
 - [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。
 - [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md): 网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。

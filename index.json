@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "cf5c6ca6c534de45",
-  "card_count": 484,
+  "fingerprint": "4ed24a7cbf32ddd4",
+  "card_count": 485,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 154
+      "count": 155
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -1732,6 +1732,53 @@
       ]
     },
     {
+      "id": "strat-crypto-altcoin-arb-traps-and-negative-funding-squeeze",
+      "title": "山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto"
+      ],
+      "tags": [
+        "arbitrage",
+        "funding-rate",
+        "perpetuals",
+        "adl",
+        "squeeze",
+        "pre-market",
+        "index-cap",
+        "liquidity-risk"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "suoha888/Trader-Archives (MIT, HEAD 2026-12-22) — dotyyds1234 (@dotyyds1234) 2021–2026 双平台开源归档（`dotyyds1234_tweets.json` 与 `docs/articles/03`）",
+        "@dotyyds1234 (2026-04-02), X post 2039612371996684791 (practitioner-unverified: 借币做空吃负资金费的不对称逼空与 COAI 案例口述)",
+        "@dotyyds1234 (2025-10-07 / 2025-11-04 / 2025-08-27), X posts 1975378442419118239, 1985842393946734681, 1960615353773646155 (practitioner-unverified: 盘前合约单机盘、PUMP/XPL/MMT 套利者 ADL 兑现与杠杆从 5x 收缩至 0.05x 自述)",
+        "@dotyyds1234 (2024-11-30 / 2024-12-07 / 2026-12-04), X posts 1862921920842444910, 1865296425917243896, 2128685580074783224 (practitioner-unverified: TRB 跨所 5x 溢价扩至 40% 风险复盘；STARL/EVAA 指数权重偏移与溢价硬钳位口述；FIL/FIL6 2020-10 专题集复盘)",
+        "@dotyyds1234 (2024-12-09 / 2025-10-11 / 2025-10-14), X posts 1865956454672527601, 1976866929194234148, 1978032779397935592 (practitioner-unverified: sUSDe 循环贷退出周期与分账对冲强平复盘)",
+        "@dotyyds1234 (2025-02-14), X post 1890368227336949840 (practitioner-unverified: 2020-10 FIL 跨所套利卡链单腿强平自述)"
+      ],
+      "updated": "2026-12-22",
+      "summary": "低流通山寨与盘前永续的“高利差套利”常是针对套利者的猎杀结构：负费率借币做空面临无界逼空与自杀式平仓，指数硬钳位会锁死止损，盘前单机盘靠 ADL 兑现，锁仓循环贷存在队列退出错配。",
+      "path": "kb/02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md",
+      "lines": 162,
+      "headings": [
+        "核心机制：为什么“看似白捡的利差”会反杀套利者",
+        "1. 正费率期现 vs 负费率借币做空的不对称尾险",
+        "数值对照（每 1 单位初始名义仓位，未计资金费收入）",
+        "2. 指数权重偏移与硬溢价钳位锁死（Index Cap Lock-in）",
+        "历史口述样本（均标 `practitioner-unverified`，仅作机制印证）",
+        "3. 盘前合约（Pre-Market Perp）单机盘与 ADL 反猎杀",
+        "4. 退出队列放大效应与“分账对冲”孤立强平",
+        "4.1 瞬时进场 vs 队列退出（循环贷杠杆时间放大）",
+        "4.2 跨账户“分账对冲”导致的孤立强平",
+        "5. 可执行的套利准入门禁清单（Pre-Arb Kill Switch）",
+        "失效方式与局限边界",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-crypto-cross-exchange-funding-arb",
       "title": "跨交易所资金费率套利与跨所保证金/强平错配风险",
       "domain": "02-strategies",
@@ -1759,7 +1806,7 @@
       "updated": "2026-12-20",
       "summary": "在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。",
       "path": "kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md",
-      "lines": 86,
+      "lines": 87,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -2070,12 +2117,13 @@
         "FMZ Digest 11099, 发明者模拟实盘：零成本摸清跨所机制与除息套利实战, ianzeng123, https://www.fmz.com/digest-topic/11099（作者模拟盘自述，未经独立审计）",
         "FMZ Digest 11084, ANT 这波价差，别光等收敛，吃它的晃动, ianzeng123, https://www.fmz.com/digest-topic/11084（作者实盘/模拟自述，未经独立审计）",
         "FMZ Digest 10993, 套利新玩法：海力士套利狂热之后，还有机会藏在 EWY 里, ianzeng123, https://www.fmz.com/digest-topic/10993（作者模拟盘自述；iShares EWY 持仓权重为作者引用口径，未独立复核）",
-        "glassnode (@glassnode) (2026-12-21), X post 2135067472462073894（TradFi 永续持仓与换手数据，practitioner/data provider 自述；2026-12-22 经二手转录核验帖文，未独立复核底层数据）"
+        "glassnode (@glassnode) (2026-12-21), X post 2135067472462073894（TradFi 永续持仓与换手数据，practitioner/data provider 自述；2026-12-22 经二手转录核验帖文，未独立复核底层数据）",
+        "@dotyyds1234 (2026-04-08 / 2026-04-09), X posts 2041680935100543296, 2042354398773592373 via suoha888/Trader-Archives (MIT) (practitioner-unverified: 原油 CL 永续换月漂移、跨月资金费错判与 CME 定价对冲复盘)"
       ],
       "updated": "2026-12-22",
       "summary": "股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。",
       "path": "kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md",
-      "lines": 267,
+      "lines": 284,
       "headings": [
         "1. 核心矛盾：7×24 永续 vs 5×6.5 传统现货闭市",
         "2. 周末预言机与标记价围栏模式",
@@ -2096,6 +2144,7 @@
         "5.2 Pre-IPO Rebase 股本口径与双周期网格（11084）",
         "5.3 EWY / 三星电子 / SK 海力士三腿回归与数据陷阱（10993）",
         "5.4 TradFi 永续持仓与换手对比（glassnode 2026-12）",
+        "5.5 大宗永续合约换月（Rollover）漂移与资金费错判（从业者思路）",
         "6. 失效方式与常见陷阱",
         "7. 股息原子与纯基差资金费率的测度障碍（Seo et al. 2026）",
         "8. 2026 基础设施更新：CME 小型合约 24/7 周末交易、Bybit 移仓与 Binance 美股 API",
@@ -6415,12 +6464,13 @@
         "ringoshinnytech/tqsdk-strategies (GitHub open-source reference)",
         "Faith, C. (2003). *The Original Turtle Trading Rules* (original rulebook PDF).",
         "Schwager, J. D. (1989/2012). *Market Wizards* (interview text re Richard Dennis & William Eckhardt).",
-        "量化Alin (@alin_alphapilot) (2026-12-18), 一个参数都没改，海龟策略的收益从 179% 变成了 431%, X post 2133788371160019328（practitioner-unverified：未公开代码/逐笔数据、含会员墙；仅作作者自报量级案例）"
+        "量化Alin (@alin_alphapilot) (2026-12-18), 一个参数都没改，海龟策略的收益从 179% 变成了 431%, X post 2133788371160019328（practitioner-unverified：未公开代码/逐笔数据、含会员墙；仅作作者自报量级案例）",
+        "@dotyyds1234 (2025-11-12), X posts 1988649429705080972, 1988651018176098621 via suoha888/Trader-Archives (MIT) (practitioner-unverified: 非线性逆 ATR 仓位缩放思路，无公开参数与回测曲线)"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "summary": "以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。",
       "path": "kb/02-strategies/multi-asset/turtle-donchian-breakout.md",
-      "lines": 138,
+      "lines": 155,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -6433,6 +6483,7 @@
         "原版模块隐含假设与历史失效案例",
         "后海龟时代：向现代连续 CTA 的数学桥接",
         "量纲一致的离散海龟与连续 CTA 权重桥接",
+        "非线性逆 ATR 压缩期仓位缩放变体（从业者思路）",
         "关联卡片"
       ]
     },
@@ -11561,7 +11612,7 @@
       "updated": "2026-12-21",
       "summary": "永续引擎核心机制：三套价格体系（Last/Index/Mark）、阶梯维持保证金率与部分强平、资金费率（clamp 与 8/N 结算）、清算瀑布三阶段与官方分段 ADL 排名，决定持仓成本、爆仓价与强平顺序。",
       "path": "kb/04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md",
-      "lines": 190,
+      "lines": 191,
       "headings": [
         "1. 三套价格体系：最新价、指数价与标记价",
         "2. 资金费率核心公式与 0.01% 均衡",
@@ -16290,7 +16341,7 @@
       "updated": "2026-12-20",
       "summary": "多策略共用一个保证金池时，交易所只认一个净仓位：策略级原生止损必然互相踩踏，正确解法是残差袖套恒等式 + 内部净额化 + 延迟盯市转移定价 + 账户级单一灾难止损。",
       "path": "kb/06-research-systems/multi-strategy-virtual-subaccounts-attribution-and-internal-netting.md",
-      "lines": 272,
+      "lines": 273,
       "headings": [
         "1. 结构性冲突：一个净仓位，多个逻辑策略",
         "1.1 具体反例：策略级原生止损的连锁失效",

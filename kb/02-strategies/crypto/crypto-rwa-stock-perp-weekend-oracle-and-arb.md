@@ -21,6 +21,7 @@ sources:
   - "FMZ Digest 11084, ANT 这波价差，别光等收敛，吃它的晃动, ianzeng123, https://www.fmz.com/digest-topic/11084（作者实盘/模拟自述，未经独立审计）"
   - "FMZ Digest 10993, 套利新玩法：海力士套利狂热之后，还有机会藏在 EWY 里, ianzeng123, https://www.fmz.com/digest-topic/10993（作者模拟盘自述；iShares EWY 持仓权重为作者引用口径，未独立复核）"
   - "glassnode (@glassnode) (2026-12-21), X post 2135067472462073894（TradFi 永续持仓与换手数据，practitioner/data provider 自述；2026-12-22 经二手转录核验帖文，未独立复核底层数据）"
+  - "@dotyyds1234 (2026-04-08 / 2026-04-09), X posts 2041680935100543296, 2042354398773592373 via suoha888/Trader-Archives (MIT) (practitioner-unverified: 原油 CL 永续换月漂移、跨月资金费错判与 CME 定价对冲复盘)"
 updated: 2026-12-22
 summary: "股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。"
 ---
@@ -224,6 +225,21 @@ glassnode（2026-12-21）给出的一组数据点：2026 年 12 月 Binance 与 
 - **使用边界**：该帖未拆黄金、股指或个股永续，也未给出具体标的与时间序列；仅作容量、盘口深度与换手节奏的观察线索，不能替代对具体合约的独立数据核验。
 - **对策略的含义**：同一类 TradFi 永续在两个场所持仓规模接近但换手相差约 7 倍（5 倍 vs 0.7 倍）——评估跨市基差/费率套利时，需按场所分别估计成交冲击、持仓期限与费率结算节奏，不能假设两边流动性相同。
 
+### 5.5 大宗永续合约换月（Rollover）漂移与资金费错判（从业者思路）
+
+大宗商品永续合约（如链上原油 `CL` 永续）虽然没有到期日，但其底层指数仍锚定 CME 主力期货并按预设日程切月。当指数从近月 $F_{\text{old}}$ 在 $N_{\text{roll}}$ 天内线性切换至次月 $F_{\text{new}}$ 时，**高企的资金费成本（空头实付、费率为正）未必反映**“做空拥挤”（永续合约多空持仓数量永远相等），而往往只是合约对指数机械漂移的贴水补偿。
+
+令贴水（Backwardation）场景下 $F_{\text{old}} > F_{\text{new}}$，单日指数机械下移幅度为：
+
+$$\Delta I_{\text{daily}} = \frac{F_{\text{old}} - F_{\text{new}}}{N_{\text{roll}}}$$
+
+做空永续的日均净期望（忽略手续费与两月价差本身变动）为：
+
+$$\text{NetEV}_{\text{short}} = \frac{F_{\text{old}} - F_{\text{new}}}{N_{\text{roll}}} - \text{FundingPaid}_{\text{daily}}$$
+
+- **数值算例**（参考 `@dotyyds1234` 2026-04-09 推文假设口径，仅演示方向与量级）：若近月 $F_{\text{old}} = 90$ 美元/桶、次月 $F_{\text{new}} = 82$ 美元/桶（价差 \$8/桶）且 $N_{\text{roll}} = 5$ 天线性切完，则每日指数机械下移 \$1.6/桶；此时若空头每日实付资金费为 \$0.5/桶，空头净得 +\$1.1/桶/天；仅当每日实付资金费超过 \$1.6/桶时空头才转负期望。升水（Contango，$F_{\text{old}} < F_{\text{new}}$）下方向完全相反。
+- **跨月与跨所边界**：真实定价权在 CME 期货；从业者若以“做空链上永续 `CL` + 做多 CME 次月 `2606`”对冲过渡价差，**仍暴露在近远月价差变动与突发宏观/政策事件跳变之下**（原文仅提及 Trump 政策突变导致价差走势逆转）。同时不得拿不同合约月份混比资金费与涨跌幅（例如 `2605` 合约与 `2608` 合约需各自锚定 CME 对应月份）。
+
 ## 6. 失效方式与常见陷阱
 
 - **周末溢价扩大而非收敛**：SNDK 周日 1,223.98 → 周一开 1,203.41 的反向案例说明，数亿美元成交也不能保证方向；5× 杠杆遇 15% 瞬时插针即强平。
@@ -256,6 +272,7 @@ Seo 等（arXiv:2610.22839, 2026-10-16；arXiv 预印本，未同行评审；本
 
 - [资金费率套息 / 期现基差（Cash-and-Carry）](funding-rate-basis.md)
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](crypto-cross-exchange-funding-arb.md)
+- [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](crypto-altcoin-arb-traps-and-negative-funding-squeeze.md)
 - [跨市场领先-滞后（Lead-Lag）套利与防御：价格发现层级、延迟悬崖与毒流博弈](../market-microstructure/cross-venue-lead-lag-arbitrage.md)
 - [期货主力合约换月规则、复权方法与展期成本陷阱](../commodities/futures-roll-and-continuous-contracts.md)
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)

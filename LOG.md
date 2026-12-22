@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-22** `[expand]`：完成 **`suoha888/Trader-Archives`（`@dotyyds1234`）开源归档精选蒸馏（1 新建 + 2 存量增补 + 3 双向互链，全库 484 张 → 485 张，`STYLES.md` 100% 覆盖）**：
+  - 新建 1 卡：`strat-crypto-altcoin-arb-traps-and-negative-funding-squeeze`（负费率借币逼空不对称尾险、指数权重偏移与硬溢价钳位锁死、盘前单机盘 ADL 兑现与动态名义膨胀、循环贷退出队列放大与分账对冲孤立强平，附 6 条可执行 Pre-Arb Kill Switch）。
+  - 增补 2 卡：`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（§5.5 大宗永续换月 Rollover 漂移与资金费盈亏平衡）、`strat-turtle-donchian-breakout`（非线性逆 ATR 压缩期仓位缩放变体与 $2\cdot\text{ATR}_{\text{ref}}$ 跳空风险警示）；`strat-crypto-cross-exchange-funding-arb`、`exec-perp-funding-mark-algorithm-design-and-adl`、`sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting` 补互链。
+  - 拒收/边界：主观叙事判断、单次喊单盈亏与不可蒸馏的临场盘感不入库；涉及的推文观察、规避与复盘事件/金额均显式标注 `practitioner-unverified`（无第三方成交流水核验）。经 GLM-5.4 盲审拦截修复循环贷 LTV 约束退出公式与死锁模拟、大宗换月资金费正负符号、无源时间修饰及海龟 H3 章节位置。
+
 - **2026-12-22** `[expand]`：完成 **Gemini 公域槽 4 补跑（交易所/监管规则变更与国内量化平台；1 新建 + 6 存量合入/互链，全库 483 张 → 484 张，`STYLES.md` 100% 覆盖）**：
   - 新建 1 卡：`risk-occ-stans-discount-curve-and-option-margin`（OCC SR-OCC-2026-005：STANS 折现曲线纳入 SPX 盒式利率，20–40 bp、典型日总清算保证金约降 1.41 亿美元 / 0.27%）。
   - 合入 6 项：`exec-us-equities-account-margin-settlement-and-luld-rules`（FINRA Notice 26-10/26-11 日内保证金 IML/IMD 机制）、`strat-short-interest`（SEC S7-2026-43 拟撤销 Form SHO 与 RNSA 每月两次汇总披露）、`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（CME 24/7 小型黄金/WTI/白银合约、Bybit 移仓 API、Binance 美股 API）、`strat-spx-0dte-microstructure-and-dealer-hedging-flows`（Cboe Q3 2026：0DTE 2,420 万张/日、占指数期权 56%、GTH 28.8 万张/日）、`exec-prediction-markets`（Hyperliquid HIP-4 全额抵押结果市场原语）、`bt-engine-realism-pitfalls`（RQAlpha 6.3.0 资金不足按配置部分成交，开源版 opt-in）；`risk-prime-brokerage-portfolio-margin-tims-span-rehypothecation-and-trs` 补互链。

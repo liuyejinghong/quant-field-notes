@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **484** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **485** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 154 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 155 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 35 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (330) · `futures` (227) · `crypto-perp` (227) · `multi-asset` (175) · `crypto-spot` (133) · `options` (68) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `prediction-markets` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (130) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (330) · `futures` (227) · `crypto-perp` (227) · `multi-asset` (175) · `crypto-spot` (133) · `options` (68) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (131) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -82,6 +82,7 @@ python3 scripts/kb.py map
 | [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md) | `crypto` | `architecture` | `practitioner` | APFF 把多品种永续因子工厂拆成 4h 因子、8h 决策、7d 调权与 30d 候选四个时间尺度，以预算保留、双重成本晋升、Rank IC 收缩和订单对账防止缺因子时放大风险；文中参数仅为作者原型，不代表实盘收益。 |
 | [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](kb/02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md) | `crypto` | `strategy` | `practitioner` | 币安事件合约是平台定价兑付的二元高/低合约，结构上与平台对赌（10 分钟–1 日到期、下单锁定固定 payout、每日亏损上限 10,000 USDT、仅 App 无 API）；从业者 AI 数浪+RSI 框架未公开可复现成绩，0.8 赔率下盈亏平衡胜率 55.6%。 |
 | [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](kb/02-strategies/crypto/boros-funding-rate-spread-hedging.md) | `crypto` | `strategy` | `practitioner` | Boros 把浮动资金费率换成固定 APR 或两所费率差；四腿锁定跨所费率差，三腿用 Spread 市场表达同一差额，须按同一到期、名义与计费起点逐期算净额并显式扣除全部成本。 |
+| [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](kb/02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md) | `crypto` | `strategy` | `practitioner` | 低流通山寨与盘前永续的“高利差套利”常是针对套利者的猎杀结构：负费率借币做空面临无界逼空与自杀式平仓，指数硬钳位会锁死止损，盘前单机盘靠 ADL 兑现，锁仓循环贷存在队列退出错配。 |
 | [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md) | `crypto` | `strategy` | `practitioner` | 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。 |
 | [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md) | `crypto` | `strategy` | `peer-reviewed` | 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。 |
 | [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md) | `crypto` | `strategy` | `practitioner` | 网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。 |
