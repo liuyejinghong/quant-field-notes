@@ -15,7 +15,7 @@ sources:
   - "nautechsystems/nautilus_trader (LGPL-3.0, develop): docs/integrations/polymarket.md 与 PR #5951（merged 2026-12-19）、#5967（open，Deposit Wallet reservation deadline）（状态截至 2026-12-20）"
   - "Polymarket/ctf-exchange-v2 (BSL-1.1, LICENSE.md, HEAD ccc05960, 2026-04-13): 仅引用仓库结构、MatchType 枚举与许可事实，不摘录源码"
   - "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（小时与日度加密 Up or Down 改用 Chainlink Data Streams 60 秒 TWAP 结算）"
-  - "@0xvacola (2026-12-16), X post 2133102595803611481 / 2133202628641210851（称 5m/15m/4h 结算于 Chainlink 60s TWAP；24h 采集 Binance 与 Chainlink 基差约 \$37–39、未调基差 17.63% 窗口方向不一致、调整后 1.80%）"
+  - "@0xvacola (2026-12-16), X post 2133102595803611481 / 2133202628641210851（称 5m/15m/4h 结算于 Chainlink 60s TWAP；24h 采集 Binance 与 Chainlink 基差约 37–39 美元、未调基差 17.63% 窗口方向不一致、调整后 1.80%）"
   - "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：最后 20 秒反转、最后 5 秒 PM 中价 Brier 0.0014 vs Binance 代理 0.0119）"
   - "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 尾盘 99¢ 限价 vs 市价：限价约 226:1、市价约 89:1 且优势为 0；自述无成交审计）"
   - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"

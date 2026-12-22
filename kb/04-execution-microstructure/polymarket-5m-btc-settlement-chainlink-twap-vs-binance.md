@@ -11,7 +11,7 @@ sources:
   - "crypto.news (@cryptodotnews) (2026-11-18), X post 2123197057296891955（2026-11-18 起小时与日度 Up or Down 市场改用 Chainlink Data Streams 结算，采用 60 秒 TWAP）"
   - "@0xvacola (2026-12-16), X post 2133102595803611481（称 5m/15m/4h 加密 Up/Down 结算于 Chainlink Data Streams 60s TWAP；2026-08-07 从单点快照改 30s TWAP、2026-08-14 改 60s TWAP；BRTI 为 Kalshi/CME 的 60s 均价）"
   - "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：60–25s Binance 代理略优、盘口跟随率 72%–88%；最后 20s 反转，70%–96% TWAP 已锁定，Binance–Chainlink 中位基差约 0.4 bp；最后 5s PM 中价 Brier 0.0014 vs Binance 代理 0.0119，跟随率 9%–44%）"
-  - "@0xvacola (2026-12-16), X post 2133202628641210851（24h Dublin 采集：未调基差的 Binance 比 Chainlink 高约 \$37–39（约 8 bp），5m 窗口结算方向不一致 17.63%，紧窗口 ≤\$25 时 46.15%，基差调整后错误率 1.80%）"
+  - "@0xvacola (2026-12-16), X post 2133202628641210851（24h Dublin 采集：未调基差的 Binance 比 Chainlink 高约 37–39 美元（约 8 bp），5m 窗口结算方向不一致 17.63%，紧窗口 ≤25 美元时 46.15%，基差调整后错误率 1.80%）"
   - "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 最后一分钟 99¢ 限价 vs 市价：限价约 226 胜 1 负、市价吃 99¢ 卖单约 89 胜 1 负且优势为 0；收盘后窗口 4,560 个仅 2 负；作者自述，无成交审计）"
 updated: 2026-12-22
 summary: "Polymarket 加密小时与日度 Up/Down 盘自 2026-11-18 改用 Chainlink 60 秒 TWAP 结算；最后 60 秒 Binance 代理价由领先转为失准（最后 5 秒 Brier 差约 8.5 倍），未调基差时 17.63% 的 5 分钟窗口方向不一致。"
