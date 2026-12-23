@@ -7,10 +7,16 @@ Pure Markdown + Python stdlib (0 dependencies). Works with DeepSeek / Gemini / Q
 **Free forever · No paywall · MITNC-1.0 (No Claude) default (46 adapted upstream portions retain CC BY 4.0).**
 
 > ### Two Ways to Use
-> - **Online Web Edition (Human Reading):** Open **[Quant Field Notes Web](https://liuyejinghong.github.io/quant-field-notes-web/)** — no install needed, with interactive knowledge graph, hover term previews, backlinks, KaTeX math, and instant search.
+> - **Online Web Edition (Human Reading):** Open **[Quant Field Notes Web](https://liuyejinghong.github.io/quant-field-notes-web/)** — no install needed, with interactive knowledge graph, hover term previews, backlinks, KaTeX math, and instant search. *(Note: the 485 field notes on the live site are currently written in Chinese.)*
 > - **AI Agent Extension (This Repo):** Plug into **Antigravity / Cursor / Codex / Pi** (or any Markdown-capable agent) in 30 seconds. Your agent pulls only the top 1–3 relevant modules on demand instead of blowing up the context window.
 
-[Live Web Edition](https://liuyejinghong.github.io/quant-field-notes-web/) · [llms.txt](https://liuyejinghong.github.io/quant-field-notes-web/llms.txt) · [Changelog](CHANGELOG.md) · [Full Index](INDEX.md) · [Style Playbooks](STYLES.md) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [Schema](SCHEMA.md) · [Sources & Licenses](sources/README.md)
+**Quick Navigation:** [Live Web Edition](https://liuyejinghong.github.io/quant-field-notes-web/) · [Glossary (90+ Terms)](kb/01-foundations/glossary.md) ([Web](https://liuyejinghong.github.io/quant-field-notes-web/01-foundations/glossary)) · [Style Playbooks](STYLES.md) · [Full Index](INDEX.md) · [llms.txt](https://liuyejinghong.github.io/quant-field-notes-web/llms.txt) · [Changelog](CHANGELOG.md) · [Schema](SCHEMA.md) · [Sources & Licenses](sources/README.md)
+
+**4 Runnable Agent Skills (Python stdlib, zero dependencies):**
+- **[Ask Ethan](skills/ask-ethan/SKILL.md)** *(Agent Skill)* — gives your AI an on-demand quant library so it answers with cited notes and limitations.
+- **[Ethan Scan](skills/ethan-scan/SKILL.md)** *(Agent Skill)* — inspects real GitHub source code and primary papers before adding anything to the library.
+- **[Ethan Audit](skills/ethan-audit/SKILL.md)** *(Agent Skill)* — checks your backtest results for overfitting before you risk real money.
+- **[Ethan Diagnose](skills/ethan-diagnose/SKILL.md)** *(Agent Skill)* — reads your trade log to pinpoint why a strategy lost money (slippage, stops, regimes).
 
 ---
 
@@ -39,10 +45,10 @@ One clone unlocks the full solo-quant workflow:
 
 | Skill | What it does (in plain English) | Technical backing |
 | :--- | :--- | :--- |
-| **[`ask-ethan`](skills/ask-ethan/SKILL.md)** | **Give your AI a full-market quant brain.** Retrieves only the 1–3 most relevant research modules on demand, with explicit assumptions and limitations, and routes you to the other 3 tools. | Bilingual synonym-expanded BM25 (`scripts/kb.py`), optional `tobi/qmd` hybrid vector search |
-| **[`ethan-scan`](skills/ethan-scan/SKILL.md)** | **Read real source code and papers, not README hype.** Structured 3-stage sweep that inspects GitHub repos, licenses, and primary docs before proposing any new module or merge. | Triage rubric (New / Merge / Reject) + citation anchor lock + independent review |
-| **[`ethan-audit`](skills/ethan-audit/SKILL.md)** | **Check for overfitting before going live.** Feed exported trial-pool period returns, parameter grids, and friction tables to see whether a backtest is real edge or selection bias. | 6-layer stdlib audit: compounding edge, temporal consistency, jackknife/outliers, DSR/PBO/SPA, plateau/cliff, friction stress & transfer |
-| **[`ethan-diagnose`](skills/ethan-diagnose/SKILL.md)** | **Import your trade ledger to dissect real losses.** Separates execution slippage, wick sweeps, dirty fills, and drawdown regimes before you blindly tweak strategy rules. | Pure-stdlib engine: IS reconciliation, MAE/MFE attribution, regime segmentation, Purged K-Fold checks |
+| **[`ask-ethan`](skills/ask-ethan/SKILL.md)** *(Agent Skill)* | **Give your AI a full-market quant brain.** Answers questions using only the 1–3 most relevant research notes on demand, always listing assumptions and limitations. | Keyword search with built-in quant synonyms (`scripts/kb.py`), optional `tobi/qmd` hybrid search |
+| **[`ethan-scan`](skills/ethan-scan/SKILL.md)** *(Agent Skill)* | **Read real source code and papers, not README hype.** Inspects GitHub repos, licenses, and primary docs before proposing any new module or merge. | 3-stage triage (New / Merge / Reject) + citation lock + independent review |
+| **[`ethan-audit`](skills/ethan-audit/SKILL.md)** *(Agent Skill)* | **Check for overfitting before going live.** Feed exported backtest returns and parameter grids to test whether results reflect real edge or lucky tuning. | 6-layer stdlib audit (consistency, outlier checks, DSR/PBO/SPA, plateau stability, friction stress, cross-market transfer) |
+| **[`ethan-diagnose`](skills/ethan-diagnose/SKILL.md)** *(Agent Skill)* | **Import your trade ledger to dissect real losses.** Separates slippage, wick sweeps, bad fills, and losing regimes before you tweak strategy rules. | Pure-stdlib forensics (execution shortfall, MAE/MFE, regime breakdown, purged validation) |
 
 ---
 
