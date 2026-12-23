@@ -5,7 +5,7 @@ description: Sweep a quantitative trading domain or inspect and review any GitHu
 
 # Ethan Scan — 量化知识库领域扫描、源码实读与入库协议
 
-> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久免费开放。**
 > 面向任意 AI Agent 的便携三阶段扩库协议：**Stage 1 存量盘点 + 一手锚点账本 → Stage 2 锚点绑定撰卡 + 统一门禁 → Stage 3 独立只读数学/机制/引文复核**。
 > 所有 Frontmatter、排版、脱敏与引文红线均以仓库根 [SCHEMA.md](../../SCHEMA.md) 为唯一权威定义。
 

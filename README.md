@@ -1,17 +1,17 @@
-# Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 开源底座）
+# Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 免费开放底座）
 
-**AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**  
+**AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久免费开放。**  
 由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **485 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
-> - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Claude Code / Cursor / Codex** 等任意 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
+> - **🤖 给 AI Agent 装上外挂经验库（本仓库）**：适配 **Antigravity / Cursor / Codex / Pi** 等任意通用 Agent，30 秒接入，按需检索最相关的 1–3 张卡片，不塞爆上下文窗口。
 
 [在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/) · [更新日志](CHANGELOG.md) · [完整目录](INDEX.md) · [流派地图](STYLES.md) · [Agent 路由地图](llms.txt) · [Ask Ethan](skills/ask-ethan/SKILL.md) · [Ethan Scan](skills/ethan-scan/SKILL.md) · [Ethan Audit](skills/ethan-audit/SKILL.md) · [Ethan Diagnose](skills/ethan-diagnose/SKILL.md) · [入库规范](SCHEMA.md) · [来源与协议](sources/README.md)
 
 ---
 
-## 为什么做 Quant Field Notes？（一人量化永久开源宣言）
+## 为什么做 Quant Field Notes？（一人量化永久免费开放宣言）
 
 AI 正在把量化的门槛压低到前所未有的程度——**一个人，真的可以系统化地做「一人量化」了。**
 
@@ -19,10 +19,10 @@ AI 正在把量化的门槛压低到前所未有的程度——**一个人，真
 
 1. **经验极度碎片化，且全网充斥二手噪音**：真正有用的工具、论文、微结构规则与实盘踩坑散落在顶刊、上百个 GitHub 仓库和零星复盘里；把网上的重绘指标和 README 复读直接喂给 AI，它只会顺着你的提示词“编出一条漂亮的假回测”。
    **所以这从来不是普通的链接合集（Awesome List）。** 每一张卡片都经过**一手溯源**（追到原始论文、监管文件或逐行实读开源源码）→ **多模型交叉核验、去伪存真、挤干水分** → **强制单列失效方式与反面证据**，压成人类易扫读、AI 低开销精准调用的结构化知识底座；再搭配我在实战研究与复盘中持续打磨的 **4 个成套量化 Skills**，补齐“查经验 → 读源码 → 亏损诊断 → 防过拟合验真”的完整闭环。
-2. **用不上最新海外旗舰模型，一样能打**：很多交易员受限于网络与成本，没有条件使用 Claude 等海外顶级模型。本库坚持**纯 Markdown + 零依赖 Python 标准库**，零海外 API 绑定——**哪怕只用 DeepSeek、Qwen、GLM 等国内主流模型，挂上这座高密度外挂经验库与纯标准库体检引擎，也能显著突破模型自身参数与记忆的限制**。对个人量化研究与轻量系统维护来说，决定下限的从来不是巨型工程框架，而是少踩未来函数、撮合失真和过拟合的暗坑。
+2. **用不上最新海外旗舰模型，一样能打**：很多交易员受限于网络与成本，没有条件使用海外闭源旗舰模型。本库坚持**纯 Markdown + 零依赖 Python 标准库**，零海外 API 绑定——**哪怕只用 DeepSeek、Qwen、GLM 等国内主流模型，挂上这座高密度外挂经验库与纯标准库体检引擎，也能显著突破模型自身参数与记忆的限制**。对个人量化研究与轻量系统维护来说，决定下限的从来不是巨型工程框架，而是少踩未来函数、撮合失真和过拟合的暗坑。
 3. **每个交易员都值得亲手试一次「一人量化」——这甚至先与赚不赚钱无关**：尤其是习惯盘感、容易受情绪牵动的主观交易员。当你第一次把脑海里模糊的判断写成明确规则、拿真实账本跑完亏损归因、直面样本外和多重检验的冷酷数字时，你再也没法用事后记忆欺骗自己——**单是走完这一遍闭环，你对市场、风控和自身交易行为的理解就会出现指数级增长。**
 
-**本项目承诺永久开源（代码 MITNC-1.0 / 文档 CC BY 4.0）**——不设付费墙、不藏私货，愿成为 AI 时代独立交易者的公共基础设施。
+**本项目承诺永久免费开放（代码 MITNC-1.0 · Source-Available / 文档 CC BY 4.0）**——不设付费墙、不藏私货，愿成为 AI 时代独立交易者的公共基础设施。
 
 ### 一人量化 4-Skill 研究闭环
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ## 30 秒接入你的 AI Agent
 
-> **最省事方式（让 Agent 自己装）**：如果你不想手敲命令，直接把下面这句话发给你的 Claude Code / Cursor / Antigravity / Codex：
+> **最省事方式（让 Agent 自己装）**：如果你不想手敲命令，直接把下面这句话发给你的 Antigravity / Cursor / Codex / Pi：
 > *“请帮我把 `https://github.com/liuyejinghong/quant-field-notes.git` 克隆到本地，按它的 README 为当前 AI 工具创建目录并软链 `skills/` 下的全部 4 个 Ethan 量化 Skill（`ask-ethan`、`ethan-scan`、`ethan-audit`、`ethan-diagnose`），然后跑一次 `python3 scripts/kb.py map` 验证安装成功。”*
 
 仓库内置 **4 个成套量化 Skill**（统一收口在 `skills/`，一次克隆全套可用，覆盖“查经验 → 扫库扩充 → 亏损诊断 → 回测验真”完整闭环）：
@@ -72,8 +72,6 @@ ln -sfn "$(pwd)/scripts/kb.py" ~/.local/bin/quant-kb
 # ③ 按你使用的 AI 工具一键挂接全部 4 个 Skill（任选对应工具那一行即可）
 # Antigravity / Gemini
 mkdir -p ~/.gemini/config/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.gemini/config/skills/$s; done
-# Claude Code
-mkdir -p ~/.claude/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.claude/skills/$s; done
 # Cursor
 mkdir -p ~/.cursor/skills && for s in ask-ethan ethan-scan ethan-audit ethan-diagnose; do ln -sfn "$(pwd)/skills/$s" ~/.cursor/skills/$s; done
 # Codex / 通用 .agents 生态
@@ -87,9 +85,9 @@ mkdir -p ~/.agents/skills && for s in ask-ethan ethan-scan ethan-audit ethan-dia
 
 - **Windows（PowerShell）**：必须保留完整克隆后的仓库根目录（**不要**只复制 `skills/ask-ethan/` 子目录，否则无法找到同仓的 `scripts/kb.py` 与 `kb/`）。在仓库根目录用目录联接（Junction，无需管理员权限）挂接即可：
   ```powershell
-  mkdir "$HOME\.claude\skills" -Force
+  mkdir "$HOME\.agents\skills" -Force
   foreach ($s in "ask-ethan","ethan-scan","ethan-audit","ethan-diagnose") {
-    New-Item -ItemType Junction -Path "$HOME\.claude\skills\$s" -Target "$PWD\skills\$s" -Force
+    New-Item -ItemType Junction -Path "$HOME\.agents\skills\$s" -Target "$PWD\skills\$s" -Force
   }
   ```
   如把 Skill 复制到了其他位置，请同时设置环境变量 `$env:QUANT_KB_ROOT = "<你的 quant-field-notes 仓库绝对路径>"`；命令行用 `python scripts\kb.py` 替代 `python3 scripts/kb.py`。
@@ -131,7 +129,7 @@ python3 scripts/kb.py map
    - *“用 ethan-audit 跑一下 `skills/ethan-audit/examples/overfit-guard.toml`，逐层解读 6 层结果”* → 直达 `ethan-audit`
    - *“用 ethan-scan 扫描一下可转债双低策略领域，先出三分流提案再入库”* → 触发 `ethan-scan`
    若看到 Agent 实际调用了 `quant-kb` / `kb.py` 或对应体检脚本，并引用具体卡片与失效边界，即挂接成功。
-2. **让量化项目默认自动触发（推荐）**：在你的量化项目 `AGENTS.md` 或 `CLAUDE.md` 中加一行规则，之后连 `ask Ethan` 都不用每次手动说：
+2. **让量化项目默认自动触发（推荐）**：在你的量化项目 `AGENTS.md` 中加一行规则，之后连 `ask Ethan` 都不用每次手动说：
    > 涉及策略设计、指标排查、回测审计或实盘风控前，先调用 `ask-ethan` 检索经验卡；当已导出成交流水时改规则前先跑 `ethan-diagnose`，已导出回测试验表时调参后必跑 `ethan-audit`。
 3. **后续同步更新**：因为是软链，日后只需在仓库目录执行 `git pull`（若装了 `qmd` 再补跑 `qmd update && qmd embed`），所有 Agent 自动同步最新卡片与工具脚本。
 

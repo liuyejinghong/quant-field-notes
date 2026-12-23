@@ -1,6 +1,6 @@
 # Ethan Diagnose (v0.3.0)
 
-> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久开源。**
+> **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久免费开放。**
 > [Quant Field Notes](../../README.md) `ethan-*` 量化套件组件（原 `trade-autopsy`）：纯 Python 3.11+ 标准库回测与实盘交易亏损诊断引擎。
 
 面向**回测亏损体检**与**实盘亏损复盘**双高频场景的纯标准库量化亏损归因引擎。采用统一 **`schema_version = 2` 三维证据契约**（`signal` / `coverage` / `evidence`）、可重放血缘（`provenance`）、跨工具交接（`handoff`）与三层产物（`brief.json` / `report.json` / `details/*.json`）：
