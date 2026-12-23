@@ -61,3 +61,4 @@ summary: "一句话核心判断（直接渲染进 INDEX.md 与 llms.txt，推荐
    python3 scripts/kb.py gate --changed
    ```
 4. 全部退出码 `0`（0 errors、0 warnings、全部测试通过）并通过独立只读审查后，才允许提交推送。
+5. **默认授权协议**：后续全部新增与修改的代码、原创文档、知识卡及汇编默认适用 `MITNC-1.0`（见 [LICENSE](LICENSE)）；若某篇卡片确需改编自第三方 `CC BY` 等协议资产，须在 `sources` 中明确标注上游来源与原协议，并在 `LICENSE` 上游例外段登记。

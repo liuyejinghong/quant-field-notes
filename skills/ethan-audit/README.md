@@ -62,4 +62,4 @@ python3 -m unittest discover -s tests -v
 
 ## 许可证
 
-与根仓库 [LICENSE](../../LICENSE) 一致：代码与示例（`scripts/`、`tests/`、`examples/`）采用 **MIT + NO CLAUDE License (MITNC-1.0)**；Markdown 与指标目录文档（`SKILL.md`、`README.md`、`references/`）采用 **CC BY 4.0**。
+与根仓库 [LICENSE](../../LICENSE) 一致：全部代码、示例与原创文档（`scripts/`、`tests/`、`examples/`、`SKILL.md`、`README.md`、`references/`）默认采用 **MIT + NO CLAUDE License (MITNC-1.0)**（后续新增与修改亦默认适用）。

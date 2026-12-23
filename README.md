@@ -4,7 +4,7 @@
 
 **485 primary-source quantitative research modules + 4 zero-dependency Python skills.**  
 Pure Markdown + Python stdlib (0 dependencies). Works with DeepSeek / Gemini / Qwen / Cursor / Codex / Pi — no closed-model lock-in.  
-**Free forever · No paywall · Code MITNC-1.0 (No Claude) / Docs CC BY 4.0.**
+**Free forever · No paywall · MITNC-1.0 (No Claude) default (46 adapted upstream portions retain CC BY 4.0).**
 
 > ### Two Ways to Use
 > - **Online Web Edition (Human Reading):** Open **[Quant Field Notes Web](https://liuyejinghong.github.io/quant-field-notes-web/)** — no install needed, with interactive knowledge graph, hover term previews, backlinks, KaTeX math, and instant search.
@@ -163,6 +163,6 @@ Looking for end-to-end learning tracks by quant style (Systematic CTA, Stat Arb,
 
 ## License & Upstream Attribution
 
-- **Code (`scripts/`, `tests/`, `.github/`, `skills/*/scripts/`, `skills/*/tests/`, `skills/*/examples/`):** [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) — Source-Available, free forever, no paywall.
-- **Documentation & Knowledge Cards (`kb/`, `templates/`, `sources/`, Markdown docs under `skills/`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Default License (Code, Original Docs, Cards, Compilation & All Future Changes):** [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) — Source-Available, free forever, no paywall. Covers all code, ~439 original knowledge cards, generated indexes (`INDEX.md`, `STYLES.md`, `llms.txt`, `index.json`), `skills/` (code + docs), all original additions/rewrites in adapted cards, and the repository compilation as a whole.
+- **Upstream Exception (46 adapted cards):** Solely the underlying pre-existing portions originating from [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading) by `@RitOnchain` retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All original additions and restructuring in those 46 cards are licensed under `MITNC-1.0`.
 - **Upstream Attribution:** Adapted and synthesized in full compliance with upstream licenses from [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading) (CC BY 4.0), [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) (MIT), [stefan-jansen/machine-learning-for-trading](https://github.com/stefan-jansen/machine-learning-for-trading) (MIT), [nkaz001/hftbacktest](https://github.com/nkaz001/hftbacktest) (MIT), [je-suis-tm/quant-trading](https://github.com/je-suis-tm/quant-trading) (Apache-2.0), [rolling-panda-san/notebooks](https://github.com/rolling-panda-san/notebooks) (MIT), [pst-group/pysystemtrade](https://github.com/pst-group/pysystemtrade) (GPL-3.0), and others listed in [sources/README.md](sources/README.md).

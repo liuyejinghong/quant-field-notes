@@ -1,23 +1,36 @@
 quant-field-notes
 Copyright (c) 2026 Ethan (liuyejinghong)
 
-This repository uses a dual license:
+This repository is licensed by default under the MIT + NO CLAUDE License (MITNC-1.0) below:
 
-1. CODE: All source code under `scripts/`, `tests/`, `.github/`, `skills/*/scripts/`,
-   `skills/*/tests/`, and `skills/*/examples/` is licensed under the MIT + NO CLAUDE License (MITNC-1.0) below.
+1. DEFAULT LICENSE (CODE, ORIGINAL DOCUMENTATION, KNOWLEDGE CARDS & COMPILATION):
+   All source code, scripts, tests, workflows, examples, indexes (`INDEX.md`,
+   `STYLES.md`, `llms.txt`, `index.json`), templates, `sources/`, `skills/`
+   (both code and Markdown documentation), root documentation, original
+   knowledge cards, all original additions/rewrites/restructuring in adapted
+   cards, and the repository compilation as a whole — including all future
+   additions and modifications by default — are licensed under the MIT + NO
+   CLAUDE License (MITNC-1.0) below.
 
-2. DOCUMENTATION & KNOWLEDGE CARDS: All Markdown files under `kb/`, `templates/`,
-   `sources/`, `skills/`, and root documentation are licensed under the Creative
-   Commons Attribution 4.0 International License (CC BY 4.0):
-   https://creativecommons.org/licenses/by/4.0/
+2. UPSTREAM THIRD-PARTY EXCEPTION (CC BY 4.0):
+   The 46 knowledge cards explicitly marked in their frontmatter `sources` as
+   adapted from `awesome-claude-trading` by @RitOnchain
+   (https://github.com/RitOnchain/awesome-claude-trading) retain the Creative
+   Commons Attribution 4.0 International License (CC BY 4.0,
+   https://creativecommons.org/licenses/by/4.0/) solely with respect to the
+   underlying pre-existing material originating from @RitOnchain. Nothing in
+   this LICENSE purports to restrict rights granted directly by @RitOnchain
+   under CC BY 4.0 to those underlying portions. All original additions,
+   rewrites, verification bounds, formulas, YAML structure, and compilation
+   authored in this repository remain licensed under MITNC-1.0.
 
 Third-Party Attribution:
 - Selected foundational, strategy, risk, backtesting, on-chain, and workflow
-  cards are adapted and restructured from `awesome-claude-trading` by
-  @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading), licensed
-  under CC BY 4.0. All Claude-Code-specific bindings, interactive prompt buttons,
-  and promotional footers have been removed, and content has been reformatted
-  into standardized YAML-frontmatter knowledge cards.
+  cards (46 cards) are adapted and restructured from `awesome-claude-trading`
+  by @RitOnchain (https://github.com/RitOnchain/awesome-claude-trading),
+  licensed under CC BY 4.0. All Claude-Code-specific bindings, interactive
+  prompt buttons, and promotional footers have been removed, and content has
+  been reformatted into standardized YAML-frontmatter knowledge cards.
 - Cited academic papers and public postmortem repositories remain the work of
   their respective authors and are referenced for research synthesis only.
 

@@ -24,7 +24,7 @@ AI 正在把量化的门槛压低到前所未有的程度——**一个人，真
 2. **用不上最新海外旗舰模型，一样能打**：很多交易员受限于网络与成本，没有条件使用海外闭源旗舰模型。本库坚持**纯 Markdown + 零依赖 Python 标准库**，零海外 API 绑定——**哪怕只用 DeepSeek、Qwen、GLM 等国内主流模型，挂上这座高密度外挂经验库与纯标准库体检引擎，也能显著突破模型自身参数与记忆的限制**。对个人量化研究与轻量系统维护来说，决定下限的从来不是巨型工程框架，而是少踩未来函数、撮合失真和过拟合的暗坑。
 3. **每个交易员都值得亲手试一次「一人量化」——这甚至先与赚不赚钱无关**：尤其是习惯盘感、容易受情绪牵动的主观交易员。当你第一次把脑海里模糊的判断写成明确规则、拿真实账本跑完亏损归因、直面样本外和多重检验的冷酷数字时，你再也没法用事后记忆欺骗自己——**单是走完这一遍闭环，你对市场、风控和自身交易行为的理解就会出现指数级增长。**
 
-**本项目承诺永久免费开放（代码 MITNC-1.0 · Source-Available / 文档 CC BY 4.0）**——不设付费墙、不藏私货，愿成为 AI 时代独立交易者的公共基础设施。
+**本项目承诺永久免费开放（默认 `MITNC-1.0 · Source-Available`，仅 46 篇改编卡中的上游基础内容保留 `CC BY 4.0` 例外）**——不设付费墙、不藏私货，愿成为 AI 时代独立交易者的公共基础设施。
 
 ### 一人量化 4-Skill 研究闭环
 
@@ -219,6 +219,6 @@ python3 scripts/kb.py lint --strict
 
 ## 协议与致谢 / License & Attribution
 
-- **代码（`scripts/`、`tests/`、`.github/`、`skills/*/scripts/`、`skills/*/tests/`、`skills/*/examples/`）**：[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)。
-- **文档与知识卡（`kb/`、`templates/`、`sources/`、`skills/` 内 Markdown 文档）**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- **默认协议（代码、原创文档、知识卡、汇编及后续全部新增/修改）**：[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) — 覆盖全部源码、`skills/`（含代码与 Markdown 文档）、索引与门面文档（`README*`、`INDEX.md`、`STYLES.md`、`llms.txt`、`index.json`）、约 439 篇原创卡片、改编卡中的全部原创增量与全库汇编本身。
+- **上游例外（46 篇改编卡基础内容）**：仅明确标注改编自 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（`@RitOnchain`）的 46 篇卡片中源自上游的既有基础内容保留 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；其中的本仓原创增改、重排与核验边界仍适用 `MITNC-1.0`。
 - **上游致谢**：本库在严格遵守原始开源协议前提下，去壳改编并综合提炼自 [awesome-claude-trading](https://github.com/RitOnchain/awesome-claude-trading)（CC BY 4.0）、[tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（MIT）、[stefan-jansen/machine-learning-for-trading](https://github.com/stefan-jansen/machine-learning-for-trading)（MIT）、[nkaz001/hftbacktest](https://github.com/nkaz001/hftbacktest)（MIT）、[je-suis-tm/quant-trading](https://github.com/je-suis-tm/quant-trading)（Apache-2.0）、[rolling-panda-san/notebooks](https://github.com/rolling-panda-san/notebooks)（MIT）、[pst-group/pysystemtrade](https://github.com/pst-group/pysystemtrade)（GPL-3.0）等开源社区资产；完整来源与协议清单见 [sources/README.md](sources/README.md)。
