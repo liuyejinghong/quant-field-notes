@@ -4,7 +4,8 @@
 
 **485 primary-source quantitative research modules + 4 zero-dependency Python skills.**  
 Pure Markdown + Python stdlib (0 dependencies). Works with DeepSeek / Gemini / Qwen / Cursor / Codex / Pi — no closed-model lock-in.  
-**Free forever · No paywall · MITNC-1.0 (No Claude) default (46 adapted upstream portions retain CC BY 4.0).**
+**Free forever · No paywall · MITNC-1.0 (No Claude) default (46 adapted upstream portions retain CC BY 4.0).**  
+*Part of [QuantPort](https://quantport.cloud) — companion to [ChartLoom](https://chart.quantport.cloud) ([live demo](https://chart.quantport.cloud/demo)).*
 
 > ### Two Ways to Use
 > - **Online Web Edition (Human Reading):** Open **[Quant Field Notes Web](https://liuyejinghong.github.io/quant-field-notes-web/)** — no install needed, with interactive knowledge graph, hover term previews, backlinks, KaTeX math, and instant search. *(Note: the 485 field notes on the live site are currently written in Chinese.)*
@@ -162,6 +163,8 @@ Looking for end-to-end learning tracks by quant style (Systematic CTA, Stat Arb,
 | :--- | :--- |
 | **[quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)** (this repo) | Pure Markdown knowledge base + zero-dependency CLI/gate + 4 `ethan-*` quant skills |
 | **[quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web)** · [Live](https://liuyejinghong.github.io/quant-field-notes-web/) | Decoupled Quartz 4 static web reader with auto-linked concepts, interactive graph, backlinks, and `llms.txt` |
+| **[QuantPort](https://quantport.cloud)** | Official QuantPort home for quantitative research tools and products |
+| **[ChartLoom](https://chart.quantport.cloud)** · [Demo](https://chart.quantport.cloud/demo) | Cross-asset AI charting and market research tool |
 | **[ethan-audit](skills/ethan-audit/README.md)** (bundled) | 6-layer overfitting audit engine (merged from standalone `overfit-guard`) |
 | **[ethan-diagnose](skills/ethan-diagnose/README.md)** (bundled) | Trade loss forensics engine (merged from standalone `trade-autopsy`) |
 

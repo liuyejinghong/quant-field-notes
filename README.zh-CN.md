@@ -3,7 +3,7 @@
 # Quant Field Notes · 量化实战知识库（AI Agent 外挂版 & 免费开放底座）
 
 **AI 时代的一人量化公共基础设施：一手溯源、挤干水分、先看清失效边界，永久免费开放。**  
-由实战派量化开发者 **Ethan** 从真实实盘复盘、回测验真与源码实读中持续提炼：收录 **485 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
+由实战派量化开发者 **Ethan** 维护的 **[QuantPort](https://quantport.cloud)** 免费开放量化研究资料库（配套跨资产 AI 看盘与图表研究工具 **[ChartLoom](https://chart.quantport.cloud)** · [在线体验](https://chart.quantport.cloud/demo)）：收录 **485 篇**结构化量化经验卡 + **4 个成套零依赖量化 Agent Skill**，覆盖数理基础、策略因子、回测验真、盘口微结构、风控仓位与历史暴雷复盘——**一份知识底座，同时服务人类深度阅读与 AI Agent 按需调用。**
 
 > ### 🔀 两种打开方式，按需直达
 > - **📖 人类在线阅读（推荐）**：直接打开 **[Quant Field Notes 在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)** — 无需克隆或安装，浏览器即享交互式知识图谱、正文术语悬停预览、反向链接、数学公式与全站秒搜。
@@ -212,6 +212,8 @@ python3 scripts/kb.py lint --strict
 | :--- | :--- |
 | **[quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)**（本仓） | 纯 Markdown 知识底座 + 零依赖 CLI/严格质检门禁 + 4 个成套 `ethan-*` 量化 Skill（`ask-ethan` / `ethan-scan` / `ethan-audit` / `ethan-diagnose`） |
 | **[quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web)** · [在线访问](https://liuyejinghong.github.io/quant-field-notes-web/) | 面向人类阅读的解耦 Quartz 4 静态站：自动内联概念互链、交互式知识图谱与反向链接 |
+| **[QuantPort 官网](https://quantport.cloud)** | QuantPort 量化研究资料与公开产品入口 |
+| **[ChartLoom](https://chart.quantport.cloud)** · [在线体验](https://chart.quantport.cloud/demo) | 跨资产 AI 看盘与图表研究工具 |
 | **[ethan-audit](skills/ethan-audit/README.md)**（内置组件） | 本仓内置的 6 层反过拟合统计验真引擎（原独立仓 `overfit-guard` 已收口合并至本仓维护） |
 | **[ethan-diagnose](skills/ethan-diagnose/README.md)**（内置组件） | 本仓内置的交易亏损病因诊断引擎（原独立仓 `trade-autopsy` 已收口合并至本仓维护） |
 
