@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-24** `[expand]`：完成 **波段出场与单仓状态机定向采矿第一波（1 新建 + 2 双向互链，全库 485 张 → 486 张，`STYLES.md` 100% 覆盖）**：
+  - 新建 1 卡：`risk-adaptive-breakeven-time-decay-and-tagged-exits`（波动率归一化 R 倍数保本、`stoploss_from_open` 杠杆多空非对称换算、`FixedRiskRewardLoss.py` 分母误用 `current_rate` Bug、Zambelli 2016 `arXiv:1609.00869v1` 贝叶斯最大回撤分布止损、ATR 级联时间衰减出场与 `NostalgiaForInfinityX8.py` 多模式 `enter_tag` 单仓状态机协同）。
+  - 互链 2 卡：`risk-stop-loss-geometry-and-tail-cost`、`risk-optimal-stopping-scaling-out-and-single-slot-arbitration`。
+
 - **2026-12-22** `[expand]`：完成 **`suoha888/Trader-Archives`（`@dotyyds1234`）开源归档精选蒸馏（1 新建 + 2 存量增补 + 3 双向互链，全库 484 张 → 485 张，`STYLES.md` 100% 覆盖）**：
   - 新建 1 卡：`strat-crypto-altcoin-arb-traps-and-negative-funding-squeeze`（负费率借币逼空不对称尾险、指数权重偏移与硬溢价钳位锁死、盘前单机盘 ADL 兑现与动态名义膨胀、循环贷退出队列放大与分账对冲孤立强平，附 6 条可执行 Pre-Arb Kill Switch）。
   - 增补 2 卡：`strat-crypto-rwa-stock-perp-weekend-oracle-and-arb`（§5.5 大宗永续换月 Rollover 漂移与资金费盈亏平衡）、`strat-turtle-donchian-breakout`（非线性逆 ATR 压缩期仓位缩放变体与 $2\cdot\text{ATR}_{\text{ref}}$ 跳空风险警示）；`strat-crypto-cross-exchange-funding-arb`、`exec-perp-funding-mark-algorithm-design-and-adl`、`sys-multi-strategy-virtual-subaccounts-attribution-and-internal-netting` 补互链。

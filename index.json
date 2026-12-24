@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "4ed24a7cbf32ddd4",
-  "card_count": 485,
+  "fingerprint": "af8894d97d6572b8",
+  "card_count": 486,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 35
+      "count": 36
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -12787,6 +12787,49 @@
       ]
     },
     {
+      "id": "risk-adaptive-breakeven-time-decay-and-tagged-exits",
+      "title": "自适应保本、级联时间衰减出场与多模式单仓状态机协同",
+      "domain": "05-risk-portfolio",
+      "subdomain": "exit-design",
+      "kind": "strategy",
+      "markets": [
+        "crypto-perp",
+        "multi-asset",
+        "equities"
+      ],
+      "tags": [
+        "breakeven",
+        "trailing-stop",
+        "atr",
+        "time-decay-exit",
+        "state-machine",
+        "bayesian-stop",
+        "regime-gating"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Zambelli, A. E. (2016). *Determining Optimal Stop-Loss Thresholds via Bayesian Analysis of Drawdown Distributions.* arXiv:1609.00869v1 [q-fin.RM] (2016-09-03)",
+        "freqtrade/freqtrade (GPL-3.0, develop) — `freqtrade/strategy/strategy_helper.py::stoploss_from_open` & `stoploss_from_absolute`, `docs/strategy-callbacks.md` (仅提炼数学公式与回调边界，无 GPL 代码摘录)",
+        "freqtrade/freqtrade-strategies (GPL-3.0, main) — `user_data/strategies/FixedRiskRewardLoss.py`, `TrendRiderStrategy.py`, `BreakEven.py` (仅提炼机制与反面 Bug 审计，无 GPL 代码摘录)",
+        "iterativv/NostalgiaForInfinity (GPL-3.0, HEAD 2026-12-24) — `NostalgiaForInfinityX8.py` 多模式 `enter_tag` 分流架构（仅抽象状态机结构，无 GPL 代码摘录）"
+      ],
+      "updated": "2026-12-24",
+      "summary": "固定百分比提前保本在高低波切换时会产生数倍风险尺度错配；通过波动率归一化 R 倍数保本、贝叶斯最大回撤分布止损、ATR 级联时间衰减与多模式 enter_tag 单仓状态机协同，可系统拆解保本洗出、阴跌磨损与子模块冲突。",
+      "path": "kb/05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md",
+      "lines": 133,
+      "headings": [
+        "1. 为什么固定百分比提前保本必然变成“敏感崖”",
+        "1.1 高/低波切换下的等效 R 错配",
+        "1.2 杠杆永续合约的多空非对称换算（`stoploss_from_open`）",
+        "1.3 开源模板真实 Bug 警示（分母误用 `current_rate`）",
+        "2. 贝叶斯最大回撤分布最优追踪止损（Zambelli 2016）",
+        "3. 级联时间衰减出场（应对低波动阴跌磨损）",
+        "4. 多模式 `enter_tag` 单仓状态机协同",
+        "5. 失效方式与局限边界",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-buffering-and-turnover-speed-limit",
       "title": "调仓缓冲区 No-Trade Band 与交易成本“限速规则”",
       "domain": "05-risk-portfolio",
@@ -13810,7 +13853,7 @@
       "updated": "2026-12-20",
       "summary": "止损与分批止盈是带成本的最优停时问题；早段分批止盈等于卖出行情右尾看涨期权，离散监测与跳跃过冲改变真实止损边界，多子规则共享单槽则放大删弱规则的滞后追单偏误。",
       "path": "kb/05-risk-portfolio/optimal-stopping-scaling-out-and-single-slot-arbitration.md",
-      "lines": 127,
+      "lines": 128,
       "headings": [
         "1. 止损与分批止盈的最优停时边界",
         "2. 早段分批止盈的右尾截断与隐性看涨期权",
@@ -14167,7 +14210,7 @@
       "updated": "2026-12-20",
       "summary": "止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。",
       "path": "kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md",
-      "lines": 101,
+      "lines": 102,
       "headings": [
         "1. 四种主流止损几何形制的分布特征",
         "2. 止损宽度、胜率与 Whipsaw（来回打脸）成本",

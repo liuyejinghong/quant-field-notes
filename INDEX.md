@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **485** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **486** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -18,7 +18,7 @@ python3 scripts/kb.py map
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 155 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 35 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 36 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (330) · `futures` (227) · `crypto-perp` (227) · `multi-asset` (175) · `crypto-spot` (133) · `options` (68) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (131) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (331) · `crypto-perp` (228) · `futures` (227) · `multi-asset` (176) · `crypto-spot` (133) · `options` (68) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (132) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -354,6 +354,7 @@ python3 scripts/kb.py map
 | [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md) | `covariance-cleaning` | `concept` | `peer-reviewed` | 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。 |
 | [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md) | `discretionary-practice` | `concept` | `practitioner` | 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。 |
 | [盈利提现纪律与场外本金隔离：反复利归零与交易所余额红线](kb/05-risk-portfolio/profit-withdrawal-and-off-exchange-reserve.md) | `discretionary-practice` | `checklist` | `practitioner` | 高杠杆下满仓复利的终点是零：一次穿仓、一次交易所暴雷或一次情绪失控就清空此前全部收益。把“交易所账面数字”换成不可回撤的场外净值，靠的是战役完结定比提现、场内余额硬上限与场外储备 ≥ 场内风险金三条机械规则。 |
+| [自适应保本、级联时间衰减出场与多模式单仓状态机协同](kb/05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md) | `exit-design` | `strategy` | `empirical` | 固定百分比提前保本在高低波切换时会产生数倍风险尺度错配；通过波动率归一化 R 倍数保本、贝叶斯最大回撤分布止损、ATR 级联时间衰减与多模式 enter_tag 单仓状态机协同，可系统拆解保本洗出、阴跌磨损与子模块冲突。 |
 | [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](kb/05-risk-portfolio/optimal-stopping-scaling-out-and-single-slot-arbitration.md) | `exits` | `concept` | `peer-reviewed` | 止损与分批止盈是带成本的最优停时问题；早段分批止盈等于卖出行情右尾看涨期权，离散监测与跳跃过冲改变真实止损边界，多子规则共享单槽则放大删弱规则的滞后追单偏误。 |
 | [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) | `exits` | `concept` | `empirical` | 止损本身不免费创造 Alpha，而是用胜率与震荡摩擦成本换取右偏分布并截断左尾；不同止损几何形制直接决定策略对假突破与跳空的敏感度。 |
 | [固收与利率组合风险单位：DV01、关键利率久期（KRD）与凸性残差](kb/05-risk-portfolio/fixed-income-risk-units-dv01-krd-convexity.md) | `fixed-income-risk` | `concept` | `peer-reviewed` | 债券 ETF 与国债期货绝不可按名义本金配置：必须以 DV01 对齐基点风险；但总 DV01 为零只防平行移动，非平行曲线扭曲会通过关键利率久期（KRD）暴露产生巨额残差，大冲击下还须计入二阶凸性损益。 |

@@ -160,7 +160,7 @@
 - **波动率刻度与挤压**：[ATR 与五种 OHLC 波动率估计量](kb/09-indicators-factors/atr-and-volatility-estimators.md) · [布林带带宽、肯特纳通道与波动率挤压 Squeeze](kb/09-indicators-factors/bollinger-and-keltner-squeeze.md)
 - **动量与超短均值回归**：[MACD、PPO 与动量震荡指标 Awesome Oscillator](kb/09-indicators-factors/macd-and-awesome-oscillator.md) · [经典 RSI、2 周期 Connors RSI 与日内位置指标 IBS](kb/09-indicators-factors/rsi-connors-and-ibs.md)
 - **量价、广度与拥挤度**：[量价确认与缩量减仓：信息精度、流动性反转与无前视计算](kb/09-indicators-factors/volume-confirmation-and-low-volume-desizing.md) · [VWAP、Anchored VWAP 与机构成交基准偏离](kb/09-indicators-factors/vwap-and-anchored-vwap.md) · [市场广度指标：腾落线 AD、新高新低比与派发日](kb/09-indicators-factors/market-breadth-and-distribution-days.md) · [CFTC COT 持仓报告、多空拥挤度与逆向极值指标](kb/09-indicators-factors/cot-and-sentiment-positioning.md) · [加密合约持仓多空比与主动买盘因子：API 口径、30 天保留窗与空头右尾陷阱](kb/09-indicators-factors/crypto-positioning-and-taker-flow-factors.md)
-- **动态出场**：[抛物线转向 SAR、吊灯止损与动态追踪出场](kb/09-indicators-factors/parabolic-sar-and-chandelier-exit.md) · [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) · [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](kb/05-risk-portfolio/optimal-stopping-scaling-out-and-single-slot-arbitration.md)
+- **动态出场**：[抛物线转向 SAR、吊灯止损与动态追踪出场](kb/09-indicators-factors/parabolic-sar-and-chandelier-exit.md) · [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](kb/05-risk-portfolio/stop-loss-geometry-and-tail-cost.md) · [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](kb/05-risk-portfolio/optimal-stopping-scaling-out-and-single-slot-arbitration.md) · [自适应保本、级联时间衰减出场与多模式单仓状态机协同](kb/05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md)
 
 ### 3.3 价格行为与订单流形式化
 - [威科夫方法论的量化形式化：三大定律、无前视事件与 Phase 标签隔离](kb/09-indicators-factors/wyckoff-methodology-quantitative-formalization.md)

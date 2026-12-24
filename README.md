@@ -2,13 +2,13 @@
 
 # Quant Field Notes — An Institutional Quant Brain for AI Agents
 
-**485 primary-source quantitative research modules + 4 zero-dependency Python skills.**  
+**486 primary-source quantitative research modules + 4 zero-dependency Python skills.**  
 Pure Markdown + Python stdlib (0 dependencies). Works with DeepSeek / Gemini / Qwen / Cursor / Codex / Pi — no closed-model lock-in.  
 **Free forever · No paywall · MITNC-1.0 (No Claude) default (46 adapted upstream portions retain CC BY 4.0).**  
 *Part of [QuantPort](https://quantport.cloud) — companion to [ChartLoom](https://chart.quantport.cloud) ([live demo](https://chart.quantport.cloud/demo)).*
 
 > ### Two Ways to Use
-> - **Online Web Edition (Human Reading):** Open **[Quant Field Notes Web](https://liuyejinghong.github.io/quant-field-notes-web/)** — no install needed, with interactive knowledge graph, hover term previews, backlinks, KaTeX math, and instant search. *(Note: the 485 field notes on the live site are currently written in Chinese.)*
+> - **Online Web Edition (Human Reading):** Open **[Quant Field Notes Web](https://liuyejinghong.github.io/quant-field-notes-web/)** — no install needed, with interactive knowledge graph, hover term previews, backlinks, KaTeX math, and instant search. *(Note: the 486 field notes on the live site are currently written in Chinese.)*
 > - **AI Agent Extension (This Repo):** Plug into **Antigravity / Cursor / Codex / Pi** (or any Markdown-capable agent) in 30 seconds. Your agent pulls only the top 1–3 relevant modules on demand instead of blowing up the context window.
 
 **Quick Navigation:** [Live Web Edition](https://liuyejinghong.github.io/quant-field-notes-web/) · [Glossary (90+ Terms)](kb/01-foundations/glossary.md) ([Web](https://liuyejinghong.github.io/quant-field-notes-web/01-foundations/glossary)) · [Style Playbooks](STYLES.md) · [Full Index](INDEX.md) · [llms.txt](https://liuyejinghong.github.io/quant-field-notes-web/llms.txt) · [Changelog](CHANGELOG.md) · [Schema](SCHEMA.md) · [Sources & Licenses](sources/README.md)
@@ -139,7 +139,7 @@ qmd query "how to reduce adverse selection when market making" -c quant-field-no
 
 ---
 
-## The 9 Research Domains (485 Modules)
+## The 9 Research Domains (486 Modules)
 
 Looking for end-to-end learning tracks by quant style (Systematic CTA, Stat Arb, Market Making, Options & Vol, Crypto & Prediction Markets, Fixed Income, Multi-Factor EMN)? Open **[STYLES.md](STYLES.md)**.
 
@@ -149,7 +149,7 @@ Looking for end-to-end learning tracks by quant style (Systematic CTA, Stat Arb,
 | **Execution, Microstructure & On-Chain** | Market-maker inventory & GLFT/AS quoting, SOR, EMS state machines, latency & D-Limit races, markout/adverse selection, perp funding/mark/ADL engines, HIP-3, US equities T+1/LULD/shorting, HKEX/China futures rules, DeFi lending IRM & looping, LVR/MEV, and prediction market mechanics | 79 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/04-execution-microstructure/) |
 | **Research Systems, Models & Data** | Solo-to-pod architecture, raw-first market data capture, kdb+/object storage TCO, live OMS reconciliation races, virtual subaccounts, event-sourced ledgers, pre-trade risk gateways (15c3-5), capacity ceilings, RL/TSFM empirical boundaries, open-source engine audits (Nautilus, LEAN, HftBacktest, VectorBT, Passivbot, vnpy), and K-line/Pine v6 specs | 75 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/06-research-systems/) |
 | **Indicators & Alpha Factors** | WQ101/Alpha158/GTJA Alpha191, factor neutralization & combination, GP/RL/LLM alpha mining & AST dedup, OFI/Hawkes/Queue-Reactive, Ehlers DSP, Lee-Ready/BVC trade classification, crypto positioning & taker flow, and empirical audits of popular chart patterns & indicators | 47 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/09-indicators-factors/) |
-| **Risk & Portfolio Construction** | Kelly & probabilistic Kelly with withdrawals, volatility drag & rebalancing premium, multi-period MPC convex optimization, discrete lot rounding, HRP/NCO/RMT denoising, prime brokerage portfolio margin & OCC STANS, drawdown circuit breakers, return stacking, and shared-margin concurrency | 35 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/05-risk-portfolio/) |
+| **Risk & Portfolio Construction** | Kelly & probabilistic Kelly with withdrawals, volatility drag & rebalancing premium, multi-period MPC convex optimization, discrete lot rounding, HRP/NCO/RMT denoising, prime brokerage portfolio margin & OCC STANS, drawdown circuit breakers, adaptive breakeven/time-decay exits, return stacking, and shared-margin concurrency | 36 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/05-risk-portfolio/) |
 | **Backtesting & Validation** | 12 engine pitfalls, WFO & CPCV (Purging/Embargo), DSR/PBO/SPA 6-layer audit, trade loss forensics, A-share & LLM PIT temporal contamination, NAV smoothing/unsmoothing, event-study methodology, outlier-dominated right-tail checks, and PEG-Bench forecast-to-action auditing | 29 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/03-backtesting-validation/) |
 | **Foundations & Glossary** | Statistics, time series, VAR/BVAR, Fama-MacBeth/HAC/panel SEs, cointegration/OU/Kalman/GARCH, fractional differentiation, option pricing & rough vol, online learning & concept drift, causal factor investing, and a 90+ term bilingual quant glossary | 28 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/01-foundations/) |
 | **Postmortems & Empirical Case Studies** | Knight Capital, LTCM, Volmageddon, 2010 Flash Crash, Archegos, WTI negative oil, LME nickel, 2022 UK LDI, Crypto 3·12/FTX/LUNA, 2025 JELLY & 10·11 USDe cascade, July 2026 AI momentum crash, Drift V1 vault drain, and falsification logs | 26 | [Browse](https://liuyejinghong.github.io/quant-field-notes-web/07-postmortems-cases/) |

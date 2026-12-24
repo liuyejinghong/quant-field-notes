@@ -99,3 +99,4 @@ $$\Delta \mathbb{E}[r \mid \text{MFE} \ge r_{\text{tp}}] = p_{\text{rev}}(\alpha
 - [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](intraday-prop-risk-dll-flat-overnight-and-session-gating.md)
 - [分批止盈最优停时、跳跃扩散过冲与多子规则单槽仲裁偏误](optimal-stopping-scaling-out-and-single-slot-arbitration.md)
 - [永续合约标记价触发止损的双刃剑：EMA 滞后穿仓、指数成分钳位与触发源切换](../04-execution-microstructure/perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md)
+- [自适应保本、级联时间衰减出场与多模式单仓状态机协同](adaptive-breakeven-time-decay-and-tagged-exits.md)

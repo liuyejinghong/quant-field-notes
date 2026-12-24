@@ -2,6 +2,11 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-24（486 篇）
+
+- **新增（波段出场与单仓状态机定向采矿第一波，1 卡）**：
+  - `risk-adaptive-breakeven-time-decay-and-tagged-exits`：波动率归一化 R 倍数保本与杠杆多空非对称换算、`FixedRiskRewardLoss.py` 分母 Bug 警示、Zambelli (2016) 贝叶斯回撤分布追踪止损、ATR 级联时间衰减出场与多模式 `enter_tag` 单仓状态机协同。
+
 ## Unreleased · 2026-12-22（485 篇）
 
 - **新增（`Trader-Archives` 开源归档精选蒸馏：套利反猎杀，1 卡）**：
