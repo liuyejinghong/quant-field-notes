@@ -12,7 +12,7 @@ sources:
   - "freqtrade/freqtrade (GPL-3.0, develop) — `freqtrade/strategy/strategy_helper.py::stoploss_from_open` & `stoploss_from_absolute`, `docs/strategy-callbacks.md` (仅提炼数学公式与回调边界，无 GPL 代码摘录)"
   - "freqtrade/freqtrade-strategies (GPL-3.0, main) — `user_data/strategies/FixedRiskRewardLoss.py`, `TrendRiderStrategy.py`, `BreakEven.py` (仅提炼机制与反面 Bug 审计，无 GPL 代码摘录)"
   - "iterativv/NostalgiaForInfinity (GPL-3.0, HEAD 2026-12-24) — `NostalgiaForInfinityX8.py` 多模式 `enter_tag` 分流架构（仅抽象状态机结构，无 GPL 代码摘录）"
-updated: 2026-12-24
+updated: 2026-12-25
 summary: "固定百分比提前保本在高低波切换时会产生数倍风险尺度错配；通过波动率归一化 R 倍数保本、贝叶斯最大回撤分布止损、ATR 级联时间衰减与多模式 enter_tag 单仓状态机协同，可系统拆解保本洗出、阴跌磨损与子模块冲突。"
 ---
 
@@ -118,6 +118,8 @@ $$E(r \mid D \le \lceil B_k \rceil) = \sum_{i=1}^{k} E(r \mid D \in B_i)\,P(D \i
 - **级联时间衰减与保本的“右尾税”**：在慢启动趋势、先深度回踩再爆发的标的上，过早保本（如 $< 0.5R$）与过紧的 `4h/8h` 死仓考核会系统性提高胜率表象却截断右尾主升浪利润，并在高摩擦市场放大换手损耗（详参 [止损几何学](stop-loss-geometry-and-tail-cost.md) 与 [分批止盈最优停时与单槽仲裁](optimal-stopping-scaling-out-and-single-slot-arbitration.md)）。
 - **多模式 `enter_tag` 的自由度过拟合**：为每个子标签单独调优一套保本/追踪/时间止损参数会成倍放大搜索空间；上线前必须用样本外/CPCV 与 6 层反过拟合审计验证“按标签分治”是否真正击败“极简统一规则”。
 - **开源实现许可与代码卫生边界**：本卡引用的 `freqtrade`、`freqtrade-strategies` 与 `NostalgiaForInfinity` 均为 **`GPL-3.0`** 协议且部分社区示例存在真实逻辑缺陷（如 §1.3 所述 `FixedRiskRewardLoss.py` 分母 Bug）；任何自研策略应独立编写并逐行复核公式量纲与 `shift(1)` 无前视对齐，切勿直接复制未审计社区模板。
+
+- **关联补充**：关于波动末端“宽吊灯 vs 离散分桶收紧锁利”的跨资产文献（Le Beau / Fonseca 2026 / Viaggi 2026 / Dolvin & Foltice 2023）以及 `ADX > 20` 滞后失效实证，见 [抛物线转向 SAR、吊灯止损与动态追踪出场](../09-indicators-factors/parabolic-sar-and-chandelier-exit.md) 与 [ADX/DMI 与趋势效率](../09-indicators-factors/adx-dmi-and-trend-efficiency.md)。
 
 ## 关联卡片
 

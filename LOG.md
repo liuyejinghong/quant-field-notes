@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-25** `[enrich]`：完成 **定向补强采编（极端高波分段锁利 / `ADX > 20` 滞后失效 / 预测市场一手链上分布与谢林点争议；5 张存量卡合并增补，全库保持 486 张）**：
+  - 方向 1（波动体制出场 & ADX 实证）：`ind-parabolic-sar-and-chandelier-exit`（Le Beau 原典分段收紧与双 ATR 取宽、Fonseca 2026 *Mathematics* Ratcheting Lemma、Viaggi 2026 SSRN 6432558 `0.38 ATR` 噪声地板、Dolvin & Foltice 2023 *JBIS* `1.0–1.5σ` 阈值）、`ind-adx-dmi-and-trend-efficiency`（Formiq 2026 USD/JPY `1,596` 次随机删单对照证伪、Strategy Verdict 2026 BTC 4H 扣费 `ADX` 阈值悬崖）、`risk-adaptive-breakeven-time-decay-and-tagged-exits`（补互链）。
+  - 方向 2（预测市场博弈论与链上实证）：`strat-prediction-market-category-strategies-and-pricing`（Galaxy 2026 2.9M 钱包一手核验：净亏 `$338.9M`、Polytrading 2026 5,900 活跃钱包前 1% 占 `78.5%` / 前 10% 占 `99.4%`、Milgrom & Stokey 1982 无交易定理与速度/薄盘口清单）、`exec-polymarket-arbitrage-negrisk-uma`（WIRED / Decrypt 报道之 2025-03 矿产 `$7M` 与 2025-07 泽连斯基西装 `$237M` 两宗 UMA 谢林点争议案例）。
+
 - **2026-12-24** `[expand]`：完成 **波段出场与单仓状态机定向采矿第一波（1 新建 + 2 双向互链，全库 485 张 → 486 张，`STYLES.md` 100% 覆盖）**：
   - 新建 1 卡：`risk-adaptive-breakeven-time-decay-and-tagged-exits`（波动率归一化 R 倍数保本、`stoploss_from_open` 杠杆多空非对称换算、`FixedRiskRewardLoss.py` 分母误用 `current_rate` Bug、Zambelli 2016 `arXiv:1609.00869v1` 贝叶斯最大回撤分布止损、ATR 级联时间衰减出场与 `NostalgiaForInfinityX8.py` 多模式 `enter_tag` 单仓状态机协同）。
   - 互链 2 卡：`risk-stop-loss-geometry-and-tail-cost`、`risk-optimal-stopping-scaling-out-and-single-slot-arbitration`。

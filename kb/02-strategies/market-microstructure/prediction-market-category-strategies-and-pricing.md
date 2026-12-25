@@ -13,7 +13,10 @@ sources:
   - "Snowberg, E. & Wolfers, J. (2010). *Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions?* Journal of Political Economy, 118(4), 723–746."
   - "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards"
   - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
-updated: 2026-12-22
+  - "Owens, W. / Galaxy Research (2026-10-01). *The Behavior of Polymarket Traders: An Onchain Analysis of 2.9 Million Accounts.* https://www.galaxy.com/insights/research/polymarket-trader-behavior-onchain-analysis-retail-profit-loss-specialization (data curated by Stork)"
+  - "Polytrading (2026-11-10). *38% of sampled Polymarket wallets have positive lifetime profit.* https://polytrading.app/research/share-of-profitable-wallets (5,900 active wallet sample, 2026-10-14)"
+  - "Milgrom, P. R. & Stokey, N. L. (1982). *Information, trade and common knowledge.* Journal of Economic Theory, 26(1), 17–27, DOI: 10.1016/0022-0531(82)90046-1"
+updated: 2026-12-25
 summary: "系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。"
 ---
 
@@ -49,6 +52,21 @@ Jonathan Becker（SSRN 7217640，覆盖 2021-06 至 2025-11-25 已结算且名�
 
 - **体制漂移警示**：该数据在 2023 年底前曾表现为 Taker `+2.0%` / Maker `-2.0%`，直到 2024 Q2 才系统性反转；2024 大选前与选后亦出现显著波动（选前 `-2.9pp` → 选后 `+2.5pp`），表明微观溢价随参与者结构动态演变。
 - **源码级防误读（`Jon-Becker/prediction-market-analysis`）**：精读 `src/analysis/kalshi/maker_vs_taker_returns.py` 发现，脚本中的 Maker 头寸并非观测到的真实做市商账本，而是**由 Taker 成交按互补价镜像合成**（`won = taker_side != result`），因此每笔满足 $\text{won}_m - (1 - p) \equiv -(\text{won}_t - p)$。所谓 **“Maker `+1.12%`”是“Taker `-1.12%`”的零和恒等镜像**，既未扣除做市商真实库存成本与逆向选择，也因每笔等权放大小额单影响——绝不能将其直接等同于“挂单做市稳赚 `+1.12%`”的独立实盘证据。
+
+### 1.2 Polymarket 链上钱包盈亏分布与极端集中度（Galaxy & Polytrading 2026）
+
+| 研究来源与样本 | 关键一手统计 | 重要口径与局限边界 |
+| :--- | :--- | :--- |
+| **Galaxy Research**（Will Owens, 2026-10-01，Stork 整理全历史 `1.27B` 笔订单 / `3.07M` 钱包 / `$82.8B` 名义额） | 按 `<50` 单/活跃日筛出 **2.9M “人类频率散户”**：**`69.2%` 亏损**，总净亏 **`$338.9M`**（3.389 亿美元）；中位仅亏 **`~$3.00`**（P1 `-$4,804` / P99 `+$3,381`）。另 `125,429` 个自动化账户（占 **`4.1%`**）下单占 **`80.8%`**、名义额 **`41%`**，合计盈利 **`+$246.8M`**（差额 `~$92M` 主要为未结算头寸）。 | 按频率而非资金规模区分“散户”；无法合并同一人的多钱包；全历史混杂 2026 年初引入 Taker 费前后的样本。 |
+| **Galaxy 行为与专精拆分** | 亏单中位入场价 **`$0.43`** vs 盈单 **`$0.86`**；输后 30 天内停手率 **`15.2%`** vs 赢后 **`6.1%`**（约 `2.5×`）。`44.1%` 为主题专精（`>60%` 集中在单主题且 `≥5` 市场），整体盈利占比 `28.1%` 略低于通才 `30.4%`（因 `61%` 扎堆体育/政治/文化）；**体育专精最低 `25.1%`**，**金融 `36.8%`**，**科技与科学最高 `41.2%`**（样本较小）。 | “停手”可能只是更换新钱包；亏损者入场价偏低反映 FLB 与散户偏好低价彩票，不能简单解读为“买高价就稳赚”。 |
+| **Polytrading**（2026-11-10，采集 `45,107` 活跃地址随机抽样得 `5,900` 条完整 PnL 序列，截至 2026-10-14） | 生命周期 **`38.1%` 盈利 / `61.8%` 亏损**，中位 **`-$10.46`**、均值 **`$3,780.11`**（P10 `-$1,205.12` / P90 `+$1,089.06`）。**前 1%（59 个钱包）占总盈利 `78.5%`**（合计 `$30,771,093`，为全样本净盈利 `$22,302,638` 的 **`138.0%`**，即其余 99% 合计净亏）；**前 10% 占总盈利 `99.4%`**。累计量 `≥ $1M` 组（446 钱包）盈利比例 **`62.3%`**（中位 `+$6,314.71`），而 `$10k–$100k` 组仅 **`30.9%`**。 | 仅采样单晚活跃流，严重偏重高频大户（榜单前 100 仅 2 个落入抽样）；未剔除做市机器人与多钱包；未核实是否扣费/gas，PnL 序列疑似按市价含未平仓。 |
+
+### 1.3 博弈论实战微结构清单
+
+1. **无交易定理（Milgrom & Stokey, 1982, *JET* 26(1):17–27）何时失效**：在共同先验与纯粹信息不对称的理性人之间，**仅因一方愿意交易就足以让另一方拒绝成交**。预测市场持续成交并转移财富（上述 `$338.9M` 散户净亏 vs `$246.8M` 自动化账户净赚），依赖三类非理性/非信息交易对手：**娱乐与彩票偏好散户**（体育、低价 `YES`）、**对冲需求方**与**误读规则/结算源的滞后参与者**。
+2. **速度博弈（自动化壁垒）**：`4.1%` 自动化账户发出 `80.8%` 订单，决定了新闻/突发事件后的重定价是毫秒至秒级竞争；没有低延迟撤单与数据源接入能力时，在 `0.05` 费率高频盘口主动挂单或吃单，本质是向专业机器人支付逆向选择税。
+3. **薄盘口推动 vs 信息瀑布**：薄盘口大单拉抬未必代表真实私有信息，也可能是制造锚点诱发跟风或利用预言机模糊条款博弈；评估异常跳价前必须核对成交深度、是否伴随一手可验证新闻，以及是否存在跨平台价差套利盘同步修正。
+4. **谢林点与主观结算条款风险**： token 投票类预言机在主观模糊规则上并非客观裁判，真实争议案例与风控准则见 [Polymarket 套利实战与 UMA 争议风险](../../04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md)。
 
 ---
 

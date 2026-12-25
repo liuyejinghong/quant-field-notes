@@ -18,9 +18,12 @@ sources:
   - "@0xvacola (2026-12-16), X post 2133102595803611481 / 2133202628641210851（称 5m/15m/4h 结算于 Chainlink 60s TWAP；24h 采集 Binance 与 Chainlink 基差约 37–39 美元、未调基差 17.63% 窗口方向不一致、调整后 1.80%）"
   - "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：最后 20 秒反转、最后 5 秒 PM 中价 Brier 0.0014 vs Binance 代理 0.0119）"
   - "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 尾盘 99¢ 限价 vs 市价：限价约 226:1、市价约 89:1 且优势为 0；自述无成交审计）"
+  - "WIRED (2025-07-08). *Volodymyr Zelensky’s Clothing Has Sparked a Polymarket Rebellion.* https://www.wired.com/story/volodymyr-zelensky-suit-polymarket-rebellion/ (媒体报道口径)"
+  - "Decrypt (2025-07-09). *Polymarket Rules 'No' on $237M Controversial Bet Over Zelenskyy's Suit.* https://decrypt.co/329210/polymarket-rules-no-237m-bet-zelenskyys (媒体报道口径)"
+  - "Decrypt (2025-03-26). *Polymarket Breaks 'Deafening' Silence on Oracle Manipulation Allegations.* https://decrypt.co/311634/polymarket-allegations-oracle-manipulation (媒体报道口径)"
   - "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
   - "Practitioner public account of resolution-proposal behavior (@polymarketbet, 2026-12-19, https://x.com/polymarketbet/status/2134224053728657847) — 未经独立审计的对手行为机制描述，无链上提案哈希"
-updated: 2026-12-22
+updated: 2026-12-25
 summary: "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。"
 ---
 
@@ -142,6 +145,9 @@ $$\epsilon = q_B - q_A - f_A(q_A) - f_B(1 - q_B) - \text{摩擦}$$
 2. **投票人利益冲突**：DVM 投票者可能持有相关仓位，UMA 代币持有者不等于中立裁判；奖励机制能否压过利益冲突取决于争议规模。
 3. **多周资金锁定**：争议期间不能赎回、不能平仓；锁定期的机会成本（无风险利率 + 不能再部署）必须计入套利边缘，用结算时间的分布而不是名义结算日计算资金占用。
 4. **锁定盘上的“旧标题/旧法令”争议提议与社媒放量出货（从业者未经独立审计的指控，仅作机制提示）**：有从业者公开描述过一条对手行为链：挑已锁定结果的市场 → 挖出不符合 resolution criteria 的旧标题、官员旧法令等素材 → 低价悄悄买入 `Yes` → 提交 `Yes` 结算提议并在大社媒账号造势 → 关注与成交放量、价格上冲 → 在平台澄清前卖出 `Yes` 或用小号转向另一侧 → 平台澄清后价格跌回。该描述未给出链上提案哈希、市场地址或独立审计数据，所涉市场数量与价格幅度均未复核，不得据此断言具体主体操纵或把相关数字当作定量事实。
+5. **公开媒体报道的两宗 UMA 谢林点争议真实案例（媒体报道口径，WIRED / Decrypt）**：
+   - **乌克兰矿产协议市场（2025-03，约 `$7M`）**：合同询问美乌是否在 4 月前达成矿产协议；尽管协议并未达成，且经两次争议复议，UMA 投票仍提前裁定为 `Yes`。Polymarket 在 Discord 称其为“前所未有的情况（unprecedented situation）”且“结算违背用户预期”，但以非市场故障为由拒绝退款补偿（Decrypt 2025-03-26；WIRED 2025-07-08）。
+   - **泽连斯基“是否穿西装”市场（2025-07，成交额逾 `$237M`）**：尽管多家媒体（含 BBC 等）将该着装称为 suit，UMA 最终以“缺乏可信报道共识（consensus of credible reporting）”为由在 7 月 1 日裁定并维持 **`No`**（支持者引用 5 月相似先例，UMA 联创否认存在投票操纵；Decrypt 2025-07-09；WIRED 2025-07-08）。两案共同证明：**主观措辞与代币加权投票组合时，“常识上的谢林点”并不能替代无歧义的客观结算源**。
 
 工程上把"预言机争议"当作与腿风险同等级的一等风险源：对结算规则含糊（措辞依赖主观判断、无明确数据源）的市场不做"无风险"套利；跨平台对冲两边都要读结算源文本。对“结果已无悬念却突然放量、价格急涨”的已锁定市场，先核对 resolution criteria 原文与 UMA 提案/争议状态，不在澄清前追价或充当出货对手盘；此类行情按流动性/叙事风险处理，而不是套利边缘。
 

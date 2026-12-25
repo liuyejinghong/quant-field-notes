@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "fingerprint": "af8894d97d6572b8",
+  "fingerprint": "6b5d886288015819",
   "card_count": 486,
   "domains": {
     "01-foundations": {
@@ -5144,15 +5144,20 @@
         "Bürgi, C., Deng, W. & Whelan, K. T. (2025/2026). *Makers and Takers: The Economics of the Kalshi Prediction Market.* SSRN 5502658 / CESifo Working Paper (2026-01-27)",
         "Snowberg, E. & Wolfers, J. (2010). *Explaining the Favorite-Longshot Bias: Is it Risk-Love or Misperceptions?* Journal of Political Economy, 118(4), 723–746.",
         "Polymarket Official Documentation (docs.polymarket.com, 2026-12-10): trading/fees, programs/maker-rebates, programs/liquidity-rewards",
-        "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+        "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+        "Owens, W. / Galaxy Research (2026-10-01). *The Behavior of Polymarket Traders: An Onchain Analysis of 2.9 Million Accounts.* https://www.galaxy.com/insights/research/polymarket-trader-behavior-onchain-analysis-retail-profit-loss-specialization (data curated by Stork)",
+        "Polytrading (2026-11-10). *38% of sampled Polymarket wallets have positive lifetime profit.* https://polytrading.app/research/share-of-profitable-wallets (5,900 active wallet sample, 2026-10-14)",
+        "Milgrom, P. R. & Stokey, N. L. (1982). *Information, trade and common knowledge.* Journal of Economic Theory, 26(1), 17–27, DOI: 10.1016/0022-0531(82)90046-1"
       ],
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "summary": "系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。",
       "path": "kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md",
-      "lines": 191,
+      "lines": 209,
       "headings": [
         "1. 微观实证基准与源码级防误读",
         "1.1 Kalshi 72.1M 笔成交实证（Becker, 2026 & Bürgi et al., 2025/2026）",
+        "1.2 Polymarket 链上钱包盈亏分布与极端集中度（Galaxy & Polytrading 2026）",
+        "1.3 博弈论实战微结构清单",
         "2. 官方费率与流动性激励约束",
         "2.1 Polymarket 分类费率与激励",
         "2.2 Kalshi 官方费率（2026-07-07 生效）",
@@ -11747,13 +11752,16 @@
         "@0xvacola (2026-12-16), X post 2133102595803611481 / 2133202628641210851（称 5m/15m/4h 结算于 Chainlink 60s TWAP；24h 采集 Binance 与 Chainlink 基差约 37–39 美元、未调基差 17.63% 窗口方向不一致、调整后 1.80%）",
         "@Oliver_Asyou (2026-12-16), X post 2133186982708682864（按 seconds_to_close 分段 Brier 实测：最后 20 秒反转、最后 5 秒 PM 中价 Brier 0.0014 vs Binance 代理 0.0119）",
         "@xmayeth (2026-11-16), X post 2122349620151877851（5m BTC 尾盘 99¢ 限价 vs 市价：限价约 226:1、市价约 89:1 且优势为 0；自述无成交审计）",
+        "WIRED (2025-07-08). *Volodymyr Zelensky’s Clothing Has Sparked a Polymarket Rebellion.* https://www.wired.com/story/volodymyr-zelensky-suit-polymarket-rebellion/ (媒体报道口径)",
+        "Decrypt (2025-07-09). *Polymarket Rules 'No' on $237M Controversial Bet Over Zelenskyy's Suit.* https://decrypt.co/329210/polymarket-rules-no-237m-bet-zelenskyys (媒体报道口径)",
+        "Decrypt (2025-03-26). *Polymarket Breaks 'Deafening' Silence on Oracle Manipulation Allegations.* https://decrypt.co/311634/polymarket-allegations-oracle-manipulation (媒体报道口径)",
         "Kalshi Official Fee Schedule (effective 2026-07-07), https://kalshi.com/docs/kalshi-fee-schedule.pdf",
         "Practitioner public account of resolution-proposal behavior (@polymarketbet, 2026-12-19, https://x.com/polymarketbet/status/2134224053728657847) — 未经独立审计的对手行为机制描述，无链上提案哈希"
       ],
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "summary": "Polymarket 套利的门槛不在看见 ΣP≠1，而在 n 条腿的成交与赎回路径、neg_risk 签名域、按价格建模的费用曲线和 UMA 预言机争议；NegRisk 互补、跨平台对冲、LLM 语义组合三类玩法死法各异。",
       "path": "kb/04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md",
-      "lines": 215,
+      "lines": 221,
       "headings": [
         "1. 二元拆分 / 合并与 NegRisk 多结局荷兰账本",
         "1.1 二元互补：原子的是支付，不是时间",
@@ -12813,10 +12821,10 @@
         "freqtrade/freqtrade-strategies (GPL-3.0, main) — `user_data/strategies/FixedRiskRewardLoss.py`, `TrendRiderStrategy.py`, `BreakEven.py` (仅提炼机制与反面 Bug 审计，无 GPL 代码摘录)",
         "iterativv/NostalgiaForInfinity (GPL-3.0, HEAD 2026-12-24) — `NostalgiaForInfinityX8.py` 多模式 `enter_tag` 分流架构（仅抽象状态机结构，无 GPL 代码摘录）"
       ],
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "summary": "固定百分比提前保本在高低波切换时会产生数倍风险尺度错配；通过波动率归一化 R 倍数保本、贝叶斯最大回撤分布止损、ATR 级联时间衰减与多模式 enter_tag 单仓状态机协同，可系统拆解保本洗出、阴跌磨损与子模块冲突。",
       "path": "kb/05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md",
-      "lines": 133,
+      "lines": 135,
       "headings": [
         "1. 为什么固定百分比提前保本必然变成“敏感崖”",
         "1.1 高/低波切换下的等效 R 错配",
@@ -19501,18 +19509,21 @@
       "sources": [
         "Wilder, J. W. (1978), New Concepts in Technical Trading Systems (DMI/ADX)",
         "Kaufman, P. J. (1995), Smarter Trading (Efficiency Ratio)",
-        "wukan1986/ta_cn (MIT) — ADX/DMI 工程对齐实现"
+        "wukan1986/ta_cn (MIT) — ADX/DMI 工程对齐实现",
+        "Formiq / Yuichi Saiki (2026-09-10). *Evidence: Does gating entries on ADX or on the slope of a moving average remove losing trades?* https://formiq.jp/evidence/false-signal-filters (USD/JPY 2024–2025, 1,596 runs with random-drop control)",
+        "Strategy Verdict (2026-07-23). *ADX / DMI Crossover Strategy Backtest: the Trend Gauge That Enters the Trend Too Late.* https://strategyverdict.com/adx-dmi-crossover-backtest/ (Binance spot 2024–2026, 0.06%/side fee)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-25",
       "summary": "ADX 与效率比 ER 剥离方向本身、专门度量趋势“纯度”与信噪比；核心价值在于作为行情状态门控（Regime Filter）切换趋势与震荡子策略，而非直接开仓。",
       "path": "kb/09-indicators-factors/adx-dmi-and-trend-efficiency.md",
-      "lines": 72,
+      "lines": 90,
       "headings": [
         "1. 核心公式与物理含义",
         "A. Wilder DMI / ADX（标准 $n=14$）",
         "B. 考夫曼效率比（Efficiency Ratio, ER）",
         "2. 实战用法与参数边界",
         "3. 失效方式与反面证据",
+        "4. `ADX > 20` 震荡过滤的滞后失效实证反例",
         "关联卡片"
       ]
     },
@@ -20842,19 +20853,23 @@
       "evidence": "practitioner",
       "sources": [
         "Wilder, J. W. (1978), New Concepts in Technical Trading Systems (Parabolic SAR)",
-        "Le Beau, C. — Chandelier Exit ATR trailing stop methodology",
-        "Faith, C. (2007), Way of the Turtle — Exit dispersion & MAE/MFE trade-offs"
+        "Le Beau, C. — *The Chandelier Exit technique* (ATR trailing stop & profit-tightening bulletins)",
+        "Faith, C. (2007), Way of the Turtle — Exit dispersion & MAE/MFE trade-offs",
+        "Fonseca, X. (2026). *Point-in-Time Backtesting of Momentum-Trend Equity Strategies: A Formal Bias Taxonomy, ATR Trailing Stop Analysis, and Investor-Experience Metrics.* Mathematics 14(12):2182, DOI: 10.3390/math14122182 (2026-06-17)",
+        "Viaggi, S. (2026). *Volatility Scaled Trailing Stops: Evidence for a Structural Relationship Between Stop Distance and Market Noise.* SSRN 6432558 (2026-03-15, abstract-level verification)",
+        "Dolvin, S. D. & Foltice, B. (2023). *Exploring the Effectiveness of Trailing Stop-Loss Strategies for Individual Investors.* Journal of Beta Investment Strategies, DOI: 10.3905/jbis.2023.1.025 (2023-01-19, abstract-level verification)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-25",
       "summary": "对比加速抛物线追踪止损（Parabolic SAR）与基于最高/最低价锚定的吊灯止损（Chandelier Exit）；两者均用于趋势持仓的动态离场，但 SAR 的时间加速因子在慢牛中易过早洗出。",
       "path": "kb/09-indicators-factors/parabolic-sar-and-chandelier-exit.md",
-      "lines": 71,
+      "lines": 96,
       "headings": [
         "1. 数学定义与追踪机制",
         "A. 抛物线转向（Parabolic SAR）",
         "B. 吊灯止损（Chandelier Exit）",
         "2. 实战用法与参数边界",
         "3. 失效方式与反面证据",
+        "4. 波动体制分桶锁利与大类资产追踪止损实证",
         "关联卡片"
       ]
     },

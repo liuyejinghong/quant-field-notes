@@ -2,6 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-25（486 篇）
+
+- **优化（定向补强：极端高波锁利 / ADX 滞后失效 / 预测市场链上与谢林点，5 张存量卡）**：`ind-parabolic-sar-and-chandelier-exit`（Le Beau 分段收紧 + Fonseca 2026 棘轮引理 + Viaggi 2026 `0.38 ATR` 噪声地板 + Dolvin & Foltice 2023）、`ind-adx-dmi-and-trend-efficiency`（Formiq 2026 `1,596` 次回测 / `1,348` 次对比随机删单对照与 BTC 4H ADX 悬崖）、`risk-adaptive-breakeven-time-decay-and-tagged-exits`（互链）、`strat-prediction-market-category-strategies-and-pricing`（Galaxy 2026 2.9M 钱包净亏 `$338.9M`、Polytrading 5,900 钱包集中度、Milgrom & Stokey 1982）、`exec-polymarket-arbitrage-negrisk-uma`（矿产 `$7M` 与西装 `$237M` 两宗 UMA 争议案例）。
+
 ## Unreleased · 2026-12-24（486 篇）
 
 - **新增（波段出场与单仓状态机定向采矿第一波，1 卡）**：
