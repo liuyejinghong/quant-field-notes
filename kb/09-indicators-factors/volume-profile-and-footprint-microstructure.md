@@ -13,7 +13,10 @@ sources:
   - "zadescoxp/order-flow-mcp (Apache-2.0) — Multi-Venue Spot/Perp CVD, OI Regime, Heuristic Absorption/Iceberg & Liquidation Map Code Audit"
   - "TradingView Lower-Timeframe Approximation vs Native Tick Tape Microstructure Notes"
   - "ViperQ: Order Flow Pattern Recognition via Auction Market Theory for Reinforcement Learning Trading (2026), arXiv:2609.13825v1, https://arxiv.org/abs/2609.13825"
-updated: 2026-12-19
+  - "Cont, R., Kukanov, A. & Stoikov, S. (2014). *The Price Impact of Order Book Events.* Journal of Financial Econometrics, 12(1), 47–88."
+  - "Cont, R., Cucuringu, M. & Zhang, C. (2022). *Price Impact of Order Flow Imbalances: Multi-level, Cross-asset and Forecasting.* arXiv:2112.13213v2 (Nasdaq ITCH/LOBSTER top 100 S&P 500, 2017–2019)"
+  - "Fortuna, H. / Trading Edge Journal (2026-11-26). *Does Order Flow Trading Work? Absorption, Delta and Big Trades, Tested.* https://tradingedgejournal.com/blog/does-order-flow-trading-work/ (practitioner pre-registered empirical test, CME ES/NQ 2025–2026 ticks)"
+updated: 2026-12-25
 summary: "按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。"
 ---
 
@@ -49,7 +52,7 @@ Footprint 将单根 K 线内部每个价位拆分为 **主动卖（Bid 成交，
 
 - **对角线失衡（Diagonal Imbalance）**：比较价位 $p_k$ 的主动买与价位 $p_{k-1}$ 的主动卖（例如比值 $\ge 300\%$ 且绝对量过阈值），连续 3 档以上称为 **Stacked Imbalance**，代表短时单边扫单冲击。
 - **被动吸收（Absorption）**：价位极值出现巨额单边吃单量，但价格无法继续推进且 K 线收回，反映冰山限价单承接。
-- **尾端衰竭（Unfinished Auction / Exhaustion）**：高/低点极值价位的主动吃单量骤减至接近零，往往意味着顺势追单意愿枯竭。
+- **尾端衰竭（Exhaustion）与未完成拍卖（Unfinished Auction）**：两者方向定义不同——“衰竭”指极值价位单侧主动吃单量骤减至接近零（如 `0 × 12`）；订单流软件里通常称极值价位**双侧均有成交**（如 `3 × 12`）为“未完成拍卖”（仅属图表标记，不代表交易所存在必回补挂单）。
 
 | 实现路径 | 数据源 | 适用场景与局限 |
 |---|---|---|
@@ -86,6 +89,24 @@ Footprint 将单根 K 线内部每个价位拆分为 **主动卖（Bid 成交，
 2. **K 线 `(H+L+C)/3` 单桶归属失真**：用 K 线 `(H+L+C)/3` 典型价把整根 K 线成交量全部塞进单一价格桶，会在长影线或急拉急跌 Bar 中严重歪曲真实筹码分布；严谨回测必须使用逐笔成交按真实成交价聚桶，不能拿 OHLCV 平均价近似替代。
 3. **当日静态 POC 的前视泄露**：当日最终静态 POC/VAH/VAL 只有收盘后才确定；若回测用当日静态 POC 回归交易盘中价格，属于严重前视泄露。盘中只能使用截至 $t$ 时刻的 Developing POC/VA，或前一日已收盘的静态 VA。
 4. **紧止损相对往返成本的几何死锁**：在高波动品种上，若往返成本占常态波动的比例较高而止损设得过紧，止损被随机噪声频繁触发后即使方向判断正确也难以覆盖往返成本；只有把止损放宽到与常态波动及往返成本匹配的量级，才可能保留正期望。该几何关系只说明紧止损与高往返成本叠加的不利结构，不得当作实证夏普依据。
+
+---
+
+## 6. 足迹图形态预注册实证证伪与经典 OFI 包含关系
+
+1. **与经典 OFI 的统计包含关系**：Cont、Kukanov 与 Stoikov（2014, *JFEC* 12(1):47–88）建立的 L1 OFI 统一计入**限价新增、撤单与市价成交**；Cont、Cucuringu 与 Zhang（2022, `arXiv:2112.13213v2`，Nasdaq 前 100 标的 2017–2019）进一步证实多档集成 OFI（PCA）样本内外解释力更强。相较之下，Footprint 足迹图只观测**已成交的主动吃单流**，丢失了关键的盘口挂撤单队列信息，本质上是完整 OFI 的有损投影。
+2. **CME ES/NQ 真实逐笔预注册检验（Trading Edge Journal / Hank Fortuna, 2026-11-26，practitioner 实证）**：使用带真实交易所 aggressor 标记的 ES/NQ 逐笔与订单簿（ES 2025-11 至 2026-02、Delta 背离 2025-03 至 2026-09 共 263 交易日、失衡带 2026-03 至 2026-08），提前锁定定义/对照组/通过线、Discovery/Holdout 切分与 Benjamini–Hochberg 多重检验校正（模拟交易计往返 `1.5 ticks`）：
+
+| 足迹图形态 | 实测定义与样本 | 对照组结果（vs 无形态/随机） | 关键发现 |
+| :--- | :--- | :--- | :--- |
+| **被动吸收（Absorption）** | 单价位 30s 主动量达前 0.1%（ES ≈230 手 `810` 事件；NQ ≈24 手 `1,555` 事件）且未突破 | ES `-0.22 ticks`（CI `[-0.98, +0.60]`）；NQ `-1.02 ticks`（CI `[-5.9, +3.1]`） | **不预测反转方向**（反转率 `46%–55%` 与安静横盘无异），**仅预测后续波动幅度放大**（NQ 60s 双向波动 `38/41` vs `19/19 ticks` ≈ `2×`） |
+| **冰山单（Icebergs）** | 成交 `≥2×` 最大可见挂单且补单 `≥2` 次（ES `1,960` / NQ `356` 事件） | ES `+0.05 ticks`；NQ `-1.94 ticks` | 置信区间均跨零（Null） |
+| **堆叠失衡（Stacked Imbalance）** | ES 2m 柱连续失衡带（含扫高低阈值） | 回踩反应率 **`29.1%`** vs 随机等宽带 **`28.7%`**（调低 `28.5%` / 调高 `27.0%`） | 4 项预注册全 Null；早期测试失衡线反转 `43.0%` vs 空气随机线 `42.9%` |
+| **Delta 背离与大单（Big Prints）** | ES `263` 日 Delta 背离；`≥100` 手/500ms 同向大单（约 `13,700` 笔） | 背离 **`0/27`** 格通过；大单扣费均值为负 | 无法跑赢动量匹配基准 |
+
+3. **分档合并宽度（Tick Grouping）敏感性与“未完成拍卖”实证缺口**：
+   - 依 §2 双侧非零定义（以高点为例），将相邻价位合并显示时，极值价位原本单侧为零的档位（如 `0 × 12`）与次档量（如 `3 × 5`）相加后会变成双侧有量（`3 × 17`），既可能**人为拼出伪“未完成拍卖”**，也会掩盖原本单侧衰竭的微结构信息（属算术定义后果，非额外实证断言）；使用前必须核对软件定义与 tick 分组设置。
+   - **局限与空白**：上述 ES/NQ 逐笔检验历史仅数月（远短于 16 年价格研究），且目前公开文献仍缺针对“未完成拍卖”以及加密 `aggTrades` 全样本扣费加队列位置的独立同行评审检验；实盘不可把上述图表形态当作独立方向性开仓信号。
 
 ## 关联卡片
 

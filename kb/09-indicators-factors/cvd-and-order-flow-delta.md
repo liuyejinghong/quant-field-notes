@@ -11,7 +11,11 @@ sources:
   - "Easley, D., López de Prado, M., & O'Hara, M. (2012), Flow Toxicity and Liquidity in a High-Frequency World (VPIN)"
   - "Donier, J. & Bouchaud, J.-P. (2015), Why Do Markets Crash? Bitcoin Data Offers Unprecedented Insights, PLOS ONE 10(10):e0139356, https://doi.org/10.1371/journal.pone.0139356"
   - "Practitioner order-flow & perp-vs-spot CVD divergence studies"
-updated: 2026-12-21
+  - "Silantyev, E. (2019). *Order flow analysis of cryptocurrency markets.* Digital Finance 1, 191–218, DOI: 10.1007/s42521-019-00007-w (abstract-level verification)"
+  - "Doan, B. H. & Vo, D. H. (2025). *The interconnection between net buying pressures in derivatives and spot markets.* The British Accounting Review, 101702, DOI: 10.1016/j.bar.2025.101702 (2025-07-01, Binance spot/futures + Deribit options 2019-01 to 2022-12)"
+  - "Anastasopoulos, A., Gradojevic, N., Liu, F., Maynard, A. & Tsiakas, I. (2024). *Order Flow and Cryptocurrency Returns.* SSRN 5020002 (2024-11-12, abstract-level verification)"
+  - "Lim, B. C. (2026). *Binance Leads, but Some Wallets Anticipate: Wallet-Level Cross-Venue Informed Flow in BTC Perpetual Futures.* SSRN 6993378 (2026-06-25, abstract-level verification)"
+updated: 2026-12-25
 summary: "Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。"
 ---
 
@@ -102,6 +106,15 @@ print("sqrt(2)-1 =", round((math.sqrt(2) - 1) * 100, 2), "% ; sqrt(5)-sqrt(4) ="
 - 逐笔源必须校验 `isBuyerMaker` 方向语义（主动买 vs 主动卖在不同交易所定义可能相反）；
 - 回测与实盘统一采用相同窗口的滚动净 Delta 占比，严禁直接对比跨品种绝对 CVD 数值。
 - 极端行情下必须与持仓量（OI）变化联动判别，区分主动建仓与被动强平踩踏。
+
+---
+
+## 5. 跨市场订单流实证：永续 vs 现货 vs 期权预测力衰减与 ΔOI 联合归因缺口
+
+1. **成交失衡 vs 聚合 OFI（Silantyev, 2019, *Digital Finance* 1:191–218，摘要级）**：基于 BitMEX `XBTUSD` 逐笔与报价数据，加密市场中**成交失衡（Trade Flow Imbalance）对当期价格变动的解释力优于聚合订单簿失衡（OFI）**；在足够长的时间间隔上价格变动与失衡呈强线性关系。低深度与低更新到达率是加密市场区别于传统资产的核心微结构特征。
+2. **小时级跨市场预测力快速衰减（Doan & Vo, 2025, *The British Accounting Review* 101702）**：基于 2019-01 至 2022-12 Binance 现货/期货（futures，BTCUSDT/ETHUSDT）与 Deribit 期权小时级数据（BTC/ETH），现货与期货主动买卖失衡（`SImb` / `FImb`）对 **`t+1` 小时收益显著为正、对未来 IV/RV 变化显著为负**（BTC 期货失衡对 RV 回归除外）；**但前推至 `t+2` 与 `t+5` 小时即普遍衰减为统计不显著，调整后 $R^2$ 逼近 0**。极端失衡交互项下：BTC 现货极端正失衡强化 ATM 期权正向收益预测力，而期货极端负失衡下方向反转；ETH 期权失衡的方向预测力则基本被现货与期货失衡吸收。
+3. **全球法币订单流与钱包异质性（摘要级）**：Anastasopoulos 等（2024, SSRN 5020002）用 11 种法币计价全球订单流发现其对加密横截面收益的样本外预测力强于宏观基本面（非线性模型尤甚）；Lim（2026, SSRN 6993378，2026-05-25 至 06-22）在 Binance 与 Hyperliquid BTC 永续对照中发现，场所级 Binance 全面领先，但“场所平均为跟随者”掩盖了少数具有样本外持续领先性（`2/5/10s`）的先知钱包。
+4. **文献公开缺口声明（币本位 ΔOI 联合归因）**：截至目前，公开同行评审文献仍**缺乏“币本位/张数 ΔOI（剔除美元计价漂移）× 现货/永续 CVD × 真实强平流”三元联合在 Binance/Bybit `1m–4H` 尺度上的大样本扣费样本外归因表**。上述 `Doan & Vo (2025)` 仅覆盖小时级现货/期货/期权失衡，实盘使用“币本位 ΔOI × CVD × 强平流”四象限时须自行在历史归档上做严格因果样本外检验，并防跨所套保与 Carry 建仓污染。
 
 ---
 

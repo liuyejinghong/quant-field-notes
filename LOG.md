@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-25** `[enrich]`：完成 **订单流微结构 3 项一手顶刊/实证缺口增补（3 张主卡合并，全库保持 486 张；未收录社媒科普原帖）**：
+  - `ind-cvd-and-order-flow-delta`（Silantyev 2019 *Digital Finance*、Doan & Vo 2025 *BAR* `t+1`→`t+2/5h` 衰减、Anastasopoulos et al. 2024 SSRN 5020002、Lim 2026 SSRN 6993378 钱包异质性，并标注公开文献尚缺币本位 ΔOI 三元大样本表）。
+  - `ind-volume-profile-and-footprint-microstructure`（Cont–Kukanov–Stoikov 2014 *JFEC* & Cont–Cucuringu–Zhang 2022 `arXiv:2112.13213v2` 包含关系；Fortuna / Trading Edge Journal 2026 ES/NQ 预注册检验：Absorption / Iceberg / Stacked Imbalance / Delta 背离全 Null 且 Absorption 仅预测 `~2×` 波动放大；合并价位伪“未完成拍卖”）。
+  - `strat-crypto-liquidation-cascade-reversal`（Lim 2026 SSRN 6847019 Hawkes 谱半径 `0.81` 与 BTC `~1m` 均值回归 vs 小币异质；Guo 2026 ACM Mark Price `140s` 缓冲仅延后不阻止、`98%` 仍强平、静默复苏 `55` 分钟；Lim 2026 *JFDA* 1(2):54–68 DOI `10.34900/jfda.v1i2.1395` 两阶段恢复与 4/5 合约深度萎缩 `66%–79%`；Lim 2026 *IJBC* 2025-10-10 解剖）。
+
 - **2026-12-25** `[enrich]`：完成 **定向补强采编（极端高波分段锁利 / `ADX > 20` 滞后失效 / 预测市场一手链上分布与谢林点争议；5 张存量卡合并增补，全库保持 486 张）**：
   - 方向 1（波动体制出场 & ADX 实证）：`ind-parabolic-sar-and-chandelier-exit`（Le Beau 原典分段收紧与双 ATR 取宽、Fonseca 2026 *Mathematics* Ratcheting Lemma、Viaggi 2026 SSRN 6432558 `0.38 ATR` 噪声地板、Dolvin & Foltice 2023 *JBIS* `1.0–1.5σ` 阈值）、`ind-adx-dmi-and-trend-efficiency`（Formiq 2026 USD/JPY `1,596` 次随机删单对照证伪、Strategy Verdict 2026 BTC 4H 扣费 `ADX` 阈值悬崖）、`risk-adaptive-breakeven-time-decay-and-tagged-exits`（补互链）。
   - 方向 2（预测市场博弈论与链上实证）：`strat-prediction-market-category-strategies-and-pricing`（Galaxy 2026 2.9M 钱包一手核验：净亏 `$338.9M`、Polytrading 2026 5,900 活跃钱包前 1% 占 `78.5%` / 前 10% 占 `99.4%`、Milgrom & Stokey 1982 无交易定理与速度/薄盘口清单）、`exec-polymarket-arbitrage-negrisk-uma`（WIRED / Decrypt 报道之 2025-03 矿产 `$7M` 与 2025-07 泽连斯基西装 `$237M` 两宗 UMA 谢林点争议案例）。

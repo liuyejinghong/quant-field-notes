@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "fingerprint": "6b5d886288015819",
+  "fingerprint": "cca60cbf66e98d7e",
   "card_count": 486,
   "domains": {
     "01-foundations": {
@@ -1937,12 +1937,16 @@
         "Brunnermeier, M. K. & Pedersen, L. H. (2009). *Market Liquidity and Funding Liquidity.* Review of Financial Studies (杠杆螺旋理论基础).",
         "CoinGlass Legend Indicators Documentation (2026-12-17), https://www.coinglass.com/legend/indicators/liquidation-heatmap",
         "Bybit Wiki (2026-12-17), How to Read a BTC Liquidation Map, https://www.bybit.com/en/wiki/article/how-to-read-a-btc-liquidation-map-in-5-steps/",
-        "dima (@dima_quant) (2026-12-09), X thread 2130793630164291650 (practitioner self-report; 21 个历史事件、非预测)"
+        "dima (@dima_quant) (2026-12-09), X thread 2130793630164291650 (practitioner self-report; 21 个历史事件、非预测)",
+        "Lim, B. C. (2026). *Liquidation-Aware Market Making in Perpetual Futures: Optimal Quoting under a Self-Exciting Forced-Liquidation Process, and an Empirical Test of Its Premise.* SSRN 6847019 (2026-05-29, abstract-level verification)",
+        "Guo, Y. (2026). *A Decaying Buffer: How Median-of-Three Mark Pricing Retimes Liquidation on a Decentralized Perpetual Exchange.* ACM, DOI: 10.1145/3858063.3858907 (2026-11-14, Hyperliquid 394-day archive & 2025-10-10 snapshot)",
+        "Lim, B. C. (2026). *Two-Regime Liquidity Recovery After a Perpetual Futures Liquidation Cascade: Evidence from Hyperliquid and the October 10, 2025 Event.* The Journal of FinTech and Digital Assets, 1(2), 54–68, DOI: 10.34900/jfda.v1i2.1395 / SSRN 6636998 (abstract-level verification, Hyperliquid 2025-10-10 92-day L2 panel)",
+        "Lim, B. C. (2026). *Anatomy of a crypto cascade: minute-level evidence from the October 2025 crash.* IJBC, DOI: 10.1504/ijbc.2026.157782 (abstract-level verification)"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-25",
       "summary": "利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。",
       "path": "kb/02-strategies/crypto/crypto-liquidation-cascade-reversal.md",
-      "lines": 83,
+      "lines": 98,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -1952,6 +1956,7 @@
         "4. 数据需求",
         "失效方式与反面证据",
         "强平热力图与链上公开仓位的口径边界（增补）",
+        "强平级联的分钟级实证：均值回归 vs 深度萎缩与 Mark Price 延迟边界（2026）",
         "BTC 投降日历史基准率（practitioner 自述，非预测）",
         "关联卡片"
       ]
@@ -19989,18 +19994,23 @@
       "sources": [
         "Easley, D., López de Prado, M., & O'Hara, M. (2012), Flow Toxicity and Liquidity in a High-Frequency World (VPIN)",
         "Donier, J. & Bouchaud, J.-P. (2015), Why Do Markets Crash? Bitcoin Data Offers Unprecedented Insights, PLOS ONE 10(10):e0139356, https://doi.org/10.1371/journal.pone.0139356",
-        "Practitioner order-flow & perp-vs-spot CVD divergence studies"
+        "Practitioner order-flow & perp-vs-spot CVD divergence studies",
+        "Silantyev, E. (2019). *Order flow analysis of cryptocurrency markets.* Digital Finance 1, 191–218, DOI: 10.1007/s42521-019-00007-w (abstract-level verification)",
+        "Doan, B. H. & Vo, D. H. (2025). *The interconnection between net buying pressures in derivatives and spot markets.* The British Accounting Review, 101702, DOI: 10.1016/j.bar.2025.101702 (2025-07-01, Binance spot/futures + Deribit options 2019-01 to 2022-12)",
+        "Anastasopoulos, A., Gradojevic, N., Liu, F., Maynard, A. & Tsiakas, I. (2024). *Order Flow and Cryptocurrency Returns.* SSRN 5020002 (2024-11-12, abstract-level verification)",
+        "Lim, B. C. (2026). *Binance Leads, but Some Wallets Anticipate: Wallet-Level Cross-Venue Informed Flow in BTC Perpetual Futures.* SSRN 6993378 (2026-06-25, abstract-level verification)"
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-25",
       "summary": "Delta 与 CVD 追踪主动市价买单与卖单的净失衡；用于识别被动限价吸收（Absorption）与真假突破，但永续合约单市场 CVD 极易被跨市场对冲与合成口径误导。",
       "path": "kb/09-indicators-factors/cvd-and-order-flow-delta.md",
-      "lines": 120,
+      "lines": 133,
       "headings": [
         "1. 精确定义与计算口径",
         "2. 实战用法与两类核心形态",
         "3. 待验证替代机制：OTC 大单永续对冲、基差传导与平方根律下的“假吸收”",
         "4. 失效方式与反面证据",
         "工程接入清单",
+        "5. 跨市场订单流实证：永续 vs 现货 vs 期权预测力衰减与 ΔOI 联合归因缺口",
         "关联卡片"
       ]
     },
@@ -21453,12 +21463,15 @@
         "flowsurface-rs/flowsurface (GPL-3.0) — Native Crypto Orderflow Footprint & Volume Profile Terminal",
         "zadescoxp/order-flow-mcp (Apache-2.0) — Multi-Venue Spot/Perp CVD, OI Regime, Heuristic Absorption/Iceberg & Liquidation Map Code Audit",
         "TradingView Lower-Timeframe Approximation vs Native Tick Tape Microstructure Notes",
-        "ViperQ: Order Flow Pattern Recognition via Auction Market Theory for Reinforcement Learning Trading (2026), arXiv:2609.13825v1, https://arxiv.org/abs/2609.13825"
+        "ViperQ: Order Flow Pattern Recognition via Auction Market Theory for Reinforcement Learning Trading (2026), arXiv:2609.13825v1, https://arxiv.org/abs/2609.13825",
+        "Cont, R., Kukanov, A. & Stoikov, S. (2014). *The Price Impact of Order Book Events.* Journal of Financial Econometrics, 12(1), 47–88.",
+        "Cont, R., Cucuringu, M. & Zhang, C. (2022). *Price Impact of Order Flow Imbalances: Multi-level, Cross-asset and Forecasting.* arXiv:2112.13213v2 (Nasdaq ITCH/LOBSTER top 100 S&P 500, 2017–2019)",
+        "Fortuna, H. / Trading Edge Journal (2026-11-26). *Does Order Flow Trading Work? Absorption, Delta and Big Trades, Tested.* https://tradingedgejournal.com/blog/does-order-flow-trading-work/ (practitioner pre-registered empirical test, CME ES/NQ 2025–2026 ticks)"
       ],
-      "updated": "2026-12-19",
+      "updated": "2026-12-25",
       "summary": "按价格分桶刻画筹码密集区（POC/VAH/VAL/LVN），并用逐笔 Footprint 捕捉价位级主动买卖失衡与被动吸收；核心警告在于图表脚本用次级 K 线近似的假订单流与原生逐笔存在显著失真。",
       "path": "kb/09-indicators-factors/volume-profile-and-footprint-microstructure.md",
-      "lines": 99,
+      "lines": 120,
       "headings": [
         "1. Volume Profile 核心结构与量化口径",
         "量化特征构造要点",
@@ -21466,6 +21479,7 @@
         "3. 加密衍生品订单流组合特征与清算热力图误区",
         "4. 失效方式与反面证据",
         "5. 增补：Market Profile 形式化缺口、K 线分桶与前视/成本死锁",
+        "6. 足迹图形态预注册实证证伪与经典 OFI 包含关系",
         "关联卡片"
       ]
     },

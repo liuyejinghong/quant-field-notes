@@ -13,7 +13,11 @@ sources:
   - "CoinGlass Legend Indicators Documentation (2026-12-17), https://www.coinglass.com/legend/indicators/liquidation-heatmap"
   - "Bybit Wiki (2026-12-17), How to Read a BTC Liquidation Map, https://www.bybit.com/en/wiki/article/how-to-read-a-btc-liquidation-map-in-5-steps/"
   - "dima (@dima_quant) (2026-12-09), X thread 2130793630164291650 (practitioner self-report; 21 个历史事件、非预测)"
-updated: 2026-12-21
+  - "Lim, B. C. (2026). *Liquidation-Aware Market Making in Perpetual Futures: Optimal Quoting under a Self-Exciting Forced-Liquidation Process, and an Empirical Test of Its Premise.* SSRN 6847019 (2026-05-29, abstract-level verification)"
+  - "Guo, Y. (2026). *A Decaying Buffer: How Median-of-Three Mark Pricing Retimes Liquidation on a Decentralized Perpetual Exchange.* ACM, DOI: 10.1145/3858063.3858907 (2026-11-14, Hyperliquid 394-day archive & 2025-10-10 snapshot)"
+  - "Lim, B. C. (2026). *Two-Regime Liquidity Recovery After a Perpetual Futures Liquidation Cascade: Evidence from Hyperliquid and the October 10, 2025 Event.* The Journal of FinTech and Digital Assets, 1(2), 54–68, DOI: 10.34900/jfda.v1i2.1395 / SSRN 6636998 (abstract-level verification, Hyperliquid 2025-10-10 92-day L2 panel)"
+  - "Lim, B. C. (2026). *Anatomy of a crypto cascade: minute-level evidence from the October 2025 crash.* IJBC, DOI: 10.1504/ijbc.2026.157782 (abstract-level verification)"
+updated: 2026-12-25
 summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与盘口真空，在持仓量（OI）剧烈出清且主动抛压衰竭后捕捉流动性回归反弹。"
 ---
 
@@ -70,6 +74,17 @@ summary: "利用加密市场高杠杆连环强平引发的机械市价抛售与�
 - **CEX 强平热力图是假设杠杆的估算模型，不是真实委托簿**：CoinGlass / Bybit 2026 口径明确，CEX 不公开单账户入场价、全仓抵押品与逐仓杠杆，热力图仅按假设杠杆档位（10x/25x/50x/100x）与历史价格区间成交量/OI 增量估算理论强平带；不同数据供应商算法与覆盖口径常不一致，往往给出彼此分歧的强平带，严禁把亮带当成精确挂单墙狙击。
 - **Hyperliquid 链上公开仓位强平图可验证性更高但仍有漂移**：其构建于链上公开持仓数据，基于链上公开持仓估算、可验证性显著高于 CEX；但大户仍可在触及强平价前实时追加保证金，使强平价随时漂移，不能当作静态必触磁铁。
 - **与订单流指标联合判别**：强平、OI 与 CVD 联合判断时需区分真实平仓与跨所套保/现货多 + 永续空 Carry 开仓的污染，参见 [主动买卖差 Delta、累积成交量差 CVD 与背离陷阱](../../09-indicators-factors/cvd-and-order-flow-delta.md) 与 [成交量分布（Volume Profile）与足迹图（Footprint）微结构](../../09-indicators-factors/volume-profile-and-footprint-microstructure.md)。
+
+### 强平级联的分钟级实证：均值回归 vs 深度萎缩与 Mark Price 延迟边界（2026）
+
+1. **BTC 约 1 分钟均值回归 vs 小币毒性异质（Lim, 2026, SSRN 6847019，摘要级）**：用 Hyperliquid 完整链上强平数据（约 `42,000` 笔原始强平 → 每合约数千次级联）拟合双变量标记 Hawkes 自激过程，谱半径约 **`0.81`**、衰减时间常数数十秒。在流动性最深、清算后备池（backstop）最快的 **BTC 合约**上，强平脉冲期间的被动接单未被逆向选择、远期 mark 收益为正，**级联约 1 分钟尺度呈均值回归**；但跨标的显著异质——ETH 统计功效不足、SOL 表现混合（深度不足处可能转为毒性动量延续）。
+2. **Mark Price 缓冲“只延后、不阻止”（Guo, 2026, ACM DOI `10.1145/3858063.3858907`）**：基于 Hyperliquid 394 天 60s 状态与 2025-10-10 崩盘前 74 分钟完整账户快照（`221,422` 持仓、`75,613` 账户、182 市场）：
+   - 三源中位数 Mark Price 缓冲（模拟去偏后 EMA 常数 **`140s`** vs 文档 `150s`）**主要改变触发时机而非阻止强平**：本地中间价触线的 `$3,126M` 多头名义仓位中 **`98%`** 在 Mark Price 下仍触发强平（仅阻止 `$56.9M`、提前 `$58.3M`、新增 `$11.1M`）；
+   - **静态单仓清算热力图的盲区**：基于完整账户构建的相关性冲击脆弱曲面，与公开单仓位强平价**无固定关系，偏差符号随冲击深度反转**（直接证伪把静态清算热力图当作精确猎杀价位）；
+   - **延迟与恢复尺度错配**：冲击成本在事件前 20 分钟已抬升、持续至少 80 分钟，直到事件结束后约 **`55` 分钟**才回落至事件期水平以下——**缓冲争取的是几分钟，盘口恢复需要的是数小时**。
+3. **两阶段流动性恢复与极端价差脱锚（摘要级）**：
+   - **Lim（2026, *JFDA* 1(2):54–68, DOI `10.34900/jfda.v1i2.1395` / SSRN 6636998，2025-10-10 级联 92 天 L2 面板）**：BTC/ETH/SOL/XRP/DOGE 价差在 23 天内回落至事件前 `1.2×` 以内（五个合约中的三个回到 `1.1×`），但**五个合约中的四个盘口深度持续萎缩至 `66%–79%`（SOL 约 `0.90×`）**——仅盯价差会低估灾后脆弱性。
+   - **Lim（2026, *IJBC*, DOI `10.1504/ijbc.2026.157782`）**：2025-10-10 20:50 UTC 崩盘中 BTC 10 分钟跌 `12.6%`、成交量提前谷底 7 分钟激增 `22×`、SOL 期货与现货跌幅差达 **`13.4pp`**（`31.2%` vs `17.8%`）、分钟内价差飙至 `6.79%`，且 Mark Price 下冲低于现货与期货形成反身反馈。
 
 ### BTC 投降日历史基准率（practitioner 自述，非预测）
 

@@ -4,6 +4,8 @@
 
 ## Unreleased · 2026-12-25（486 篇）
 
+- **优化（订单流微结构 3 项一手实证缺口增补，3 张主卡）**：`ind-cvd-and-order-flow-delta`（Silantyev 2019、Doan & Vo 2025 小时级失衡快速衰减、SSRN 5020002 / 6993378 与 ΔOI 三元文献空白）、`ind-volume-profile-and-footprint-microstructure`（OFI 包含关系 + ES/NQ 足迹图四形态预注册全 Null 实证 + 分档合并伪“未完成拍卖”）、`strat-crypto-liquidation-cascade-reversal`（Hawkes BTC `~1m` 回归 vs 异质毒性、Mark Price `140s` 延后不阻止与 `55` 分钟恢复、两阶段深度萎缩 `66%–79%`）。
+
 - **优化（定向补强：极端高波锁利 / ADX 滞后失效 / 预测市场链上与谢林点，5 张存量卡）**：`ind-parabolic-sar-and-chandelier-exit`（Le Beau 分段收紧 + Fonseca 2026 棘轮引理 + Viaggi 2026 `0.38 ATR` 噪声地板 + Dolvin & Foltice 2023）、`ind-adx-dmi-and-trend-efficiency`（Formiq 2026 `1,596` 次回测 / `1,348` 次对比随机删单对照与 BTC 4H ADX 悬崖）、`risk-adaptive-breakeven-time-decay-and-tagged-exits`（互链）、`strat-prediction-market-category-strategies-and-pricing`（Galaxy 2026 2.9M 钱包净亏 `$338.9M`、Polytrading 5,900 钱包集中度、Milgrom & Stokey 1982）、`exec-polymarket-arbitrage-negrisk-uma`（矿产 `$7M` 与西装 `$237M` 两宗 UMA 争议案例）。
 
 ## Unreleased · 2026-12-24（486 篇）
