@@ -9,9 +9,9 @@ tags: [nadaraya-watson, kernel-regression, lorentzian, knn, repainting, overfitt
 evidence: empirical
 sources:
   - "Nadaraya, E. A. (1964) & Watson, G. S. (1964), On Estimating Regression"
-  - "LuxAlgo Nadaraya-Watson Envelope & jdehorty Machine Learning: Lorentzian Classification (TradingView Open-Source Scripts)"
+  - "LuxAlgo Nadaraya-Watson Envelope & jdehorty Machine Learning: Lorentzian Classification v2 (artificial-intelligence-edge/lorentzian-classification pinned Pine v6 source)"
   - "Quant community out-of-sample replication & repainting audits (2023–2026)"
-updated: 2026-12-10
+updated: 2026-12-25
 summary: "拆解图表社区最热门的两类统计/ML 指标：居中核回归本质是未来函数重绘（改为因果即退化为加权均线）；洛伦兹距离 k-NN 对历史窗口与超参高度敏感，极易样本内过拟合。"
 ---
 
@@ -31,6 +31,8 @@ $$\hat{y}_t = \frac{\sum_{j} K_h(t - j) \, y_j}{\sum_{j} K_h(t - j)}, \quad K_h(
 |---|---|---|---|
 | **居中窗口（Centered / Repainting）** | $j \in [t - W, \, t + W]$（含未来 $W$ 根） | **严重未来函数** | 历史图上完美包络每一个拐点；实盘每来一根新 K 线都会回头改写过去曲线与突破箭头 |
 | **单侧因果（Causal / Non-Repainting）** | $j \in [t - W, \, t]$（仅用历史） | 严格无重绘 | 数学上等价于一个**高斯权重 FIR 移动平均线（LWMA 变体）**，滞后性与普通平滑器无本质区别 |
+
+> **关键区分（源码核验）**：社区常把 `LuxAlgo` 居中 NW 包络（含未来 $W$ 根，真重绘）与 `jdehorty` `ports/pinescript/libraries/KernelFunctions.pine`（`@fe3cb42`，Pine v5）混为一谈。实读后者源码（L14–41）可知，其有理二次核与高斯核采用单侧 `y = _src[i]`（`i = 0 .. 1 + startAtBar`，默认仅回看最近 `27` 根），收盘后**不重绘**——真正需要警惕的是把它当“AI 预测器”而非短窗因果 FIR 均线。
 
 ### 因果核回归的本质还原
 
@@ -84,3 +86,4 @@ $$d_L(\mathbf{x}_t, \mathbf{x}_i) = \sum_{m=1}^{d} \ln\!\left(1 + \left|x_{t,m} 
 - [ML4T 机器学习交易全链路架构](../06-research-systems/ml4t-end-to-end-pipeline.md)
 - [为什么 Transformer 在股票/低信噪比金融预测中常不敌树模型](../06-research-systems/transformer-vs-tabular-in-quant.md)
 - [六层反过拟合审计框架](../03-backtesting-validation/overfitting-six-layer-audit.md)
+- [TradingView 头部开源指标源码级审计：Lorentzian / SMC / Squeeze / UT Bot / WaveTrend 与 PineCoders 原语](tradingview-top-scripts-source-audit.md)

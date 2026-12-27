@@ -2,7 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-25（488 篇）
+## Unreleased · 2026-12-25（489 篇）
+
+- **新增（1 篇）**：`ind-tradingview-top-scripts-source-audit`（TradingView 头部开源指标源码级审计：Lorentzian v2 伪 k-NN 与 `maxBarsBack` 边界、LuxAlgo SMC `lookahead_on` 混写与删块、LazyBear `SQZMOM_LB`/`WT_LB`、UT Bot、VuManChu `f_rsimfi` 无成交量实锤、AlgoAlpha 及 PineCoders 无重绘与 DSP 原语）。
+- **优化（核回归口径澄清）**：`ind-kernel-regression-and-knn-indicators`（明确区分 LuxAlgo 居中重绘 NW 与 jdehorty 单侧因果短窗 FIR 核）。
 
 - **新增（2 篇）**：`strat-gold-efp-sge-basis-and-arbitrage-boundaries`（COMEX–LBMA EFP 物理上限与 2025 关税冲击、SGE 配额溢价/折价与 FX 敞口、零售 CFD 延迟套利监管禁令）；`risk-narrow-stop-swing-sizing-and-post-windfall-deceleration`（美股动量波段流派与 USIC 双重幸存者漏斗、窄止损跳空穿损左尾表、次线性复利“大赚后主动减速”与 Wyckoff UTAD 反追高过滤）。
 - **优化（KAMA 死区过滤与多资产对照）**：`ind-adaptive-moving-averages`（§4 `AMAF` 一阶变化标准差滞回过滤、零成本 vs 含成本换手拖累对照、Khan 2026 ER 门控失效）。

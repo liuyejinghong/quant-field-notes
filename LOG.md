@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-25** `[ingest]`：完成 **TradingView 头部开源指标源码级审计与 PineCoders 原语（1 新卡 + 1 澄清 + 2 互链，全库 `488 → 489` 张）**：
+  - 新建 `ind-tradingview-top-scripts-source-audit`（逐行实读 Lorentzian v2 伪 k-NN/`maxBarsBack` 静默停摆/反向标签与因果核、LuxAlgo SMC L635 `lookahead_on` 混写与删失效块/跳删、LazyBear `SQZMOM_LB` `1.5σ` 历史 Bug 与 `WT_LB` 双平滑 CCI、UT Bot ATR 棘轮+HA 幻觉、VuManChu `f_rsimfi` 无成交量实锤、AlgoAlpha 说明页核验，以及 PineCoders `f_security` 与 DSP 滤波原语）。
+  - 修订 `ind-kernel-regression-and-knn-indicators`（补清 LuxAlgo 居中 NW 重绘 vs jdehorty 单侧因果核 `27` 根 FIR 的关键区分）。
+
 - **2026-12-25** `[ingest]`：完成 **KAMA 原典死区过滤 + 黄金跨市 EFP/SGE 基差 + 美股窄止损波段定仓与“大赚后主动减速”风控（2 新卡 + 1 主卡增补 + 3 互链，全库 `486 → 488` 张）**：
   - 补强 `ind-adaptive-moving-averages`（§4 Kaufman 1995 / *TASC* 1998-03 `AMAF` 一阶变化标准差死区过滤、OxfordStrat 2012 滞回规范、Quant Arena 2026 零成本对比 vs `yapily77/trend` 扣滑点换手拖累、Khan 2026 SSRN 7573918 ER 门控失效 vs `MA200`）。
   - 新建 `strat-gold-efp-sge-basis-and-arbitrage-boundaries`（COMEX–LBMA EFP 物理带宽与 2025 关税抢运突破 `$60/oz`；SGE `AU99.99` 进出口配额管制下 2023 日峰 `$121/oz` 与 2020 `-$24/oz` 折价；UK FOS `DRN2518059` 支持经纪商依法作废零售 MT5 CFD 延迟套利）。

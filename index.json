@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "a355a661e0389b59",
-  "card_count": 488,
+  "fingerprint": "7d0defcc4506b03a",
+  "card_count": 489,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -46,7 +46,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 47
+      "count": 48
     }
   },
   "cards": [
@@ -20707,13 +20707,13 @@
       "evidence": "empirical",
       "sources": [
         "Nadaraya, E. A. (1964) & Watson, G. S. (1964), On Estimating Regression",
-        "LuxAlgo Nadaraya-Watson Envelope & jdehorty Machine Learning: Lorentzian Classification (TradingView Open-Source Scripts)",
+        "LuxAlgo Nadaraya-Watson Envelope & jdehorty Machine Learning: Lorentzian Classification v2 (artificial-intelligence-edge/lorentzian-classification pinned Pine v6 source)",
         "Quant community out-of-sample replication & repainting audits (2023–2026)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-25",
       "summary": "拆解图表社区最热门的两类统计/ML 指标：居中核回归本质是未来函数重绘（改为因果即退化为加权均线）；洛伦兹距离 k-NN 对历史窗口与超参高度敏感，极易样本内过拟合。",
       "path": "kb/09-indicators-factors/kernel-regression-and-knn-indicators.md",
-      "lines": 86,
+      "lines": 89,
       "headings": [
         "1. Nadaraya-Watson 核回归：居中窗口 vs 因果窗口",
         "因果核回归的本质还原",
@@ -21131,7 +21131,7 @@
       "updated": "2026-12-14",
       "summary": "系统审计图表社区最高频踩坑的五类指标：ZigZag/分形天生重绘、TD 九转与计数存在事后取消/回溯标注陷阱、谐波形态（Gartley 等）样本稀少且受容差自由度污染、DEMA/TEMA/ZLEMA 减滞必然换来过冲与震荡打脸、传统枢轴点与同类震荡族存在严重共线与零净边际风险。",
       "path": "kb/09-indicators-factors/retail-trap-indicators-audit-zigzag-td-harmonics.md",
-      "lines": 134,
+      "lines": 135,
       "headings": [
         "1. 五类高发指标陷阱总览",
         "2. 逐项深拆：为什么图表看起来准、回测跑起来亏",
@@ -21225,7 +21225,7 @@
       "updated": "2026-12-17",
       "summary": "将 30 余个 ICT 术语压缩为 5 个基础原语；揭示 PD Array 与 OTE 的区带覆盖率膨胀及斐波那契实证质疑、Killzone/DST 日内微结构证据，并审计开源实现的前视重绘与删失效块。",
       "path": "kb/09-indicators-factors/smart-money-concepts-fvg-ob.md",
-      "lines": 229,
+      "lines": 230,
       "headings": [
         "1. 概念降维：30 余个 ICT 术语如何压缩为 5 个基础原语",
         "1.1 状态机与确认时点",
@@ -21431,6 +21431,53 @@
         "5. 分类误差如何系统污染 CVD、Footprint 与 VPIN",
         "6. 可执行验算：Tick Rule vs Lee-Ready vs BVC",
         "7. 失效边界与审计清单",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "ind-tradingview-top-scripts-source-audit",
+      "title": "TradingView 头部开源指标源码级审计：Lorentzian / SMC / Squeeze / UT Bot / WaveTrend 与 PineCoders 无重绘原语",
+      "domain": "09-indicators-factors",
+      "subdomain": "pitfalls",
+      "kind": "pitfall",
+      "markets": [
+        "equities",
+        "futures",
+        "crypto-perp",
+        "crypto-spot",
+        "fx"
+      ],
+      "tags": [
+        "tradingview",
+        "pine-script",
+        "source-audit",
+        "repainting",
+        "lorentzian",
+        "smc",
+        "squeeze-momentum",
+        "ut-bot",
+        "wavetrend",
+        "pinecoders"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "jdehorty, Machine Learning: Lorentzian Classification v2 (artificial-intelligence-edge/lorentzian-classification@fe3cb42, ports/pinescript/lorentzian-classification-v2.pine [Pine v6] & ports/pinescript/libraries/KernelFunctions.pine [Pine v5])",
+        "LuxAlgo, Smart Money Concepts (RouZuoMong2003/SmartMoneyConcepts-LuxAlgo/SmartMoneyConcepts_LuxAlgo.pine)",
+        "LazyBear, Squeeze Momentum Indicator [SQZMOM_LB] (TradingView 2014-07-04 & Pastebin UCpcX8d7 2014-09-29 fix) & WaveTrend Oscillator [WT_LB] (TradingView 2KE8wTuF, 2014-05-27)",
+        "Lambert, D. R. (1980), Commodity Channel Index: Tool for Trading Cyclic Trends, Commodities Magazine (0.015 scaling constant origin)",
+        "QuantNomad / HPotter, UT Bot Alerts (TradingView 2020-02-08, Pine v4 original; third-party v5 mirror turnupdigital/riskmanager adds barstate.isconfirmed; geraked/tradingview strategies/LRCUTB.pine MIT)",
+        "VuManChu Cipher B + Divergences (TradingView Msm4SjwI; fmzquant/strategies mirror)",
+        "AlgoAlpha, Smart Money Fakeout Detector & Liquidation Exploits (TradingView Rt19FSDQ / cAkHfnXI, description-level audit)",
+        "PineCoders, FAQ & Code / Non-Repainting request.security Pattern (pinecoders.com/faq_and_code) & Digital Signal Processing in Pine Script by Alex Grover (pinecoders/pinecoders.github.io techniques/dsp)"
+      ],
+      "updated": "2026-12-25",
+      "summary": "逐行审计 7 类 TradingView 头部开源指标的真实 Pine Script 源码（重绘/前视/删失效块/隐藏 Bug/数学本质与风控缺失），澄清 Lorentzian 伪 k-NN 与因果核误传，并沉淀 PineCoders 无重绘多周期对齐与 FIR/IIR 数字滤波工程原语。",
+      "path": "kb/09-indicators-factors/tradingview-top-scripts-source-audit.md",
+      "lines": 83,
+      "headings": [
+        "1. 头部开源脚本源码级 4 维审计总表",
+        "2. 值得保留的严肃开源工程与数学原语（PineCoders）",
+        "3. 失效方式与反面证据",
         "关联卡片"
       ]
     },

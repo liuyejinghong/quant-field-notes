@@ -226,4 +226,5 @@ def ny_session_masks(index: pd.DatetimeIndex) -> pd.DataFrame:
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)
 - [伦敦开盘区间突破与跨时区流动性释放](../02-strategies/currencies/london-session-breakout.md)
 - [流式指标 O(1) 数值稳定性与无重绘市场结构原语](streaming-indicators-numerical-stability-and-structure-primitives.md)
+- [TradingView 头部开源指标源码级审计：Lorentzian / SMC / Squeeze / UT Bot / WaveTrend 与 PineCoders 原语](tradingview-top-scripts-source-audit.md)
 - [FX 基准定盘微结构：东京 Nakane、ECB 与伦敦 WMR 16:00 的三定盘日内节律](../02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md)

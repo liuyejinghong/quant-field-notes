@@ -132,3 +132,4 @@ $$y_{\text{DEMA}}^{\max} = 1 + 0.9^{\,20} \approx 1.12158$$
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](chan-theory-formalization-and-repainting-audit.md)
 - [TradingView Pine Script 回测真实度陷阱：Broker Emulator 4 路径启发式、request.security 重绘矩阵与合成 K 线成交幻觉](../03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md)
 - [经典几何图表形态：核回归算法、前视泄露与跨时代实证](classical-chart-patterns-algorithms-lookahead-and-empirical-evidence.md)
+- [TradingView 头部开源指标源码级审计：Lorentzian / SMC / Squeeze / UT Bot / WaveTrend 与 PineCoders 原语](tradingview-top-scripts-source-audit.md)
