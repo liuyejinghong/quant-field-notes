@@ -315,7 +315,7 @@
 - [交易成本分析 TCA：价差、延迟、市场冲击与逆向选择四项拆解](kb/04-execution-microstructure/slippage-decomposition-tca.md): 把实盘滑点笼统归结为“滑点太大”无法指导优化；标准 TCA 将实施缺口拆解为显性费用、延迟漂移、市场冲击与逆向选择四项，精准定位执行损耗的真正源头。
 - [美股 23/5 隔夜交易微结构：五家 NMS 交易所时段、隔夜 LULD、SIP/TRF 滚动与订单类型边界](kb/04-execution-microstructure/us-equities-23-5-overnight-market-structure.md): 截至 2026-12-06，四家 NMS 交易所（Nasdaq、NYSE Arca、Cboe EDGX、MEMX）已上线 23/5 隔夜交易；24X 已获批并按 MEMX 技术准备，2027-01-24 为 SIP 缺位时后备启动日；静态 ±20% LULD、无 Rule 611、无市价单与竞价单。
 
-### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [37]
+### 05-risk-portfolio — 风控与仓位组合 (Risk & Portfolio Construction) [38]
 - [OCC STANS 折现曲线修正：SPX 盒式利率、深度实值期权定价与清算保证金](kb/05-risk-portfolio/occ-stans-discount-curve-and-option-margin.md): OCC 2026-08-03 获批在 STANS 折现曲线中增补 SPX 盒式利率（实施待 CFTC 40.6 认证与 OCC 公告）：盒式利率通常高于 SOFR 约 20–40 bp，典型日总清算保证金约降 1.41 亿美元（0.27%）。
 - [随机矩阵理论（RMT）与高维协方差去噪：Marchenko-Pastur 谱与旋转不变估计量 RIE](kb/05-risk-portfolio/rmt-marchenko-pastur-rie-covariance-cleaning.md): 样本协方差矩阵在高维小样本（N/T 不趋近 0）下严重扭曲特征值与特征向量；CFM 的随机矩阵理论给出 Marchenko-Pastur 噪声谱界与最优旋转不变估计量（RIE），在无先验因子假设下系统性优于线性收缩与硬裁剪。
 - [资金体量分层进化：杠杆递减阶梯、市场容量迁移与跟单逆向选择](kb/05-risk-portfolio/capital-tier-leverage-ladder-and-venue-migration.md): 小资金靠高赔率换生存门槛，大资金靠低回撤保命：资金上台阶后必须主动下调名义杠杆上限、向更深的市场迁移、用“睡得着”校验仓位；而跟单者系统性拿到比领头羊更差的价格。
@@ -336,6 +336,7 @@
 - [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md): 优化器输出的连续目标权重无法直接下单；逐标的朴素四舍五入在小资金或高单手名义额下会破坏现金/保证金上限并制造严重净敞口漂移，必须按离散整手、最低佣金与敞口容差做联合取整与残差审计。
 - [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md): 信息比率由预测精度（IC）、约束传递系数（TC）与独立下注宽度（√BR）共同决定；但现实中标的横截面相关性、信号自相关、IC 时变策略风险与交易成本会迅速击穿理论上的 √N 放大幻觉。
 - [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md): HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。
+- [生命周期动态杠杆、时间分散风险与退休序列风险（Lifecycle Investing）实证边界](kb/05-risk-portfolio/lifecycle-investing-temporal-diversification-and-sequence-risk.md): 梳理 Ayres & Nalebuff 生命周期动态杠杆与时间分散理论（人力资本视角、双目标四阶段/单目标三阶段目标仓位与 1871–2007 美股实证），并纳入借贷利差反证（Wang–Li–Liu 2017 与 Anarkulova 等 2023/2026 跨三档利差）及退休序列风险边界。
 - [ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则](kb/05-risk-portfolio/ml-portfolio-trading-cost-placement.md): 约 19,000 只美股、113 特征上，毛 Sharpe 1.86 的 ML 多空组合月成本 219bp、净 Sharpe 为负；流动性加权持仓降至 79bp，再叠加交易阈值规则降至 33bp、净 Sharpe 0.42，远优于训练期向流动股重加权。
 - [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md): 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。
 - [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md): MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。

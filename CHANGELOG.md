@@ -2,6 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-27（490 篇）
+
+- **新增（1 篇）**：`risk-lifecycle-investing-temporal-diversification-and-sequence-risk`（Ayres & Nalebuff 生命周期动态杠杆与时间分散、三档借贷利差反证及退休序列风险边界）。
+
 ## Unreleased · 2026-12-25（489 篇）
 
 - **新增（1 篇）**：`ind-tradingview-top-scripts-source-audit`（TradingView 头部开源指标源码级审计：Lorentzian v2 伪 k-NN 与 `maxBarsBack` 边界、LuxAlgo SMC `lookahead_on` 混写与删块、LazyBear `SQZMOM_LB`/`WT_LB`、UT Bot、VuManChu `f_rsimfi` 无成交量实锤、AlgoAlpha 及 PineCoders 无重绘与 DSP 原语）。

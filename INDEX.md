@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **489** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **490** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -18,7 +18,7 @@ python3 scripts/kb.py map
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 156 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 37 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 38 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (333) · `futures` (230) · `crypto-perp` (230) · `multi-asset` (176) · `crypto-spot` (134) · `options` (68) · `fx` (55) · `commodities` (20) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (134) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (334) · `futures` (230) · `crypto-perp` (230) · `multi-asset` (177) · `crypto-spot` (134) · `options` (69) · `fx` (55) · `commodities` (20) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (135) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -371,6 +371,7 @@ python3 scripts/kb.py map
 | [连续权重到可成交离散组合：整手、最小名义额、最低佣金与保证金联合取整](kb/05-risk-portfolio/discrete-portfolio-rounding-and-lot-constraints.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 优化器输出的连续目标权重无法直接下单；逐标的朴素四舍五入在小资金或高单手名义额下会破坏现金/保证金上限并制造严重净敞口漂移，必须按离散整手、最低佣金与敞口容差做联合取整与残差审计。 |
 | [主动管理基本定律与有效下注宽度：IC、TC、相关性折损与高频大数定律边界](kb/05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 信息比率由预测精度（IC）、约束传递系数（TC）与独立下注宽度（√BR）共同决定；但现实中标的横截面相关性、信号自相关、IC 时变策略风险与交易成本会迅速击穿理论上的 √N 放大幻觉。 |
 | [层次风险平价 HRP 与嵌套聚类优化 NCO](kb/05-risk-portfolio/hierarchical-risk-parity-hrp.md) | `portfolio-construction` | `concept` | `peer-reviewed` | HRP 通过相关性聚类与二分递归平价绕开协方差矩阵求逆，NCO 则在簇内优化后再做簇间配置，显著降低样本外权重方差。 |
+| [生命周期动态杠杆、时间分散风险与退休序列风险（Lifecycle Investing）实证边界](kb/05-risk-portfolio/lifecycle-investing-temporal-diversification-and-sequence-risk.md) | `portfolio-construction` | `strategy` | `empirical` | 梳理 Ayres & Nalebuff 生命周期动态杠杆与时间分散理论（人力资本视角、双目标四阶段/单目标三阶段目标仓位与 1871–2007 美股实证），并纳入借贷利差反证（Wang–Li–Liu 2017 与 Anarkulova 等 2023/2026 跨三档利差）及退休序列风险边界。 |
 | [ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则](kb/05-risk-portfolio/ml-portfolio-trading-cost-placement.md) | `portfolio-construction` | `concept` | `empirical` | 约 19,000 只美股、113 特征上，毛 Sharpe 1.86 的 ML 多空组合月成本 219bp、净 Sharpe 为负；流动性加权持仓降至 79bp，再叠加交易阈值规则降至 33bp、净 Sharpe 0.42，远优于训练期向流动股重加权。 |
 | [多期组合优化与交易成本：SPO / MPC、aim portfolio 与交易净额化](kb/05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 把 alpha、风险、交易成本与持有成本写进同一个凸目标，并用有限视野 MPC 只执行第一步，才能同时决定持有什么与换得多快；成本项让更多特征变得可用，而开源实现的默认成本参数系统性偏乐观。 |
 | [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md) | `portfolio-construction` | `concept` | `peer-reviewed` | MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。 |

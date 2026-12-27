@@ -2,6 +2,9 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-27** `[ingest]`：响应 `@thesisforger` 一手原典溯源与入库（1 新卡 + 1 互链，全库 `489 → 490` 张；Rob Carver 四项已有详卡未重复建卡）：
+  - 新建 `risk-lifecycle-investing-temporal-diversification-and-sequence-risk`（Ayres & Nalebuff 2008 NBER w14094 / 2013 *JPM* 时间分散与双目标四阶段动态杠杆、Bodie–Merton–Samuelson 1992 人力资本弹性、Wang–Li–Liu 2017 *FPRJ* 利差反证、Anarkulova 等 2023/2026 三档借贷利差实证、Bengen 1994 与 Milevsky–Posner 2014 退休序列风险）。
+
 - **2026-12-25** `[ingest]`：完成 **TradingView 头部开源指标源码级审计与 PineCoders 原语（1 新卡 + 1 澄清 + 2 互链，全库 `488 → 489` 张）**：
   - 新建 `ind-tradingview-top-scripts-source-audit`（逐行实读 Lorentzian v2 伪 k-NN/`maxBarsBack` 静默停摆/反向标签与因果核、LuxAlgo SMC L635 `lookahead_on` 混写与删失效块/跳删、LazyBear `SQZMOM_LB` `1.5σ` 历史 Bug 与 `WT_LB` 双平滑 CCI、UT Bot ATR 棘轮+HA 幻觉、VuManChu `f_rsimfi` 无成交量实锤、AlgoAlpha 说明页核验，以及 PineCoders `f_security` 与 DSP 滤波原语）。
   - 修订 `ind-kernel-regression-and-knn-indicators`（补清 LuxAlgo 居中 NW 重绘 vs jdehorty 单侧因果核 `27` 根 FIR 的关键区分）。

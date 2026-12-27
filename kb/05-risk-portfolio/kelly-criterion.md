@@ -106,3 +106,4 @@ Carver 把凯利目标从“最大化中位终值”推广为“最大化指定�
 - [交易者的概率论](../01-foundations/probability.md)
 - [量化核心术语表](../01-foundations/glossary.md)
 - [概率凯利、定期提款与偏度/左尾风险定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)
+- [生命周期动态杠杆、时间分散风险与退休序列风险（Lifecycle Investing）](lifecycle-investing-temporal-diversification-and-sequence-risk.md)

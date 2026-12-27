@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "7d0defcc4506b03a",
-  "card_count": 489,
+  "fingerprint": "7b252849cac49cc5",
+  "card_count": 490,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 37
+      "count": 38
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -13642,7 +13642,7 @@
       "updated": "2026-12-19",
       "summary": "凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。",
       "path": "kb/05-risk-portfolio/kelly-criterion.md",
-      "lines": 108,
+      "lines": 109,
       "headings": [
         "凯利公式的三类标准形式",
         "1. 离散二元下注与非对称赔率",
@@ -13652,6 +13652,47 @@
         "考虑参数不确定性的贝叶斯收缩凯利",
         "概率凯利、偏度定价与提款（practitioner）",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "risk-lifecycle-investing-temporal-diversification-and-sequence-risk",
+      "title": "生命周期动态杠杆、时间分散风险与退休序列风险（Lifecycle Investing）实证边界",
+      "domain": "05-risk-portfolio",
+      "subdomain": "portfolio-construction",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "multi-asset",
+        "options"
+      ],
+      "tags": [
+        "lifecycle-investing",
+        "temporal-diversification",
+        "human-capital",
+        "sequence-of-returns",
+        "margin-leverage",
+        "borrowing-spread",
+        "leaps"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Ayres, I. & Nalebuff, B. J. (2008), Life-Cycle Investing and Leverage: Buying Stock on Margin Can Reduce Retirement Risk, NBER Working Paper 14094 / SSRN 1139110; revised as Diversification Across Time, Journal of Portfolio Management 39 (Winter 2013), pp. 73–86",
+        "Bodie, Z., Merton, R. C. & Samuelson, W. F. (1992), Labor Supply Flexibility and Portfolio Choice in a Life-Cycle Model, Journal of Economic Dynamics and Control 16(3–4), pp. 427–449, DOI: 10.3386/w3954",
+        "Wang, L., Li, B. & Liu, B. (2017), Understanding the leveraged life cycle investment strategy for defined-contribution plan investors, Financial Planning Research Journal 3(2), DOI: 10.2478/fprj-2017-0006",
+        "Anarkulova, A., Cederburg, S. & O'Doherty, M. S. (2023/2026), Beyond the Status Quo: A Critical Assessment of Lifecycle Investment Advice, AEA 2025 Conference / SSRN 4590406 (first posted Nov 2023, revised 2026)",
+        "Bengen, W. P. (1994), Determining Withdrawal Rates Using Historical Data, Journal of Financial Planning 7(4) (October 1994), pp. 171–180",
+        "Milevsky, M. A. & Posner, S. E. (2014), Can Collars Reduce Retirement Sequencing Risk? Analysis of Portfolio Longevity Extension Overlays (LEO), Journal of Retirement 1(4), pp. 46–56"
+      ],
+      "updated": "2026-12-27",
+      "summary": "梳理 Ayres & Nalebuff 生命周期动态杠杆与时间分散理论（人力资本视角、双目标四阶段/单目标三阶段目标仓位与 1871–2007 美股实证），并纳入借贷利差反证（Wang–Li–Liu 2017 与 Anarkulova 等 2023/2026 跨三档利差）及退休序列风险边界。",
+      "path": "kb/05-risk-portfolio/lifecycle-investing-temporal-diversification-and-sequence-risk.md",
+      "lines": 78,
+      "headings": [
+        "1. 理论基石：人力资本与时间分散（Temporal Diversification）",
+        "2. 借贷利差与跨模型反证（关键降温证据）",
+        "3. 退休序列风险（Sequence-of-Returns Risk）与工具边界",
+        "4. 失效方式与反面证据",
         "关联卡片"
       ]
     },
