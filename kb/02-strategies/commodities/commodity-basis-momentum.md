@@ -64,7 +64,7 @@ $$BM_{i,t} = \prod_{s=t-11}^{t} (1 + R_{i,s}^{\text{front}}) - \prod_{s=t-11}^{t
 
 ## 关联卡片
 
-[商品期限结构套利](commodity-term-structure.md) · [商品动量](commodity-momentum.md) · [商品偏度因子](commodity-skewness.md) · [裂解与压榨价差统计套利](commodity-crack-and-crush-spreads.md) · [期货换月与连续合约复权](futures-roll-and-continuous-contracts.md)
+[商品期限结构套利](commodity-term-structure.md) · [黄金跨市期现基差：COMEX–LBMA EFP 与 SGE 溢价](gold-efp-sge-basis-and-arbitrage-boundaries.md) · [商品动量](commodity-momentum.md) · [商品偏度因子](commodity-skewness.md) · [裂解与压榨价差统计套利](commodity-crack-and-crush-spreads.md) · [期货换月与连续合约复权](futures-roll-and-continuous-contracts.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。跨期套利在临近交割月时存在物理交割与逼仓风险，实盘需提前数周完成展期。

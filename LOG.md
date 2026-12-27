@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-25** `[ingest]`：完成 **KAMA 原典死区过滤 + 黄金跨市 EFP/SGE 基差 + 美股窄止损波段定仓与“大赚后主动减速”风控（2 新卡 + 1 主卡增补 + 3 互链，全库 `486 → 488` 张）**：
+  - 补强 `ind-adaptive-moving-averages`（§4 Kaufman 1995 / *TASC* 1998-03 `AMAF` 一阶变化标准差死区过滤、OxfordStrat 2012 滞回规范、Quant Arena 2026 零成本对比 vs `yapily77/trend` 扣滑点换手拖累、Khan 2026 SSRN 7573918 ER 门控失效 vs `MA200`）。
+  - 新建 `strat-gold-efp-sge-basis-and-arbitrage-boundaries`（COMEX–LBMA EFP 物理带宽与 2025 关税抢运突破 `$60/oz`；SGE `AU99.99` 进出口配额管制下 2023 日峰 `$121/oz` 与 2020 `-$24/oz` 折价；UK FOS `DRN2518059` 支持经纪商依法作废零售 MT5 CFD 延迟套利）。
+  - 新建 `risk-narrow-stop-swing-sizing-and-post-windfall-deceleration`（Minervini VCP & Progressive Exposure、Kullamägi、USIC 规则与 `8%/12%/17%` 分母幸存者漏斗、TraderLion × Martin Luk 自述、`Risk% ÷ StopWidth%` 跳空穿损 `4R–12R` 左尾表、次线性复利 $\alpha \approx 0.585$ 与盈利提现重置、Wyckoff UTAD 反追高边界）。
+
 - **2026-12-25** `[enrich]`：完成 **订单流微结构 3 项一手顶刊/实证缺口增补（3 张主卡合并，全库保持 486 张；未收录社媒科普原帖）**：
   - `ind-cvd-and-order-flow-delta`（Silantyev 2019 *Digital Finance*、Doan & Vo 2025 *BAR* `t+1`→`t+2/5h` 衰减、Anastasopoulos et al. 2024 SSRN 5020002、Lim 2026 SSRN 6993378 钱包异质性，并标注公开文献尚缺币本位 ΔOI 三元大样本表）。
   - `ind-volume-profile-and-footprint-microstructure`（Cont–Kukanov–Stoikov 2014 *JFEC* & Cont–Cucuringu–Zhang 2022 `arXiv:2112.13213v2` 包含关系；Fortuna / Trading Edge Journal 2026 ES/NQ 预注册检验：Absorption / Iceberg / Stacked Imbalance / Delta 背离全 Null 且 Absorption 仅预测 `~2×` 波动放大；合并价位伪“未完成拍卖”）。

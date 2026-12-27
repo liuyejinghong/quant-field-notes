@@ -65,7 +65,7 @@ summary: "针对无基本面支撑的小盘妖股多日连续加速抛物线拉�
 
 ## 关联卡片
 
-[做空比例与融券拥挤](short-interest.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [加密强平瀑布与去杠杆后流动性反弹](../crypto/crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](../crypto/crypto-new-listing-momentum-and-short.md)
+[做空比例与融券拥挤](short-interest.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [低胜率高盈亏比窄止损波段定仓与“大赚后主动减速”风控](../../05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md) · [加密强平瀑布与去杠杆后流动性反弹](../crypto/crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](../crypto/crypto-new-listing-momentum-and-short.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。做空抛物线标的具有无限亏损尾端风险，绝不可重仓、不可抗单、不可逆势加仓。

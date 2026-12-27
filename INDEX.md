@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **486** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **488** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,10 +15,10 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 155 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 156 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 36 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 37 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (331) · `crypto-perp` (228) · `futures` (227) · `multi-asset` (176) · `crypto-spot` (133) · `options` (68) · `fx` (53) · `defi` (20) · `commodities` (19) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (132) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (332) · `futures` (229) · `crypto-perp` (229) · `multi-asset` (176) · `crypto-spot` (133) · `options` (68) · `fx` (54) · `commodities` (20) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (134) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (22) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -77,6 +77,7 @@ python3 scripts/kb.py map
 | [商品偏度因子（负偏度溢价）](kb/02-strategies/commodities/commodity-skewness.md) | `commodities` | `strategy` | `peer-reviewed` | 在商品期货横截面上按过去 12 个月日收益偏度排序，做多最负偏度商品、做空最正偏度（彩票型）商品；作为与动量和套息低相关的分散化卫星因子有效，但单因子估计噪声极高且易受供给暴涨逼空反噬。 |
 | [商品套息（期限结构 / Carry）](kb/02-strategies/commodities/commodity-term-structure.md) | `commodities` | `strategy` | `peer-reviewed` | 根据商品期货期限曲线斜率做多现货升水（Backwardation）品种、做空期货升水（Contango）品种，收割库存短缺驱动的便利收益率与套保压力溢价；需严防季节性曲线失真与深度升水突然反转逼空。 |
 | [期货主力合约换月规则、复权方法与展期成本陷阱](kb/02-strategies/commodities/futures-roll-and-continuous-contracts.md) | `commodities` | `concept` | `practitioner` | 期货合约有到期日，拼接连续序列时必须区分配对换月规则与 Panama 价差复权/比例复权，否则会引入虚假跳空或负价格失真。 |
+| [黄金跨市期现基差：COMEX–LBMA EFP、SGE 内外盘溢价与 CFD 延迟套利禁令](kb/02-strategies/commodities/gold-efp-sge-basis-and-arbitrage-boundaries.md) | `commodities` | `strategy` | `empirical` | 黄金看似全球同质，实则因交割地规格、关税/海关政策、黄金进出口配额及汇率管制频繁出现长期不收敛的跨市基差；2025 年关税抢运金条推高 EFP 破 $60/oz，2023 年配额收紧推高 SGE 溢价至日峰 $121/oz，而零售 MT5 CFD 延迟套利属平台风控可依法撤单的灰色行为。 |
 | [商品基本面量化：仓储理论、显性库存与 LME 仓单、EIA/WASDE 官方报告 PIT 预期差](kb/02-strategies/commodities/quantamental-inventories-eia-wasde-lme-and-pit-surprises.md) | `commodities` | `strategy` | `empirical` | 商品基本面量化的硬核不是猜库存方向，而是把仓储无套利恒等式、显性仓单制度与官方供需报告的首次发布时点变成可复现状态变量：低库存抬升便利收益凸性，EIA/WASDE 须拆解首次预期差与后续修订，LME 仓单必须叠加排队规则与库外库存盲区解读。 |
 | [24h Roll-Out 显示窗口效应：可预测的机械涨跌幅移出与注意力冲击](kb/02-strategies/crypto/24h-rollout-display-window-effect.md) | `crypto` | `strategy` | `heuristic` | 交易界面 24h 涨跌幅由 24h 前旧价移出决定，可提前算出未来 Shock(h)；它只是注意力催化而非方向预测，必须用 24h 与 20–23h 安慰剂验证，并把 Maker 成交、费率与新闻覆盖计入失效边界。 |
 | [APFF 多品种永续自适应因子工厂：预算保留、双重成本考核与订单对账](kb/02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md) | `crypto` | `architecture` | `practitioner` | APFF 把多品种永续因子工厂拆成 4h 因子、8h 决策、7d 调权与 30d 候选四个时间尺度，以预算保留、双重成本晋升、Rank IC 收缩和订单对账防止缺因子时放大风险；文中参数仅为作者原型，不代表实盘收益。 |
@@ -384,6 +385,7 @@ python3 scripts/kb.py map
 | [组合保险的 Gap Risk 与 Cash-Lock：CPPI、OBPI 与 TIPP 的路径依赖和跳空阈值](kb/05-risk-portfolio/cppi-obpi-portfolio-insurance-gap-risk-and-cash-lock.md) | `risk-control` | `concept` | `peer-reviewed` | CPPI 在连续扩散下理论不触底，但跳空达到 1/m 即缓冲垫归零进入 Cash-Lock、超过 1/m 才严格穿底；TIPP 棘轮在震荡中压缩缓冲垫，OBPI 路径无关却受期权成本与对手方约束。 |
 | [分层回撤熔断机制 vs 净值曲线择时陷阱](kb/05-risk-portfolio/drawdown-circuit-breakers-and-exit.md) | `risk-control` | `checklist` | `practitioner` | 净值曲线均线择时往往在回撤底部砍仓并错过反弹；实盘应区分“防止破产的分层熔断降仓”与“投机性的策略择时”，并用统计边界判定策略失效。 |
 | [Prop 交易台日内风控：DLL、追踪回撤规则陷阱与 Flat Overnight 会话门控](kb/05-risk-portfolio/intraday-prop-risk-dll-flat-overnight-and-session-gating.md) | `risk-control` | `concept` | `peer-reviewed` | 单日硬止损在随机游走下不增收益，仅在正自相关/体制切换下控尾险；零售评估账户的盘中未实现追踪回撤与一致性规则惩罚右尾；Flat Overnight 须用保证金节省与隔夜溢价做净效用平衡，时段门控严禁网格窥探。 |
+| [低胜率高盈亏比窄止损波段定仓、跳空左尾与“大赚后主动减速”风控原语](kb/05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md) | `risk-management` | `strategy` | `practitioner` | 拆解美股动量波段代表流派（Minervini VCP & 渐进敞口、Kullamägi 与 USIC 双重幸存者漏斗），提炼窄止损遇隔夜/财报跳空穿损左尾、次线性复利与盈利提现的“大赚后主动减速”，以及 Wyckoff UTAD 反追高边界。 |
 | [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md) | `tail-risk` | `concept` | `peer-reviewed` | VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。 |
 | [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md) | `turnover` | `concept` | `practitioner` | 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。 |
 

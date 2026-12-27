@@ -153,5 +153,6 @@ $$\ell_t=g\big(P_{t+1},\dots,P_{t+H}\big)$$
 - [指标计算的 6 大工程坑：预热期、重绘、共线性与对齐](technical-indicator-computation-pitfalls.md)
 - [回测十二大陷阱](../03-backtesting-validation/twelve-backtest-pitfalls.md)
 - [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](../05-risk-portfolio/stop-loss-geometry-and-tail-cost.md)
+- [低胜率高盈亏比窄止损波段定仓与“大赚后主动减速”风控](../05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md)
 - [缠论形式化审计：六级递归状态机、确认滞后重绘与开源实现对照](chan-theory-formalization-and-repainting-audit.md)
 - [艾略特波浪与斐波那契比率的数学不可证伪性与实证否定证据](elliott-wave-and-fibonacci-empirical-falsification.md)

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "cca60cbf66e98d7e",
-  "card_count": 486,
+  "fingerprint": "a355a661e0389b59",
+  "card_count": 488,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 155
+      "count": 156
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 36
+      "count": 37
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -1526,6 +1526,50 @@
         "3. 展期成本与收益分解",
         "4. 数据需求",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-gold-efp-sge-basis-and-arbitrage-boundaries",
+      "title": "黄金跨市期现基差：COMEX–LBMA EFP、SGE 内外盘溢价与 CFD 延迟套利禁令",
+      "domain": "02-strategies",
+      "subdomain": "commodities",
+      "kind": "strategy",
+      "markets": [
+        "commodities",
+        "futures",
+        "fx"
+      ],
+      "tags": [
+        "gold",
+        "efp",
+        "comex",
+        "lbma",
+        "sge",
+        "basis-arbitrage",
+        "import-quota",
+        "cfd-latency-arbitrage"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "World Gold Council (2025-02-27), Artigas, J. C. & Reade, J., You asked, we answered: Is the threat of US tariffs moving the gold market?, https://www.gold.org/goldhub/gold-focus/2025/02/you-asked-we-answered-threat-us-tariffs-moving-gold-market",
+        "LBMA Alchemist Issue 119 (2025-10-27), Ash, A., Metals in Motion: How to Clear Customs in the Fog of Trump's Trade War, https://www.lbma.org.uk/alchemist/issue-119/metals-in-motion-how-to-clear-customs-in-the-fog-of-trumps-trade-war",
+        "Reuters (2025-04-03 & 2025-04-17), Exclusion from Trump's tariffs reduces premium of New York precious metals over London / Gold starts coming back to Switzerland from US",
+        "Kowalewski, P. & Skopiec, D. A. (2024), Price processes in the global gold market, Bank i Kredyt 55(4), 381–424",
+        "World Gold Council (2021-02-05), Drivers of the Shanghai-London gold price discount and outlook for 2021, https://www.gold.org/goldhub/research/market-update/drivers-of-the-shanghai-london-gold-price-discount",
+        "Wang, J., Liang, Z. & Lai, K. K. (2019), Deviations between China's and international gold price: role of fundamentals, contagion and financial shocks, Applied Economics, DOI: 10.1080/00036846.2019.1645279 (abstract-level verification)",
+        "UK Financial Ombudsman Service (DRN2518059) & FCA (2021-11-19) / GFXC Last Look Report (Principle 17)"
+      ],
+      "updated": "2026-12-25",
+      "summary": "黄金看似全球同质，实则因交割地规格、关税/海关政策、黄金进出口配额及汇率管制频繁出现长期不收敛的跨市基差；2025 年关税抢运金条推高 EFP 破 $60/oz，2023 年配额收紧推高 SGE 溢价至日峰 $121/oz，而零售 MT5 CFD 延迟套利属平台风控可依法撤单的灰色行为。",
+      "path": "kb/02-strategies/commodities/gold-efp-sge-basis-and-arbitrage-boundaries.md",
+      "lines": 85,
+      "headings": [
+        "1. COMEX–LBMA EFP 定价上限与 2025 关税抢运冲击",
+        "1.1 常态无套利带宽与 EFP 机制",
+        "1.2 2025 关税预期驱动的跨市溢价冲击（真实案例）",
+        "2. 上海黄金交易所（SGE `AU99.99`）内外盘溢价与制度边界",
+        "3. 零售 MT5 CFD（`XAUUSD` vs `GC`）延迟套利属性与风控禁令",
         "关联卡片"
       ]
     },
@@ -13795,6 +13839,51 @@
       ]
     },
     {
+      "id": "risk-narrow-stop-swing-sizing-and-post-windfall-deceleration",
+      "title": "低胜率高盈亏比窄止损波段定仓、跳空左尾与“大赚后主动减速”风控原语",
+      "domain": "05-risk-portfolio",
+      "subdomain": "risk-management",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "crypto-perp",
+        "futures"
+      ],
+      "tags": [
+        "position-sizing",
+        "narrow-stop",
+        "gap-risk",
+        "vcp",
+        "progressive-exposure",
+        "post-windfall",
+        "survivorship-bias",
+        "sublinear-compounding"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Minervini, M. (2013), Trade Like a Stock Market Wizard (VCP pp. 198–205, 223–229) & Think & Trade Like a Champion (Progressive Exposure)",
+        "Kullamägi, K. (2021-01-08), 3 Timeless Setups, https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/ (practitioner self-report)",
+        "Financial Competitions / USIC Official Rules & Standings, https://financial-competitions.com/rules (verified TWR leaderboard, denominator & reporting rules)",
+        "Complete Trader's Edge (2026-09-07 & 2026-11-18), USIC Records / Survivorship Funnel (2022: 26/316 = 8%; H1 2026: 115/688 = 17%; Sep 2026: 85/712 = 12%) & Martin Luk Standings Audit",
+        "TraderLion (2026-01-31 & 2026-12-20), Interviews with Martin Luk (practitioner self-report; contest verifies TWR only, method unaudited)"
+      ],
+      "updated": "2026-12-25",
+      "summary": "拆解美股动量波段代表流派（Minervini VCP & 渐进敞口、Kullamägi 与 USIC 双重幸存者漏斗），提炼窄止损遇隔夜/财报跳空穿损左尾、次线性复利与盈利提现的“大赚后主动减速”，以及 Wyckoff UTAD 反追高边界。",
+      "path": "kb/05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md",
+      "lines": 108,
+      "headings": [
+        "1. 美股动量波段流派与 USIC 幸存者漏斗（严格区分事实与自述）",
+        "1.1 代表方法论速览",
+        "1.2 USIC 美国投资锦标赛公开规则与极端幸存者偏差",
+        "2. 三条可量化迁用的资金风控原语",
+        "2.1 窄止损反推仓位的隔夜 / 财报跳空穿损左尾",
+        "2.2 “大赚后主动减速”：次线性复利与盈利提现重置",
+        "2.3 抛物线见顶后假突破（Wyckoff UTAD）的不追高过滤边界",
+        "3. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-occ-stans-discount-curve-and-option-margin",
       "title": "OCC STANS 折现曲线修正：SPX 盒式利率、深度实值期权定价与清算保证金",
       "domain": "05-risk-portfolio",
@@ -19474,19 +19563,25 @@
       ],
       "evidence": "empirical",
       "sources": [
-        "Kaufman, P. J. (1995), Smarter Trading (KAMA)",
+        "Kaufman, P. J. (1995), Smarter Trading: Improving Performance in Changing Markets, McGraw-Hill (KAMA & AMA Filter)",
+        "Technical Analysis of Stocks & Commodities (March 1998), Traders' Tips: EasyLanguage AMA & AMAF functions (from March 1995 Perry Kaufman interview)",
+        "OxfordStrat (2012-07-10), Kaufman Adaptive Moving Average | Trading Strategy (Filter), https://oxfordstrat.com/trading-strategies/adaptive-moving-average-1/ (42 US futures, 1980–2011, specification & sensitivity grid)",
+        "Khan, B. (2026), A Systematic Evaluation of Turtle Trend Following: Robustness, Regime Filters, Volatility Conditioning, and Cross-asset Transfer, SSRN 7573918 (abstract-level & excerpt verification)",
+        "Quant Arena (2026-12), Commodities 2010–2026 Backtest Comparison: Donchian Breakout / Supertrend vs KAMA (pre-cost benchmark), https://quantarenas.com/versus/commodities/trend-02-donchian-breakout-vs-trend-11-kaufman-adaptive-moving-average/",
+        "yapily77/trend (GitHub), Walk-forward Donchian(20) vs KAMA(10,2,30) cross-asset research (2005–2026, 2 pip slippage + 0.002% commission)",
         "Hull, A. (2005), Hull Moving Average (HMA)",
         "Seban, O. — SuperTrend ATR-based trend-following envelope"
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-25",
       "summary": "均线设计本质是在滞后性（Lag）与平滑度（Smoothness）之间做帕累托权衡；KAMA 用效率比动态调速，HMA 用加权差值消滞，SuperTrend 用棘轮机制锁定趋势线。",
       "path": "kb/09-indicators-factors/adaptive-moving-averages.md",
-      "lines": 74,
+      "lines": 105,
       "headings": [
         "1. 主流均线与自适应趋势线对比",
         "2. 实战用法与参数边界",
         "3. 失效方式与反面证据",
         "参数选型速查",
+        "4. KAMA 原典死区过滤（AMA Filter）与多资产对照实证",
         "关联卡片"
       ]
     },
@@ -21603,7 +21698,7 @@
       "updated": "2026-12-13",
       "summary": "威科夫可量化的是三大定律与事件级量价条件：努力与结果是 Amihud 非流动性的对偶，放量后反转或延续取决于知情交易；SC、Spring、UTAD 必须在收回确认后按下一根开盘成交，Phase A–E 事后贴标则是结果条件化偏差。",
       "path": "kb/09-indicators-factors/wyckoff-methodology-quantitative-formalization.md",
-      "lines": 157,
+      "lines": 158,
       "headings": [
         "1. 原典定位：1931 年留下的是定律，不是 Phase A–E 模板",
         "2. 三大定律的因果代理与顶刊对偶",
