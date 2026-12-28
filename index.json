@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "f62a0d64ef9d0416",
-  "card_count": 495,
+  "fingerprint": "2b6c2291c9ae2c63",
+  "card_count": 496,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 158
+      "count": 159
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -4093,7 +4093,7 @@
       "updated": "2026-12-21",
       "summary": "以美股开盘前 5–15 分钟高低点定义日内方向共识；全市场无筛选基础版 ORB 夏普仅 0.48，实盘边际几乎全部依赖相对成交量（RVOL）筛选的催化剂个股（Stocks in Play）与严格止损滑点控制。",
       "path": "kb/02-strategies/equities/opening-range-breakout.md",
-      "lines": 113,
+      "lines": 114,
       "headings": [
         "1. 核心机制与文献脉络",
         "2. 精确规则、基础版基准与 RVOL 过滤",
@@ -4220,12 +4220,17 @@
       "evidence": "practitioner",
       "sources": [
         "D'Ambrosio, L. & Traders4ACause Playbooks. *Parabolic Short & Front-Side vs Back-Side Frameworks.*",
-        "Lamont, O. A. (2012). *Go Down Fighting: Short Sellers vs. Firms.* Review of Asset Pricing Studies."
+        "Lamont, O. A. (2012). *Go Down Fighting: Short Sellers vs. Firms.* Review of Asset Pricing Studies, 2(1), 1–30, DOI: 10.1093/rapstu/ras003 (abstract-level)",
+        "D'Avolio, G. (2002). *The Market for Borrowing Stock.* Journal of Financial Economics, 66(2–3), 271–306, DOI: 10.1016/S0304-405X(02)00206-4 (abstract-level)",
+        "Blocher, J., Reed, A. V. & Van Wesep, E. D. (2013). *Connecting two markets: An equilibrium framework for shorts, longs, and stock loans.* JFE, 108(2), 302–322, DOI: 10.1016/j.jfineco.2012.12.006 (abstract-level)",
+        "SEC Reg SHO Press Release 2004-87 (Rule 203 threshold security) & LULD Press Release 2012-107 / Release 34-67091",
+        "Schmeling, M., Schrimpf, A. & Todorov, K. (2023/2026). *Crypto Carry.* BIS Working Paper 1087 (2023-04, >10%/yr cross-exchange avg) / SSRN 4268371 (up to 60%/yr) & Management Science 72(12):11042–11059, DOI: 10.1287/mnsc.2024.05069 (sometimes >40%/yr, abstract-level)",
+        "He, S., Manela, A., Ross, O. & von Wachter, V. *Fundamentals of Perpetual Futures.* arXiv:2212.06888 / SSRN 4301150 (abstract-level)"
       ],
-      "updated": "2026-12-10",
+      "updated": "2026-12-28",
       "summary": "针对无基本面支撑的小盘妖股多日连续加速抛物线拉升，严禁在正面（Front-Side）逆势摸顶，仅在情绪衰竭反面（Back-Side）确认破位后轻仓做空。",
       "path": "kb/02-strategies/equities/parabolic-short-exhaustion.md",
-      "lines": 71,
+      "lines": 82,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -4235,6 +4240,7 @@
         "4. 关键识别清单（Back-Side 确认要点）",
         "5. 数据需求",
         "失效方式与反面证据",
+        "一手文献约束边界与“首阴做空”公开空白（2026-12 核验）",
         "关联卡片"
       ]
     },
@@ -6302,7 +6308,7 @@
       "updated": "2026-12-20",
       "summary": "短周期 CTA 的核心矛盾不是信号不够快，而是持仓周期 H 缩短时换手成本与信号信噪比同时恶化：STTI 的 <10 日与机构口中 4 周 Fast Trend 不是同一频段，反趋势腿可平滑震荡却以负偏度威胁危机保护，必须靠硬止损与严格风险预算约束。",
       "path": "kb/02-strategies/multi-asset/short-term-cta-stti-and-counter-trend.md",
-      "lines": 186,
+      "lines": 187,
       "headings": [
         "1. 术语与速度谱系：STTI 的 `<10 日` 与 Fast Trend 的 `4 周`",
         "2. 持仓周期–换手–净夏普折损方程与成本悬崖",
@@ -6712,6 +6718,50 @@
         "波动率预测输入基准：更准的波动率预测值多少（practitioner）",
         "失效方式与反面证据",
         "原始研究与文献",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-williams-bailout-nr7-and-stochastic-audit",
+      "title": "经典短线形态一手审计：Williams Smash/Oops/Bailout、Crabel NR7 衰减与快慢随机共振空白",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "futures",
+        "equities",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "larry-williams",
+        "bailout-exit",
+        "nr7",
+        "opening-range-breakout",
+        "toby-crabel",
+        "stochastic",
+        "vcp",
+        "empirical-audit"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Williams, L. R. (1999/2011), Long-Term Secrets to Short-Term Trading, John Wiley & Sons (1st ed. ISBN 0-471-29722-4; 2nd ed. ISBN 978-0-470-91573-8, DOI: 10.1002/9781119200789, TOC verified; ch.7/ch.11 prose not opened)",
+        "Connors, L. & Alvarez, C. (2008), Short Term Trading Strategies That Work, TradingMarkets (ISBN 978-0-9819239-0-1, bibliographic verification only)",
+        "Crabel, T. (1990), Day Trading with Short Term Price Patterns and Opening Range Breakout, Traders Press (ISBN 0-934380-17-1); Substack (2026-08-31) Opening Range Breakout: A Century of Evidence (draft, 84 futures 1923–2025, pre-cost) & The Book of Essential Patterns Part 2 (1,4/1,7 BNR naming)",
+        "Holmberg, U., Lönnbark, C. & Lundström, C. (2013), Assessing the profitability of intraday opening range breakout strategies, Finance Research Letters, DOI: 10.1016/j.frl.2012.09.001 (abstract-only)",
+        "Lane, G. C. (1984-05), Lane's Stochastics, TASC V.2(3):87–90 (index) & Schade, G. A. (2011-05), The Origins of the Stochastic Oscillator, CMT Technically Speaking (full text)",
+        "Tharavanij, P., Siraprapasiri, V. & Rajchamaha, K. (2015), Performance of technical trading rules: evidence from Southeast Asian stock markets, SpringerPlus 4:552, DOI: 10.1186/s40064-015-1334-7 (PMC4583561, single-timeframe rules)",
+        "Bollinger, J. (2001), Bollinger on Bollinger Bands, McGraw Hill (ch.15 TOC verified) & Minervini, M. (2013), Trade Like a Stock Market Wizard (bibliographic)"
+      ],
+      "updated": "2026-12-28",
+      "summary": "一手核验三类热门短线形态：分清 Williams 第 2 版 Smash Day/Oops/Bailout（无同行评审回测）；梳理 Crabel NR7 机械记号与 1923–2025 无条件 ORB 毛夏普衰减（2010s 降至 0.91）；证实快慢随机共振未获同行评审证成。",
+      "path": "kb/02-strategies/multi-asset/williams-bailout-nr7-and-stochastic-audit.md",
+      "lines": 82,
+      "headings": [
+        "1. Larry Williams：`Smash Day` / `Oops!` / `Bailout Exit`（原书目录核验）",
+        "2. Toby Crabel 波动收缩（`NR4` / `NR7`）与 ORB 毛夏普衰减",
+        "3. 多周期快慢随机震荡共振（Stochastic Pullback）：未证成",
+        "4. 失效方式与反面证据",
         "关联卡片"
       ]
     },

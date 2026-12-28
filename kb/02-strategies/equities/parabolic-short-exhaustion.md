@@ -9,8 +9,13 @@ tags: [short-selling, parabolic, exhaustion, mean-reversion, risk-control, squee
 evidence: practitioner
 sources:
   - "D'Ambrosio, L. & Traders4ACause Playbooks. *Parabolic Short & Front-Side vs Back-Side Frameworks.*"
-  - "Lamont, O. A. (2012). *Go Down Fighting: Short Sellers vs. Firms.* Review of Asset Pricing Studies."
-updated: 2026-12-10
+  - "Lamont, O. A. (2012). *Go Down Fighting: Short Sellers vs. Firms.* Review of Asset Pricing Studies, 2(1), 1–30, DOI: 10.1093/rapstu/ras003 (abstract-level)"
+  - "D'Avolio, G. (2002). *The Market for Borrowing Stock.* Journal of Financial Economics, 66(2–3), 271–306, DOI: 10.1016/S0304-405X(02)00206-4 (abstract-level)"
+  - "Blocher, J., Reed, A. V. & Van Wesep, E. D. (2013). *Connecting two markets: An equilibrium framework for shorts, longs, and stock loans.* JFE, 108(2), 302–322, DOI: 10.1016/j.jfineco.2012.12.006 (abstract-level)"
+  - "SEC Reg SHO Press Release 2004-87 (Rule 203 threshold security) & LULD Press Release 2012-107 / Release 34-67091"
+  - "Schmeling, M., Schrimpf, A. & Todorov, K. (2023/2026). *Crypto Carry.* BIS Working Paper 1087 (2023-04, >10%/yr cross-exchange avg) / SSRN 4268371 (up to 60%/yr) & Management Science 72(12):11042–11059, DOI: 10.1287/mnsc.2024.05069 (sometimes >40%/yr, abstract-level)"
+  - "He, S., Manela, A., Ross, O. & von Wachter, V. *Fundamentals of Perpetual Futures.* arXiv:2212.06888 / SSRN 4301150 (abstract-level)"
+updated: 2026-12-28
 summary: "针对无基本面支撑的小盘妖股多日连续加速抛物线拉升，严禁在正面（Front-Side）逆势摸顶，仅在情绪衰竭反面（Back-Side）确认破位后轻仓做空。"
 ---
 
@@ -63,9 +68,15 @@ summary: "针对无基本面支撑的小盘妖股多日连续加速抛物线拉�
 - **券商强制平仓（Forced Buy-in）与天价借券费**：即便最终判断正确（股价一周后腰斩），做空者常在下跌前夕因券商召回股票被强制在最高点平仓，或被高达年化 $100\%\text{–}300\%$ 的借券利息吞噬利润。
 - **盘前盘后流动性真空跳空**：美股小盘股重大公告常在盘前（04:00–08:00 ET）发布，常规止损单在盘前不触发，开盘直接高开 100% 导致实际亏损远超预设止损。
 
+### 一手文献约束边界与“首阴做空”公开空白（2026-12 核验）
+
+1. **美股借券与监管硬约束（摘要级/索引）**：`D'Avolio (2002, JFE)` 证实意见分歧上升时借券特殊费率与召回风险同步攀升；`Blocher, Reed & Van Wesep (2013, JFE)` 发现难借股票在借券供给收缩时价格上涨 `1.1%`（易借股不受影响）；`Lamont (2012, RAPS)` 记录采取反卖空措施（意在制造逼空，但摘要未报告逼空幅度统计）的公司随后一年月均异常收益约 `-2%`；**SEC Reg SHO**（Rule 203 定义连续 5 个结算日累计未交割 `≥10,000` 股且 `≥0.5%` 总股本为 threshold security）与 **LULD**（多数个股偏离前 5 分钟均价 `10%` 且 15 秒未回带即停牌 5 分钟）构成交易可行性边界。
+2. **加密永续资金费波动（摘要级）**：`Schmeling, Schrimpf & Todorov` 记录加密 Carry 在 2023 SSRN 稿最高可达年化 `60%`（2026 *Management Science* 正式摘要改述为有时超 `40%`；BIS WP 1087 2019–2022 跨所平均逾 `10%`/年），且保证金飙升与强平可击穿对冲资本；`He, Manela, Ross & von Wachter (arXiv:2212.06888)` 亦证实永续偏离无套利定价的幅度高于传统外汇。
+3. **文献空白声明**：截至 2026 年底，公开学术界**尚无以“抛物线暴涨后第一根确认阴线（First Red Day）”为精确入场、在美股扣除借券费与强平回补或在加密永续扣除资金费率与强平后的同行评审大样本回测**；上述文献均属交易约束与邻近机制，不可替代该策略本身的独立验证。
+
 ## 关联卡片
 
-[做空比例与融券拥挤](short-interest.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [低胜率高盈亏比窄止损波段定仓与“大赚后主动减速”风控](../../05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md) · [加密强平瀑布与去杠杆后流动性反弹](../crypto/crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](../crypto/crypto-new-listing-momentum-and-short.md)
+[做空比例与融券拥挤](short-interest.md) · [事件驱动爆发枢轴 Episodic Pivot 与 CANSLIM](episodic-pivot-and-canslim.md) · [低胜率高盈亏比窄止损波段定仓与“大赚后主动减速”风控](../../05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md) · [经典短线形态一手审计：Williams/Crabel NR7/随机共振](../multi-asset/williams-bailout-nr7-and-stochastic-audit.md) · [加密强平瀑布与去杠杆后流动性反弹](../crypto/crypto-liquidation-cascade-reversal.md) · [新币上线高估值衰减与做空风险](../crypto/crypto-new-listing-momentum-and-short.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。做空抛物线标的具有无限亏损尾端风险，绝不可重仓、不可抗单、不可逆势加仓。

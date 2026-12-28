@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **495** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **496** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,7 +15,7 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 158 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 159 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 41 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (337) · `crypto-perp` (235) · `futures` (233) · `multi-asset` (181) · `crypto-spot` (135) · `options` (69) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (140) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (338) · `crypto-perp` (236) · `futures` (234) · `multi-asset` (182) · `crypto-spot` (135) · `options` (69) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (141) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -198,6 +198,7 @@ python3 scripts/kb.py map
 | [海龟交易法则：唐奇安通道突破与 ATR 风险单位](kb/02-strategies/multi-asset/turtle-donchian-breakout.md) | `multi-asset` | `strategy` | `practitioner` | 以 20/55 日唐奇安通道捕捉趋势突破，并用 ATR 标准化风险单位 N 统一跨品种仓位与金字塔加仓。 |
 | [价值 + 动量无处不在](kb/02-strategies/multi-asset/value-and-momentum-everywhere.md) | `multi-asset` | `strategy` | `peer-reviewed` | 在八大市场横截面上同步构建市场中性价值与动量多空组合，利用二者约 -0.4 至 -0.6 的结构性负相关实现低相关性风险对冲，但受共同流动性冲击与跨资产因子自由度约束。 |
 | [波动率管理组合（Volatility Targeting / Managed Portfolios）](kb/02-strategies/multi-asset/volatility-targeting.md) | `multi-asset` | `strategy` | `peer-reviewed` | 利用波动率高度聚集而短期预期收益不随波动同步上升的特征，按目标波动率与近期已实现波动率之比动态缩放风险敞口；能显著削减危机厚尾与最大回撤，但高杠杆假设、融资成本与低波期突袭闪崩会明显压缩实盘夏普增益。 |
+| [经典短线形态一手审计：Williams Smash/Oops/Bailout、Crabel NR7 衰减与快慢随机共振空白](kb/02-strategies/multi-asset/williams-bailout-nr7-and-stochastic-audit.md) | `multi-asset` | `strategy` | `practitioner` | 一手核验三类热门短线形态：分清 Williams 第 2 版 Smash Day/Oops/Bailout（无同行评审回测）；梳理 Crabel NR7 机械记号与 1923–2025 无条件 ORB 毛夏普衰减（2010s 降至 0.91）；证实快慢随机共振未获同行评审证成。 |
 | [0DTE 买方：限价执行、权利金预算置换与凸性叠加](kb/02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md) | `options-volatility` | `strategy` | `practitioner` | 0DTE 买方用权利金预算置换正股止损风险，靠进出双边限价与凸性叠加控制摩擦；虚值权利金经常归零，单笔数倍收益覆盖多次失败，卖方回测则须补齐未披露口径。 |
 | [0DTE 卖波策略：半价差量纲、强平与左尾风险](kb/02-strategies/options-volatility/0dte-short-vol-strategies-frictions-and-tail-risks.md) | `options-volatility` | `strategy` | `empirical` | 0DTE 铁鹰的正中位数可以与负均值并存；先校验全腿半价差和手续费的单位，再按账户能否持有到期重建强平、结算与断腿损失。 |
 | [自动赎回 / 雪球结构化产品的交易商对冲流与跨市场踩踏](kb/02-strategies/options-volatility/autocallable-snowball-dealer-hedging-and-crashes.md) | `options-volatility` | `concept` | `peer-reviewed` | 自动赎回与雪球发行人的经济头寸是 long DIP 减条件票息；障碍附近 DOP 消失、超调 Delta 回归与集中平多期货会把敲入事件放大为跨市场贴水踩踏，同时远期股息敞口在股息取消潮中二次冲击对冲账本。 |

@@ -184,3 +184,4 @@ $$\mathrm{Var}(R_p) = \sigma^2\left[w^2 + (1-w)^2 + 2w(1-w)\rho\right]$$
 - [中国商品期货专属微结构与交易制度：平今锁仓、单边大保证金与三板强减](../../04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md)
 - [永续合约引擎黑盒：资金费率、标记价算法、清算瀑布与 ADL 机制对比](../../04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md)
 - [回测引擎真实度 6 大通用失真陷阱](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
+- [经典短线形态一手审计：Williams Smash/Oops/Bailout、Crabel NR7 衰减与快慢随机共振空白](williams-bailout-nr7-and-stochastic-audit.md)

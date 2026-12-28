@@ -111,3 +111,4 @@ summary: "以美股开盘前 5–15 分钟高低点定义日内方向共识；�
 - [回测引擎真实度 6 大失真陷阱](../../03-backtesting-validation/backtest-engine-realism-pitfalls.md)
 - [市场日内动量：首尾半小时谱系、跨市场分化与纯 OHLCV 前推边界](../multi-asset/market-intraday-momentum-first-to-last-half-hour.md)
 - [0DTE 买方：限价执行、权利金预算置换与凸性叠加](../../02-strategies/options-volatility/0dte-buyer-execution-premium-budget-and-convexity.md)
+- [经典短线形态一手审计：Williams Smash/Oops/Bailout、Crabel NR7 衰减与快慢随机共振空白](../multi-asset/williams-bailout-nr7-and-stochastic-audit.md)

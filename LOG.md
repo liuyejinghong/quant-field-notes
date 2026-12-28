@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-28** `[ingest]`：完成 **经典短线形态一手审计与首阴做空约束边界（1 新卡 + 1 存量卡增补 + 2 互链，全库 `495 → 496` 张；零油管二手口播）**：
+  - 新建 `strat-williams-bailout-nr7-and-stochastic-audit`（核验 Williams 第 2 版 Smash Day/Oops/Bailout 目录与负偏度空白；Crabel `1,4/1,7 BNR` 与 1923–2025 无条件 ORB 毛夏普衰减 2010s `0.91`；快慢随机共振未证成与 `NR7`/Squeeze/VCP 自由度阶梯）。
+  - 增补 `strat-parabolic-short-exhaustion`（D'Avolio 2002、Blocher–Reed–Van Wesep 2013、Lamont 2012、SEC Reg SHO & LULD、Schmeling–Schrimpf–Todorov 2023/2026 与 He et al. `arXiv:2212.06888`，明确声明“首阴做空”扣费含强平公开空白）。
+
 - **2026-12-28** `[ingest]`：完成 **Item 289 第二波（方向 4 & 5 收口，2 新卡 + 2 互链，全库 `493 → 495` 张）**：
   - 新建 `risk-threshold-vs-calendar-rebalancing-and-optimal-no-trade-band`（Leland 1996/1999 立方根带宽缩放、Sun–Fan–Chen–Schouwenaars–Albota 2006 20 年 DP 成本表及对数财富下 5% 带交易成本高出年度 48% / 合计高出约 21%、Vanguard 2015/2022/2024 口径区分，标注三资产高波混配公开空白）。
   - 新建 `strat-crypto-short-horizon-rotation-and-hysteresis-banding`（Novy-Marx & Velikov 2016 *RFS* 月换手 50% 分界与 2019 *FAJ* banding；Liu–Tsyvinski–Wu、Dobrynskaya、Fracassi & Kogan 20 bp/h 费用吞噬、Han–Kang–Ryu 与 Arefev 2026 832 永续实证，标注 15m–4h 龙头延续扣费文献空白）。
