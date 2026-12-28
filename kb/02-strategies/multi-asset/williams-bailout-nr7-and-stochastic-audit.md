@@ -15,6 +15,7 @@ sources:
   - "Lane, G. C. (1984-05), Lane's Stochastics, TASC V.2(3):87–90 (index) & Schade, G. A. (2011-05), The Origins of the Stochastic Oscillator, CMT Technically Speaking (full text)"
   - "Tharavanij, P., Siraprapasiri, V. & Rajchamaha, K. (2015), Performance of technical trading rules: evidence from Southeast Asian stock markets, SpringerPlus 4:552, DOI: 10.1186/s40064-015-1334-7 (PMC4583561, single-timeframe rules)"
   - "Bollinger, J. (2001), Bollinger on Bollinger Bands, McGraw Hill (ch.15 TOC verified) & Minervini, M. (2013), Trade Like a Stock Market Wizard (bibliographic)"
+  - "Jegadeesh, N. (1990), JF 45(3):881–898; Lehmann, B. N. (1990), QJE 105(1):1–28; George & Hwang (2004), JF 59(5):2145–2176; Lo–Mamaysky–Wang (2000), JF 55(4):1705–1765; Marshall–Young–Rose (2006), JBF 30(8):2303–2323; Marshall–Cahan–Cahan (2008), JEF 15(2):199–210 (all abstract-level)"
 updated: 2026-12-28
 summary: "一手核验三类热门短线形态：分清 Williams 第 2 版 Smash Day/Oops/Bailout（无同行评审回测）；梳理 Crabel NR7 机械记号与 1923–2025 无条件 ORB 毛夏普衰减（2010s 降至 0.91）；证实快慢随机共振未获同行评审证成。"
 ---
@@ -54,6 +55,10 @@ summary: "一手核验三类热门短线形态：分清 Williams 第 2 版 Smash
 | **`NR7` / `1,7 BNR`** | 仅 `high - low` 7 日最小 | **高（零自由度）** | 原书表未核；无同行评审对照无条件突破的扣费净增量 |
 | **Bollinger Squeeze**（Bollinger 2001 ch.15） | 布林带宽度 / 相对通道 | 中（含均线与倍数参数） | 书目有专章；独立跨资产扣费正证薄弱 |
 | **Minervini VCP**（2013） | 基地回撤递减 + 缩量 + 枢轴 | **低（看图自由度高）** | 无固定参数事前规则的同行评审样本外检验（参见 [窄止损波段定仓卡](../../05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md)） |
+
+### 2.1 低均线乖离（ATR/ADR 标准化）+ 窄幅/孕线组合突破：文献空白声明
+
+截至 2026 年底，公开同行评审文献中**尚无针对“价格距均线距离 ÷ ATR/ADR（低乖离/贴近均线）叠加 `NR7 / Inside Day`”组合突破的假突破率降幅与盈亏比大样本实证**（美股、期货、加密均缺）。邻近经典论文（均为摘要级）均未覆盖该组合，引用时严禁张冠李戴：`Jegadeesh (1990, JF)` 与 `Lehmann (1990, QJE)`（非 *JF*）研究的是月/周频反转；`George & Hwang (2004, JF)` 研究的是月频 52 周高点接近度；`Lo, Mamaysky & Wang (2000, JF)` 识别几何形态而不含 `NR7`；`Marshall, Young & Rose (2006, JBF)` 检验道指蜡烛图（bootstrap 后无价值）；`Marshall, Cahan & Cahan (2008, JEF)`（注意刊年为 **2008** 而非 2006）检验 SPDR `7,846` 个日内规则规格（双重 bootstrap 与数据窥探调整后无一显著盈利）。
 
 ---
 

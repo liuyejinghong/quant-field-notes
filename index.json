@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "2b6c2291c9ae2c63",
-  "card_count": 496,
+  "fingerprint": "20a82ddf9599bf33",
+  "card_count": 497,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 41
+      "count": 42
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -6751,15 +6751,17 @@
         "Holmberg, U., Lönnbark, C. & Lundström, C. (2013), Assessing the profitability of intraday opening range breakout strategies, Finance Research Letters, DOI: 10.1016/j.frl.2012.09.001 (abstract-only)",
         "Lane, G. C. (1984-05), Lane's Stochastics, TASC V.2(3):87–90 (index) & Schade, G. A. (2011-05), The Origins of the Stochastic Oscillator, CMT Technically Speaking (full text)",
         "Tharavanij, P., Siraprapasiri, V. & Rajchamaha, K. (2015), Performance of technical trading rules: evidence from Southeast Asian stock markets, SpringerPlus 4:552, DOI: 10.1186/s40064-015-1334-7 (PMC4583561, single-timeframe rules)",
-        "Bollinger, J. (2001), Bollinger on Bollinger Bands, McGraw Hill (ch.15 TOC verified) & Minervini, M. (2013), Trade Like a Stock Market Wizard (bibliographic)"
+        "Bollinger, J. (2001), Bollinger on Bollinger Bands, McGraw Hill (ch.15 TOC verified) & Minervini, M. (2013), Trade Like a Stock Market Wizard (bibliographic)",
+        "Jegadeesh, N. (1990), JF 45(3):881–898; Lehmann, B. N. (1990), QJE 105(1):1–28; George & Hwang (2004), JF 59(5):2145–2176; Lo–Mamaysky–Wang (2000), JF 55(4):1705–1765; Marshall–Young–Rose (2006), JBF 30(8):2303–2323; Marshall–Cahan–Cahan (2008), JEF 15(2):199–210 (all abstract-level)"
       ],
       "updated": "2026-12-28",
       "summary": "一手核验三类热门短线形态：分清 Williams 第 2 版 Smash Day/Oops/Bailout（无同行评审回测）；梳理 Crabel NR7 机械记号与 1923–2025 无条件 ORB 毛夏普衰减（2010s 降至 0.91）；证实快慢随机共振未获同行评审证成。",
       "path": "kb/02-strategies/multi-asset/williams-bailout-nr7-and-stochastic-audit.md",
-      "lines": 82,
+      "lines": 87,
       "headings": [
         "1. Larry Williams：`Smash Day` / `Oops!` / `Bailout Exit`（原书目录核验）",
         "2. Toby Crabel 波动收缩（`NR4` / `NR7`）与 ORB 毛夏普衰减",
+        "2.1 低均线乖离（ATR/ADR 标准化）+ 窄幅/孕线组合突破：文献空白声明",
         "3. 多周期快慢随机震荡共振（Stochastic Pullback）：未证成",
         "4. 失效方式与反面证据",
         "关联卡片"
@@ -13373,7 +13375,7 @@
       "updated": "2026-12-21",
       "summary": "常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。",
       "path": "kb/05-risk-portfolio/correlation-breakdown-and-diversification.md",
-      "lines": 79,
+      "lines": 80,
       "headings": [
         "1. 为什么相关性会在危机中突然趋近于 1？",
         "2. 区分“表面多资产”与“真正低相关多策略”",
@@ -13952,6 +13954,48 @@
       ]
     },
     {
+      "id": "risk-missing-best-days-clustering-and-concentration-skew",
+      "title": "踏空最好交易日（Missing Best Days）、极端日聚簇与持仓集中度正偏度风险",
+      "domain": "05-risk-portfolio",
+      "subdomain": "risk-management",
+      "kind": "strategy",
+      "markets": [
+        "equities",
+        "multi-asset",
+        "crypto-perp"
+      ],
+      "tags": [
+        "missing-best-days",
+        "market-timing",
+        "volatility-clustering",
+        "concentration",
+        "skewness",
+        "diversification",
+        "tail-risk"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Estrada, J. (2008), Black Swans and Market Timing: How Not to Generate Alpha, Journal of Investing 17(3):20–34, DOI: 10.3905/joi.2008.710917 (full text, 15 markets 627 market-years 160,278 days, price return ex-div)",
+        "J.P. Morgan Asset Management (2026), Principles for a successful retirement (GTR 41) & Guide to Retirement SG (S&P 500 TR 2006–2025, official PDFs)",
+        "Seyhun, H. N. (1994), Stock Market Extremes and Portfolio Performance, Towneley Capital Management commissioned report (full text, 1963–1993 daily & 1926–1993 monthly)",
+        "Shilling, A. G. (1992), Market Timing: Better Than a Buy-and-Hold Strategy, FAJ 48(2):46–50, DOI: 10.2469/faj.v48.n2.46 (abstract-only)",
+        "Evans, J. L. & Archer, S. H. (1968), Diversification and the Reduction of Dispersion, Journal of Finance 23(5):761–767, DOI: 10.1111/j.1540-6261.1968.tb00315.x (bibliographic)",
+        "Statman, M. (1987), How Many Stocks Make a Diversified Portfolio?, JFQA 22(3):353–363, DOI: 10.2307/2330969 (abstract-only)",
+        "Campbell, J. Y., Lettau, M., Malkiel, B. G. & Xu, Y. (2001), Have Individual Stocks Become More Volatile?, Journal of Finance 56(1):1–43, DOI: 10.1111/0022-1082.00318 (abstract & NBER Digest WP 7590)",
+        "Bessembinder, H. (2018), Do stocks outperform Treasury bills?, Journal of Financial Economics 129(3):440–457, DOI: 10.1016/j.jfineco.2018.06.004 (abstract & intro excerpt)"
+      ],
+      "updated": "2026-12-28",
+      "summary": "量化踏空极端日复利损耗与集中度风险：汇总 Estrada 2008（15 市场全文）、JPM 2026（最好 10 日中 6 日落最差两周内）、Seyhun 1994 对称剔除对照，以及 Statman/Campbell/Bessembinder 集中度正偏度证据与空白。",
+      "path": "kb/05-risk-portfolio/missing-best-days-clustering-and-concentration-skew.md",
+      "lines": 69,
+      "headings": [
+        "1. 踏空最好交易日的三组一手基准（严禁混淆口径）",
+        "2. 持仓集中度：方差收敛与极端正偏度财富集中",
+        "3. 失效方式与公开文献空白",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-ml-portfolio-trading-cost-placement",
       "title": "ML 组合的交易成本放置：训练期重加权 vs 交易阈值规则",
       "domain": "05-risk-portfolio",
@@ -14115,7 +14159,7 @@
       "updated": "2026-12-25",
       "summary": "拆解美股动量波段代表流派（Minervini VCP & 渐进敞口、Kullamägi 与 USIC 双重幸存者漏斗），提炼窄止损遇隔夜/财报跳空穿损左尾、次线性复利与盈利提现的“大赚后主动减速”，以及 Wyckoff UTAD 反追高边界。",
       "path": "kb/05-risk-portfolio/narrow-stop-swing-sizing-and-post-windfall-deceleration.md",
-      "lines": 108,
+      "lines": 109,
       "headings": [
         "1. 美股动量波段流派与 USIC 幸存者漏斗（严格区分事实与自述）",
         "1.1 代表方法论速览",

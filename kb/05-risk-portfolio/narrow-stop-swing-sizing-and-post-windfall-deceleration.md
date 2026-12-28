@@ -106,3 +106,4 @@ $$\text{Position\%} = \frac{\text{Risk\%}}{\text{StopWidth\%}}$$
 - [止损几何学：固定百分比、ATR 止损、时间止损与追踪锁利的收益分布权衡](stop-loss-geometry-and-tail-cost.md)
 - [反马丁格尔 / 浮盈滚仓与凯利回撤边界](martingale-dca-anti-martingale-sizing.md)
 - [凯利公式、概率凯利与定期提款左尾定价](kelly-criterion.md)
+- [踏空最好交易日、极端日聚簇与持仓集中度正偏度风险](missing-best-days-clustering-and-concentration-skew.md)

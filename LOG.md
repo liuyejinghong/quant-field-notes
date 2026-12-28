@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-28** `[ingest]`：完成 **踏空最好交易日/极端日聚簇/集中度正偏度 & 低乖离 NR7 空白声明（1 新卡 + 1 存量卡增补 + 2 互链，全库 `496 → 497` 张）**：
+  - 新建 `risk-missing-best-days-clustering-and-concentration-skew`（Estrada 2008 15 市场全文、JPM 2026 官方 PDF 最好 10 日中 6 日落最差两周内、Seyhun 1994 对称剔除波动率压降、Shilling 1992 月频；Statman 1987 / Campbell 等 2001 / Bessembinder 2018，标注单日跳空左尾与 BTC 学术空白）。
+  - 增补 `strat-williams-bailout-nr7-and-stochastic-audit` §2.1（低均线乖离 ÷ ATR/ADR + `NR7/Inside Day` 公开文献空白及 6 篇邻近经典文献勘误）。
+
 - **2026-12-28** `[ingest]`：完成 **经典短线形态一手审计与首阴做空约束边界（1 新卡 + 1 存量卡增补 + 2 互链，全库 `495 → 496` 张；零油管二手口播）**：
   - 新建 `strat-williams-bailout-nr7-and-stochastic-audit`（核验 Williams 第 2 版 Smash Day/Oops/Bailout 目录与负偏度空白；Crabel `1,4/1,7 BNR` 与 1923–2025 无条件 ORB 毛夏普衰减 2010s `0.91`；快慢随机共振未证成与 `NR7`/Squeeze/VCP 自由度阶梯）。
   - 增补 `strat-parabolic-short-exhaustion`（D'Avolio 2002、Blocher–Reed–Van Wesep 2013、Lamont 2012、SEC Reg SHO & LULD、Schmeling–Schrimpf–Todorov 2023/2026 与 He et al. `arXiv:2212.06888`，明确声明“首阴做空”扣费含强平公开空白）。
