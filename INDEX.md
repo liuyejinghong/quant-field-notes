@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **493** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **495** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,10 +15,10 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 157 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 158 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 40 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 41 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (335) · `futures` (233) · `crypto-perp` (233) · `multi-asset` (180) · `crypto-spot` (134) · `options` (69) · `fx` (55) · `commodities` (20) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (138) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (337) · `crypto-perp` (235) · `futures` (233) · `multi-asset` (181) · `crypto-spot` (135) · `options` (69) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (140) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -92,6 +92,7 @@ python3 scripts/kb.py map
 | [加密新闻事件交易：极速延迟链路、一手源核验与做市商反制博弈](kb/02-strategies/crypto/crypto-news-trading-latency-and-mm-defense.md) | `crypto` | `strategy` | `practitioner` | 新闻交易的本质是对信息滞后群体抢先定价：从业者经验要求重点满足距一手源 60 秒内、突发、人气载体与盘面干净等判据，以官方原文核验真伪、分钟级持仓、约 1% 硬止损，同时防备做市商延迟探测与拓扑抢跑。 |
 | [Perp DEX 机制套利、RFQ/OLP 国库做市与积分挖矿磨损会计](kb/02-strategies/crypto/crypto-perp-dex-mechanism-arb-and-points-ev.md) | `crypto` | `strategy` | `practitioner` | Perp DEX 积分挖矿的账本只有两行：磨损率（手续费 + 双腿滑点 + 净资金费 / 单边交易量）与每分期望价值（FDV × 空投比例 / 总积分）；机制套利（负点差、亏损返还）半衰期极短，规则突变可让 EV 在两周内转负。 |
 | [美股与 RWA 永续合约微结构：周末预言机断供、资金费上限与跨市基差套利](kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md) | `crypto` | `strategy` | `practitioner` | 股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。 |
+| [短周期加密横截面动量/龙头轮动与双阈值滞回排名缓冲（Buy/Hold Hysteresis）实证边界](kb/02-strategies/crypto/crypto-short-horizon-rotation-and-hysteresis-banding.md) | `crypto` | `strategy` | `empirical` | 梳理双阈值滞回排名缓冲（Buy/Hold Hysteresis / Banding）与加密短周期横截面动量实证：2016 RFS 确立月换手 50% 生死线，而多项加密实证证实小时/日频全换仓横截面动量几乎全被费用吞噬，且 15m–4h 龙头延续扣费正期望尚无一手论文证成。 |
 | [加密永续统计套利：特征、IC 衰减与信号合成](kb/02-strategies/crypto/crypto-stat-arb-features-ic-decay-and-combination.md) | `crypto` | `strategy` | `practitioner` | 加密永续 stat arb 先量化特征 IC、1–6 期衰减与互相关再合成（稳定性未量化）；示例仅为同收盘对齐、无成本、无换手约束的说明，不是可交易回测。 |
 | [加密原生事件驱动：断崖解锁实证、永续下架清算与协议费用开关重估](kb/02-strategies/crypto/crypto-token-unlocks-delistings-governance.md) | `crypto` | `strategy` | `empirical` | 加密原生结构事件具备大资金难以下手的容量甜蜜区：Keyrock 16,000+ 次解锁实证显示 90% 解锁承压且团队断崖解锁均跌约 25%（须提前 30 天布局而非当日追空）；下架看多空 OI 偏斜，费用开关看现金流重估。 |
 | [加密货币趋势跟踪](kb/02-strategies/crypto/crypto-trend-following.md) | `crypto` | `strategy` | `peer-reviewed` | 利用加密货币 7×24 交易下的强正自相关与投资者注意力扩散效应，通过多周期均线/突破信号叠加 365 天波动率目标化仓位，捕获右尾主升浪并截断 70% 以上熊市深撤。 |
@@ -380,6 +381,7 @@ python3 scripts/kb.py map
 | [均值方差优化脆弱性、Ledoit-Wolf 协方差收缩与 Black-Litterman 模型](kb/05-risk-portfolio/mvo-shrinkage-and-black-litterman.md) | `portfolio-construction` | `concept` | `peer-reviewed` | MVO 是“误差最大化器”；工程落地必须通过 Ledoit-Wolf 收缩改善协方差病态，并用 Black-Litterman 将市场均衡先验与主观观点贝叶斯融合。 |
 | [资本效率叠加与再平衡择时运气：Return Stacking 融资拖累与 RTL 错期叠层](kb/05-risk-portfolio/return-stacking-portable-alpha-and-rebalance-timing-luck.md) | `portfolio-construction` | `concept` | `empirical` | 同一规则只因调仓日历不同就能分出 100–400 bps 年化业绩；Return Stacking 的真实门槛是融资利差加费率而非无风险利率，且仅当核心与叠加腿相关系数足够负时才降低总波动。 |
 | [拓扑数据分析（TDA）Mapper 聚类组合构建：PCA/UMAP 投影、DBSCAN 与层级配权](kb/05-risk-portfolio/tda-mapper-clustering-portfolio-construction.md) | `portfolio-construction` | `concept` | `empirical` | TDA Mapper 将 SPY 前 200 股收益经 PCA(0.8)+UMAP(1D) 投影与 DBSCAN 聚类，按叶节点层级衰减配权；2020-2025 Sharpe 0.837 略胜 SPY 0.807、回撤 17.2% vs 26.3%，但 70 组参数仅 8 组胜基准。 |
+| [阈值再平衡 vs 日历再平衡：最优无交易带宽（c^{1/3}）与高波混配实证边界](kb/05-risk-portfolio/threshold-vs-calendar-rebalancing-and-optimal-no-trade-band.md) | `portfolio-construction` | `strategy` | `empirical` | 对比阈值与日历再平衡的一手理论与实证：Leland 比例成本立方根带宽（c^{1/3}）与高波缩放、Sun–Fan–Chen–Schouwenaars–Albota (2006) 20 年 DP 成本表、Vanguard 三代规则口径区分，以及加密/黄金/杠杆 ETF 混配公开文献空白。 |
 | [Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架](kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md) | `position-sizing` | `concept` | `practitioner` | Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。 |
 | [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](kb/05-risk-portfolio/futures-and-margin-sizing.md) | `position-sizing` | `concept` | `practitioner` | 杠杆交易的仓位上限不由“交易所允许开多少倍”决定，而由“目标风险预算、维持保证金安全垫与最坏跳空情景下不被强平”共同决定。 |
 | [凯利公式与机构仓位管理](kb/05-risk-portfolio/kelly-criterion.md) | `position-sizing` | `concept` | `peer-reviewed` | 凯利公式给出了长期复利增长率最大的理论仓位上限，但参数估计误差与厚尾会让全凯利沦为爆仓加速器；实盘须采用分数凯利，并与波动率目标及等风险贡献协同使用。 |

@@ -142,3 +142,5 @@ $$\text{Turnover}^{\max}_{\text{annual}} = \frac{B_{\text{annual}}}{\text{OneWay
 - [资本效率叠加与再平衡择时运气：Return Stacking 融资门槛与错期叠层](return-stacking-portable-alpha-and-rebalance-timing-luck.md)
 - [A 股 PIT 慢变量与股票池状态表：申万 2021 切换、法定披露期限、指数调样与 PE 负值](../03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md)
 - [True Backtesting 与组合估计：对称、只写、输入收缩、池化与成本](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
+- [阈值再平衡 vs 日历再平衡：最优无交易带宽（c^{1/3}）与高波混配实证边界](threshold-vs-calendar-rebalancing-and-optimal-no-trade-band.md)
+- [短周期加密横截面动量/龙头轮动与双阈值滞回排名缓冲实证边界](../02-strategies/crypto/crypto-short-horizon-rotation-and-hysteresis-banding.md)

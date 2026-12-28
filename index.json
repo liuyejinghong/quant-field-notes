@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "fd7c3bdd94043239",
-  "card_count": 493,
+  "fingerprint": "f62a0d64ef9d0416",
+  "card_count": 495,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 157
+      "count": 158
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 40
+      "count": 41
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -2197,6 +2197,48 @@
         "6. 失效方式与常见陷阱",
         "7. 股息原子与纯基差资金费率的测度障碍（Seo et al. 2026）",
         "8. 2026 基础设施更新：CME 小型合约 24/7 周末交易、Bybit 移仓与 Binance 美股 API",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-crypto-short-horizon-rotation-and-hysteresis-banding",
+      "title": "短周期加密横截面动量/龙头轮动与双阈值滞回排名缓冲（Buy/Hold Hysteresis）实证边界",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto-perp",
+        "crypto-spot",
+        "equities"
+      ],
+      "tags": [
+        "cross-sectional-momentum",
+        "rotation",
+        "hysteresis",
+        "rank-buffer",
+        "banding",
+        "transaction-cost",
+        "turnover",
+        "crypto"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Novy-Marx, R. & Velikov, M. (2016), A Taxonomy of Anomalies and Their Trading Costs, Review of Financial Studies 29(1):104–147, DOI: 10.1093/rfs/hhv063 (abstract & 2015-08 WP indexed excerpts)",
+        "Novy-Marx, R. & Velikov, M. (2019), Comparing Cost-Mitigation Techniques, Financial Analysts Journal 75(1):85–102, DOI: 10.1080/0015198X.2018.1547057 (abstract & CFA In Practice summary)",
+        "Liu, Y., Tsyvinski, A. & Wu, X. (2022), Common Risk Factors in Cryptocurrency, Journal of Finance 77(2):1133–1177, DOI: 10.1111/jofi.13119 (weekly gross returns from 2019 Cowles WP, 2014–2018)",
+        "Dobrynskaya, V. (2023), Cryptocurrency Momentum and Reversal, Journal of Alternative Investments 26(1):65–76, DOI: 10.3905/jai.2023.1.189 (abstract-only)",
+        "Fracassi, C. & Kogan, S. (2021), Pure Momentum in Cryptocurrency Markets, SSRN 4138685 (full text, Coinbase 15m/1h 2015–2021)",
+        "Han, C., Kang, B. & Ryu, J. (2023/2026), Momentum in the Cryptocurrency Market: A Comprehensive Analysis under Realistic Assumptions, SSRN 4675565 / RAPS early access DOI: 10.1093/rapstu/raag011 (abstract & WP excerpts)",
+        "Arefev, O. (2026-09-03), Cross-Sectional Momentum in Cryptocurrency: A Net-of-Costs Replication on Tradable Binance Perpetuals (2020–2026), SSRN 7404139, DOI: 10.2139/ssrn.7404139 (abstract-only)"
+      ],
+      "updated": "2026-12-28",
+      "summary": "梳理双阈值滞回排名缓冲（Buy/Hold Hysteresis / Banding）与加密短周期横截面动量实证：2016 RFS 确立月换手 50% 生死线，而多项加密实证证实小时/日频全换仓横截面动量几乎全被费用吞噬，且 15m–4h 龙头延续扣费正期望尚无一手论文证成。",
+      "path": "kb/02-strategies/crypto/crypto-short-horizon-rotation-and-hysteresis-banding.md",
+      "lines": 67,
+      "headings": [
+        "1. 双阈值滞回排名缓冲（Buy/Hold Hysteresis / Banding）",
+        "2. 加密横截面动量实证全景：频率越高，成本死得越惨",
+        "3. 失效方式与公开文献空白",
         "关联卡片"
       ]
     },
@@ -12958,7 +13000,7 @@
       "updated": "2026-12-21",
       "summary": "调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。",
       "path": "kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md",
-      "lines": 144,
+      "lines": 146,
       "headings": [
         "1. 调仓缓冲区（No-Trade Band / Buffering）",
         "关键细节：比例成本拉回边界，固定/最低佣金拉回目标",
@@ -14515,6 +14557,48 @@
         "2. 层级配权规则",
         "3. 实证结果（2020-03 至 2025-03）",
         "4. 失效方式与边界",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "risk-threshold-vs-calendar-rebalancing-and-optimal-no-trade-band",
+      "title": "阈值再平衡 vs 日历再平衡：最优无交易带宽（c^{1/3}）与高波混配实证边界",
+      "domain": "05-risk-portfolio",
+      "subdomain": "portfolio-construction",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset",
+        "equities",
+        "commodities",
+        "crypto-perp"
+      ],
+      "tags": [
+        "rebalancing",
+        "no-trade-band",
+        "threshold-rebalancing",
+        "calendar-rebalancing",
+        "transaction-cost",
+        "dynamic-programming",
+        "volatility"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Leland, H. E. (1996), Optimal Asset Rebalancing in the Presence of Transactions Costs, UC Berkeley IBER RPF-261 / SSRN 1060, DOI: 10.2139/ssrn.1060 (working paper; indexed HTML excerpts)",
+        "Leland, H. E. (1999/2000), Optimal Portfolio Management/Implementation with Transactions Costs and Capital Gains Taxes, RPF-290 / SSRN 206871, DOI: 10.2139/ssrn.206871 (working paper)",
+        "Sun, W., Fan, A. C., Chen, L.-W., Schouwenaars, T. & Albota, M. A. (2006), Optimal Rebalancing for Institutional Portfolios, Journal of Portfolio Management 32(2):33–43, DOI: 10.3905/jpm.2006.611801 (full text)",
+        "Donohue, C. & Yip, K. (2003), Optimal Portfolio Rebalancing with Transaction Costs, JPM 29(4):49–63, DOI: 10.3905/jpm.2003.319894 (abstract-only)",
+        "Masters, S. J. (2003), Rebalancing, JPM 29(3):52–57, DOI: 10.3905/jpm.2003.319883 (abstract-only)",
+        "Zilbering, Y., Jaconetti, C. M. & Kinniry, F. M. (2015-11), Best Practices for Portfolio Rebalancing, Vanguard Research (full text, 1926–2014 pre-cost); Zhang et al. (2022-10, indexed) & Zhang et al. (2024-12 TDF 200/175 bp, full text)"
+      ],
+      "updated": "2026-12-28",
+      "summary": "对比阈值与日历再平衡的一手理论与实证：Leland 比例成本立方根带宽（c^{1/3}）与高波缩放、Sun–Fan–Chen–Schouwenaars–Albota (2006) 20 年 DP 成本表、Vanguard 三代规则口径区分，以及加密/黄金/杠杆 ETF 混配公开文献空白。",
+      "path": "kb/05-risk-portfolio/threshold-vs-calendar-rebalancing-and-optimal-no-trade-band.md",
+      "lines": 85,
+      "headings": [
+        "1. Leland 比例成本自由边界与立方根缩放",
+        "2. 机构级动态规划实证表（Sun, Fan, Chen, Schouwenaars & Albota, 2006）",
+        "3. Vanguard 三代研究口径区分（严禁混为一谈）",
+        "4. 失效方式与公开文献空白",
         "关联卡片"
       ]
     },
