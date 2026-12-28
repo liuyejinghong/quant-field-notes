@@ -92,3 +92,5 @@ $$\text{Position}_{j,t} = \frac{\text{Capital} \times \sigma_{\text{target}}}{\t
 - [期货与永续合约保证金仓位计算：名义杠杆、维持保证金缓冲与跨币种联合保证金](futures-and-margin-sizing.md)
 - [True Backtesting 与组合估计](../03-backtesting-validation/true-backtesting-and-portfolio-estimation.md)
 - [概率凯利、定期提款与偏度定价](probabilistic-kelly-withdrawals-and-skew-pricing.md)
+- [Carver 动态整数仓位优化（Dynamic Optimisation）与跟踪误差缓冲](carver-dynamic-integer-optimisation-and-te-buffering.md)
+- [Rob Carver 手工分层配权法（Handcrafting Portfolio Weights）](carver-handcrafting-portfolio-weights.md)

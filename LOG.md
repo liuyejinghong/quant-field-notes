@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-28** `[ingest]`：补齐 **Rob Carver 体系三项一手盲区（3 新卡 + 3 互链，全库 `490 → 493` 张；直读 `robcarver17/pysystemtrade@bbf5cf8` 源码核验，零二手推文）**：
+  - 新建 `risk-carver-dynamic-integer-optimisation-and-te-buffering`（逐手贪心整数搜索、`TE + shadow_cost` 目标、两级跟踪误差缓冲缩放与 `0.125/max_pos²` 静态离散惩罚）。
+  - 新建 `risk-carver-handcrafting-portfolio-weights`（`full_handcrafting.py` 三元网格平均 vs 生产版 `handcraft.py` 二分等波 + `div_mult` 上卷及末端 SR 调整）。
+  - 新建 `strat-carver-afts-orthogonal-rules-and-cost-gating`（6 类非趋势/扩展子策略精确公式，及 `rob_system/config.yaml` 中 `BITCOIN` 21/40 vs `SP500_micro` 40/40 的成本硬淘汰实证）。
+
 - **2026-12-27** `[ingest]`：响应 `@thesisforger` 一手原典溯源与入库（1 新卡 + 1 互链，全库 `489 → 490` 张；Rob Carver 四项已有详卡未重复建卡）：
   - 新建 `risk-lifecycle-investing-temporal-diversification-and-sequence-risk`（Ayres & Nalebuff 2008 NBER w14094 / 2013 *JPM* 时间分散与双目标四阶段动态杠杆、Bodie–Merton–Samuelson 1992 人力资本弹性、Wang–Li–Liu 2017 *FPRJ* 利差反证、Anarkulova 等 2023/2026 三档借贷利差实证、Bengen 1994 与 Milevsky–Posner 2014 退休序列风险）。
 

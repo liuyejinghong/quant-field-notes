@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **490** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **493** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -15,10 +15,10 @@ python3 scripts/kb.py map
 | 领域目录 | 中文名 | English | 卡片数 |
 | :--- | :--- | :--- | ---: |
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
-| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 156 |
+| `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 157 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
-| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 38 |
+| `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 40 |
 | `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (334) · `futures` (230) · `crypto-perp` (230) · `multi-asset` (177) · `crypto-spot` (134) · `options` (69) · `fx` (55) · `commodities` (20) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (135) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (335) · `futures` (233) · `crypto-perp` (233) · `multi-asset` (180) · `crypto-spot` (134) · `options` (69) · `fx` (55) · `commodities` (20) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (138) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -166,6 +166,7 @@ python3 scripts/kb.py map
 | [订单流 / 订单簿失衡（OFI 与 OBI）](kb/02-strategies/market-microstructure/order-book-imbalance.md) | `market-microstructure` | `strategy` | `peer-reviewed` | 通过盘口买卖挂单量静态失衡（OBI）与逐事件排队增量失衡（OFI）预测未来数毫秒至数秒的中间价变动；对非共置低延迟团队而言，其核心价值是优化挂单执行与躲避逆向选择而非独立吃单盈利。 |
 | [预测市场全品类策略图谱：跨市场定价公式、微观实证基准与证伪矩阵](kb/02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md) | `market-microstructure` | `strategy` | `empirical` | 系统拆解预测市场按品类划分的定价公式（期权触碰/数字期权、体育去水、期限风险率、先验收缩）与微观实证基准；72.1M 笔 Kalshi 成交证实 Taker 普遍支付乐观税（-1.12%），但源码审计揭示所谓 Maker +1.12% 实为互补镜像恒等式而非独立做市实盘收益。 |
 | [预测市场 CLOB 做市：三资产库存、A-S/Logit 改造与开源审计](kb/02-strategies/market-microstructure/prediction-market-clob-market-making.md) | `market-microstructure` | `strategy` | `practitioner` | 预测市场做市是 Yes/No/USDC 三资产有界区间库存问题：规则含 p(1-p) 分类费率与奖励评分；A-S 在边界失效，源码审计揭示 poly-market-maker 重复报价、bs-p 填充项分母错写 k、poly-maker 奖励带压制毒性防守。 |
+| [Carver《Advanced Futures Trading Strategies》非趋势正交策略谱系与成本淘汰线](kb/02-strategies/multi-asset/carver-afts-orthogonal-rules-and-cost-gating.md) | `multi-asset` | `strategy` | `practitioner` | 依据 pysystemtrade 官方源码梳理 Carver 2023 非趋势正交子策略（Carry、Relative Momentum、Accel、CS-MR、MR Wings、Neg Skew），并以 BITCOIN vs SP500_micro 实际权重展示成本淘汰快规则。 |
 | [中金所股指期货（IH/IF/IC/IM）贴水结构：分红回落剥离、对冲压力与滚贴水指增核算](kb/02-strategies/multi-asset/cffex-index-futures-discount-dividend-and-roll-enhancement.md) | `multi-asset` | `strategy` | `practitioner` | 股指期货基差 ≈ 资金成本 − 分红 − 对冲压力三者的合成；滚贴水指增的真实超额必须对全收益指数核算，忽略分红项会产生约等于股息率的虚假 alpha，忽略保证金闲置现金与日内误触平今 10 倍手续费则会把它吃回去。 |
 | [A 股可转债量化：T+0 微结构、强赎 / 下修 / 回售条款博弈、双低拆解与信用排雷](kb/02-strategies/multi-asset/china-convertible-bonds-clauses-double-low-and-credit-risk.md) | `multi-asset` | `strategy` | `empirical` | A 股可转债是 T+0、免印花税、±20% 涨跌幅的条款博弈品种；双低 = 价格 + 100×转股溢价率，其价格敏感度 1+100/CV 在低价券上放大到 2–3 倍，越便宜越危险，必须叠加四道信用排除门槛才可用。 |
 | [可转债套利与慢速资本（TF 分解、Delta 中性 Carry 与套利崩溃）](kb/02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md) | `multi-asset` | `strategy` | `peer-reviewed` | 可转债套利的多头是含信用风险的混合证券、空头是股票与借券：TF 分解把债底按 r+s 贴现、转股价值按 r 贴现，收益来自票息加返息减融资与借券费的正负 carry、Gamma 凸性与便宜度收敛；致命处在融资 haircut 骤升时慢速资本来不及进场，价差可持续数月。 |
@@ -365,6 +366,8 @@ python3 scripts/kb.py map
 | [事后业绩与因子归因：Brinson 三分解、TC 平方方差折减与 Barra 自定义因子](kb/05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md) | `pnl-attribution` | `concept` | `peer-reviewed` | Brinson 三分解是不会错的恒等式，会错的是把它当能力归因；主动收益要能被事前风险因子解释，并用 TC 平方显式扣掉约束摩擦。 |
 | [实时 PnL 状态机：成本基础法、Zero-Crossing 双腿分解与多币种 FX 归因](kb/05-risk-portfolio/real-time-pnl-cost-basis-and-multi-currency-fx-attribution.md) | `pnl-attribution` | `architecture` | `practitioner` | 实时 PnL 的全部正确性集中在两处：成本法只决定已实现与浮动的切分而不决定总额，以及任何穿越零仓的成交换手必须原子拆成平仓腿与开仓腿。 |
 | [多策略资金池复利分叉与非复利回撤口径](kb/05-risk-portfolio/capital-pool-compounding-and-noncompounding-drawdown.md) | `portfolio-construction` | `concept` | `practitioner` | 多策略账户有两种资本记账：独立子账户各自复利在盈利路径上让合计杠杆从 2× 上限向 1× 衰减，亏损时则上升；共享权益池按总权益重算（上限 2×；恒为 2× 是算例假设两腿满仓时的会计化解释）；非复利口径下固定初始本金回撤可跌破 −100%。 |
+| [Carver 动态整数仓位优化（Dynamic Optimisation）与跟踪误差缓冲](kb/05-risk-portfolio/carver-dynamic-integer-optimisation-and-te-buffering.md) | `portfolio-construction` | `strategy` | `practitioner` | 解析 pysystemtrade 中小资金离散整数仓位优化机制：以跟踪误差加影子成本为目标逐手贪心搜索，叠加超额跟踪误差缩放缓冲与 0.125/max_pos² 静态离散惩罚，解决最小手数/名义门槛下的多标的配仓失真。 |
+| [Rob Carver 手工分层配权法（Handcrafting Portfolio Weights）与聚类查表](kb/05-risk-portfolio/carver-handcrafting-portfolio-weights.md) | `portfolio-construction` | `strategy` | `practitioner` | 解析《Smart Portfolios》与 pysystemtrade 手工分层配权法：层次聚类切 2–3 元小簇、免全局协方差求逆，对比完整版（不确定性网格平均）与生产精简版（二分等波+IDM 上卷），并给出与 1/N/HRP/MVO 对照。 |
 | [高波动杠杆 ETF 路径非对称、跨资产聚类风险平价与联合保证金并发安全缓冲](kb/05-risk-portfolio/cluster-risk-parity-letf-reversion-and-shared-margin-concurrency.md) | `portfolio-construction` | `concept` | `peer-reviewed` | 杠杆 ETF 具有负已实现方差暴露与日度再平衡同向流，做多做空并不对称；跨资产组合须用聚类风险平价避免逆波动率重复计数相关簇风险，联合保证金并发必须按危机相关性重算强平安全缓冲。 |
 | [危机中的相关性趋 1 陷阱与真正低相关多策略组合构建](kb/05-risk-portfolio/correlation-breakdown-and-diversification.md) | `portfolio-construction` | `pitfall` | `empirical` | 常规市场下的分散化在流动性危机中常瞬间失效（相关性趋 1）；真正抗危机的组合依赖跨机制策略低相关、波动率缩仓与结构性正偏度配置。 |
 | [CTA 组合层动态相关性、有效独立押注数（ENB）与趋势速度配置边界](kb/05-risk-portfolio/cta-dynamic-correlation-enb-and-speed-allocation.md) | `portfolio-construction` | `concept` | `empirical` | CTA 名义品种数不等于有效独立押注数：单因子冲击令 PCA 熵 ENB 坍塌、相关性骤升；标的层波动率缩放须配合带符号相关性因子或双速协方差包络，无约束动态速度择时样本外跑输静态等权（Pure Trend）。 |

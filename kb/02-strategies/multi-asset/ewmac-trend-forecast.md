@@ -76,7 +76,7 @@ $$N_{\text{target}} = \frac{\text{Equity} \times \tau_{\text{vol}} \times w_{\te
 
 ## 关联卡片
 
-[趋势跟踪的凸性引擎与信号饱和](trend-following-convexity-variance-and-signal-saturation.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [风险平价](risk-parity.md) · [期货换月与连续合约复权](../commodities/futures-roll-and-continuous-contracts.md) · [加密货币趋势跟踪](../crypto/crypto-trend-following.md) · [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md)
+[趋势跟踪的凸性引擎与信号饱和](trend-following-convexity-variance-and-signal-saturation.md) · [Carver 非趋势正交策略谱系与成本淘汰线](carver-afts-orthogonal-rules-and-cost-gating.md) · [CTA 流派分岔](cta-schools-pure-trend-vs-diversified-and-alternative-markets.md) · [时间序列动量（趋势跟踪）](time-series-momentum.md) · [海龟交易法则：唐奇安通道突破与 ATR 风险单位](turtle-donchian-breakout.md) · [波动率管理组合](volatility-targeting.md) · [风险平价](risk-parity.md) · [期货换月与连续合约复权](../commodities/futures-roll-and-continuous-contracts.md) · [加密货币趋势跟踪](../crypto/crypto-trend-following.md) · [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。多速度参数与分散乘数应使用跨市场先验固定值，切勿针对单品种优化。

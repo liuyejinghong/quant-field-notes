@@ -2,6 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-28（493 篇）
+
+- **新增（3 篇）**：`risk-carver-dynamic-integer-optimisation-and-te-buffering`（贪心整数仓位优化、跟踪误差缓冲与 `0.125/max_pos²` 离散惩罚）；`risk-carver-handcrafting-portfolio-weights`（手工分层聚类配权两版源码对照）；`strat-carver-afts-orthogonal-rules-and-cost-gating`（Carver 2023 非趋势正交规则谱系与 `BITCOIN` vs `SP500_micro` 成本淘汰实证）。
+
 ## Unreleased · 2026-12-27（490 篇）
 
 - **新增（1 篇）**：`risk-lifecycle-investing-temporal-diversification-and-sequence-risk`（Ayres & Nalebuff 生命周期动态杠杆与时间分散、三档借贷利差反证及退休序列风险边界）。

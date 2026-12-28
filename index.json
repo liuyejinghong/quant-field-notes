@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "7b252849cac49cc5",
-  "card_count": 490,
+  "fingerprint": "fd7c3bdd94043239",
+  "card_count": 493,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 156
+      "count": 157
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -26,7 +26,7 @@
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
       "en": "Risk & Portfolio Construction",
-      "count": 38
+      "count": 40
     },
     "06-research-systems": {
       "zh": "量化系统与模型架构",
@@ -5259,6 +5259,44 @@
         "3. 三大开源做市仓库源码审计对比",
         "4. 最小可用会计与防守改造",
         "失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "strat-carver-afts-orthogonal-rules-and-cost-gating",
+      "title": "Carver《Advanced Futures Trading Strategies》非趋势正交策略谱系与成本淘汰线",
+      "domain": "02-strategies",
+      "subdomain": "multi-asset",
+      "kind": "strategy",
+      "markets": [
+        "futures",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "carver",
+        "afts",
+        "carry",
+        "relative-momentum",
+        "asset-class-trend",
+        "accel",
+        "skew",
+        "mean-reversion",
+        "cost-gating"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Carver, R. (2023), Advanced Futures Trading Strategies: 30 fully tested strategies for multiple trading styles and time frames (Harriman House)",
+        "robcarver17/pysystemtrade@bbf5cf8: systems/provided/rules/{carry.py,rel_mom.py,accel.py,cs_mr.py,mr_wings.py,factors.py} & systems/provided/rob_system/config.yaml"
+      ],
+      "updated": "2026-12-28",
+      "summary": "依据 pysystemtrade 官方源码梳理 Carver 2023 非趋势正交子策略（Carry、Relative Momentum、Accel、CS-MR、MR Wings、Neg Skew），并以 BITCOIN vs SP500_micro 实际权重展示成本淘汰快规则。",
+      "path": "kb/02-strategies/multi-asset/carver-afts-orthogonal-rules-and-cost-gating.md",
+      "lines": 71,
+      "headings": [
+        "1. 官方源码定义的 6 大非趋势 / 扩展子策略（`pysystemtrade@bbf5cf8`）",
+        "2. 成本淘汰线的实盘证据：`BITCOIN` vs `SP500_micro`",
+        "3. 独立交易员与加密永续迁移边界",
         "关联卡片"
       ]
     },
@@ -13018,6 +13056,43 @@
       ]
     },
     {
+      "id": "risk-carver-dynamic-integer-optimisation-and-te-buffering",
+      "title": "Carver 动态整数仓位优化（Dynamic Optimisation）与跟踪误差缓冲",
+      "domain": "05-risk-portfolio",
+      "subdomain": "portfolio-construction",
+      "kind": "strategy",
+      "markets": [
+        "futures",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "carver",
+        "pysystemtrade",
+        "dynamic-optimisation",
+        "integer-sizing",
+        "greedy-algorithm",
+        "tracking-error-buffer",
+        "small-capital"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Carver, R. (2021-10), Mr Greedy and the tale of minimum tracking error (qoppac.blogspot.com/2021/10/mr-greedy-and-tale-of-minimum-tracking.html, linked from pysystemtrade/docs/production_strategy_changes.md)",
+        "robcarver17/pysystemtrade@bbf5cf8: systems/provided/dynamic_small_system_optimise/{greedy_algo.py,buffering.py,optimisation.py}, systems/provided/static_small_system_optimise/optimise_small_system.py, sysdata/config/defaults.yaml"
+      ],
+      "updated": "2026-12-28",
+      "summary": "解析 pysystemtrade 中小资金离散整数仓位优化机制：以跟踪误差加影子成本为目标逐手贪心搜索，叠加超额跟踪误差缩放缓冲与 0.125/max_pos² 静态离散惩罚，解决最小手数/名义门槛下的多标的配仓失真。",
+      "path": "kb/05-risk-portfolio/carver-dynamic-integer-optimisation-and-te-buffering.md",
+      "lines": 87,
+      "headings": [
+        "1. 静态离散惩罚：先看清“小资金到底值不值得上这个品种”",
+        "2. 贪心整数优化目标与算法（`greedy_algo.py` & `optimisation.py`）",
+        "3. 跟踪误差缓冲与部分执行缩放（`buffering.py`）",
+        "4. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "risk-carver-forecast-scaling-and-idm",
       "title": "Rob Carver 信号标准化、封顶与分散乘数 FDM/IDM 框架",
       "domain": "05-risk-portfolio",
@@ -13046,13 +13121,50 @@
       "updated": "2026-12-11",
       "summary": "Carver 框架将任意策略信号统一标准化为均值绝对值 10、上限 ±20 的 Forecast，再通过 FDM 与 IDM 把分散化红利精确转化为风险预算乘数。",
       "path": "kb/05-risk-portfolio/carver-forecast-scaling-and-idm.md",
-      "lines": 94,
+      "lines": 96,
       "headings": [
         "1. 信号标准化（Forecast Scaling）与封顶（Capping）",
         "2. 组合加权与预测分散乘数（FDM）",
         "3. 品种分散乘数（IDM）与最终头寸公式",
         "4. 工程取舍与适用场景",
         "5. 失效方式与局限边界",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "risk-carver-handcrafting-portfolio-weights",
+      "title": "Rob Carver 手工分层配权法（Handcrafting Portfolio Weights）与聚类查表",
+      "domain": "05-risk-portfolio",
+      "subdomain": "portfolio-construction",
+      "kind": "strategy",
+      "markets": [
+        "multi-asset",
+        "futures",
+        "equities",
+        "crypto-perp"
+      ],
+      "tags": [
+        "carver",
+        "handcrafting",
+        "smart-portfolios",
+        "hierarchical-clustering",
+        "hrp",
+        "mvo",
+        "estimation-error"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Carver, R. (2017), Smart Portfolios: A Practical Guide to Building and Maintaining Intelligent Investment Portfolios (Harriman House)",
+        "robcarver17/pysystemtrade@bbf5cf8: sysquant/optimisation/optimisers/handcraft.py, sysquant/optimisation/full_handcrafting.py, sysquant/estimators/clustering_correlations.py"
+      ],
+      "updated": "2026-12-28",
+      "summary": "解析《Smart Portfolios》与 pysystemtrade 手工分层配权法：层次聚类切 2–3 元小簇、免全局协方差求逆，对比完整版（不确定性网格平均）与生产精简版（二分等波+IDM 上卷），并给出与 1/N/HRP/MVO 对照。",
+      "path": "kb/05-risk-portfolio/carver-handcrafting-portfolio-weights.md",
+      "lines": 71,
+      "headings": [
+        "1. 两版官方源码架构对照（`pysystemtrade@bbf5cf8`）",
+        "2. 与等权（1/N）、HRP 及收缩 MVO 的实证机制对照",
+        "3. 失效方式与反面证据",
         "关联卡片"
       ]
     },
@@ -17281,7 +17393,7 @@
       "updated": "2026-12-20",
       "summary": "PySystemTrade 以严格的 DAG 分阶段管道与对象缓存架构，实现了从期货展期拼接、规则标准化到组合配权及 IBKR 自动执行的完整 CTA 闭环。",
       "path": "kb/06-research-systems/pysystemtrade-architecture.md",
-      "lines": 92,
+      "lines": 95,
       "headings": [
         "1. 核心架构：Pipeline Stage + DataBlob + Cache",
         "工程设计亮点",
