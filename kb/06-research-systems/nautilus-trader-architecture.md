@@ -86,3 +86,4 @@ Interactive Brokers 启动对账设置 `reconciliation_lookback_mins` 时，对*
 - [内联前置风控网关：15c3-5 监管蓝本、五道确定性硬校验与四级 Kill Switch](pre-trade-risk-gateway-15c3-5-and-kill-switches.md)
 - [零到一交易系统装配蓝图：Reuse / Buy / Own 三分红线、四赛道最小栈与渐进交付门禁](zero-to-one-trading-system-blueprint.md)
 - [Polymarket 实盘对账：6 位小数 Overfill、结算状态机与 Protocol V2 权限边界](prediction-market-live-reconciliation-overfills-and-settlement.md)
+- [Point72/csp 反应式流式 DAG 架构评析：回测实盘同构、事件时钟对齐与边界陷阱](point72-csp-reactive-dag-architecture.md)

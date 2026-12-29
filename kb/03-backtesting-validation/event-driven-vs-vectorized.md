@@ -68,3 +68,4 @@ summary: "向量化回测用矩阵运算实现毫秒级原型筛选，但极易�
 - [12 个回测陷阱](twelve-backtest-pitfalls.md)
 - [实盘与回测偏差的系统排查手册](live-backtest-discrepancy-debugging.md)
 - [高频回测中的概率队列位置与双边延迟建模](../04-execution-microstructure/queue-position-and-latency-modeling.md)
+- [Point72/csp 反应式流式 DAG 架构评析：回测实盘同构、事件时钟对齐与边界陷阱](../06-research-systems/point72-csp-reactive-dag-architecture.md)

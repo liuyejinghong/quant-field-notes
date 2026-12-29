@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-28（497 篇）
+## Unreleased · 2026-12-28（499 篇）
 
+- **新增（2 篇）**：`sys-point72-csp-reactive-dag-architecture`（`Point72/csp@379b2ed` 反应式流式 DAG 回测/实盘同构与 `PushGroup` 栅栏同步）；`sys-finos-perspective-wasm-arrow-engine-audit`（`FINOS/Perspective` WASM + Apache Arrow 透视引擎与官方包 `~3.21–5.36 MiB` `gzip-9` 实测红线）。
 - **新增（1 篇）+ 增补（1 篇）**：新建 `risk-missing-best-days-clustering-and-concentration-skew`（Estrada 2008、JPM 2026 聚簇、Seyhun 1994 对称剔除与 Bessembinder 2018 正偏度集中）；增补 `strat-williams-bailout-nr7-and-stochastic-audit` §2.1（低乖离+`NR7/Inside Day` 突破组合公开空白及邻近文献勘误）。
 - **新增（1 篇）+ 增补（1 篇）**：新建 `strat-williams-bailout-nr7-and-stochastic-audit`（Williams Smash Day/Oops/Bailout 目录核验、Crabel 无条件 ORB 1923–2025 毛夏普衰减至 2010s `0.91`、`NR7`/Squeeze/VCP 自由度阶梯与快慢随机共振空白）；增补 `strat-parabolic-short-exhaustion`（借券/Reg SHO/LULD/永续 Carry 约束与“首阴做空”公开空白）。
 - **新增（2 篇，Item 289 方向 4 & 5 收口）**：`risk-threshold-vs-calendar-rebalancing-and-optimal-no-trade-band`（Leland 立方根带宽、Sun–Fan–Chen–Schouwenaars–Albota 2006 DP 表与 Vanguard 三代口径区分）；`strat-crypto-short-horizon-rotation-and-hysteresis-banding`（双阈值滞回 banding 与短周期加密横截面动量扣费实证边界）。

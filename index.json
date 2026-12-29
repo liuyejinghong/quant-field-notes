@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "20a82ddf9599bf33",
-  "card_count": 497,
+  "fingerprint": "595254a49bef3d9f",
+  "card_count": 499,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -31,7 +31,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 75
+      "count": 77
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -8343,7 +8343,7 @@
       "updated": "2026-12-10",
       "summary": "向量化回测用矩阵运算实现毫秒级原型筛选，但极易隐含前视偏差与状态失真；事件驱动回测严格按时间推进并还原实盘状态机，二者必须通过双引擎交叉对账消除实现分歧。",
       "path": "kb/03-backtesting-validation/event-driven-vs-vectorized.md",
-      "lines": 70,
+      "lines": 71,
       "headings": [
         "1. 两种回测范式的核心差异",
         "2. 各自不可替代的生态位",
@@ -15628,6 +15628,43 @@
       ]
     },
     {
+      "id": "sys-finos-perspective-wasm-arrow-engine-audit",
+      "title": "FINOS/Perspective（perspective-dev）WASM + Apache Arrow 实时透视引擎评析与前端包体红线",
+      "domain": "06-research-systems",
+      "subdomain": "visualization",
+      "kind": "architecture",
+      "markets": [
+        "multi-asset",
+        "equities",
+        "crypto-perp"
+      ],
+      "tags": [
+        "perspective",
+        "finos",
+        "webassembly",
+        "apache-arrow",
+        "datagrid",
+        "visualization",
+        "bundle-size",
+        "opfs"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "finos/perspective@5227725 / perspective-dev/perspective README (Apache-2.0): streaming C++/WASM query engine, ExprTK, Apache Arrow, OPFS, DuckDB/ClickHouse virtual servers",
+        "npm registry official tarballs measured locally (2026-12-28): @finos/perspective@3.8.0 + @finos/perspective-viewer@3.8.0 & @perspective-dev/{client,viewer,server}@5.13.1"
+      ],
+      "updated": "2026-12-28",
+      "summary": "评析 FINOS/Perspective（perspective-dev）的 C++/WASM + Apache Arrow 实时透视引擎架构与边界；实测官方 npm 完整 WASM 压缩包体达 ~3.21–5.36 MiB（远超数百 KB 级常见估算），明晰轻量看盘端慎用红线。",
+      "path": "kb/06-research-systems/finos-perspective-wasm-arrow-engine-audit.md",
+      "lines": 69,
+      "headings": [
+        "1. 核心架构与能力边界（官方 README 核验）",
+        "2. 实测官方 npm WASM 包体体积（`2026-12-28` 本机 `gzip -9` 实测）",
+        "3. 适用场景 vs 反面选型红线",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "sys-fixed-point-arithmetic-and-deterministic-rounding",
       "title": "定点算术与确定性舍入：float64 失效、加宽溢出证明与 RoundingVariance 记账",
       "domain": "06-research-systems",
@@ -16168,7 +16205,7 @@
       "updated": "2026-12-13",
       "summary": "四套可跨语言迁移的硬工程原则：用和类型与穷尽匹配删掉非法状态、用带 cutoff/coalescing 的增量 DAG 删掉重复计算、用切片 GC 与栈分配压平尾延迟、用行为快照与混沌测试锁住回归；但 DAG 一旦用于有状态事件流即静默丢事件。",
       "path": "kb/06-research-systems/jane-street-trading-systems-engineering-and-incremental-dag.md",
-      "lines": 179,
+      "lines": 180,
       "headings": [
         "1. 类型驱动边界：把 $M \\times 2^K$ 的状态空间压回合法子集",
         "2. 增量计算 DAG：把重算范围收缩到受影响子图",
@@ -16216,7 +16253,7 @@
       "updated": "2026-12-17",
       "summary": "对比 5 个开源 K 线渲染栈的协议、时间轴与 API 约束（源码核验范围见表），给出 OHLC 分桶与 M4 保极值降采样规范及视觉防前视画图契约，铁律为降采样只限显示层。",
       "path": "kb/06-research-systems/kline-rendering-stack-downsampling-and-visual-anti-lookahead.md",
-      "lines": 230,
+      "lines": 231,
       "headings": [
         "1. 五个开源渲染栈的协议、依赖与时间轴契约",
         "2. 海量 K 线与 Tick 降采样：LTTB 的极值盲区、M4 与 OHLC 分桶",
@@ -16933,7 +16970,7 @@
       "updated": "2026-12-22",
       "summary": "NautilusTrader 以 Rust 实现确定性核心引擎与纳秒级内存消息总线，通过 Cython/PyO3 暴露 Python 策略接口，实现回测与实盘代码的零修改同构运行。",
       "path": "kb/06-research-systems/nautilus-trader-architecture.md",
-      "lines": 88,
+      "lines": 89,
       "headings": [
         "1. 核心分层架构与消息总线",
         "2. 工程取舍与适用场景",
@@ -17305,6 +17342,43 @@
         "3.2 三资源原子预锁",
         "3.3 篮子下发与部分成交进度门控",
         "4. 生产陷阱与失效边界",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "sys-point72-csp-reactive-dag-architecture",
+      "title": "Point72/csp 反应式流式 DAG 架构评析：回测实盘同构、事件时钟对齐与边界陷阱",
+      "domain": "06-research-systems",
+      "subdomain": "engines",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "futures",
+        "crypto-perp",
+        "multi-asset"
+      ],
+      "tags": [
+        "csp",
+        "point72",
+        "reactive-dag",
+        "streaming",
+        "event-driven",
+        "push-group",
+        "backtest-live-parity",
+        "python-cpp"
+      ],
+      "evidence": "practitioner",
+      "sources": [
+        "Point72/csp@379b2ed (Apache-2.0, v0.19.1, Python >=3.10): README.md, pyproject.toml, csp/impl/wiring/runtime.py, docs/wiki/concepts/{Execution-Modes,Feedback-and-Delayed-Edge,Common-Mistakes}.md"
+      ],
+      "updated": "2026-12-28",
+      "summary": "直读 Point72/csp@379b2ed 官方源码评析 C++ 复杂事件图 + Python 绑定的回测/实盘同构机制：csp.now() 切换仿真与实时、PushMode 三语义、PushGroup 栅栏同步多流、csp.feedback 无环延迟边及选型边界。",
+      "path": "kb/06-research-systems/point72-csp-reactive-dag-architecture.md",
+      "lines": 71,
+      "headings": [
+        "1. 一份代码零漂移的核心机制（`csp@379b2ed`）",
+        "2. 横向架构对比：`csp` vs `NautilusTrader` vs 向量化框架",
+        "3. 失效方式与工程边界",
         "关联卡片"
       ]
     },

@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **497** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **499** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -19,7 +19,7 @@ python3 scripts/kb.py map
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
 | `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 42 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 75 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 77 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
 | `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 48 |
@@ -27,8 +27,8 @@ python3 scripts/kb.py map
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (339) · `crypto-perp` (237) · `futures` (234) · `multi-asset` (183) · `crypto-spot` (135) · `options` (69) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (142) · `architecture` (75) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (341) · `crypto-perp` (239) · `futures` (235) · `multi-asset` (185) · `crypto-spot` (135) · `options` (69) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (142) · `architecture` (77) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -429,6 +429,7 @@ python3 scripts/kb.py map
 | [GitHub 量化交易高含金量开源生态全景与选型指南](kb/06-research-systems/open-source-quant-projects-landscape.md) | `ecosystem` | `architecture` | `practitioner` | 按数据、因子计量、三类回测引擎、组合风控、实盘执行、高频微结构与高星避坑区七个层次，全景梳理 GitHub 最具实战含金量的量化开源项目，并给出不同规模团队的最小组合栈。 |
 | [公开量化信息源、交流社区与 2025–2026 热门流派地图](kb/06-research-systems/public-quant-communities-and-trend-map.md) | `ecosystem` | `checklist` | `practitioner` | 公开量化信源按一手证据、代码与可证伪失效边界分层：只取机制与排雷线索，巡航守白名单、拒收收益截图与未核实热度，社区热帖默认带幸存者偏差。 |
 | [中高频交易工程基础：零拷贝、无锁队列、时钟同步、WebSocket 断线重连与幂等状态机](kb/06-research-systems/low-latency-cpp-rust-quant-basics.md) | `engineering` | `architecture` | `practitioner` | 中高频实盘系统的核心竞争力在确定性与异常恢复能力：通过无锁环形队列、零拷贝反序列化、NTP/PTP 时钟校验及幂等订单状态机消除竞态与重复下单。 |
+| [Point72/csp 反应式流式 DAG 架构评析：回测实盘同构、事件时钟对齐与边界陷阱](kb/06-research-systems/point72-csp-reactive-dag-architecture.md) | `engines` | `architecture` | `practitioner` | 直读 Point72/csp@379b2ed 官方源码评析 C++ 复杂事件图 + Python 绑定的回测/实盘同构机制：csp.now() 切换仿真与实时、PushMode 三语义、PushGroup 栅栏同步多流、csp.feedback 无环延迟边及选型边界。 |
 | [撮合引擎三代演进：按市场分片写线程、状态变更 binlog 组提交与热路径低分配内核](kb/06-research-systems/exchange-matching-engine-architecture.md) | `execution-architecture` | `architecture` | `practitioner` | 撮合引擎三代演进的主线是把持久化从请求日志改为状态变化 binlog、把写线程从按用户分片改为按市场分片，并用组提交、barrier fork 快照与定点内核压缩热路径；压测数字均为作者自报闭环口径，默认无 fsync 仍是持久性硬边界。 |
 | [撮合引擎高可用复制与订单簿内存结构：Raft 共识热备、无锁环形缓冲与缓存行隔离](kb/06-research-systems/matching-engine-ha-replication-and-orderbook-structures.md) | `execution-architecture` | `architecture` | `practitioner` | 撮合引擎高可用靠确定性复制状态机与多数派复制日志隔绝整机故障，热路径靠无锁环形缓冲、缓存行填充和分价位数据结构压缩延迟与内存抖动。 |
 | [AlephTX/aleph-tx 架构审计：跨语言共享内存 Seqlock、消费型 Typestate OMS 与封存评估网关](kb/06-research-systems/aleph-tx-architecture.md) | `execution-frameworks` | `architecture` | `practitioner` | MIT 许可的 Go+Rust+Python 多所永续执行与研究基础设施；价值在共享内存 ABI、两级退避 Seqlock、消费型 Typestate 敞口守恒、流动性/风险域分离与只读审计原语，而非开箱印钞或实盘盈利背书。 |
@@ -476,6 +477,7 @@ python3 scripts/kb.py map
 | [分层行情存储 TCO 与下游利用流水线：从 kdb+tick 蓝图到 Hot/Warm/Cold/Frozen 四层开源栈](kb/06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md) | `storage` | `architecture` | `practitioner` | 分层存储的成本结构由取回与出网主导而非存储单价：同一份 20 TB 行情，us-east-1 Standard 加一次月出网约 632 美元，R2 约 300 美元，B2 约 139 美元；但原始帧一旦丢弃，任何后续修正都无法重建。 |
 | [量化时序存储选型：Parquet/DuckDB、ClickHouse、ArcticDB 与 QuestDB 分体量对比](kb/06-research-systems/timeseries-storage-parquet-duckdb-clickhouse.md) | `storage` | `architecture` | `practitioner` | 中小体量投研首选 Parquet+DuckDB 零运维组合；百亿行级 Tick/L2 分析选 ClickHouse 或 QuestDB；千万级窄表版本化存储则由 ArcticDB 胜任。 |
 | [量化数据源、交易所 API 与数据卫生核查清单](kb/06-research-systems/data-sources-and-brokers.md) | `tooling` | `tooling` | `practitioner` | 系统梳理股票、宏观、期货期权与加密货币的主流免费/低成本数据源与实盘 API 选型要点，重点标明各免费源的幸存者偏差、修订前视与实盘对接红线。 |
+| [FINOS/Perspective（perspective-dev）WASM + Apache Arrow 实时透视引擎评析与前端包体红线](kb/06-research-systems/finos-perspective-wasm-arrow-engine-audit.md) | `visualization` | `architecture` | `practitioner` | 评析 FINOS/Perspective（perspective-dev）的 C++/WASM + Apache Arrow 实时透视引擎架构与边界；实测官方 npm 完整 WASM 压缩包体达 ~3.21–5.36 MiB（远超数百 KB 级常见估算），明晰轻量看盘端慎用红线。 |
 | [Pine Script v6 计算语义与无重绘绘图上限规范](kb/06-research-systems/pine-script-v6-computation-and-drawing-specification.md) | `visualization` | `architecture` | `practitioner` | 汇总 Pine Script v6 布尔/短路惰性求值/动态请求语义破坏性变更与 64 plot counts、500 对象、100 polyline、10000/500 bar 偏移硬上限（xloc.bar_index 按保守 9,999 建模），并给出顶层预计算与 FIFO 定长绘图模板。 |
 
 <a id="07-postmortems-cases"></a>

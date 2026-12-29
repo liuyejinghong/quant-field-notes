@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-28** `[ingest]`：完成 **华尔街开源引擎源码评析：`Point72/csp` 与 `FINOS/Perspective`（2 新卡 + 4 互链，全库 `497 → 499` 张；零二手推文）**：
+  - 新建 `sys-point72-csp-reactive-dag-architecture`（`Point72/csp@379b2ed` `v0.19.1`，`csp.now()` 双时钟、`PushMode`、`PushGroup` 栅栏同步、`csp.feedback` 无环反馈与 `NautilusTrader`/向量化对比）。
+  - 新建 `sys-finos-perspective-wasm-arrow-engine-audit`（`finos/perspective@5227725` / `perspective-dev`，本机实测官方 npm 完整 WASM 压缩包体 `3.8.0` 三颗合计 `3.21 MiB` / `5.13.1` `client+viewer+server` 四颗合计 `5.36 MiB` `gzip-9`，纠偏“数百 KB”低估并明晰轻量看盘端慎用红线）。
+
 - **2026-12-28** `[ingest]`：完成 **踏空最好交易日/极端日聚簇/集中度正偏度 & 低乖离 NR7 空白声明（1 新卡 + 1 存量卡增补 + 2 互链，全库 `496 → 497` 张）**：
   - 新建 `risk-missing-best-days-clustering-and-concentration-skew`（Estrada 2008 15 市场全文、JPM 2026 官方 PDF 最好 10 日中 6 日落最差两周内、Seyhun 1994 对称剔除波动率压降、Shilling 1992 月频；Statman 1987 / Campbell 等 2001 / Bessembinder 2018，标注单日跳空左尾与 BTC 学术空白）。
   - 增补 `strat-williams-bailout-nr7-and-stochastic-audit` §2.1（低均线乖离 ÷ ATR/ADR + `NR7/Inside Day` 公开文献空白及 6 篇邻近经典文献勘误）。
