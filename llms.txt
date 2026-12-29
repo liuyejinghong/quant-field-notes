@@ -45,7 +45,7 @@
 - [VAR / BVAR 与 Granger 因果：伴随矩阵稳定性、Toda–Yamamoto、Cholesky 脉冲响应、Minnesota 先验与价格发现](kb/01-foundations/vector-autoregression-granger-and-bvar.md): VAR 让 k 个序列互为滞后回归，参数量 k²p+k 随维度爆炸；Granger 因果只是预测先后而非结构因果，Cholesky 识别依赖排序，BVAR 用 Minnesota 先验收缩换取大系统的样本外稳定性。
 - [GARCH 族模型、EWMA 与 HAR-RV 已实现波动率预测](kb/01-foundations/garch-and-har-rv-volatility.md): 低频收益率序列用 GARCH/EWMA 捕捉波动率聚集与杠杆效应，而拥有高频数据时 HAR-RV 通过日/周/月三尺度回归即可在样本外稳定击败复杂 GARCH。
 
-### 02-strategies — 策略家族百科 (Strategy Library) [159]
+### 02-strategies — 策略家族百科 (Strategy Library) [160]
 - [国内商品期货趋势跟踪实证：复权与活跃近月、截面因子与微增择时边界](kb/02-strategies/multi-asset/china-commodity-futures-trend-empirical.md): 国内商品期货趋势获两篇 JFM 摘要与天风/中金券商回测支持，但收益高度依赖复权连续与活跃近月合约；单品种显著趋势性不足三成，券商择时增益仅 +0.49pp/年，不能当作同行评审或实盘净收益。
 - [商品基差动量与期限曲线内展期套利 Intra-Curve](kb/02-strategies/commodities/commodity-basis-momentum.md): 用近月合约与次近月/远月合约过去 12 个月累积动量之差（基差动量）度量期限结构斜率变化，捕捉跨期展期收益与曲线失衡。
 - [商品裂解价差 Crack Spread 与压榨价差 Crush Spread 统计套利](kb/02-strategies/commodities/commodity-crack-and-crush-spreads.md): 利用炼油厂原油-成品油（Crack）与大豆压榨厂大豆-豆粕豆油（Crush）的物理投入产出关系，捕捉加工利润偏离均衡后的均值回归。
@@ -61,6 +61,7 @@
 - [币安事件合约：对手方结构、AI 波浪纠偏框架与 0.8 赔率盈亏平衡](kb/02-strategies/crypto/binance-event-contracts-ai-elliott-wave-framework.md): 币安事件合约是平台定价兑付的二元高/低合约，结构上与平台对赌（10 分钟–1 日到期、下单锁定固定 payout、每日亏损上限 10,000 USDT、仅 App 无 API）；从业者 AI 数浪+RSI 框架未公开可复现成绩，0.8 赔率下盈亏平衡胜率 55.6%。
 - [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](kb/02-strategies/crypto/boros-funding-rate-spread-hedging.md): Boros 把浮动资金费率换成固定 APR 或两所费率差；四腿锁定跨所费率差，三腿用 Spread 市场表达同一差额，须按同一到期、名义与计费起点逐期算净额并显式扣除全部成本。
 - [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](kb/02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md): 低流通山寨与盘前永续的“高利差套利”常是针对套利者的猎杀结构：负费率借币做空面临无界逼空与自杀式平仓，指数硬钳位会锁死止损，盘前单机盘靠 ADL 兑现，锁仓循环贷存在队列退出错配。
+- [2026 基差套利切换（BTC 压缩→股权永续）、BIS 保证金摩擦与系统化 BTC 备兑 VRP 边界](kb/02-strategies/crypto/crypto-basis-shift-equity-perps-and-covered-call-vrp.md): 梳理 2026 加密套息迁移：Talos 实证 BTC 基差压至 3–5% 而股权永续升至 ~18% OI（~11% 资金费）；补齐 BIS WP 1087 强平数据与 Anchorage BTC 备兑看涨（无过滤 -0.5% vs 过滤 +23.7%）。
 - [跨交易所资金费率套利与跨所保证金/强平错配风险](kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md): 在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。
 - [加密因子（规模、动量）](kb/02-strategies/crypto/crypto-cross-sectional-factors.md): 在加密币种横截面上构建市场、规模与周度动量三因子多空组合；学术纸面溢价显著，但实盘高度受制于幸存者偏差、微盘币不可成交滑点、永续高费率与山寨季风格剧烈反转。
 - [网格交易与马丁格尔的数学本质：短伽马收益结构与单边破产条件](kb/02-strategies/crypto/crypto-grid-trading.md): 网格交易是预设区间内的离散化被动做市（Short Gamma）：区间内损益分段线性凹、每往返赚一格；破位后退化为满仓多头线性亏损，马丁格尔加仓则指数级放大；鞅价格下期望 PnL 等于负的手续费。
@@ -443,7 +444,7 @@
 - [FINOS/Perspective（perspective-dev）WASM + Apache Arrow 实时透视引擎评析与前端包体红线](kb/06-research-systems/finos-perspective-wasm-arrow-engine-audit.md): 评析 FINOS/Perspective（perspective-dev）的 C++/WASM + Apache Arrow 实时透视引擎架构与边界；实测官方 npm 完整 WASM 压缩包体达 ~3.21–5.36 MiB（远超数百 KB 级常见估算），明晰轻量看盘端慎用红线。
 - [Pine Script v6 计算语义与无重绘绘图上限规范](kb/06-research-systems/pine-script-v6-computation-and-drawing-specification.md): 汇总 Pine Script v6 布尔/短路惰性求值/动态请求语义破坏性变更与 64 plot counts、500 对象、100 polyline、10000/500 bar 偏移硬上限（xloc.bar_index 按保守 9,999 建模），并给出顶层预计算与 FIFO 定长绘图模板。
 
-### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [26]
+### 07-postmortems-cases — 外部案例与实证尸检 (Postmortems & Empirical Case Studies) [27]
 - [案例拆解：A 股异象复现——469 个异象在市值加权下 83%–87% 不显著与 CH-3 / CH-4 定价](kb/07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md): Li et al. (2024) 在主板断点 + 市值加权下复现 469 个 A 股异象，83%–87% 不显著；等权加全 A 断点的显著性来自被过度加权的微盘股；CH-3、CH-4 与 q-factor 定价最优。
 - [案例拆解：Nefedov (2026) 加密因子夏普幻觉、消融阶梯与容量冲击](kb/07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md): 用 S1→S5 五级消融阶梯、累计试验数 N 校正与平方根市场冲击模型，定量剥离加密量化回测中由成本低估、数据窥探和流动性容量制造的虚假夏普。
 - [学术争论尸检：复杂度之美（Kelly et al. vs 简约原则的高维岭回归边界）](kb/07-postmortems-cases/case-virtue-of-complexity-debate.md): 2024 年 JF 论文宣称参数量远超样本量的高维岭回归能提升美股择时样本外夏普，引发学界激烈反驳：后续复现揭示其收益高度依赖隐式杠杆波动率放大、极小样本窗口与正态特征生成假设。
@@ -456,6 +457,7 @@
 - [案例尸检：LUNA/UST 死亡螺旋（算法稳定币套利失效与链上预言机延迟教训）](kb/07-postmortems-cases/case-defi-luna-ust-depeg-2022.md): 2022 年 5 月算法稳定币 UST 脱离 1 美元锚定，因内生铸销机制在信心崩溃时触发 LUNA 无限增发死亡螺旋，同时多协议预言机喂价延迟被套利者掏空池子，一周蒸发逾 400 亿美元市值。
 - [案例尸检：Drift V1 废弃退款金库被抽空（2026，状态不变量破缺与退役入口盲区）](kb/07-postmortems-cases/case-drift-v1-abandoned-refund-vault-2026.md): Drift V1 停运约四年半后，未关闭的退款入口叠加领取后内部余额未清零，使约 54 万 USDC 遗留金库被反复申领抽空；退役合约同样受会计守恒与升级权限治理约束。
 - [案例尸检：大宗商品交割与逼空双极值（2020 WTI 负油价与 2022 LME 镍逼空撤单）](kb/07-postmortems-cases/case-commodity-delivery-extremes-wti-negative-2020-and-lme-nickel-2022.md): 两次极值分别击穿两个假设：原油证明价格可以为负、对数正态定价会整体崩溃；LME 镍证明交易所可以追溯撤单，使跨场所套利的对冲腿变成裸敞口。
+- [案例复盘：CTREND 代码级审计（2.08→0.01/1.21）与加密永续清算瀑布单变量预警证伪](kb/07-postmortems-cases/case-ctrend-audit-and-crypto-liquidation-fragility.md): 复盘两项加密顶刊/预印本审计：CTREND（JFQA 2025 夏普 1.94）经 Wang & Pang 审计在 D0 塌至 0.01（剔除 INNBCL 仍 1.21）；Garcia Seuma 证实瀑布期 Kyle 升 1.2–3.5× 但单变量预警失效。
 - [案例尸检：2009 动量崩盘与 Daniel-Moskowitz 动态波动率缩放补救](kb/07-postmortems-cases/case-momentum-crash-2009.md): 2009 年 3–5 月美股危机见底反弹时，传统赢家减输家动量组合因做空高 Beta 崩盘股暴亏逾 40%；Daniel & Moskowitz 揭示其期权性左尾结构并提出动态波动率缩放补救，使夏普几乎翻倍。
 - [案例尸检：2022 英国 LDI 与金边债危机（久期杠杆、保证金螺旋与临时购债）](kb/07-postmortems-cases/case-ldi-gilt-crisis-2022.md): 2022-09-23 至 2022-10-14 英国 LDI-PI 部门净卖出超 £36bn 金边债，BoE 于 2022-09-28 至 10-14 买入 £19.3bn；杠杆久期缺口在收益率上行时触发保证金—抛售正反馈，教训是久期、杠杆与抵押品须联合压测。
 - [案例尸检：LTCM 1998（高杠杆收敛套利遭遇相关性趋 1 与流动性枯竭）](kb/07-postmortems-cases/case-ltcm-1998.md): 1998 年 LTCM 以 25:1 以上高杠杆运行全球固定收益收敛套利，在俄罗斯违约引发的流动性踩踏中遭遇跨策略相关性趋 1，4 个月亏损 46 亿美元并触发系统性救助。

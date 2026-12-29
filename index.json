@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "95b16a9e7f0d931c",
-  "card_count": 502,
+  "fingerprint": "2e50afc3c84cc689",
+  "card_count": 504,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -11,7 +11,7 @@
     "02-strategies": {
       "zh": "策略家族百科",
       "en": "Strategy Library",
-      "count": 159
+      "count": 160
     },
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
@@ -36,7 +36,7 @@
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
       "en": "Postmortems & Empirical Case Studies",
-      "count": 26
+      "count": 27
     },
     "08-agent-workflows": {
       "zh": "AI 辅助量化工作流与护栏",
@@ -1823,6 +1823,45 @@
       ]
     },
     {
+      "id": "strat-crypto-basis-shift-equity-perps-and-covered-call-vrp",
+      "title": "2026 基差套利切换（BTC 压缩→股权永续）、BIS 保证金摩擦与系统化 BTC 备兑 VRP 边界",
+      "domain": "02-strategies",
+      "subdomain": "crypto",
+      "kind": "strategy",
+      "markets": [
+        "crypto-perp",
+        "futures",
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "basis-trade",
+        "equity-perps",
+        "rwa",
+        "covered-call",
+        "vrp",
+        "margin-friction",
+        "ethena",
+        "deribit"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Talos (2026-11-17), Ved, T., Following the Funding: The Shift Towards the Equity Basis Trade, State of the Network #390 (full text)",
+        "Schmeling, M., Schrimpf, A. & Todorov, K. (2023-03-24/2026), Crypto Carry, BIS Working Paper 1087 (full text, 2023-03-24 version: up to 60%) & Management Science 72(12):11042–11059, DOI: 10.1287/mnsc.2024.05069 (abstract: sometimes >40%)",
+        "Anchorage Digital Intelligence (2026-05-28), Lawant, D., Synthetic Yield on Bitcoin: Implementation, Discipline, and Performance Boundaries of Systematic Covered Call Writing (40-page whitepaper PDF)"
+      ],
+      "updated": "2026-12-29",
+      "summary": "梳理 2026 加密套息迁移：Talos 实证 BTC 基差压至 3–5% 而股权永续升至 ~18% OI（~11% 资金费）；补齐 BIS WP 1087 强平数据与 Anchorage BTC 备兑看涨（无过滤 -0.5% vs 过滤 +23.7%）。",
+      "path": "kb/02-strategies/crypto/crypto-basis-shift-equity-perps-and-covered-call-vrp.md",
+      "lines": 72,
+      "headings": [
+        "1. 基差收益迁移：BTC 压缩 vs 股权永续崛起（Talos, `2026-11-17`）",
+        "2. 保证金摩擦与强平风险定量（BIS WP 1087, `2023-03-24` 全文）",
+        "3. 系统化 BTC 备兑看涨 VRP 边界（Anchorage Digital, `2026-05-28`）",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "strat-crypto-cross-exchange-funding-arb",
       "title": "跨交易所资金费率套利与跨所保证金/强平错配风险",
       "domain": "02-strategies",
@@ -1850,7 +1889,7 @@
       "updated": "2026-12-20",
       "summary": "在低费率交易所做多永续、高费率交易所做空等量永续，对冲价格敞口只赚取资金费率差；核心生死线在于跨所保证金无法互通导致的单边强平错配。",
       "path": "kb/02-strategies/crypto/crypto-cross-exchange-funding-arb.md",
-      "lines": 87,
+      "lines": 88,
       "headings": [
         "核心机制与经济逻辑",
         "精确规则与数据需求",
@@ -2234,7 +2273,7 @@
       "updated": "2026-12-28",
       "summary": "梳理双阈值滞回排名缓冲（Buy/Hold Hysteresis / Banding）与加密短周期横截面动量实证：2016 RFS 确立月换手 50% 生死线，而多项加密实证证实小时/日频全换仓横截面动量几乎全被费用吞噬，且 15m–4h 龙头延续扣费正期望尚无一手论文证成。",
       "path": "kb/02-strategies/crypto/crypto-short-horizon-rotation-and-hysteresis-banding.md",
-      "lines": 67,
+      "lines": 68,
       "headings": [
         "1. 双阈值滞回排名缓冲（Buy/Hold Hysteresis / Banding）",
         "2. 加密横截面动量实证全景：频率越高，成本死得越惨",
@@ -18905,6 +18944,44 @@
         "2.2 API 限频、队列拥堵与“未知回执”陷阱",
         "2.3 跨所基差与稳定币/链上转账同步失灵",
         "3. 可迁移的工程与风控铁律",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "case-ctrend-audit-and-crypto-liquidation-fragility",
+      "title": "案例复盘：CTREND 代码级审计（2.08→0.01/1.21）与加密永续清算瀑布单变量预警证伪",
+      "domain": "07-postmortems-cases",
+      "subdomain": "empirical-audits",
+      "kind": "case-study",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp"
+      ],
+      "tags": [
+        "ctrend",
+        "code-audit",
+        "lookahead-bias",
+        "liquidation-cascade",
+        "kyle-lambda",
+        "branching-ratio",
+        "replication"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Fieberg, C., Liedtke, G., Poddig, T., Walker, T. & Zaremba, A. (2025), A Trend Factor for the Cross Section of Cryptocurrency Returns, JFQA 60(7):3116–3153, DOI: 10.1017/S0022109024000747 (full text, 2015-04 to 2022-05)",
+        "Wang, Y. & Pang, Z. (PDF cover: Pang, Z. & Wang, Y.) (2026-10-30), The Cryptocurrency Trend Factor Revisited: Predictive Information, Portfolio Construction, and Pricing Claims, arXiv:2611.01951v1 (full text; related SSRN 7669458)",
+        "Garcia Seuma, R. M. (2026-07-29), Where does the criticality live? Early-warning signals are event-heterogeneous across seven crypto-perpetual liquidation cascades, arXiv:2607.27070 (abstract-only)",
+        "Garcia Seuma, R. M. (2026-08-05), Measuring the engine of a liquidation cascade: subcritical branching inside a first-order transition, arXiv:2608.03616v1 (full text)",
+        "Han, C., Kang, B. & Ryu, J. (2026-10-13 early access), RAPS DOI: 10.1093/rapstu/raag011 (status update only; volume/issue pending)"
+      ],
+      "updated": "2026-12-29",
+      "summary": "复盘两项加密顶刊/预印本审计：CTREND（JFQA 2025 夏普 1.94）经 Wang & Pang 审计在 D0 塌至 0.01（剔除 INNBCL 仍 1.21）；Garcia Seuma 证实瀑布期 Kyle 升 1.2–3.5× 但单变量预警失效。",
+      "path": "kb/07-postmortems-cases/case-ctrend-audit-and-crypto-liquidation-fragility.md",
+      "lines": 74,
+      "headings": [
+        "1. CTREND 加密截面趋势因子审计（`JFQA 2025` vs `arXiv:2611.01951`）",
+        "2. 加密永续清算瀑布：Kyle 冲击抬升 vs 单变量预警证伪（Garcia Seuma, 2026）",
+        "3. 工程启示与失效边界",
         "关联卡片"
       ]
     },

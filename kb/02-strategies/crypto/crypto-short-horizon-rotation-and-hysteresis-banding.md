@@ -65,3 +65,4 @@ summary: "梳理双阈值滞回排名缓冲（Buy/Hold Hysteresis / Banding）�
 - [阈值再平衡 vs 日历再平衡：最优无交易带宽（c^{1/3}）与高波混配实证边界](../../05-risk-portfolio/threshold-vs-calendar-rebalancing-and-optimal-no-trade-band.md)
 - [加密货币趋势跟踪](crypto-trend-following.md)
 - [加密回测捷径消融与 5 项破坏性自检](../../03-backtesting-validation/crypto-backtest-shortcut-ablations-and-smell-tests.md)
+- [案例复盘：CTREND 代码审计与清算瀑布预警证伪](../../07-postmortems-cases/case-ctrend-audit-and-crypto-liquidation-fragility.md)

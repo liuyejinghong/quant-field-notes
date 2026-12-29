@@ -2,6 +2,10 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-29** `[ingest]`：完成 **Item 412 第二波（P2 组 4–5 收官，2 新卡 + 3 互链，全库 `502 → 504` 张）**：
+  - 新建 `case-ctrend-audit-and-crypto-liquidation-fragility`（Fieberg 等 *JFQA 2025* 表 3 `3.87%` / 夏普 `1.94` vs Wang & Pang `arXiv:2611.01951` `D0` 全面修正 `0.01`、剔除 `INNBCL` 后仍 `1.21`；Garcia Seuma `arXiv:2607.27070` / `2608.03616` 瀑布期 Kyle `×1.2–3.5` 与次临界分支比 `0.1–0.2`、单变量预警沉默）。
+  - 新建 `strat-crypto-basis-shift-equity-perps-and-covered-call-vrp`（Talos `#390` BTC 基差 `20%–40% → 3%–5%` vs RWA/股权永续 `~18%` OI / `~11%` 资金费；BIS WP 1087 全文 `10×` 强平与 `carry +10% → 卖出清算 +44%`；Anchorage Digital BTC 备兑无过滤 `-0.5%` vs 趋势/IV 过滤 `+23.7%`）。
+
 - **2026-12-29** `[ingest]`：完成 **Item 412 第一波（P1 组 1–3，3 新卡 + 4 互链，全库正式突破 500 篇大关 `499 → 502` 张）**：
   - 新建 `exec-crypto-spot-etf-fixing-weekend-spillover-and-dual-options`（Kaiko 美东 `15:00–16:00` 定盘与周末降至 `16%`、`arXiv:2610.35702` 周一溢出、IBIT vs Deribit 偏度三阶段反转、`ETHB` SEC 424(b)(3)/10-Q 质押与 `18%` 抽成结构）。
   - 新建 `sys-statistical-jump-model-vs-hmm-and-bocpd`（厘清 Bemporad 2018 *Automatica* / Nystrup 2020 & 2021 稀疏跳跃 / Hallac 2019 GGS；录入 Shu–Yu–Mulvey 2024 *JAM* 与 2025 *AOR* 全文核心表及纯 JM 跑输 4 资产边界；对比 BOCPD 并标明 Hedge 权重锁死空白）。

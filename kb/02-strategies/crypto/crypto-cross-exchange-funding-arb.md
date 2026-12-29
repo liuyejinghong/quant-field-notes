@@ -82,6 +82,7 @@ He, S., Manela, A., Ross, O. & von Wachter, V. (2022). *Fundamentals of Perpetua
 
 - [Boros 资金费率利率空间：三腿/四腿到期净额、计费起点与保证金错配](./boros-funding-rate-spread-hedging.md)：对照浮动费率跨所套利与用三腿/四腿固定利率互换锁定费率差的路径差异。
 - [山寨与盘前永续套利反猎杀：负费率借币逼空、指数硬钳位、ADL 兑现与退出队列错配](./crypto-altcoin-arb-traps-and-negative-funding-squeeze.md)：补充低流通山寨、盘前单机盘与负费率借币套利中的非对称尾险、指数钳位锁死与分账孤立强平。
+- [2026 基差套利切换（BTC 压缩→股权永续）、BIS 保证金摩擦与系统化 BTC 备兑 VRP 边界](./crypto-basis-shift-equity-perps-and-covered-call-vrp.md)
 
 > [!CAUTION]
 > 仅供学习与研究参考，不构成投资建议。跨所套利的最大风险不是方向看错，而是极端行情下保证金无法实时跨所划转导致的单腿爆仓。

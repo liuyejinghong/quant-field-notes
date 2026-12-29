@@ -2,8 +2,9 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
-## Unreleased · 2026-12-29（502 篇 · 突破 500 篇里程碑）
+## Unreleased · 2026-12-29（504 篇）
 
+- **新增（2 篇，Item 412 P2 组 4–5 收官）**：`case-ctrend-audit-and-crypto-liquidation-fragility`（CTREND *JFQA 2025* 代码级审计与 `INNBCL` 边界、Garcia Seuma 清算瀑布 Kyle 冲击与次临界分支比）；`strat-crypto-basis-shift-equity-perps-and-covered-call-vrp`（Talos 基差迁往股权永续、BIS 保证金强平与 Anchorage BTC 备兑白皮书）。
 - **新增（3 篇，Item 412 P1 组 1–3）**：`exec-crypto-spot-etf-fixing-weekend-spillover-and-dual-options`（现货 ETF 定盘/周末溢出/IBIT vs Deribit 偏度三阶段/`ETHB`）；`sys-statistical-jump-model-vs-hmm-and-bocpd`（Jump Model vs HMM/BOCPD 血缘厘清与 2024 *JAM* / 2025 *AOR* 全文表）；`ind-crypto-inverse-leverage-mixed-vol-and-kase-devstop`（加密反向杠杆正反实证、Carver 70/30 vs 65/35 混合波动率口径、Kase DevStop 与双滤波换手偏差）。
 
 ## Unreleased · 2026-12-28（499 篇）
