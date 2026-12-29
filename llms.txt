@@ -237,7 +237,7 @@
 - [回测上线前检查清单](kb/03-backtesting-validation/preflight-checklist.md): 从经济假设、时点数据、撮合仿真、反过拟合审计到模拟盘护栏的五道硬门禁清单；凡未给出定量阈值与反证结果的策略，一律不得进入真金实盘。
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](kb/03-backtesting-validation/walk-forward-and-cpcv.md): 普通 K 折交叉验证在金融序列上必遭信息泄漏；滚动前推 WFO 检验时间外推稳定性，CPCV 通过清除与禁运期在多条合成路径上直接测算过拟合概率 PBO。
 
-### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [79]
+### 04-execution-microstructure — 执行微结构与链上机制 (Execution, Microstructure & On-Chain) [80]
 - [多腿非原子套利断腿风险、三角闭环与 CFMM 凸优化路由](kb/04-execution-microstructure/multi-leg-legging-risk-triangular-and-cfmm-routing-arbitrage.md): 非原子多腿套利的生死是先打薄腿控断腿、按买卖方向与费率闭环判三角、并用凸优化处理 CFMM 滑点与固定 Gas；忽视拥挤竞赛与链上 MEV 分润会吞掉毛利。
 - [A 股涨停磁吸、封板排队逆向选择与龙虎榜披露：微观博弈与成交条件化偏差](kb/04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md): A 股涨停不是稳定动量：磁吸效应放大波动，打板资金在涨停日推板、次日向散户派发，而封板排队让能成交的样本天然偏向弱板，龙虎榜只是盘后披露而非次日确定性信号。
 - [收盘集合竞价微结构：NASDAQ Closing Cross、NOII 失衡披露与价格收敛](kb/04-execution-microstructure/closing-auction-nasdaq-cross-imbalance.md): 美股收盘集合竞价（NASDAQ Closing Cross）在 16:00:00 ET 通过单价最大成交量撮合生成官方收盘价；理解 15:50–16:00 的 NOII 失衡披露、far_price（仅拍卖单）与 near_price（含连续盘口）的偏离含义，是做收盘执行与失衡流动性提供的核心基础。
@@ -245,6 +245,7 @@
 - [被动指数重构、需求弹性与现代对手方实证账本：量化到底在赚谁的钱](kb/04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md): FTSE Russell 在 2026 年改制为半年度重构（6 月单次收盘成交 $553.9B），被动基金零跟踪误差约束制造巨量收盘竞价需求但传统公告效应大幅衰减；被动化崛起使美股需求更缺乏弹性 11%、盈余前信息减少 16% 并推高巨头估值，现代量化利润仍集中于四大可观测对手方资金池。
 - [中国商品期货专属微结构与交易制度：平今锁仓经济学、单边大保证金、扩板三板强减与交割月清零](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md): 中国商品期货的独特摩擦不在 alpha 而在制度：平今惩罚费率催生锁仓盈亏平衡、单边大保证金改变隔夜成本、连续单边市扩板与三板强减截断趋势右尾、自然人交割月清零与夜盘错位跳空共同重写执行与风控边界。
 - [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md): 成交量可零成本刷，未平仓合约每张都锁真实保证金；用日均量/核心储备与未平仓名义/核心储备两把尺子，以链上全额锁仓平台为基准识别刷量与储备口径粉饰；盈利后的冻结、回滚与和解是更直接的对手方风险。
+- [2024–2026 加密现货 ETF 机构化微结构：定盘聚集、周末溢出、双轨期权偏度与 ETHB 质押 ETF](kb/04-execution-microstructure/crypto-spot-etf-fixing-weekend-spillover-and-dual-options.md): 梳理现货 ETF 上市后加密市场四项微结构变化：Kaiko 2024 美东 15:00–16:00 定盘聚集与周末成交降至 16%、周末加密方差向周一美股/黄金/美债溢出（arXiv:2610.35702）、IBIT vs Deribit 偏度三阶段反转及 ETHB 质押 ETF 备案费率结构。
 - [永续合约标记价触发止损的双刃剑：EMA 滞后穿仓、指数成分钳位与触发源切换](kb/04-execution-microstructure/perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md): 四所标记价合成与止损触发默认参数不同；HIP-3 单步钳位与本地盘口持续背离 CEX 时的 EMA 分路会让标记价滞后数十秒，防插针选 Mark、防滑点/瀑布选 Last 须按盘口深度、杠杆与闭市状态定量切换。
 - [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](kb/04-execution-microstructure/dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md): 美股场外成交 50.6% 中仅 18.7% 在 ATS（约全市场 9.5%）；暗池路由净节省取决于暗池成交概率与未成交追价漂移的权衡，防 Ping 靠 MAQ 与对手方分层；加密 Deribit Block RFQ 用无方向询价与 taker_rating 反钓鱼。
 - [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md): 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。
@@ -362,7 +363,7 @@
 - [VaR 的次可加性缺陷、条件风险价值 CVaR/ES 与压力测试框架](kb/05-risk-portfolio/var-cvar-and-stress-testing.md): VaR 不满足次可加性且对尾部形状盲视，可能惩罚分散化并掩盖爆仓风险；CVaR（期望损失）是一致性风险度量，实盘需叠加历史与假设情景压力测试。
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](kb/05-risk-portfolio/buffering-and-turnover-speed-limit.md): 调仓缓冲区在偏离超过阈值后，比例成本下拉回最近边界、固定/最低佣金结构下拉回目标权重，可削减 30–60% 无效换手；限速规则从源头拦截成本超标的快信号。
 
-### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [77]
+### 06-research-systems — 量化系统与模型架构 (Research Systems, Models & Data) [78]
 - [事件溯源复式记账交易账本：科目表、逐币种守恒、双时态与 TigerBeetle/PostgreSQL 落地](kb/06-research-systems/event-sourced-double-entry-trading-ledger.md): 交易账本的正确性来自追加写的复式分录加逐币种借贷守恒，而不是可变余额表；再叠加双时态与幂等键，才能同时回答已发生什么、当时以为发生了什么。
 - [盘后 T+1 清算、独立 Drop Copy 与四方自动对账分诊](kb/06-research-systems/post-trade-clearing-drop-copy-and-four-way-reconciliation.md): 盘后对账的价值不在“发现差异”而在“在开盘前把差异变成结构化分类与确定性分录”；四方数据源必须互相独立，Drop Copy 只证明交易所侧真相，绝不覆盖清算商的费用与融资科目。
 - [Multi-Agent LLM 交易框架：TradingAgents 与 FinRobot 的架构边界与回测口径](kb/06-research-systems/multi-agent-llm-trading-frameworks-tradingagents-finrobot.md): TradingAgents 用七类角色辩论做 3 个月科技股模拟回测，未计成本滑点，且当前仓库为不下单的研究 CLI；FinRobot 的 Whitepaper 是四层平台蓝图与两个演示，无可执行交易实证；两者都不是实盘交易智能体。
@@ -428,6 +429,7 @@
 - [Jane Street 高性能工程：消息总线索引、IPT 追踪剖析、分配器权衡与零分配热路径](kb/06-research-systems/jane-street-performance-engineering-profiling-allocators-and-message-bus.md): Jane Street 性能工程四例：Aria 分区索引（staging 部分场景降 30% CPU）、magic-trace 抓 10ms Intel PT 控制流、best-fit GC 时空曲线、Flex Model 未装箱 float 单次 replay 尾延迟降约 25%。
 - [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](kb/06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md): PMS 的核心不是解出 w*，而是把“求解失败”变成确定性降级路径、把“篮子下发”变成三资源原子预锁：求解器状态必须白名单校验并独立复验残差，硬约束绝不为凑可行解而松弛。
 - [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](kb/06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md): 波动率飙升时先死的是 API 配额而不是保证金：FIFO 会让撤单排在开仓后面、多维耦合限制会让省 weight 的努力失效，唯一解是闭环校准限流器 + 独享撤单保留预算 + 四级降级阶梯。
+- [统计跳跃模型（Statistical Jump Model）vs HMM 与 BOCPD 在线体制识别实证](kb/06-research-systems/statistical-jump-model-vs-hmm-and-bocpd.md): 厘清 Jump Model 核心文献署名，汇总 Shu–Yu–Mulvey 2024 JAM（扣 10bp 降换手赢 HMM）与 2025 AOR（纯 JM 跑输 4 资产），对比 BOCPD 并标明 Hedge 权重锁死空白。
 - [整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂](kb/06-research-systems/host-failover-dr-and-single-writer-guard.md): 给交易系统盲目加一台“心跳超时自动接管的热备机”往往比单机更危险——网络分区或 GC 停顿会触发双写脑裂、杠杆瞬间翻倍；单人/小团队应坚持单一执行实例与 Fencing Token / API Key 吊销隔离，明确 RTO/RPO 并定期演练整机丢失恢复。
 - [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](kb/06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md): 孵化期的资金加码必须由执行层指标与序贯统计检验驱动，而不是由短期 Sharpe 驱动；人工干预则必须用双账本把“纯系统反事实”与“实际成交”分离，否则永远无法判断干预是护栏还是漏洞。
 - [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](kb/06-research-systems/trading-observability-alerting-and-dead-mans-switch.md): 交易系统的可观测性不是“多加几个 Grafana 面板”，而是要在交易所侧留下一个“我方还活着”的外部证明；告警则相反，必须靠分层、抖动抑制与抑制规则把噪声压到 P0 永远能被叫醒。
@@ -482,7 +484,7 @@
 - [AI 交易系统的平台无关安全护栏原则](kb/08-agent-workflows/agent-trading-safety-guardrails.md): 把 AI Agent 接入任何行情或交易接口之前必须先建好的 7 条硬护栏：只读先行、默认模拟盘、硬限制写进确定性代码而非提示词、子账户隔离与只追加审计日志。
 - [策略搜索目标函数套利、投研第二大脑与标的池变更账本](kb/08-agent-workflows/strategy-search-objective-gaming-and-audit-trail.md): 自动策略搜索会被“利润 / 闭仓回撤”目标套利：头部样本 29 笔、93% 胜率、净利 58,696 美元，闭仓回撤 46 美元却藏 8,796 美元浮亏（约 190×）；另有 277/500 个结果贴近每金属 24 笔下限（24–26 笔），需 MTM 回撤、全量假设与标的池变更账本。
 
-### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [48]
+### 09-indicators-factors — 技术指标与量化因子库 (Indicators & Alpha Factors) [49]
 - [Alpha 因子合成全链路：加权去冗余、多期限衰减耦合、GBDT 截面合成与实盘归因漏损](kb/09-indicators-factors/alpha-combination-multi-horizon-and-gbdt-factor-synthesis.md): 单因子有效不等于组合赚钱：合成需在 1/K、聚类、ICIR 与 PLS 间权衡估计误差，用 Löwdin 对称正交去顺序依赖，按 Gârleanu–Pedersen 对齐快慢衰减，以 GBDT 排序目标对齐 Rank IC，并用 TC 核算转化漏损。
 - [Qlib Alpha158/360 与 KunQuant 表达式因子体系](kb/09-indicators-factors/alpha158-and-expression-engines.md): Alpha158/360 是面向树模型与序列模型的标准开源量价特征集；配合 KunQuant 的算子融合与 SIMD/GPU 编译执行，可将千只标的因子计算加速百倍以上。
 - [A 股北向资金与两融因子的 2024 年披露断档、做空约束八步收紧与因子退役](kb/09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md): 2024-05-13 与 2024-08-19 两阶段改制按现行规则取消北向实时与每日净买入/托管持股明细，截至审计日未恢复；2023-10 至 2024-07 八步收紧暂停转融券并提高融券保证金，跨断档拼接或零成本做空 Bottom Decile 的回测均失真。
@@ -529,5 +531,6 @@
 - [一目均衡表与唐奇安通道突破机制](kb/09-indicators-factors/ichimoku-and-donchian-channels.md): 唐奇安通道通过滚动最高/最低价实现极简无参数平滑的趋势突破，一目均衡表则将其扩展为多周期中点均线与前移云带；两者均需警惕未来偏移线（Chikou Span）的工程误用。
 - [ATR 与五种 OHLC 波动率估计量](kb/09-indicators-factors/atr-and-volatility-estimators.md): 对比 Wilder ATR 与五种 OHLC 波动率估计量的统计效率、跳空敏感度及漂移无偏性，指导仓位波动率目标、止损距离与期权定价中的波动率度量选型。
 - [布林带带宽、肯特纳通道与波动率挤压 Squeeze](kb/09-indicators-factors/bollinger-and-keltner-squeeze.md): 利用标准差布林带与 ATR 肯特纳通道对极端振幅的不同敏感度，识别波动率极度压缩（Squeeze）后的能量释放窗口，但无法单独预测突破方向。
+- [加密“反向杠杆效应”正反实证、Carver 混合波动率口径、Kase DevStop 与双滤波换手边界](kb/09-indicators-factors/crypto-inverse-leverage-mixed-vol-and-kase-devstop.md): 正反并陈加密反向杠杆效应（破除高频上涨必推高波动泛化）、澄清 Carver 混合波动率 70/30 vs 65/35 口径、梳理 Baltas-Kosowski 降换手与 Kase 局限及双滤波换手偏差。
 - [量价确认与缩量减仓：信息精度、流动性反转与无前视计算](kb/09-indicators-factors/volume-confirmation-and-low-volume-desizing.md): 成交量携带价格本身无法揭示的信号精度，但放量兼具“信息延续”与“流动性冲击反转”双刃剑属性；在趋势突破中，仅对异常缩量做无前视减仓比盲目放量加仓更稳健。
 - [VWAP、Anchored VWAP 与机构成交基准偏离](kb/09-indicators-factors/vwap-and-anchored-vwap.md): VWAP 并非玄学均线，而是由机构按预期成交量拆单与基准考核（买方倾向低于 VWAP 成交、卖方倾向高于 VWAP 成交）共同塑造的真实筹码成本坐标；结合 ±1σ/±2σ 带宽与 Volume Profile 接受度，可区分均衡回归日与单边失衡日，并警惕大单自冲击循环。

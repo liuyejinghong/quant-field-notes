@@ -2,6 +2,11 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-29** `[ingest]`：完成 **Item 412 第一波（P1 组 1–3，3 新卡 + 4 互链，全库正式突破 500 篇大关 `499 → 502` 张）**：
+  - 新建 `exec-crypto-spot-etf-fixing-weekend-spillover-and-dual-options`（Kaiko 美东 `15:00–16:00` 定盘与周末降至 `16%`、`arXiv:2610.35702` 周一溢出、IBIT vs Deribit 偏度三阶段反转、`ETHB` SEC 424(b)(3)/10-Q 质押与 `18%` 抽成结构）。
+  - 新建 `sys-statistical-jump-model-vs-hmm-and-bocpd`（厘清 Bemporad 2018 *Automatica* / Nystrup 2020 & 2021 稀疏跳跃 / Hallac 2019 GGS；录入 Shu–Yu–Mulvey 2024 *JAM* 与 2025 *AOR* 全文核心表及纯 JM 跑输 4 资产边界；对比 BOCPD 并标明 Hedge 权重锁死空白）。
+  - 新建 `ind-crypto-inverse-leverage-mixed-vol-and-kase-devstop`（加密反向杠杆正反实证、`defaults.yaml` 70/30 vs `rob_system` 65/35 混合波动率源码分叉、Baltas–Kosowski 摘要、Kase 1996 局限与 Sepp & Lucic 双滤波换手低估 `1.6–2.3×`）。
+
 - **2026-12-28** `[ingest]`：完成 **华尔街开源引擎源码评析：`Point72/csp` 与 `FINOS/Perspective`（2 新卡 + 4 互链，全库 `497 → 499` 张；零二手推文）**：
   - 新建 `sys-point72-csp-reactive-dag-architecture`（`Point72/csp@379b2ed` `v0.19.1`，`csp.now()` 双时钟、`PushMode`、`PushGroup` 栅栏同步、`csp.feedback` 无环反馈与 `NautilusTrader`/向量化对比）。
   - 新建 `sys-finos-perspective-wasm-arrow-engine-audit`（`finos/perspective@5227725` / `perspective-dev`，本机实测官方 npm 完整 WASM 压缩包体 `3.8.0` 三颗合计 `3.21 MiB` / `5.13.1` `client+viewer+server` 四颗合计 `5.36 MiB` `gzip-9`，纠偏“数百 KB”低估并明晰轻量看盘端慎用红线）。

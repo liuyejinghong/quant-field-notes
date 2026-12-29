@@ -115,3 +115,4 @@ $$f_{\text{blend}, t} = w_t \cdot f_{\text{trend}, t} + (1 - w_t) \cdot f_{\text
 - [调仓缓冲区 No-Trade Band 与交易成本“限速规则”](../05-risk-portfolio/buffering-and-turnover-speed-limit.md)
 - [指标库流式一致性与数值审计：五个开源库的种子、常数与重绘差异](indicator-libraries-streaming-parity-and-numerical-audit.md)
 - [量化代码自动化验证矩阵：前缀截断防前视单测、性质/差分测试与纸盘-实盘统计等价验收](../03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md)
+- [统计跳跃模型（Statistical Jump Model）vs HMM 与 BOCPD 在线体制识别实证](../06-research-systems/statistical-jump-model-vs-hmm-and-bocpd.md)

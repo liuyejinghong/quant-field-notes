@@ -1,7 +1,7 @@
 # Quant Field Notes — 知识总目录 (INDEX)
 
 > 本文件由 `scripts/kb.py build` 从 `kb/**/*.md` 的 YAML Frontmatter 自动生成，请勿手工编辑。
-> 当前收录 **499** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
+> 当前收录 **502** 张结构化原子知识卡，覆盖 **9** 大量化核心域。
 
 ## 快速检索（推荐 Agent 与命令行使用）
 
@@ -17,18 +17,18 @@ python3 scripts/kb.py map
 | `01-foundations` | [数理基础与术语](#01-foundations) | Foundations & Glossary | 28 |
 | `02-strategies` | [策略家族百科](#02-strategies) | Strategy Library | 159 |
 | `03-backtesting-validation` | [回测验证与反过拟合](#03-backtesting-validation) | Backtesting & Validation | 29 |
-| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 79 |
+| `04-execution-microstructure` | [执行微结构与链上机制](#04-execution-microstructure) | Execution, Microstructure & On-Chain | 80 |
 | `05-risk-portfolio` | [风控与仓位组合](#05-risk-portfolio) | Risk & Portfolio Construction | 42 |
-| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 77 |
+| `06-research-systems` | [量化系统与模型架构](#06-research-systems) | Research Systems, Models & Data | 78 |
 | `07-postmortems-cases` | [外部案例与实证尸检](#07-postmortems-cases) | Postmortems & Empirical Case Studies | 26 |
 | `08-agent-workflows` | [AI 辅助量化工作流与护栏](#08-agent-workflows) | Agent Workflows & Safety Guardrails | 11 |
-| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 48 |
+| `09-indicators-factors` | [技术指标与量化因子库](#09-indicators-factors) | Indicators & Alpha Factors | 49 |
 
 ## 多维快速入口（按流派 / 市场 / 类型）
 
 - **按量化流派端到端精读**：[量化流派与实战路线图（STYLES.md）](STYLES.md)（全栈系统工程 · 多因子/EMN · 指标排雷 · 统套/事件 · CTA/宏观 · 做市/执行 · 期权/波动率 · 加密/预测市场 · 固收/利率 9 条路线）
-- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (341) · `crypto-perp` (239) · `futures` (235) · `multi-asset` (185) · `crypto-spot` (135) · `options` (69) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
-- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (142) · `architecture` (77) · `indicator` (31) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
+- **按市场过滤**（`python3 scripts/kb.py query "<关键词>" --market <market>`）：`equities` (344) · `crypto-perp` (242) · `futures` (237) · `multi-asset` (186) · `crypto-spot` (137) · `options` (70) · `fx` (55) · `commodities` (21) · `defi` (20) · `china-a` (15) · `fixed-income` (14) · `crypto` (13)
+- **按类型过滤**（`python3 scripts/kb.py query "<关键词>" --kind <kind>`）：`concept` (177) · `strategy` (142) · `architecture` (79) · `indicator` (32) · `case-study` (28) · `pitfall` (23) · `checklist` (19) · `glossary` (1) · `tooling` (1)
 
 <a id="01-foundations"></a>
 ## 01-foundations · 数理基础与术语 (Foundations & Glossary)
@@ -276,6 +276,7 @@ python3 scripts/kb.py map
 | [被动指数重构、需求弹性与现代对手方实证账本：量化到底在赚谁的钱](kb/04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md) | `auctions` | `concept` | `peer-reviewed` | FTSE Russell 在 2026 年改制为半年度重构（6 月单次收盘成交 $553.9B），被动基金零跟踪误差约束制造巨量收盘竞价需求但传统公告效应大幅衰减；被动化崛起使美股需求更缺乏弹性 11%、盈余前信息减少 16% 并推高巨头估值，现代量化利润仍集中于四大可观测对手方资金池。 |
 | [中国商品期货专属微结构与交易制度：平今锁仓经济学、单边大保证金、扩板三板强减与交割月清零](kb/04-execution-microstructure/china-commodity-futures-microstructure-and-institutional-rules.md) | `china-futures-institutional` | `concept` | `empirical` | 中国商品期货的独特摩擦不在 alpha 而在制度：平今惩罚费率催生锁仓盈亏平衡、单边大保证金改变隔夜成本、连续单边市扩板与三板强减截断趋势右尾、自然人交割月清零与夜盘错位跳空共同重写执行与风控边界。 |
 | [交易所真实度审计（Vol/PoR 与 OI/PoR）与对手方冻结回滚风险](kb/04-execution-microstructure/exchange-por-forensics-and-counterparty-clawback.md) | `counterparty-risk` | `concept` | `practitioner` | 成交量可零成本刷，未平仓合约每张都锁真实保证金；用日均量/核心储备与未平仓名义/核心储备两把尺子，以链上全额锁仓平台为基准识别刷量与储备口径粉饰；盈利后的冻结、回滚与和解是更直接的对手方风险。 |
+| [2024–2026 加密现货 ETF 机构化微结构：定盘聚集、周末溢出、双轨期权偏度与 ETHB 质押 ETF](kb/04-execution-microstructure/crypto-spot-etf-fixing-weekend-spillover-and-dual-options.md) | `crypto-market-structure` | `architecture` | `empirical` | 梳理现货 ETF 上市后加密市场四项微结构变化：Kaiko 2024 美东 15:00–16:00 定盘聚集与周末成交降至 16%、周末加密方差向周一美股/黄金/美债溢出（arXiv:2610.35702）、IBIT vs Deribit 偏度三阶段反转及 ETHB 质押 ETF 备案费率结构。 |
 | [永续合约标记价触发止损的双刃剑：EMA 滞后穿仓、指数成分钳位与触发源切换](kb/04-execution-microstructure/perp-mark-price-stop-loss-lag-overshoot-and-trigger-selection.md) | `crypto-perp` | `concept` | `practitioner` | 四所标记价合成与止损触发默认参数不同；HIP-3 单步钳位与本地盘口持续背离 CEX 时的 EMA 分路会让标记价滞后数十秒，防插针选 Mark、防滑点/瀑布选 Last 须按盘口深度、杠杆与闭市状态定量切换。 |
 | [暗池（ATS）与加密 Block RFQ 微结构：中点撮合、Ping 探测防御与逆向选择博弈](kb/04-execution-microstructure/dark-pools-ats-pinging-and-crypto-rfq-adverse-selection.md) | `dark-pools` | `concept` | `empirical` | 美股场外成交 50.6% 中仅 18.7% 在 ATS（约全市场 9.5%）；暗池路由净节省取决于暗池成交概率与未成交追价漂移的权衡，防 Ping 靠 MAQ 与对手方分层；加密 Deribit Block RFQ 用无方向询价与 taker_rating 反钓鱼。 |
 | [机构拆单算法：TWAP、VWAP、POV 与 Almgren-Chriss 最优执行](kb/04-execution-microstructure/algorithms-twap-vwap-almgren-chriss.md) | `execution` | `concept` | `peer-reviewed` | 大单直接市价吃单会击穿盘口并暴露意图；TWAP 与 VWAP 按时间或历史成交量曲线均匀拆单，POV 跟踪实时成交占比，Almgren-Chriss 则在冲击成本与价格漂移风险间求解最优执行轨迹。 |
@@ -467,6 +468,7 @@ python3 scripts/kb.py map
 | [Jane Street 高性能工程：消息总线索引、IPT 追踪剖析、分配器权衡与零分配热路径](kb/06-research-systems/jane-street-performance-engineering-profiling-allocators-and-message-bus.md) | `performance-engineering` | `architecture` | `practitioner` | Jane Street 性能工程四例：Aria 分区索引（staging 部分场景降 30% CPU）、magic-trace 抓 10ms Intel PT 控制流、best-fit GC 时空曲线、Flex Model 未装箱 float 单次 replay 尾延迟降约 25%。 |
 | [PMS 组合再平衡引擎：凸求解器契约、四级确定性降级阶梯与篮子原子预锁流水线](kb/06-research-systems/pms-portfolio-rebalance-engine-and-solver-fallback.md) | `portfolio-engineering` | `architecture` | `practitioner` | PMS 的核心不是解出 w*，而是把“求解失败”变成确定性降级路径、把“篮子下发”变成三资源原子预锁：求解器状态必须白名单校验并独立复验残差，硬约束绝不为凑可行解而松弛。 |
 | [交易所限频治理：闭环校准限流器、P0 撤单保留预算与四级优雅降级](kb/06-research-systems/exchange-rate-limit-governance-token-buckets-and-priority-queuing.md) | `rate-limiting` | `architecture` | `practitioner` | 波动率飙升时先死的是 API 配额而不是保证金：FIFO 会让撤单排在开仓后面、多维耦合限制会让省 weight 的努力失效，唯一解是闭环校准限流器 + 独享撤单保留预算 + 四级降级阶梯。 |
+| [统计跳跃模型（Statistical Jump Model）vs HMM 与 BOCPD 在线体制识别实证](kb/06-research-systems/statistical-jump-model-vs-hmm-and-bocpd.md) | `regime-detection` | `architecture` | `empirical` | 厘清 Jump Model 核心文献署名，汇总 Shu–Yu–Mulvey 2024 JAM（扣 10bp 降换手赢 HMM）与 2025 AOR（纯 JM 跑输 4 资产），对比 BOCPD 并标明 Hedge 权重锁死空白。 |
 | [整机级故障、灾备演练（RTO/RPO）与单一执行实例防脑裂](kb/06-research-systems/host-failover-dr-and-single-writer-guard.md) | `reliability` | `architecture` | `practitioner` | 给交易系统盲目加一台“心跳超时自动接管的热备机”往往比单机更危险——网络分区或 GC 停顿会触发双写脑裂、杠杆瞬间翻倍；单人/小团队应坚持单一执行实例与 Fencing Token / API Key 吊销隔离，明确 RTO/RPO 并定期演练整机丢失恢复。 |
 | [策略四阶段孵化、序贯衰减检验（SPRT/CUSUM）与人工干预双账本](kb/06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md) | `reliability` | `architecture` | `peer-reviewed` | 孵化期的资金加码必须由执行层指标与序贯统计检验驱动，而不是由短期 Sharpe 驱动；人工干预则必须用双账本把“纯系统反事实”与“实际成交”分离，否则永远无法判断干预是护栏还是漏洞。 |
 | [实盘可观测性、防疲劳告警与交易所死人开关（Dead-Man's Switch）工程](kb/06-research-systems/trading-observability-alerting-and-dead-mans-switch.md) | `reliability` | `architecture` | `practitioner` | 交易系统的可观测性不是“多加几个 Grafana 面板”，而是要在交易所侧留下一个“我方还活着”的外部证明；告警则相反，必须靠分层、抖动抑制与抑制规则把噪声压到 P0 永远能被叫醒。 |
@@ -580,5 +582,6 @@ python3 scripts/kb.py map
 | [一目均衡表与唐奇安通道突破机制](kb/09-indicators-factors/ichimoku-and-donchian-channels.md) | `trend` | `indicator` | `empirical` | 唐奇安通道通过滚动最高/最低价实现极简无参数平滑的趋势突破，一目均衡表则将其扩展为多周期中点均线与前移云带；两者均需警惕未来偏移线（Chikou Span）的工程误用。 |
 | [ATR 与五种 OHLC 波动率估计量](kb/09-indicators-factors/atr-and-volatility-estimators.md) | `volatility` | `indicator` | `peer-reviewed` | 对比 Wilder ATR 与五种 OHLC 波动率估计量的统计效率、跳空敏感度及漂移无偏性，指导仓位波动率目标、止损距离与期权定价中的波动率度量选型。 |
 | [布林带带宽、肯特纳通道与波动率挤压 Squeeze](kb/09-indicators-factors/bollinger-and-keltner-squeeze.md) | `volatility` | `indicator` | `practitioner` | 利用标准差布林带与 ATR 肯特纳通道对极端振幅的不同敏感度，识别波动率极度压缩（Squeeze）后的能量释放窗口，但无法单独预测突破方向。 |
+| [加密“反向杠杆效应”正反实证、Carver 混合波动率口径、Kase DevStop 与双滤波换手边界](kb/09-indicators-factors/crypto-inverse-leverage-mixed-vol-and-kase-devstop.md) | `volatility` | `indicator` | `empirical` | 正反并陈加密反向杠杆效应（破除高频上涨必推高波动泛化）、澄清 Carver 混合波动率 70/30 vs 65/35 口径、梳理 Baltas-Kosowski 降换手与 Kase 局限及双滤波换手偏差。 |
 | [量价确认与缩量减仓：信息精度、流动性反转与无前视计算](kb/09-indicators-factors/volume-confirmation-and-low-volume-desizing.md) | `volume` | `indicator` | `peer-reviewed` | 成交量携带价格本身无法揭示的信号精度，但放量兼具“信息延续”与“流动性冲击反转”双刃剑属性；在趋势突破中，仅对异常缩量做无前视减仓比盲目放量加仓更稳健。 |
 | [VWAP、Anchored VWAP 与机构成交基准偏离](kb/09-indicators-factors/vwap-and-anchored-vwap.md) | `volume-price` | `indicator` | `practitioner` | VWAP 并非玄学均线，而是由机构按预期成交量拆单与基准考核（买方倾向低于 VWAP 成交、卖方倾向高于 VWAP 成交）共同塑造的真实筹码成本坐标；结合 ±1σ/±2σ 带宽与 Volume Profile 接受度，可区分均衡回归日与单边失衡日，并警惕大单自冲击循环。 |

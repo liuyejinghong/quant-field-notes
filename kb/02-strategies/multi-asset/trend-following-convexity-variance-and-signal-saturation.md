@@ -217,3 +217,4 @@ $T=1$ 时为 0，$T\ge2$ 为正，峰值靠近 $\text{span}/2$。用 span $=100$
 - [风险平价（Risk Parity / Equal Risk Contribution）](risk-parity.md)
 - [波动率管理组合](volatility-targeting.md)
 - [趋势跟踪与期权伽马/凸性对照](../options-volatility/trend-following-vs-options-gamma-convexity.md)
+- [加密反向杠杆、Carver 混合波动率与双滤波换手偏差](../../09-indicators-factors/crypto-inverse-leverage-mixed-vol-and-kase-devstop.md)

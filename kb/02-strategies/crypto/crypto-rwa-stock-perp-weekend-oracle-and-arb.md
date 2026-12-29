@@ -282,3 +282,4 @@ Seo 等（arXiv:2610.22839, 2026-10-16；arXiv 预印本，未同行评审；本
 - [HIP-3 第三方部署永续 DEX：质押罚没、预言机硬钳位与 Backstop / ADL 流动性风险](../../04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md)
 - [24×7 链上 RWA 与美股永续做市引擎：三时段定价、内部预言机滚仓与跨世界对冲边界](../../04-execution-microstructure/rwa-24x7-perp-market-making-and-cross-world-hedging.md)
 - [零空间矩阵统计套利：子空间稳定性、Q/F 双统计量与整数保真度](../equities/zero-space-matrix-statistical-arbitrage.md)：从单组三腿回归延伸到多资产零空间投影与子空间稳定性检验。
+- [2024–2026 加密现货 ETF 机构化微结构：定盘聚集、周末溢出、双轨期权偏度与 ETHB 质押 ETF](../../04-execution-microstructure/crypto-spot-etf-fixing-weekend-spillover-and-dual-options.md)

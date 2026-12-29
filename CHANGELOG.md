@@ -2,6 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-29（502 篇 · 突破 500 篇里程碑）
+
+- **新增（3 篇，Item 412 P1 组 1–3）**：`exec-crypto-spot-etf-fixing-weekend-spillover-and-dual-options`（现货 ETF 定盘/周末溢出/IBIT vs Deribit 偏度三阶段/`ETHB`）；`sys-statistical-jump-model-vs-hmm-and-bocpd`（Jump Model vs HMM/BOCPD 血缘厘清与 2024 *JAM* / 2025 *AOR* 全文表）；`ind-crypto-inverse-leverage-mixed-vol-and-kase-devstop`（加密反向杠杆正反实证、Carver 70/30 vs 65/35 混合波动率口径、Kase DevStop 与双滤波换手偏差）。
+
 ## Unreleased · 2026-12-28（499 篇）
 
 - **新增（2 篇）**：`sys-point72-csp-reactive-dag-architecture`（`Point72/csp@379b2ed` 反应式流式 DAG 回测/实盘同构与 `PushGroup` 栅栏同步）；`sys-finos-perspective-wasm-arrow-engine-audit`（`FINOS/Perspective` WASM + Apache Arrow 透视引擎与官方包 `~3.21–5.36 MiB` `gzip-9` 实测红线）。

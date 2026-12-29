@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "595254a49bef3d9f",
-  "card_count": 499,
+  "fingerprint": "95b16a9e7f0d931c",
+  "card_count": 502,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -21,7 +21,7 @@
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
       "en": "Execution, Microstructure & On-Chain",
-      "count": 79
+      "count": 80
     },
     "05-risk-portfolio": {
       "zh": "风控与仓位组合",
@@ -31,7 +31,7 @@
     "06-research-systems": {
       "zh": "量化系统与模型架构",
       "en": "Research Systems, Models & Data",
-      "count": 77
+      "count": 78
     },
     "07-postmortems-cases": {
       "zh": "外部案例与实证尸检",
@@ -46,7 +46,7 @@
     "09-indicators-factors": {
       "zh": "技术指标与量化因子库",
       "en": "Indicators & Alpha Factors",
-      "count": 48
+      "count": 49
     }
   },
   "cards": [
@@ -2172,7 +2172,7 @@
       "updated": "2026-12-22",
       "summary": "股票/大宗永续 7×24 交易，但正股报价只在 5×6.5 时段存在：周末指数冻结或改听自家盘口都会制造可交易的跨所基差，但费率上限、标记价围栏与周一收敛方向共同决定这笔基差是利润还是插针。",
       "path": "kb/02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md",
-      "lines": 284,
+      "lines": 285,
       "headings": [
         "1. 核心矛盾：7×24 永续 vs 5×6.5 传统现货闭市",
         "2. 周末预言机与标记价围栏模式",
@@ -6524,7 +6524,7 @@
       "updated": "2026-12-21",
       "summary": "趋势跟踪的累计盈亏恒等于长期已实现方差减短期已实现方差，因此只对冲持续时间与滤波器尺度匹配的趋势，对单日跳空几乎零收益。",
       "path": "kb/02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md",
-      "lines": 219,
+      "lines": 220,
       "headings": [
         "1. 从价格路径到累计盈亏：一个恒等式",
         "2. 多尺度方差与 signature plot",
@@ -9992,6 +9992,48 @@
         "3.1 可用的优先级工具",
         "3.2 关键静默失效约束（官方文档原文语义）",
         "4. 与美股 PFOF/内部化的结构对照",
+        "5. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "exec-crypto-spot-etf-fixing-weekend-spillover-and-dual-options",
+      "title": "2024–2026 加密现货 ETF 机构化微结构：定盘聚集、周末溢出、双轨期权偏度与 ETHB 质押 ETF",
+      "domain": "04-execution-microstructure",
+      "subdomain": "crypto-market-structure",
+      "kind": "architecture",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "options",
+        "equities"
+      ],
+      "tags": [
+        "btc-etf",
+        "brrny",
+        "weekend-volatility",
+        "ibit",
+        "deribit",
+        "options-skew",
+        "ethb",
+        "staking-etf"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Kaiko Research (2024-06-27), McCarthy, A., BTC ETFs' Impact on Spot Market Structure (Internet Archive archived report full text)",
+        "Ebadollahyvahed, P. & Umeorah, N. (2026-10-26), Weekend Crypto Volatility and Monday Market Risk, arXiv:2610.35702v1, DOI: 10.48550/arXiv.2610.35702 (abstract-level)",
+        "Kaiko & MerQube, Measuring Risk in Crypto Options (report PDF excerpts on IBIT vs Deribit 1M skew & convexity, 2024-11 to 2025-12)",
+        "SEC EDGAR, iShares Staked Ethereum Trust ETF (ETHB, CIK 0002099103): 424(b)(3) prospectus (2026-03-11, reg. 333-291992) & 10-Q for period ended 2026-06-30 (indexed text)"
+      ],
+      "updated": "2026-12-29",
+      "summary": "梳理现货 ETF 上市后加密市场四项微结构变化：Kaiko 2024 美东 15:00–16:00 定盘聚集与周末成交降至 16%、周末加密方差向周一美股/黄金/美债溢出（arXiv:2610.35702）、IBIT vs Deribit 偏度三阶段反转及 ETHB 质押 ETF 备案费率结构。",
+      "path": "kb/04-execution-microstructure/crypto-spot-etf-fixing-weekend-spillover-and-dual-options.md",
+      "lines": 81,
+      "headings": [
+        "1. 美东 15:00–16:00 定盘聚集与周末空心化（Kaiko, 2024-06-27）",
+        "2. 周末加密波动向周一传统资产溢出（`arXiv:2610.35702`，摘要级）",
+        "3. IBIT vs Deribit 双轨期权偏度三阶段（Kaiko & MerQube）",
+        "4. ETH 质押型 ETF：`ETHB` 官方备案结构（SEC EDGAR 索引正文）",
         "5. 失效方式与反面证据",
         "关联卡片"
       ]
@@ -17944,6 +17986,50 @@
       ]
     },
     {
+      "id": "sys-statistical-jump-model-vs-hmm-and-bocpd",
+      "title": "统计跳跃模型（Statistical Jump Model）vs HMM 与 BOCPD 在线体制识别实证",
+      "domain": "06-research-systems",
+      "subdomain": "regime-detection",
+      "kind": "architecture",
+      "markets": [
+        "equities",
+        "multi-asset",
+        "futures",
+        "crypto-perp"
+      ],
+      "tags": [
+        "jump-model",
+        "sparse-jump-model",
+        "hmm",
+        "bocpd",
+        "regime-switching",
+        "lambda-penalty",
+        "turnover",
+        "downside-risk"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Bemporad, A., Breschi, V., Piga, D. & Boyd, S. (2018), Fitting jump models, Automatica 96:11–21, DOI: 10.1016/j.automatica.2018.06.022 / arXiv:1711.09220v2",
+        "Nystrup, P., Lindström, E. & Madsen, H. (2020), Learning hidden Markov models with persistent states by penalizing jumps, ESWA 150:113307, DOI: 10.1016/j.eswa.2020.113307",
+        "Nystrup, P., Kolm, P. N. & Lindström, E. (2021), Feature selection in jump models, ESWA 184:115558, DOI: 10.1016/j.eswa.2021.115558",
+        "Hallac, D., Nystrup, P. & Boyd, S. (2019), Greedy Gaussian segmentation of multivariate time series, ADAC 13(3):727–751, DOI: 10.1007/s11634-018-0335-0",
+        "Shu, Y., Yu, C. & Mulvey, J. M. (2024), Downside risk reduction using regime-switching signals: a statistical jump model approach, Journal of Asset Management 25(5):493–507, DOI: 10.1057/s41260-024-00376-x / arXiv:2402.05272v3 (full text)",
+        "Shu, Y., Yu, C. & Mulvey, J. M. (2025), Dynamic asset allocation with asset-specific regime forecasts, Annals of Operations Research 346(1):285–318, DOI: 10.1007/s10479-024-06266-0 / arXiv:2406.09578v2 (full text)",
+        "Adams, R. P. & MacKay, D. J. C. (2007), Bayesian Online Changepoint Detection, arXiv:0710.3742 (full text)"
+      ],
+      "updated": "2026-12-29",
+      "summary": "厘清 Jump Model 核心文献署名，汇总 Shu–Yu–Mulvey 2024 JAM（扣 10bp 降换手赢 HMM）与 2025 AOR（纯 JM 跑输 4 资产），对比 BOCPD 并标明 Hedge 权重锁死空白。",
+      "path": "kb/06-research-systems/statistical-jump-model-vs-hmm-and-bocpd.md",
+      "lines": 80,
+      "headings": [
+        "1. 核心文献血缘厘清（严禁张冠李戴）",
+        "2. 下行风险管理实证（Shu, Yu & Mulvey, 2024, *JAM* 25(5):493–507 全文）",
+        "3. 多资产配置与纯 JM 失效边界（Shu, Yu & Mulvey, 2025, *AOR* 346(1):285–318 全文）",
+        "4. 失效方式与公开空白",
+        "关联卡片"
+      ]
+    },
+    {
       "id": "sys-strategy-capacity-ceiling-and-sqrt-impact-decay",
       "title": "中低频策略容量上限估算：平方根冲击律、净夏普衰减曲线与最薄腿瓶颈",
       "domain": "06-research-systems",
@@ -20202,7 +20288,7 @@
       "updated": "2026-12-10",
       "summary": "对比 Wilder ATR 与五种 OHLC 波动率估计量的统计效率、跳空敏感度及漂移无偏性，指导仓位波动率目标、止损距离与期权定价中的波动率度量选型。",
       "path": "kb/09-indicators-factors/atr-and-volatility-estimators.md",
-      "lines": 77,
+      "lines": 78,
       "headings": [
         "1. Wilder ATR 与五种 OHLC 波动率估计量对比",
         "2. 实战用法与参数边界",
@@ -20431,6 +20517,49 @@
         "B. 加密永续合约高频拥挤度代理",
         "2. 实战用法与参数边界",
         "3. 失效方式与反面证据",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "ind-crypto-inverse-leverage-mixed-vol-and-kase-devstop",
+      "title": "加密“反向杠杆效应”正反实证、Carver 混合波动率口径、Kase DevStop 与双滤波换手边界",
+      "domain": "09-indicators-factors",
+      "subdomain": "volatility",
+      "kind": "indicator",
+      "markets": [
+        "crypto-spot",
+        "crypto-perp",
+        "futures",
+        "equities"
+      ],
+      "tags": [
+        "inverse-leverage-effect",
+        "tgarch",
+        "mixed-volatility",
+        "yang-zhang",
+        "kase-devstop",
+        "double-filter",
+        "turnover"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Baur, D. G. & Dimpfl, T. (2018), Asymmetric volatility in cryptocurrencies, Economics Letters 173:148–151, DOI: 10.1016/j.econlet.2018.10.008 (gamma coefficients from ResearchGate 2018-10-31 preprint)",
+        "Bouri, E., Azzi, G. & Dyhrberg, A. H. (2017), On the return-volatility relationship in the Bitcoin market around the price crash of 2013, Economics 11:2017-2, DOI: 10.5018/economics-ejournal.ja.2017-2 (abstract-only)",
+        "de Sousa Filho, F. N. M. et al. (2021), arXiv:2004.05870 (BTC-USD intraday 2013–2020, abstract-only)",
+        "Baltas, N. & Kosowski, R. (2012/2020), Demystifying Time-Series Momentum Strategies: Volatility Estimators, Trading Rules and Pairwise Correlations, SSRN 2140091 / Wiley Market Momentum chapter (abstract-only)",
+        "robcarver17/pysystemtrade (master): sysdata/config/defaults.yaml & systems/provided/rob_system/config.yaml (mixed_vol_calc)",
+        "Kase, C. A. (1996), Trading with the Odds, Irwin Professional Publishing (ISBN 1-55738-911-X, catalog verified; formula not opened)",
+        "Sepp, A. & Lucic, V. (2026-07-21), The Science and Practice of Trend-Following Systems, arXiv:2607.19497v1 (Propositions 4.6–4.7)"
+      ],
+      "updated": "2026-12-29",
+      "summary": "正反并陈加密反向杠杆效应（破除高频上涨必推高波动泛化）、澄清 Carver 混合波动率 70/30 vs 65/35 口径、梳理 Baltas-Kosowski 降换手与 Kase 局限及双滤波换手偏差。",
+      "path": "kb/09-indicators-factors/crypto-inverse-leverage-mixed-vol-and-kase-devstop.md",
+      "lines": 69,
+      "headings": [
+        "1. 加密“反向杠杆效应”：正反实证并陈",
+        "2. 波动率估计量降换手与 Carver 混合波动率源码口径",
+        "3. Kase DevStop（1996）与双滤波换手代理偏差",
+        "4. 失效方式与反面证据",
         "关联卡片"
       ]
     },
@@ -21011,7 +21140,7 @@
       "updated": "2026-12-14",
       "summary": "技术指标是无量纲特征提取器而非策略：放弃二值金叉，改做因果连续标准化与饱和压缩，按正交功能槽去共线，用吸收率、VIX 期货基差与 GZ 信用溢价做平滑门控；跨库必须对齐种子与平滑核差异。",
       "path": "kb/09-indicators-factors/indicator-signal-engineering-and-regime-blending.md",
-      "lines": 117,
+      "lines": 118,
       "headings": [
         "1. 从二值规则到连续标准化信号（Signal Engineering）",
         "2. 六类正交功能槽与去共线性剪枝",
