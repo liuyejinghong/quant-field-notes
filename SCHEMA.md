@@ -23,6 +23,19 @@ summary: "一句话核心判断（直接渲染进 INDEX.md 与 llms.txt，推荐
 ---
 ```
 
+### 1.1 可选 `capsule:` 块（v0，编译 `kb_capsules.json`）
+
+供外部 Agent 0-Token 触发路由的极简反证胶囊字段（可选）。不写时 `kb.py build` 以 `capsule_status: auto` 从 `summary` / `sources` / `tags` 确定性派生；三字段写齐则记为 `curated`：
+
+```yaml
+capsule:
+  trigger_tags: [audit:lookahead_bias, backtest:fill_assumption]  # 1–3 个，必须取自 scripts/capsule_taxonomy.json 的 38 项封闭词表
+  one_line_rule: "≤40 字反证红线"                                  # 1–40 字符
+  evidence_ref: "≤60 字出处或核心实证数字"                          # 1–60 字符
+```
+
+硬约束（`kb.py lint --strict` / `gate` 强制）：`trigger_tags` 1–3 个且严格 ⊆ 封闭词表（7 类 38 项，新增标签须先改 `scripts/capsule_taxonomy.json`）；`one_line_rule` ≤40 字符；`evidence_ref` ≤60 字符；`kb_capsules.json` 由 `kb.py build` 确定性生成，**禁止手改**。
+
 ---
 
 ## 2. 证据等级定义

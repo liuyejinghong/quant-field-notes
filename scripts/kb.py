@@ -20,6 +20,13 @@ KB_DIR = REPO_ROOT / "kb"
 INDEX_JSON = REPO_ROOT / "index.json"
 INDEX_MD = REPO_ROOT / "INDEX.md"
 LLMS_TXT = REPO_ROOT / "llms.txt"
+CAPSULES_JSON = REPO_ROOT / "kb_capsules.json"
+CAPSULE_TAXONOMY_JSON = Path(__file__).with_name("capsule_taxonomy.json")
+CAPSULE_BASE_URL = "https://liuyejinghong.github.io/quant-field-notes-web/"
+CAPSULE_RULE_MAX = 40
+CAPSULE_REF_MAX = 60
+CAPSULE_TAGS_MIN = 1
+CAPSULE_TAGS_MAX = 3
 SYNONYMS_JSON = Path(__file__).with_name("synonyms.json")
 
 DOMAIN_META: dict[str, tuple[str, str]] = {
@@ -168,15 +175,46 @@ def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
     body = "\n".join(lines[end_idx + 1 :]).lstrip("\n")
     meta: dict[str, Any] = {}
     current_list_key: str | None = None
+    current_map_key: str | None = None
 
     for raw in fm_lines:
         stripped = raw.strip()
         if not stripped or stripped.startswith("#"):
             continue
+        indented = raw[:1] in (" ", "\t")
+        if indented and current_map_key is not None and ":" in stripped:
+            subkey, srest = stripped.split(":", 1)
+            subkey = subkey.strip()
+            sval = srest.strip()
+            if sval.startswith("[") and sval.endswith("]"):
+                inner = sval[1:-1].strip()
+                meta[current_map_key][subkey] = (
+                    [_strip_quotes(x.strip()) for x in inner.split(",") if x.strip()] if inner else []
+                )
+            else:
+                meta[current_map_key][subkey] = _strip_quotes(sval)
+            continue
+        if indented and current_list_key is not None and ":" in stripped and not stripped.startswith("- "):
+            # Nested mapping block (e.g. `capsule:` with indented `key: value` children).
+            meta[current_list_key] = {}
+            current_map_key = current_list_key
+            current_list_key = None
+            subkey, srest = stripped.split(":", 1)
+            subkey = subkey.strip()
+            sval = srest.strip()
+            if sval.startswith("[") and sval.endswith("]"):
+                inner = sval[1:-1].strip()
+                meta[current_map_key][subkey] = (
+                    [_strip_quotes(x.strip()) for x in inner.split(",") if x.strip()] if inner else []
+                )
+            else:
+                meta[current_map_key][subkey] = _strip_quotes(sval)
+            continue
         if stripped.startswith("- ") and current_list_key is not None:
             meta[current_list_key].append(_strip_quotes(stripped[2:]))
             continue
         current_list_key = None
+        current_map_key = None
         if ":" not in raw:
             continue
         key, rest = raw.split(":", 1)
@@ -326,6 +364,7 @@ def collect_cards(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
                 "sources": list(meta.get("sources", [])) if isinstance(meta.get("sources"), list) else [],
                 "updated": str(meta.get("updated", "")),
                 "summary": str(meta.get("summary", "")),
+                "capsule": meta.get("capsule") if isinstance(meta.get("capsule"), dict) else None,
                 "path": rel,
                 "lines": len(text.splitlines()),
                 "headings": headings,
@@ -333,6 +372,283 @@ def collect_cards(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
             }
         )
     return cards
+
+
+CAPSULE_KEYWORD_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("pattern:false_breakout", ("false breakout", "false-breakout", "假突破", "突破失败", "false break")),
+    ("pattern:limit_up_magnet", ("limit-up", "limit up", "涨停", "磁吸")),
+    ("pattern:wick_sweep", ("wick", "插针", "扫损", "stop hunt", "stop-hunt", "长下影", "长上影")),
+    ("pattern:liquidation_cascade", ("liquidation", "清算", "强平", "爆仓", "cascade")),
+    ("pattern:gap_open", ("跳空", "gap open", "gap-open", "overnight gap", "隔夜跳空")),
+    ("pattern:closing_auction_pin", ("closing auction", "收盘竞价", "收盘集合竞价", "opex", "钉扎", "pin risk")),
+    ("regime:extreme_funding", ("funding", "资金费")),
+    ("regime:vol_crush", ("vol crush", "vol-crush", "波动率压缩", "波动率塌缩", "波动塌缩", "vix crush")),
+    ("regime:correlation_crash", ("correlation", "相关性", "同涨同跌")),
+    ("regime:event_window", ("event", "财报", "fomc", "cpi", "非农", "earnings", "公告")),
+    ("regime:low_liquidity", ("low liquidity", "低流动性", "流动性枯竭", "清淡", "thin liquidity")),
+    ("audit:pbo_high", ("pbo", "probability of backtest overfitting", "过拟合")),
+    ("audit:dsr_low", ("deflated sharpe", "deflated-sharpe", "dsr")),
+    ("audit:multiple_testing", ("multiple testing", "multiple-testing", "多重检验", "p-hacking", "family-wise", "spa test", "data snooping", "数据窥探")),
+    ("audit:lookahead_bias", ("lookahead", "look-ahead", "look ahead", "前视", "未来函数")),
+    ("audit:survivorship_bias", ("survivorship", "幸存者")),
+    ("audit:point_in_time_leak", ("point-in-time", "point in time", "时点", "复权", "as-of", "pit ")),
+    ("audit:low_sample", ("low sample", "small sample", "小样本", "样本量", "样本不足")),
+    ("backtest:phantom_fill", ("phantom", "幽灵成交")),
+    ("backtest:queue_position", ("queue", "队列", "排队")),
+    ("backtest:latency_assumption", ("latency", "延迟")),
+    ("backtest:fill_assumption", ("fill model", "fill-model", "撮合", "成交假设", "fill assumption", "fill probability", "成交概率")),
+    ("backtest:cost_model_missing", ("cost model", "transaction cost", "交易成本", "费率", "手续费", "滑点", "slippage")),
+    ("backtest:repaint", ("repaint", "重绘", "repainting")),
+    ("diagnose:tight_stop_sweep", ("stop loss", "stop-loss", "止损", "stop sweep")),
+    ("diagnose:adverse_selection", ("adverse selection", "adverse-selection", "逆向选择", "markout")),
+    ("diagnose:over_trading", ("turnover", "换手", "overtrading", "over-trading", "过度交易")),
+    ("diagnose:leverage_illusion", ("leverage", "杠杆", "强平", "爆仓", "liquidation price")),
+    ("diagnose:correlation_breakdown", ("correlation breakdown", "相关性失效", "相关性崩溃", "相关性风险")),
+    ("risk:kelly_overbet", ("kelly", "凯利")),
+    ("risk:vol_target_misspec", ("vol target", "volatility target", "volatility targeting", "波动率目标")),
+    ("risk:drawdown_circuit", ("drawdown", "回撤", "circuit breaker", "熔断")),
+    ("risk:concentration_skew", ("concentration", "集中度", "skew", "偏度")),
+    ("risk:liquidity_capacity", ("capacity", "容量", "market impact", "冲击成本")),
+    ("sys:oms_reconcile", ("oms", "reconcil", "对账", "order management")),
+    ("sys:clock_sync", ("clock", "时钟", "ptp", "ntp")),
+    ("sys:data_gap", ("data gap", "missing data", "数据缺失", "断线", "补数", "data quality")),
+    ("sys:backtest_live_gap", ("live trading", "paper trading", "实盘", "回测偏差", "backtest-live", "纸盘")),
+]
+
+CAPSULE_DOMAIN_FALLBACK: dict[str, str] = {
+    "01-foundations": "audit:multiple_testing",
+    "02-strategies": "backtest:cost_model_missing",
+    "03-backtesting-validation": "audit:lookahead_bias",
+    "04-execution-microstructure": "diagnose:adverse_selection",
+    "05-risk-portfolio": "risk:drawdown_circuit",
+    "06-research-systems": "sys:backtest_live_gap",
+    "07-postmortems-cases": "diagnose:leverage_illusion",
+    "08-agent-workflows": "sys:backtest_live_gap",
+    "09-indicators-factors": "backtest:repaint",
+}
+
+
+def load_capsule_taxonomy() -> tuple[dict[str, Any], list[str]]:
+    data = json.loads(CAPSULE_TAXONOMY_JSON.read_text(encoding="utf-8"))
+    tags = list(data.get("tags", []))
+    classes = data.get("classes", {})
+    flat = [t for cls in classes.values() for t in cls.get("tags", [])]
+    if flat != tags:
+        raise ValueError("scripts/capsule_taxonomy.json: `tags` must equal flattened `classes[*].tags`")
+    if len(set(tags)) != len(tags):
+        raise ValueError("scripts/capsule_taxonomy.json: duplicate tags")
+    return data, tags
+
+
+def _capsule_web_path(rel_path: str) -> str:
+    p = rel_path
+    if p.startswith("kb/"):
+        p = p[3:]
+    if p.endswith(".md"):
+        p = p[:-3]
+    return p
+
+
+def _truncate_chars(text: str, limit: int) -> str:
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip("，、,;；:： ") + "…"
+
+
+def _derive_one_line_rule(summary: str) -> str:
+    s = " ".join(str(summary).split()).strip()
+    if not s:
+        return ""
+    first = re.split(r"(?<=[。；;！!])", s)[0].strip().rstrip("。；;！!").strip()
+    if len(first) <= CAPSULE_RULE_MAX:
+        return first
+    cut = first[: CAPSULE_RULE_MAX - 1]
+    for sep in ("，", ",", "：", ":"):
+        idx = cut.rfind(sep)
+        if idx >= 16:
+            return cut[:idx].rstrip() + "…"
+    return cut.rstrip() + "…"
+
+
+def _derive_evidence_ref(sources: list[str]) -> str:
+    if not sources:
+        return ""
+    src = " ".join(str(sources[0]).split()).strip()
+    m_arxiv = re.search(r"arXiv[:\s]*(\d{4}\.\d{4,5})", src)
+    m_year = re.search(r"\((\d{4})(?:-\d{2})?", src)
+    m_author = re.match(r"^([A-Z][A-Za-z\-']+)", src)
+    if m_author and m_year:
+        head = src[: m_year.start()]
+        multi = bool(re.search(r",|&|\band\b", head))
+        ref = f"{m_author.group(1)}{' et al.' if multi else ''} ({m_year.group(1)})"
+        if m_arxiv:
+            ref += f" arXiv:{m_arxiv.group(1)}"
+    elif m_arxiv:
+        ref = f"arXiv:{m_arxiv.group(1)}"
+    else:
+        ref = src
+    return _truncate_chars(ref, CAPSULE_REF_MAX)
+
+
+def _capsule_kw_hit(hay: str, kw: str) -> bool:
+    if kw.isascii() and kw.isalpha() and len(kw) <= 4:
+        return re.search(rf"(?<![a-z]){re.escape(kw)}(?![a-z])", hay) is not None
+    return kw in hay
+
+
+def _derive_trigger_tags(card: dict[str, Any], valid_tags: list[str]) -> list[str]:
+    hay = " ".join(
+        [
+            str(card.get("id", "")),
+            str(card.get("title", "")),
+            str(card.get("summary", "")),
+            " ".join(card.get("tags", []) or []),
+        ]
+    ).lower()
+    scores: dict[str, int] = {}
+    for tag, kws in CAPSULE_KEYWORD_RULES:
+        if tag not in valid_tags:
+            continue
+        hits = sum(1 for kw in kws if _capsule_kw_hit(hay, kw))
+        if hits:
+            scores[tag] = hits
+    ranked = sorted(scores.items(), key=lambda kv: (-kv[1], valid_tags.index(kv[0])))
+    out = [t for t, _ in ranked[:CAPSULE_TAGS_MAX]]
+    if not out:
+        out = [CAPSULE_DOMAIN_FALLBACK.get(str(card.get("domain", "")), "audit:low_sample")]
+    return out
+
+
+def _capsule_block_is_populated(raw: Any) -> bool:
+    return isinstance(raw, dict) and any(str(v).strip() for v in raw.values())
+
+
+def build_capsules(root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Compile the compact trigger-routing capsule index from card frontmatter."""
+    cards = collect_cards(root)
+    _, valid_tags = load_capsule_taxonomy()
+    capsules: list[dict[str, Any]] = []
+    for c in cards:
+        raw = c.get("capsule")
+        if _capsule_block_is_populated(raw):
+            tags = [str(t) for t in (raw.get("trigger_tags") or [])]
+            rule = str(raw.get("one_line_rule", "")).strip()
+            ref = str(raw.get("evidence_ref", "")).strip()
+            status = "curated"
+        else:
+            tags = _derive_trigger_tags(c, valid_tags)
+            rule = _derive_one_line_rule(c.get("summary", ""))
+            ref = _derive_evidence_ref(c.get("sources", []))
+            status = "auto"
+        capsules.append(
+            {
+                "id": c["id"],
+                "path": _capsule_web_path(c["path"]),
+                "domain": c["domain"],
+                "kind": c["kind"],
+                "markets": c.get("markets", []),
+                "evidence": c["evidence"],
+                "capsule_status": status,
+                "trigger_tags": tags,
+                "one_line_rule": rule,
+                "evidence_ref": ref,
+            }
+        )
+    return {
+        "schema_version": 1,
+        "generated_by": "scripts/kb.py build",
+        "card_count": len(cards),
+        "base_url": CAPSULE_BASE_URL,
+        "taxonomy": valid_tags,
+        "capsules": capsules,
+    }
+
+
+def serialize_capsules(payload: dict[str, Any]) -> str:
+    """Deterministic compact JSON: header fields indented, one capsule per line."""
+    lines = ["{"]
+    for key in ("schema_version", "generated_by", "card_count", "base_url", "taxonomy"):
+        if key in payload:
+            lines.append(f'  {json.dumps(key)}: {json.dumps(payload[key], ensure_ascii=False)},')
+    lines.append('  "capsules": [')
+    caps = payload.get("capsules", [])
+    for i, cap in enumerate(caps):
+        suffix = "," if i < len(caps) - 1 else ""
+        lines.append("    " + json.dumps(cap, ensure_ascii=False, separators=(",", ":")) + suffix)
+    lines.append("  ]")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def validate_capsules(payload: dict[str, Any], cards: list[dict[str, Any]], taxonomy_tags: list[str]) -> list[str]:
+    errors: list[str] = []
+    valid = set(taxonomy_tags)
+    if payload.get("card_count") != len(cards):
+        errors.append(f"kb_capsules.json: card_count mismatch ({payload.get('card_count')} != {len(cards)})")
+    caps = payload.get("capsules") or []
+    if len(caps) != len(cards):
+        errors.append(f"kb_capsules.json: capsule count mismatch ({len(caps)} != {len(cards)})")
+    by_id = {c["id"]: c for c in cards}
+    seen: set[str] = set()
+    for cap in caps:
+        cid = cap.get("id")
+        if not isinstance(cid, str) or not cid:
+            errors.append("kb_capsules.json: capsule missing id")
+            continue
+        if cid in seen:
+            errors.append(f"kb_capsules.json: duplicate capsule id '{cid}'")
+        seen.add(cid)
+        card = by_id.get(cid)
+        if card is None:
+            errors.append(f"kb_capsules.json: unknown card id '{cid}'")
+            continue
+        if cap.get("path") != _capsule_web_path(card["path"]):
+            errors.append(f"kb_capsules.json: path mismatch for '{cid}'")
+        tags = cap.get("trigger_tags") or []
+        if not (CAPSULE_TAGS_MIN <= len(tags) <= CAPSULE_TAGS_MAX):
+            errors.append(f"kb_capsules.json: '{cid}' trigger_tags count {len(tags)} not in 1-3")
+        if len(set(tags)) != len(tags):
+            errors.append(f"kb_capsules.json: '{cid}' duplicate trigger_tags")
+        for t in tags:
+            if t not in valid:
+                errors.append(f"kb_capsules.json: '{cid}' tag '{t}' not in closed taxonomy")
+        rule = str(cap.get("one_line_rule", ""))
+        if not rule:
+            errors.append(f"kb_capsules.json: '{cid}' empty one_line_rule")
+        elif len(rule) > CAPSULE_RULE_MAX:
+            errors.append(f"kb_capsules.json: '{cid}' one_line_rule {len(rule)} chars > {CAPSULE_RULE_MAX}")
+        ref = str(cap.get("evidence_ref", ""))
+        if not ref:
+            errors.append(f"kb_capsules.json: '{cid}' empty evidence_ref")
+        elif len(ref) > CAPSULE_REF_MAX:
+            errors.append(f"kb_capsules.json: '{cid}' evidence_ref {len(ref)} chars > {CAPSULE_REF_MAX}")
+        if cap.get("capsule_status") not in ("auto", "curated"):
+            errors.append(f"kb_capsules.json: '{cid}' invalid capsule_status")
+        if cap.get("capsule_status") == "curated":
+            raw = card.get("capsule") or {}
+            if [str(t) for t in (raw.get("trigger_tags") or [])] != list(tags):
+                errors.append(f"kb_capsules.json: '{cid}' curated trigger_tags out of sync with frontmatter")
+            if str(raw.get("one_line_rule", "")).strip() != rule:
+                errors.append(f"kb_capsules.json: '{cid}' curated one_line_rule out of sync with frontmatter")
+            if str(raw.get("evidence_ref", "")).strip() != ref:
+                errors.append(f"kb_capsules.json: '{cid}' curated evidence_ref out of sync with frontmatter")
+    for card in cards:
+        raw = card.get("capsule")
+        if _capsule_block_is_populated(raw):
+            tags = [str(t) for t in (raw.get("trigger_tags") or [])]
+            rule = str(raw.get("one_line_rule", "")).strip()
+            ref = str(raw.get("evidence_ref", "")).strip()
+            if not (CAPSULE_TAGS_MIN <= len(tags) <= CAPSULE_TAGS_MAX):
+                errors.append(f"{card['path']}: capsule.trigger_tags must have 1-3 tags")
+            for t in tags:
+                if t not in valid:
+                    errors.append(f"{card['path']}: capsule tag '{t}' not in closed taxonomy")
+            if not rule or len(rule) > CAPSULE_RULE_MAX:
+                errors.append(f"{card['path']}: capsule.one_line_rule missing or >{CAPSULE_RULE_MAX} chars")
+            if not ref or len(ref) > CAPSULE_REF_MAX:
+                errors.append(f"{card['path']}: capsule.evidence_ref missing or >{CAPSULE_REF_MAX} chars")
+    return errors
 
 
 def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
@@ -444,6 +760,7 @@ def build_artifacts(root: Path = REPO_ROOT) -> tuple[dict[str, Any], str, str]:
         '> Use progressive disclosure: run `python3 scripts/kb.py query "<keywords>" --top 5` first, then read only the top 1-3 matched cards. Never bulk-load `kb/`.',
         "",
         "## Entry Points",
+        f"- [kb_capsules.json](kb_capsules.json): **Agent first stop** — {len(cards)} trigger-routing capsules (compact JSON, ≤120 tokens each: id/path/domain/kind/markets/evidence/capsule_status/trigger_tags/one_line_rule/evidence_ref). Capsules are for trigger routing only: match on `trigger_tags`, then read the full card at `base_url + path` before acting.",
         "- [README.md](README.md): Repository overview, license attribution, and installation.",
         "- [SCHEMA.md](SCHEMA.md): Card frontmatter schema, evidence levels, and ingestion workflow.",
         "- [INDEX.md](INDEX.md): Full human-readable categorized catalog.",
@@ -502,7 +819,9 @@ def cmd_build(root: Path = REPO_ROOT) -> int:
     )
     (root / "INDEX.md").write_text(index_md, encoding="utf-8")
     (root / "llms.txt").write_text(llms_txt, encoding="utf-8")
-    print(f"Built index.json, INDEX.md, llms.txt ({payload['card_count']} cards).")
+    capsules = build_capsules(root)
+    (root / "kb_capsules.json").write_text(serialize_capsules(capsules), encoding="utf-8")
+    print(f"Built index.json, INDEX.md, llms.txt, kb_capsules.json ({payload['card_count']} cards).")
     return 0
 
 
@@ -1157,6 +1476,18 @@ def run_lint(
             fp = root / fname
             if not fp.exists() or fp.read_text(encoding="utf-8") != expected:
                 errors.append(f"{fname}: out of date (run `python3 scripts/kb.py build`)")
+
+        try:
+            expected_capsules = build_capsules(root)
+            _, taxonomy_tags = load_capsule_taxonomy()
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"kb_capsules.json: build failed ({exc})")
+        else:
+            expected_capsules_txt = serialize_capsules(expected_capsules)
+            cap_fp = root / "kb_capsules.json"
+            if not cap_fp.exists() or cap_fp.read_text(encoding="utf-8") != expected_capsules_txt:
+                errors.append("kb_capsules.json: out of date (run `python3 scripts/kb.py build`)")
+            errors.extend(validate_capsules(expected_capsules, collect_cards(root), taxonomy_tags))
 
         readme_fp = root / "README.md"
         if readme_fp.exists():

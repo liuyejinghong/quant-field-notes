@@ -11,6 +11,11 @@ sources:
   - "Source URL or Paper"
 updated: 2026-12-10
 summary: "一句话概括该外部案例的真实数据结果与最值得吸收的教训。"
+# Optional capsule block for kb_capsules.json (see SCHEMA.md §1.1). Fill all three fields to mark curated.
+# capsule:
+#   trigger_tags: [audit:lookahead_bias, backtest:fill_assumption]
+#   one_line_rule: "≤40 字反证红线"
+#   evidence_ref: "≤60 字出处或核心实证数字"
 ---
 
 # 案例拆解：来源名称与核心发现

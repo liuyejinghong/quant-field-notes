@@ -422,5 +422,37 @@ class TestKnowledgeBase(unittest.TestCase):
         self.assertEqual(cli_hits, expected_hits)
 
 
+class TestCapsules(unittest.TestCase):
+    def test_taxonomy_shape(self) -> None:
+        data, tags = kb.load_capsule_taxonomy()
+        self.assertEqual(len(tags), 38)
+        self.assertEqual(len(data.get("classes", {})), 7)
+        self.assertEqual(len(set(tags)), len(tags))
+        for cls in data["classes"].values():
+            self.assertTrue(cls.get("tags"))
+            for t in cls["tags"]:
+                self.assertIn(":", t)
+
+    def test_capsules_build_and_validate(self) -> None:
+        payload = kb.build_capsules(REPO_ROOT)
+        _, tags = kb.load_capsule_taxonomy()
+        cards = kb.collect_cards(REPO_ROOT)
+        errors = kb.validate_capsules(payload, cards, tags)
+        self.assertEqual(errors, [], f"Unexpected capsule errors: {errors}")
+        self.assertEqual(payload["card_count"], len(cards))
+        self.assertTrue(payload["base_url"].startswith("https://"))
+        for cap in payload["capsules"]:
+            self.assertIn(cap["capsule_status"], ("auto", "curated"))
+            self.assertTrue(1 <= len(cap["trigger_tags"]) <= 3)
+            self.assertLessEqual(len(cap["one_line_rule"]), kb.CAPSULE_RULE_MAX)
+            self.assertLessEqual(len(cap["evidence_ref"]), kb.CAPSULE_REF_MAX)
+
+    def test_capsules_file_matches_build(self) -> None:
+        on_disk = (REPO_ROOT / "kb_capsules.json").read_text(encoding="utf-8")
+        expected = kb.serialize_capsules(kb.build_capsules(REPO_ROOT))
+        self.assertEqual(on_disk, expected)
+
+
+
 if __name__ == "__main__":
     unittest.main()

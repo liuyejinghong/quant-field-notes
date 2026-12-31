@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "description": "Closed vocabulary of 38 canonical trigger_tags across 7 classes for kb_capsules.json. Every capsule's trigger_tags must be a 1-3 element subset of `tags`; add new tags here first (and bump version) before using them in card frontmatter.",
+  "classes": {
+    "pattern": {
+      "label": "盘口/形态触发态",
+      "tags": [
+        "pattern:false_breakout",
+        "pattern:limit_up_magnet",
+        "pattern:wick_sweep",
+        "pattern:liquidation_cascade",
+        "pattern:gap_open",
+        "pattern:closing_auction_pin"
+      ]
+    },
+    "regime": {
+      "label": "市场状态",
+      "tags": [
+        "regime:extreme_funding",
+        "regime:vol_crush",
+        "regime:correlation_crash",
+        "regime:event_window",
+        "regime:low_liquidity"
+      ]
+    },
+    "audit": {
+      "label": "过拟合/统计审计",
+      "tags": [
+        "audit:pbo_high",
+        "audit:dsr_low",
+        "audit:multiple_testing",
+        "audit:lookahead_bias",
+        "audit:survivorship_bias",
+        "audit:point_in_time_leak",
+        "audit:low_sample"
+      ]
+    },
+    "backtest": {
+      "label": "撮合/引擎失真",
+      "tags": [
+        "backtest:phantom_fill",
+        "backtest:queue_position",
+        "backtest:latency_assumption",
+        "backtest:fill_assumption",
+        "backtest:cost_model_missing",
+        "backtest:repaint"
+      ]
+    },
+    "diagnose": {
+      "label": "亏损尸检",
+      "tags": [
+        "diagnose:tight_stop_sweep",
+        "diagnose:adverse_selection",
+        "diagnose:over_trading",
+        "diagnose:leverage_illusion",
+        "diagnose:correlation_breakdown"
+      ]
+    },
+    "risk": {
+      "label": "仓位与风控",
+      "tags": [
+        "risk:kelly_overbet",
+        "risk:vol_target_misspec",
+        "risk:drawdown_circuit",
+        "risk:concentration_skew",
+        "risk:liquidity_capacity"
+      ]
+    },
+    "sys": {
+      "label": "系统与数据",
+      "tags": [
+        "sys:oms_reconcile",
+        "sys:clock_sync",
+        "sys:data_gap",
+        "sys:backtest_live_gap"
+      ]
+    }
+  },
+  "tags": [
+    "pattern:false_breakout",
+    "pattern:limit_up_magnet",
+    "pattern:wick_sweep",
+    "pattern:liquidation_cascade",
+    "pattern:gap_open",
+    "pattern:closing_auction_pin",
+    "regime:extreme_funding",
+    "regime:vol_crush",
+    "regime:correlation_crash",
+    "regime:event_window",
+    "regime:low_liquidity",
+    "audit:pbo_high",
+    "audit:dsr_low",
+    "audit:multiple_testing",
+    "audit:lookahead_bias",
+    "audit:survivorship_bias",
+    "audit:point_in_time_leak",
+    "audit:low_sample",
+    "backtest:phantom_fill",
+    "backtest:queue_position",
+    "backtest:latency_assumption",
+    "backtest:fill_assumption",
+    "backtest:cost_model_missing",
+    "backtest:repaint",
+    "diagnose:tight_stop_sweep",
+    "diagnose:adverse_selection",
+    "diagnose:over_trading",
+    "diagnose:leverage_illusion",
+    "diagnose:correlation_breakdown",
+    "risk:kelly_overbet",
+    "risk:vol_target_misspec",
+    "risk:drawdown_circuit",
+    "risk:concentration_skew",
+    "risk:liquidity_capacity",
+    "sys:oms_reconcile",
+    "sys:clock_sync",
+    "sys:data_gap",
+    "sys:backtest_live_gap"
+  ]
+}

@@ -4,6 +4,8 @@
 
 ## Unreleased · 2026-12-31（505 篇）
 
+- **新增（工具链）**：`kb_capsules.json` v0（505 条触发路由胶囊，38 项封闭 `trigger_tags` 词表，`kb.py build` 确定性生成 + `lint --strict` 硬校验；`SCHEMA.md §1.1` 与模板新增可选 `capsule:` 块；`llms.txt` Entry Points 首推外部 Agent 优先入口）。
+
 - **新增（1 篇）**：`bt-phantom-fills-and-execution-model-bias`（`arXiv:2612.42444v1`：CME MBO 改价吃单事件序造成的幽灵成交、`HftBacktest` L3 FIFO 99.94% 对拍、四种撮合假设 0.41 tick 跨度、L2 队列近似 0.03 tick 偏差与上线前诊断清单）。
 
 ## Unreleased · 2026-12-29（504 篇）

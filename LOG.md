@@ -2,6 +2,8 @@
 
 只追加（append-only），按时间倒序记录每次入库、修订与巡检动作。
 
+- **2026-12-31** `[infra]`：新增 **`kb_capsules.json`（v0 触发路由胶囊索引，Item 550）**——`scripts/capsule_taxonomy.json` 落盘 7 类 38 项封闭 `trigger_tags` 词表；`scripts/kb.py` 新增 `build_capsules()` / `validate_capsules()` 并在 `cmd_build` 确定性编译（505 条，`capsule_status: auto` 全量派生，顶层 `base_url` + 每条 `path`），`lint --strict` 校验字段长度上限（`one_line_rule` ≤40、`evidence_ref` ≤60）、标签 ⊆ 封闭词表、id/path 可解析与 JSON 同步；`SCHEMA.md §1.1` 与 4 个模板新增可选 `capsule:` 块；`llms.txt` Entry Points 首行加 Agent 优先入口（胶囊仅做触发路由，执行前按 path 读全文）。
+
 - **2026-12-31** `[ingest]`：新建 `bt-phantom-fills-and-execution-model-bias`（`arXiv:2612.42444v1` 全文逐表核验，全库 `504 → 505` 张，+6 条互链）：
   - **幽灵成交机制**：Databento MBO 对改价吃单先按成交价 `X ≠ P` 打成交、再发删单，FIFO 队列模拟器把“后方挂单在 `P` 成交”误读成自己成交，在行情刚穿走时白送成交；约 `2%` 成交、均 markout `+3.5` tick，Ladder d2 训练日 `-\$2.3k → +\$4.8k`、留出集 edge `+0.017 → +0.158`，修复只需“成交价 = 挂单价”一条条件。
   - **独立复现**：`HftBacktest` 默认 L3 FIFO 原始记录多 `3.2%` 成交（`74,442` vs `72,132`）、亏损看着减半（`-0.031` vs `-0.062`）；剔除 aggressor fill 后两引擎 `99.94%` 成交匹配（`72,127`）、库存路径 `99.2%–100%` 一致。
