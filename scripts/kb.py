@@ -100,15 +100,20 @@ PRIVACY_PATTERNS = [
 ]
 
 
-def load_privacy_patterns(root: Path = REPO_ROOT) -> list[str]:
-    patterns = list(PRIVACY_PATTERNS)
+def load_local_privacy_patterns(root: Path = REPO_ROOT) -> list[str]:
+    """Extra local-only patterns from gitignored `.local-private/privacy_patterns.txt`."""
     local_file = root / ".local-private" / "privacy_patterns.txt"
+    out: list[str] = []
     if local_file.exists():
         for line in local_file.read_text(encoding="utf-8").splitlines():
             s = line.strip()
             if s and not s.startswith("#"):
-                patterns.append(s)
-    return patterns
+                out.append(s)
+    return out
+
+
+def load_privacy_patterns(root: Path = REPO_ROOT) -> list[str]:
+    return list(PRIVACY_PATTERNS) + load_local_privacy_patterns(root)
 
 
 def load_synonym_groups(path: Path = SYNONYMS_JSON) -> list[list[str]]:
@@ -1211,6 +1216,54 @@ def _extract_h2_sections(body: str) -> list[tuple[str, list[str]]]:
     return sections
 
 
+_SUMMARY_NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+_CODE_LINE_REF_RE = re.compile(
+    r"([A-Za-z0-9_./\-]+\.(?:py|ts|tsx|rs|js|md|json|ya?ml|toml|cfg|sh)):(\d+)(?:-(\d+))?"
+)
+
+
+def _check_summary_numeric_consistency(rel: str, meta: dict[str, Any], body: str, errors: list[str]) -> None:
+    """Every number in `summary` must appear in body/sources/title (blocks magnitude drift)."""
+    summary = str(meta.get("summary", "")).strip()
+    if not summary:
+        return
+    sources = meta.get("sources") or []
+    hay_parts = [body, str(meta.get("title", "")), str(meta.get("id", ""))]
+    if isinstance(sources, list):
+        hay_parts.extend(str(s) for s in sources)
+    hay = " ".join(hay_parts).replace(",", "")
+    for tok in _SUMMARY_NUM_RE.findall(summary):
+        if tok not in hay:
+            errors.append(
+                f"{rel}: summary number '{tok}' not found in body/sources (magnitude drift guard)"
+            )
+
+
+def _check_code_line_refs(rel: str, body: str, root: Path, errors: list[str]) -> None:
+    """Validate `path:Lstart[-Lend]` refs: ordering, plus bounds when the path exists in-repo."""
+    for m in _CODE_LINE_REF_RE.finditer(body):
+        ref_path, start_s, end_s = m.group(1), m.group(2), m.group(3)
+        start = int(start_s)
+        if start < 1 or (end_s is not None and int(end_s) < start):
+            errors.append(f"{rel}: invalid code line reference '{m.group(0)}'")
+            continue
+        if end_s is None:
+            continue
+        end = int(end_s)
+        for base in (root, root / "kb", root / "skills", root / "scripts"):
+            cand = base / ref_path
+            if cand.is_file():
+                try:
+                    n_lines = sum(1 for _ in cand.open(encoding="utf-8", errors="ignore"))
+                except OSError:
+                    n_lines = None
+                if n_lines is not None and end > n_lines:
+                    errors.append(
+                        f"{rel}: code line reference '{m.group(0)}' exceeds file length ({n_lines} lines)"
+                    )
+                break
+
+
 def _check_changed_card_strict(rel: str, meta: dict[str, Any], body: str, errors: list[str]) -> None:
     """Stricter schema & structural checks applied to new/edited cards without blocking legacy debt."""
     cid = str(meta.get("id", ""))
@@ -1319,6 +1372,8 @@ def run_lint(
 
         if changed_files is not None and rel in changed_files:
             _check_changed_card_strict(rel, meta, body, errors)
+            _check_summary_numeric_consistency(rel, meta, body, errors)
+        _check_code_line_refs(rel, body, root, errors)
 
         # Quality density & table integrity guards
         summary_txt = str(meta.get("summary", "")).strip()
@@ -1447,7 +1502,10 @@ def run_lint(
                     errors.append(f"{rel}: broken relative link -> '{raw_target}'")
 
     # 3. Privacy and secret leak guard across repo files (public generic + local private file)
-    compiled_priv = [re.compile(p) for p in load_privacy_patterns(root)]
+    # Local-only patterns are tagged `[local-private]` and never counted in the --strict exit code;
+    # CI has no `.local-private/` file, so the public PRIVACY_PATTERNS remain the hard gate there.
+    compiled_priv = [re.compile(p) for p in PRIVACY_PATTERNS]
+    compiled_local = [re.compile(p) for p in load_local_privacy_patterns(root)]
     skip_files = {"scripts/kb.py", "tests/test_kb.py", "index.json"} | ignored_scratch
     for fpath in sorted(root.rglob("*")):
         if not fpath.is_file() or any(part in ignored_dirs for part in fpath.parts):
@@ -1463,6 +1521,10 @@ def run_lint(
             m = pat.search(content)
             if m:
                 errors.append(f"{rel}: privacy/secret guard matched '{m.group(0)}'")
+        for pat in compiled_local:
+            m = pat.search(content)
+            if m:
+                print(f"NOTE: {rel}: [local-private] privacy guard matched '{m.group(0)}' (not counted in --strict)")
 
     # 4. Strict freshness check for generated files & README card count consistency
     if strict:

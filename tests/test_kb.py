@@ -187,7 +187,12 @@ class TestKnowledgeBase(unittest.TestCase):
                 encoding="utf-8",
             )
             rel = "kb/03-backtesting-validation/sample.md"
-            errors, _ = kb.run_lint(tmp, strict=False, changed_files={rel})
+            import contextlib
+            import io
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                errors, _ = kb.run_lint(tmp, strict=False, changed_files={rel})
             joined = "\n".join(errors)
             self.assertIn("lowercase kebab-case", joined)
             self.assertIn("YYYY-MM-DD", joined)
@@ -196,7 +201,57 @@ class TestKnowledgeBase(unittest.TestCase):
             self.assertIn("核心判断", joined)
             self.assertIn("failure-mode/boundary H2", joined)
             self.assertIn("关联卡片", joined)
-            self.assertIn("secret_project_x", joined)
+            # Local-only patterns are NOTE-level `[local-private]` and never fail --strict.
+            self.assertNotIn("secret_project_x", joined)
+            self.assertIn("[local-private]", buf.getvalue())
+            self.assertIn("secret_project_x", buf.getvalue())
+
+    def test_summary_numeric_guard_and_code_line_refs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "kb" / "03-backtesting-validation").mkdir(parents=True)
+            (tmp / "scripts").mkdir(parents=True)
+            (tmp / "scripts" / "small.py").write_text("a=1\nb=2\nc=3\n", encoding="utf-8")
+            card = tmp / "kb" / "03-backtesting-validation" / "drift.md"
+            fm = (
+                "---\n"
+                "id: bt-drift\n"
+                'title: "Drift Test"\n'
+                "domain: 03-backtesting-validation\n"
+                "kind: concept\n"
+                "tags: [alpha, beta, gamma]\n"
+                "evidence: empirical\n"
+                "updated: 2026-12-31\n"
+            )
+            body_bad = (
+                "# Drift\n\n> **核心判断**：正文写的是 1.94 倍夏普。\n\n"
+                "源码见 scripts/small.py:1-99 与 small.py:9-3。\n\n"
+                + ("Dense quant prose. " * 60)
+            )
+            rel = "kb/03-backtesting-validation/drift.md"
+            card.write_text(
+                fm + 'summary: "夏普 2.41。"\n---\n\n' + body_bad,
+                encoding="utf-8",
+            )
+            errors, _ = kb.run_lint(tmp, strict=False, changed_files={rel})
+            joined = "\n".join(errors)
+            self.assertIn("summary number '2.41' not found", joined)
+            self.assertIn("invalid code line reference", joined)
+            self.assertIn("exceeds file length", joined)
+            # Red -> green: summary number now appears in body, line refs are valid.
+            body_ok = (
+                "# Drift\n\n> **核心判断**：正文写的是 1.94 倍夏普。\n\n"
+                "源码见 scripts/small.py:1-2。\n\n"
+                + ("Dense quant prose. " * 60)
+            )
+            card.write_text(
+                fm + 'summary: "夏普 1.94。"\n---\n\n' + body_ok,
+                encoding="utf-8",
+            )
+            errors2, _ = kb.run_lint(tmp, strict=False, changed_files={rel})
+            joined2 = "\n".join(errors2)
+            self.assertNotIn("summary number", joined2)
+            self.assertNotIn("code line reference", joined2)
 
     def test_claims_flags_unanchored_citations_and_missing_anchor_file(self) -> None:
         import contextlib, io
