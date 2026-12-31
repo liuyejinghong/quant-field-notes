@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fingerprint": "2e50afc3c84cc689",
-  "card_count": 504,
+  "fingerprint": "b7f334b3c5d879a0",
+  "card_count": 505,
   "domains": {
     "01-foundations": {
       "zh": "数理基础与术语",
@@ -16,7 +16,7 @@
     "03-backtesting-validation": {
       "zh": "回测验证与反过拟合",
       "en": "Backtesting & Validation",
-      "count": 29
+      "count": 30
     },
     "04-execution-microstructure": {
       "zh": "执行微结构与链上机制",
@@ -8262,7 +8262,7 @@
       "updated": "2026-12-22",
       "summary": "回测收益虚高往往不是策略本身有效，而是引擎在跳空穿价止损、Maker/Taker 费率极性、滑点静默失效、限价裸触成交与保证金强平上制造了空气收益。",
       "path": "kb/03-backtesting-validation/backtest-engine-realism-pitfalls.md",
-      "lines": 296,
+      "lines": 297,
       "headings": [
         "1. 止损跳空穿价幻影成交（Gap-Through Phantom Fill）",
         "2. 保护止损与限价止盈的费率极性倒置",
@@ -8312,6 +8312,49 @@
         "1. 四维核心指标速查表",
         "2. 回测结果对照审读流程",
         "3. 失效方式与常见误读",
+        "关联卡片"
+      ]
+    },
+    {
+      "id": "bt-phantom-fills-and-execution-model-bias",
+      "title": "幽灵成交与执行模型失真：CME MBO 改价吃单事件序如何反转做市回测结论",
+      "domain": "03-backtesting-validation",
+      "subdomain": "engine-realism",
+      "kind": "pitfall",
+      "markets": [
+        "futures"
+      ],
+      "tags": [
+        "phantom-fills",
+        "hftbacktest",
+        "cme-mbo",
+        "queue-position",
+        "market-making",
+        "execution-model",
+        "backtest-realism",
+        "l3-fifo",
+        "databento"
+      ],
+      "evidence": "empirical",
+      "sources": [
+        "Zhang, S., Shaw, K., Kohli, M. & Yu, B. (2026-12-26), When Backtests Lie: Execution Assumptions in Learned Market Making, arXiv:2612.42444v1 (University of Toronto; AAAI-27 Workshops), https://arxiv.org/abs/2612.42444（PDF/HTML 全文逐表核验）",
+        "Databento (2026), Market by Order (MBO) schema and CME Globex MDP 3.0 dataset documentation, https://databento.com/docs（论文所依据的成交/改单记录规范化口径）",
+        "nkaz001/hftbacktest (MIT), L3 FIFO queue model 与 Databento converter, https://github.com/nkaz001/hftbacktest（论文 Table 2 独立复现对象）",
+        "Avellaneda, M. & Stoikov, S. (2008), High-frequency trading in a limit order book, Quantitative Finance 8(3):217–224（论文 A0 基准报价规则）"
+      ],
+      "updated": "2026-12-31",
+      "summary": "CME MBO 先按成交价打印改价吃单成交、再删原挂单，L3 FIFO 模拟器据此产生 2%–5% 幽灵成交（均 markout +3.5 tick），把日亏 2.3k 美元做成日赚 4.8k；L2 队列近似偏差 0.03 tick 与之同量级。",
+      "path": "kb/03-backtesting-validation/bt-phantom-fills-and-execution-model-bias.md",
+      "lines": 148,
+      "headings": [
+        "1. 实验装置与数据口径（arXiv:2612.42444v1）",
+        "2. 幽灵成交（Phantom Fills）：机制与修复",
+        "3. 独立复现：HftBacktest 默认 L3 FIFO 犯同一个错",
+        "4. 四种撮合假设对比：执行模型比策略更能决定正负号",
+        "5. 缺 Order ID 的 L2 队列近似：量级堪比幽灵成交 Bug",
+        "6. 上线前诊断清单（作者建议的廉价自检）",
+        "7. 修正撮合后还剩下什么",
+        "8. 失效边界与局限",
         "关联卡片"
       ]
     },
@@ -8503,7 +8546,7 @@
       "updated": "2026-12-10",
       "summary": "实盘与回测不一致时，应按时间对齐、数据同源、订单状态机、撮合队列与延迟四层漏斗逐笔对账，优先排查最容易造成系统性单边漂移的执行与时钟误差。",
       "path": "kb/03-backtesting-validation/live-backtest-discrepancy-debugging.md",
-      "lines": 80,
+      "lines": 81,
       "headings": [
         "1. 第一层：时钟与行情数据同源排查",
         "2. 第二层：信号与策略状态机对齐（零摩擦基线）",
@@ -10851,7 +10894,7 @@
       "updated": "2026-12-21",
       "summary": "对中高换手策略，将开仓与计划止盈由市价 Taker 切换为受控的 Maker-First 被动限价，可通过降费与少跨价差改善净收益，但须对未成交机会成本与逆向选择做配对回放验证，且保护性止损严禁改被动单。",
       "path": "kb/04-execution-microstructure/maker-first-and-adverse-selection.md",
-      "lines": 150,
+      "lines": 151,
       "headings": [
         "1. 适用边界：哪些单能做 Maker，哪些绝对不能",
         "2. 核心设计参数与权衡",
@@ -10941,7 +10984,7 @@
       "updated": "2026-12-21",
       "summary": "Markout 曲线把被动成交拆解为半价差捕获、返佣与成交后逆向漂移；加密永续实证表明裸挂盘口买一/卖一 10 秒净 Markout 普遍为负，靠静态吃价差无法生存。",
       "path": "kb/04-execution-microstructure/markout-and-adverse-selection-audit.md",
-      "lines": 132,
+      "lines": 133,
       "headings": [
         "1. 精确定义与盈亏分解方程",
         "2. 四种典型 Markout 曲线形态与诊断含义",
@@ -12207,7 +12250,7 @@
       "updated": "2026-12-19",
       "summary": "L2 订单簿缺乏逐笔委托号，被动做市须用概率队列衰减与双边延迟分布防幻影成交；主动吃单（Taker）同样受延迟下的成交条件化逆向选择支配——盈利单高概率失败或滑点恶化、亏损单几乎必成交，静态滑点回测会系统性高估 PnL 22%–34%。",
       "path": "kb/04-execution-microstructure/queue-position-and-latency-modeling.md",
-      "lines": 113,
+      "lines": 114,
       "headings": [
         "1. L2 数据下的概率队列位置模型（参考 `hftbacktest`）",
         "1.1 参数化前方撤单概率 p(x) 与 L2 平台的乐观偏差",
@@ -16065,7 +16108,7 @@
       "updated": "2026-12-22",
       "summary": "HftBacktest 专为高频做市与挂单策略设计，通过精确建模双向网络延迟与多种盘口队列位置模型，揭穿传统 K 线回测中“挂单必成交”的幻觉。",
       "path": "kb/06-research-systems/hftbacktest-architecture.md",
-      "lines": 108,
+      "lines": 109,
       "headings": [
         "1. 为什么传统回测对做市策略完全失效？",
         "2. HftBacktest 的核心仿真机制",

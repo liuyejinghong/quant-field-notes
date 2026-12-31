@@ -111,3 +111,4 @@ $$
 - [美股 23/5 隔夜交易微结构](us-equities-23-5-overnight-market-structure.md)
 - [链上 MEV 供应链、订单流拍卖与扩容边界](mev-supply-chain-ofa-and-scaling-limits.md)
 - [链上排序隐私与延迟极限：FCFS、FHE 与 TEE](onchain-ordering-fcfs-fhe-tee.md)
+- [幽灵成交与执行模型失真：CME MBO 改价吃单事件序如何反转做市回测结论](../03-backtesting-validation/bt-phantom-fills-and-execution-model-bias.md)

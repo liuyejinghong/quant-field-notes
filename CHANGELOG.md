@@ -2,6 +2,10 @@
 
 面向人类读者的精简版本动态：只记录每次更新**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具变更**。完整工程审计流水见 [LOG.md](LOG.md)。
 
+## Unreleased · 2026-12-31（505 篇）
+
+- **新增（1 篇）**：`bt-phantom-fills-and-execution-model-bias`（`arXiv:2612.42444v1`：CME MBO 改价吃单事件序造成的幽灵成交、`HftBacktest` L3 FIFO 99.94% 对拍、四种撮合假设 0.41 tick 跨度、L2 队列近似 0.03 tick 偏差与上线前诊断清单）。
+
 ## Unreleased · 2026-12-29（504 篇）
 
 - **新增（2 篇，Item 412 P2 组 4–5 收官）**：`case-ctrend-audit-and-crypto-liquidation-fragility`（CTREND *JFQA 2025* 代码级审计与 `INNBCL` 边界、Garcia Seuma 清算瀑布 Kyle 冲击与次临界分支比）；`strat-crypto-basis-shift-equity-perps-and-covered-call-vrp`（Talos 基差迁往股权永续、BIS 保证金强平与 Anchorage BTC 备兑白皮书）。

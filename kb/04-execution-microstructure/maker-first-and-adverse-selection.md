@@ -148,3 +148,4 @@ print(f"reservation_price={r:.4f} (q>0 => r<s: {r < s}) spread_approx={spread_ap
 - [改策略前的交易亏损病因体检框架](../03-backtesting-validation/trade-loss-forensics.md)
 - [Nefedov (2026) 消融与容量案例](../07-postmortems-cases/case-nefedov-2026-illusory-sharpe.md)
 - [被动追价执行微结构与 Maker-to-Taker 最优切换](limit-chasing-and-maker-to-taker-optimal-switching.md)
+- [幽灵成交与执行模型失真：CME MBO 改价吃单事件序如何反转做市回测结论](../03-backtesting-validation/bt-phantom-fills-and-execution-model-bias.md)

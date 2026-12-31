@@ -106,3 +106,4 @@ HftBacktest 之外，FMZ 5719（小草，2020-06-04）给出了一条更轻量�
 - [7×24 行情采集与录制架构：Raw-First 帧、A/B 仲裁、重叠重连与开源采集器源码审计](hft-market-data-capture-recorder-and-open-source-collectors.md)
 - [分层行情存储 TCO 与下游利用流水线：从 kdb+tick 蓝图到 Hot/Warm/Cold/Frozen 四层开源栈](tiered-market-data-storage-tco-and-utilization-pipeline.md)
 - [深度学习限价订单簿预测（DeepLOB / TLOB）与实盘落地边界](deep-lob-and-transformer-microstructure.md)
+- [幽灵成交与执行模型失真：CME MBO 改价吃单事件序如何反转做市回测结论](../03-backtesting-validation/bt-phantom-fills-and-execution-model-bias.md)

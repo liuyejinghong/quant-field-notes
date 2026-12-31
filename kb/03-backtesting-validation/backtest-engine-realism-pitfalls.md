@@ -294,3 +294,4 @@ B vs A: extra_trades=28, return_ratio=0.30x, mdd_fullpath_ratio=0.33x, mdd_worst
 - [合成金融数据、噪声照妖镜与极端压力情景](synthetic-data-and-stress-scenarios.md)
 - [滚动前推 WFO 与组合清除交叉验证 CPCV](walk-forward-and-cpcv.md)
 - [加密回测捷径消融与 5 项破坏性自检：0.22 到 1.59 夏普的四种日常捷径](crypto-backtest-shortcut-ablations-and-smell-tests.md)
+- [幽灵成交与执行模型失真：CME MBO 改价吃单事件序如何反转做市回测结论](bt-phantom-fills-and-execution-model-bias.md)

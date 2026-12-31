@@ -130,3 +130,4 @@ Markout 曲线的恶化往往先表现为持续的小幅负漂移，再演化为
 - [被动追价执行微结构与 Maker-to-Taker 最优切换](limit-chasing-and-maker-to-taker-optimal-switching.md)
 - [PropAMM 主动池 LP 经济学：Metric 费用分成、Markout 毒性与策展人激励错配](metric-xyz-propamm-markout-lp-economics.md)
 - [分层回撤熔断机制 vs 净值曲线择时陷阱](../05-risk-portfolio/drawdown-circuit-breakers-and-exit.md)
+- [幽灵成交与执行模型失真：CME MBO 改价吃单事件序如何反转做市回测结论](../03-backtesting-validation/bt-phantom-fills-and-execution-model-bias.md)
