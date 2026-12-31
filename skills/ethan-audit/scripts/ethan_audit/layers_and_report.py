@@ -8,18 +8,19 @@ Plateau & Cliff Detection), and L6 (Friction Stress & Cross-Domain Transfer).
 from __future__ import annotations
 
 import math
+from array import array
 from pathlib import Path
 from typing import Any, Sequence
 
 from . import io_loaders as loaders
 from . import report as report_mod
 from .contract import sha256_file
+from .paired_risk import paired_risk
 from .layers_core import eval_layer1, eval_layer2, eval_layer3
 from .resampling import (
     cscv_pbo,
     hansen_spa_test,
-    stationary_block_bootstrap_runs,
-    stationary_bootstrap_paired_test,
+    stream_joint_bootstrap,
 )
 from .stats_math import (
     ZERO_STD_TOL,
@@ -50,6 +51,7 @@ def eval_layer4(
     config: dict[str, Any],
     *,
     profile: str | None = None,
+    trial_ledger: dict | None = None,
 ) -> dict[str, Any]:
     """Layer 4: N_eff, PSR/DSR (with cumulative trials), Sharpe HAC, CSCV/PBO, SPA & joint maxT."""
     if periods is None or candidate not in periods.trials_log:
@@ -59,7 +61,8 @@ def eval_layer4(
     th = config["thresholds"]
     prov_cfg = config.get("provenance") or {}
     eff_profile = profile or str(ana.get("profile") or "core")
-    is_extended = eff_profile == "extended"
+    standalone = periods.standalone
+    is_extended = eff_profile == "extended" and not standalone
 
     ppy = float(ana["periods_per_year"])
     n_boot = int(ana["bootstrap_samples"])
@@ -78,17 +81,17 @@ def eval_layer4(
     )
 
     r_cols = [periods.trials_log[name] for name in trial_names]
-    d_cols = [[c - b for c, b in zip(col, periods.baseline_log, strict=True)] for col in r_cols]
+    d_cols = r_cols if standalone else [array("d", (c - b for c, b in zip(col, periods.baseline_log, strict=True))) for col in r_cols]
     name_to_idx = {name: i for i, name in enumerate(trial_names)}
     cand_idx = name_to_idx[candidate]
     cand_r = r_cols[cand_idx]
     cand_d = d_cols[cand_idx]
 
-    neff_exc = effective_num_trials(d_cols, compute_spectral=is_extended)
+    neff_exc = effective_num_trials(d_cols, compute_spectral=eff_profile == "extended")
     neff_abs = effective_num_trials(r_cols, compute_spectral=is_extended) if is_extended else None
     cand_m_abs = sample_moments(cand_r, periods_per_year=ppy)
     cand_m_exc = sample_moments(cand_d, periods_per_year=ppy)
-    base_m = sample_moments(periods.baseline_log, periods_per_year=ppy)
+    base_m = None if standalone else sample_moments(periods.baseline_log, periods_per_year=ppy)
 
     active_exc_names = [trial_names[i] for i in neff_exc["active_indices"]]
     degen_exc_names = [trial_names[i] for i in neff_exc["degenerate_indices"]]
@@ -125,12 +128,13 @@ def eval_layer4(
         scenarios["n_eff_entropy"] = _build_dsr_entry(ent_exc, ent_abs)
 
     declared_trial_count: int | None = prov_cfg.get("trial_count")
+    pool_floor = (trial_ledger["pool_unique"] if trial_ledger else len(trial_names))
     prov_trial_lt_pool = False
     cumulative_keys: list[str] = []
     if isinstance(declared_trial_count, int) and declared_trial_count >= 1:
-        if declared_trial_count < len(trial_names):
+        if declared_trial_count < pool_floor:
             prov_trial_lt_pool = True
-        eff_cum_n = float(max(declared_trial_count, len(trial_names)))
+        eff_cum_n = float(max(declared_trial_count, pool_floor))
         scenarios["cumulative_provenance"] = _build_dsr_entry(eff_cum_n)
         cumulative_keys.append("cumulative_provenance")
 
@@ -183,6 +187,7 @@ def eval_layer4(
             strict_cscv_budget=strict_cscv_budget,
             seed=seed,
         )
+        del d_blocks
         if is_extended:
             r_blocks = [
                 [col[rem + s * blk_len : rem + (s + 1) * blk_len] for col in r_cols]
@@ -197,23 +202,24 @@ def eval_layer4(
                 strict_cscv_budget=strict_cscv_budget,
                 seed=seed,
             )
+            del r_blocks
         else:
             cscv_abs = None
 
     if n_obs >= 4:
-        boot_runs = stationary_block_bootstrap_runs(n_obs, mean_block_len, n_boot=n_boot, seed=seed)
-        boot_paired = stationary_bootstrap_paired_test(
-            cand_r, periods.baseline_log, mean_block_len=mean_block_len, periods_per_year=ppy, boot_runs=boot_runs
+        boot_paired, means = stream_joint_bootstrap(
+            cand_r, None if standalone else periods.baseline_log, [d_cols, r_cols] if is_extended else [d_cols],
+            mean_block_len=mean_block_len, periods_per_year=ppy, n_boot=n_boot, seed=seed,
         )
         spa_exc = hansen_spa_test(
-            d_cols, trial_names, mean_block_len=mean_block_len, boot_runs=boot_runs, candidate_name=candidate
+            d_cols, trial_names, mean_block_len=mean_block_len, column_means=means[:len(d_cols)],
+            candidate_name=candidate,
         )
         spa_abs = (
             hansen_spa_test(
-                r_cols, trial_names, mean_block_len=mean_block_len, boot_runs=boot_runs, candidate_name=candidate
-            )
-            if is_extended
-            else None
+                r_cols, trial_names, mean_block_len=mean_block_len, column_means=means[len(d_cols):],
+                candidate_name=candidate,
+            ) if is_extended else None
         )
     else:
         boot_paired = {
@@ -278,14 +284,14 @@ def eval_layer4(
 
     t_hac = boot_paired.get("t_hac")
     t_hac_ok = _is_finite_num(t_hac) and boot_paired.get("status") == "ok"
-    if not t_hac_ok:
+    if not t_hac_ok and not standalone:
         missing_checks.append("hlz_t_hac")
         if boot_paired.get("status") == "degenerate_zero_variance":
             reason_codes.append("zero_variance_excess")
         else:
             reason_codes.append("t_hac_unavailable")
 
-    if len(missing_checks) == 4:
+    if len(missing_checks) == (3 if standalone else 4):
         coverage = "unavailable"
         signal = "unavailable"
     else:
@@ -310,6 +316,19 @@ def eval_layer4(
         else:
             signal = "clear"
 
+    risk = None if standalone else paired_risk(
+        cand_r, periods.baseline_log, block=mean_block_len, samples=n_boot, seed=seed,
+        return_type=periods.return_type,
+    )
+    guard_codes = list(risk["reason_codes"]) if risk else []
+    if (cscv_exc.get("pool_sensitivity") or {}).get("warning"):
+        guard_codes.append("PBO_DILUTED_BY_WEAK_POOL")
+    reason_codes.extend(guard_codes)
+    if guard_codes and signal == "clear":
+        signal = "caution"
+    if risk and risk["status"] != "ok" and coverage == "full":
+        coverage = "partial"
+
     dsr_str = f"DSR({primary_dsr_key},V_fl)={float(dsr_val):.3f}" if dsr_ok else f"DSR({primary_dsr_key},V_fl)=—"
     pbo_str = f"PBO={float(pbo_val) * 100:.1f}%" if pbo_ok else "PBO=—"
     spa_str = f"SPA p_c={float(spa_p):.4f}" if spa_ok else "SPA p_c=—"
@@ -317,9 +336,11 @@ def eval_layer4(
     thac_str = f"t_HAC={float(t_hac):.2f}" if t_hac_ok else "t_HAC=—"
     cov_suffix = f"（缺检：{','.join(missing_checks)}）" if missing_checks else ""
 
-    return {
+    result = {
         "signal": signal,
         "coverage": coverage,
+        "standalone": standalone,
+        "paired_risk": risk,
         "profile": eff_profile,
         "missing_checks": missing_checks,
         "reason_codes": list(dict.fromkeys(reason_codes)),
@@ -353,6 +374,17 @@ def eval_layer4(
         "hansen_spa_abs": spa_abs,
         "summary": f"{dsr_str}，{pbo_str}，{spa_str}，{maxt_str}，{thac_str}{cov_suffix}",
     }
+
+    if trial_ledger:
+        result["trial_ledger"] = trial_ledger
+    if standalone:
+        for key in ("n_eff", "active_trials", "degenerate_trials", "candidate_moments", "psr", "sr_hac", "hansen_spa"):
+            result[key + "_abs"] = result.pop(key + "_excess")
+        for entry in scenarios.values():
+            entry["abs"] = entry.pop("excess")
+        result["cscv_pbo_abs"] = cscv_exc
+        result["summary"] = "绝对收益 " + result["summary"]
+    return result
 
 
 def eval_layer5(grid: loaders.ParamGridData | None, config: dict[str, Any]) -> dict[str, Any]:
@@ -916,6 +948,8 @@ def _collect_inputs_provenance(
 
     if "period_returns" in inputs and loaded["periods"] is not None:
         _add("period_returns", inputs["period_returns"]["file"], len(loaded["periods"].periods))
+    if "trial_ledger" in inputs:
+        _add("trial_ledger", inputs["trial_ledger"]["file"], loaded["trial_ledger"]["rows"])
     if "trade_cycles" in inputs and loaded["trades"] is not None:
         tc_spec = inputs["trade_cycles"]
         if "file" in tc_spec:
@@ -978,12 +1012,13 @@ def load_all_inputs(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
         )
 
     baseline_label = (
-        periods.baseline_name
+        ("standalone" if periods.standalone else periods.baseline_name)
         if periods is not None
         else config["project"].get("baseline", "baseline")
     )
     return {
         "periods": periods,
+        "trial_ledger": loaders.load_trial_ledger(inputs["trial_ledger"], base_dir, periods) if "trial_ledger" in inputs else None,
         "trades": trades,
         "grid": grid,
         "friction": friction,
@@ -1015,15 +1050,24 @@ def run_audit_bundle(
     candidate = loaded["candidate"]
     baseline_label = loaded["baseline"]
 
+    ledger = loaded["trial_ledger"]
+    if ledger:
+        prov = config.get("provenance", {})
+        count = max(ledger["N_total"], prov.get("trial_count") or 0)
+        config = {**config, "provenance": {**prov, "trial_count": count}}
+    paired_periods = None if periods and periods.standalone else periods
     layers = {
-        "layer1_compounding_edge": eval_layer1(trades, periods, candidate, config),
-        "layer2_temporal_consistency": eval_layer2(periods, candidate, config),
-        "layer3_outlier_jackknife": eval_layer3(trades, periods, candidate, config),
-        "layer4_multiple_testing": eval_layer4(periods, candidate, config, profile=eff_profile),
+        "layer1_compounding_edge": eval_layer1(trades, paired_periods, candidate, config),
+        "layer2_temporal_consistency": eval_layer2(paired_periods, candidate, config),
+        "layer3_outlier_jackknife": eval_layer3(trades, paired_periods, candidate, config),
+        "layer4_multiple_testing": eval_layer4(periods, candidate, config, profile=eff_profile, trial_ledger=ledger),
         "layer5_parameter_plateau": eval_layer5(grid, config),
         "layer6_friction_and_transfer": eval_layer6(friction, transfer, config),
     }
 
+    if periods and periods.standalone:
+        for key in ("layer1_compounding_edge", "layer2_temporal_consistency", "layer3_outlier_jackknife"):
+            layers[key].update(reason="standalone", reason_codes=["STANDALONE_NO_BASELINE"])
     inputs_prov, available_artifacts = _collect_inputs_provenance(
         config["inputs"], base_dir, loaded
     )
@@ -1031,7 +1075,7 @@ def run_audit_bundle(
         {
             "return_type": periods.return_type,
             "return_unit": periods.return_unit,
-            "excess_definition": "log_relative_wealth",
+            "excess_definition": None if periods.standalone else "log_relative_wealth",
             "raw_quantiles": periods.raw_return_quantiles,
             "log_quantiles": periods.log_return_quantiles,
         }

@@ -184,6 +184,10 @@ def run_meta_labeling(
     if features is None:
         return {"status": "unavailable", "reason": "inputs.features not provided (and derived_features.feed_meta is false)"}
 
+    online_min = analysis.get("meta_online_min_samples", 0)
+    if len(trades) < online_min:
+        return {"status": "insufficient_sample", "reason": "online_min_samples",
+                "required_min_samples": online_min, "total_trades": len(trades)}
     feature_warnings = list(features.audit.get("warnings") or [])
 
     if features.causality_status == "unverified_causality":

@@ -6,6 +6,7 @@ import csv
 import math
 from array import array
 from dataclasses import dataclass, field
+from itertools import chain
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -50,6 +51,10 @@ FEATURE_OUTCOME_BLACKLIST = OUTCOME_COL_NAMES | frozenset(
         "exit_ts",
         "exit_reason",
         "tp_reached",
+        "be_swept",
+        "mfe_capture_ratio",
+        "time_to_mfe_s",
+        "time_to_mae_s",
         "is_win",
         "win",
         "label",
@@ -161,13 +166,13 @@ class BarSeries:
 class FeatureTable:
     feature_names: list[str]
     feature_groups: dict[str, list[str]]
-    rows_by_trade_id: dict[str, list[float | None]]
+    rows_by_trade_id: dict[str, Sequence[float | None]]
     lookahead_checked: bool
     causality_status: str = "verified_timestamp"
-    rows_by_key: dict[tuple[str, str], list[float | None]] = field(default_factory=dict)
+    rows_by_key: dict[tuple[str, str], Sequence[float | None]] = field(default_factory=dict)
     audit: dict[str, Any] = field(default_factory=dict)
 
-    def lookup(self, domain: str, trade_id: str) -> list[float | None] | None:
+    def lookup(self, domain: str, trade_id: str) -> Sequence[float | None] | None:
         if self.rows_by_key:
             hit = self.rows_by_key.get((domain, trade_id))
             if hit is not None:
@@ -242,6 +247,19 @@ def validate_metadata_col_aliases(
             )
 
 
+def _table_rows(path: Path, empty_error: str):
+    """CSV has a fixed schema. For sparse JSON retain the union-of-keys contract."""
+    records = iter_records(path)
+    first = next(records, None)
+    if first is None:
+        raise LoaderError(empty_error)
+    rows = chain((first,), records)
+    if path.suffix.lower() == ".csv":
+        return rows, set(first), list(first)
+    materialized = list(rows)
+    return materialized, _collect_available_columns(path, materialized), list(first)
+
+
 def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades") -> list[TradeRecord]:
     path = resolve_data_path(cfg.get("file"), base_dir)
 
@@ -297,11 +315,7 @@ def load_trades(cfg: dict[str, Any], base_dir: Path, label: str = "inputs.trades
     }
     validate_metadata_col_aliases(metadata_cols, outcome_cols, label)
 
-    rows = list(iter_records(path))
-    if not rows:
-        raise LoaderError(f"Trades dataset is empty ({label}): {path}")
-
-    avail_cols = _collect_available_columns(path, rows)
+    rows, avail_cols, _ = _table_rows(path, f"Trades dataset is empty ({label}): {path}")
     for col in (id_col, entry_ts_col, exit_ts_col, side_col, entry_price_col, return_col):
         _require_col_in(avail_cols, col, label)
     for opt_col in (
@@ -735,10 +749,7 @@ def load_ohlcv(cfg: dict[str, Any], base_dir: Path, label: str) -> dict[str, Bar
 
 def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]) -> FeatureTable:
     path = resolve_data_path(cfg.get("file"), base_dir)
-    rows = list(iter_records(path))
-    if not rows:
-        raise LoaderError(f"Features dataset is empty: {path}")
-
+    rows, avail_cols, ordered_cols = _table_rows(path, f"Features dataset is empty: {path}")
     id_col = _validate_col_name(cfg.get("id_col", "trade_id"), "id_col", "inputs.features") or "trade_id"
     feature_ts_col = _validate_col_name(cfg.get("feature_ts_col"), "feature_ts_col", "inputs.features")
     domain_col = _validate_col_name(cfg.get("domain_col"), "domain_col", "inputs.features")
@@ -753,7 +764,6 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
     allow_unverified = bool(cfg.get("allow_unverified_causality", False))
     ts_unit, naive_tz = resolve_time_options(cfg, "inputs.features")
 
-    avail_cols = _collect_available_columns(path, rows)
     _require_col_in(avail_cols, id_col, "inputs.features")
     if feature_ts_col:
         _require_col_in(avail_cols, feature_ts_col, "inputs.features")
@@ -773,7 +783,6 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
         for col in feature_names:
             _require_col_in(avail_cols, col, "inputs.features")
     else:
-        ordered_cols = read_headers(path) if path.suffix.lower() == ".csv" else list(rows[0].keys())
         feature_names = []
         for k in ordered_cols:
             if k in meta_cols:
@@ -799,7 +808,7 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
         trades_by_tid.setdefault(t.trade_id, []).append(t)
 
     rows_by_tid: dict[str, list[float | None]] = {}
-    rows_by_key: dict[tuple[str, str], list[float | None]] = {}
+    rows_by_key: dict[tuple[str, str], Sequence[float | None]] = {}
     lookahead_checked = bool(feature_ts_col)
     if lookahead_checked:
         causality_status = "verified_timestamp"
@@ -866,6 +875,8 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
                 )
 
         vals = [to_optional_float(row.get(c), c, idx) for c in feature_names]
+        if None not in vals:
+            vals = array("d", vals)
         rows_by_key[key] = vals
         if not domain_col:
             rows_by_tid[tid] = vals
@@ -886,7 +897,7 @@ def load_features(cfg: dict[str, Any], base_dir: Path, trades: list[TradeRecord]
         and any(v is not None and math.isfinite(v) for v in vals)
     )
     audit: dict[str, Any] = {
-        "feature_rows": len(rows),
+        "feature_rows": idx,
         "matched_trades": matched_trades_n,
         "usable_matched_trades": usable_matched_n,
         "trades_missing_features": len(trades) - matched_trades_n,

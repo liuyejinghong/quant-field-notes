@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import math
+from array import array
 from datetime import datetime, timezone
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from .io_loaders import BarSeries, FeatureTable, TradeRecord
 from .stats_core import mean, quantile
@@ -45,22 +46,20 @@ def _compute_standard_v1_series(
     ma_slow: int = 50,
     er_window: int = 20,
     precomputed_atr: list[float | None] | None = None,
-) -> dict[str, list[float | None]]:
+) -> dict[str, array]:
     """Precompute strictly causal per-bar standard_v1 indicator series (no lookahead, gap-aware)."""
     n = bidx.n
     cl = bidx.close
     atrs = precomputed_atr if precomputed_atr is not None else compute_atr_series(bidx, atr_period)
     bars_24h = max(1, int(round(86400.0 / max(1.0, bidx.bars.bar_seconds))))
 
-    atr_pct: list[float | None] = [None] * n
-    dist_ma20_atr: list[float | None] = [None] * n
-    boll_w: list[float | None] = [None] * n
-    er_ser: list[float | None] = [None] * n
-    ret24: list[float | None] = [None] * n
-    trend_dir: list[float | None] = [None] * n  # +1 bull stack, 0 chop/mixed, -1 bear stack
+    # Missing values are private sentinels. Restore None at the FeatureTable boundary.
+    atr_pct, dist_ma20_atr, boll_w, er_ser, ret24, trend_dir = (
+        array("d", [math.nan]) * n for _ in range(6)
+    )
 
-    ps = [0.0] * (n + 1)
-    abs_diff_ps = [0.0] * (n + 1)
+    ps = array("d", [0.0]) * (n + 1)
+    abs_diff_ps = array("d", [0.0]) * (n + 1)
     for i in range(n):
         c = cl[i]
         ps[i + 1] = ps[i] + c
@@ -135,7 +134,7 @@ def derive_standard_features(
         for dom, bidx in idx_by_dom.items()
     }
 
-    rows_by_key: dict[tuple[str, str], list[float | None]] = {}
+    rows_by_key: dict[tuple[str, str], Sequence[float | None]] = {}
     cov_counts = {f: 0 for f in STANDARD_V1_FEATURES}
     usable_matched = 0
     n = len(trades)
@@ -151,7 +150,7 @@ def derive_standard_features(
             rows_by_key[(t.domain, t.trade_id)] = [None] * len(STANDARD_V1_FEATURES)
             continue
         td = ser["trend_dir"][idx]
-        t_align = (float(t.side) * td) if td is not None else None
+        t_align = float(t.side) * td
         vals = [
             ser["atr_pct"][idx],
             ser["dist_ma20_atr"][idx],
@@ -160,7 +159,8 @@ def derive_standard_features(
             ser["ret_24h"][idx],
             t_align,
         ]
-        rows_by_key[(t.domain, t.trade_id)] = vals
+        vals = [None if math.isnan(v) else v for v in vals]
+        rows_by_key[(t.domain, t.trade_id)] = array("d", vals) if None not in vals else vals
         if any(v is not None and math.isfinite(v) for v in vals):
             usable_matched += 1
         for fname, v in zip(STANDARD_V1_FEATURES, vals):
@@ -270,6 +270,42 @@ def _slice_stats(items: list[TradeRecord], deadband: float, be_cap: float) -> di
     return out
 
 
+class _PrefixQuantiles:
+    """Only the coordinate dictionary is global. Counts always exclude the current trade."""
+    def __init__(self, values: list[float]):
+        self.values = sorted(set(values))
+        self.index = {v: i for i, v in enumerate(self.values, 1)}
+        self.tree = [0] * (len(self.values) + 1)
+        self.count = 0
+
+    def insert(self, value: float) -> None:
+        i = self.index[value]
+        self.count += 1
+        while i < len(self.tree):
+            self.tree[i] += 1
+            i += i & -i
+
+    def kth(self, rank: int) -> float:
+        i = 0
+        bit = 1 << (len(self.values).bit_length() - 1)
+        while bit:
+            j = i + bit
+            if j < len(self.tree) and self.tree[j] <= rank:
+                rank -= self.tree[j]
+                i = j
+            bit >>= 1
+        return self.values[i]
+
+    def quantile(self, q: float) -> float:
+        if not self.count:
+            return 0.0
+        pos = q * (self.count - 1)
+        lo = int(pos)
+        frac = pos - lo
+        left = self.kth(lo)
+        return left if not frac else left * (1.0 - frac) + self.kth(lo + 1) * frac
+
+
 def assign_volatility_buckets(
     atr_pairs: list[tuple[float, TradeRecord]],
     *,
@@ -287,16 +323,16 @@ def assign_volatility_buckets(
         bin_items: dict[str, list[TradeRecord]] = {lb: [] for lb in labels}
         bin_bounds: dict[str, list[float]] = {lb: [] for lb in labels}
         trade_buckets: dict[str, str] = {}
-        prior_vals: list[float] = []
+        prior_vals = _PrefixQuantiles([av for av, _ in ordered])
         warmup_count = 0
         for av, t in ordered:
             tkey = f"{t.domain}:{t.trade_id}"
-            if len(prior_vals) < warmup_min:
+            if prior_vals.count < warmup_min:
                 warmup_count += 1
                 trade_buckets[tkey] = "warmup"
             else:
-                c1 = quantile(prior_vals, 1.0 / 3.0) or 0.0
-                c2 = quantile(prior_vals, 2.0 / 3.0) or 0.0
+                c1 = prior_vals.quantile(1.0 / 3.0) or 0.0
+                c2 = prior_vals.quantile(2.0 / 3.0) or 0.0
                 if av <= c1:
                     lb = "T1_low"
                 elif av <= c2:
@@ -306,7 +342,7 @@ def assign_volatility_buckets(
                 bin_items[lb].append(t)
                 bin_bounds[lb].append(av * 100.0)
                 trade_buckets[tkey] = lb
-            prior_vals.append(av)
+            prior_vals.insert(av)
         return bin_items, bin_bounds, trade_buckets, 3, warmup_count
 
     atr_vals = [p[0] for p in atr_pairs]

@@ -119,6 +119,8 @@ def _build_parser() -> argparse.ArgumentParser:
         help="zero-TOML schema: wide-returns-v1 | long-returns-v1",
     )
     p_run.add_argument("--candidate", help="candidate strategy name")
+    p_run.add_argument("--standalone", action="store_true", help="Absolute returns only, no baseline")
+    p_run.add_argument("--trial-ledger", type=Path, help="Aligned trial history JSONL")
     p_run.add_argument("--baseline", help="baseline column/variant name")
     p_run.add_argument("--trials-prefix", dest="trials_prefix", help="select wide trial columns by prefix")
     p_run.add_argument("--return-type", dest="return_type", help="explicit return type: log | simple")
@@ -213,6 +215,8 @@ def _run_command(args: argparse.Namespace) -> int:
             code="AMBIGUOUS_OR_MISSING_SOURCE",
         )
 
+    if (args.standalone or args.trial_ledger) and not args.returns:
+        raise ConfigError("Set standalone/trial_ledger in the config or supply --returns")
     source_path: Path | None = None
     extra_assumptions: dict[str, Any] = {}
     if args.config:
@@ -228,6 +232,8 @@ def _run_command(args: argparse.Namespace) -> int:
             schema=args.schema,
             candidate=args.candidate,
             baseline=args.baseline,
+            standalone=args.standalone,
+            trial_ledger=args.trial_ledger,
             trials_prefix=args.trials_prefix,
             return_type=args.return_type,
             return_unit=args.return_unit,

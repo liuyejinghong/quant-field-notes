@@ -268,25 +268,31 @@ def block_bootstrap_mean_diff_ci(
     seed: int = 42,
 ) -> tuple[tuple[float, float] | None, int]:
     """Time-block bootstrap 95% CI for mean(group_k) - mean(group_0) over overlap clusters."""
-    active = [(a, b) for a, b in cluster_pairs if a or b]
+    active = [(sum(a), len(a), sum(b), len(b)) for a, b in cluster_pairs if a or b]
     g = len(active)
     if g < 4:
         return None, g
     rng = random.Random(seed)
     diffs: list[float] = []
+    # CPython Random.randrange(g) uses this exact rejection stream, including
+    # the extra bit for powers of two. Never use modulo or choices().
+    getbits, bits = rng.getrandbits, g.bit_length()
     for _ in range(n_boot):
         sum_a = 0.0
         cnt_a = 0
         sum_b = 0.0
         cnt_b = 0
         for _ in range(g):
-            a_vals, b_vals = active[rng.randrange(g)]
-            if a_vals:
-                sum_a += sum(a_vals)
-                cnt_a += len(a_vals)
-            if b_vals:
-                sum_b += sum(b_vals)
-                cnt_b += len(b_vals)
+            j = getbits(bits)
+            while j >= g:
+                j = getbits(bits)
+            a, na, b, nb = active[j]
+            if na:
+                sum_a += a
+                cnt_a += na
+            if nb:
+                sum_b += b
+                cnt_b += nb
         if cnt_a > 0 and cnt_b > 0:
             diffs.append((sum_a / cnt_a) - (sum_b / cnt_b))
     if len(diffs) < max(20, n_boot // 4):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import bisect
+from decimal import Decimal, InvalidOperation
 from collections import deque
 import math
 from typing import Any
@@ -163,6 +164,65 @@ def run_hygiene_filter(
         "excluded_pnl": _pnl_summary(excluded),
         "excluded_by_reason": {k: _pnl_summary(v) for k, v in sorted(by_reason.items())},
     }
+
+
+def _execution_components(trades):
+    """Descriptive, not additional debits. Units of different instruments never mix."""
+    roles = {}
+    rounded = below = missing = 0
+    fractions = []
+    for t in trades:
+        role = str(t.metadata.get("liquidity", "")).strip().lower()
+        if role in {"maker", "taker"}:
+            bucket = roles.setdefault(role, {"n": 0, "fee_n": 0, "fee_bps_sum": 0.0})
+            bucket["n"] += 1
+            if t.fee_ret is not None and t.return_basis == "notional_net":
+                bucket["fee_n"] += 1
+                bucket["fee_bps_sum"] += t.fee_ret * 10000
+        target, step = t.metadata.get("target_qty"), t.metadata.get("qty_step")
+        if target is None or step is None:
+            missing += 1
+            continue
+        try:
+            target, step = Decimal(str(target)), Decimal(str(step))
+            if not target.is_finite() or not step.is_finite() or min(target, step) <= 0:
+                raise ValueError
+            lost = target % step
+        except (InvalidOperation, ValueError) as exc:
+            raise LoaderError("target_qty and qty_step must be positive finite quantities") from exc
+        below += int(target < step)
+        rounded += int(lost > 0)
+        fractions.append(float(lost / target))
+    for bucket in roles.values():
+        total = bucket.pop("fee_bps_sum")
+        bucket["mean_signed_fee_bps"] = total / bucket["fee_n"] if bucket["fee_n"] else None
+    funding = [t.funding_ret for t in trades if t.funding_ret is not None and t.return_basis == "notional_net"]
+    return {"quantity_floor": {"n": len(fractions), "missing": missing, "rounded": rounded, "below_step": below,
+                               "mean_unfilled_fraction": mean(fractions) if fractions else None},
+            "liquidity": roles, "funding_n": len(funding),
+            "mean_signed_funding_bps": mean(funding) * 10000 if funding else None}
+
+
+def _paired_execution_drift(pairs):
+    # Signed live minus reference, within the already reconciled population only.
+    funding, transitions = [], {}
+    for live, ref in pairs:
+        if live.return_basis != "notional_net" or ref.return_basis != "notional_net":
+            continue
+        if live.funding_ret is not None and ref.funding_ret is not None:
+            funding.append(live.funding_ret - ref.funding_ret)
+        old, new = (str(t.metadata.get("liquidity", "")).strip().lower() for t in (ref, live))
+        if old in {"maker", "taker"} and new in {"maker", "taker"}:
+            group = transitions.setdefault(f"{old}_to_{new}", {"n": 0, "fee_n": 0, "total": 0.})
+            group["n"] += 1
+            if live.fee_ret is not None and ref.fee_ret is not None:
+                group["fee_n"] += 1
+                group["total"] += live.fee_ret - ref.fee_ret
+    for group in transitions.values():
+        total = group.pop("total")
+        group["fee_delta_bps"] = total * 10000 / group["fee_n"] if group["fee_n"] else None
+    return {"funding_n": len(funding), "funding_delta_bps": mean(funding)*10000 if funding else None,
+            "liquidity_transitions": transitions}
 
 
 def run_economics_breakdown(
@@ -414,6 +474,7 @@ def run_economics_breakdown(
         "status": status,
         "total_trades": n,
         "breakeven_win_cap_pct": round(be_cap * 100.0, 3),
+        "execution_components": _execution_components(trades),
         "headline_win_rate": round(raw_wins / n, 4),
         "substantive_win_rate": round(sub_wins / n, 4),
         "breakeven_share_of_wins": round(be_share_of_wins, 4),
@@ -817,6 +878,7 @@ def run_reference_reconciliation(
             ),
         },
         "matched_net_return_gap": matched_net_return_gap,
+        "execution_drift": _paired_execution_drift(matched_pairs),
         "accounting_note": (
             "included_live = matched_live + live_only; matched_execution_gap = matched_live - matched_reference. "
             "missed_reference_only_opportunity is opportunity cost and is NEVER added to realized live PnL."

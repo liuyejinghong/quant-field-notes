@@ -295,6 +295,7 @@ def build_v2_checks(
 
     # --- L4 ---
     l4 = layers["layer4_multiple_testing"]
+    basis = "abs" if l4.get("standalone") else "excess"
     if l4["signal"] == "unavailable" and "dsr_scenarios" not in l4:
         rc4 = list(l4.get("reason_codes") or ["MISSING_INPUT"])
         for cid, claim, unit in (
@@ -307,8 +308,8 @@ def build_v2_checks(
             checks[cid] = _unavail_check(claim, rc4, cid, "details/L4.json", unit=unit, finding=rc4[0])
     else:
         primary_key = l4["primary_dsr_scenario"]
-        dsr_prim = l4["dsr_scenarios"][primary_key]["excess"]
-        dsr_raw = l4["dsr_scenarios"]["pool_raw_M"]["excess"]
+        dsr_prim = l4["dsr_scenarios"][primary_key][basis]
+        dsr_raw = l4["dsr_scenarios"]["pool_raw_M"][basis]
         dsr_params = {
             "primary_scenario": primary_key,
             "claim_scope": l4["claim_scope"],
@@ -352,7 +353,7 @@ def build_v2_checks(
                 signal=sig_dsr,
                 coverage=make_coverage(
                     cov_dsr,
-                    used=int(l4["pool_size"]),
+                    used=int((l4.get("trial_ledger") or {}).get("pool_unique", l4["pool_size"])),
                     eligible=l4.get("declared_trial_count"),
                     unit="trials",
                 ),
@@ -414,6 +415,10 @@ def build_v2_checks(
                 sig_c = "inconclusive"
             else:
                 sig_c = "supports"
+            if (cscv.get("pool_sensitivity") or {}).get("warning"):
+                rc_c.append("PBO_DILUTED_BY_WEAK_POOL")
+                if sig_c == "supports":
+                    sig_c = "inconclusive"
             checks["L4.cscv_pbo"] = make_check(
                 claim="low_backtest_overfitting_probability",
                 signal=sig_c,
@@ -435,11 +440,12 @@ def build_v2_checks(
                 definition_ref="L4.cscv_pbo",
                 detail_ref="details/L4.json",
                 parameters=cscv_params,
-                finding=f"pbo={pbo_v:.3f},loss={float(cscv['oos_loss_prob']):.2f}",
+                finding=("PBO_DILUTED_BY_WEAK_POOL" if "PBO_DILUTED_BY_WEAK_POOL" in rc_c
+                         else f"pbo={pbo_v:.3f},loss={float(cscv['oos_loss_prob']):.2f}"),
             )
 
         # L4.spa & L4.maxt_joint
-        spa = l4.get("hansen_spa_excess") or {}
+        spa = l4.get("hansen_spa_" + basis) or {}
         spa_params = {
             "n_boot": ana["bootstrap_samples"],
             "mean_block_len": spa.get("mean_block_len"),
@@ -506,7 +512,7 @@ def build_v2_checks(
 
             p_adj = spa.get("p_adj_candidate")
             c_t = spa.get("candidate_t_hac")
-            ne_exc = l4.get("n_eff_excess") or {}
+            ne_exc = l4.get("n_eff_" + basis) or {}
             if not _is_finite(p_adj) or not _is_finite(c_t):
                 checks["L4.maxt_joint"] = _unavail_check(
                     "candidate_survives_pool_joint_maxt_selection",
@@ -551,7 +557,7 @@ def build_v2_checks(
                 )
 
         # L4.sr_hac
-        sr_hac = l4.get("sr_hac_excess") or {}
+        sr_hac = l4.get("sr_hac_" + basis) or {}
         sr_params = {"mean_block_len": sr_hac.get("mean_block_len")}
         if sr_hac.get("status") != "ok" or not _is_finite(sr_hac.get("sr_se_hac")):
             rc_h = [str(sr_hac.get("reason") or "SR_HAC_UNAVAILABLE").upper()]
@@ -595,6 +601,21 @@ def build_v2_checks(
                 parameters=sr_params,
                 finding=f"sr={float(sr_hac['sr']):.3f},se={float(sr_hac['sr_se_hac']):.3f},p={p_h:.4f}",
             )
+
+    if basis == "abs":
+        for cid, check in checks.items():
+            if cid.startswith("L4."):
+                check["claim"] = check["claim"].replace("beating_baseline", "above_zero").replace("excess", "absolute")
+                check.setdefault("parameters", {})["basis"] = "absolute"
+    elif l4.get("paired_risk"):
+        risk = l4["paired_risk"]
+        check = checks["L4.sr_hac"]
+        check.setdefault("estimate", {})["paired_risk"] = risk
+        if risk["reason_codes"]:
+            check["reason_codes"].extend(risk["reason_codes"])
+            if check["status"]["signal"] == "supports":
+                check["status"]["signal"] = "inconclusive"
+            check["finding"] = risk["reason_codes"][0]
 
     # --- L5 ---
     l5 = layers["layer5_parameter_plateau"]
@@ -979,6 +1000,13 @@ def assemble_audit_bundle(
             blockers.append("UNKNOWN_HISTORICAL_TRIAL_COUNT")
         h_state = "needs_data" if blockers else "ready"
 
+    flags = layers["layer4_multiple_testing"].get("reason_codes", [])
+    guard_flags = [flag for flag in flags if flag in (
+        "PURE_LEVERAGE_REPLICA", "VOLATILITY_UP_NO_SHARPE_GAIN", "PBO_DILUTED_BY_WEAK_POOL",
+        "SINGULAR_SHARPE_PAIR", "ZERO_VOLATILITY")]
+    if guard_flags:
+        blockers.extend(guard_flags)
+        h_state = "needs_data"
     handoff = build_handoff(
         source="ethan-audit",
         target=target,
@@ -998,7 +1026,7 @@ def assemble_audit_bundle(
         blockers=blockers,
     )
 
-    next_actions: list[str] = []
+    next_actions: list[str] = ["review_paired_risk_and_pool"] if guard_flags else []
     if contradicted_ids:
         next_actions.append("inspect_risk_checks_with_show")
         if closed_trade_ledger or "trade_cycles" in artifacts:

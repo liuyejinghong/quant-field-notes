@@ -2,15 +2,23 @@
 
 from __future__ import annotations
 
+from array import array
+from itertools import chain
+from typing import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 import math
+import hashlib
+import heapq
+import json
+import struct
 import re
 from pathlib import Path
 from typing import Any
 
 from .records import (
     LoaderError,
+    iter_records,
     read_headers,
     read_records,
     resolve_data_path,
@@ -54,14 +62,15 @@ def to_log_return(val: float, return_type: str, context: str) -> float:
 class PeriodReturnMatrix:
     periods: list[str]
     baseline_name: str
-    baseline_log: list[float]
-    trials_log: dict[str, list[float]]
+    baseline_log: Sequence[float]
+    trials_log: dict[str, Sequence[float]]
     return_type: str
     block_labels: list[str] | None
     group_labels: list[str] | None
     return_unit: str = "decimal"
     raw_return_quantiles: dict[str, float] | None = None
     log_return_quantiles: dict[str, float] | None = None
+    standalone: bool = False
 
 
 _YM_RE = re.compile(r"^(\d{4})-(\d{1,2})$")
@@ -155,20 +164,33 @@ def _validate_contiguous_blocks(blocks: list[str] | None, path: Path) -> None:
             cur = lbl
 
 
-def _series_quantiles(vals: list[float]) -> dict[str, float]:
-    if not vals:
-        return {}
-    s = sorted(vals)
-    n = len(s)
+def _nonempty_rows(path: Path, error: str):
+    rows = iter_records(path)
+    first = next(rows, None)
+    if first is None:
+        raise LoaderError(error)
+    return chain((first,), rows)
 
-    def _q(p: float) -> float:
-        pos = p * (n - 1)
+
+def _return_quantiles(values, scale, return_type):
+    # Both transforms are monotone. Transform order statistics before interpolation.
+    n = len(values)
+    positions = {key: p * (n - 1) for key, p in (
+        ("min", 0), ("p05", .05), ("p50", .5), ("p95", .95), ("max", 1))}
+    wanted = {min(int(pos) + d, n - 1) for pos in positions.values() for d in (0, 1)}
+    # One stable external-style sort, entirely in RAM. Avoid n boxed Python floats.
+    size = 32768
+    chunks = [array("d", sorted(values[i:i + size])) for i in range(0, n, size)]
+    ordered = {i: v for i, v in enumerate(heapq.merge(*chunks)) if i in wanted}
+    raw, log = {}, {}
+    for key, pos in positions.items():
         lo = int(pos)
-        hi = min(n - 1, lo + 1)
         frac = pos - lo
-        return round(s[lo] + frac * (s[hi] - s[lo]), 6)
-
-    return {"min": _q(0.0), "p05": _q(0.05), "p50": _q(0.50), "p95": _q(0.95), "max": _q(1.0)}
+        a, b = ordered[lo], ordered[min(lo + 1, n - 1)]
+        raw[key] = round(a + frac * (b - a), 6)
+        x, y = (to_log_return(v * scale, return_type, key) for v in (a, b))
+        log[key] = round(x + frac * (y - x), 6)
+    return {"raw_return_quantiles": raw, "log_return_quantiles": log}
 
 
 def _check_row_convention(
@@ -273,9 +295,7 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
     """Load wide or long period-return matrix for baseline + trial pool."""
     path = resolve_data_path(spec["file"], base_dir)
     headers = read_headers(path)
-    rows = read_records(path)
-    if not rows:
-        raise LoaderError(f"Period returns file is empty: {path}")
+    rows = _nonempty_rows(path, f"Period returns file is empty: {path}")
 
     fmt = spec.get("format", "wide")
     return_type = spec.get("return_type", "log")
@@ -286,14 +306,15 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         raise LoaderError(f"Unsupported return_unit {return_unit!r}; expected 'decimal' or 'percent'")
     scale = 0.01 if return_unit == "percent" else 1.0
     period_col = spec.get("period_col", "period")
-    baseline_col = spec.get("baseline_col", "baseline")
+    standalone = spec.get("standalone", False)
+    baseline_col = "" if standalone else spec.get("baseline_col", "baseline")
     block_col = spec.get("block_col")
     group_col = spec.get("group_col")
 
     if fmt == "wide":
         if period_col not in headers:
             raise LoaderError(f"Missing period_col {period_col!r} in {path}")
-        if baseline_col not in headers:
+        if not standalone and baseline_col not in headers:
             raise LoaderError(f"Missing baseline_col {baseline_col!r} in {path}")
         meta_cols = {period_col, baseline_col, *_CONVENTION_COLS}
         if block_col:
@@ -319,10 +340,9 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
 
         periods: list[str] = []
         seen_periods: set[str] = set()
-        base_log: list[float] = []
-        trials_log: dict[str, list[float]] = {c: [] for c in trial_cols}
-        raw_vals: list[float] = []
-        norm_vals: list[float] = []
+        base_log = array("d")
+        trials_log = {c: array("d") for c in trial_cols}
+        raw_vals = array("d")
         blocks: list[str] | None = [] if block_col else None
         groups: list[str] | None = [] if group_col else None
 
@@ -335,20 +355,19 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                 raise LoaderError(f"Duplicate period {p!r} at row {idx} in {path}")
             seen_periods.add(p)
             periods.append(p)
-            if baseline_col not in row:
-                raise LoaderError(f"Missing baseline_col {baseline_col!r} at row {idx} in {path}")
-            b_raw = to_float(row[baseline_col], baseline_col, idx)
-            b_log = to_log_return(b_raw * scale, return_type, f"{baseline_col}[{idx}]")
-            raw_vals.append(b_raw)
-            norm_vals.append(b_log)
-            base_log.append(b_log)
+            if not standalone:
+                if baseline_col not in row:
+                    raise LoaderError(f"Missing baseline_col {baseline_col!r} at row {idx} in {path}")
+                b_raw = to_float(row[baseline_col], baseline_col, idx)
+                b_log = to_log_return(b_raw * scale, return_type, f"{baseline_col}[{idx}]")
+                raw_vals.append(b_raw)
+                base_log.append(b_log)
             for col in trial_cols:
                 if col not in row:
                     raise LoaderError(f"Missing trial column {col!r} at row {idx} in {path}")
                 t_raw = to_float(row[col], col, idx)
                 t_log = to_log_return(t_raw * scale, return_type, f"{col}[{idx}]")
                 raw_vals.append(t_raw)
-                norm_vals.append(t_log)
                 trials_log[col].append(t_log)
             if blocks is not None and block_col:
                 blocks.append(_require_nonempty_str(row, block_col, idx, path))
@@ -359,9 +378,10 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         _validate_contiguous_blocks(blocks, path)
 
         n_periods = len(periods)
-        if len(base_log) != n_periods or any(len(s) != n_periods for s in trials_log.values()):
+        if (not standalone and len(base_log) != n_periods) or any(len(s) != n_periods for s in trials_log.values()):
             raise LoaderError(f"Internal alignment mismatch while loading {path}")
 
+        del seen_periods
         return PeriodReturnMatrix(
             periods=periods,
             baseline_name=baseline_col,
@@ -371,8 +391,8 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
             block_labels=blocks,
             group_labels=groups,
             return_unit=return_unit,
-            raw_return_quantiles=_series_quantiles(raw_vals),
-            log_return_quantiles=_series_quantiles(norm_vals),
+            standalone=standalone,
+            **_return_quantiles(raw_vals, scale, return_type),
         )
 
     if fmt == "long":
@@ -399,8 +419,7 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         variants_order: list[str] = []
         variant_seen: set[str] = set()
         grid: dict[tuple[str, str], float] = {}
-        raw_vals_long: list[float] = []
-        norm_vals_long: list[float] = []
+        raw_vals_long = array("d")
         block_map: dict[str, str] = {}
         group_map: dict[str, str] = {}
 
@@ -415,7 +434,6 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
             raw_v = to_float(row[return_col], return_col, idx)
             val = to_log_return(raw_v * scale, return_type, f"{v}@{p}")
             raw_vals_long.append(raw_v)
-            norm_vals_long.append(val)
             if p not in period_seen:
                 period_seen.add(p)
                 periods_order.append(p)
@@ -437,7 +455,7 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
                 group_map[p] = g_lbl
 
         _validate_monotonic_periods(periods_order, path)
-        if baseline_col not in variant_seen:
+        if not standalone and baseline_col not in variant_seen:
             raise LoaderError(f"Baseline variant {baseline_col!r} not found in long table {path}")
         trial_names = (
             explicit_trials
@@ -447,25 +465,27 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
         if not trial_names:
             raise LoaderError(f"No non-baseline trial variants found in long table {path}")
 
-        base_log = []
-        trials_log = {t: [] for t in trial_names}
+        base_log = array("d")
+        trials_log = {t: array("d") for t in trial_names}
         for p in periods_order:
-            if (p, baseline_col) not in grid:
+            if not standalone and (p, baseline_col) not in grid:
                 raise LoaderError(f"Missing baseline return for period {p!r} in {path}")
-            base_log.append(grid[(p, baseline_col)])
+            if not standalone:
+                base_log.append(grid[(p, baseline_col)])
             for t in trial_names:
                 if (p, t) not in grid:
                     raise LoaderError(f"Missing return for variant {t!r} at period {p!r} in {path}")
                 trials_log[t].append(grid[(p, t)])
 
         n_periods = len(periods_order)
-        if len(base_log) != n_periods or any(len(s) != n_periods for s in trials_log.values()):
+        if (not standalone and len(base_log) != n_periods) or any(len(s) != n_periods for s in trials_log.values()):
             raise LoaderError(f"Internal alignment mismatch while loading {path}")
 
         blocks_long = [block_map[p] for p in periods_order] if block_col else None
         _validate_contiguous_blocks(blocks_long, path)
         groups_long = [group_map[p] for p in periods_order] if group_col else None
 
+        del grid, period_seen
         return PeriodReturnMatrix(
             periods=periods_order,
             baseline_name=baseline_col,
@@ -475,11 +495,96 @@ def load_period_returns(spec: dict[str, Any], base_dir: Path) -> PeriodReturnMat
             block_labels=blocks_long,
             group_labels=groups_long,
             return_unit=return_unit,
-            raw_return_quantiles=_series_quantiles(raw_vals_long),
-            log_return_quantiles=_series_quantiles(norm_vals_long),
+            standalone=standalone,
+            **_return_quantiles(raw_vals_long, scale, return_type),
         )
 
     raise LoaderError(f"Unsupported period_returns format {fmt!r}; expected 'wide' or 'long'")
+
+
+def load_trial_ledger(spec: dict, base_dir: Path, matrix: PeriodReturnMatrix) -> dict:
+    """Hash canonical, aligned log decimals. Never mix windows or unverified hashes."""
+    path = resolve_data_path(spec["file"], base_dir)
+    if path.suffix.lower() != ".jsonl":
+        raise LoaderError("trial_ledger must be JSONL")
+    def fingerprint(values):
+        h = hashlib.sha256()
+        for value in values:
+            h.update(struct.pack(">d", value or 0.0))
+        return h.hexdigest()
+
+    def read_trial(line, lineno):
+        try:
+            row = json.loads(line)
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise LoaderError(f"Invalid trial_ledger JSONL at line {lineno}") from exc
+        if not isinstance(row, dict) or row.get("periods") != matrix.periods:
+            raise LoaderError(f"trial_ledger row {lineno}: incompatible periods")
+        kind, unit = row.get("return_type"), row.get("return_unit")
+        if kind not in ("simple", "log") or unit not in ("decimal", "percent"):
+            raise LoaderError(f"trial_ledger row {lineno}: invalid return_type/return_unit")
+        values = row.get("returns")
+        if not isinstance(values, list) or len(values) != len(matrix.periods):
+            raise LoaderError(f"trial_ledger row {lineno}: invalid returns vector")
+        scale = .01 if unit == "percent" else 1.
+        logs = array("d", (to_log_return(to_float(v, "returns", lineno) * scale, kind, "trial_ledger")
+                            for v in values))
+        digest = fingerprint(logs)
+        if "sha256" in row and row["sha256"] != digest:
+            raise LoaderError(f"trial_ledger row {lineno}: return fingerprint mismatch")
+        return logs, digest, (kind, unit)
+
+    # Percent and log conversions may round by a few ULPs. Index by the
+    # largest magnitude's binary64 rank, then verify every period. Only
+    # cross-convention matches get this tolerance. Never round signed hashes.
+    def peak_rank(values):
+        return struct.unpack(">Q", struct.pack(">d", max(map(abs, values), default=0.)))[0]
+
+    seen = set()
+    by_peak = {}
+    for name, col in matrix.trials_log.items():
+        digest = fingerprint(col)
+        if digest not in seen:
+            by_peak.setdefault(peak_rank(col), []).append(((matrix.return_type, matrix.return_unit), name))
+            seen.add(digest)
+    pool = total = len(seen)
+
+    def duplicate(handle, logs, convention, peak):
+        for key in range(peak - 4, peak + 5):
+            for prior, source in by_peak.get(key, ()):
+                if prior == convention:
+                    continue
+                if isinstance(source, tuple):
+                    offset, lineno = source
+                    handle.seek(offset)
+                    other = read_trial(handle.readline(), lineno)[0]
+                else:
+                    other = matrix.trials_log[source]
+                if all(abs(a-b) <= 4 * min(math.ulp(a), math.ulp(b)) for a, b in zip(logs, other)):
+                    return True
+        return False
+
+    # Retain only offsets for historical trials, not a second in-memory matrix.
+    rows = 0
+    with path.open("rb") as stream, path.open("rb") as lookup:
+        offset = 0
+        for lineno, line in enumerate(stream, 1):
+            start, offset = offset, offset + len(line)
+            if not line.strip():
+                continue
+            rows += 1
+            logs, digest, convention = read_trial(line, lineno)
+            if digest in seen:
+                continue
+            seen.add(digest)
+            peak = peak_rank(logs)
+            if not duplicate(lookup, logs, convention, peak):
+                by_peak.setdefault(peak, []).append((convention, (start, lineno)))
+                total += 1
+    if not rows:
+        raise LoaderError("Empty trial_ledger")
+    return {"rows": rows, "pool_unique": pool, "new_unique": total - pool,
+            "N_total": total, "duplicate_rows": rows + pool - total}
 
 
 def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
@@ -500,9 +605,7 @@ def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
     if "file" in spec:
         path = resolve_data_path(spec["file"], base_dir)
         headers = read_headers(path)
-        rows = read_records(path)
-        if not rows:
-            raise LoaderError(f"Trade cycles file is empty: {path}")
+        rows = _nonempty_rows(path, f"Trade cycles file is empty: {path}")
         b_col = spec.get("baseline_col", "baseline_ret")
         c_col = spec.get("candidate_col", "candidate_ret")
         b_eq_col = spec.get("baseline_equity_col")
@@ -576,9 +679,7 @@ def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
 
     def _index_file(path: Path) -> tuple[dict[str, tuple[float, float]], dict[str, str]]:
         headers = read_headers(path)
-        recs = read_records(path)
-        if not recs:
-            raise LoaderError(f"Trade cycles file is empty: {path}")
+        recs = _nonempty_rows(path, f"Trade cycles file is empty: {path}")
         if id_col not in headers:
             raise LoaderError(f"Missing id_col {id_col!r} in {path}")
         if ret_col not in headers:
@@ -673,9 +774,7 @@ def load_trade_cycles(spec: dict[str, Any], base_dir: Path) -> TradeCycleTable:
 def load_param_grid(spec: dict[str, Any], base_dir: Path) -> ParamGridData:
     """Load 1D/2D+ parameter grid table for Layer 5 plateau and cliff checks."""
     path = resolve_data_path(spec["file"], base_dir)
-    rows = read_records(path)
-    if not rows:
-        raise LoaderError(f"Parameter grid file is empty: {path}")
+    rows = _nonempty_rows(path, f"Parameter grid file is empty: {path}")
     param_cols = list(spec["param_cols"])
     if not param_cols or len(set(param_cols)) != len(param_cols):
         raise LoaderError(f"param_cols must be a non-empty list without duplicates ({path})")
@@ -720,9 +819,7 @@ def load_friction_stress(spec: dict[str, Any], base_dir: Path) -> FrictionStress
     """Load execution friction / cost stress perturbation table."""
     path = resolve_data_path(spec["file"], base_dir)
     headers = read_headers(path)
-    rows = read_records(path)
-    if not rows:
-        raise LoaderError(f"Friction stress file is empty: {path}")
+    rows = _nonempty_rows(path, f"Friction stress file is empty: {path}")
     mult_col = spec.get("multiplier_col", "multiplier")
     metric_col = spec.get("metric_col", "metric")
     base_col = spec.get("baseline_metric_col")
@@ -779,9 +876,7 @@ def load_transfer_matrix(spec: dict[str, Any], base_dir: Path) -> TransferData:
     """Load untouched cross-domain / cross-asset transferability table."""
     path = resolve_data_path(spec["file"], base_dir)
     headers = read_headers(path)
-    rows = read_records(path)
-    if not rows:
-        raise LoaderError(f"Transfer matrix file is empty: {path}")
+    rows = _nonempty_rows(path, f"Transfer matrix file is empty: {path}")
     domain_col = spec.get("domain_col", "domain")
     cand_col = spec.get("candidate_col", "candidate_metric")
     base_col = spec.get("baseline_col")

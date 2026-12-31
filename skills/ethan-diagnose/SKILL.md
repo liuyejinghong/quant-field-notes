@@ -17,6 +17,10 @@ description: Run pure-stdlib trade loss forensics when the user has a closed-tra
 - **配置文件或已确认草稿执行**：
   `python3 "<skill-dir>/scripts/trade_autopsy.py" run --config CFG --out out/run --brief`（或 `--draft out/draft.json`；保留旧 `--config CFG --json J --markdown M` 兼容）。
 
+4. 在线可加 `--online`，不足 150 笔跳过 M6。默认 30 笔，配置可设 `analysis.meta_online_min_samples`。
+5. 用 `inputs.trades.metadata_cols` 映射 `target_qty`、`qty_step`、`liquidity`（maker/taker）和 `be_swept`。参考账本同样映射角色，费用与资金费须声明单位及正负。
+6. M1 细账列出首个极值柱收盘耗秒、净名义收益/MFE、全分位。启用 `analysis.derived_features.enabled` 按入场前趋势分窗。右尾税仅比较触及首盈、有保本扫出标记、同 ID 同入场的原规则参考单。
+
 ## 2. 按需下钻与指标溯源
 
 - 优先只读 `--brief`（`out/run/brief.json`），按三维正交状态逐项解读：`signal`（`supports|contradicts|inconclusive|null`）、`coverage`（`full|partial|unavailable`）、`evidence`（`none|descriptive|exploratory|confirmatory`）。

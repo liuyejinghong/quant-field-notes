@@ -62,6 +62,7 @@ def cscv_pbo(
     max_cscv_splits: int = 20000,
     strict_cscv_budget: bool = False,
     seed: int = 42,
+    _screen: bool = True,
 ) -> dict[str, Any]:
     """Combinatorially Symmetric Cross-Validation (Bailey et al. 2014/2017).
 
@@ -123,12 +124,12 @@ def cscv_pbo(
             "M_strategies": m_total,
         }
 
-    purged_all: list[list[list[float]]] = []
+    purged_all: list[list[Sequence[float]]] = []
     for blk in blocks:
         if purge_bars > 0:
-            purged_all.append([list(col[purge_bars:-purge_bars]) for col in blk])
+            purged_all.append([col[purge_bars:-purge_bars] for col in blk])
         else:
-            purged_all.append([list(col) for col in blk])
+            purged_all.append(list(blk))
 
     active_idx: list[int] = []
     excluded_degenerate: list[str] = []
@@ -325,6 +326,27 @@ def cscv_pbo(
             "oos_positive_rate": per_strat_oos_pos[m] / n_splits,
         }
 
+    # Sensitivity only: a hindsight screen must never replace the original PBO.
+    screen = None
+    if _screen:
+        weak = {name for name, row in per_trial.items()
+                if row["is_winner_splits"] == 0 and row["oos_positive_rate"] <= .05}
+        keep = [i for i in active_idx if strategy_names[i] not in weak]
+        if weak and len(keep) < 2:
+            screen = {"excluded": sorted(weak), "remaining_active": len(keep),
+                      "pbo_filtered": None, "delta": None, "warning": True,
+                      "reason": "insufficient_active_after_pruning",
+                      "rule": "no_IS_wins_and_OOS_positive_rate_le_0.05"}
+        elif weak:
+            clean = cscv_pbo([[blk[i] for i in keep] for blk in blocks],
+                             [strategy_names[i] for i in keep], metric=metric, purge_bars=purge_bars,
+                             max_cscv_splits=max_cscv_splits, strict_cscv_budget=strict_cscv_budget,
+                             seed=seed, _screen=False)
+            delta = clean["pbo"] - pbo_le
+            screen = {"excluded": sorted(weak), "remaining_active": len(keep),
+                      "pbo_filtered": clean["pbo"], "delta": delta,
+                      "warning": delta >= .10, "rule": "no_IS_wins_and_OOS_positive_rate_le_0.05"}
+
     top_winners = sorted(
         [(active_names[m], winner_counts[m]) for m in range(m_strats) if winner_counts[m] > 0],
         key=lambda item: (-item[1], item[0]),
@@ -349,6 +371,7 @@ def cscv_pbo(
         "degenerate_split_cells": degenerate_split_cells,
         "n_splits": n_splits,
         "pbo": pbo_le,
+        "pool_sensitivity": screen,
         "pbo_strict_lt_half": pbo_lt,
         "median_oos_rank": _median(sorted(rel_ranks)),
         "mean_oos_rank": math.fsum(rel_ranks) / n_splits,

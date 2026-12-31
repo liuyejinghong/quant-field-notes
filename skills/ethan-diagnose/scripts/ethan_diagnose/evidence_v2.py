@@ -747,9 +747,13 @@ def assemble_v2_envelope(
     if m7_trade_buckets is not None:
         m7_detail["volatility_trade_buckets"] = m7_trade_buckets
 
+    m1_detail = m1
+    if "excursions" in m1:
+        m1 = {**m1, "excursions": {k: v for k, v in m1["excursions"].items()
+                                   if k not in ("observations", "observation_columns")}}
     details: dict[str, Any] = {
         "M0": {"hygiene": hyg, "economics": eco, "reconciliation": rec},
-        "M1": m1,
+        "M1": m1_detail,
         "M2": m2,
         "M3": m3,
         "M4": m4,

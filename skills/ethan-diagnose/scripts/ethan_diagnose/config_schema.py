@@ -188,6 +188,7 @@ _ANALYSIS_DEFAULTS: dict[str, Any] = {
     "embargo_pct": 0.01,
     "meta_l2_reg": 1.0,
     "meta_min_samples": 30,
+    "meta_online_min_samples": 0,
     "meta_min_class_count": 8,
     "meta_min_slice_samples": 15,
     "meta_label_mode": "net_above_deadband",
@@ -641,11 +642,15 @@ def validate_config_dict(raw: Any) -> dict[str, Any]:
         ("min_rule_trades", 1),
         ("mda_repeats", 1),
         ("meta_min_samples", 10),
+        ("meta_online_min_samples", 0),
         ("meta_min_class_count", 2),
         ("meta_min_slice_samples", 10),
         ("seed", 0),
     ):
         analysis[k] = _as_int(analysis[k], f"analysis.{k}", mv)
+    if not analysis["meta_online_min_samples"]:
+        # Leave the default resolved config and its fingerprint unchanged.
+        analysis.pop("meta_online_min_samples")
     analysis["anchor_stop_reasons"] = _as_str_list(analysis["anchor_stop_reasons"], "analysis.anchor_stop_reasons")
     analysis["reverse_exit_reasons"] = _as_str_list(analysis["reverse_exit_reasons"], "analysis.reverse_exit_reasons")
     analysis["m4_pool_domains"] = _as_bool(analysis["m4_pool_domains"], "analysis.m4_pool_domains")

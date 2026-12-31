@@ -21,7 +21,8 @@ description: Run a 6-layer pure-stdlib backtest overfitting audit when the user 
      --return-type log --return-unit decimal --periods-per-year 252 \
      --out out/audit-run --brief
    ```
-   默认 `--profile core`；需绝对收益灵敏度与 Jacobi 谱熵时加 `--profile extended`；需离线完整定义时加 `--include-definitions`。
+   默认 `core`，`--profile extended` 加绝对收益与谱熵，`--include-definitions` 附定义。无基线用 `--standalone` 替换 `--baseline B`，仅作绝对检验，L1–3 缺证。
+   可加 `--trial-ledger trial_ledger.jsonl`。每行含同窗字符串数组 `periods`、`return_type`、`return_unit`、等长 `returns`，允许逐行混用 simple/log 和 percent/decimal，转成对数小数收益后按指纹跨池去重，声明次数更高时从高。
 3. **免重跑下钻与查公式**：
    - `python3 "<skill-dir>/scripts/overfit_guard.py" show out/audit-run --check L4`
    - `python3 "<skill-dir>/scripts/overfit_guard.py" show out/audit-run --exceptions --limit 10`
@@ -31,7 +32,8 @@ description: Run a 6-layer pure-stdlib backtest overfitting audit when the user 
 
 - 优先读 `brief.json`，逐项区分三维正交状态：`signal`（supports/contradicts/inconclusive/null）、`coverage`（full/partial/unavailable）、`evidence`（none/descriptive/exploratory/confirmatory）。
 - **诚实边界**：`holdout_status="touched"` 强制将 L2 降为 `descriptive`；缺历史试错账本时标 `observed_pool_only`；高 p 值仅代表 `inconclusive`，不得宣称“无过拟合”。
-- 交付三段式结论：(1) 六层与原子 check 状态总览，(2) 最致命 1–2 个风险层及证据/局限，(3) 下一步动作。
+- 先看 L4 的 `paired_risk` 等波 HAC、Memmel 改善单侧 p 与 Ledoit–Wolf 区间。纯放大直接拦截。波动增逾 5%（相关≥0.98 时逾 2%）且单侧 p≥0.05 也拦截。剔除陪跑后不足两列或 PBO 上升至少 0.10 时告警，保留原 PBO。
+- 交付六层状态、最严重的 1–2 项风险与证据限制、下一步动作。
 
 ## 套件交接
 

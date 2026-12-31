@@ -8,6 +8,8 @@ separately (kurtosis_raw - 3.0).
 
 from __future__ import annotations
 
+from array import array
+
 import math
 from typing import Any, Sequence
 
@@ -398,7 +400,7 @@ def effective_num_trials(
                 f"All trial columns must have equal length; col[0]={expected_len}, col[{idx}]={len(col)}"
             )
 
-    standardized: list[list[float]] = []
+    standardized: list[array] = []
     active_indices: list[int] = []
     degenerate_indices: list[int] = []
     for idx, col in enumerate(columns):
@@ -413,7 +415,7 @@ def effective_num_trials(
         m2 = ss / n
         if sd > ZERO_STD_TOL and m2 > ZERO_VAR_TOL:
             inv_norm = 1.0 / math.sqrt(ss)
-            standardized.append([u * inv_norm for u in xc])
+            standardized.append(array("d", (u * inv_norm for u in xc)))
             active_indices.append(idx)
         else:
             degenerate_indices.append(idx)

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from array import array
 from typing import Any, Mapping
+
+from .records import to_optional_bool
 
 from .io_loaders import BarSeries, TradeRecord
 from .stats_core import mean, quantile
@@ -25,13 +28,60 @@ _compute_atr_series = compute_atr_series
 _favorable_adverse = favorable_adverse
 
 
-def _quantiles_pct(values: list[float]) -> dict[str, float | None]:
-    if not values:
-        return {"p25": None, "p50": None, "p75": None}
-    return {
-        k: round((q_val) * 100.0, 3) if (q_val := quantile(values, q)) is not None else None
-        for k, q in (("p25", 0.25), ("p50", 0.50), ("p75", 0.75))
-    }
+def _quantiles_pct(values, *, scale=100.0, full=False):
+    ordered = sorted(values)
+    def at(p):
+        if not ordered:
+            return None
+        pos = (p / 100.) * (len(ordered) - 1)
+        lo = int(pos)
+        frac = pos - lo
+        v = ordered[lo] * (1 - frac) + ordered[min(lo + 1, len(ordered)-1)] * frac
+        return round(v * scale, 3 if scale == 100 else 9)
+
+    return {f"p{p}": at(p) for p in (range(101) if full else (5, 10, 25, 50, 75, 90, 95))}
+
+
+def _first_extrema(t, idx, window, mfe, mae):
+    # First bar containing the extremum. Its close is the first observable time.
+    def elapsed(series, target):
+        for i in range(window.i0, window.i1):
+            if series[i] == target:
+                return (idx.bar_close_ns(i) - t.entry_ns) / NS_PER_SEC
+        return None
+
+    hi = elapsed(idx.high, window.hi)
+    lo = elapsed(idx.low, window.lo)
+    fav, adv = (hi, lo) if t.side > 0 else (lo, hi)
+    return (fav if mfe else 0.), (adv if mae else 0.)
+
+
+def right_tail_decomposition(trades, reference):
+    """Paired counterfactual, never infer the unobserved original exit from live MFE."""
+    groups = {name: [] for name in ("rev", "shake", "big")}
+    base = {(t.domain, t.trade_id): t for t in reference or ()}
+    eligible = 0
+    for t in trades:
+        if t.tp_reached is not True:
+            continue
+        eligible += 1
+        ref = base.get((t.domain, t.trade_id))
+        if (ref is None or ref.entry_ns != t.entry_ns or ref.side != t.side or
+                ref.entry_price != t.entry_price or ref.return_basis != t.return_basis or
+                ref.tp_reached is False or t.return_basis == "unknown" or
+                (ref.return_basis == "margin_net" and (ref.leverage is None or ref.leverage != t.leverage))):
+            continue
+        swept = to_optional_bool(t.metadata.get("be_swept"))
+        if swept is None or ref.ret == 0 or (ref.ret < 0 and not swept):
+            continue
+        name = "rev" if ref.ret < 0 else ("shake" if swept else "big")
+        groups[name].append(t.ret - ref.ret)
+    count = sum(map(len, groups.values()))
+    return {"eligible": eligible, "paired": count, "unclassified": eligible - count,
+            "coverage": "unavailable" if not count else ("full" if count == eligible else "partial"),
+            **{"p_" + key: len(g)/count if count else None for key, g in groups.items()},
+            "net_delta_contributions": {key: sum(g)/count if count else None for key, g in groups.items()},
+            "mean_net_delta": sum(map(sum, groups.values()))/count if count else None}
 
 
 def run_wick_sweep_audit(
@@ -277,6 +327,7 @@ def run_mae_mfe_taxonomy(
     reclaimed_ids: set[Any],
     analysis: dict[str, Any],
     thresholds: dict[str, float],
+    *, derived=None,
 ) -> dict[str, Any]:
     """M1: John Sweeney (1985/1996) intrabar MAE/MFE loss taxonomy with strict boundary & cap guards."""
     has_precomputed = any(t.mae is not None and t.mfe is not None for t in trades)
@@ -328,7 +379,13 @@ def run_mae_mfe_taxonomy(
         "no_overlap": 0,
     }
 
+    all_mfe, all_mae, captures = array("d"), array("d"), array("d")
+    times_f, times_a = array("d"), array("d")
+    by_slice = {}
+    observations = []
+    align = derived.feature_names.index("trend_alignment") if derived is not None else None
     for t in trades:
+        wres = None
         mfe, mae = t.mfe, t.mae
         fidx = fine_idx.get(t.domain)
         if mfe is not None and mae is not None:
@@ -354,6 +411,33 @@ def run_mae_mfe_taxonomy(
             continue
 
         computed_trades += 1
+        all_mfe.append(mfe)
+        all_mae.append(mae)
+        capture = t.ret / mfe if mfe > 0 and t.return_basis == "notional_net" else None
+        if capture is not None:
+            captures.append(capture)
+        row = derived.lookup(t.domain, t.trade_id) if derived is not None else None
+        value = row[align] if row is not None else None
+        regime = "unknown" if value is None else ("trend" if value > .5 else "counter" if value < -.5 else "mixed")
+        key = ("long" if t.side > 0 else "short") + ":" + regime
+        stats = by_slice.setdefault(key, [0, 0., 0., 0., 0, 0.])
+        stats[0] += 1
+        stats[1] += mfe
+        stats[2] += mae
+        stats[3] += t.ret
+        if capture is not None:
+            stats[4] += 1
+            stats[5] += capture
+        tf = ta = None
+        if wres is None and fidx is not None:
+            observed = fidx.query_window(t.entry_ns, t.exit_ns, require_exact_boundary=True)
+            if observed.status == "ok" and favorable_adverse(t.side, t.entry_price, observed.hi, observed.lo) == (mfe, mae):
+                wres = observed
+        if wres is not None:
+            tf, ta = _first_extrema(t, fidx, wres, mfe, mae)
+            times_f.append(tf)
+            times_a.append(ta)
+        observations.append([t.domain, t.trade_id, tf, ta, capture])
         # P0-12: Winners strictly require ret > deadband (exclude flat / deadband trades)
         if t.ret > deadband:
             win_mfes.append(mfe)
@@ -435,6 +519,17 @@ def run_mae_mfe_taxonomy(
             "excluded_by_window_status": excluded_by_status,
             "taxonomy": {},
         }
+    excursions = {
+        "mfe_pct": _quantiles_pct(all_mfe, full=True), "mae_pct": _quantiles_pct(all_mae, full=True),
+        "time_basis": "first_extreme_bar_close_since_entry_seconds", "timed_n": len(times_f),
+        "time_to_mfe_s": _quantiles_pct(times_f, scale=1), "time_to_mae_s": _quantiles_pct(times_a, scale=1),
+        "mfe_capture_ratio": _quantiles_pct(captures, scale=1), "capture_n": len(captures),
+        "by_side_regime": {name: {"n": n, "mean_mfe": f/n, "mean_mae": a/n, "mean_net": r/n,
+                                  "capture_n": k, "mean_capture": c/k if k else None}
+                           for name, (n, f, a, r, k, c) in by_slice.items()},
+        "observation_columns": ["domain", "trade_id", "time_to_mfe_s", "time_to_mae_s", "mfe_capture_ratio"],
+        "observations": observations,
+    }
     if total_losers == 0:
         if raw_losers > 0:
             return {
@@ -442,6 +537,7 @@ def run_mae_mfe_taxonomy(
                 "reason": f"{raw_losers} losing trades exist, but none had computable MAE/MFE coverage",
                 "total_trades": len(trades),
                 "computed_trades": computed_trades,
+                "excursions": excursions,
                 "coverage_rate": coverage_rate,
                 "raw_losing_trades": raw_losers,
                 "losing_trades": 0,
@@ -455,6 +551,7 @@ def run_mae_mfe_taxonomy(
             "status": "clear",
             "total_trades": len(trades),
             "computed_trades": computed_trades,
+            "excursions": excursions,
             "coverage_rate": coverage_rate,
             "raw_losing_trades": 0,
             "losing_trades": 0,
@@ -509,6 +606,7 @@ def run_mae_mfe_taxonomy(
         "status": status,
         "total_trades": len(trades),
         "computed_trades": computed_trades,
+        "excursions": excursions,
         "coverage_rate": coverage_rate,
         "raw_losing_trades": raw_losers,
         "losing_trades": total_losers,

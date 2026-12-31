@@ -50,7 +50,7 @@ from ethan_diagnose.modules_accounting import (  # noqa: E402
     run_hygiene_filter,
     run_reference_reconciliation,
 )
-from ethan_diagnose.modules_price import run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
+from ethan_diagnose.modules_price import right_tail_decomposition, run_edge_ratio, run_mae_mfe_taxonomy, run_wick_sweep_audit  # noqa: E402
 from ethan_diagnose.modules_regime import derive_standard_features, run_regime_and_period_attribution  # noqa: E402
 from ethan_diagnose.modules_sequence import run_loss_clustering, run_whipsaw_attribution  # noqa: E402
 from ethan_diagnose.records import LoaderError, atomic_write_text, dump_strict_json  # noqa: E402
@@ -103,6 +103,9 @@ def run_autopsy(
         if "reference_trades" in inputs
         else None
     )
+    # Finish ledger-only bootstrap before materializing the OHLCV and derived series.
+    trades, hygiene_out = run_hygiene_filter(raw_trades, hygiene_cfg)
+    m4 = run_loss_clustering(trades, analysis, thresholds)
     fine_bars = load_ohlcv(inputs["ohlcv_fine"], base_dir, "inputs.ohlcv_fine") if "ohlcv_fine" in inputs else None
     anchor_bars = load_ohlcv(inputs["ohlcv_anchor"], base_dir, "inputs.ohlcv_anchor") if "ohlcv_anchor" in inputs else None
 
@@ -113,7 +116,6 @@ def run_autopsy(
     anchor_atr_by_domain = {dom: compute_atr_series(bidx, atr_period) for dom, bidx in anchor_idx.items()}
 
     # M0: Hygiene -> Economics -> Reference Reconciliation
-    trades, hygiene_out = run_hygiene_filter(raw_trades, hygiene_cfg)
     economics_out = run_economics_breakdown(trades, analysis)
     recon_out, _ = run_reference_reconciliation(trades, ref_trades, recon_cfg)
 
@@ -129,9 +131,9 @@ def run_autopsy(
     meta_features = user_features if user_features is not None else (derived_table if df_cfg.get("feed_meta") else None)
 
     m3, reclaimed_ids = run_wick_sweep_audit(trades, anchor_idx, fine_idx, analysis, thresholds, return_domain_keys=True)
-    m1 = run_mae_mfe_taxonomy(trades, fine_idx, reclaimed_ids, analysis, thresholds)
+    m1 = run_mae_mfe_taxonomy(trades, fine_idx, reclaimed_ids, analysis, thresholds, derived=derived_table)
+    m1["right_tail"] = right_tail_decomposition(trades, ref_trades)
     m2 = run_edge_ratio(trades, fine_idx, anchor_idx, analysis, thresholds, atr_by_domain=anchor_atr_by_domain)
-    m4 = run_loss_clustering(trades, analysis, thresholds)
     m5 = run_whipsaw_attribution(trades, fine_idx, analysis, thresholds)
     m6 = run_meta_labeling(trades, meta_features, analysis, thresholds, return_all_features=True)
     m7 = run_regime_and_period_attribution(trades, anchor_idx, derived_table, derived_meta, analysis, report_cfg)
@@ -241,6 +243,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--bar-seconds-anchor", dest="bar_seconds_anchor", type=float, help="Zero-TOML anchor bar seconds.")
     p_run.add_argument("--project-name", dest="project_name", help="Zero-TOML optional project name.")
     p_run.add_argument("--out", dest="out_dir", help="Output directory for 3-tier bundle (brief/report/handoff/details).")
+    p_run.add_argument("--online", action="store_true", help="Skip M6 below 150 trades")
     p_run.add_argument("--brief", action="store_true", help="Print compact brief.json to stdout.")
     p_run.add_argument("--profile", choices=["core", "extended"], default="core", help="Execution profile (default: core).")
     p_run.add_argument("--include-definitions", action="store_true", help="Write definitions.json and embed definitions in report.")
@@ -345,6 +348,8 @@ def _handle_run(args: argparse.Namespace) -> int:
             bar_seconds_anchor=args.bar_seconds_anchor,
         )
 
+    if args.online:
+        config["analysis"]["meta_online_min_samples"] = max(150, config["analysis"].get("meta_online_min_samples", 0))
     if args.validate_only:
         # Validate trade/OHLCV/feature loading fail-closed without executing heavy statistics
         trades = load_trades(config["inputs"]["trades"], base_dir, "inputs.trades")

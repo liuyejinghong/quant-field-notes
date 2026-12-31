@@ -67,7 +67,9 @@ _PROVENANCE_DEFAULTS: dict[str, Any] = {
     "closed_trade_ledger": None,
 }
 _INPUT_SECTIONS = {
+    "trial_ledger": {"file"},
     "period_returns": {
+        "standalone",
         "file",
         "format",
         "return_type",
@@ -234,6 +236,10 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
         _reject_unknown_keys(spec, _INPUT_SECTIONS[sec_name], f"inputs.{sec_name}")
         if sec_name == "period_returns":
             _check_nonempty_str(spec.get("file"), "[inputs.period_returns].file")
+            if not isinstance(spec.get("standalone", False), bool):
+                raise ConfigError("standalone must be boolean")
+            if spec.get("standalone") and spec.get("baseline_col"):
+                raise ConfigError("standalone conflicts with baseline_col")
             fmt = spec.get("format", "wide")
             if fmt not in ("wide", "long"):
                 raise ConfigError(
@@ -268,7 +274,7 @@ def _validate_inputs(raw_inputs: dict[str, Any]) -> dict[str, Any]:
                         field="inputs.period_returns.trial_cols",
                     )
                 seen_t: set[str] = set()
-                base_col = spec.get("baseline_col", "baseline")
+                base_col = "" if spec.get("standalone") else spec.get("baseline_col", "baseline")
                 meta_cols = {
                     spec.get("period_col", "period"),
                     base_col,
@@ -441,6 +447,10 @@ def validate_config_dict(raw: Any) -> dict[str, Any]:
         raise ConfigError("Missing required [inputs] section", field="inputs")
     inputs = _validate_inputs(_require_mapping(root["inputs"], "inputs"))
 
+    if "trial_ledger" in inputs and "period_returns" not in inputs:
+        raise ConfigError("trial_ledger requires period_returns")
+    if inputs.get("period_returns", {}).get("standalone") and (project.get("baseline") or "trade_cycles" in inputs):
+        raise ConfigError("standalone cannot specify a baseline or paired trades")
     provenance = _validate_provenance(root.get("provenance"))
 
     analysis = dict(_ANALYSIS_DEFAULTS)

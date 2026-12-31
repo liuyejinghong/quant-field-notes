@@ -295,6 +295,8 @@ def resolve_zero_toml_to_config(
     candidate: str | None,
     baseline: str | None,
     trials_prefix: str | None,
+    standalone: bool = False,
+    trial_ledger: Path | None = None,
     return_type: str | None,
     return_unit: str | None,
     periods_per_year: float | None,
@@ -342,7 +344,7 @@ def resolve_zero_toml_to_config(
             code="MISSING_PERIODS_PER_YEAR",
             field="analysis.periods_per_year",
         )
-    if not baseline:
+    if not baseline and not standalone:
         raise ConfigError(
             "Zero-TOML mode requires explicit --baseline column/variant name",
             code="MISSING_BASELINE",
@@ -360,6 +362,11 @@ def resolve_zero_toml_to_config(
     }
 
     extra_assumptions: dict[str, Any] = {"schema": schema}
+    if standalone:
+        if baseline:
+            raise ConfigError("--standalone conflicts with --baseline")
+        del pr_spec["baseline_col"]
+        pr_spec["standalone"] = True
     if trials_prefix is not None:
         if fmt != "wide":
             raise ConfigError(
@@ -387,6 +394,8 @@ def resolve_zero_toml_to_config(
         }
 
     inputs: dict[str, Any] = {"period_returns": pr_spec}
+    if trial_ledger is not None:
+        inputs["trial_ledger"] = {"file": str(trial_ledger.resolve())}
     if trades_file is not None:
         t_unit = trade_return_unit or return_unit
         inputs["trade_cycles"] = {

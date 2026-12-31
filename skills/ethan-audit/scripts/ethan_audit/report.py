@@ -168,20 +168,22 @@ def render_markdown(report: dict[str, Any]) -> str:
 
     # L4
     l4 = layers["layer4_multiple_testing"]
+    basis = "abs" if l4.get("standalone") else "excess"
     if l4["signal"] != "unavailable":
         lines.extend(["", "## L4 多重检验（DSR / Sharpe HAC / CSCV-PBO / SPA / 联合 maxT）", ""])
-        ne = l4["n_eff_excess"]
+        label = "绝对" if basis == "abs" else "超额"
+        ne = l4["n_eff_" + basis]
         cm = l4["candidate_moments_abs"]
         primary_key = l4.get("primary_dsr_scenario", "pool_raw_M")
-        dsr_primary_exc = l4["dsr_scenarios"][primary_key]["excess"]
+        dsr_primary_exc = l4["dsr_scenarios"][primary_key][basis]
         boot = l4["stationary_bootstrap_paired"]
-        spa = l4["hansen_spa_excess"]
-        sr_hac = l4.get("sr_hac_excess", {})
+        spa = l4["hansen_spa_" + basis]
+        sr_hac = l4.get("sr_hac_" + basis, {})
 
         ent_txt = f" / 熵={_fmt(ne.get('n_eff_entropy'), '.2f')}" if ne.get("spectral_computed") else ""
         lines.append(
             f"- 试验池：{l4['pool_size']} 个候选，范围 `{l4.get('claim_scope', 'observed_pool_only')}`；"
-            f"超额 PR={_fmt(ne['n_eff_pr'], '.2f')}{ent_txt} / 均相关={_fmt(ne['avg_offdiag_corr'], '.3f')} / 最小相关={_fmt(ne.get('min_offdiag_corr'), '.3f')}"
+            f"{label} PR={_fmt(ne['n_eff_pr'], '.2f')}{ent_txt} / 均相关={_fmt(ne['avg_offdiag_corr'], '.3f')} / 最小相关={_fmt(ne.get('min_offdiag_corr'), '.3f')}"
         )
         lines.append(
             f"- 候选年化夏普：朴素 {_fmt(cm.get('sr_ann_naive'), '.2f')} vs Lo(2002) {_fmt(cm.get('sr_ann_lo2002'), '.2f')}（{cm.get('lo_status', 'ok')}）；"
@@ -189,12 +191,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         )
         lines.append(
             f"- DSR（主场景 `{primary_key}`，N={_fmt(dsr_primary_exc['n_trials'], '.1f')}）："
-            f"超额 DSR={_fmt(dsr_primary_exc['dsr'], '.4f')}（V_floor={_fmt(dsr_primary_exc['dsr_vfloor'], '.4f')}）"
+            f"{label} DSR={_fmt(dsr_primary_exc['dsr'], '.4f')}（V_floor={_fmt(dsr_primary_exc['dsr_vfloor'], '.4f')}）"
         )
         if sr_hac and sr_hac.get("status") == "ok":
             ci = sr_hac.get("sr_ci95_hac", [None, None])
             lines.append(
-                f"- Sharpe 影响函数 HAC（超额）：SR={_fmt(sr_hac.get('sr'), '.4f')}，"
+                f"- Sharpe 影响函数 HAC（{label}）：SR={_fmt(sr_hac.get('sr'), '.4f')}，"
                 f"SE_HAC={_fmt(sr_hac.get('sr_se_hac'), '.4f')}（i.i.d. SE={_fmt(sr_hac.get('sr_se_iid'), '.4f')}），"
                 f"95% CI=[{_fmt(ci[0], '.4f')}, {_fmt(ci[1], '.4f')}]，单侧 p={_fmt(sr_hac.get('sr_p_hac'), '.4f')}（原 PSR={_fmt(sr_hac.get('psr_original'), '.4f')}）"
             )
@@ -213,6 +215,16 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"SPA p_l/p_c/p_u={_fmt(spa.get('p_lower'), '.4f')}/{_fmt(spa.get('p_consistent'), '.4f')}/{_fmt(spa.get('p_upper'), '.4f')}，"
             f"White RC p={_fmt(spa.get('p_white_rc'), '.4f')}"
         )
+
+        risk = l4.get("paired_risk")
+        if risk:
+            memmel = risk["memmel"] or {}
+            lw = risk["ledoit_wolf"] or {}
+            lines.append(f"- 等波比较 k={_fmt(risk['k_vol'], '.3f')}，Memmel 双侧 p={_fmt(memmel.get('p_two_sided'), '.4f')}，"
+                         f"改善单侧 p={_fmt(memmel.get('p_greater'), '.4f')}，"
+                         f"Ledoit–Wolf 95% CI={lw.get('ci95') or '缺证'}")
+        if l4.get("reason_codes"):
+            lines.append("- 注意 " + ", ".join(l4["reason_codes"]))
 
     # L5
     l5 = layers["layer5_parameter_plateau"]

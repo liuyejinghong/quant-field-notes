@@ -7,10 +7,12 @@ over geometric block runs.
 
 from __future__ import annotations
 
+from array import array
 from bisect import bisect_left
 import math
 import random
-from typing import Any, Sequence
+from operator import itemgetter, sub
+from typing import Any, Iterable, Iterator, Sequence
 
 from .cscv import cscv_pbo, ex_top_k_jackknife, lopo_jackknife
 from .math_core import hansen_hac_long_run_var
@@ -49,6 +51,10 @@ def stationary_block_bootstrap_runs(
     seed: int = 42,
 ) -> list[list[tuple[int, int]]]:
     """Generate Politis-Romano (1994) circular stationary bootstrap block runs."""
+    return list(_stationary_runs(n_obs, mean_block_len, n_boot, seed))
+
+
+def _stationary_runs(n_obs: int, mean_block_len: float, n_boot: int, seed: int) -> Iterator[list[tuple[int, int]]]:
     if n_obs <= 0:
         raise ValueError("n_obs must be positive")
     if not math.isfinite(mean_block_len) or mean_block_len < 1.0:
@@ -57,7 +63,6 @@ def stationary_block_bootstrap_runs(
     rng = random.Random(seed)
     log_q = math.log(1.0 - p_new) if p_new < 1.0 else None
 
-    all_runs: list[list[tuple[int, int]]] = []
     for _ in range(n_boot):
         runs: list[tuple[int, int]] = []
         remaining = n_obs
@@ -70,19 +75,14 @@ def stationary_block_bootstrap_runs(
                 length = 1 + int(math.log(1.0 - u) / log_q) if u > 0.0 else 1
             if length > remaining:
                 length = remaining
-            rem_run = length
-            while rem_run > n_obs:
-                runs.append((start, n_obs))
-                rem_run -= n_obs
-            runs.append((start, rem_run))
+            runs.append((start, length))
             remaining -= length
-        all_runs.append(runs)
-    return all_runs
+        yield runs
 
 
-def _circular_prefix_sum(values: Sequence[float]) -> list[float]:
+def _circular_prefix_sum(values: Sequence[float]) -> array:
     n = len(values)
-    pref = [0.0] * (2 * n + 1)
+    pref = array("d", [0.0]) * (2 * n + 1)
     acc = 0.0
     for i in range(n):
         acc += values[i]
@@ -101,16 +101,21 @@ def calmar_from_log_returns(
     n = len(log_returns)
     if n == 0:
         return None
-    cum = 0.0
-    peak = 0.0
-    max_dd = 0.0
-    for r in log_returns:
-        cum += r
-        if cum > peak:
-            peak = cum
-        dd = 1.0 - math.exp(cum - peak)
-        if dd > max_dd:
-            max_dd = dd
+    return _block_calmar(log_returns, [(0, n)], n, periods_per_year)
+
+
+def _block_calmar(path, runs, n, periods_per_year):
+    # Traverse in the original order. exp is monotone, so only the minimum
+    # log gap needs conversion. A slice is bounded by one block, never B*T.
+    cum = peak = minimum = 0.0
+    for start, length in runs:
+        for r in path[start:start + length]:
+            cum += r
+            if cum > peak:
+                peak = cum
+            elif cum - peak < minimum:
+                minimum = cum - peak
+    max_dd = 1.0 - math.exp(minimum)
     if max_dd <= 1e-9:
         return None
     years = max(n / float(periods_per_year), 1e-9)
@@ -127,30 +132,24 @@ def stationary_bootstrap_paired_test(
     periods_per_year: float = 252.0,
     n_boot: int = 2000,
     seed: int = 42,
-    boot_runs: list[list[tuple[int, int]]] | None = None,
+    boot_runs: Iterable[list[tuple[int, int]]] | None = None,
 ) -> dict[str, Any]:
     """Politis-Romano Stationary Block Bootstrap paired test for excess return & Calmar."""
     n = len(r_cand)
     if n != len(r_base) or n < 4:
         raise ValueError(f"Paired series must have equal length >= 4, got {n} and {len(r_base)}")
 
-    d = [c - b for c, b in zip(r_cand, r_base, strict=True)]
+    d = array("d", (c - b for c, b in zip(r_cand, r_base, strict=True)))
     d_sum_obs = math.fsum(d)
     d_mean_obs = d_sum_obs / n
     d_var_obs = math.fsum((v - d_mean_obs) ** 2 for v in d) / (n - 1)
     d_std_obs = math.sqrt(max(d_var_obs, 0.0))
 
-    runs_list = (
-        boot_runs
-        if boot_runs is not None
-        else stationary_block_bootstrap_runs(n, mean_block_len, n_boot=n_boot, seed=seed)
-    )
-    b_count = len(runs_list)
-
+    runs_list = boot_runs if boot_runs is not None else _stationary_runs(n, mean_block_len, n_boot, seed)
     pref_d = _circular_prefix_sum(d)
     pref_d2 = _circular_prefix_sum([v * v for v in d])
-    rc2 = list(r_cand) + list(r_cand)
-    rb2 = list(r_base) + list(r_base)
+    rc2 = list(r_cand) * 2
+    rb2 = list(r_base) * 2
 
     d_boot_means: list[float] = []
     d_boot_sds: list[float] = []
@@ -164,16 +163,12 @@ def stationary_bootstrap_paired_test(
         d_boot_means.append(mu_b)
         d_boot_sds.append(math.sqrt(var_b))
 
-        rc_sample: list[float] = []
-        rb_sample: list[float] = []
-        for st, ln in runs:
-            rc_sample.extend(rc2[st : st + ln])
-            rb_sample.extend(rb2[st : st + ln])
-        cal_c_b = calmar_from_log_returns(rc_sample, periods_per_year)
-        cal_b_b = calmar_from_log_returns(rb_sample, periods_per_year)
+        cal_c_b = _block_calmar(rc2, runs, n, periods_per_year)
+        cal_b_b = _block_calmar(rb2, runs, n, periods_per_year)
         if cal_c_b is not None and cal_b_b is not None:
             d_cal_boot.append(cal_c_b - cal_b_b)
 
+    b_count = len(d_boot_means)
     p_onesided = (
         1 + sum(1 for m in d_boot_means if (m - d_mean_obs) >= d_mean_obs)
     ) / (b_count + 1)
@@ -245,6 +240,39 @@ def stationary_bootstrap_paired_test(
     }
 
 
+def stream_joint_bootstrap(candidate, baseline, groups, *, mean_block_len, periods_per_year, n_boot, seed):
+    """Generate each run once. Preserve all column means for the HAC fallback."""
+    n = len(candidate)
+    columns = [col for group in groups for col in group]
+    means = [array("d") for _ in columns]
+
+    def shared_runs():
+        prefixes = [_circular_prefix_sum(col) for col in columns]
+        for runs in _stationary_runs(n, mean_block_len, n_boot, seed):
+            if len(runs) == 1:
+                i, k = runs[0]
+                for pref, dest in zip(prefixes, means):
+                    dest.append((pref[i+k] - pref[i]) / n)
+            else:
+                # The same gather indices serve all columns; fsum order is unchanged.
+                starts = itemgetter(*(i for i, k in runs))
+                ends = itemgetter(*(i+k for i, k in runs))
+                for pref, dest in zip(prefixes, means):
+                    dest.append(math.fsum(map(sub, ends(pref), starts(pref))) / n)
+            yield runs
+
+    if baseline is None:
+        for _ in shared_runs():
+            pass
+        return {"status": "unavailable", "reason": "standalone", "n_boot": n_boot,
+                "mean_block_len": mean_block_len}, means
+    paired = stationary_bootstrap_paired_test(
+        candidate, baseline, mean_block_len=mean_block_len, periods_per_year=periods_per_year,
+        boot_runs=shared_runs(),
+    )
+    return paired, means
+
+
 def hansen_spa_test(
     excess_columns: Sequence[Sequence[float]],
     strategy_names: Sequence[str],
@@ -254,6 +282,7 @@ def hansen_spa_test(
     seed: int = 42,
     boot_runs: list[list[tuple[int, int]]] | None = None,
     candidate_name: str | None = None,
+    column_means: Sequence[Sequence[float]] | None = None,
 ) -> dict[str, Any]:
     """Column-streaming O(B) Hansen (2005) SPA, White (2000) RC, and joint maxT test.
 
@@ -273,12 +302,14 @@ def hansen_spa_test(
     if n_obs < 4:
         return {"status": "unavailable", "T": n_obs, "M": m_count, "error": "insufficient_data"}
 
-    runs_list = (
-        boot_runs
-        if boot_runs is not None
-        else stationary_block_bootstrap_runs(n_obs, mean_block_len, n_boot=n_boot, seed=seed)
-    )
-    b_count = len(runs_list)
+    if column_means is not None:
+        if len(column_means) != m_count or boot_runs is not None:
+            raise ValueError("Provide one set of means per column instead of boot_runs")
+        b_count = len(column_means[0])
+        if not b_count or any(len(row) != b_count for row in column_means):
+            raise ValueError("Inconsistent bootstrap count")
+    else:
+        b_count = len(boot_runs) if boot_runs is not None else n_boot
     sqrt_t = math.sqrt(n_obs)
     c_thresh = math.sqrt(2.0 * math.log(max(math.log(max(n_obs, 3)), 1.0001)))
 
@@ -306,11 +337,15 @@ def hansen_spa_test(
         rc_idx.append(m)
         d_bar_m = math.fsum(col) / n_obs
         d_bar_rc[m] = d_bar_m
-        pref = _circular_prefix_sum(col)
-        col_boot_means = [
-            math.fsum(pref[st + ln] - pref[st] for st, ln in runs) / n_obs
-            for runs in runs_list
-        ]
+        if column_means is not None:
+            col_boot_means = column_means[m]
+        else:
+            pref = _circular_prefix_sum(col)
+            runs_list = boot_runs if boot_runs is not None else _stationary_runs(n_obs, mean_block_len, n_boot, seed)
+            col_boot_means = [
+                math.fsum(pref[st + ln] - pref[st] for st, ln in runs) / n_obs
+                for runs in runs_list
+            ]
 
         # Update White (2000) RC across ALL finite columns
         for b in range(b_count):
