@@ -116,6 +116,20 @@ def load_privacy_patterns(root: Path = REPO_ROOT) -> list[str]:
     return list(PRIVACY_PATTERNS) + load_local_privacy_patterns(root)
 
 
+def _gitignored_untracked_files(root: Path = REPO_ROOT) -> set[str]:
+    """Files ignored by git (.gitignore, .git/info/exclude, global excludes) — local-only."""
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "--others", "--ignored", "--exclude-standard"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (subprocess.SubprocessError, OSError):
+        return set()
+    return {line.strip() for line in res.stdout.splitlines() if line.strip()}
+
+
 def load_synonym_groups(path: Path = SYNONYMS_JSON) -> list[list[str]]:
     if not path.exists():
         return []
@@ -1507,11 +1521,12 @@ def run_lint(
     compiled_priv = [re.compile(p) for p in PRIVACY_PATTERNS]
     compiled_local = [re.compile(p) for p in load_local_privacy_patterns(root)]
     skip_files = {"scripts/kb.py", "tests/test_kb.py", "index.json"} | ignored_scratch
+    gitignored = _gitignored_untracked_files(root)
     for fpath in sorted(root.rglob("*")):
         if not fpath.is_file() or any(part in ignored_dirs for part in fpath.parts):
             continue
         rel = fpath.relative_to(root).as_posix()
-        if rel in skip_files:
+        if rel in skip_files or rel in gitignored:
             continue
         try:
             content = fpath.read_text(encoding="utf-8")
