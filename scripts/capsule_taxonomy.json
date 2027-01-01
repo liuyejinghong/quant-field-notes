@@ -1,119 +1,139 @@
 {
-  "version": 1,
-  "description": "Closed vocabulary of 38 canonical trigger_tags across 7 classes for kb_capsules.json. Every capsule's trigger_tags must be a 1-3 element subset of `tags`; add new tags here first (and bump version) before using them in card frontmatter.",
-  "classes": {
-    "pattern": {
-      "label": "盘口/形态触发态",
-      "tags": [
-        "pattern:false_breakout",
-        "pattern:limit_up_magnet",
-        "pattern:wick_sweep",
-        "pattern:liquidation_cascade",
-        "pattern:gap_open",
-        "pattern:closing_auction_pin"
-      ]
-    },
-    "regime": {
-      "label": "市场状态",
-      "tags": [
-        "regime:extreme_funding",
-        "regime:vol_crush",
-        "regime:correlation_crash",
-        "regime:event_window",
-        "regime:low_liquidity"
-      ]
-    },
-    "audit": {
-      "label": "过拟合/统计审计",
-      "tags": [
-        "audit:pbo_high",
-        "audit:dsr_low",
-        "audit:multiple_testing",
-        "audit:lookahead_bias",
-        "audit:survivorship_bias",
-        "audit:point_in_time_leak",
-        "audit:low_sample"
-      ]
-    },
-    "backtest": {
-      "label": "撮合/引擎失真",
-      "tags": [
-        "backtest:phantom_fill",
-        "backtest:queue_position",
-        "backtest:latency_assumption",
-        "backtest:fill_assumption",
-        "backtest:cost_model_missing",
-        "backtest:repaint"
-      ]
-    },
-    "diagnose": {
-      "label": "亏损尸检",
-      "tags": [
-        "diagnose:tight_stop_sweep",
-        "diagnose:adverse_selection",
-        "diagnose:over_trading",
-        "diagnose:leverage_illusion",
-        "diagnose:correlation_breakdown"
-      ]
-    },
-    "risk": {
-      "label": "仓位与风控",
-      "tags": [
-        "risk:kelly_overbet",
-        "risk:vol_target_misspec",
-        "risk:drawdown_circuit",
-        "risk:concentration_skew",
-        "risk:liquidity_capacity"
-      ]
-    },
-    "sys": {
-      "label": "系统与数据",
-      "tags": [
-        "sys:oms_reconcile",
-        "sys:clock_sync",
-        "sys:data_gap",
-        "sys:backtest_live_gap"
-      ]
-    }
-  },
+  "version": 2,
+  "schema": "kb_capsules/v1",
+  "description": "Closed vocabulary of 22 practical trigger_tags for kb_capsules.json (L1 deterministic routing). Every capsule has 1-3 tags from this list; add new tags here first and bump version.",
   "tags": [
-    "pattern:false_breakout",
-    "pattern:limit_up_magnet",
-    "pattern:wick_sweep",
-    "pattern:liquidation_cascade",
-    "pattern:gap_open",
-    "pattern:closing_auction_pin",
-    "regime:extreme_funding",
-    "regime:vol_crush",
-    "regime:correlation_crash",
-    "regime:event_window",
-    "regime:low_liquidity",
-    "audit:pbo_high",
-    "audit:dsr_low",
-    "audit:multiple_testing",
-    "audit:lookahead_bias",
-    "audit:survivorship_bias",
-    "audit:point_in_time_leak",
-    "audit:low_sample",
-    "backtest:phantom_fill",
-    "backtest:queue_position",
-    "backtest:latency_assumption",
-    "backtest:fill_assumption",
-    "backtest:cost_model_missing",
-    "backtest:repaint",
-    "diagnose:tight_stop_sweep",
-    "diagnose:adverse_selection",
-    "diagnose:over_trading",
-    "diagnose:leverage_illusion",
-    "diagnose:correlation_breakdown",
-    "risk:kelly_overbet",
-    "risk:vol_target_misspec",
-    "risk:drawdown_circuit",
-    "risk:concentration_skew",
-    "risk:liquidity_capacity",
-    "sys:oms_reconcile",
-    "sys:clock_sync",
-    "sys:data_gap",
-    "sys:backtest_live_gap"
+    {
+      "tag": "false_breakout",
+      "zh": "假突破",
+      "en": "false breakout",
+      "desc": "突破失败、插针诱多/诱空与真假突破辨别"
+    },
+    {
+      "tag": "stop_hunt",
+      "zh": "止损扫损",
+      "en": "stop hunt",
+      "desc": "止损簇被扫、猎杀止损与过紧止损"
+    },
+    {
+      "tag": "leverage_crowding",
+      "zh": "暗加杠杆与拥挤",
+      "en": "leverage crowding",
+      "desc": "隐性杠杆、保证金错配与拥挤交易"
+    },
+    {
+      "tag": "liquidation_cascade",
+      "zh": "连环清算",
+      "en": "liquidation cascade",
+      "desc": "爆仓瀑布、强平连锁与去杠杆冲击"
+    },
+    {
+      "tag": "funding_extreme",
+      "zh": "资金费率极端",
+      "en": "funding extreme",
+      "desc": "资金费率、基差与套息拥挤极端"
+    },
+    {
+      "tag": "oi_divergence",
+      "zh": "持仓量背离",
+      "en": "OI divergence",
+      "desc": "持仓量/成交量与价格背离及增减压解读"
+    },
+    {
+      "tag": "mean_reversion_trap",
+      "zh": "均值回归陷阱",
+      "en": "mean reversion trap",
+      "desc": "逆势抄底、网格/马丁与回归失效"
+    },
+    {
+      "tag": "trend_chasing",
+      "zh": "追涨杀跌",
+      "en": "trend chasing",
+      "desc": "动量拥挤、趋势衰竭与追单风险"
+    },
+    {
+      "tag": "regime_mismatch",
+      "zh": "市场状态错配",
+      "en": "regime mismatch",
+      "desc": "高低波/趋势震荡切换与策略失配"
+    },
+    {
+      "tag": "macro_event_risk",
+      "zh": "宏观事件风险",
+      "en": "macro event risk",
+      "desc": "宏观数据、财报公告与事件窗口跳空"
+    },
+    {
+      "tag": "correlation_breakdown",
+      "zh": "相关性崩溃",
+      "en": "correlation breakdown",
+      "desc": "分散失效、同涨同跌与相关性切换"
+    },
+    {
+      "tag": "liquidity_crunch",
+      "zh": "流动性枯竭",
+      "en": "liquidity crunch",
+      "desc": "深度不足、容量上限与冲击成本"
+    },
+    {
+      "tag": "overfitting_bias",
+      "zh": "过拟合偏差",
+      "en": "overfitting bias",
+      "desc": "多重检验、样本外衰减与回测虚高"
+    },
+    {
+      "tag": "lookahead_bias",
+      "zh": "前视偏差",
+      "en": "lookahead bias",
+      "desc": "未来函数、时点泄漏与数据修订"
+    },
+    {
+      "tag": "survivorship_bias",
+      "zh": "幸存者偏差",
+      "en": "survivorship bias",
+      "desc": "退市缺失、股票池选择与样本偏差"
+    },
+    {
+      "tag": "friction_bleed",
+      "zh": "摩擦侵蚀",
+      "en": "friction bleed",
+      "desc": "手续费、滑点、换手与净收益侵蚀"
+    },
+    {
+      "tag": "fill_illusion",
+      "zh": "成交幻觉",
+      "en": "fill illusion",
+      "desc": "撮合队列失真、成交假设与延迟偏差"
+    },
+    {
+      "tag": "repaint_bias",
+      "zh": "指标重绘",
+      "en": "repaint bias",
+      "desc": "指标重绘、信号闪烁与事后重算"
+    },
+    {
+      "tag": "risk_sizing",
+      "zh": "仓位风控错配",
+      "en": "risk sizing",
+      "desc": "凯利/波动目标/回撤控制与仓位失配"
+    },
+    {
+      "tag": "execution_toxicity",
+      "zh": "订单流毒性",
+      "en": "execution toxicity",
+      "desc": "逆向选择、知情流与做市被吃"
+    },
+    {
+      "tag": "ops_reconcile",
+      "zh": "系统对账运维",
+      "en": "ops reconcile",
+      "desc": "OMS 对账、时钟同步、数据缺口与实盘事故"
+    },
+    {
+      "tag": "closing_auction",
+      "zh": "集合竞价尾盘",
+      "en": "closing auction",
+      "desc": "集合竞价、尾盘异动与收盘失衡"
+    }
   ]
 }

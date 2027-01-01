@@ -23,18 +23,13 @@ summary: "一句话核心判断（直接渲染进 INDEX.md 与 llms.txt，推荐
 ---
 ```
 
-### 1.1 可选 `capsule:` 块（v0，编译 `kb_capsules.json`）
+### 1.1 知识库胶囊 `kb_capsules.json`（`kb_capsules/v1`）
 
-供外部 Agent 0-Token 触发路由的极简反证胶囊字段（可选）。不写时 `kb.py build` 以 `capsule_status: auto` 从 `summary` / `sources` / `tags` 确定性派生；三字段写齐则记为 `curated`：
+供外部 Agent 0-Token 触发路由的极简反证胶囊表，由纯标准库离线脚本 `python3 scripts/build_kb_capsules.py`（或 `python3 scripts/kb.py build`）从已发布卡片 frontmatter 的 `id` / `title` / `summary` / `sources` / `tags` / `updated` 确定性编译：
 
-```yaml
-capsule:
-  trigger_tags: [audit:lookahead_bias, backtest:fill_assumption]  # 1–3 个，必须取自 scripts/capsule_taxonomy.json 的 38 项封闭词表
-  one_line_rule: "≤40 字反证红线"                                  # 1–40 字符
-  evidence_ref: "≤60 字出处或核心实证数字"                          # 1–60 字符
-```
-
-硬约束（`kb.py lint --strict` / `gate` 强制）：`trigger_tags` 1–3 个且严格 ⊆ 封闭词表（7 类 38 项，新增标签须先改 `scripts/capsule_taxonomy.json`）；`one_line_rule` ≤40 字符；`evidence_ref` ≤60 字符；`kb_capsules.json` 由 `kb.py build` 确定性生成，**禁止手改**。
+- 顶层：`schema_version: "kb_capsules/v1"`、`generated_at`（取最新卡片更新日，保证重建字节一致）、`base_url`、`count`、`tag_vocabulary`（22 项受控标签，含中英文说明）、`capsules`。
+- 每条：`id`、`url`（相对 `base_url` 的文档直达路径）、`title`（≤24 字）、`trigger_tags`（1–3 个，⊆ `scripts/capsule_taxonomy.json` 22 项封闭词表）、`one_line_rule`（≤40 字）、`evidence_ref`（≤60 字）、`lang`、`updated_at`。
+- 硬约束（脚本 `--check` 与 `kb.py gate` 强制）：无空/重复 `id`、无空 `url`、标签全部命中词表、总文件 ≤250 KB（目标 ≤200 KB）；`kb_capsules.json` 为生成物，**禁止手改**。
 
 ---
 

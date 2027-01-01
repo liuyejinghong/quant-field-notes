@@ -4,7 +4,7 @@
 > Use progressive disclosure: run `python3 scripts/kb.py query "<keywords>" --top 5` first, then read only the top 1-3 matched cards. Never bulk-load `kb/`.
 
 ## Entry Points
-- [kb_capsules.json](kb_capsules.json): **Agent first stop** — 505 trigger-routing capsules (compact JSON, ≤120 tokens each: id/path/domain/kind/markets/evidence/capsule_status/trigger_tags/one_line_rule/evidence_ref). Capsules are for trigger routing only: match on `trigger_tags`, then read the full card at `base_url + path` before acting.
+- [kb_capsules.json](kb_capsules.json): **Agent first stop** — 505 trigger-routing capsules (compact JSON, ≤120 tokens each: id/url/title/trigger_tags/one_line_rule/evidence_ref/lang/updated_at; resolve url against base_url). Capsules are for trigger routing only: match on `trigger_tags`, then read the full card at `base_url + url` before acting.
 - [README.md](README.md): Repository overview, license attribution, and installation.
 - [SCHEMA.md](SCHEMA.md): Card frontmatter schema, evidence levels, and ingestion workflow.
 - [INDEX.md](INDEX.md): Full human-readable categorized catalog.

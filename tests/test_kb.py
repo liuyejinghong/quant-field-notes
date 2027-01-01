@@ -480,13 +480,14 @@ class TestKnowledgeBase(unittest.TestCase):
 class TestCapsules(unittest.TestCase):
     def test_taxonomy_shape(self) -> None:
         data, tags = kb.load_capsule_taxonomy()
-        self.assertEqual(len(tags), 38)
-        self.assertEqual(len(data.get("classes", {})), 7)
+        self.assertEqual(data.get("schema"), "kb_capsules/v1")
+        self.assertGreaterEqual(len(tags), 15)
+        self.assertLessEqual(len(tags), 25)
         self.assertEqual(len(set(tags)), len(tags))
-        for cls in data["classes"].values():
-            self.assertTrue(cls.get("tags"))
-            for t in cls["tags"]:
-                self.assertIn(":", t)
+        entries = data.get("tags", [])
+        self.assertEqual([e["tag"] for e in entries], tags)
+        for entry in entries:
+            self.assertTrue(entry.get("zh") and entry.get("en") and entry.get("desc"))
 
     def test_capsules_build_and_validate(self) -> None:
         payload = kb.build_capsules(REPO_ROOT)
@@ -494,19 +495,55 @@ class TestCapsules(unittest.TestCase):
         cards = kb.collect_cards(REPO_ROOT)
         errors = kb.validate_capsules(payload, cards, tags)
         self.assertEqual(errors, [], f"Unexpected capsule errors: {errors}")
-        self.assertEqual(payload["card_count"], len(cards))
+        self.assertEqual(payload["schema_version"], "kb_capsules/v1")
+        self.assertEqual(payload["count"], len(cards))
+        self.assertGreaterEqual(payload["count"], 500)
         self.assertTrue(payload["base_url"].startswith("https://"))
+        self.assertTrue(payload["generated_at"])
+        self.assertEqual(len(payload["tag_vocabulary"]), len(tags))
+        seen = set()
+        tag_hits = {t: 0 for t in tags}
         for cap in payload["capsules"]:
-            self.assertIn(cap["capsule_status"], ("auto", "curated"))
+            self.assertNotIn(cap["id"], seen)
+            seen.add(cap["id"])
+            self.assertTrue(cap["url"] and not cap["url"].startswith("/"))
+            self.assertTrue(cap["title"] and len(cap["title"]) <= 24)
             self.assertTrue(1 <= len(cap["trigger_tags"]) <= 3)
+            for t in cap["trigger_tags"]:
+                self.assertIn(t, tags)
+                tag_hits[t] += 1
+            self.assertTrue(cap["one_line_rule"])
             self.assertLessEqual(len(cap["one_line_rule"]), kb.CAPSULE_RULE_MAX)
+            self.assertTrue(cap["evidence_ref"])
             self.assertLessEqual(len(cap["evidence_ref"]), kb.CAPSULE_REF_MAX)
+            self.assertIn(cap["lang"], ("zh", "en"))
+            self.assertRegex(cap["updated_at"], r"^\d{4}-\d{2}-\d{2}$")
+        for scenario_tag in (
+            "false_breakout",
+            "stop_hunt",
+            "leverage_crowding",
+            "funding_extreme",
+            "overfitting_bias",
+            "lookahead_bias",
+            "friction_bleed",
+            "fill_illusion",
+            "risk_sizing",
+            "execution_toxicity",
+        ):
+            self.assertGreater(tag_hits[scenario_tag], 0, f"scenario tag {scenario_tag} has no cards")
 
     def test_capsules_file_matches_build(self) -> None:
         on_disk = (REPO_ROOT / "kb_capsules.json").read_text(encoding="utf-8")
         expected = kb.serialize_capsules(kb.build_capsules(REPO_ROOT))
         self.assertEqual(on_disk, expected)
+        self.assertLessEqual(len(on_disk.encode("utf-8")), 250_000)
 
+    def test_capsules_build_is_deterministic(self) -> None:
+        import hashlib
+
+        a = kb.serialize_capsules(kb.build_capsules(REPO_ROOT))
+        b = kb.serialize_capsules(kb.build_capsules(REPO_ROOT))
+        self.assertEqual(hashlib.sha256(a.encode()).hexdigest(), hashlib.sha256(b.encode()).hexdigest())
 
 
 if __name__ == "__main__":
